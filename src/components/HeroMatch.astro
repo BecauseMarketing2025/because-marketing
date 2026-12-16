@@ -6,6 +6,7 @@
 // so the page flickers in step with the flame. The cursor nudges the light a little.
 // Phones get a smaller clip; reduced motion and data saver get the still poster and a steady light.
 import { u } from '../data/url';
+import { MATCH_CURVE as CURVE } from '../data/match';
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const ver = (file: string) => {
@@ -13,8 +14,6 @@ const ver = (file: string) => {
   return existsSync(path) ? createHash('sha1').update(readFileSync(path)).digest('hex').slice(0, 8) : '0';
 };
 const src = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
-// Flame brightness for each of the loop's 72 frames (24 fps), measured from the clip, 0 to 1.
-const CURVE = [.46,.4,.5,.66,.91,1,.67,.35,.38,.53,.68,.8,.76,.61,.31,.44,.65,.8,.76,.47,.24,.3,.44,.59,.75,.56,.24,.22,.35,.48,.64,.57,.25,.16,.25,.41,.53,.57,.29,.16,.21,.38,.48,.48,.3,.08,.11,.2,.34,.43,.36,.09,.04,.11,.22,.34,.35,.2,0,0,.1,.23,.28,.28,.13,.03,.11,.26,.44,.68,.88,.74];
 ---
 <div class="match" aria-hidden="true" data-match data-curve={CURVE.join(',')}>
   <img class="match__poster" src={src('match-poster.webp')} width="960" height="728" alt="" decoding="async" fetchpriority="high" />
