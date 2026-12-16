@@ -5,6 +5,13 @@ import { Image } from 'astro:assets';
 import CaseCover from './CaseCover.astro';
 import type { CaseStudy } from '../data/work';
 import { u } from '../data/url';
+import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+// Version each video URL by its content, so a re-recorded clip is never served from an old browser cache.
+const ver = (file: string) => {
+  const path = `${process.cwd()}/public/work/${file}`;
+  return existsSync(path) ? createHash('sha1').update(readFileSync(path)).digest('hex').slice(0, 8) : '0';
+};
 interface Props { w: CaseStudy; widths: number[]; sizes: string; eager?: boolean; large?: boolean }
 const { w, widths, sizes, eager = false, large = false } = Astro.props;
 const built = w.categories.some((c) => c !== 'SEO');
@@ -15,7 +22,7 @@ const alt = built ? `${w.client} ${w.categories.includes('Application Developmen
   : <CaseCover w={w} large={large} />}
 {w.video && (
   <video class="case-vid" data-case-video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
-    data-webm={u(`/work/${w.slug}.webm`)} data-mp4={u(`/work/${w.slug}.mp4`)}></video>
+    data-webm={`${u(`/work/${w.slug}.webm`)}?v=${ver(`${w.slug}.webm`)}`} data-mp4={`${u(`/work/${w.slug}.mp4`)}?v=${ver(`${w.slug}.mp4`)}`}></video>
 )}
 {w.video && <span class="case-vid__hint" aria-hidden="true"><i></i>Hover to preview</span>}
 <style>
