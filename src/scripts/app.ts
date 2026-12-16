@@ -367,7 +367,7 @@ function magnetic() {
   });
 }
 
-// Case study cards: play a 5-second scroll-through of the site while the pointer is over the card.
+// Case study cards: play a 10-second scroll-through of the site while the pointer is over the card.
 // Desktop pointers only; the video file is only requested on the first hover.
 function caseVideos() {
   if (reduced || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
