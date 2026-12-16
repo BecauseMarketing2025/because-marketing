@@ -21,15 +21,29 @@ const path = Astro.url.pathname;
         <defs>
           <linearGradient id="hdr-tab-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff3b1f" /><stop offset=".45" stop-color="#ff6a13" /><stop offset="1" stop-color="#ffae2b" /></linearGradient>
           <linearGradient id="hdr-tab-edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff3b1f" /><stop offset=".5" stop-color="#ff6a13" /><stop offset="1" stop-color="#ffae2b" /></linearGradient>
+          <clipPath id="hdr-tab-clip"><path class="hdr__tab-clip" d="" /></clipPath>
+          <!-- Lava: blur then sharpen the alpha so the blobs merge and split like wax in a lamp -->
+          <filter id="hdr-lava" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="5" result="b" />
+            <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" />
+          </filter>
         </defs>
-        <path class="hdr__tab-fill" d="" /><path class="hdr__tab-edge" d="" />
+        <g clip-path="url(#hdr-tab-clip)">
+          <path class="hdr__tab-fill" d="" />
+          <g class="hdr__lava" data-lava>
+            <g filter="url(#hdr-lava)">
+              <circle cx="22" cy="58" r="15" /><circle cx="70" cy="70" r="19" /><circle cx="48" cy="20" r="11" /><circle cx="92" cy="34" r="12" /><circle cx="34" cy="88" r="17" />
+            </g>
+          </g>
+        </g>
+        <path class="hdr__tab-edge" d="" />
       </svg>
       <ul class="hdr__list">
         <li><button class="hdr__trigger" aria-expanded="false" aria-controls="mega-services" data-mega="services">Services<span class="chev" aria-hidden="true"></span></button></li>
         <li><button class="hdr__trigger" aria-expanded="false" aria-controls="mega-work" data-mega="work">Work<span class="chev" aria-hidden="true"></span></button></li>
         <li><button class="hdr__trigger" aria-expanded="false" aria-controls="mega-tools" data-mega="tools">Tools<span class="chev" aria-hidden="true"></span></button></li>
         <li><button class="hdr__trigger" aria-expanded="false" aria-controls="mega-learn" data-mega="learn">Learn<span class="chev" aria-hidden="true"></span></button></li>
-        <li><a class="hdr__link" href={u('/about')} aria-current={path.endsWith('/about') ? 'page' : undefined}>About</a></li>
+        <li><button class="hdr__trigger" aria-expanded="false" aria-controls="mega-about" data-mega="about">About<span class="chev" aria-hidden="true"></span></button></li>
       </ul>
     </nav>
 
@@ -127,6 +141,40 @@ const path = Astro.url.pathname;
           </a>
         </div>
       </section>
+
+      <section class="mega__panel" id="mega-about" data-panel="about" aria-label="About us">
+        <div class="mega__about">
+          <div class="mega__col">
+            <p class="mega__label">Who we are</p>
+            <ul>
+              <li><a class="mega__res" href={u('/about')}><strong>Our story</strong><small>There’s a name in the fire. Here’s why.</small></a></li>
+              <li><a class="mega__res" href={u('/about#founder')}><strong>Meet the founder</strong><small>Brandon Bain, a sales strategist masquerading as a marketer.</small></a></li>
+              <li><a class="mega__res" href={u('/about#values')}><strong>What we believe</strong><small>The fine print we live by.</small></a></li>
+              <li><a class="mega__res" href={u('/about#where')}><strong>Where we are</strong><small>Katy, Texas. Serving Houston and clients nationwide.</small></a></li>
+            </ul>
+          </div>
+          <div class="mega__col">
+            <p class="mega__label">Why clients stay</p>
+            <ul>
+              <li><a class="mega__res" href={u('/happiness-guarantee')}><strong>The Happiness Guarantee</strong><small>Walk away after the first draft and owe nothing more.</small></a></li>
+              <li><a class="mega__res" href={u('/#reviews')}><strong>Client reviews</strong><small>In their words, not ours.</small></a></li>
+              <li><a class="mega__res" href={u('/portfolio')}><strong>Case studies</strong><small>Real builds, real results.</small></a></li>
+              <li><a class="mega__res" href={u('/websites')}><strong>200+ sites we’ve built</strong><small>Every industry. Every budget.</small></a></li>
+            </ul>
+          </div>
+          <aside class="mega__founder">
+            <img class="mega__founder-mark" src={u('/brand/phoenix-mark.png')} width="64" height="64" alt="" loading="lazy" decoding="async" />
+            <p class="mega__label">From the founder</p>
+            <p class="mega__ft-title">Your brand gets my name on it.</p>
+            <p class="mega__ft-text">Look closely at YOUR BRAND ON FIRE. Right in the middle: BRANDON. — {SITE.founder.name}, {SITE.founder.title}</p>
+            <ul class="mega__facts"><li><b>200+</b>sites launched</li><li><b>$20MM+</b>raised by clients</li><li><b>Legend</b>Wix partner tier</li></ul>
+            <div class="btn-row">
+              <a class="btn btn--fire btn--sm" href={SITE.calendly} target="_blank" rel="noopener">Book 15 minutes</a>
+              <a class="link-arrow" href={SITE.phoneHref}>{SITE.phone} <Icon name="arrow" /></a>
+            </div>
+          </aside>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -172,6 +220,16 @@ const path = Astro.url.pathname;
   .hdr__tab { position: absolute; left: -40px; top: -5px; width: calc(100% + 80px); height: calc(var(--header-h) - 11px); overflow: visible; pointer-events: none; transform-origin: 50% 100%; transform: scaleY(0); opacity: 0; transition: transform .5s cubic-bezier(.3, 1.5, .5, 1), opacity .25s; }
   .hdr__tab.is-on { transform: none; opacity: 1; }
   .hdr__tab-fill { fill: url(#hdr-tab-fill); }
+  .hdr__lava circle { fill: #ffc14d; animation: lavaA 6s ease-in-out infinite alternate; animation-play-state: paused; }
+  .hdr__lava circle:nth-child(2) { fill: #ffe08a; animation-name: lavaB; animation-duration: 7.5s; }
+  .hdr__lava circle:nth-child(3) { fill: #ff8a1f; animation-name: lavaC; animation-duration: 5.2s; }
+  .hdr__lava circle:nth-child(4) { fill: #ffd36b; animation-name: lavaB; animation-duration: 8.4s; animation-direction: alternate-reverse; }
+  .hdr__lava circle:nth-child(5) { fill: #ffae2b; animation-name: lavaA; animation-duration: 9s; animation-direction: alternate-reverse; }
+  .hdr__tab.is-on .hdr__lava circle { animation-play-state: running; }
+  @keyframes lavaA { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(14px, -34px) scale(.8, 1.15); } 100% { transform: translate(-6px, -62px) scale(1.1); } }
+  @keyframes lavaB { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-18px, -26px) scale(1.15, .9); } 100% { transform: translate(8px, -58px) scale(.85); } }
+  @keyframes lavaC { 0% { transform: translate(0, 0); } 50% { transform: translate(10px, 30px) scale(1.25); } 100% { transform: translate(-12px, 44px) scale(.9); } }
+  @media (prefers-reduced-motion: reduce) { .hdr__lava circle { animation: none; } }
   .hdr__tab-edge { fill: none; stroke: url(#hdr-tab-edge); stroke-width: 1.5; stroke-linecap: round; }
   /* The item the tab sits on reads in black on the fire fill. */
   :global(.has-tab) .is-tab, :global(.has-tab) .is-tab:hover { color: #140700; }
@@ -234,6 +292,12 @@ const path = Astro.url.pathname;
   .mega__tool-go { display: inline-flex; gap: 6px; align-items: center; color: var(--fire-3); font-weight: 700; font-size: 13px; }
   .mega__tool-go :global(svg) { width: 14px; }
   .mega__learn { display: grid; grid-template-columns: 1fr 360px; gap: 28px; }
+  .mega__about { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr 420px; gap: 40px; align-items: start; }
+  .mega__about ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .mega__founder { position: relative; padding: 26px; border-radius: var(--radius); background: radial-gradient(90% 80% at 100% 100%, rgba(255, 90, 20, .3), transparent 65%), var(--bg-3); border: 1px solid var(--line); overflow: hidden; }
+  .mega__founder-mark { position: absolute; right: -14px; bottom: -18px; width: 150px; height: auto; opacity: .16; pointer-events: none; }
+  .mega__facts { display: grid !important; grid-template-columns: repeat(3, auto); justify-content: start; gap: 18px !important; margin: 16px 0 20px !important; }
+  .mega__facts li { font-size: 12px; color: var(--muted); } .mega__facts b { display: block; font: 900 20px/1.1 var(--display); background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .mega__learn ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 20px; }
   .mega__res { display: block; padding: 12px; margin: 0 -12px; border-radius: 12px; text-decoration: none; }
   .mega__res:hover { background: rgba(255,255,255,.05); }

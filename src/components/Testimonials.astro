@@ -8,7 +8,7 @@ const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/people/*.
 const photo = (name: string) => photos[`../assets/people/${name.toLowerCase().replace(/[^a-z]+/g, '-')}.jpg`]?.default;
 const rows = [TESTIMONIALS.slice(0, 4), TESTIMONIALS.slice(4)];
 ---
-<section class="section section--cream tst" aria-labelledby="tst-title">
+<section class="section section--cream tst" id="reviews" aria-labelledby="tst-title">
   <div class="wrap tst__head">
     <p class="kicker" data-reveal>Happy clients</p>
     <h2 class="h2" id="tst-title" data-reveal style="--d:1">Don’t take our word for it.</h2>

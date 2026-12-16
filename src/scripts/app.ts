@@ -477,6 +477,8 @@ function navTab() {
   if (!nav || !svg || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const path = svg.querySelector<SVGPathElement>('.hdr__tab-fill')!;
   const edge = svg.querySelector<SVGPathElement>('.hdr__tab-edge')!;
+  const clip = svg.querySelector<SVGPathElement>('.hdr__tab-clip')!;
+  const lava = svg.querySelector<SVGGElement>('[data-lava]')!;
   const items = $$('.hdr__trigger, .hdr__link', nav);
   nav.classList.add('has-tab');
   const OFF = 40; // the svg starts 40px left of the nav
@@ -502,6 +504,8 @@ function navTab() {
       'C', Rt, H - R * 0.35, Rt + R * 0.35, H, Rt + R, H,
     ].map((n) => (typeof n === 'number' ? n.toFixed(1) : n)).join(' ');
     path.setAttribute('d', d + ' Z');
+    clip.setAttribute('d', d + ' Z');
+    lava.setAttribute('transform', `translate(${(L - 6).toFixed(1)} 0) scale(${((w + 12) / 110).toFixed(3)} 1)`);
     // The fire outline runs the full width of the screen along the bar's bottom edge and rises into the tab.
     const sl = svg.getBoundingClientRect().left;
     edge.setAttribute('d', `M${(-sl).toFixed(1)} ${H} L` + d.slice(1) + ` L${(innerWidth - sl).toFixed(1)} ${H}`);

@@ -28,7 +28,7 @@ const ld = [{
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="founder">
     <div class="wrap bio">
       <div class="bio__card" data-reveal>
         <div class="bio__mono" aria-hidden="true">BB</div>
@@ -53,7 +53,7 @@ const ld = [{
 
   <section class="section">
     <div class="wrap">
-      <p class="kicker">What we believe</p>
+      <p class="kicker" id="values">What we believe</p>
       <h2 class="h2">The fine print<br/><span class="fire-text">we live by.</span></h2>
       <div class="grid grid-2 vals">
         {values.map((v, i) => <div class="card card--glow" data-reveal style={`--d:${i % 2}`}><h3 class="h3">{v.t}</h3><p class="muted">{v.d}</p></div>)}
@@ -62,7 +62,7 @@ const ld = [{
   </section>
 
   <section class="section--tight">
-    <div class="wrap where card">
+    <div class="wrap where card" id="where">
       <div><p class="kicker">Where we are</p><h2 class="h3">Katy, Texas. Serving Houston and clients nationwide.</h2><p class="muted">Most of our work happens on Zoom, so distance has never been a problem.</p></div>
       <div class="btn-row"><a class="btn btn--ghost" href={SITE.phoneHref}><Icon name="phone" /> {SITE.phone}</a><a class="btn btn--fire" href={SITE.calendly} target="_blank" rel="noopener">Book 15 minutes</a></div>
     </div>
