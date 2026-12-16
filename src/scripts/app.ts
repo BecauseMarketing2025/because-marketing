@@ -397,55 +397,6 @@ function caseVideos() {
   });
 }
 
-// Services list: the hover preview image follows the pointer horizontally.
-function svcPreview() {
-  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  $$('[data-svc-list] > li').forEach((li) => {
-    li.addEventListener('pointermove', (e) => {
-      const r = li.getBoundingClientRect();
-      const x = Math.min(r.width - 170, Math.max(170, e.clientX - r.left + 40));
-      li.style.setProperty('--mx', `${x}px`);
-    }, { passive: true });
-  });
-}
-
-// Client logo wall: one random slot at a time cross-fades to a logo that isn't showing. Runs only on screen.
-function logoWall() {
-  const wall = $('[data-logo-wall]');
-  if (!wall || reduced) return;
-  type Logo = { src: string; alt: string; w: number; h: number };
-  const pool: Logo[] = JSON.parse(wall.dataset.logos || '[]');
-  const slots = $$('.lw__slot', wall);
-  let timer = 0, last = -1;
-  const tick = () => {
-    const visible = slots.filter((s) => s.offsetParent !== null);
-    const showing = new Set(visible.map((s) => s.querySelector('img:not(.is-out)')?.getAttribute('alt')));
-    const options = pool.filter((l) => !showing.has(l.alt));
-    if (!options.length || !visible.length) return;
-    let i = Math.floor(Math.random() * visible.length);
-    if (i === last && visible.length > 1) i = (i + 1) % visible.length;
-    last = i;
-    const slot = visible[i];
-    const next = options[Math.floor(Math.random() * options.length)];
-    const old = slot.querySelector('img:not(.is-out)');
-    const img = new Image(next.w, next.h);
-    img.alt = next.alt; img.decoding = 'async';
-    img.style.cssText = `width:${next.w}px;height:${next.h}px`;
-    img.className = 'is-in';
-    img.onload = () => {
-      slot.appendChild(img);
-      requestAnimationFrame(() => requestAnimationFrame(() => img.classList.remove('is-in')));
-      old?.classList.add('is-out');
-      window.setTimeout(() => old?.remove(), 1300);
-    };
-    img.src = next.src;
-  };
-  new IntersectionObserver(([e]) => {
-    clearInterval(timer);
-    if (e.isIntersecting) timer = window.setInterval(tick, 1700);
-  }).observe(wall);
-}
-
 intro();
 header();
 mega();
@@ -460,7 +411,6 @@ ranges();
 liteYT();
 magnetic();
 caseVideos();
-svcPreview();
 logoWall();
 phoenix();
 if (!root.classList.contains('intro')) heroBrandonPeek();
