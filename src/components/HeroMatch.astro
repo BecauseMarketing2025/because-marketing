@@ -1,0 +1,164 @@
+---
+// Preview hero ("lit match"): the page opens nearly dark and a hand-held match is the only light.
+// The flame is a short seamless loop cut from the already-burning part of the clip (no strike).
+// Its light on the phoenix, headline and buttons is done in code: a brightness curve measured
+// from every frame of the loop drives the size of the lit area, a warm wash and the shadows,
+// so the page flickers in step with the flame. The cursor nudges the light a little.
+// Phones get a smaller clip; reduced motion and data saver get the still poster and a steady light.
+import { u } from '../data/url';
+import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+const ver = (file: string) => {
+  const path = `${process.cwd()}/public/match/${file}`;
+  return existsSync(path) ? createHash('sha1').update(readFileSync(path)).digest('hex').slice(0, 8) : '0';
+};
+const src = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
+// Flame brightness for each of the loop's 72 frames (24 fps), measured from the clip, 0 to 1.
+const CURVE = [.46,.4,.5,.66,.91,1,.67,.35,.38,.53,.68,.8,.76,.61,.31,.44,.65,.8,.76,.47,.24,.3,.44,.59,.75,.56,.24,.22,.35,.48,.64,.57,.25,.16,.25,.41,.53,.57,.29,.16,.21,.38,.48,.48,.3,.08,.11,.2,.34,.43,.36,.09,.04,.11,.22,.34,.35,.2,0,0,.1,.23,.28,.28,.13,.03,.11,.26,.44,.68,.88,.74];
+---
+<div class="match" aria-hidden="true" data-match data-curve={CURVE.join(',')}>
+  <img class="match__poster" src={src('match-poster.webp')} width="960" height="728" alt="" decoding="async" fetchpriority="high" />
+  <video class="match__vid" muted loop playsinline preload="none" tabindex="-1"
+    data-webm={src('match-loop.webm')} data-mp4={src('match-loop.mp4')}
+    data-webm-sm={src('match-loop-sm.webm')} data-mp4-sm={src('match-loop-sm.mp4')}></video>
+</div>
+<div class="match-floor" aria-hidden="true"></div>
+<div class="match-dark" aria-hidden="true"></div>
+<div class="match-warm" aria-hidden="true"></div>
+
+<style>
+  /* Where the flame sits in the hero. The clip is positioned so its flame (28% across, 36% down the
+     frame) lands exactly on --fx / --fy. */
+  :global(.hero--match) { --fx: 79%; --fy: 79%; --vw: clamp(520px, 46vw, 860px); --k: .7; --ign: 0; background: #050405; }
+  .match { position: absolute; left: var(--fx); top: var(--fy); width: var(--vw); aspect-ratio: 960 / 728; z-index: -1; transform: translate(-28%, -36%); pointer-events: none;
+    /* The clip's black melts into the page: screen blend plus a soft fade at its edges. */
+    mix-blend-mode: screen; -webkit-mask: radial-gradient(70% 75% at 40% 45%, #000 55%, transparent 100%); mask: radial-gradient(70% 75% at 40% 45%, #000 55%, transparent 100%); }
+  .match__poster, .match__vid { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .match__vid { opacity: 0; transition: opacity .6s ease; }
+  .match__vid.is-on { opacity: 1; }
+
+  /* The hand fades into the page at the bottom of the hero instead of being cut off. */
+  .match-floor { position: absolute; inset: auto 0 0 0; height: 22%; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(11, 10, 12, 0), var(--bg) 92%); }
+
+  /* Darkness: a huge vignette centred on the flame. Only transform and opacity change, so the
+     flicker stays on the compositor. --k (0 to 1) is the flame's brightness right now. */
+  .match-dark, .match-warm { position: absolute; left: calc(var(--fx) + var(--lx, 0px)); top: calc(var(--fy) + var(--ly, 0px)); width: 260vmax; height: 260vmax; pointer-events: none; will-change: transform, opacity; }
+  .match-dark { z-index: 3; margin: -130vmax 0 0 -130vmax;
+    background: radial-gradient(circle, rgba(5, 4, 5, 0) 0, rgba(5, 4, 5, .06) 8%, rgba(5, 4, 5, .3) 18%, rgba(5, 4, 5, .45) 30%, rgba(5, 4, 5, .62) 45%, rgba(5, 4, 5, .8) 62%);
+    transform: scale(calc((.62 + var(--k) * .12) * (.2 + var(--ign) * .8)));
+    opacity: calc(1 - var(--sy, 0) * 1.4); }
+  .match-warm { z-index: 3; margin: -130vmax 0 0 -130vmax; mix-blend-mode: soft-light;
+    background: radial-gradient(circle, rgba(255, 174, 43, .9) 0, rgba(255, 106, 19, .55) 6%, rgba(255, 59, 31, .18) 16%, transparent 30%);
+    transform: scale(calc(.5 + var(--k) * .1)); opacity: calc((.5 + var(--k) * .5) * var(--ign) * (1 - var(--sy, 0) * 1.4)); }
+
+  /* No ember storm or heat haze here: the match is the only light. */
+  :global(.hero--match .hero__heat), :global(.hero--match .hero__embers) { display: none; }
+  :global(.hero--match .hero__scroll) { z-index: 5; }
+  /* Things lit by the flame: dim on the far side, shadows thrown away from it, a warm rim facing it.
+     --dx/--dy is each element's direction from the flame (set once per resize). */
+  :global(.hero--match [data-lit]) { --s: calc(4px + var(--k) * 10px); }
+  :global(.hero--match .hero__tg) { filter: drop-shadow(calc(var(--dx, 0) * var(--s)) calc(var(--dy, 0) * var(--s)) calc(var(--s) * .9) rgba(0, 0, 0, .75)) drop-shadow(calc(var(--dx, 0) * -2px) calc(var(--dy, 0) * -2px) 6px rgba(255, 130, 40, calc(.12 + var(--k) * .22))); }
+  :global(.hero--match .hero__tilt) { filter: drop-shadow(calc(var(--dx, 0) * var(--s) * 1.6) calc(var(--dy, 0) * var(--s) * 1.6) calc(var(--s) * 1.4) rgba(0, 0, 0, .8)) brightness(calc(.86 + var(--k) * .3)); }
+  :global(.hero--match .hero__glow) { opacity: calc(.35 + var(--k) * .55) !important; }
+  :global(.hero--match .btn-row .btn) { box-shadow: calc(var(--dx, 0) * var(--s)) calc(var(--dy, 0) * var(--s)) calc(var(--s) * 1.6) rgba(0, 0, 0, .7), calc(var(--dx, 0) * -1px) calc(var(--dy, 0) * -1px) 0 rgba(255, 150, 60, calc(.15 + var(--k) * .3)); }
+  /* The phoenix sits higher and smaller, right above the flame. */
+  /* (.hero.hero--match beats the page's own .hero__phoenix rule) */
+  :global(.hero.hero--match .hero__phoenix) { height: min(46svh, 480px); align-self: start; margin-top: -2svh; }
+  /* The buttons sit above the darkness so the call to action always reads; the flame still throws their shadows. */
+  :global(.hero.hero--match .hero__inner), :global(.hero.hero--match .hero__copy) { z-index: auto; }
+  :global(.hero--match .btn-row) { position: relative; z-index: 4; }
+
+  @media (max-width: 1000px) {
+    :global(.hero--match) { --fx: 76%; --fy: 38%; --vw: min(92vw, 520px); }
+    /* On phones only the flame and the match tip show: the hand fades out before it reaches the copy. */
+    .match { -webkit-mask: radial-gradient(34% 44% at 28% 36%, #000 40%, transparent 100%); mask: radial-gradient(34% 44% at 28% 36%, #000 40%, transparent 100%); }
+    /* (.hero.hero--match beats the page's own .hero__phoenix rule) */
+  :global(.hero.hero--match .hero__phoenix) { height: min(34svh, 340px); justify-self: start; margin: 0 0 16px 4vw; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.hero--match) { --ign: 1; }
+  }
+</style>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-match]');
+  const hero = box?.closest<HTMLElement>('[data-hero]');
+  if (box && hero) {
+    const v = box.querySelector('video')!;
+    const curve = (box.dataset.curve || '').split(',').map(Number);
+    const root = document.documentElement;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const small = matchMedia('(max-width: 1000px)').matches;
+    const lit = Array.from(hero.querySelectorAll<HTMLElement>('.hero__tg, .hero__tilt, .btn-row .btn'));
+
+    // Each lit element's direction away from the flame, for its shadow.
+    const aim = () => {
+      const r = hero.getBoundingClientRect(), cs = getComputedStyle(hero);
+      const fx = r.left + (parseFloat(cs.getPropertyValue('--fx')) / 100) * r.width;
+      const fy = r.top + (parseFloat(cs.getPropertyValue('--fy')) / 100) * r.height;
+      for (const el of lit) {
+        const b = el.getBoundingClientRect();
+        const dx = b.left + b.width / 2 - fx, dy = b.top + b.height / 2 - fy, d = Math.hypot(dx, dy) || 1;
+        el.dataset.lit = '';
+        el.style.setProperty('--dx', (dx / d).toFixed(3));
+        el.style.setProperty('--dy', (dy / d).toFixed(3));
+      }
+    };
+    aim();
+    addEventListener('resize', aim, { passive: true });
+
+    if (!reduced) {
+      // Play the clip once the page has loaded so it never competes with first paint.
+      const saveData = (navigator as any).connection?.saveData;
+      if (!saveData) {
+        const start = () => {
+          const webm = v.canPlayType('video/webm; codecs="vp9"');
+          const d = v.dataset;
+          v.src = (small ? (webm ? d.webmSm : d.mp4Sm) : (webm ? d.webm : d.mp4)) || '';
+          v.addEventListener('playing', () => v.classList.add('is-on'), { once: true });
+          new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }).observe(hero);
+        };
+        const idle = (window as any).requestIdleCallback || ((cb: () => void) => setTimeout(cb, 200));
+        if (document.readyState === 'complete') idle(start); else addEventListener('load', () => idle(start), { once: true });
+      }
+
+      // Cursor sways the light a little toward it.
+      let tx = 0, ty = 0, lx = 0, ly = 0;
+      if (matchMedia('(pointer: fine)').matches) {
+        hero.addEventListener('pointermove', (e) => {
+          const r = hero.getBoundingClientRect();
+          tx = ((e.clientX - r.left) / r.width - .5) * 70;
+          ty = ((e.clientY - r.top) / r.height - .5) * 40;
+        });
+        hero.addEventListener('pointerleave', () => { tx = ty = 0; });
+      }
+
+      // ~30fps light loop: follows the video's frame when it plays, otherwise runs the same curve on a clock.
+      let ign = 0, k = .7, last = 0, onScreen = true;
+      const t0 = performance.now();
+      new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen) requestAnimationFrame(tick); }).observe(hero);
+      function tick(now: number) {
+        if (!onScreen) return;
+        requestAnimationFrame(tick);
+        if (now - last < 32) return;
+        last = now;
+        const playing = v.classList.contains('is-on') && !v.paused;
+        const f = Math.max(0, playing ? v.currentTime * 24 : ((now - t0) / 1000) * 24);
+        const i = Math.floor(f) % curve.length, j = (i + 1) % curve.length, w = f - Math.floor(f);
+        const raw = curve[i] * (1 - w) + curve[j] * w;
+        // The measured curve plus a little fast shimmer, eased so it never strobes.
+        const target = .55 + raw * .4 + (Math.random() - .5) * .08;
+        k += (target - k) * .55;
+        // The light comes up once the intro has cleared, like the match was just lit.
+        if (!root.classList.contains('intro')) ign = Math.min(1, ign + .035);
+        lx += (tx - lx) * .08; ly += (ty - ly) * .08;
+        hero.style.setProperty('--k', k.toFixed(3));
+        hero.style.setProperty('--ign', ign.toFixed(3));
+        hero.style.setProperty('--lx', `${lx.toFixed(1)}px`);
+        hero.style.setProperty('--ly', `${ly.toFixed(1)}px`);
+      }
+      requestAnimationFrame(tick);
+      addEventListener('scroll', () => hero.style.setProperty('--sy', Math.min(1, Math.max(0, scrollY / (hero.offsetHeight || 1))).toFixed(3)), { passive: true });
+    }
+  }
+</script>

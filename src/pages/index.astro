@@ -12,12 +12,17 @@ import CaseMedia from '../components/CaseMedia.astro';
 import SiteWall from '../components/SiteWall.astro';
 import LogoWall from '../components/LogoWall.astro';
 import HeroReel from '../components/HeroReel.astro';
+import HeroMatch from '../components/HeroMatch.astro';
 import StoryScroll from '../components/StoryScroll.astro';
 import PostCard from '../components/PostCard.astro';
 import { SITE, STATS, SERVICES, TOOLS } from '../data/site';
 import { WORK } from '../data/work';
 import { u } from '../data/url';
 
+// Hero variant. The live home page uses the phoenix hero; /hero-match renders this same page with
+// the lit-match hero so the two can be compared side by side.
+interface Props { variant?: 'phoenix' | 'match' }
+const { variant = 'phoenix' } = Astro.props;
 const svcImgs = import.meta.glob<{ default: ImageMetadata }>('../assets/services/*.jpg', { eager: true });
 const svcImg = (slug: string) => svcImgs[`../assets/services/${slug}.jpg`]?.default;
 const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
@@ -41,12 +46,12 @@ const process = [
 <Base
   title="Because Marketing | Houston Marketing Agency · Websites, Branding & Lead Generation"
   description="Your Brand On Fire. Because Marketing builds high-converting websites, bold brands, lead generation and pitch decks for small and mid-sized businesses. Wix Legend Partner, 200+ sites launched. Katy & Houston, TX."
-  path="/"
-
+  path={variant === 'match' ? '/hero-match' : '/'}
+  noindex={variant === 'match'}
 >
   <!-- ================= HERO ================= -->
-  <section class="hero noise" aria-labelledby="hero-title" data-hero>
-    <HeroReel />
+  <section class:list={['hero noise', { 'hero--match': variant === 'match' }]} aria-labelledby="hero-title" data-hero>
+    {variant === 'match' ? <HeroMatch /> : <HeroReel />}
     <canvas class="hero__embers" data-embers aria-hidden="true"></canvas>
     <div class="hero__heat" aria-hidden="true"></div>
     <div class="wrap hero__inner">
