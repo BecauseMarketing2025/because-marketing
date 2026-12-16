@@ -12,7 +12,7 @@ const { as: Tag = 'div', class: cls, stacked = true, id, hover = false } = Astro
   <span class="tg__sig" aria-hidden="true">Brandon Bain · Founder</span>
 </Tag>
 <style>
-  .tg { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .26em; margin: 0;
+  .tg { position: relative; isolation: isolate; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .26em; margin: 0;
     font-family: var(--display); font-weight: 900; font-stretch: 115%; text-transform: uppercase; line-height: .86; letter-spacing: -0.02em; }
   .tg--stacked { flex-direction: column; align-items: flex-start; }
   .tg__w { display: inline-block; transition: opacity .7s var(--ease-out), filter .7s var(--ease-out), transform .7s var(--ease-out); }
@@ -27,8 +27,11 @@ const { as: Tag = 'div', class: cls, stacked = true, id, hover = false } = Astro
   .tg.is-brandon .tg__w { opacity: .1; filter: blur(3px); }
   .tg.is-brandon .tg__your { transform: translateX(-.15em); }
   .tg.is-brandon .tg__fire { transform: translateX(.15em); }
-  .tg.is-brandon .tg__name { filter: drop-shadow(0 0 .35em rgba(255, 106, 19, .55)); }
+  /* Soft, feathered fire glow behind BRANDON (a radial gradient, so it has no hard edges). */
+  .tg::before { content: ''; position: absolute; z-index: -1; inset: -.5em -.9em; pointer-events: none; opacity: 0; transition: opacity .9s var(--ease-out);
+    background: radial-gradient(46% 30% at 50% 50%, rgba(255, 106, 19, .26), rgba(255, 59, 31, .1) 55%, transparent 100%); }
+  .tg--stacked::before { background: radial-gradient(42% 26% at 34% 50%, rgba(255, 106, 19, .26), rgba(255, 59, 31, .1) 55%, transparent 100%); }
+  .tg.is-brandon::before { opacity: 1; }
   .tg.is-brandon .tg__sig { opacity: 1; visibility: visible; transform: none; transition-delay: .15s, .15s, 0s; }
-  .tg__name { transition: filter .8s var(--ease-out); }
   @keyframes fireShift { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
 </style>

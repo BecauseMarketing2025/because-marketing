@@ -10,14 +10,21 @@ import Testimonials from '../components/Testimonials.astro';
 import Comparison from '../components/Comparison.astro';
 import CaseMedia from '../components/CaseMedia.astro';
 import SiteWall from '../components/SiteWall.astro';
+import LogoWall from '../components/LogoWall.astro';
 import PostCard from '../components/PostCard.astro';
-import { SITE, STATS, SERVICES, CLIENT_NAMES, TOOLS } from '../data/site';
+import { SITE, STATS, SERVICES, TOOLS } from '../data/site';
 import { WORK } from '../data/work';
 import { u } from '../data/url';
 
 const svcImgs = import.meta.glob<{ default: ImageMetadata }>('../assets/services/*.jpg', { eager: true });
 const svcImg = (slug: string) => svcImgs[`../assets/services/${slug}.jpg`]?.default;
 const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const USPS = [
+  { icon: 'team', t: 'One senior team', d: 'Brand, website, ads and content under one roof. No handoffs, no junior hand-me-downs.' },
+  { icon: 'shield', t: 'Happiness Guarantee', d: 'Don’t love the first draft? Walk away and owe nothing more.' },
+  { icon: 'target', t: 'Every lead tracked', d: 'From click to client, you see exactly what your marketing produced.' },
+  { icon: 'dial', t: 'Sized to your budget', d: 'No mystery retainers. A plan built around what you can invest.' },
+];
 const process = [
   { n: '01', t: 'Consult', d: 'A free 15-minute call. We learn your goals, your budget and what “winning” looks like for you.', when: '15 minutes · free',
     more: ['Where your leads come from today and where they leak', 'Your numbers: average sale, margin, close rate', 'Honest answer on whether we’re the right fit'] },
@@ -63,15 +70,17 @@ const process = [
     <a class="hero__scroll" href="#proof" aria-label="Scroll to learn more"><span></span></a>
   </section>
 
-  <!-- ================= CLIENT MARQUEE ================= -->
-  <section class="marquee" aria-label="Clients we’ve worked with">
-    <div class="marquee__track">
-      {[0, 1].map((dup) => (
-        <ul aria-hidden={dup === 1 ? 'true' : undefined}>
-          {CLIENT_NAMES.map((n) => <li>{n}<span aria-hidden="true">✦</span></li>)}
-        </ul>
+  <!-- ================= WHY US (USPs) ================= -->
+  <section class="usp" aria-labelledby="usp-title">
+    <h2 class="sr-only" id="usp-title">Why businesses choose Because Marketing</h2>
+    <ul class="wrap usp__grid">
+      {USPS.map((x, i) => (
+        <li class="usp__item" data-reveal style={`--d:${i}`}>
+          <span class="usp__icon"><Icon name={x.icon} /></span>
+          <div><h3 class="usp__t">{x.t}</h3><p class="usp__d">{x.d}</p></div>
+        </li>
       ))}
-    </div>
+    </ul>
   </section>
 
   <!-- ================= STATEMENT ================= -->
@@ -240,6 +249,19 @@ const process = [
   <!-- ================= COMPARISON ================= -->
   <Comparison />
 
+  <!-- ================= CLIENT LOGOS ================= -->
+  <section class="section logos" aria-labelledby="logos-title">
+    <div class="wrap">
+      <div class="sec-head logos__head">
+        <div>
+          <p class="kicker" data-reveal>Trusted by</p>
+          <h2 class="h2" id="logos-title" data-reveal style="--d:1">Brands we’ve <span class="fire-text">set on fire.</span></h2>
+        </div>
+      </div>
+      <LogoWall />
+    </div>
+  </section>
+
   <!-- ================= TESTIMONIALS ================= -->
   <Testimonials />
 
@@ -351,13 +373,17 @@ const process = [
   }
 
   /* Marquee */
-  .marquee { border-block: 1px solid var(--line); overflow: hidden; padding: 22px 0; background: var(--bg-2); }
-  .marquee__track { display: flex; width: max-content; animation: marquee 60s linear infinite; }
-  .marquee:hover .marquee__track { animation-play-state: paused; }
-  .marquee ul { display: flex; list-style: none; margin: 0; padding: 0; }
-  .marquee li { display: flex; align-items: center; gap: 28px; padding-right: 28px; font: 800 clamp(18px, 2vw, 26px)/1 var(--display); font-stretch: 110%; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
-  .marquee li span { color: var(--fire-2); font-size: .7em; }
-  @keyframes marquee { to { transform: translateX(-50%); } }
+  .usp { border-block: 1px solid var(--line); background: var(--bg-2); padding-block: clamp(28px, 4vw, 44px); }
+  .usp__grid { list-style: none; padding: 0; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 3vw, 40px); }
+  .usp__item { display: flex; gap: 16px; align-items: flex-start; }
+  .usp__icon { flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; color: #140700; background: var(--fire); box-shadow: 0 10px 30px -12px rgba(255, 90, 20, .7); }
+  .usp__icon :global(svg) { width: 24px; height: 24px; }
+  .usp__t { font: 800 clamp(16px, 1.3vw, 19px)/1.15 var(--display); text-transform: uppercase; margin: 2px 0 6px; }
+  .usp__d { margin: 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.5; }
+  @media (max-width: 1000px) { .usp__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .usp__grid { grid-template-columns: 1fr; gap: 18px; } }
+  .logos { padding-block: clamp(80px, 10vw, 140px); }
+  .logos__head { margin-bottom: clamp(32px, 4vw, 56px); }
 
   /* Statement */
   .statement .wrap { display: grid; justify-items: center; text-align: center; }

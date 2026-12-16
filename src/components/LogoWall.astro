@@ -1,0 +1,49 @@
+---
+// Client logos, all white, in a 2 x 5 grid (2 x 3 on phones). Every couple of seconds one random slot
+// cross-fades to a logo that isn't on screen yet. Each logo is sized to the same visual area so wide
+// wordmarks and square badges read at a similar weight.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/logos/*.png', { eager: true });
+const NAMES: Record<string, string> = {
+  chrysler: 'Chrysler', lakeside: 'Lakeside Floors To Go', tpf: 'Texas Pro Fleet', rohmtek: 'RohmTek', xl: 'Xtreme Luxury Living',
+  cowboy: 'Cowboy Jack', sss: 'School Safety Solutions', bednet: 'Bedhead Network', lonestar: 'Lone Star Industrial Materials',
+  medicalbridges: 'Medical Bridges', spink: 'Spink & Co', kyw: 'Know Your Worth Counseling', rjclifton: 'R.J. Clifton Designs',
+  dpd: 'Dynamic Performance Development', belle: 'Belle Lundon', hackler: 'Hackler Knives',
+};
+const ORDER = ['chrysler', 'lakeside', 'tpf', 'rohmtek', 'xl', 'cowboy', 'sss', 'lonestar', 'medicalbridges', 'spink', 'bednet', 'kyw', 'rjclifton', 'dpd', 'belle', 'hackler'];
+const AREA = 5600; // px² at desktop size
+const logos = await Promise.all(ORDER.map(async (k) => {
+  const img = files[`../assets/logos/${k}.png`].default;
+  const ar = img.width / img.height;
+  let w = Math.sqrt(AREA * ar), h = Math.sqrt(AREA / ar);
+  if (w > 170) { w = 170; h = w / ar; }
+  if (h > 74) { h = 74; w = h * ar; }
+  const opt = await getImage({ src: img, width: Math.min(img.width, Math.round(w * 2)), format: 'webp' });
+  return { src: opt.src, alt: NAMES[k], w: Math.round(w), h: Math.round(h) };
+}));
+const first = logos.slice(0, 10);
+---
+<div class="lw" data-logo-wall data-logos={JSON.stringify(logos)}>
+  <ul class="lw__grid">
+    {first.map((l) => (
+      <li class="lw__slot">
+        <img src={l.src} alt={l.alt} width={l.w} height={l.h} style={`width:${l.w}px;height:${l.h}px`} loading="lazy" decoding="async" />
+      </li>
+    ))}
+  </ul>
+</div>
+<style>
+  .lw__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .lw__slot { position: relative; display: grid; place-items: center; height: clamp(120px, 12vw, 170px); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .lw__slot img { grid-area: 1 / 1; max-width: 78%; object-fit: contain; opacity: .82; transition: opacity .9s ease, transform .9s var(--ease-out), filter .9s; }
+  .lw__slot img.is-out { opacity: 0; transform: translateY(6px); filter: blur(4px); }
+  .lw__slot img.is-in { opacity: 0; transform: translateY(-6px); filter: blur(4px); }
+  .lw__slot:hover img { opacity: 1; }
+  @media (max-width: 700px) {
+    .lw__grid { grid-template-columns: repeat(3, 1fr); }
+    .lw__slot:nth-child(n + 7) { display: none; }
+    .lw__slot { height: 100px; }
+    .lw__slot img { max-width: 82%; max-height: 56px; }
+  }
+</style>
