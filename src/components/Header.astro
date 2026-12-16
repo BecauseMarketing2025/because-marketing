@@ -15,7 +15,16 @@ const path = Astro.url.pathname;
   <div class="hdr__bar wrap">
     <a href={u('/')} class="hdr__logo"><Logo /></a>
 
-    <nav class="hdr__nav" aria-label="Main">
+    <nav class="hdr__nav" aria-label="Main" data-goo-nav>
+      <!-- Liquid hover: three blobs merged by a goo filter; the script drives them with springs. -->
+      <svg class="hdr__goo-defs" aria-hidden="true" focusable="false" width="0" height="0">
+        <filter id="hdr-goo" x="-20%" y="-60%" width="140%" height="220%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b" />
+          <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="g" />
+          <feComposite in="SourceGraphic" in2="g" operator="atop" />
+        </filter>
+      </svg>
+      <span class="hdr__goo" aria-hidden="true" data-goo><i></i><i></i><i></i><i></i></span>
       <ul class="hdr__list">
         <li><button class="hdr__trigger" aria-expanded="false" aria-controls="mega-services" data-mega="services">Services<span class="chev" aria-hidden="true"></span></button></li>
         <li><button class="hdr__trigger" aria-expanded="false" aria-controls="mega-work" data-mega="work">Work<span class="chev" aria-hidden="true"></span></button></li>
@@ -158,7 +167,14 @@ const path = Astro.url.pathname;
   :global(.is-hidden-hdr) .hdr { transform: translateY(-100%); }
   .hdr__bar { position: relative; height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .hdr__logo { text-decoration: none; }
-  .hdr__list { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .hdr__list { position: relative; z-index: 1; display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .hdr__nav { position: relative; }
+  .hdr__goo-defs { position: absolute; width: 0; height: 0; }
+  .hdr__goo { position: absolute; inset: -14px -24px; pointer-events: none; filter: url(#hdr-goo); opacity: 0; transition: opacity .35s; }
+  .hdr__goo.is-on { opacity: .34; }
+  .hdr__goo i { position: absolute; left: 0; top: 50%; height: 42px; margin-top: -21px; border-radius: 999px; background: linear-gradient(100deg, #ff3b1f, #ff6a13 50%, #ffae2b); will-change: transform, width; }
+  .hdr__goo i + i { width: 30px; height: 30px; margin-top: -15px; } .hdr__goo i:nth-child(3) { width: 22px; height: 22px; margin-top: -11px; } .hdr__goo i:nth-child(4) { width: 14px; height: 14px; margin-top: -7px; }
+  :global(.has-goo) .hdr__trigger:hover, :global(.has-goo) .hdr__link:hover, :global(.has-goo) .hdr__trigger[aria-expanded='true'] { background: none; }
   .hdr__trigger, .hdr__link { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 999px; border: 0; background: none; font-weight: 600; font-size: 15px; color: var(--ink-2); text-decoration: none; transition: color .2s, background .2s; }
   .hdr__trigger:hover, .hdr__link:hover, .hdr__trigger[aria-expanded='true'] { color: var(--ink); background: rgba(255,255,255,.06); }
   .chev { width: 7px; height: 7px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--ease-out); }

@@ -201,7 +201,11 @@ function scrollWords() {
       const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
       const spans = b.querySelectorAll('.sw');
       const lit = Math.round(p * spans.length);
-      spans.forEach((sp, i) => sp.classList.toggle('on', i < lit));
+      spans.forEach((sp, i) => {
+        sp.classList.toggle('on', i < lit);
+        // The few words at the reading edge are "hot": bigger and lit in fire.
+        sp.classList.toggle('hot', i < lit && i >= lit - 3 && p < 1);
+      });
     });
     ticking = false;
   };
@@ -464,6 +468,77 @@ function logoWall() {
   }).observe(wall);
 }
 
+// Menu bar: a liquid bubble follows the pointer between items. A pill and three trailing droplets
+// run on springs with different stiffness; the SVG goo filter melts them into one stretchy blob.
+function navGoo() {
+  const nav = $('[data-goo-nav]');
+  const goo = $('[data-goo]');
+  if (!nav || !goo || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const blobs = $$('i', goo);
+  const items = $$('.hdr__trigger, .hdr__link', nav);
+  nav.classList.add('has-goo');
+  const pad = 24; // goo box is inset -24px horizontally
+  // per blob: position x, velocity, stiffness, damping
+  const st = blobs.map((_, i) => ({ x: 0, v: 0, w: 0, vw: 0, k: [0.16, 0.1, 0.075, 0.055][i], d: [0.72, 0.74, 0.76, 0.78][i] }));
+  let tx = 0, tw = 0, lean = 0, active: HTMLElement | null = null, raf = 0, shown = false;
+  const target = (el: HTMLElement) => {
+    const nr = nav.getBoundingClientRect(), r = el.getBoundingClientRect();
+    tx = r.left - nr.left + pad; tw = r.width;
+  };
+  const tick = () => {
+    let moving = false;
+    st.forEach((b, i) => {
+      const cx = tx + tw / 2 + lean * (1 - i * 0.25);
+      const goal = i === 0 ? tx + lean : cx;
+      if (reduced) { b.x = goal; b.w = tw; }
+      else {
+        b.v = (b.v + (goal - b.x) * b.k) * b.d; b.x += b.v;
+        if (i === 0) { b.vw = (b.vw + (tw - b.w) * 0.14) * 0.7; b.w += b.vw; }
+      }
+      if (Math.abs(b.v) > 0.05 || Math.abs(goal - b.x) > 0.3) moving = true;
+      const el = blobs[i];
+      if (i === 0) {
+        // Stretch along the direction of travel and squash a little vertically, like a drop in motion.
+        const s = Math.min(Math.abs(b.v) / 30, 0.35);
+        el.style.width = `${Math.max(b.w, 20) + Math.abs(b.v) * 1.4}px`;
+        el.style.transform = `translate3d(${b.x - (b.v < 0 ? Math.abs(b.v) * 1.4 : 0)}px,0,0) scaleY(${1 - s * 0.45})`;
+      } else {
+        const sz = el.offsetWidth;
+        const lag = Math.min(Math.abs(b.v) / 12, 1);
+        el.style.transform = `translate3d(${b.x - sz / 2}px,0,0) scale(${0.7 + lag * 0.5})`;
+      }
+    });
+    raf = moving ? requestAnimationFrame(tick) : 0;
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  items.forEach((el) => {
+    el.addEventListener('pointerenter', () => {
+      target(el); active = el;
+      if (!shown) { // appear in place, as a droplet swelling up
+        st.forEach((b) => { b.x = tx + tw / 2; b.v = 0; }); st[0].x = tx + tw / 2 - 10; st[0].w = 20;
+        goo.classList.add('is-on'); shown = true;
+      }
+      kick();
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (active !== el) return;
+      const r = el.getBoundingClientRect();
+      lean = ((e.clientX - r.left) / r.width - 0.5) * 14;
+      kick();
+    });
+  });
+  nav.addEventListener('pointerleave', () => {
+    lean = 0;
+    const open = items.find((t) => t.getAttribute('aria-expanded') === 'true');
+    if (open) { target(open); kick(); return; }
+    goo.classList.remove('is-on'); shown = false; active = null;
+  });
+  // When the mega menu closes and the pointer is gone, fade the bubble.
+  new MutationObserver(() => {
+    if (!nav.matches(':hover') && !items.some((t) => t.getAttribute('aria-expanded') === 'true')) { goo.classList.remove('is-on'); shown = false; }
+  }).observe(root, { attributes: true, attributeFilter: ['class'] });
+}
+
 intro();
 header();
 mega();
@@ -478,6 +553,7 @@ ranges();
 liteYT();
 magnetic();
 caseVideos();
+navGoo();
 logoWall();
 phoenix();
 if (!root.classList.contains('intro')) heroBrandonPeek();
