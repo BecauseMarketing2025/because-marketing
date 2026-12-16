@@ -11,6 +11,8 @@ import Comparison from '../components/Comparison.astro';
 import CaseMedia from '../components/CaseMedia.astro';
 import SiteWall from '../components/SiteWall.astro';
 import LogoWall from '../components/LogoWall.astro';
+import HeroReel from '../components/HeroReel.astro';
+import StoryScroll from '../components/StoryScroll.astro';
 import PostCard from '../components/PostCard.astro';
 import { SITE, STATS, SERVICES, TOOLS } from '../data/site';
 import { WORK } from '../data/work';
@@ -44,6 +46,7 @@ const process = [
 >
   <!-- ================= HERO ================= -->
   <section class="hero noise" aria-labelledby="hero-title" data-hero>
+    <HeroReel />
     <canvas class="hero__embers" data-embers aria-hidden="true"></canvas>
     <div class="hero__heat" aria-hidden="true"></div>
     <div class="wrap hero__inner">
@@ -91,20 +94,8 @@ const process = [
     </div>
   </section>
 
-  <!-- ================= STATS ================= -->
-  <section class="section--tight stats" aria-label="By the numbers">
-    <div class="wrap grid grid-4">
-      {STATS.map((s, i) => (
-        <div class="stat" data-reveal style={`--d:${i}`}>
-          <p class="stat__num">
-            {s.prefix && <span>{s.prefix}</span>}<span data-count={s.text ? undefined : s.value}>{s.text ?? s.value}</span>{s.suffix && <span>{s.suffix}</span>}
-          </p>
-          <p class="stat__label">{s.label}</p>
-          <p class="stat__note">{s.note}</p>
-        </div>
-      ))}
-    </div>
-  </section>
+  <!-- ================= STORY: spark to fire ================= -->
+  <StoryScroll />
 
   <!-- ================= SERVICES ================= -->
   <section class="section services" aria-labelledby="svc-title">

@@ -1,0 +1,242 @@
+---
+// "From spark to fire": a pinned scroll story in three scenes.
+//   1 Before: a grey, look-alike template brand.
+//   2 Spark:  a real brand (palette, type, logo) flies in and the new site burns up from the bottom.
+//   3 Fire:   the finished site glows (desktop plays its scroll-through) and the numbers count up.
+// Scroll position drives everything through CSS variables set by the script below. Reduced motion
+// gets a static version: no pinning, the finished site and the three steps as a plain list.
+import { Image } from 'astro:assets';
+import { WORK } from '../data/work';
+import { STATS } from '../data/site';
+import { u } from '../data/url';
+import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import logo from '../assets/logos/lakeside.png';
+
+const w = WORK.find((x) => x.slug === 'lakeside')!;
+const ver = (file: string) => {
+  const path = `${process.cwd()}/public/work/${file}`;
+  return existsSync(path) ? createHash('sha1').update(readFileSync(path)).digest('hex').slice(0, 8) : '0';
+};
+const scenes = [
+  { k: '01 · Before', t: 'Invisible.', d: 'A template site, a dated logo and a brand that looks like everyone else’s. Customers scroll right past it.' },
+  { k: '02 · The spark', t: 'We strike the match.', d: 'Strategy first, then a real brand: color, type, photos and words that all pull in one direction, built into a site that sells.' },
+  { k: '03 · The fire', t: 'Now they can’t look away.', d: 'A brand people remember and a site that ranks, converts and proves it in numbers.' },
+];
+const stats = STATS.filter((s) => !s.text);
+---
+<section class="story" aria-labelledby="story-title" data-story data-lit>
+  <div class="story__stage">
+    <div class="wrap story__grid">
+      <div class="story__copy">
+        <p class="kicker">From spark to fire</p>
+        <h2 class="sr-only" id="story-title">How we take a brand from invisible to on fire</h2>
+        <ol class="story__caps">
+          {scenes.map((s, i) => (
+            <li class="story__cap" data-cap={i + 1}>
+              <p class="story__k">{s.k}</p>
+              <p class="story__t">{s.t}</p>
+              <p class="story__d">{s.d}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="story__bar" aria-hidden="true"><i></i></div>
+      </div>
+
+      <div class="story__vis" aria-hidden="true">
+        <div class="sf">
+          <div class="sf__chrome"><i></i><i></i><i></i><span class="sf__url"><span class="sf__u1">yourbusiness.com</span><span class="sf__u2">lakesidefloorstogo.com</span></span></div>
+          <div class="sf__view">
+            <!-- Before: a generic grey template -->
+            <div class="sf__before">
+              <div class="tb__nav"><b>LOGO</b><span></span><span></span><span></span><span></span></div>
+              <div class="tb__hero">
+                <div><p class="tb__h">Welcome to Our Business</p><p class="tb__p">Quality service since forever. Call us today for all your needs.</p><span class="tb__btn">Learn More</span></div>
+                <div class="tb__img"><svg viewBox="0 0 100 70" preserveAspectRatio="none"><path d="M0 0L100 70M100 0L0 70" /></svg></div>
+              </div>
+              <div class="tb__cards"><span></span><span></span><span></span></div>
+            </div>
+            <!-- After: the real build -->
+            <div class="sf__after">
+              <Image src={w.image!} alt="" widths={[560, 900, 1200]} sizes="(max-width: 900px) 92vw, 640px" loading="lazy" decoding="async" />
+              <video class="sf__vid" data-story-video muted loop playsinline preload="none" tabindex="-1"
+                data-webm={`${u('/work/lakeside.webm')}?v=${ver('lakeside.webm')}`} data-mp4={`${u('/work/lakeside.mp4')}?v=${ver('lakeside.mp4')}`}></video>
+            </div>
+            <span class="sf__edge"></span>
+          </div>
+          <span class="sf__tag sf__tag--before">The usual template</span>
+          <span class="sf__tag sf__tag--after">Lakeside Floors To Go · our build</span>
+        </div>
+
+        <!-- Brand pieces that fly in during the spark -->
+        <div class="bp bp--pal"><i style={`background:${w.palette[0]}`}></i><i style={`background:${w.palette[1]}`}></i><i style={`background:${w.palette[2]}`}></i></div>
+        <div class="bp bp--type"><span>Aa</span><small>Display serif<br />+ clean sans</small></div>
+        <div class="bp bp--logo"><img src={logo.src} width={logo.width} height={logo.height} alt="" loading="lazy" decoding="async" /></div>
+        <span class="story__glow"></span>
+      </div>
+
+      <ul class="story__stats">
+        {stats.map((s) => (
+          <li><b>{s.prefix}<span data-story-count={s.value}>{s.value}</span>{s.suffix}</b><small>{s.label}</small></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .story { --p: 0; --r: 0; --k: 0; --f: 0; position: relative; height: 360vh; border-top: 1px solid var(--line); }
+  .story__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; padding-top: var(--header-h); }
+  .story__grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-areas: 'copy vis' 'stats vis'; column-gap: clamp(32px, 5vw, 80px); row-gap: 28px; align-items: center; }
+  .story__copy { grid-area: copy; align-self: end; }
+  .story__vis { grid-area: vis; position: relative; }
+  .story__stats { grid-area: stats; align-self: start; }
+
+  /* Captions crossfade per scene */
+  .story__caps { list-style: none; margin: 0; padding: 0; display: grid; }
+  .story__cap { grid-area: 1 / 1; opacity: 0; transform: translateY(18px); transition: opacity .5s, transform .6s var(--ease-out); }
+  [data-scene='1'] .story__cap[data-cap='1'], [data-scene='2'] .story__cap[data-cap='2'], [data-scene='3'] .story__cap[data-cap='3'] { opacity: 1; transform: none; }
+  .story__k { font: 700 13px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--fire-3); margin: 0 0 14px; }
+  .story__t { font: 900 clamp(38px, 4.6vw, 72px)/1.02 var(--display); letter-spacing: -.015em; margin: 0 0 16px; text-wrap: balance; }
+  [data-cap='1'] .story__t { color: #9a958f; }
+  [data-cap='3'] .story__t { background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
+  .story__d { color: var(--ink-2); font-size: clamp(16px, 1.2vw, 18px); line-height: 1.55; margin: 0; max-width: 42ch; }
+  .story__bar { margin-top: 28px; height: 3px; width: min(260px, 60%); border-radius: 3px; background: var(--line-2); overflow: hidden; }
+  .story__bar i { display: block; height: 100%; width: 100%; background: var(--fire); transform-origin: left; transform: scaleX(var(--p)); }
+
+  /* Browser frame */
+  .sf { position: relative; border-radius: 14px; background: #1a171c; border: 1px solid var(--line-2); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8), 0 0 calc(var(--f) * 90px) calc(var(--f) * 6px) rgba(255, 90, 20, calc(var(--f) * .45)); transform: perspective(1400px) rotateY(calc(-8deg + var(--p) * 8deg)) rotateX(calc(4deg - var(--p) * 4deg)); }
+  .sf__chrome { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-bottom: 1px solid var(--line); }
+  .sf__chrome > i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-2); }
+  .sf__url { position: relative; margin-left: 12px; flex: 1; max-width: 300px; height: 20px; border-radius: 6px; background: rgba(255, 255, 255, .06); font: 500 11px/20px var(--body, system-ui); color: #a8a097; padding-left: 10px; }
+  .sf__url span { position: absolute; left: 10px; transition: opacity .4s; }
+  .sf__u2 { opacity: 0; } [data-scene='3'] .sf__u1, [data-scene='2'] .sf__u1 { opacity: 0; } [data-scene='3'] .sf__u2, [data-scene='2'] .sf__u2 { opacity: 1; }
+  .sf__view { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 0 0 13px 13px; }
+  .sf__before, .sf__after { position: absolute; inset: 0; }
+
+  /* Before: the template look-alike */
+  .sf__before { background: #d9d7d4; color: #5f5b57; padding: 4% 5%; display: grid; grid-template-rows: auto 1fr auto; gap: 6%; font-family: Arial, sans-serif; }
+  .tb__nav { display: flex; align-items: center; gap: 4%; } .tb__nav b { font-size: clamp(10px, 1.1vw, 15px); letter-spacing: .1em; margin-right: auto; color: #57534e; }
+  .tb__nav span { width: 9%; height: 7px; border-radius: 4px; background: #bdbab6; }
+  .tb__hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 6%; align-items: center; }
+  .tb__h { font-size: clamp(14px, 2.1vw, 30px); font-weight: 700; color: #57534e; margin: 0 0 6%; line-height: 1.1; }
+  .tb__p { font-size: clamp(9px, .9vw, 13px); margin: 0 0 8%; line-height: 1.4; }
+  .tb__btn { display: inline-block; font-size: clamp(9px, .8vw, 12px); padding: 6px 12px; background: #6b6762; color: #f4f2ef; border-radius: 3px; }
+  .tb__img { aspect-ratio: 4 / 3; background: #c4c1bd; border: 1px solid #b2afab; }
+  .tb__img svg { width: 100%; height: 100%; display: block; } .tb__img path { stroke: #b2afab; stroke-width: .6; fill: none; vector-effect: non-scaling-stroke; }
+  .tb__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%; } .tb__cards span { height: clamp(28px, 5vw, 64px); background: #cbc8c4; border-radius: 4px; }
+
+  /* After: burns up from the bottom */
+  .sf__after { clip-path: inset(calc((1 - var(--r)) * 100%) 0 0 0); }
+  .sf__after :global(img), .sf__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .sf__vid { opacity: 0; transition: opacity .6s; } .sf__vid.is-on { opacity: 1; }
+  .sf__edge { position: absolute; left: -2%; right: -2%; height: 18px; top: calc((1 - var(--r)) * 100% - 9px); background: radial-gradient(50% 50% at 50% 50%, #ffe08a 0, #ffae2b 25%, rgba(255, 106, 19, .8) 50%, transparent 75%); filter: blur(3px); opacity: calc(min(var(--r) * 12, 1) * min((1 - var(--r)) * 12, 1)); mix-blend-mode: screen; }
+  .sf__tag { position: absolute; left: 16px; bottom: -14px; font: 700 11px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; padding: 8px 12px; border-radius: 99px; transition: opacity .4s; }
+  .sf__tag--before { background: #3a3734; color: #bdb8b1; }
+  .sf__tag--after { background: var(--fire); color: #140700; opacity: 0; }
+  [data-scene='3'] .sf__tag--before { opacity: 0; } [data-scene='3'] .sf__tag--after { opacity: 1; }
+
+  /* Brand pieces: fly in with --k (0 -> 1 during the spark), drift away as the fire takes over */
+  .bp { position: absolute; z-index: 2; border-radius: 12px; background: #17141a; border: 1px solid var(--line-2); box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .9); opacity: calc(var(--k) * (1 - var(--f) * .85)); }
+  .bp--pal { display: flex; gap: 6px; padding: 10px; top: 8%; left: -7%; transform: translate(calc((1 - var(--k)) * -120px), calc((1 - var(--k)) * -40px)) rotate(calc(-6deg + var(--k) * 2deg)); }
+  .bp--pal i { width: 34px; height: 34px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .15); }
+  .bp--type { display: flex; align-items: center; gap: 12px; padding: 10px 14px; right: -5%; top: 30%; transform: translate(calc((1 - var(--k)) * 140px), 0) rotate(calc(5deg - var(--k) * 2deg)); }
+  .bp--type span { font: italic 500 34px/1 Georgia, 'Times New Roman', serif; color: #f6f1ea; } .bp--type small { font-size: 11px; color: var(--muted); line-height: 1.3; }
+  .bp--logo { padding: 14px 18px; left: 6%; bottom: -8%; transform: translate(calc((1 - var(--k)) * -60px), calc((1 - var(--k)) * 120px)) rotate(calc(-3deg + var(--k) * 3deg)); }
+  .bp--logo img { width: 150px; height: auto; display: block; }
+  .story__glow { position: absolute; inset: -20% -15%; z-index: -1; pointer-events: none; background: radial-gradient(50% 50% at 50% 60%, rgba(255, 80, 20, .35), transparent 70%); opacity: var(--f); }
+
+  /* Numbers */
+  .story__stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: clamp(18px, 3vw, 40px); opacity: var(--f); transform: translateY(calc((1 - var(--f)) * 16px)); }
+  .story:not([data-lit]) .story__stats { visibility: hidden; }
+  .story__stats b { display: block; font: 900 clamp(28px, 2.8vw, 44px)/1.1 var(--display); background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .story__stats small { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; max-width: 16ch; }
+
+  @media (max-width: 900px) {
+    .story { height: 320vh; }
+    .story__stage { align-items: flex-start; padding-top: calc(var(--header-h) + 12px); }
+    .story__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'vis' 'stats'; row-gap: 22px; }
+    .story__copy { min-height: 0; }
+    .story__t { font-size: clamp(30px, 8.4vw, 44px); margin-bottom: 10px; }
+    .story__d { font-size: 15px; }
+    .story__k { margin-bottom: 10px; }
+    .story__bar { margin-top: 16px; }
+    .sf { transform: none; }
+    .bp--pal { left: -2%; top: -6%; } .bp--pal i { width: 24px; height: 24px; }
+    .bp--type { right: -2%; top: 34%; padding: 8px 10px; } .bp--type span { font-size: 24px; } .bp--type small { display: none; }
+    .bp--logo { left: 4%; bottom: -10%; padding: 10px 12px; } .bp--logo img { width: 104px; }
+    .story__stats { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .story__stats b { font-size: clamp(22px, 6.4vw, 32px); }
+    .story__stats small { font-size: 12px; }
+  }
+  @media (max-height: 700px) and (max-width: 900px) { .story__d { display: none; } }
+
+  /* Reduced motion: no pinning, show the finished site and all three steps */
+  @media (prefers-reduced-motion: reduce) {
+    .story { height: auto; --p: 1; --r: 1; --k: 0; --f: 1; padding-block: clamp(72px, 9vw, 120px); }
+    .story__stage { position: static; height: auto; padding-top: 0; }
+    .story__caps { gap: 28px; } .story__cap { grid-area: auto; opacity: 1; transform: none; }
+    .story__bar, .bp, .sf__tag--before, .sf__edge { display: none; }
+    .sf__tag--after, .sf__u2 { opacity: 1; } .sf__u1 { opacity: 0; }
+  }
+</style>
+
+<script>
+  const s = document.querySelector<HTMLElement>('[data-story]');
+  if (s && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const clamp = (x: number) => Math.max(0, Math.min(1, x));
+    const ramp = (x: number, a: number, b: number) => clamp((x - a) / (b - a));
+    const vid = s.querySelector<HTMLVideoElement>('[data-story-video]');
+    const canVid = matchMedia('(min-width: 901px) and (pointer: fine)').matches && !(navigator as any).connection?.saveData;
+    const counts = Array.from(s.querySelectorAll<HTMLElement>('[data-story-count]'));
+    let scene = 0, counted = false, raf = 0, visible = false;
+    counts.forEach((c) => (c.textContent = '0'));
+
+    const countUp = () => {
+      counted = true;
+      const t0 = performance.now();
+      const step = (t: number) => {
+        const e = 1 - Math.pow(1 - Math.min(1, (t - t0) / 1400), 4);
+        counts.forEach((c) => (c.textContent = Math.round(Number(c.dataset.storyCount) * e).toLocaleString()));
+        if (e < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const playVid = (on: boolean) => {
+      if (!vid || !canVid) return;
+      if (on) {
+        if (!vid.src) {
+          vid.src = (vid.canPlayType('video/webm; codecs="vp9"') ? vid.dataset.webm : vid.dataset.mp4) || '';
+          vid.addEventListener('playing', () => vid.classList.add('is-on'), { once: true });
+        }
+        vid.play().catch(() => {});
+      } else vid.pause();
+    };
+
+    const update = () => {
+      raf = 0;
+      const r = s.getBoundingClientRect();
+      const p = clamp(-r.top / (r.height - innerHeight));
+      const st = s.style;
+      st.setProperty('--p', p.toFixed(4));
+      st.setProperty('--k', ramp(p, 0.26, 0.44).toFixed(4));
+      st.setProperty('--r', ramp(p, 0.36, 0.64).toFixed(4));
+      st.setProperty('--f', ramp(p, 0.62, 0.74).toFixed(4));
+      s.toggleAttribute('data-lit', p > 0.62);
+      const n = p < 0.3 ? 1 : p < 0.66 ? 2 : 3;
+      if (n !== scene) {
+        scene = n;
+        s.dataset.scene = String(n);
+        if (n === 3 && !counted) countUp();
+      }
+      playVid(n === 3 && visible);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) addEventListener('scroll', onScroll, { passive: true }); else removeEventListener('scroll', onScroll);
+      update();
+    }).observe(s);
+    update();
+  } else if (s) { s.dataset.scene = '3'; s.setAttribute('data-lit', ''); }
+</script>
