@@ -223,6 +223,39 @@ export const WORK: CaseStudy[] = [
     services: ['Website design', 'Brand messaging', 'Wix Studio'],
   },
   {
+    slug: 'truly-guided-plumbing',
+    categories: ['Website Design'],
+    image: shot('truly-guided-plumbing'),
+    mobileImage: shot('truly-guided-plumbing-mobile'),
+    video: true,
+    client: 'Truly Guided Plumbing',
+    title: 'Truly Guided Plumbing Website Case Study',
+    description:
+      'A website for Truly Guided Plumbing, a family-owned, owner-operated plumbing company serving homeowners, businesses and property managers across Greater Houston: emergency help up front, every service explained and an easy path to book.',
+    industry: 'Residential & commercial plumbing',
+    location: 'Greater Houston, TX',
+    year: '2026',
+    url: 'https://www.trulyguidedplumbing.com/',
+    urlLabel: 'TrulyGuidedPlumbing.com',
+    palette: ['#1f4e5f', '#5fb7c4', '#f2f8f9'],
+    mark: 'TG',
+    headline: 'Plumbing, guided right.',
+    summary:
+      'Branden and Alex run a family-owned plumbing company built on honest guidance and owner-operated accountability. Their site had to feel as trustworthy as they are, and get a homeowner with a leak to the phone fast.',
+    challenge:
+      'Plumbing is a crowded, price-driven search, and most competitor sites look the same. Truly Guided needed to stand out as the family you can trust, explain why they inspect before quoting, and serve both homeowners and commercial property managers without one audience drowning out the other.',
+    approach: [
+      'A rotating hero with the real family and van, with separate paths for homeowners and commercial customers.',
+      'Emergency phone number and license in a bar on every page, plus Call Now and Book Online always in reach.',
+      'A room-by-room services explorer (bathroom, kitchen, exterior, laundry, utility, drainage) so people find their exact problem.',
+      'A simple four-step process and plain-talk FAQ that explain inspect-before-pricing up front.',
+      'An interactive Greater Houston service-area map and city list built for local search.',
+    ],
+    features: ['Emergency call bar', 'Room-by-room services explorer', 'Homeowner & commercial paths', 'Interactive service-area map', 'Online booking & request form'],
+    services: ['Website design', 'Copywriting', 'Local SEO', 'Booking & lead capture'],
+    isNew: true,
+  },
+  {
     slug: 'know-your-worth-counseling',
     categories: ['SEO'],
     image: shot('know-your-worth-counseling'),
@@ -251,7 +284,6 @@ export const WORK: CaseStudy[] = [
     ],
     features: ['Keyword strategy', 'On-page optimization', 'Google Business Profile', 'Local citations', 'Monthly ranking reports'],
     services: ['SEO', 'Local SEO', 'Content strategy', 'Reporting'],
-    isNew: true,
   },
   {
     slug: 'bednet',

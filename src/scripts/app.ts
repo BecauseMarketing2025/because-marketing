@@ -45,13 +45,17 @@ function taglineHover() {
 
 /* ---------- Header: solid on scroll, hide on scroll down ---------- */
 function header() {
+  const pinZone = $('.usp-pin');
   let last = scrollY;
   let ticking = false;
   const update = () => {
     const y = scrollY;
     root.classList.toggle('is-scrolled', y > 10);
     const open = root.classList.contains('mega-open') || root.classList.contains('menu-open');
-    root.classList.toggle('is-hidden-hdr', !open && y > 400 && y > last + 4);
+    // While the sticky USP strip is pinned, keep the header still so it doesn't pop in and out above it.
+    const pin = pinZone?.getBoundingClientRect();
+    const pinned = !!pin && pin.top < innerHeight && pin.bottom > 0 && matchMedia('(min-width: 1001px)').matches;
+    root.classList.toggle('is-hidden-hdr', !open && !pinned && y > 400 && y > last + 4);
     if (y < last - 4) root.classList.remove('is-hidden-hdr');
     last = y;
     ticking = false;
