@@ -104,7 +104,7 @@ export const WORK: CaseStudy[] = [
     image: shot('texas-pro-fleet'),
     mobileImage: shot('texas-pro-fleet-mobile'),
     video: true,
-    client: 'Texas Pro Fleet (Luke Prentiss)',
+    client: 'Texas Pro Fleet',
     title: 'Texas Pro Fleet Website Case Study',
     description:
       'Texas Pro Fleet, led by Luke Prentiss, got a scroll-story website, an industries library, a fleet report builder and a customer portal, built on Wix Studio with custom Velo code.',

@@ -140,9 +140,15 @@ const process = [
           <p class="kicker">Case studies</p>
           <h2 class="h2" id="work-title">Work that’s <span class="fire-text">on fire.</span></h2>
         </div>
-        <a class="link-arrow" href={u('/portfolio')}>All case studies <Icon name="arrow" /></a>
+        <div class="work__ctrl">
+          <a class="link-arrow" href={u('/portfolio')}>All case studies <Icon name="arrow" /></a>
+          <div class="work__arrows" data-hscroll-arrows hidden>
+            <button type="button" class="work__arrow work__arrow--prev" data-dir="-1" aria-label="Previous case study"><Icon name="arrow" /></button>
+            <button type="button" class="work__arrow" data-dir="1" aria-label="Next case study"><Icon name="arrow" /></button>
+          </div>
+        </div>
       </div>
-      <div class="work__rail">
+      <div class="work__rail" data-hscroll-rail>
         <ul class="work__track" data-hscroll-track>
           {WORK.map((w, i) => (
             <li class="wc">
@@ -433,6 +439,15 @@ const process = [
   .work__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 36px; }
   .work__head .h2 { margin: 0; }
   .work__rail { overflow: hidden; }
+  .work__ctrl { display: flex; align-items: center; gap: 24px; }
+  .work__arrows { display: flex; gap: 10px; }
+  .work__arrows[hidden] { display: none; }
+  .work__arrow { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; transition: all .3s var(--ease-out); }
+  .work__arrow :global(svg) { width: 20px; height: 20px; }
+  .work__arrow--prev :global(svg) { transform: rotate(180deg); }
+  .work__arrow:hover:not(:disabled) { background: var(--fire); color: #140700; border-color: transparent; }
+  .work__arrow:disabled { opacity: .3; cursor: default; }
+  @media (max-width: 560px) { .work__ctrl .link-arrow { display: none; } .work__head { align-items: center; } }
   .work__track { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0 var(--gutter) 0 max(var(--gutter), calc((100vw - 1240px) / 2)); will-change: transform; }
   .wc { flex: 0 0 min(560px, 82vw); }
   .wc__link { display: block; text-decoration: none; }

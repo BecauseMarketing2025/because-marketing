@@ -233,6 +233,36 @@ function hscroll() {
     sec.style.setProperty('--hp', String(p));
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  // Prev / next arrows. Pinned (desktop): the rail moves 1px per 1px of page scroll, so step the page.
+  // Unpinned (tablet / phone): the rail scrolls itself.
+  const rail = $('[data-hscroll-rail]', sec)!;
+  const arrows = $('[data-hscroll-arrows]', sec);
+  if (arrows) {
+    arrows.hidden = false;
+    const [prev, next] = $$<HTMLButtonElement>('button', arrows);
+    const step = () => { const c = track.children[0] as HTMLElement; return c ? c.offsetWidth + 28 : innerWidth * 0.8; };
+    const state = () => {
+      if (mq.matches) {
+        const dist = Number(sec.dataset.dist || 0), top = -sec.getBoundingClientRect().top;
+        prev.disabled = top <= 2; next.disabled = top >= dist - 2;
+      } else {
+        prev.disabled = rail.scrollLeft <= 2; next.disabled = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 2;
+      }
+    };
+    arrows.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button'); if (!b) return;
+      const d = Number(b.dataset.dir) * step();
+      if (mq.matches) {
+        const start = sec.getBoundingClientRect().top + scrollY, dist = Number(sec.dataset.dist || 0);
+        const target = Math.min(start + dist, Math.max(start, scrollY + d));
+        scrollTo({ top: target, behavior: 'smooth' });
+      } else rail.scrollBy({ left: d, behavior: 'smooth' });
+    });
+    addEventListener('scroll', state, { passive: true });
+    rail.addEventListener('scroll', state, { passive: true });
+    addEventListener('resize', state);
+    state();
+  }
   addEventListener('resize', size);
   mq.addEventListener('change', size);
   window.addEventListener('load', size);

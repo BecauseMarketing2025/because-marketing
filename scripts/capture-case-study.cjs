@@ -1,6 +1,6 @@
 // Capture a case study: desktop + mobile screenshots after the hero settles, and 300 frames of a 10 s scroll (N=300).
 // Usage: node scripts/capture-case-study.cjs <slug> <url>   (needs Playwright + Chromium; output in /tmp/cap/out/<slug>)
-// Optional: DIST=<px> sets the scroll distance (default 3200; RohmTek uses 1500), N=<frames> the length.
+// Optional: DIST=<px> sets the scroll distance (default 3200; RohmTek uses 1500, Texas Pro Fleet 1600), N=<frames> the length.
 // Encode: ffmpeg -framerate 30 -i frames/f%03d.jpg -vf scale=960:600 -c:v libvpx-vp9 -b:v 0 -crf 42 -an public/work/<slug>.webm
 //         ffmpeg -framerate 30 -i frames/f%03d.jpg -vf scale=960:600 -c:v libx264 -crf 31 -preset slow -pix_fmt yuv420p -movflags +faststart -an public/work/<slug>.mp4
 const { chromium } = require('playwright');
