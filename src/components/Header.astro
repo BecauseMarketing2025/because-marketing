@@ -16,15 +16,14 @@ const path = Astro.url.pathname;
     <a href={u('/')} class="hdr__logo"><Logo /></a>
 
     <nav class="hdr__nav" aria-label="Main" data-goo-nav>
-      <!-- Liquid hover: three blobs merged by a goo filter; the script drives them with springs. -->
-      <svg class="hdr__goo-defs" aria-hidden="true" focusable="false" width="0" height="0">
-        <filter id="hdr-goo" x="-20%" y="-60%" width="140%" height="220%">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b" />
-          <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="g" />
-          <feComposite in="SourceGraphic" in2="g" operator="atop" />
-        </filter>
+      <!-- Liquid tab: the hovered or open item grows a tab that melts down into the dropdown panel. -->
+      <svg class="hdr__tab" aria-hidden="true" focusable="false" data-tab>
+        <defs>
+          <linearGradient id="hdr-tab-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1612" /><stop offset=".85" stop-color="#0e0c10" /></linearGradient>
+          <linearGradient id="hdr-tab-edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff3b1f" stop-opacity="0" /><stop offset=".2" stop-color="#ff3b1f" /><stop offset=".5" stop-color="#ff6a13" /><stop offset=".8" stop-color="#ffae2b" /><stop offset="1" stop-color="#ffae2b" stop-opacity="0" /></linearGradient>
+        </defs>
+        <path class="hdr__tab-fill" d="" /><path class="hdr__tab-edge" d="" />
       </svg>
-      <span class="hdr__goo" aria-hidden="true" data-goo><i></i><i></i><i></i><i></i></span>
       <ul class="hdr__list">
         <li><button class="hdr__trigger" aria-expanded="false" aria-controls="mega-services" data-mega="services">Services<span class="chev" aria-hidden="true"></span></button></li>
         <li><button class="hdr__trigger" aria-expanded="false" aria-controls="mega-work" data-mega="work">Work<span class="chev" aria-hidden="true"></span></button></li>
@@ -169,12 +168,15 @@ const path = Astro.url.pathname;
   .hdr__logo { text-decoration: none; }
   .hdr__list { position: relative; z-index: 1; display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
   .hdr__nav { position: relative; }
-  .hdr__goo-defs { position: absolute; width: 0; height: 0; }
-  .hdr__goo { position: absolute; inset: -14px -24px; pointer-events: none; filter: url(#hdr-goo); opacity: 0; transition: opacity .35s; }
-  .hdr__goo.is-on { opacity: .34; }
-  .hdr__goo i { position: absolute; left: 0; top: 50%; height: 42px; margin-top: -21px; border-radius: 999px; background: linear-gradient(100deg, #ff3b1f, #ff6a13 50%, #ffae2b); will-change: transform, width; }
-  .hdr__goo i + i { width: 30px; height: 30px; margin-top: -15px; } .hdr__goo i:nth-child(3) { width: 22px; height: 22px; margin-top: -11px; } .hdr__goo i:nth-child(4) { width: 14px; height: 14px; margin-top: -7px; }
-  :global(.has-goo) .hdr__trigger:hover, :global(.has-goo) .hdr__link:hover, :global(.has-goo) .hdr__trigger[aria-expanded='true'] { background: none; }
+  /* The tab spans from just above the item to the header's bottom edge, 40px wider each side for the flares. */
+  .hdr__tab { position: absolute; left: -40px; top: -5px; width: calc(100% + 80px); height: calc(var(--header-h) - 9px); overflow: visible; pointer-events: none; transform-origin: 50% 100%; transform: scaleY(0); opacity: 0; transition: transform .5s cubic-bezier(.3, 1.5, .5, 1), opacity .25s; }
+  .hdr__tab.is-on { transform: none; opacity: 1; }
+  .hdr__tab-fill { fill: url(#hdr-tab-fill); }
+  .hdr__tab-edge { fill: none; stroke: url(#hdr-tab-edge); stroke-width: 1.5; stroke-linecap: round; }
+  .hdr__tab.is-solo .hdr__tab-fill { fill: #1c1412; }
+  /* While a dropdown is open, the header's bottom rule gives way so the tab flows straight into it. */
+  :global(.mega-open) .hdr::before { border-bottom-color: transparent; background: rgba(14, 12, 16, .96); }
+  :global(.has-tab) .hdr__trigger:hover, :global(.has-tab) .hdr__link:hover, :global(.has-tab) .hdr__trigger[aria-expanded='true'] { background: none; }
   .hdr__trigger, .hdr__link { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 999px; border: 0; background: none; font-weight: 600; font-size: 15px; color: var(--ink-2); text-decoration: none; transition: color .2s, background .2s; }
   .hdr__trigger:hover, .hdr__link:hover, .hdr__trigger[aria-expanded='true'] { color: var(--ink); background: rgba(255,255,255,.06); }
   .chev { width: 7px; height: 7px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--ease-out); }

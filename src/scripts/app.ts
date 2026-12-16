@@ -468,75 +468,73 @@ function logoWall() {
   }).observe(wall);
 }
 
-// Menu bar: a liquid bubble follows the pointer between items. A pill and three trailing droplets
-// run on springs with different stiffness; the SVG goo filter melts them into one stretchy blob.
-function navGoo() {
+// Menu bar: the hovered or open item grows a liquid "tab" that flows down into the dropdown panel,
+// with flared, melting curves where it meets it. The tab slides between items on a spring and
+// stretches, leans and widens its flares while it moves, then settles like a liquid.
+function navTab() {
   const nav = $('[data-goo-nav]');
-  const goo = $('[data-goo]');
-  if (!nav || !goo || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const blobs = $$('i', goo);
+  const svg = $<SVGSVGElement>('[data-tab]');
+  if (!nav || !svg || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const path = svg.querySelector<SVGPathElement>('.hdr__tab-fill')!;
+  const edge = svg.querySelector<SVGPathElement>('.hdr__tab-edge')!;
   const items = $$('.hdr__trigger, .hdr__link', nav);
-  nav.classList.add('has-goo');
-  const pad = 24; // goo box is inset -24px horizontally
-  // per blob: position x, velocity, stiffness, damping
-  const st = blobs.map((_, i) => ({ x: 0, v: 0, w: 0, vw: 0, k: [0.16, 0.1, 0.075, 0.055][i], d: [0.72, 0.74, 0.76, 0.78][i] }));
-  let tx = 0, tw = 0, lean = 0, active: HTMLElement | null = null, raf = 0, shown = false;
+  nav.classList.add('has-tab');
+  const OFF = 40; // the svg starts 40px left of the nav
+  let x = 0, v = 0, w = 0, vw = 0, tx = 0, tw = 0, raf = 0, shown = false, wob = 0, wobV = 0;
   const target = (el: HTMLElement) => {
-    const nr = nav.getBoundingClientRect(), r = el.getBoundingClientRect();
-    tx = r.left - nr.left + pad; tw = r.width;
+    const n = nav.getBoundingClientRect(), r = el.getBoundingClientRect();
+    tx = r.left - n.left + OFF - 4; tw = r.width + 8;
+  };
+  const draw = () => {
+    const H = svg.clientHeight;
+    const R = 16 + Math.min(Math.abs(v) * 0.6, 12);        // flare radius grows with speed
+    const rr = 18;                                          // top corner radius
+    const lean = Math.max(-7, Math.min(7, v * 0.5));      // the top trails behind the base
+    const L = x, Rt = x + w, tl = L - lean, tr = Rt - lean;
+    const d = [
+      'M', L - R, H,
+      'C', L - R * 0.35, H, L, H - R * 0.35, L, H - R,
+      'L', tl, rr,
+      'Q', tl, 0, tl + rr, 0,
+      'C', tl + w * 0.33, -wob, tr - w * 0.33, -wob, tr - rr, 0,
+      'Q', tr, 0, tr, rr,
+      'L', Rt, H - R,
+      'C', Rt, H - R * 0.35, Rt + R * 0.35, H, Rt + R, H,
+    ].map((n) => (typeof n === 'number' ? n.toFixed(1) : n)).join(' ');
+    path.setAttribute('d', d + ' Z');
+    edge.setAttribute('d', d); // the fire outline follows the tab's top contour only
   };
   const tick = () => {
-    let moving = false;
-    st.forEach((b, i) => {
-      const cx = tx + tw / 2 + lean * (1 - i * 0.25);
-      const goal = i === 0 ? tx + lean : cx;
-      if (reduced) { b.x = goal; b.w = tw; }
-      else {
-        b.v = (b.v + (goal - b.x) * b.k) * b.d; b.x += b.v;
-        if (i === 0) { b.vw = (b.vw + (tw - b.w) * 0.14) * 0.7; b.w += b.vw; }
-      }
-      if (Math.abs(b.v) > 0.05 || Math.abs(goal - b.x) > 0.3) moving = true;
-      const el = blobs[i];
-      if (i === 0) {
-        // Stretch along the direction of travel and squash a little vertically, like a drop in motion.
-        const s = Math.min(Math.abs(b.v) / 30, 0.35);
-        el.style.width = `${Math.max(b.w, 20) + Math.abs(b.v) * 1.4}px`;
-        el.style.transform = `translate3d(${b.x - (b.v < 0 ? Math.abs(b.v) * 1.4 : 0)}px,0,0) scaleY(${1 - s * 0.45})`;
-      } else {
-        const sz = el.offsetWidth;
-        const lag = Math.min(Math.abs(b.v) / 12, 1);
-        el.style.transform = `translate3d(${b.x - sz / 2}px,0,0) scale(${0.7 + lag * 0.5})`;
-      }
-    });
+    if (reduced) { x = tx; w = tw; v = 0; wob = 0; }
+    else {
+      v = (v + (tx - x) * 0.14) * 0.74; x += v;
+      vw = (vw + (tw - w) * 0.16) * 0.72; w += vw;
+      // The top edge swells while moving and jiggles back when it stops.
+      wobV = (wobV + (Math.min(Math.abs(v) * 0.35, 5) - wob) * 0.2) * 0.8; wob += wobV;
+    }
+    draw();
+    const moving = Math.abs(v) > 0.03 || Math.abs(tx - x) > 0.2 || Math.abs(vw) > 0.03 || Math.abs(wob) > 0.05;
     raf = moving ? requestAnimationFrame(tick) : 0;
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  const showAt = (el: HTMLElement) => {
+    target(el);
+    svg.classList.toggle('is-solo', !el.hasAttribute('data-mega'));
+    if (!shown) { x = tx; w = tw; v = 0; wob = 0; shown = true; draw(); svg.classList.add('is-on'); }
+    kick();
+  };
+  const hide = () => { shown = false; svg.classList.remove('is-on'); };
+  const expanded = () => items.find((t) => t.getAttribute('aria-expanded') === 'true');
   items.forEach((el) => {
-    el.addEventListener('pointerenter', () => {
-      target(el); active = el;
-      if (!shown) { // appear in place, as a droplet swelling up
-        st.forEach((b) => { b.x = tx + tw / 2; b.v = 0; }); st[0].x = tx + tw / 2 - 10; st[0].w = 20;
-        goo.classList.add('is-on'); shown = true;
-      }
-      kick();
-    });
-    el.addEventListener('pointermove', (e) => {
-      if (active !== el) return;
-      const r = el.getBoundingClientRect();
-      lean = ((e.clientX - r.left) / r.width - 0.5) * 14;
-      kick();
-    });
+    el.addEventListener('pointerenter', () => showAt(el));
+    el.addEventListener('focus', () => showAt(el));
   });
-  nav.addEventListener('pointerleave', () => {
-    lean = 0;
-    const open = items.find((t) => t.getAttribute('aria-expanded') === 'true');
-    if (open) { target(open); kick(); return; }
-    goo.classList.remove('is-on'); shown = false; active = null;
-  });
-  // When the mega menu closes and the pointer is gone, fade the bubble.
+  nav.addEventListener('pointerleave', () => { const o = expanded(); if (o) showAt(o); else hide(); });
+  // Follow the mega menu: stay on the open item, and leave when it closes.
   new MutationObserver(() => {
-    if (!nav.matches(':hover') && !items.some((t) => t.getAttribute('aria-expanded') === 'true')) { goo.classList.remove('is-on'); shown = false; }
-  }).observe(root, { attributes: true, attributeFilter: ['class'] });
+    const o = expanded();
+    if (o) showAt(o); else if (!nav.matches(':hover')) hide();
+  }).observe(nav, { attributes: true, subtree: true, attributeFilter: ['aria-expanded'] });
 }
 
 intro();
@@ -553,7 +551,7 @@ ranges();
 liteYT();
 magnetic();
 caseVideos();
-navGoo();
+navTab();
 logoWall();
 phoenix();
 if (!root.classList.contains('intro')) heroBrandonPeek();
