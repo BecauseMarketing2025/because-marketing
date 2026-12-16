@@ -28,18 +28,27 @@ const process = [
   intro
 >
   <!-- ================= HERO ================= -->
-  <section class="hero noise" aria-labelledby="hero-title">
+  <section class="hero noise" aria-labelledby="hero-title" data-hero>
     <canvas class="hero__embers" data-embers aria-hidden="true"></canvas>
     <div class="hero__heat" aria-hidden="true"></div>
     <div class="wrap hero__inner">
-      <p class="kicker hero__kicker">Houston marketing agency · Wix Legend Partner</p>
-      <h1 id="hero-title" class="sr-only">Because Marketing: Your Brand On Fire. Websites, branding and lead generation for growing businesses.</h1>
-      <Tagline as="p" class="hero__tg" hover />
-      <div class="hero__foot">
-        <p class="lead hero__lead">Websites, brands and lead engines for businesses that refuse to blend in. Senior-level marketing, sized to your budget, with a guarantee nobody else will put in writing.</p>
-        <div class="btn-row">
-          <a class="btn btn--fire" href={u('/project-submit-form')} data-magnetic>Start a project <Icon name="arrow" /></a>
-          <a class="btn btn--ghost" href={u('/portfolio')}>See the work</a>
+      <div class="hero__phoenix" data-phoenix aria-hidden="true">
+        <span class="hero__glow"></span>
+        <div class="hero__tilt">
+          <img class="hero__bird" src={u('/brand/phoenix-hero.webp')} width="741" height="1100" alt="" decoding="async" fetchpriority="high" />
+          <span class="hero__shine" style={`--m:url(${u('/brand/phoenix-hero.webp')})`}><i></i></span>
+        </div>
+      </div>
+      <div class="hero__copy">
+        <p class="kicker hero__kicker">Houston marketing agency · Wix Legend Partner</p>
+        <h1 id="hero-title" class="sr-only">Because Marketing: Your Brand On Fire. Websites, branding and lead generation for growing businesses.</h1>
+        <Tagline as="p" class="hero__tg" hover />
+        <div class="hero__foot">
+          <p class="lead hero__lead">Websites, brands and lead engines for businesses that refuse to blend in. Senior-level marketing, sized to your budget, with a guarantee nobody else will put in writing.</p>
+          <div class="btn-row">
+            <a class="btn btn--fire" href={u('/project-submit-form')} data-magnetic>Start a project <Icon name="arrow" /></a>
+            <a class="btn btn--ghost" href={u('/portfolio')}>See the work</a>
+          </div>
         </div>
       </div>
       <p class="hero__hint" aria-hidden="true">Psst… hover the headline.</p>
@@ -270,20 +279,51 @@ const process = [
 
 <style>
   /* Hero */
-  .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding: calc(var(--header-h) + 40px) 0 clamp(64px, 9vh, 110px); overflow: hidden; isolation: isolate; }
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--header-h) + 24px) 0 clamp(64px, 9vh, 110px); overflow: hidden; isolation: isolate; }
   .hero__embers { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-  .hero__heat { position: absolute; inset: auto -20% -40% -20%; height: 90%; z-index: -2; background: radial-gradient(50% 60% at 60% 100%, rgba(255, 70, 20, .38), transparent 70%), radial-gradient(30% 40% at 20% 100%, rgba(255, 170, 40, .18), transparent 70%); animation: heat 8s ease-in-out infinite alternate; will-change: transform; }
+  .hero__heat { position: absolute; inset: auto -20% -40% -20%; height: 90%; z-index: -2; background: radial-gradient(45% 60% at 72% 100%, rgba(255, 70, 20, .42), transparent 70%), radial-gradient(30% 40% at 20% 100%, rgba(255, 170, 40, .16), transparent 70%); animation: heat 8s ease-in-out infinite alternate; will-change: transform; }
   @keyframes heat { to { transform: translateY(-4%) scale(1.04); } }
-  .hero__inner { position: relative; z-index: 1; }
-  :global(.hero__tg) { font-size: clamp(54px, 12.4vw, 200px); cursor: default; user-select: none; -webkit-tap-highlight-color: transparent; }
-  :global(.hero__tg .tg__sig) { font-size: clamp(11px, 1.1vw, 15px); }
-  .hero__foot { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 32px; margin-top: clamp(28px, 4vw, 48px); }
+  .hero__inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .hero__copy { position: relative; z-index: 2; grid-area: 1 / 1; }
+  :global(.hero__tg) { font-size: clamp(54px, 7.6vw, 132px); cursor: default; user-select: none; -webkit-tap-highlight-color: transparent; }
+  :global(.hero__tg .tg__sig) { font-size: clamp(11px, 1vw, 14px); }
+  .hero__foot { display: grid; gap: 28px; margin-top: clamp(36px, 4.5vw, 56px); max-width: 640px; }
   .hero__lead { margin: 0; }
-  .hero__hint { position: absolute; right: 0; top: 0; font-size: 13px; color: var(--muted); letter-spacing: .05em; transform: rotate(4deg); }
+  .hero__hint { position: absolute; left: 0; bottom: -44px; font-size: 13px; color: var(--muted); letter-spacing: .05em; }
+
+  /* The phoenix: rises out of the fire once the intro clears, follows the cursor, flares with BRANDON */
+  .hero__phoenix { grid-area: 1 / 2; position: relative; z-index: 1; height: min(84svh, 860px); aspect-ratio: 741 / 1100; margin-left: 2vw; perspective: 1200px; transform: translate3d(0, calc(var(--sy, 0) * -80px), 0) scale(calc(1 + var(--sy, 0) * .08)); opacity: calc(1 - var(--sy, 0) * .7); }
+  .hero__tilt { position: absolute; inset: 0; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform .9s var(--ease-out); }
+  .hero__tilt img, .hero__shine { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero__bird { filter: drop-shadow(0 0 24px rgba(255, 80, 20, .45)); clip-path: inset(100% -25% -25% -25%); transform: translateY(14%) scale(.94); }
+  .hero__glow { position: absolute; inset: -30% -60%; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(255, 96, 24, .5) 0, rgba(255, 60, 20, .16) 35%, transparent 62%); opacity: 0; transform: scale(1); transition: opacity .8s, transform .8s var(--ease-out); }
+  .hero__shine { -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; overflow: hidden; opacity: 0; mix-blend-mode: screen; }
+  .hero__shine i { position: absolute; inset: -20% -60%; background: linear-gradient(105deg, transparent 42%, rgba(255, 240, 200, .75) 50%, transparent 58%); transform: translateX(-70%); }
+  :global(html:not(.intro)) .hero__bird { animation: rise 2s .15s cubic-bezier(.2, .8, .2, 1) forwards, breathe 5s 2.4s ease-in-out infinite alternate; }
+  :global(html:not(.intro)) .hero__glow { animation: glowIn 2.4s .5s ease-out forwards; }
+  :global(html:not(.intro)) .hero__shine { opacity: 1; }
+  :global(html:not(.intro)) .hero__shine i { animation: shine 7s 2s ease-in-out infinite; }
+  @keyframes rise { 0% { clip-path: inset(100% -25% -25% -25%); transform: translateY(14%) scale(.94); filter: brightness(2.4) drop-shadow(0 0 40px rgba(255, 120, 30, .9)); } 60% { clip-path: inset(-25% -25% -25% -25%); } 100% { clip-path: inset(-25% -25% -25% -25%); transform: none; filter: brightness(1) drop-shadow(0 0 24px rgba(255, 80, 20, .45)); } }
+  @keyframes breathe { 0% { transform: none; } 100% { transform: translateY(-1.2%) scale(1.012); } }
+  @keyframes glowIn { to { opacity: .85; } }
+  @keyframes shine { 0%, 55% { transform: translateX(-70%); } 85%, 100% { transform: translateX(70%); } }
+  .hero:has(:global(.tg.is-brandon)) .hero__glow { opacity: 1 !important; transform: scale(1.25); }
+
   .hero__scroll { position: absolute; left: 50%; bottom: 22px; width: 26px; height: 42px; border: 1.5px solid var(--line-2); border-radius: 20px; transform: translateX(-50%); }
   .hero__scroll span { position: absolute; left: 50%; top: 8px; width: 3px; height: 8px; margin-left: -1.5px; border-radius: 2px; background: var(--fire-3); animation: wheel 1.8s ease-in-out infinite; }
   @keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 80% { transform: translateY(14px); opacity: 0; } 100% { opacity: 0; } }
-  @media (max-width: 860px) { .hero { min-height: 88svh; align-items: center; } .hero__foot { grid-template-columns: 1fr; } .hero__hint { display: none; } .hero__scroll { display: none; } }
+  @media (max-width: 1000px) {
+    .hero { min-height: 100svh; align-items: flex-end; }
+    .hero__inner { grid-template-columns: minmax(0, 1fr); }
+    .hero__phoenix { grid-area: 1 / 1; justify-self: center; align-self: start; height: min(42svh, 440px); margin: 0 0 20px; }
+    .hero__copy { grid-area: 2 / 1; }
+    :global(.hero__tg) { font-size: clamp(48px, 12.4vw, 120px); }
+    .hero__hint, .hero__scroll { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__bird, :global(html:not(.intro)) .hero__bird { animation: none; clip-path: none; transform: none; }
+    .hero__glow { opacity: .6; } .hero__shine { display: none; }
+  }
 
   /* Marquee */
   .marquee { border-block: 1px solid var(--line); overflow: hidden; padding: 22px 0; background: var(--bg-2); }

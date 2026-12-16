@@ -72,7 +72,8 @@ const ld = [org, ...(path === '/' ? [website] : []), ...(breadcrumb ? [breadcrum
   <link rel="canonical" href={canon} />
   {noindex && <meta name="robots" content="noindex, nofollow" />}
   <meta name="theme-color" content="#0b0a0c" />
-  <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+  <link rel="icon" href={u('/favicon-48.png')} type="image/png" sizes="48x48" />
+  <link rel="icon" href={u('/favicon-32.png')} type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
   <link rel="preload" href={u('/fonts/archivo.woff2')} as="font" type="font/woff2" crossorigin />
   <link rel="preload" href={u('/fonts/inter.woff2')} as="font" type="font/woff2" crossorigin />

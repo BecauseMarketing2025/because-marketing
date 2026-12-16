@@ -333,6 +333,30 @@ function liteYT() {
 }
 
 /* ---------- Magnetic buttons ---------- */
+/* ---------- Hero phoenix: tilts toward the cursor, lifts away on scroll ---------- */
+function phoenix() {
+  const hero = $('[data-hero]'), bird = $('[data-phoenix]');
+  if (!hero || !bird || reduced) return;
+  let raf = 0, px = 0, py = 0, sy = 0;
+  const paint = () => {
+    raf = 0;
+    bird.style.setProperty('--ry', `${(px * 14).toFixed(2)}deg`);
+    bird.style.setProperty('--rx', `${(-py * 10).toFixed(2)}deg`);
+    bird.style.setProperty('--sy', sy.toFixed(3));
+  };
+  const queue = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  if (matchMedia('(pointer: fine)').matches) {
+    hero.addEventListener('pointermove', (e) => {
+      const r = bird.getBoundingClientRect();
+      px = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2)));
+      py = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (innerHeight / 2)));
+      queue();
+    });
+    hero.addEventListener('pointerleave', () => { px = py = 0; queue(); });
+  }
+  addEventListener('scroll', () => { sy = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight || 1))); queue(); }, { passive: true });
+}
+
 function magnetic() {
   if (reduced || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   $$('[data-magnetic]').forEach((el) => {
@@ -357,6 +381,7 @@ hscroll();
 ranges();
 liteYT();
 magnetic();
+phoenix();
 if (!root.classList.contains('intro')) heroBrandonPeek();
 const idle = (window as any).requestIdleCallback || ((cb: () => void) => setTimeout(cb, 200));
 addEventListener('load', () => idle(embers), { once: true });
