@@ -12,6 +12,7 @@ import { u } from '../data/url';
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import logo from '../assets/logos/lakeside.png';
+import Flames from './Flames.astro';
 
 const w = WORK.find((x) => x.slug === 'lakeside')!;
 const ver = (file: string) => {
@@ -55,6 +56,7 @@ const stats = STATS.filter((s) => !s.text);
                 <div class="tb__img"><svg viewBox="0 0 100 70" preserveAspectRatio="none"><path d="M0 0L100 70M100 0L0 70" /></svg></div>
               </div>
               <div class="tb__cards"><span></span><span></span><span></span></div>
+              <Flames id="story-flames" class="sf__flames" />
             </div>
             <!-- After: the real build -->
             <div class="sf__after">
@@ -111,7 +113,7 @@ const stats = STATS.filter((s) => !s.text);
   .sf__url { position: relative; margin-left: 12px; flex: 1; max-width: 300px; height: 20px; border-radius: 6px; background: rgba(255, 255, 255, .06); font: 500 11px/20px var(--body, system-ui); color: #a8a097; padding-left: 10px; }
   .sf__url span { position: absolute; left: 10px; transition: opacity .4s; }
   .sf__u2 { opacity: 0; } [data-scene='3'] .sf__u1, [data-scene='2'] .sf__u1 { opacity: 0; } [data-scene='3'] .sf__u2, [data-scene='2'] .sf__u2 { opacity: 1; }
-  .sf__view { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 0 0 13px 13px; }
+  .sf__view { isolation: isolate; position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 0 0 13px 13px; }
   .sf__before, .sf__after { position: absolute; inset: 0; }
 
   /* Before: the template look-alike */
@@ -130,29 +132,33 @@ const stats = STATS.filter((s) => !s.text);
   /* Spark: the template burns away from the bottom with the same ragged fire edge as the logo intro. */
   .sf__after { z-index: 1; }
   .sf__before { z-index: 2; -webkit-mask: var(--burn-mask) 50% calc(var(--r) * 100%) / 100% 300% no-repeat; mask: var(--burn-mask) 50% calc(var(--r) * 100%) / 100% 300% no-repeat; }
+  /* Live flames ride the burn edge (edge sits at (1.5 - 2r) of the frame height for this mask). */
+  .sf__before :global(.sf__flames) { top: calc((1.5 - 2 * var(--r)) * 100% - 30%); height: 40%; mix-blend-mode: normal; filter: saturate(1.25) drop-shadow(0 -6px 14px rgba(255, 90, 20, .6)); }
+  .story:not([data-burning]) .sf__before :global(.sf__flames) { display: none; }
   .sf__burn { position: absolute; inset: 0; z-index: 3; pointer-events: none; filter: blur(3px) brightness(1.15); mix-blend-mode: screen; opacity: calc(min(var(--r) * 20, 1) * min((1 - var(--r)) * 20, 1)); }
   .sf__burn i { position: absolute; inset: 0; background: linear-gradient(90deg, #FF3B1F, #FF6A13 30%, #FFAE2B 55%, #FF6A13 80%, #FF3B1F); -webkit-mask: var(--burn-edge) 50% calc(var(--r) * 100%) / 100% 300% no-repeat; mask: var(--burn-edge) 50% calc(var(--r) * 100%) / 100% 300% no-repeat; }
   .sf__after :global(img), .sf__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .sf__vid { opacity: 0; transition: opacity .6s; } .sf__vid.is-on { opacity: 1; }
-  .sf__tag { position: absolute; left: 16px; bottom: -14px; font: 700 11px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; padding: 8px 12px; border-radius: 99px; transition: opacity .4s; }
+  .sf__tag { position: absolute; z-index: 5; left: 16px; bottom: -14px; font: 700 11px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; padding: 8px 12px; border-radius: 99px; transition: opacity .4s; }
   .sf__tag--before { background: #3a3734; color: #bdb8b1; }
   .sf__tag--after { background: var(--fire); color: #140700; opacity: 0; }
   [data-scene='3'] .sf__tag--before { opacity: 0; } [data-scene='3'] .sf__tag--after { opacity: 1; }
 
   /* Brand pieces: fly in with --k (0 -> 1 during the spark), drift away as the fire takes over */
-  .bp { position: absolute; z-index: 2; border-radius: 12px; background: #17141a; border: 1px solid var(--line-2); box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .9); opacity: calc(var(--k) * (1 - var(--f) * .85)); }
+  .bp { position: absolute; z-index: 2; border-radius: 12px; background: #17141a; border: 1px solid var(--line-2); box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .9); opacity: calc(var(--k) * (1 - var(--f))); }
+  .story[data-scene='3'] .bp { visibility: hidden; }
   .bp--pal { display: flex; gap: 6px; padding: 10px; top: 8%; left: -7%; transform: translate(calc((1 - var(--k)) * -120px), calc((1 - var(--k)) * -40px)) rotate(calc(-6deg + var(--k) * 2deg)); }
   .bp--pal i { width: 34px; height: 34px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .15); }
   .bp--type { display: flex; align-items: center; gap: 12px; padding: 10px 14px; right: -5%; top: 30%; transform: translate(calc((1 - var(--k)) * 140px), 0) rotate(calc(5deg - var(--k) * 2deg)); }
   .bp--type span { font: italic 500 34px/1 Georgia, 'Times New Roman', serif; color: #f6f1ea; } .bp--type small { font-size: 11px; color: var(--muted); line-height: 1.3; }
-  .bp--logo { padding: 14px 18px; left: 6%; bottom: -8%; transform: translate(calc((1 - var(--k)) * -60px), calc((1 - var(--k)) * 120px)) rotate(calc(-3deg + var(--k) * 3deg)); }
+  .bp--logo { padding: 14px 18px; right: 8%; bottom: -9%; transform: translate(calc((1 - var(--k)) * 60px), calc((1 - var(--k)) * 120px)) rotate(calc(3deg - var(--k) * 3deg)); }
   .bp--logo img { width: 150px; height: auto; display: block; }
   .story__glow { position: absolute; inset: -20% -15%; z-index: -1; pointer-events: none; background: radial-gradient(50% 50% at 50% 60%, rgba(255, 80, 20, .35), transparent 70%); opacity: var(--f); }
 
   /* Numbers */
-  .story__stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: clamp(18px, 3vw, 40px); opacity: var(--f); transform: translateY(calc((1 - var(--f)) * 16px)); }
+  .story__stats { container-type: inline-size; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: clamp(14px, 5cqi, 40px); opacity: var(--f); transform: translateY(calc((1 - var(--f)) * 16px)); }
   .story:not([data-lit]) .story__stats { visibility: hidden; }
-  .story__stats b { display: block; font: 900 clamp(28px, 2.8vw, 44px)/1.1 var(--display); background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .story__stats b { display: block; font: 900 clamp(20px, 8cqi, 44px)/1.1 var(--display); background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .story__stats small { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; max-width: 16ch; }
 
   @media (max-width: 900px) {
@@ -167,9 +173,9 @@ const stats = STATS.filter((s) => !s.text);
     .sf { transform: none; }
     .bp--pal { left: -2%; top: -6%; } .bp--pal i { width: 24px; height: 24px; }
     .bp--type { right: -2%; top: 34%; padding: 8px 10px; } .bp--type span { font-size: 24px; } .bp--type small { display: none; }
-    .bp--logo { left: 4%; bottom: -10%; padding: 10px 12px; } .bp--logo img { width: 104px; }
-    .story__stats { grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .story__stats b { font-size: clamp(22px, 6.4vw, 32px); }
+    .bp--logo { right: -2%; bottom: auto; top: -9%; padding: 8px 10px; } .bp--logo img { width: 104px; }
+    .story__stats { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 10px; }
+    .story__stats b { font-size: clamp(16px, 6.6cqi, 32px); }
     .story__stats small { font-size: 12px; }
   }
   @media (max-height: 700px) and (max-width: 900px) { .story__d { display: none; } }
@@ -226,6 +232,8 @@ const stats = STATS.filter((s) => !s.text);
       st.setProperty('--r', ramp(p, 0.36, 0.64).toFixed(4));
       st.setProperty('--f', ramp(p, 0.62, 0.74).toFixed(4));
       s.toggleAttribute('data-lit', p > 0.62);
+      const rr = ramp(p, 0.36, 0.64);
+      s.toggleAttribute('data-burning', rr > 0 && rr < 1);
       const n = p < 0.3 ? 1 : p < 0.66 ? 2 : 3;
       if (n !== scene) {
         scene = n;

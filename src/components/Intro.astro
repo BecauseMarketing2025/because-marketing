@@ -1,6 +1,7 @@
 ---
 import Tagline from './Tagline.astro';
 import { u } from '../data/url';
+import Flames from './Flames.astro';
 // Plays on every entry to the site (arriving from outside, or a reload), on any page.
 // A tiny inline script in <head> adds html.intro before first paint only when it should play
 // (not on clicks between pages, not with reduced motion), so no-JS visitors never see a flash.
@@ -13,6 +14,7 @@ import { u } from '../data/url';
   </div>
   <div class="intro__sparks">{Array.from({ length: 14 }).map((_, i) => <i style={`--i:${i}`}></i>)}</div>
   <div class="intro__burn" aria-hidden="true"><i></i></div>
+  <Flames id="intro-flames" class="intro__flames" />
   <button class="intro__skip" type="button" data-intro-skip tabindex="-1">Skip intro</button>
 </div>
 <style>
@@ -47,6 +49,9 @@ import { u } from '../data/url';
   @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
   @keyframes glowUp { to { opacity: 1; transform: translateY(-10vh); } }
   @keyframes spark { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(calc((var(--i) - 7) * 6px), -70vh) scale(.3); } }
+  /* Live flame tongues ride the burn edge up the screen (edge sits at 150% -> -50% over the burn). */
+  .intro :global(.intro__flames) { top: 126%; height: 34%; animation: flamesUp 2.2s 2.4s linear forwards; }
+  @keyframes flamesUp { from { top: 126%; } to { top: -74%; } }
   @keyframes burnAway { from { -webkit-mask-position: 50% 0%; mask-position: 50% 0%; } to { -webkit-mask-position: 50% 100%; mask-position: 50% 100%; visibility: hidden; } }
   /* The glowing ember edge: a fire gradient masked by the same ragged shape as a thin band, moving in step with the burn. */
   .intro__burn { position: fixed; inset: 0; pointer-events: none; filter: blur(5px) brightness(1.15); mix-blend-mode: screen; display: none; }

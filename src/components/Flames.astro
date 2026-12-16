@@ -1,0 +1,40 @@
+---
+// Live flame tongues for the burn wipes. A fire gradient is pushed around by turbulence whose
+// frequency keeps drifting (SMIL), so the tongues flicker and lick upward. Two layers at
+// different speeds give depth. Place it so its bottom sits on the burn edge.
+interface Props { id: string; class?: string }
+const { id, class: cls } = Astro.props;
+---
+<svg class:list={['flames', cls]} viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id={`${id}-g`} x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#fff1c2" />
+      <stop offset=".22" stop-color="#ffc24a" />
+      <stop offset=".45" stop-color="#ff7a1a" stop-opacity=".95" />
+      <stop offset=".7" stop-color="#ff3b1f" stop-opacity=".55" />
+      <stop offset="1" stop-color="#ff3b1f" stop-opacity="0" />
+    </linearGradient>
+    <filter id={`${id}-a`} x="-5%" y="-30%" width="110%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014 0.05" numOctaves="3" seed="4">
+        <animate attributeName="baseFrequency" dur="2.6s" repeatCount="indefinite" values="0.014 0.05;0.017 0.062;0.012 0.056;0.014 0.05" />
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" scale="80" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <filter id={`${id}-b`} x="-5%" y="-30%" width="110%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.07" numOctaves="2" seed="11">
+        <animate attributeName="baseFrequency" dur="1.7s" repeatCount="indefinite" values="0.02 0.07;0.024 0.085;0.018 0.078;0.02 0.07" />
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" scale="60" xChannelSelector="G" yChannelSelector="R" />
+    </filter>
+  </defs>
+  <rect class="flames__a" x="-30" y="40" width="660" height="180" fill={`url(#${id}-g)`} filter={`url(#${id}-a)`} />
+  <rect class="flames__b" x="-30" y="85" width="660" height="135" fill={`url(#${id}-g)`} filter={`url(#${id}-b)`} />
+</svg>
+
+<style>
+  .flames { position: absolute; left: 0; width: 100%; pointer-events: none; overflow: visible; mix-blend-mode: screen; }
+  .flames__a { transform-origin: 50% 100%; transform-box: fill-box; animation: lick 1.3s ease-in-out infinite alternate; }
+  .flames__b { transform-origin: 50% 100%; transform-box: fill-box; animation: lick .9s .2s ease-in-out infinite alternate-reverse; opacity: .9; }
+  @keyframes lick { from { transform: scaleY(.88); } to { transform: scaleY(1.08); } }
+  @media (prefers-reduced-motion: reduce) { .flames { display: none; } }
+</style>
