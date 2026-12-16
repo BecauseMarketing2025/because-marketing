@@ -1,12 +1,12 @@
 ---
 // Preview hero ("lit match"): the page opens nearly dark and a hand-held match is the only light.
-// The flame is a short seamless loop cut from the already-burning part of the clip (no strike).
+// The flame is Brandon's real close-up footage, already lit, as a seamless 6.7s loop.
 // Its light on the phoenix, headline and buttons is done in code: a brightness curve measured
 // from every frame of the loop drives the size of the lit area, a warm wash and the shadows,
 // so the page flickers in step with the flame. The cursor nudges the light a little.
-// Phones get a smaller clip; reduced motion and data saver get the still poster and a steady light.
+// The clip is ~50 KB and loads after the page; reduced motion and data saver get the still poster and a steady light.
 import { u } from '../data/url';
-import { MATCH_CURVE as CURVE } from '../data/match';
+import { MATCH_CURVE as CURVE, MATCH_FPS } from '../data/match';
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const ver = (file: string) => {
@@ -15,23 +15,22 @@ const ver = (file: string) => {
 };
 const src = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
 ---
-<div class="match" aria-hidden="true" data-match data-curve={CURVE.join(',')}>
-  <img class="match__poster" src={src('match-poster.webp')} width="960" height="728" alt="" decoding="async" fetchpriority="high" />
+<div class="match" aria-hidden="true" data-match data-curve={CURVE.join(',')} data-fps={MATCH_FPS}>
+  <img class="match__poster" src={src('match-close-poster.webp')} width="540" height="702" alt="" decoding="async" fetchpriority="high" />
   <video class="match__vid" muted loop playsinline preload="none" tabindex="-1"
-    data-webm={src('match-loop.webm')} data-mp4={src('match-loop.mp4')}
-    data-webm-sm={src('match-loop-sm.webm')} data-mp4-sm={src('match-loop-sm.mp4')}></video>
+    data-webm={src('match-close.webm')} data-mp4={src('match-close.mp4')}></video>
 </div>
 <div class="match-floor" aria-hidden="true"></div>
 <div class="match-dark" aria-hidden="true"></div>
 <div class="match-warm" aria-hidden="true"></div>
 
 <style>
-  /* Where the flame sits in the hero. The clip is positioned so its flame (28% across, 36% down the
-     frame) lands exactly on --fx / --fy. */
-  :global(.hero--match) { --fx: 79%; --fy: 79%; --vw: clamp(520px, 46vw, 860px); --k: .7; --ign: 0; background: #050405; }
-  .match { position: absolute; left: var(--fx); top: var(--fy); width: var(--vw); aspect-ratio: 960 / 728; z-index: -1; transform: translate(-28%, -36%); pointer-events: none;
+  /* Where the flame sits in the hero. The clip is positioned so its flame (50.5% across, 34% down the
+     frame) lands exactly on --fx / --fy; the hand rises from the bottom of the hero. */
+  :global(.hero--match) { --fx: 79%; --fy: 72%; --vw: clamp(300px, 27vw, 500px); --k: .7; --ign: 0; background: #050405; }
+  .match { position: absolute; left: var(--fx); top: var(--fy); width: var(--vw); aspect-ratio: 540 / 702; z-index: -1; transform: translate(-50.5%, -34%); pointer-events: none;
     /* The clip's black melts into the page: screen blend plus a soft fade at its edges. */
-    mix-blend-mode: screen; -webkit-mask: radial-gradient(70% 75% at 40% 45%, #000 55%, transparent 100%); mask: radial-gradient(70% 75% at 40% 45%, #000 55%, transparent 100%); }
+    mix-blend-mode: screen; -webkit-mask: radial-gradient(62% 72% at 50% 52%, #000 55%, transparent 100%); mask: radial-gradient(62% 72% at 50% 52%, #000 55%, transparent 100%); }
   .match__poster, .match__vid { position: absolute; inset: 0; width: 100%; height: 100%; }
   .match__vid { opacity: 0; transition: opacity .6s ease; }
   .match__vid.is-on { opacity: 1; }
@@ -68,9 +67,9 @@ const src = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
   :global(.hero--match .btn-row) { position: relative; z-index: 4; }
 
   @media (max-width: 1000px) {
-    :global(.hero--match) { --fx: 76%; --fy: 38%; --vw: min(92vw, 520px); }
+    :global(.hero--match) { --fx: 80%; --fy: 34%; --vw: min(52vw, 260px); }
     /* On phones only the flame and the match tip show: the hand fades out before it reaches the copy. */
-    .match { -webkit-mask: radial-gradient(34% 44% at 28% 36%, #000 40%, transparent 100%); mask: radial-gradient(34% 44% at 28% 36%, #000 40%, transparent 100%); }
+    .match { -webkit-mask: radial-gradient(40% 46% at 50.5% 40%, #000 45%, transparent 100%); mask: radial-gradient(40% 46% at 50.5% 40%, #000 45%, transparent 100%); }
     /* (.hero.hero--match beats the page's own .hero__phoenix rule) */
   :global(.hero.hero--match .hero__phoenix) { height: min(34svh, 340px); justify-self: start; margin: 0 0 16px 4vw; }
   }
@@ -84,10 +83,9 @@ const src = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
   const hero = box?.closest<HTMLElement>('[data-hero]');
   if (box && hero) {
     const v = box.querySelector('video')!;
-    const curve = (box.dataset.curve || '').split(',').map(Number);
+    const curve = (box.dataset.curve || '').split(',').map(Number), fps = Number(box.dataset.fps) || 30;
     const root = document.documentElement;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const small = matchMedia('(max-width: 1000px)').matches;
     const lit = Array.from(hero.querySelectorAll<HTMLElement>('.hero__tg, .hero__tilt, .btn-row .btn'));
 
     // Each lit element's direction away from the flame, for its shadow.
@@ -111,9 +109,7 @@ const src = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
       const saveData = (navigator as any).connection?.saveData;
       if (!saveData) {
         const start = () => {
-          const webm = v.canPlayType('video/webm; codecs="vp9"');
-          const d = v.dataset;
-          v.src = (small ? (webm ? d.webmSm : d.mp4Sm) : (webm ? d.webm : d.mp4)) || '';
+          v.src = (v.canPlayType('video/webm; codecs="vp9"') ? v.dataset.webm : v.dataset.mp4) || '';
           v.addEventListener('playing', () => v.classList.add('is-on'), { once: true });
           new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }).observe(hero);
         };
@@ -142,7 +138,7 @@ const src = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
         if (now - last < 32) return;
         last = now;
         const playing = v.classList.contains('is-on') && !v.paused;
-        const f = Math.max(0, playing ? v.currentTime * 24 : ((now - t0) / 1000) * 24);
+        const f = Math.max(0, (playing ? v.currentTime : (now - t0) / 1000) * fps);
         const i = Math.floor(f) % curve.length, j = (i + 1) % curve.length, w = f - Math.floor(f);
         const raw = curve[i] * (1 - w) + curve[j] * w;
         // The measured curve plus a little fast shimmer, eased so it never strobes.

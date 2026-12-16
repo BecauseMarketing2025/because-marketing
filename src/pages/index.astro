@@ -20,8 +20,8 @@ import { WORK } from '../data/work';
 import { u } from '../data/url';
 
 // Hero variant. The live home page uses the phoenix hero; /hero-match renders this same page with
-// the lit-match hero, and /intro-match keeps the phoenix hero but lights the logo intro with the match.
-interface Props { variant?: 'phoenix' | 'match' | 'intro-match' }
+// the lit-match hero so the two can be compared side by side.
+interface Props { variant?: 'phoenix' | 'match' }
 const { variant = 'phoenix' } = Astro.props;
 const svcImgs = import.meta.glob<{ default: ImageMetadata }>('../assets/services/*.jpg', { eager: true });
 const svcImg = (slug: string) => svcImgs[`../assets/services/${slug}.jpg`]?.default;
@@ -46,9 +46,8 @@ const process = [
 <Base
   title="Because Marketing | Houston Marketing Agency · Websites, Branding & Lead Generation"
   description="Your Brand On Fire. Because Marketing builds high-converting websites, bold brands, lead generation and pitch decks for small and mid-sized businesses. Wix Legend Partner, 200+ sites launched. Katy & Houston, TX."
-  path={variant === 'match' ? '/hero-match' : variant === 'intro-match' ? '/intro-match' : '/'}
-  noindex={variant !== 'phoenix'}
-  introVariant={variant === 'intro-match' ? 'match' : 'logo'}
+  path={variant === 'match' ? '/hero-match' : '/'}
+  noindex={variant === 'match'}
 >
   <!-- ================= HERO ================= -->
   <section class:list={['hero noise', { 'hero--match': variant === 'match' }]} aria-labelledby="hero-title" data-hero>

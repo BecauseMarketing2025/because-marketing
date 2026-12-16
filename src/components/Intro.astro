@@ -2,39 +2,12 @@
 import Tagline from './Tagline.astro';
 import { u } from '../data/url';
 import Embers from './Embers.astro';
-import { MATCH_CURVE_CLOSE, MATCH_CURVE_WIDE } from '../data/match';
-import { readFileSync, existsSync } from 'node:fs';
-import { createHash } from 'node:crypto';
-// variant "match" (preview at /intro-match): the screen opens dark and a lit match below the logo is the
-// only light; the logo and tagline flicker in step with it, then the ember edge burns the screen away.
-interface Props { variant?: 'logo' | 'match' }
-const match = Astro.props.variant === 'match';
-const ver = (f: string) => {
-  const path = `${process.cwd()}/public/match/${f}`;
-  return existsSync(path) ? createHash('sha1').update(readFileSync(path)).digest('hex').slice(0, 8) : '0';
-};
-const msrc = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
 // Plays on every entry to the site (arriving from outside, or a reload), on any page.
 // A tiny inline script in <head> adds html.intro before first paint only when it should play
 // (not on clicks between pages, not with reduced motion), so no-JS visitors never see a flash.
 ---
-<div class:list={['intro', { 'intro--match': match }]} data-intro aria-hidden="true"
-  data-t-brandon={match ? 2000 : undefined} data-t-unbrandon={match ? 3100 : undefined} data-t-done={match ? 5650 : undefined}
-  style={`--burn-mask:url(${u('/brand/burn-mask.svg')});--burn-edge:url(${u('/brand/burn-edge.svg')})`}>
-  {match ? (
-    <Fragment>
-      <!-- Close-up clip by default; add ?clip=wide to the preview URL to see the wide shot instead. -->
-      <div class="imatch" data-imatch data-curve={MATCH_CURVE_CLOSE.join(',')} data-curve-wide={MATCH_CURVE_WIDE.join(',')}
-        data-webm={msrc('match-close.webm')} data-mp4={msrc('match-close.mp4')}
-        data-webm-wide={msrc('match-wide.webm')} data-mp4-wide={msrc('match-wide.mp4')} data-poster-wide={msrc('match-wide-poster.webp')}>
-        <img class="imatch__poster" src={msrc('match-close-poster.webp')} width="540" height="702" alt="" fetchpriority="high" />
-        <video class="imatch__vid" muted loop playsinline preload="auto" tabindex="-1"></video>
-      </div>
-      <div class="imatch-dark"></div>
-      <div class="imatch-veil"></div>
-      <div class="imatch-warm"></div>
-    </Fragment>
-  ) : <div class="intro__glow"></div>}
+<div class="intro" data-intro aria-hidden="true" style={`--burn-mask:url(${u('/brand/burn-mask.svg')});--burn-edge:url(${u('/brand/burn-edge.svg')})`}>
+  <div class="intro__glow"></div>
   <div class="intro__stage">
     <img class="intro__bird" src={u('/brand/phoenix-hero.webp')} width="741" height="1100" alt="" />
     <Tagline class="intro__tg" stacked={false} />
@@ -42,7 +15,7 @@ const msrc = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
   <div class="intro__sparks">{Array.from({ length: 14 }).map((_, i) => <i style={`--i:${i}`}></i>)}</div>
   <button class="intro__skip" type="button" data-intro-skip tabindex="-1">Skip intro</button>
 </div>
-<Embers id="intro-embers" class={match ? 'intro__embers intro__embers--late' : 'intro__embers'} />
+<Embers id="intro-embers" class="intro__embers" />
 <style>
   .intro { display: none; }
   :global(html.intro) .intro {
@@ -80,69 +53,4 @@ const msrc = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
   :global(html.intro .intro__embers) { display: block !important; animation: embersUp 2.2s 2.4s linear forwards; }
   @keyframes embersUp { from { top: 132vh; } to { top: -68vh; } }
   @keyframes burnAway { from { -webkit-mask-position: 50% 0%; mask-position: 50% 0%; } to { -webkit-mask-position: 50% 100%; mask-position: 50% 100%; visibility: hidden; } }
-  /* ---- Match variant: the flame (28% across, 36% down its frame) sits on --fx/--fy, under the tagline. ---- */
-  :global(html.intro) .intro--match { --fx: 50%; --fy: 74%; --k: .7; --ign: 0; background: #050405; animation-delay: 3.4s; }
-  .imatch { position: absolute; left: var(--fx); top: var(--fy); width: clamp(320px, 30vw, 520px); aspect-ratio: 540 / 702; transform: translate(-50.5%, -34%); mix-blend-mode: screen; pointer-events: none;
-    -webkit-mask: radial-gradient(60% 70% at 50% 50%, #000 50%, transparent 100%); mask: radial-gradient(60% 70% at 50% 50%, #000 50%, transparent 100%); }
-  /* The wide shot is shown at its own scale: smaller hand and flame, more dark space around them. */
-  .imatch.is-wide { width: clamp(230px, 21.6vw, 375px); }
-  .imatch__poster, .imatch__vid { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .imatch-dark, .imatch-warm { position: absolute; left: var(--fx); top: var(--fy); width: 260vmax; height: 260vmax; margin: -130vmax 0 0 -130vmax; pointer-events: none; will-change: transform, opacity; z-index: 2; }
-  /* Darkness centred on the flame, breathing with its brightness (--k). */
-  .imatch-dark { background: radial-gradient(circle, rgba(5, 4, 5, 0) 0, rgba(5, 4, 5, .04) 9%, rgba(5, 4, 5, .22) 18%, rgba(5, 4, 5, .48) 29%, rgba(5, 4, 5, .74) 42%, rgba(5, 4, 5, .9) 56%);
-    transform: scale(calc(.9 + var(--k) * .14)); }
-  /* Before the match catches, everything but the flame is black; this veil fades as it does. */
-  .imatch-veil { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at var(--fx) var(--fy), rgba(5, 4, 5, .2) 0, #050405 14vmax); opacity: calc(1 - var(--ign)); will-change: opacity; }
-  .imatch-warm { mix-blend-mode: soft-light; background: radial-gradient(circle, rgba(255, 174, 43, .9) 0, rgba(255, 106, 19, .55) 5%, rgba(255, 59, 31, .2) 13%, transparent 24%);
-    transform: scale(calc(.55 + var(--k) * .1)); opacity: calc((.45 + var(--k) * .55) * var(--ign)); }
-  /* The logo is already there in the dark (no bright flash-in); the match light reveals it. Shadows fall up and away from the flame. */
-  .intro--match .intro__stage { padding-bottom: 12vh; }
-  .intro--match .intro__stage :global(.tg) { font-size: clamp(34px, 7.4vw, 112px); }
-  .intro--match .intro__bird { clip-path: none; animation: none; height: clamp(120px, 25vh, 250px);
-    filter: brightness(calc(.95 + var(--k) * .45)) drop-shadow(0 calc(-6px - var(--k) * 8px) calc(10px + var(--k) * 8px) rgba(0, 0, 0, .8)) drop-shadow(0 0 calc(10px + var(--k) * 16px) rgba(255, 90, 20, calc(.25 + var(--k) * .35))); }
-  .intro--match .intro__stage :global(.tg) { filter: drop-shadow(0 calc(-4px - var(--k) * 8px) calc(6px + var(--k) * 6px) rgba(0, 0, 0, .75)) drop-shadow(0 2px 6px rgba(255, 130, 40, calc(.1 + var(--k) * .25))); }
-  .intro--match .intro__stage :global(.tg__w > span), .intro--match .intro__stage :global(.tg__brand), .intro--match .intro__stage :global(.tg__on) { animation-delay: .5s; }
-  .intro--match .intro__stage :global(.tg__w), .intro--match .intro__stage :global(.tg__name) { animation-delay: 1.7s; }
-  .intro--match .intro__skip { z-index: 3; }
-  :global(html.intro .intro__embers--late) { animation-delay: 3.4s !important; }
-  @media (max-width: 700px) {
-    :global(html.intro) .intro--match { --fy: 68%; }
-    .imatch { width: min(80vw, 380px); }
-    .imatch.is-wide { width: min(57.6vw, 274px); }
-    .intro--match .intro__stage { padding-bottom: 16vh; }
-    .intro--match .intro__stage :global(.tg) { font-size: clamp(34px, 11vw, 60px); }
-  }
 </style>
-
-<script>
-  // Match intro: flicker the light in step with the flame (brightness curve measured from the clip).
-  const box = document.querySelector<HTMLElement>('[data-imatch]');
-  const intro = box?.closest<HTMLElement>('[data-intro]');
-  if (box && intro && document.documentElement.classList.contains('intro')) {
-    const v = box.querySelector('video')!;
-    const wide = new URLSearchParams(location.search).get('clip') === 'wide', d = box.dataset;
-    const webm = v.canPlayType('video/webm; codecs="vp9"');
-    if (wide) { box.querySelector('img')!.src = d.posterWide || ''; box.classList.add('is-wide'); }
-    v.src = (wide ? (webm ? d.webmWide : d.mp4Wide) : (webm ? d.webm : d.mp4)) || '';
-    const curve = ((wide ? d.curveWide : d.curve) || '').split(',').map(Number);
-    v.play().catch(() => {});
-    let k = .7, ign = 0, last = 0;
-    const t0 = performance.now();
-    const tick = (now: number) => {
-      if (!intro.isConnected) return;
-      requestAnimationFrame(tick);
-      if (now - last < 32) return;
-      last = now;
-      const el = Math.max(0, now - t0);
-      const f = (v.currentTime > 0 && !v.paused ? v.currentTime : el / 1000) * 30;
-      const i = Math.floor(f) % curve.length, j = (i + 1) % curve.length, w = f - Math.floor(f);
-      const raw = curve[i] * (1 - w) + curve[j] * w;
-      k += (.55 + raw * .4 + (Math.random() - .5) * .08 - k) * .55;
-      // The match catches: the light opens up over the first ~1.2s.
-      ign = Math.min(1, Math.max(0, (el - 250) / 1200));
-      intro.style.setProperty('--k', k.toFixed(3));
-      intro.style.setProperty('--ign', ign.toFixed(3));
-    };
-    requestAnimationFrame(tick);
-  }
-</script>

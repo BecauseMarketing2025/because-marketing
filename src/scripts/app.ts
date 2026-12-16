@@ -18,11 +18,9 @@ function intro() {
     el.remove();
     heroBrandonPeek();
   };
-  // Timings (ms) can be set per intro variant with data-t-brandon / data-t-unbrandon / data-t-done.
-  const t = (k: string, d: number) => Number(el.dataset[k]) || d;
-  timers.push(window.setTimeout(() => tg?.classList.add('is-brandon'), t('tBrandon', 900)));
-  timers.push(window.setTimeout(() => tg?.classList.remove('is-brandon'), t('tUnbrandon', 2000)));
-  timers.push(window.setTimeout(done, t('tDone', 4650)));
+  timers.push(window.setTimeout(() => tg?.classList.add('is-brandon'), 900));
+  timers.push(window.setTimeout(() => tg?.classList.remove('is-brandon'), 2000));
+  timers.push(window.setTimeout(done, 4650));
   addEventListener('wheel', done, { once: true, passive: true });
   addEventListener('touchmove', done, { once: true, passive: true });
   $('[data-intro-skip]', el)?.addEventListener('click', done);

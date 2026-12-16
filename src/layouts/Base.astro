@@ -17,8 +17,6 @@ interface Props {
   crumbs?: { name: string; href: string }[];
   published?: string;
   noindex?: boolean;
-  /** Which logo intro plays: the standard burn, or the lit-match preview. */
-  introVariant?: 'logo' | 'match';
 }
 const {
   title, description, image = SITE.ogImage, type = 'website', jsonLd = [], crumbs, published,
@@ -101,7 +99,7 @@ const ld = [org, ...(path === '/' ? [website] : []), ...(breadcrumb ? [breadcrum
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <Intro variant={Astro.props.introVariant} />
+  <Intro />
   <Header />
   <main id="main"><slot /></main>
   <Footer />
