@@ -3,6 +3,7 @@ name: Preview on GitHub Pages
 on:
   push:
     branches: [main, site/modern-rebuild]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -35,7 +36,10 @@ jobs:
         with:
           path: dist
 
+  # Deploys once Pages is enabled (Settings > Pages > Source: GitHub Actions).
+  # Skipped for pull_request events so PR checks stay green before that.
   deploy:
+    if: github.event_name != 'pull_request' && vars.PAGES_ENABLED == 'true'
     needs: build
     runs-on: ubuntu-latest
     environment:
