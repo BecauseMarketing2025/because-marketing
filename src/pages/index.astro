@@ -394,7 +394,7 @@ const process = [
   .statement .wrap { display: grid; justify-items: center; text-align: center; }
   .statement__text { font: 800 clamp(30px, 4.4vw, 64px)/1.08 var(--display); font-stretch: 104%; letter-spacing: -0.015em; max-width: 22ch; margin: 0 auto; text-align: center; text-wrap: balance; }
   /* Words still to read sit small and faint; they grow to full size as they light, and the few at the reading edge glow. */
-  .statement__text :global(.sw) { display: inline-block; color: rgba(246, 242, 236, .16); transform: scale(.84); transform-origin: 50% 70%; transition: color .45s, transform .6s var(--ease-out), text-shadow .5s; }
+  .statement__text :global(.sw) { display: inline-block; color: rgba(246, 242, 236, .37); transform: scale(.84); transform-origin: 50% 70%; transition: color .45s, transform .6s var(--ease-out), text-shadow .5s; }
   .statement__text :global(.sw.on) { color: var(--ink); transform: none; }
   .statement__text :global(.sw.hot) { color: var(--fire-3); text-shadow: 0 0 28px rgba(255, 106, 19, .5); }
 
