@@ -21,14 +21,14 @@ const { as: Tag = 'div', class: cls, stacked = true, id, hover = false } = Astro
     background: var(--fire); background-size: 220% 100%; background-position: 20% 50%; -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .tg__on { margin-left: .26em; transition: margin-left .8s var(--ease-out); }
-  .tg__sig { position: absolute; left: 0; bottom: -2.2em; font: 700 clamp(11px, 1vw, 14px)/1 var(--body); letter-spacing: .4em; color: var(--fire-3); opacity: 0; transform: translateY(8px); transition: opacity .6s .15s, transform .6s .15s var(--ease-out); white-space: nowrap; }
+  .tg__sig { position: absolute; left: 0; bottom: -2.2em; font: 700 clamp(11px, 1vw, 14px)/1 var(--body); letter-spacing: .4em; color: var(--fire-3); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .6s .15s, transform .6s .15s var(--ease-out), visibility 0s .75s; white-space: nowrap; }
   .tg--stacked .tg__sig { bottom: auto; top: calc(66.6% + .2em); left: auto; position: absolute; }
   .tg.is-brandon .tg__on { margin-left: 0; }
   .tg.is-brandon .tg__w { opacity: .1; filter: blur(3px); }
   .tg.is-brandon .tg__your { transform: translateX(-.15em); }
   .tg.is-brandon .tg__fire { transform: translateX(.15em); }
   .tg.is-brandon .tg__name { filter: drop-shadow(0 0 .35em rgba(255, 106, 19, .55)); }
-  .tg.is-brandon .tg__sig { opacity: 1; transform: none; }
+  .tg.is-brandon .tg__sig { opacity: 1; visibility: visible; transform: none; transition-delay: .15s, .15s, 0s; }
   .tg__name { transition: filter .8s var(--ease-out); }
   @keyframes fireShift { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
 </style>
