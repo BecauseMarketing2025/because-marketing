@@ -15,10 +15,14 @@ import { u } from '../data/url';
 
 const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 const process = [
-  { n: '01', t: 'Consult', d: 'A free 15-minute call. We learn your goals, your budget and what “winning” looks like for you.' },
-  { n: '02', t: 'Strategize', d: 'A plan sized to your budget: what to build, where to show up and how we’ll measure it.' },
-  { n: '03', t: 'Ignite', d: 'We design, write and build. You see drafts early and often. Walk away after the first draft if it’s not right.' },
-  { n: '04', t: 'Scale', d: 'We track every lead back to its source, double down on what works and cut what doesn’t.' },
+  { n: '01', t: 'Consult', d: 'A free 15-minute call. We learn your goals, your budget and what “winning” looks like for you.', when: '15 minutes · free',
+    more: ['Where your leads come from today and where they leak', 'Your numbers: average sale, margin, close rate', 'Honest answer on whether we’re the right fit'] },
+  { n: '02', t: 'Strategize', d: 'A plan sized to your budget: what to build, where to show up and how we’ll measure it.', when: 'About 1 week',
+    more: ['Competitor and keyword research', 'Channel plan and budget split', 'Clear deliverables, timeline and price in writing'] },
+  { n: '03', t: 'Ignite', d: 'We design, write and build. You see drafts early and often. Walk away after the first draft if it’s not right.', when: '2–6 weeks',
+    more: ['Brand, website, ads and content built in-house', 'Tracking on every call, form and click', 'Happiness Guarantee: walk away after draft one'] },
+  { n: '04', t: 'Scale', d: 'We track every lead back to its source, double down on what works and cut what doesn’t.', when: 'Ongoing, month to month',
+    more: ['Monthly report in plain English', 'Budget moves toward what’s producing', 'New tests every month: offers, pages, audiences'] },
 ];
 ---
 <Base
@@ -40,7 +44,7 @@ const process = [
         </div>
       </div>
       <div class="hero__copy">
-        <p class="kicker hero__kicker">Houston marketing agency · Wix Legend Partner</p>
+        <p class="kicker hero__kicker">Expert brand &amp; growth agency</p>
         <h1 id="hero-title" class="sr-only">Because Marketing: Your Brand On Fire. Websites, branding and lead generation for growing businesses.</h1>
         <Tagline as="p" class="hero__tg" hover />
         <div class="hero__foot">
@@ -170,10 +174,14 @@ const process = [
       </div>
       <ol class="steps">
         {process.map((p, i) => (
-          <li class="step card card--glow" data-reveal style={`--d:${i}`}>
+          <li class="step card card--glow" data-reveal style={`--d:${i}`} tabindex="0">
             <span class="step__n">{p.n}</span>
             <h3 class="h3">{p.t}</h3>
             <p class="muted">{p.d}</p>
+            <div class="step__more">
+              <p class="step__when"><Icon name="calendar" /> {p.when}</p>
+              <ul>{p.more.map((m) => <li><Icon name="check" />{m}</li>)}</ul>
+            </div>
           </li>
         ))}
       </ol>
@@ -196,7 +204,7 @@ const process = [
         </div>
         <div class="field">
           <label for="mini-sale">Average sale value <output data-out="sale">$1,500</output></label>
-          <input class="range" type="range" id="mini-sale" min="100" max="25000" step="100" value="1500" data-in="sale" />
+          <input class="range" type="range" id="mini-sale" min="100" max="100000" step="100" value="1500" data-in="sale" />
         </div>
         <div class="field">
           <label for="mini-margin">Gross margin <output data-out="margin">50%</output></label>
@@ -205,6 +213,10 @@ const process = [
         <div class="roi__out">
           <div><p class="roi__big" data-out="be">4</p><p class="muted">new customers a month to break even</p></div>
           <div class="roi__bars" aria-hidden="true">{Array.from({ length: 12 }).map((_, i) => <i style={`--i:${i}`}></i>)}</div>
+        </div>
+        <div class="roi__tools">
+          <p class="muted">More free calculators</p>
+          <div class="roi__btns">{TOOLS.map((t) => <a class="btn btn--ghost btn--sm" href={u(t.href)}><Icon name={t.icon} />{t.name.replace('Marketing ', '').replace(' Calculator', '')}</a>)}</div>
         </div>
       </div>
     </div>
@@ -333,13 +345,14 @@ const process = [
   @keyframes marquee { to { transform: translateX(-50%); } }
 
   /* Statement */
-  .statement__text { font: 800 clamp(30px, 4.4vw, 64px)/1.08 var(--display); font-stretch: 104%; letter-spacing: -0.015em; max-width: 22ch; margin: 0; }
+  .statement .wrap { display: grid; justify-items: center; text-align: center; }
+  .statement__text { font: 800 clamp(30px, 4.4vw, 64px)/1.08 var(--display); font-stretch: 104%; letter-spacing: -0.015em; max-width: 22ch; margin: 0 auto; text-align: center; text-wrap: balance; }
   .statement__text :global(.sw) { color: rgba(246, 242, 236, .42); transition: color .4s; }
   .statement__text :global(.sw.on) { color: var(--ink); }
 
   /* Stats */
   .stat { border-top: 1px solid var(--line-2); padding-top: 22px; }
-  .stat__num { font: 900 clamp(44px, 4.6vw, 70px)/1 var(--display); font-stretch: 100%; white-space: nowrap; margin: 0 0 10px; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat__num { font: 900 clamp(44px, 4.6vw, 70px)/1.15 var(--display); padding-bottom: .04em; font-stretch: 100%; white-space: nowrap; margin: 0 0 10px; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .stat__label { font-weight: 700; margin: 0; }
   .stat__note { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
 
@@ -399,6 +412,24 @@ const process = [
 
   /* Process */
   .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: s; }
+  .step { position: relative; display: flex; flex-direction: column; outline: none; }
+  .step:focus-visible { box-shadow: 0 0 0 2px var(--fire-3); }
+  .step__more { display: grid; grid-template-rows: 1fr; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .step__more > * { min-height: 0; }
+  .step__when { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 13px; font-weight: 700; color: var(--fire-3); letter-spacing: .02em; }
+  .step__when :global(svg) { width: 16px; height: 16px; }
+  .step__more ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; font-size: 14px; color: var(--ink-2); }
+  .step__more li { display: grid; grid-template-columns: 16px 1fr; gap: 9px; align-items: start; }
+  .step__more li :global(svg) { width: 16px; height: 16px; color: var(--fire-2); margin-top: 2px; }
+  @media (hover: hover) and (min-width: 961px) {
+    .step__more { grid-template-rows: 0fr; opacity: 0; margin-top: 0; padding-top: 0; border-color: transparent; overflow: hidden; transition: grid-template-rows .5s var(--ease-out), opacity .4s, margin .5s var(--ease-out), padding .5s var(--ease-out), border-color .4s; }
+    .step__more > * { overflow: hidden; }
+    .steps:hover .step:not(:hover) { opacity: .55; }
+    .step { transition: opacity .4s, transform .5s var(--ease-out), border-color .3s; }
+    .step:hover, .step:focus-within { transform: translateY(-6px); }
+    .step:hover .step__more, .step:focus-within .step__more { grid-template-rows: 1fr; opacity: 1; margin-top: 18px; padding-top: 18px; border-color: var(--line); }
+    .steps { align-items: start; }
+  }
   .step__n { display: block; font: 900 64px/1 var(--display); font-stretch: 120%; color: transparent; -webkit-text-stroke: 1.5px rgba(255, 106, 19, .7); margin-bottom: 28px; }
   @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
@@ -415,6 +446,11 @@ const process = [
   .roi__bars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; height: 64px; align-items: end; }
   .roi__bars i { display: block; height: calc(20% + var(--i) * 7%); border-radius: 4px; background: rgba(255,255,255,.1); transition: background .3s; }
   .roi__bars i.on { background: linear-gradient(var(--fire-3), var(--fire-1)); }
+  .roi__tools { padding-top: 20px; border-top: 1px solid var(--line); }
+  .roi__tools p { margin: 0 0 12px; font-size: 13px; }
+  .roi__btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .roi__btns :global(.btn) { padding: 9px 14px; font-size: 13px; gap: 8px; }
+  .roi__btns :global(svg) { width: 16px; height: 16px; }
   @media (max-width: 860px) { .roi__grid { grid-template-columns: 1fr; } }
 
   /* Guarantee + tools */
