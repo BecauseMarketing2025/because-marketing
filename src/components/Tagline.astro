@@ -1,28 +1,31 @@
 ---
 // "Your Brand On Fire" lockup. Adding .is-brandon collapses "BRAND ON" into "BRANDON"
-// (the founder's name hiding in the middle of the tagline) while "YOUR" and "FIRE" fall away.
+// (the founder's name hiding in the middle of the tagline) while "YOUR" and "FIRE" fall away, and
+// "BAIN" rises underneath in the same block type, with "Founder" in small print below it.
 interface Props { as?: 'h1' | 'p' | 'div'; class?: string; stacked?: boolean; id?: string; hover?: boolean }
 const { as: Tag = 'div', class: cls, stacked = true, id, hover = false } = Astro.props;
 ---
 <Tag class:list={['tg', cls, { 'tg--stacked': stacked }]} id={id} data-tagline data-tagline-hover={hover ? '' : undefined}>
   <span class="sr-only">Your Brand On Fire</span>
   <span class="tg__w tg__your" aria-hidden="true"><span>Your</span></span>
-  <span class="tg__name" aria-hidden="true"><span class="tg__brand">Brand</span><span class="tg__on">On</span></span>
+  <span class="tg__name" aria-hidden="true"><span class="tg__brand">Brand</span><span class="tg__on">On</span><span class="tg__bain"><span class="tg__last">Bain</span><span class="tg__role">Founder</span></span></span>
   <span class="tg__w tg__fire" aria-hidden="true"><span>Fire</span></span>
-  <span class="tg__sig" aria-hidden="true">Brandon Bain · Founder</span>
 </Tag>
 <style>
   .tg { position: relative; isolation: isolate; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .26em; margin: 0;
     font-family: var(--display); font-weight: 900; font-stretch: 115%; text-transform: uppercase; line-height: .86; letter-spacing: -0.02em; }
   .tg--stacked { flex-direction: column; align-items: flex-start; }
   .tg__w { display: inline-block; transition: opacity .7s var(--ease-out), filter .7s var(--ease-out), transform .7s var(--ease-out); }
-  .tg__name { display: inline-flex; white-space: nowrap; }
+  .tg__name { position: relative; display: inline-flex; white-space: nowrap; }
   .tg__brand, .tg__on {
     background: var(--fire); background-size: 220% 100%; background-position: 20% 50%; -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .tg__on { margin-left: .26em; transition: margin-left .8s var(--ease-out); }
-  .tg__sig { position: absolute; left: 0; bottom: -2.2em; font: 700 clamp(11px, 1vw, 14px)/1 var(--body); letter-spacing: .4em; color: var(--fire-3); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .6s .15s, transform .6s .15s var(--ease-out), visibility 0s .75s; white-space: nowrap; }
-  .tg--stacked .tg__sig { bottom: auto; top: calc(66.6% + .2em); left: auto; position: absolute; }
+  .tg__bain { position: absolute; left: 0; top: 100%; display: grid; justify-items: start; gap: .2em; pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(.18em); transition: opacity .6s .15s, transform .7s .15s var(--ease-out), visibility 0s .75s; }
+  .tg__last { display: block; line-height: .86; background: var(--fire); background-size: 220% 100%; background-position: 80% 50%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tg__role { font: 700 clamp(11px, 1vw, 14px)/1 var(--body); letter-spacing: .4em; text-transform: uppercase; color: var(--fire-3); white-space: nowrap; }
+  /* BAIN sits right under BRANDON, so FIRE steps out of its way. */
+  .tg.is-brandon .tg__fire { opacity: 0; }
   .tg.is-brandon .tg__on { margin-left: 0; }
   .tg.is-brandon .tg__w { opacity: .1; filter: blur(3px); }
   .tg.is-brandon .tg__your { transform: translateX(-.15em); }
@@ -32,6 +35,6 @@ const { as: Tag = 'div', class: cls, stacked = true, id, hover = false } = Astro
     background: radial-gradient(46% 30% at 50% 50%, rgba(255, 106, 19, .26), rgba(255, 59, 31, .1) 55%, transparent 100%); }
   .tg--stacked::before { background: radial-gradient(42% 26% at 34% 50%, rgba(255, 106, 19, .26), rgba(255, 59, 31, .1) 55%, transparent 100%); }
   .tg.is-brandon::before { opacity: 1; }
-  .tg.is-brandon .tg__sig { opacity: 1; visibility: visible; transform: none; transition-delay: .15s, .15s, 0s; }
+  .tg.is-brandon .tg__bain { opacity: 1; visibility: visible; transform: none; transition-delay: .15s, .15s, 0s; }
   @keyframes fireShift { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
 </style>

@@ -23,6 +23,7 @@ const src = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
 <div class="match-floor" aria-hidden="true"></div>
 <div class="match-dark" aria-hidden="true"></div>
 <div class="match-warm" aria-hidden="true"></div>
+<div class="match-veil" aria-hidden="true"></div>
 
 <style>
   /* Where the flame sits in the hero. The clip is positioned so its flame (50.5% across, 34% down the
@@ -40,14 +41,17 @@ const src = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
 
   /* Darkness: a huge vignette centred on the flame. Only transform and opacity change, so the
      flicker stays on the compositor. --k (0 to 1) is the flame's brightness right now. */
-  .match-dark, .match-warm { position: absolute; left: calc(var(--fx) + var(--lx, 0px)); top: calc(var(--fy) + var(--ly, 0px)); width: 260vmax; height: 260vmax; pointer-events: none; will-change: transform, opacity; }
-  .match-dark { z-index: 3; margin: -130vmax 0 0 -130vmax;
+  .match-dark, .match-warm { position: absolute; left: calc(var(--fx) + var(--lx, 0px)); top: calc(var(--fy) + var(--ly, 0px)); width: 420vmax; height: 420vmax; pointer-events: none; will-change: transform, opacity; }
+  .match-dark { z-index: 3; margin: -210vmax 0 0 -210vmax;
     background: radial-gradient(circle, rgba(5, 4, 5, 0) 0, rgba(5, 4, 5, .06) 8%, rgba(5, 4, 5, .3) 18%, rgba(5, 4, 5, .45) 30%, rgba(5, 4, 5, .62) 45%, rgba(5, 4, 5, .8) 62%);
-    transform: scale(calc((.62 + var(--k) * .12) * (.2 + var(--ign) * .8)));
+    transform: scale(calc(.384 + var(--k) * .074));
     opacity: calc(1 - var(--sy, 0) * 1.4); }
-  .match-warm { z-index: 3; margin: -130vmax 0 0 -130vmax; mix-blend-mode: soft-light;
+  .match-warm { z-index: 3; margin: -210vmax 0 0 -210vmax; mix-blend-mode: soft-light;
     background: radial-gradient(circle, rgba(255, 174, 43, .9) 0, rgba(255, 106, 19, .55) 6%, rgba(255, 59, 31, .18) 16%, transparent 30%);
-    transform: scale(calc(.5 + var(--k) * .1)); opacity: calc((.5 + var(--k) * .5) * var(--ign) * (1 - var(--sy, 0) * 1.4)); }
+    transform: scale(calc(.31 + var(--k) * .062)); opacity: calc((.5 + var(--k) * .5) * var(--ign) * (1 - var(--sy, 0) * 1.4)); }
+
+  /* Before the match catches, all but the flame is black; this veil fades as it does (opacity only). */
+  .match-veil { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(circle at var(--fx) var(--fy), rgba(5, 4, 5, .15) 0, #050405 16vmax); opacity: calc(1 - var(--ign)); will-change: opacity; }
 
   /* No ember storm or heat haze here: the match is the only light. */
   :global(.hero--match .hero__heat), :global(.hero--match .hero__embers) { display: none; }
