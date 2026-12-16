@@ -12,7 +12,7 @@ import { u } from '../data/url';
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import logo from '../assets/logos/lakeside.png';
-import Flames from './Flames.astro';
+import Embers from './Embers.astro';
 
 const w = WORK.find((x) => x.slug === 'lakeside')!;
 const ver = (file: string) => {
@@ -56,7 +56,6 @@ const stats = STATS.filter((s) => !s.text);
                 <div class="tb__img"><svg viewBox="0 0 100 70" preserveAspectRatio="none"><path d="M0 0L100 70M100 0L0 70" /></svg></div>
               </div>
               <div class="tb__cards"><span></span><span></span><span></span></div>
-              <Flames id="story-flames" class="sf__flames" />
             </div>
             <!-- After: the real build -->
             <div class="sf__after">
@@ -64,7 +63,7 @@ const stats = STATS.filter((s) => !s.text);
               <video class="sf__vid" data-story-video muted loop playsinline preload="none" tabindex="-1"
                 data-webm={`${u('/work/lakeside.webm')}?v=${ver('lakeside.webm')}`} data-mp4={`${u('/work/lakeside.mp4')}?v=${ver('lakeside.mp4')}`}></video>
             </div>
-            <span class="sf__burn"><i></i></span>
+            <Embers id="story-embers" class="sf__embers" />
           </div>
           <span class="sf__tag sf__tag--before">The usual template</span>
           <span class="sf__tag sf__tag--after">Lakeside Floors To Go · our build</span>
@@ -132,11 +131,9 @@ const stats = STATS.filter((s) => !s.text);
   /* Spark: the template burns away from the bottom with the same ragged fire edge as the logo intro. */
   .sf__after { z-index: 1; }
   .sf__before { z-index: 2; -webkit-mask: var(--burn-mask) 50% calc(var(--r) * 100%) / 100% 300% no-repeat; mask: var(--burn-mask) 50% calc(var(--r) * 100%) / 100% 300% no-repeat; }
-  /* Live flames ride the burn edge (edge sits at (1.5 - 2r) of the frame height for this mask). */
-  .sf__before :global(.sf__flames) { top: calc((1.5 - 2 * var(--r)) * 100% - 46%); height: 56%; }
-  .story:not([data-burning]) .sf__before :global(.sf__flames) { display: none; }
-  .sf__burn { position: absolute; inset: 0; z-index: 3; pointer-events: none; filter: blur(3px) brightness(1.15); mix-blend-mode: screen; opacity: calc(min(var(--r) * 20, 1) * min((1 - var(--r)) * 20, 1)); }
-  .sf__burn i { position: absolute; inset: 0; background: linear-gradient(90deg, #FF3B1F, #FF6A13 30%, #FFAE2B 55%, #FF6A13 80%, #FF3B1F); -webkit-mask: var(--burn-edge) 50% calc(var(--r) * 100%) / 100% 300% no-repeat; mask: var(--burn-edge) 50% calc(var(--r) * 100%) / 100% 300% no-repeat; }
+  /* The smoldering ember line rides the burn edge (edge sits at (1.5 - 2r) of the frame height; the line is 75% down the canvas). */
+  .sf__view :global(.sf__embers) { z-index: 3; top: calc((1.5 - 2 * var(--r)) * 100% - 18%); height: 24%; }
+  .story:not([data-burning]) .sf__view :global(.sf__embers) { display: none; }
   .sf__after :global(img), .sf__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .sf__vid { opacity: 0; transition: opacity .6s; } .sf__vid.is-on { opacity: 1; }
   .sf__tag { position: absolute; z-index: 5; left: 16px; bottom: -14px; font: 700 11px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; padding: 8px 12px; border-radius: 99px; transition: opacity .4s; }
@@ -185,7 +182,7 @@ const stats = STATS.filter((s) => !s.text);
     .story { height: auto; --p: 1; --r: 1; --k: 0; --f: 1; padding-block: clamp(72px, 9vw, 120px); }
     .story__stage { position: static; height: auto; padding-top: 0; }
     .story__caps { gap: 28px; } .story__cap { grid-area: auto; opacity: 1; transform: none; }
-    .story__bar, .bp, .sf__tag--before, .sf__burn { display: none; }
+    .story__bar, .bp, .sf__tag--before { display: none; }
     .sf__tag--after, .sf__u2 { opacity: 1; } .sf__u1 { opacity: 0; }
   }
 </style>
