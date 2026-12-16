@@ -436,7 +436,7 @@ function logoWall() {
       slot.appendChild(img);
       requestAnimationFrame(() => requestAnimationFrame(() => img.classList.remove('is-in')));
       old?.classList.add('is-out');
-      window.setTimeout(() => old?.remove(), 950);
+      window.setTimeout(() => old?.remove(), 1300);
     };
     img.src = next.src;
   };
