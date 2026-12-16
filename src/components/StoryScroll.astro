@@ -25,7 +25,7 @@ const scenes = [
 ];
 const stats = STATS.filter((s) => !s.text);
 ---
-<section class="story" aria-labelledby="story-title" data-story data-lit>
+<section class="story" aria-labelledby="story-title" data-story data-lit style={`--burn-mask:url(${u('/brand/burn-mask.svg')});--burn-edge:url(${u('/brand/burn-edge.svg')})`}>
   <div class="story__stage">
     <div class="wrap story__grid">
       <div class="story__copy">
@@ -62,7 +62,7 @@ const stats = STATS.filter((s) => !s.text);
               <video class="sf__vid" data-story-video muted loop playsinline preload="none" tabindex="-1"
                 data-webm={`${u('/work/lakeside.webm')}?v=${ver('lakeside.webm')}`} data-mp4={`${u('/work/lakeside.mp4')}?v=${ver('lakeside.mp4')}`}></video>
             </div>
-            <span class="sf__edge"></span>
+            <span class="sf__burn"><i></i></span>
           </div>
           <span class="sf__tag sf__tag--before">The usual template</span>
           <span class="sf__tag sf__tag--after">Lakeside Floors To Go · our build</span>
@@ -127,10 +127,13 @@ const stats = STATS.filter((s) => !s.text);
   .tb__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%; } .tb__cards span { height: clamp(28px, 5vw, 64px); background: #cbc8c4; border-radius: 4px; }
 
   /* After: burns up from the bottom */
-  .sf__after { clip-path: inset(calc((1 - var(--r)) * 100%) 0 0 0); }
+  /* Spark: the template burns away from the bottom with the same ragged fire edge as the logo intro. */
+  .sf__after { z-index: 1; }
+  .sf__before { z-index: 2; -webkit-mask: var(--burn-mask) 50% calc(var(--r) * 100%) / 100% 300% no-repeat; mask: var(--burn-mask) 50% calc(var(--r) * 100%) / 100% 300% no-repeat; }
+  .sf__burn { position: absolute; inset: 0; z-index: 3; pointer-events: none; filter: blur(3px) brightness(1.15); mix-blend-mode: screen; opacity: calc(min(var(--r) * 20, 1) * min((1 - var(--r)) * 20, 1)); }
+  .sf__burn i { position: absolute; inset: 0; background: linear-gradient(90deg, #FF3B1F, #FF6A13 30%, #FFAE2B 55%, #FF6A13 80%, #FF3B1F); -webkit-mask: var(--burn-edge) 50% calc(var(--r) * 100%) / 100% 300% no-repeat; mask: var(--burn-edge) 50% calc(var(--r) * 100%) / 100% 300% no-repeat; }
   .sf__after :global(img), .sf__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .sf__vid { opacity: 0; transition: opacity .6s; } .sf__vid.is-on { opacity: 1; }
-  .sf__edge { position: absolute; left: -2%; right: -2%; height: 18px; top: calc((1 - var(--r)) * 100% - 9px); background: radial-gradient(50% 50% at 50% 50%, #ffe08a 0, #ffae2b 25%, rgba(255, 106, 19, .8) 50%, transparent 75%); filter: blur(3px); opacity: calc(min(var(--r) * 12, 1) * min((1 - var(--r)) * 12, 1)); mix-blend-mode: screen; }
   .sf__tag { position: absolute; left: 16px; bottom: -14px; font: 700 11px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; padding: 8px 12px; border-radius: 99px; transition: opacity .4s; }
   .sf__tag--before { background: #3a3734; color: #bdb8b1; }
   .sf__tag--after { background: var(--fire); color: #140700; opacity: 0; }
@@ -176,7 +179,7 @@ const stats = STATS.filter((s) => !s.text);
     .story { height: auto; --p: 1; --r: 1; --k: 0; --f: 1; padding-block: clamp(72px, 9vw, 120px); }
     .story__stage { position: static; height: auto; padding-top: 0; }
     .story__caps { gap: 28px; } .story__cap { grid-area: auto; opacity: 1; transform: none; }
-    .story__bar, .bp, .sf__tag--before, .sf__edge { display: none; }
+    .story__bar, .bp, .sf__tag--before, .sf__burn { display: none; }
     .sf__tag--after, .sf__u2 { opacity: 1; } .sf__u1 { opacity: 0; }
   }
 </style>
