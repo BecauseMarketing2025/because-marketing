@@ -58,10 +58,11 @@ export const SERVICES: Service[] = [
 ];
 
 export const TOOLS = [
-  { href: '/marketing-roi-calculator', name: 'Marketing ROI Calculator', blurb: 'Find your break-even before you spend a dollar.', icon: 'chart' },
+  { href: '/marketing-roi-calculator', name: 'Marketing ROI Calculator', blurb: 'True return with margin, repeat buyers and referrals.', icon: 'chart' },
   { href: '/spend-calculator', name: 'Marketing Spend Calculator', blurb: 'How much should you invest? Get a budget range.', icon: 'dial' },
-  { href: '/site-design-estimator', name: 'Website Cost Estimator', blurb: 'Build your site, see the price. Instantly.', icon: 'browser' },
-  { href: '/social-media-management-estimator', name: 'Social Media Estimator', blurb: 'Price out monthly social management.', icon: 'chat' },
+  { href: '/marketing-channel-finder', name: 'Marketing Channel Finder', blurb: 'SEO, ads, social, mail or billboards? Find your best bet.', icon: 'magnet' },
+  { href: '/site-design-estimator', name: 'Website ROI Calculator', blurb: 'See what your website is leaving on the table.', icon: 'browser' },
+  { href: '/social-media-management-estimator', name: 'Social Media Time Calculator', blurb: 'What DIY social really costs you.', icon: 'chat' },
 ];
 
 export const RESOURCES = [

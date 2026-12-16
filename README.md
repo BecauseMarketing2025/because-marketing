@@ -47,7 +47,7 @@ Node 22+.
 | Phone, links, stats, services, testimonials, nav | `src/data/site.ts` |
 | Case studies | `src/data/work.ts` (+ images in `src/assets/work/`) |
 | Service detail pages | `src/data/services.ts` |
-| Calculator prices and assumptions | `src/data/calculators.ts` |
+| Calculator benchmarks and channel-finder scoring | `src/data/calculators.ts` |
 | Blog posts | `src/content/blog/*.md` |
 | Intro animation / tagline | `src/components/Intro.astro`, `src/components/Tagline.astro`, `src/scripts/app.ts` |
 | Mega menu | `src/components/Header.astro` |
@@ -55,7 +55,7 @@ Node 22+.
 ## To confirm before launch
 
 - Official logo files and exact brand colors (the flame mark here is a placeholder interpretation).
-- Calculator prices and ranges in `src/data/calculators.ts` (the Wix calculators couldn't be read, so these are estimates).
+- Calculator benchmarks and channel-finder weights in `src/data/calculators.ts` (general industry rules of thumb, no Because Marketing prices).
 - Full testimonial text and attribution.
 - Privacy policy and terms (current text is a generic placeholder; paste the Wix versions).
 - Case study details for RohmTek, School Safety Solutions, and Know Your Worth Counseling.

@@ -2,36 +2,54 @@
 import CalcPage from '../components/CalcPage.astro';
 import { u } from '../data/url';
 const faqs = [
-  { q: 'How do you calculate marketing ROI?', a: 'Marketing ROI = (gross profit from marketing − marketing cost) ÷ marketing cost. Gross profit is revenue from new customers multiplied by your gross margin, so a $1,000 sale at 40% margin contributes $400 toward paying back your spend.' },
-  { q: 'What is a break-even point in marketing?', a: 'It’s the number of new customers you need each month for marketing to pay for itself: monthly marketing spend ÷ (average sale × gross margin × purchases per customer).' },
+  { q: 'How do you calculate marketing ROI?', a: 'Marketing ROI = (gross profit from marketing − marketing cost) ÷ marketing cost. Gross profit counts the first sale, repeat purchases and the customers your new customers refer, multiplied by your gross margin.' },
+  { q: 'Why include repeat customers and referrals?', a: 'Because that’s where most of the profit hides. A campaign that only breaks even on the first sale can be hugely profitable once repeat purchases and referrals are counted. Judging marketing on the first sale alone undervalues it.' },
+  { q: 'What is a good LTV to CAC ratio?', a: 'Lifetime value (in gross profit) divided by the cost to acquire a customer. 3:1 or better is healthy. Under 1:1 means each customer costs more than they’re worth.' },
   { q: 'What’s a good cost per lead?', a: 'It varies widely by industry. Local services often see $20–$150 per lead, while B2B and high-ticket services can run several hundred dollars. What matters is cost per customer compared to what a customer is worth.' },
 ];
+const sliders = [
+  { id: 'spend', label: 'Monthly marketing spend', min: 250, max: 50000, step: 250, value: 3000 },
+  { id: 'ticket', label: 'Average ticket (sale size)', min: 25, max: 50000, step: 25, value: 1200 },
+  { id: 'margin', label: 'Gross margin', min: 5, max: 95, step: 1, value: 45 },
+  { id: 'cpl', label: 'Cost per lead', min: 5, max: 1000, step: 5, value: 60, hint: 'Not sure? Local services often land between $20 and $150.' },
+  { id: 'close', label: 'Close rate (leads → customers)', min: 1, max: 80, step: 1, value: 20 },
+  { id: 'repeat', label: 'Repeat customer rate', min: 0, max: 90, step: 1, value: 30, hint: 'Share of customers who come back and buy again.' },
+  { id: 'times', label: 'Extra purchases per repeat customer', min: 1, max: 30, step: 1, value: 3, hint: 'Over the life of the relationship.' },
+  { id: 'refer', label: 'Referral rate', min: 0, max: 50, step: 1, value: 10, hint: 'Share of customers who refer someone who buys.' },
+];
 ---
-<CalcPage title="Find your <em>break-even.</em>" seoTitle="Marketing ROI Calculator" path="/marketing-roi-calculator" kicker="ROI calculator" lead="Before you spend a dollar, know how many customers it takes to pay it back, and what the upside looks like if the campaign performs." description="Free marketing ROI calculator: find your break-even point, projected revenue, ROI and return on ad spend from your budget, average sale, margin, cost per lead and close rate." faqs={faqs}>
+<CalcPage title="What’s your marketing <em>really</em> worth?" seoTitle="Marketing ROI Calculator" path="/marketing-roi-calculator" kicker="ROI calculator" lead="Most people judge marketing on the first sale. Add margin, repeat customers and referrals, and the real return comes into view." description="Free marketing ROI calculator: see true return on marketing spend using margin, average ticket, repeat customer rate and referrals. Get break-even, ROAS, customer lifetime value and LTV:CAC." faqs={faqs}>
   <div class="calc" data-roi>
     <form class="calc__form card" onsubmit="return false">
-      <div class="field"><label for="r-spend">Monthly marketing spend <output data-o="spend"></output></label><input class="range" id="r-spend" type="range" min="250" max="50000" step="250" value="3000" data-i="spend" /></div>
-      <div class="field"><label for="r-sale">Average sale value <output data-o="sale"></output></label><input class="range" id="r-sale" type="range" min="50" max="50000" step="50" value="1200" data-i="sale" /></div>
-      <div class="field"><label for="r-margin">Gross margin <output data-o="margin"></output></label><input class="range" id="r-margin" type="range" min="5" max="95" step="1" value="45" data-i="margin" /></div>
-      <div class="field"><label for="r-cpl">Cost per lead <output data-o="cpl"></output></label><input class="range" id="r-cpl" type="range" min="5" max="1000" step="5" value="60" data-i="cpl" /><p class="calc__hint">Not sure? Local services often land between $20 and $150.</p></div>
-      <div class="field"><label for="r-close">Close rate (leads → customers) <output data-o="close"></output></label><input class="range" id="r-close" type="range" min="1" max="80" step="1" value="20" data-i="close" /></div>
-      <div class="field"><label for="r-repeat">Purchases per customer (lifetime) <output data-o="repeat"></output></label><input class="range" id="r-repeat" type="range" min="1" max="20" step="1" value="1" data-i="repeat" /></div>
+      {sliders.map((s) => (
+        <div class="field">
+          <label for={`r-${s.id}`}>{s.label} <output data-o={s.id}></output></label>
+          <input class="range" id={`r-${s.id}`} type="range" min={s.min} max={s.max} step={s.step} value={s.value} data-i={s.id} />
+          {s.hint && <p class="calc__hint">{s.hint}</p>}
+        </div>
+      ))}
     </form>
     <div class="calc__res" aria-live="polite">
-      <p class="kicker">Break-even</p>
-      <p class="calc__big" data-o="be"></p>
-      <p class="calc__sub">new customers a month to pay back your spend.</p>
+      <p class="kicker">Return on every $1 spent</p>
+      <p class="calc__big" data-o="per"></p>
+      <p class="calc__sub">in gross profit, counting repeat sales and referrals. Marketing ROI: <strong data-o="roi"></strong></p>
+      <p class="kicker">Where the profit comes from</p>
+      <div class="calc__bar" data-o="bar"></div>
+      <ul class="calc__legend" data-o="legend"></ul>
       <ul class="calc__rows">
-        <li><span>Leads per month</span><span data-o="leads"></span></li>
-        <li><span>New customers per month</span><span data-o="cust"></span></li>
-        <li><span>Revenue generated</span><span data-o="rev"></span></li>
-        <li><span>Gross profit</span><span data-o="profit"></span></li>
+        <li><span>New customers a month</span><span data-o="cust"></span></li>
+        <li><span>…plus referred customers</span><span data-o="refd"></span></li>
+        <li><span>Lifetime revenue from this month’s spend</span><span data-o="rev"></span></li>
         <li><span>Return on ad spend (ROAS)</span><span data-o="roas"></span></li>
-        <li><span>Marketing ROI</span><span data-o="roi"></span></li>
+        <li><span>Customer lifetime value (profit)</span><span data-o="ltv"></span></li>
+        <li><span>Cost to acquire a customer</span><span data-o="cac"></span></li>
+        <li><span>LTV : CAC</span><span data-o="ratio"></span></li>
+        <li><span>Break-even</span><span data-o="be"></span></li>
       </ul>
       <div class="gauge" aria-hidden="true"><div class="gauge__fill" data-o="gauge"></div><span class="gauge__mark"></span></div>
       <p class="calc__hint gauge__lbl"><span>Losing money</span><span>Break-even</span><span>On fire</span></p>
       <a class="btn btn--fire" href={u('/project-submit-form')}>Help me hit these numbers</a>
+      <p class="calc__note">An estimate for planning. Referrals are counted through every generation of referrals.</p>
     </div>
   </div>
 </CalcPage>
@@ -40,21 +58,39 @@ const faqs = [
   const g = (k: string) => Number(root.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value);
   const o = (k: string) => root.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
   const $ = (n: number) => (n < 0 ? '−$' : '$') + Math.round(Math.abs(n)).toLocaleString();
+  const n1 = (n: number) => (n < 10 ? n.toFixed(1).replace(/\.0$/, '') : Math.round(n).toLocaleString());
+  const colors = ['#ff3b1f', '#ffae2b', '#ffe08a'];
   const calc = () => {
-    const spend = g('spend'), sale = g('sale'), margin = g('margin') / 100, cpl = g('cpl'), close = g('close') / 100, repeat = g('repeat');
-    o('spend').textContent = $(spend); o('sale').textContent = $(sale); o('margin').textContent = `${g('margin')}%`;
-    o('cpl').textContent = $(cpl); o('close').textContent = `${g('close')}%`; o('repeat').textContent = `${repeat}×`;
-    const leads = spend / cpl, cust = leads * close, rev = cust * sale * repeat, profit = rev * margin;
-    const be = spend / (sale * margin * repeat);
+    const spend = g('spend'), ticket = g('ticket'), margin = g('margin') / 100, cpl = g('cpl'), close = g('close') / 100;
+    const repeat = g('repeat') / 100, times = g('times'), refer = g('refer') / 100;
+    o('spend').textContent = $(spend); o('ticket').textContent = $(ticket); o('margin').textContent = `${g('margin')}%`;
+    o('cpl').textContent = $(cpl); o('close').textContent = `${g('close')}%`; o('repeat').textContent = `${g('repeat')}%`;
+    o('times').textContent = `${times}×`; o('refer').textContent = `${g('refer')}%`;
+
+    const direct = (spend / cpl) * close;
+    const total = direct / (1 - refer); // every generation of referrals: d + d·r + d·r² …
+    const referred = total - direct;
+    const perCustRev = ticket * (1 + repeat * times);
+    const firstRev = direct * ticket, repeatRev = direct * ticket * repeat * times, referRev = referred * perCustRev;
+    const rev = firstRev + repeatRev + referRev, profit = rev * margin;
     const roi = (profit - spend) / spend;
-    o('be').textContent = be < 10 ? be.toFixed(1).replace(/\.0$/, '') : Math.ceil(be).toLocaleString();
-    o('leads').textContent = Math.round(leads).toLocaleString();
-    o('cust').textContent = cust < 10 ? cust.toFixed(1) : Math.round(cust).toLocaleString();
-    o('rev').textContent = $(rev); o('profit').textContent = $(profit);
-    o('roas').textContent = `${(rev / spend).toFixed(1)}×`;
-    o('roi').textContent = `${roi >= 0 ? '+' : ''}${Math.round(roi * 100)}%`;
+    const ltv = perCustRev * margin, cac = spend / Math.max(total, 1e-9);
+
+    o('per').textContent = `$${(profit / spend).toFixed(2)}`;
+    o('roi').textContent = `${roi >= 0 ? '+' : ''}${Math.round(roi * 100).toLocaleString()}%`;
     o('roi').style.color = roi >= 0 ? 'var(--fire-3)' : '#ff6b6b';
-    o('gauge').style.width = `${Math.max(2, Math.min(100, 50 + roi * 25))}%`;
+    o('cust').textContent = n1(direct); o('refd').textContent = n1(referred);
+    o('rev').textContent = $(rev); o('roas').textContent = `${(rev / spend).toFixed(1)}×`;
+    o('ltv').textContent = $(ltv); o('cac').textContent = $(cac);
+    const ratio = ltv / cac;
+    o('ratio').textContent = `${ratio.toFixed(1)} : 1`;
+    o('ratio').style.color = ratio >= 3 ? 'var(--fire-3)' : ratio >= 1 ? '' : '#ff6b6b';
+    o('be').textContent = `${n1(spend / ltv)} customers / mo`;
+
+    const parts = [['First sale', firstRev * margin], ['Repeat purchases', repeatRev * margin], ['Referrals', referRev * margin]] as const;
+    o('bar').innerHTML = parts.map(([, v], i) => `<i style="width:${(v / profit) * 100}%;background:${colors[i]}"></i>`).join('');
+    o('legend').innerHTML = parts.map(([l, v], i) => `<li><b style="background:${colors[i]}"></b><span>${l}</span><span>${$(v)}</span></li>`).join('');
+    o('gauge').style.width = `${Math.max(2, Math.min(100, 50 + roi * 12.5))}%`;
   };
   root.addEventListener('input', calc);
   calc();

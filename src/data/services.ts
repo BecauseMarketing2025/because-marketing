@@ -60,9 +60,9 @@ export const SERVICE_PAGES: ServicePage[] = [
     outcomes: ['Consistent brand presence', 'Engaged community', 'Leads from social, not just likes'],
     faqs: [
       { q: 'Which platforms should my business be on?', a: 'Wherever your buyers already spend time. Most local service businesses win on Facebook, Instagram and Google Business; B2B usually belongs on LinkedIn and YouTube.' },
-      { q: 'How much does social media management cost?', a: 'It depends on platforms, posting frequency and whether video and ads are included. Use our social media estimator for a quick monthly range.' },
+      { q: 'How much does social media management cost?', a: 'It depends on platforms, posting frequency and whether video and ads are included. Use our social media calculator to see what doing it yourself costs, then compare.' },
     ],
-    tool: { href: '/social-media-management-estimator', label: 'Estimate your monthly cost' },
+    tool: { href: '/social-media-management-estimator', label: 'What DIY social costs you' },
   },
   {
     slug: 'marketing-automation',
