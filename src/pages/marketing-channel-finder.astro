@@ -27,7 +27,7 @@ const defaults: Record<string, number> = { site: 1, budget: 1, base: 1 };
       <p class="kicker">Your ranked plan</p>
       <ol class="rank" data-o="list"></ol>
       <p class="kicker">Skip for now</p>
-      <p class="calc__hint skip" data-o="skip"></p>
+      <p class="calc__hint finder-skip" data-o="skip"></p>
       <a class="btn btn--fire" href={u('/project-submit-form')}>Build this plan with me</a>
       <p class="calc__note">A starting point based on common patterns, not a guarantee. Dollar amounts split the middle of your budget answer.</p>
     </div>
@@ -69,7 +69,7 @@ const defaults: Record<string, number> = { site: 1, budget: 1, base: 1 };
   calc();
 </script>
 <style>
-  .skip { margin-bottom: 24px; }
+  .finder-skip { margin-bottom: 24px; }
   legend { display: flex; align-items: center; gap: 10px; }
   .fq { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(255,106,19,.16); color: var(--fire-3); font-size: 12px; font-weight: 800; flex: none; }
   .calc__big--sm { font-size: clamp(34px, 4vw, 52px); line-height: 1.05; }
