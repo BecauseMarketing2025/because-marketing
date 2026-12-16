@@ -14,7 +14,6 @@ function intro() {
   const timers: number[] = [];
   const done = () => {
     timers.forEach(clearTimeout);
-    try { sessionStorage.setItem('bm-intro', '1'); } catch {}
     root.classList.remove('intro');
     el.remove();
     heroBrandonPeek();

@@ -1,12 +1,14 @@
 ---
 import Tagline from './Tagline.astro';
-// Shown once per browser session on the home page. A tiny inline script in <head> adds
-// html.intro before first paint only when it should play (not reduced motion, not seen yet),
-// so repeat visitors and no-JS visitors never see a flash.
+import { u } from '../data/url';
+// Plays on every entry to the site (arriving from outside, or a reload), on any page.
+// A tiny inline script in <head> adds html.intro before first paint only when it should play
+// (not on clicks between pages, not with reduced motion), so no-JS visitors never see a flash.
 ---
 <div class="intro" data-intro aria-hidden="true">
   <div class="intro__glow"></div>
   <div class="intro__stage">
+    <img class="intro__bird" src={u('/brand/phoenix-hero.webp')} width="741" height="1100" alt="" />
     <Tagline class="intro__tg" stacked={false} />
   </div>
   <div class="intro__sparks">{Array.from({ length: 14 }).map((_, i) => <i style={`--i:${i}`}></i>)}</div>
@@ -20,7 +22,9 @@ import Tagline from './Tagline.astro';
   }
   :global(html.intro) body { overflow: hidden; }
   .intro__glow { position: absolute; inset: auto 0 -40vh; height: 80vh; background: radial-gradient(50% 60% at 50% 100%, rgba(255, 80, 20, .45), transparent 70%); opacity: 0; animation: glowUp 2.2s .6s var(--ease-out) forwards; }
-  .intro__stage { position: relative; padding-inline: 5vw; }
+  .intro__stage { position: relative; padding-inline: 5vw; display: grid; justify-items: center; gap: clamp(16px, 3vh, 32px); }
+  .intro__bird { height: clamp(120px, 24vh, 240px); width: auto; clip-path: inset(100% -30% -30% -30%); filter: brightness(2.2) drop-shadow(0 0 30px rgba(255, 110, 30, .9)); animation: birdIn 1.1s .05s cubic-bezier(.2, .8, .2, 1) forwards; }
+  @keyframes birdIn { 70% { clip-path: inset(-30%); } 99% { clip-path: inset(-30%); } to { clip-path: none; filter: brightness(1) drop-shadow(0 0 22px rgba(255, 80, 20, .55)); } }
   .intro__stage :global(.tg) { font-size: clamp(38px, 10vw, 150px); justify-content: center; }
   .intro__stage :global(.tg__w > span), .intro__stage :global(.tg__brand), .intro__stage :global(.tg__on) { display: inline-block; animation: rise .8s var(--ease-out) both; }
   .intro__stage :global(.tg__your > span) { animation-delay: .05s; }

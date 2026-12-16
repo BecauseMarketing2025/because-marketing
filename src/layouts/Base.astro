@@ -15,12 +15,11 @@ interface Props {
   type?: 'website' | 'article';
   jsonLd?: Record<string, unknown>[];
   crumbs?: { name: string; href: string }[];
-  intro?: boolean;
   published?: string;
   noindex?: boolean;
 }
 const {
-  title, description, image = SITE.ogImage, type = 'website', jsonLd = [], crumbs, intro = false, published,
+  title, description, image = SITE.ogImage, type = 'website', jsonLd = [], crumbs, published,
 } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.props.path ?? (Astro.url.pathname.replace(base, '') || '/');
@@ -94,13 +93,13 @@ const ld = [org, ...(path === '/' ? [website] : []), ...(breadcrumb ? [breadcrum
   <meta name="twitter:image" content={ogImage} />
   <meta property="fb:admins" content="because.marketing" />
 
-  <script is:inline set:html={`document.documentElement.classList.add('js');${intro ? `try{if(!sessionStorage.getItem('bm-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro')}}catch(e){}` : ''}`} />
+  <script is:inline set:html={`document.documentElement.classList.add('js');/* Logo intro plays on every entry from outside the site and on reload, not on clicks between pages. */try{var r=document.referrer,s=false;try{s=!!r&&new URL(r).origin===location.origin}catch(e){}var n=performance.getEntriesByType('navigation')[0],t=n&&n.type;if((t==='reload'||(!s&&t!=='back_forward'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro')}}catch(e){}`} />
   {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
   <slot name="head" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  {intro && <Intro />}
+  <Intro />
   <Header />
   <main id="main"><slot /></main>
   <Footer />
