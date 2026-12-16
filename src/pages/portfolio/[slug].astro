@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CTA from '../../components/CTA.astro';
-import CaseCover from '../../components/CaseCover.astro';
+import CaseMedia from '../../components/CaseMedia.astro';
 import Icon from '../../components/Icon.astro';
 import { WORK, type CaseStudy } from '../../data/work';
 import { SITE } from '../../data/site';
@@ -30,6 +30,7 @@ const ld = [{
         <Breadcrumbs items={crumbs} />
         <div class="cs-hero__tags" data-reveal>
           {w.isNew && <span class="pill pill--fire">New client</span>}
+          {w.categories.map((c) => <span class="pill pill--cat">{c}</span>)}
           <span class="pill">{w.industry}</span>
           {w.location && <span class="pill"><Icon name="pin" /> {w.location}</span>}
         </div>
@@ -40,13 +41,18 @@ const ld = [{
       </div>
     </header>
 
-    <div class="wrap cs-shot" data-reveal="scale">
-      <div class="cs-shot__frame">
+    <div class:list={['wrap cs-shot', { 'cs-shot--phone': w.mobileImage }]} data-reveal="scale">
+      <div class="cs-shot__frame" data-case>
         <div class="cs-shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>{w.urlLabel ?? w.client}</span></div>
-        {w.image
-          ? <Image src={w.image} alt={`${w.client} website homepage designed by Because Marketing`} widths={[700, 1100, 1440]} sizes="(max-width: 1280px) 100vw, 1240px" loading="eager" fetchpriority="high" />
-          : <div class="cs-shot__cover"><CaseCover w={w} large /></div>}
+        <div class:list={['cs-shot__media', { 'cs-shot__cover': !w.image }]}>
+          <CaseMedia w={w} widths={[700, 1100, 1440]} sizes="(max-width: 1280px) 100vw, 1240px" eager large />
+        </div>
       </div>
+      {w.mobileImage && (
+        <div class="cs-phone" aria-hidden="true">
+          <Image src={w.mobileImage} alt="" widths={[220, 340]} sizes="(max-width: 860px) 30vw, 260px" loading="lazy" decoding="async" />
+        </div>
+      )}
     </div>
 
     <section class="section--tight">
@@ -63,7 +69,7 @@ const ld = [{
         <div class="cs-main">
           <h2 class="h3">The challenge</h2>
           <p class="lead">{w.challenge}</p>
-          <h2 class="h3">What we built</h2>
+          <h2 class="h3">{w.categories.length === 1 && w.categories[0] === 'SEO' ? 'What we do' : 'What we built'}</h2>
           <ol class="cs-steps">
             {w.approach.map((a, i) => <li data-reveal style={`--d:${i}`}><span>{String(i + 1).padStart(2, '0')}</span><p>{a}</p></li>)}
           </ol>
@@ -95,8 +101,15 @@ const ld = [{
   .cs-shot__bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #1c191e; border-bottom: 1px solid var(--line); }
   .cs-shot__bar i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.15); }
   .cs-shot__bar span { margin-left: 14px; font-size: 12px; color: var(--muted); }
-  .cs-shot__frame :global(img) { width: 100%; }
+  .cs-shot { position: relative; }
+  .cs-shot__media { position: relative; aspect-ratio: 16/10; }
+  .cs-shot__media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
   .cs-shot__cover { aspect-ratio: 16/9; }
+  .cs-shot--phone .cs-shot__frame { margin-right: clamp(40px, 9vw, 150px); }
+  .cs-phone { position: absolute; right: var(--gutter, 24px); bottom: clamp(-60px, -4vw, -24px); width: clamp(120px, 20vw, 260px); aspect-ratio: 390/844; border-radius: clamp(18px, 2.4vw, 34px); overflow: hidden; border: clamp(4px, .6vw, 8px) solid #1c191e; background: #1c191e; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8), 0 0 0 1px var(--line-2); z-index: 2; }
+  .cs-phone :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .pill--cat { border-color: color-mix(in srgb, var(--c-ac) 60%, transparent); }
+  .cs-shot--phone + section { padding-top: clamp(64px, 8vw, 110px); }
   .cs-body { display: grid; grid-template-columns: 300px 1fr; gap: clamp(32px, 6vw, 88px); padding-top: 32px; }
   .cs-facts dl { margin: 0; display: grid; gap: 18px; position: sticky; top: calc(var(--header-h) + 24px); }
   .cs-facts dt { font: 700 11px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }

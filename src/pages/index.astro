@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Tagline from '../components/Tagline.astro';
@@ -7,12 +8,15 @@ import Icon from '../components/Icon.astro';
 import CTA from '../components/CTA.astro';
 import Testimonials from '../components/Testimonials.astro';
 import Comparison from '../components/Comparison.astro';
-import CaseCover from '../components/CaseCover.astro';
+import CaseMedia from '../components/CaseMedia.astro';
+import SiteWall from '../components/SiteWall.astro';
 import PostCard from '../components/PostCard.astro';
 import { SITE, STATS, SERVICES, CLIENT_NAMES, TOOLS } from '../data/site';
 import { WORK } from '../data/work';
 import { u } from '../data/url';
 
+const svcImgs = import.meta.glob<{ default: ImageMetadata }>('../assets/services/*.jpg', { eager: true });
+const svcImg = (slug: string) => svcImgs[`../assets/services/${slug}.jpg`]?.default;
 const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 const process = [
   { n: '01', t: 'Consult', d: 'A free 15-minute call. We learn your goals, your budget and what “winning” looks like for you.', when: '15 minutes · free',
@@ -103,9 +107,10 @@ const process = [
         </div>
         <p class="lead" data-reveal style="--d:2">Build it, grow it, sell it. One team for the whole journey, so nothing gets lost between the logo designer, the web developer and the ad guy.</p>
       </div>
-      <ol class="svc-list">
+      <ol class="svc-list" data-svc-list>
         {SERVICES.map((s, i) => (
           <li data-reveal style={`--d:${i % 3}`}>
+            {svcImg(s.slug) && <span class="svc__pv" aria-hidden="true"><Image src={svcImg(s.slug)!} alt="" widths={[320, 480]} sizes="320px" loading="lazy" decoding="async" /></span>}
             <a class="svc" href={u(s.href)}>
               <span class="svc__n">{String(i + 1).padStart(2, '0')}</span>
               <span class="svc__name">{s.name}</span>
@@ -134,15 +139,13 @@ const process = [
             <li class="wc">
               <a href={u(`/portfolio/${w.slug}`)} class="wc__link">
                 <div class="wc__media">
-                  {w.image
-                    ? <Image src={w.image} alt={`${w.client} website by Because Marketing`} widths={[480, 760, 1100]} sizes="(max-width: 960px) 82vw, 560px" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
-                    : <CaseCover w={w} />}
+                  <CaseMedia w={w} widths={[480, 760, 1100]} sizes="(max-width: 960px) 82vw, 560px" />
                   {w.isNew && <span class="pill pill--fire wc__new">New client</span>}
                 </div>
                 <div class="wc__meta">
                   <div>
                     <h3 class="wc__title">{w.client}</h3>
-                    <p class="wc__ind">{w.industry}</p>
+                    <p class="wc__ind">{w.categories.join(' · ')} · {w.industry}</p>
                   </div>
                   <span class="wc__go"><Icon name="arrow-up-right" /></span>
                 </div>
@@ -160,6 +163,18 @@ const process = [
       </div>
       <div class="work__progress wrap" aria-hidden="true"><span></span></div>
     </div>
+  </section>
+
+  <!-- ================= 200+ SITES WALL ================= -->
+  <section class="section--tight sites-wall" aria-labelledby="wall-title">
+    <div class="wrap sec-head">
+      <div>
+        <p class="kicker" data-reveal>200+ websites launched</p>
+        <h2 class="h2" id="wall-title" data-reveal style="--d:1">Every industry. <span class="fire-text">Every budget.</span></h2>
+      </div>
+      <a class="link-arrow" href={u('/websites')} data-reveal style="--d:2">Website design <Icon name="arrow" /></a>
+    </div>
+    <SiteWall />
   </section>
 
   <!-- ================= PROCESS ================= -->
@@ -363,6 +378,15 @@ const process = [
 
   /* Services list */
   .svc-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .svc-list > li { position: relative; }
+  /* Hover preview: a photo of real work that follows the pointer along the row (desktop pointers only). */
+  .svc__pv { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .svc__pv { display: block; position: absolute; z-index: 3; top: 50%; left: var(--mx, 60%); width: 300px; aspect-ratio: 4/3; border-radius: 16px; overflow: hidden; pointer-events: none; opacity: 0; transform: translate(-50%, -50%) rotate(-5deg) scale(.7); transition: opacity .35s var(--ease-out), transform .5s var(--ease-out); box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); }
+    .svc__pv :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .svc-list > li:hover .svc__pv { opacity: 1; transform: translate(-50%, -50%) rotate(-3deg) scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) { .svc__pv { transition: none; } }
   .svc { position: relative; display: grid; grid-template-columns: 60px minmax(0, 1.1fr) minmax(0, 1fr) 56px; gap: 24px; align-items: center; padding: 28px 8px; border-bottom: 1px solid var(--line); text-decoration: none; overflow: hidden; isolation: isolate; }
   .svc::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--fire); transform: scaleY(0); transform-origin: bottom; transition: transform .55s var(--ease-out); }
   .svc:hover::before, .svc:focus-visible::before { transform: scaleY(1); }

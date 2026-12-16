@@ -367,6 +367,48 @@ function magnetic() {
   });
 }
 
+// Case study cards: play a 5-second scroll-through of the site while the pointer is over the card.
+// Desktop pointers only; the video file is only requested on the first hover.
+function caseVideos() {
+  if (reduced || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if ((navigator as any).connection?.saveData) return;
+  $$<HTMLVideoElement>('[data-case-video]').forEach((v) => {
+    const card = v.closest('a, [data-case]') || v.parentElement!;
+    let timer = 0;
+    const load = () => {
+      if (v.dataset.loaded) return;
+      v.dataset.loaded = '1';
+      const webm = v.canPlayType('video/webm; codecs="vp9"') ? v.dataset.webm : '';
+      v.src = webm || v.dataset.mp4 || '';
+    };
+    card.addEventListener('pointerenter', () => {
+      load();
+      clearTimeout(timer);
+      v.currentTime = 0;
+      const p = v.play();
+      const on = () => v.classList.add('is-on');
+      if (v.readyState >= 2) on(); else v.addEventListener('playing', on, { once: true });
+      p?.catch(() => {});
+    });
+    card.addEventListener('pointerleave', () => {
+      v.classList.remove('is-on');
+      timer = window.setTimeout(() => v.pause(), 450);
+    });
+  });
+}
+
+// Services list: the hover preview image follows the pointer horizontally.
+function svcPreview() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  $$('[data-svc-list] > li').forEach((li) => {
+    li.addEventListener('pointermove', (e) => {
+      const r = li.getBoundingClientRect();
+      const x = Math.min(r.width - 170, Math.max(170, e.clientX - r.left + 40));
+      li.style.setProperty('--mx', `${x}px`);
+    }, { passive: true });
+  });
+}
+
 intro();
 header();
 mega();
@@ -380,6 +422,8 @@ hscroll();
 ranges();
 liteYT();
 magnetic();
+caseVideos();
+svcPreview();
 phoenix();
 if (!root.classList.contains('intro')) heroBrandonPeek();
 const idle = (window as any).requestIdleCallback || ((cb: () => void) => setTimeout(cb, 200));

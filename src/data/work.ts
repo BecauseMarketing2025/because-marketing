@@ -1,8 +1,12 @@
-import cowboy from '../assets/work/cowboy-jack.png';
-import lakeside from '../assets/work/lakeside.png';
-import fleet from '../assets/work/texas-pro-fleet.png';
-import xl from '../assets/work/xtreme-living.png';
 import type { ImageMetadata } from 'astro';
+
+// Screenshots are captured from the live sites after the hero has fully loaded (1440x900 desktop, 390x844 @2x mobile).
+// Hover videos live in public/work/<slug>.webm|.mp4 (960x600, 5 s scroll, muted).
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/work/*.jpg', { eager: true });
+const shot = (name: string) => shots[`../assets/work/${name}.jpg`]?.default;
+
+export const CATEGORIES = ['Website Design', 'Application Development', 'SEO'] as const;
+export type Category = (typeof CATEGORIES)[number];
 
 export type CaseStudy = {
   slug: string; // /portfolio/<slug>. "lakeside" and "cowboy-jack" keep their existing Wix URLs.
@@ -15,6 +19,9 @@ export type CaseStudy = {
   url?: string;
   urlLabel?: string;
   image?: ImageMetadata;
+  mobileImage?: ImageMetadata;
+  video?: boolean; // has /work/<slug>.webm + .mp4 hover preview
+  categories: Category[];
   palette: [string, string, string]; // bg, accent, ink for the typographic cover when no screenshot
   mark: string; // big letterform for the typographic cover
   headline: string;
@@ -30,6 +37,10 @@ export type CaseStudy = {
 export const WORK: CaseStudy[] = [
   {
     slug: 'lakeside',
+    categories: ['Website Design'],
+    image: shot('lakeside'),
+    mobileImage: shot('lakeside-mobile'),
+    video: true,
     client: 'Lakeside Floors To Go',
     title: 'Lakeside Floors To Go Website Case Study',
     description:
@@ -39,7 +50,6 @@ export const WORK: CaseStudy[] = [
     year: '2026',
     url: 'https://becausemarketing2025.github.io/lakeside-floors/',
     urlLabel: 'View the homepage concept',
-    image: lakeside,
     palette: ['#14181f', '#d1222f', '#f6f1ea'],
     mark: 'L',
     headline: 'Floors for the way you live.',
@@ -59,6 +69,10 @@ export const WORK: CaseStudy[] = [
   },
   {
     slug: 'cowboy-jack',
+    categories: ['Website Design'],
+    image: shot('cowboy-jack'),
+    mobileImage: shot('cowboy-jack-mobile'),
+    video: true,
     client: 'Cowboy Jack',
     title: 'Cowboy Jack Website Case Study',
     description:
@@ -67,7 +81,6 @@ export const WORK: CaseStudy[] = [
     year: '2026',
     url: 'https://becausemarketing2025.github.io/cowboy-jack/',
     urlLabel: 'View the website concept',
-    image: cowboy,
     palette: ['#1d3b8f', '#f5a623', '#fff8ec'],
     mark: 'CJ',
     headline: 'Yee-haw meets e-commerce.',
@@ -87,6 +100,10 @@ export const WORK: CaseStudy[] = [
   },
   {
     slug: 'texas-pro-fleet',
+    categories: ['Website Design', 'Application Development'],
+    image: shot('texas-pro-fleet'),
+    mobileImage: shot('texas-pro-fleet-mobile'),
+    video: true,
     client: 'Texas Pro Fleet (Luke Prentiss)',
     title: 'Texas Pro Fleet Website Case Study',
     description:
@@ -94,9 +111,8 @@ export const WORK: CaseStudy[] = [
     industry: 'Commercial fleet leasing',
     location: 'Texas',
     year: '2026',
-    url: 'https://www.texasprofleet.com',
+    // texasprofleet.com 301s to an unrelated site as of Dec 2026, so no outbound link until that's fixed.
     urlLabel: 'TexasProFleet.com',
-    image: fleet,
     palette: ['#13202d', '#b8893b', '#f4f1ea'],
     mark: 'TPF',
     headline: 'Acquire smarter. Manage better. Replace strategically.',
@@ -116,6 +132,10 @@ export const WORK: CaseStudy[] = [
   },
   {
     slug: 'xtreme-living',
+    categories: ['Website Design'],
+    image: shot('xtreme-living'),
+    mobileImage: shot('xtreme-living-mobile'),
+    video: true,
     client: 'Xtreme Luxury Living',
     title: 'Xtreme Luxury Living Website Case Study',
     description:
@@ -123,7 +143,6 @@ export const WORK: CaseStudy[] = [
     industry: 'Luxury real estate investment',
     location: 'Houston, TX',
     year: '2026',
-    image: xl,
     palette: ['#070b14', '#c9d4e6', '#f1f4f9'],
     mark: 'XL',
     headline: 'Self-funded luxury rentals.',
@@ -143,6 +162,10 @@ export const WORK: CaseStudy[] = [
   },
   {
     slug: 'rohmtek',
+    categories: ['Website Design'],
+    image: shot('rohmtek'),
+    mobileImage: shot('rohmtek-mobile'),
+    video: true,
     client: 'RohmTek',
     title: 'RohmTek Website Case Study',
     description:
@@ -170,6 +193,10 @@ export const WORK: CaseStudy[] = [
   },
   {
     slug: 'school-safety-solutions',
+    categories: ['Website Design'],
+    image: shot('school-safety-solutions'),
+    mobileImage: shot('school-safety-solutions-mobile'),
+    video: true,
     client: 'School Safety Solutions',
     title: 'School Safety Solutions Website Case Study',
     description:
@@ -197,10 +224,13 @@ export const WORK: CaseStudy[] = [
   },
   {
     slug: 'know-your-worth-counseling',
+    categories: ['SEO'],
+    image: shot('know-your-worth-counseling'),
+    mobileImage: shot('know-your-worth-counseling-mobile'),
     client: 'Know Your Worth Counseling',
-    title: 'Know Your Worth Counseling Website',
+    title: 'Know Your Worth Counseling SEO Case Study',
     description:
-      'Know Your Worth Counseling and Wellness offers online counseling and medication management across Texas. Our newest client: a warm, welcoming site built to help people take the first step.',
+      'Know Your Worth Counseling and Wellness offers online counseling and medication management across Texas. Because Marketing runs their SEO: statewide telehealth visibility, service-page search structure and local signals.',
     industry: 'Mental health & telehealth',
     location: 'Southlake, TX · serving all of Texas',
     year: '2026',
@@ -208,20 +238,50 @@ export const WORK: CaseStudy[] = [
     urlLabel: 'KnowYourWorthCounseling.com',
     palette: ['#2b2238', '#e8a598', '#fbf5f2'],
     mark: 'K',
-    headline: 'When you know your worth, you live differently.',
+    headline: 'Found by the people who need it most.',
     summary:
-      'A women-owned virtual practice offering individual, couples, family and teen counseling, EMDR and psychiatric medication management statewide. The site has one job: make reaching out feel safe.',
+      'A women-owned virtual practice offering counseling, EMDR and psychiatric medication management statewide. Our job is search: making sure Texans looking for online therapy find Know Your Worth first.',
     challenge:
-      'People looking for a therapist are often at a hard moment. The site needs to feel human, explain services and insurance plainly, and make booking a first session the easiest thing on the page, while ranking for “online counseling in Texas.”',
+      'Online therapy is one of the most competitive searches in Texas, crowded by national telehealth brands with huge budgets. A local, statewide practice needed to show up for “online counseling in Texas” and for each specialty, without sounding like an ad.',
     approach: [
-      'Warm, welcoming tone: “You belong here.”',
-      'Service pages for counseling, EMDR, Christian counseling, medication management and GeneSight testing.',
-      'Clinician profiles that help people choose the right fit.',
-      'Statewide telehealth SEO for Texas, anchored by the Southlake office.',
+      'Keyword map built around how people actually search: by need (anxiety, couples, teens), by treatment (EMDR, medication management) and by place.',
+      'On-page SEO across every service page: titles, headings, internal links and FAQ structure that answers real questions.',
+      'Statewide telehealth targeting anchored by the Southlake office, with Google Business Profile and local citation work.',
+      'Monthly reporting on rankings, calls and booked sessions, so effort goes where it produces appointments.',
     ],
-    features: ['Clinician profiles', 'Service pages', 'Insurance info', 'Telehealth booking path', 'Statewide SEO'],
-    services: ['Website design', 'SEO', 'Copywriting'],
+    features: ['Keyword strategy', 'On-page optimization', 'Google Business Profile', 'Local citations', 'Monthly ranking reports'],
+    services: ['SEO', 'Local SEO', 'Content strategy', 'Reporting'],
     isNew: true,
+  },
+  {
+    slug: 'bednet',
+    categories: ['Application Development'],
+    image: shot('bednet'),
+    mobileImage: shot('bednet-mobile'),
+    video: true,
+    client: 'BedNet (Bedhead Network)',
+    title: 'BedNet Private Industry Network App Case Study',
+    description:
+      'BedNet is a private, members-only network for mattress and furniture industry professionals. Because Marketing designed and built the web app: verified applications, LinkedIn sign-in, member approvals and a daily editorial note.',
+    industry: 'Mattress & furniture industry network',
+    year: '2026',
+    url: 'https://www.bedheadnetwork.com',
+    urlLabel: 'BedheadNetwork.com',
+    palette: ['#1b0d24', '#e07aa0', '#fdf8ee'],
+    mark: 'Bn',
+    headline: 'Connect with industry leaders.',
+    summary:
+      'Manufacturers, retailers, distributors and suppliers in the sleep and furniture business needed a place of their own. BedNet is a private network where every member is verified and every conversation is with someone in the trade.',
+    challenge:
+      'Open social networks are noisy and full of people outside the industry. BedNet needed to feel exclusive and trustworthy from the first screen, keep the wrong people out without slowing the right people down, and give members a reason to come back every day.',
+    approach: [
+      'A calm, editorial first screen: who it’s for, what members get and one clear choice between signing in and applying.',
+      'Apply with LinkedIn: name, photo and email import in one click, with a manual path for anyone who prefers it.',
+      'Application and approval flow so every member is a verified industry professional before they get access.',
+      '“A note for today”: a short daily editorial line that gives members a reason to open the app.',
+    ],
+    features: ['Members-only access', 'LinkedIn sign-in & sharing', 'Application & approval flow', 'Member profiles', 'Daily editorial note'],
+    services: ['Web app design', 'Application development', 'Authentication & onboarding', 'Brand'],
   },
 ];
 

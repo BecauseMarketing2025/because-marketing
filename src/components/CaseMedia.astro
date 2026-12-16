@@ -1,0 +1,29 @@
+---
+// Case study media: the captured screenshot, plus (desktop, on hover) a 5-second scroll-through video.
+// The video has no src until the card is hovered, so it costs nothing on load or on touch devices.
+import { Image } from 'astro:assets';
+import CaseCover from './CaseCover.astro';
+import type { CaseStudy } from '../data/work';
+import { u } from '../data/url';
+interface Props { w: CaseStudy; widths: number[]; sizes: string; eager?: boolean; large?: boolean }
+const { w, widths, sizes, eager = false, large = false } = Astro.props;
+const built = w.categories.some((c) => c !== 'SEO');
+const alt = built ? `${w.client} ${w.categories.includes('Application Development') && !w.categories.includes('Website Design') ? 'web app' : 'website'} by Because Marketing` : `${w.client} website`;
+---
+{w.image
+  ? <Image src={w.image} alt={alt} widths={widths} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
+  : <CaseCover w={w} large={large} />}
+{w.video && (
+  <video class="case-vid" data-case-video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
+    data-webm={u(`/work/${w.slug}.webm`)} data-mp4={u(`/work/${w.slug}.mp4`)}></video>
+)}
+{w.video && <span class="case-vid__hint" aria-hidden="true"><i></i>Hover to preview</span>}
+<style>
+  .case-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .45s var(--ease-out); pointer-events: none; z-index: 1; }
+  .case-vid.is-on { opacity: 1; }
+  .case-vid__hint { position: absolute; right: 14px; bottom: 14px; z-index: 2; display: none; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; font: 600 12px/1 var(--body); letter-spacing: .04em; color: #fff; background: rgba(11,10,12,.62); backdrop-filter: blur(8px); transition: opacity .3s; }
+  .case-vid__hint i { width: 0; height: 0; border-left: 7px solid #FFAE2B; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
+  .case-vid.is-on ~ .case-vid__hint { opacity: 0; }
+  @media (hover: hover) and (pointer: fine) { .case-vid__hint { display: inline-flex; } }
+  @media (prefers-reduced-motion: reduce) { .case-vid, .case-vid__hint { display: none !important; } }
+</style>

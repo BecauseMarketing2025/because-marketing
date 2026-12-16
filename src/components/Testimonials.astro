@@ -2,6 +2,10 @@
 import { TESTIMONIALS } from '../data/site';
 import Icon from './Icon.astro';
 import { u } from '../data/url';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/people/*.jpg', { eager: true });
+const photo = (name: string) => photos[`../assets/people/${name.toLowerCase().replace(/[^a-z]+/g, '-')}.jpg`]?.default;
 const rows = [TESTIMONIALS.slice(0, 4), TESTIMONIALS.slice(4)];
 ---
 <section class="section section--cream tst" aria-labelledby="tst-title">
@@ -16,7 +20,10 @@ const rows = [TESTIMONIALS.slice(0, 4), TESTIMONIALS.slice(4)];
           <figure class="tst__card" aria-hidden={dup === 1 ? 'true' : undefined}>
             <div class="tst__stars" role="img" aria-label="5 out of 5 stars">{[1,2,3,4,5].map(() => <Icon name="star" />)}</div>
             <blockquote>“{t.quote}”</blockquote>
-            <figcaption><strong>{t.name}</strong><span>{t.role}{t.company && `, ${t.company}`}</span></figcaption>
+            <figcaption>
+              {photo(t.name) && <Image class="tst__ph" src={photo(t.name)!} alt={dup === 1 ? '' : t.name} width={56} height={56} densities={[1, 2]} loading="lazy" decoding="async" />}
+              <span class="tst__who"><strong>{t.name}</strong><span>{t.role}{t.company && `, ${t.company}`}</span></span>
+            </figcaption>
           </figure>
         )))}
       </div>
@@ -37,8 +44,10 @@ const rows = [TESTIMONIALS.slice(0, 4), TESTIMONIALS.slice(4)];
   .tst__stars { display: flex; gap: 3px; color: #f59e0b; }
   .tst__stars :global(svg) { width: 16px; height: 16px; fill: currentColor; }
   .tst__card blockquote { margin: 0; font: 600 19px/1.4 var(--display); color: var(--cream-ink); flex: 1; }
-  .tst__card figcaption { display: grid; font-size: 14px; }
-  .tst__card figcaption span { color: #6b625a; }
+  .tst__card figcaption { display: flex; align-items: center; gap: 14px; font-size: 14px; }
+  .tst__who { display: grid; }
+  .tst__who span { color: #6b625a; }
+  .tst__card :global(.tst__ph) { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(255,106,19,.45); }
   .tst__foot { margin-top: 36px; }
   @keyframes tscroll { to { transform: translateX(calc(-50% - 10px)); } }
 </style>
