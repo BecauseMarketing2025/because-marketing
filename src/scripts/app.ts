@@ -394,6 +394,32 @@ function phoenix() {
   addEventListener('scroll', () => { sy = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight || 1))); queue(); }, { passive: true });
 }
 
+/* ---------- Snap: leaving the hero downward settles the selling-points strip right under the menu ---------- */
+function uspSnap() {
+  const strip = $('.usp');
+  const hero = $('[data-hero]');
+  if (!strip || !hero) return;
+  let lastY = scrollY, dir = 0, timer = 0, snapping = false;
+  const headerH = () => parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) || 72;
+  const settle = () => {
+    if (snapping || dir <= 0 || root.classList.contains('intro')) return;
+    const top = strip.getBoundingClientRect().top - headerH();
+    // Only between the bottom of the hero's first glance and the strip reaching the menu.
+    if (top > 4 && top < innerHeight * 0.8) {
+      snapping = true;
+      window.scrollTo({ top: scrollY + top, behavior: reduced ? 'auto' : 'smooth' });
+      window.setTimeout(() => { snapping = false; }, 700);
+    }
+  };
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (Math.abs(y - lastY) > 1) dir = Math.sign(y - lastY);
+    lastY = y;
+    clearTimeout(timer);
+    timer = window.setTimeout(settle, 140);
+  }, { passive: true });
+}
+
 function magnetic() {
   if (reduced || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   $$('[data-magnetic]').forEach((el) => {
@@ -551,6 +577,7 @@ function navTab() {
 
 intro();
 header();
+uspSnap();
 mega();
 mobileMenu();
 reveal();
