@@ -51,7 +51,6 @@ const process = [
           </div>
         </div>
       </div>
-      <p class="hero__hint" aria-hidden="true">Psst… hover the headline.</p>
     </div>
     <a class="hero__scroll" href="#proof" aria-label="Scroll to learn more"><span></span></a>
   </section>
@@ -289,7 +288,6 @@ const process = [
   :global(.hero__tg .tg__sig) { font-size: clamp(11px, 1vw, 14px); }
   .hero__foot { display: grid; gap: 28px; margin-top: clamp(36px, 4.5vw, 56px); max-width: 640px; }
   .hero__lead { margin: 0; }
-  .hero__hint { position: absolute; left: 0; bottom: -44px; font-size: 13px; color: var(--muted); letter-spacing: .05em; }
 
   /* The phoenix: rises out of the fire once the intro clears, follows the cursor, flares with BRANDON */
   .hero__phoenix { grid-area: 1 / 2; position: relative; z-index: 1; height: min(84svh, 860px); aspect-ratio: 741 / 1100; margin-left: 2vw; perspective: 1200px; transform: translate3d(0, calc(var(--sy, 0) * -80px), 0) scale(calc(1 + var(--sy, 0) * .08)); opacity: calc(1 - var(--sy, 0) * .7); }
@@ -318,7 +316,7 @@ const process = [
     .hero__phoenix { grid-area: 1 / 1; justify-self: center; align-self: start; height: min(42svh, 440px); margin: 0 0 20px; }
     .hero__copy { grid-area: 2 / 1; }
     :global(.hero__tg) { font-size: clamp(48px, 12.4vw, 120px); }
-    .hero__hint, .hero__scroll { display: none; }
+    .hero__scroll { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero__bird, :global(html:not(.intro)) .hero__bird { animation: none; clip-path: none; transform: none; }
