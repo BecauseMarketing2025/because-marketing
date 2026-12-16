@@ -39,6 +39,9 @@ import Embers from './Embers.astro';
   /* Words rise from behind a bottom clip; the clip is dropped once they land so the soft BRANDON glow is never boxed in. */
   .intro__stage :global(.tg__w), .intro__stage :global(.tg__name) { padding-block: .06em; clip-path: inset(-1em -1em 0 -1em); animation: unclip 0s 1.15s forwards; }
   @keyframes unclip { to { clip-path: none; } }
+  /* The intro's BRANDON moment stays simple: no BAIN / Founder (that's the hero's hover), FIRE just dims. */
+  .intro__stage :global(.tg__bain) { display: none; }
+  .intro__stage :global(.tg.is-brandon .tg__fire) { opacity: .1; }
   .intro__sparks i { position: absolute; bottom: -20px; left: calc(8% + var(--i) * 6.4%); width: 5px; height: 5px; border-radius: 50%; background: var(--fire-3); box-shadow: 0 0 10px 2px rgba(255, 106, 19, .8); opacity: 0; animation: spark 2.4s calc(1s + var(--i) * 90ms) ease-out forwards; }
   .intro__sparks i:nth-child(odd) { width: 3px; height: 3px; animation-duration: 2s; }
   .intro__skip { position: absolute; right: 24px; bottom: 24px; background: none; border: 1px solid var(--line-2); color: var(--muted); border-radius: 999px; padding: 10px 16px; font-size: 13px; font-weight: 600; }
