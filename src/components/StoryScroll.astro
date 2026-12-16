@@ -133,7 +133,7 @@ const stats = STATS.filter((s) => !s.text);
   .sf__after { z-index: 1; }
   .sf__before { z-index: 2; -webkit-mask: var(--burn-mask) 50% calc(var(--r) * 100%) / 100% 300% no-repeat; mask: var(--burn-mask) 50% calc(var(--r) * 100%) / 100% 300% no-repeat; }
   /* Live flames ride the burn edge (edge sits at (1.5 - 2r) of the frame height for this mask). */
-  .sf__before :global(.sf__flames) { top: calc((1.5 - 2 * var(--r)) * 100% - 30%); height: 40%; mix-blend-mode: normal; filter: saturate(1.25) drop-shadow(0 -6px 14px rgba(255, 90, 20, .6)); }
+  .sf__before :global(.sf__flames) { top: calc((1.5 - 2 * var(--r)) * 100% - 46%); height: 56%; }
   .story:not([data-burning]) .sf__before :global(.sf__flames) { display: none; }
   .sf__burn { position: absolute; inset: 0; z-index: 3; pointer-events: none; filter: blur(3px) brightness(1.15); mix-blend-mode: screen; opacity: calc(min(var(--r) * 20, 1) * min((1 - var(--r)) * 20, 1)); }
   .sf__burn i { position: absolute; inset: 0; background: linear-gradient(90deg, #FF3B1F, #FF6A13 30%, #FFAE2B 55%, #FF6A13 80%, #FF3B1F); -webkit-mask: var(--burn-edge) 50% calc(var(--r) * 100%) / 100% 300% no-repeat; mask: var(--burn-edge) 50% calc(var(--r) * 100%) / 100% 300% no-repeat; }
