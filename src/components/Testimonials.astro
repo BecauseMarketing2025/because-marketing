@@ -1,0 +1,44 @@
+---
+import { TESTIMONIALS } from '../data/site';
+import Icon from './Icon.astro';
+import { u } from '../data/url';
+const rows = [TESTIMONIALS.slice(0, 4), TESTIMONIALS.slice(4)];
+---
+<section class="section section--cream tst" aria-labelledby="tst-title">
+  <div class="wrap tst__head">
+    <p class="kicker" data-reveal>Happy clients</p>
+    <h2 class="h2" id="tst-title" data-reveal style="--d:1">Don’t take our word for it.</h2>
+  </div>
+  {rows.map((row, r) => (
+    <div class:list={['tst__row', { 'tst__row--rev': r === 1 }]}>
+      <div class="tst__track">
+        {[0, 1].map((dup) => row.map((t) => (
+          <figure class="tst__card" aria-hidden={dup === 1 ? 'true' : undefined}>
+            <div class="tst__stars" role="img" aria-label="5 out of 5 stars">{[1,2,3,4,5].map(() => <Icon name="star" />)}</div>
+            <blockquote>“{t.quote}”</blockquote>
+            <figcaption><strong>{t.name}</strong><span>{t.role}{t.company && `, ${t.company}`}</span></figcaption>
+          </figure>
+        )))}
+      </div>
+    </div>
+  ))}
+  <div class="wrap tst__foot">
+    <a class="btn btn--ghost" href={u('/portfolio')}>See the work behind the reviews</a>
+  </div>
+</section>
+<style>
+  .tst { overflow: hidden; }
+  .tst__head { margin-bottom: 40px; }
+  .tst__row { overflow: hidden; padding-block: 10px; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .tst__track { display: flex; gap: 20px; width: max-content; animation: tscroll 70s linear infinite; }
+  .tst__row--rev .tst__track { animation-direction: reverse; animation-duration: 80s; }
+  .tst__row:hover .tst__track { animation-play-state: paused; }
+  .tst__card { flex: 0 0 min(420px, 82vw); margin: 0; background: #fff; border-radius: var(--radius); padding: 28px; box-shadow: 0 20px 40px -24px rgba(60, 30, 10, .25); display: flex; flex-direction: column; gap: 16px; }
+  .tst__stars { display: flex; gap: 3px; color: #f59e0b; }
+  .tst__stars :global(svg) { width: 16px; height: 16px; fill: currentColor; }
+  .tst__card blockquote { margin: 0; font: 600 19px/1.4 var(--display); color: var(--cream-ink); flex: 1; }
+  .tst__card figcaption { display: grid; font-size: 14px; }
+  .tst__card figcaption span { color: #6b625a; }
+  .tst__foot { margin-top: 36px; }
+  @keyframes tscroll { to { transform: translateX(calc(-50% - 10px)); } }
+</style>

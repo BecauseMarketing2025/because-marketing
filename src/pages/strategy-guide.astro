@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Icon from '../components/Icon.astro';
+const inside = ['How to define your BECAUSE and your sales proposition', 'Choosing channels that fit your budget', 'How much to spend on marketing (and where)', 'Building a website that sells', 'Lead generation and follow-up systems', 'Measuring what matters: Click-2-Client tracking'];
+---
+<Base title="Free Marketing Strategy Guide" description="Download the free Because Marketing strategy guide: the playbook we use to plan budgets, pick channels, build websites that sell and measure marketing ROI for small businesses." path="/strategy-guide" crumbs={[{ name: 'Strategy guide', href: '/strategy-guide' }]}>
+  <PageHero kicker="Free download" title="The marketing<br/><em>strategy guide.</em>" lead="The same playbook we use with clients, free. Tell us where to send it." crumbs={[{ name: 'Strategy guide', href: '/strategy-guide' }]} />
+  <section class="section--tight">
+    <div class="wrap sg">
+      <div>
+        <div class="sg__book" aria-hidden="true"><span>Strategy<br/>Guide</span><small>Because Marketing</small></div>
+        <h2 class="h3">What’s inside</h2>
+        <ul class="sg__list">{inside.map((i) => <li><Icon name="check" />{i}</li>)}</ul>
+      </div>
+      <LeadForm name="strategy-guide" variant="guide" />
+    </div>
+  </section>
+</Base>
+<style>
+  .sg { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+  .sg__book { width: min(260px, 70%); aspect-ratio: 3/4; border-radius: 6px 18px 18px 6px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; background: radial-gradient(120% 80% at 80% 100%, var(--fire-1), transparent 60%), linear-gradient(160deg, #241e22, #0b0a0c); box-shadow: -10px 0 0 #3a2a22 inset, 0 40px 80px -30px rgba(255,90,20,.6); transform: rotate(-4deg); margin-bottom: 40px; }
+  .sg__book span { font: 900 36px/.9 var(--display); text-transform: uppercase; } .sg__book small { color: var(--ink-2); letter-spacing: .2em; text-transform: uppercase; font-size: 10px; }
+  .sg__list { list-style: none; padding: 0; display: grid; gap: 12px; }
+  .sg__list li { display: flex; gap: 10px; color: var(--ink-2); } .sg__list :global(svg) { width: 18px; color: var(--fire-3); flex: none; margin-top: 4px; }
+  @media (max-width: 860px) { .sg { grid-template-columns: 1fr; } }
+</style>

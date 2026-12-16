@@ -1,0 +1,18 @@
+---
+import { u } from '../data/url';
+interface Props { items: { name: string; href: string }[] }
+const { items } = Astro.props;
+const all = [{ name: 'Home', href: '/' }, ...items];
+---
+<nav class="bc" aria-label="Breadcrumb">
+  <ol>
+    {all.map((c, i) => (
+      <li>{i < all.length - 1 ? <a href={u(c.href)}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>
+    ))}
+  </ol>
+</nav>
+<style>
+  .bc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 22px; font-size: 13px; color: var(--muted); }
+  .bc li + li::before { content: '/'; margin-right: 6px; opacity: .5; }
+  .bc a { color: inherit; text-decoration: none; } .bc a:hover { color: var(--ink); }
+</style>

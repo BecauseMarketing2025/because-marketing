@@ -1,0 +1,362 @@
+// Site-wide interactions. Everything here is progressive enhancement: pages are fully
+// readable and navigable without it. Work is deferred, passive and paused when off-screen.
+
+const root = document.documentElement;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = <T extends Element = HTMLElement>(s: string, el: ParentNode = document) => el.querySelector<T>(s);
+const $$ = <T extends Element = HTMLElement>(s: string, el: ParentNode = document) => Array.from(el.querySelectorAll<T>(s));
+
+/* ---------- Intro: YOUR BRAND ON FIRE -> BRANDON -> YOUR BRAND ON FIRE ---------- */
+function intro() {
+  const el = $('[data-intro]');
+  if (!el || !root.classList.contains('intro')) { el?.remove(); return; }
+  const tg = $('[data-tagline]', el);
+  const timers: number[] = [];
+  const done = () => {
+    timers.forEach(clearTimeout);
+    try { sessionStorage.setItem('bm-intro', '1'); } catch {}
+    root.classList.remove('intro');
+    el.remove();
+    heroBrandonPeek();
+  };
+  timers.push(window.setTimeout(() => tg?.classList.add('is-brandon'), 900));
+  timers.push(window.setTimeout(() => tg?.classList.remove('is-brandon'), 2000));
+  timers.push(window.setTimeout(done, 3300));
+  addEventListener('wheel', done, { once: true, passive: true });
+  addEventListener('touchmove', done, { once: true, passive: true });
+  $('[data-intro-skip]', el)?.addEventListener('click', done);
+  el.addEventListener('click', done);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') done(); }, { once: true });
+}
+
+/* ---------- Hero tagline: hover / tap reveals BRANDON ---------- */
+function heroBrandonPeek() {
+  const tg = $('[data-tagline-hover]');
+  if (!tg || reduced) return;
+  // Brief automatic peek a moment after load so visitors discover the easter egg.
+  window.setTimeout(() => { tg.classList.add('is-brandon'); window.setTimeout(() => tg.classList.remove('is-brandon'), 1600); }, 900);
+}
+function taglineHover() {
+  $$('[data-tagline-hover]').forEach((tg) => {
+    tg.addEventListener('pointerenter', () => tg.classList.add('is-brandon'));
+    tg.addEventListener('pointerleave', () => tg.classList.remove('is-brandon'));
+    tg.addEventListener('click', () => tg.classList.toggle('is-brandon'));
+  });
+}
+
+/* ---------- Header: solid on scroll, hide on scroll down ---------- */
+function header() {
+  let last = scrollY;
+  let ticking = false;
+  const update = () => {
+    const y = scrollY;
+    root.classList.toggle('is-scrolled', y > 10);
+    const open = root.classList.contains('mega-open') || root.classList.contains('menu-open');
+    root.classList.toggle('is-hidden-hdr', !open && y > 400 && y > last + 4);
+    if (y < last - 4) root.classList.remove('is-hidden-hdr');
+    last = y;
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+}
+
+/* ---------- Mega menu ---------- */
+function mega() {
+  const megaRoot = $('[data-mega-root]');
+  if (!megaRoot) return;
+  const triggers = $$<HTMLButtonElement>('[data-mega]');
+  const panels = $$('[data-panel]', megaRoot);
+  let current: string | null = null;
+  let closeTimer = 0;
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  const open = (key: string) => {
+    clearTimeout(closeTimer);
+    megaRoot.hidden = false;
+    current = key;
+    root.classList.add('mega-open');
+    triggers.forEach((t) => t.setAttribute('aria-expanded', String(t.dataset.mega === key)));
+    panels.forEach((p) => p.classList.toggle('is-active', p.dataset.panel === key));
+    const inner = $('.mega__inner', megaRoot)!;
+    requestAnimationFrame(() => megaRoot.style.setProperty('--mh', inner.offsetHeight + 'px'));
+  };
+  const close = () => {
+    current = null;
+    root.classList.remove('mega-open');
+    triggers.forEach((t) => t.setAttribute('aria-expanded', 'false'));
+    megaRoot.style.setProperty('--mh', '0px');
+    closeTimer = window.setTimeout(() => { if (!current) { megaRoot.hidden = true; panels.forEach((p) => p.classList.remove('is-active')); } }, 450);
+  };
+  triggers.forEach((t) => {
+    t.addEventListener('click', () => (current === t.dataset.mega ? close() : open(t.dataset.mega!)));
+    if (canHover) {
+      let hoverTimer = 0;
+      t.addEventListener('pointerenter', () => { hoverTimer = window.setTimeout(() => open(t.dataset.mega!), current ? 0 : 90); });
+      t.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
+    }
+  });
+  const hdr = $('[data-header]')!;
+  if (canHover) {
+    hdr.addEventListener('pointerleave', () => { closeTimer = window.setTimeout(close, 220); });
+    hdr.addEventListener('pointerenter', () => clearTimeout(closeTimer));
+  }
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && current) { const t = triggers.find((x) => x.dataset.mega === current); close(); t?.focus(); }
+  });
+  document.addEventListener('click', (e) => { if (current && !hdr.contains(e.target as Node)) close(); });
+  hdr.addEventListener('focusout', (e) => { if (current && !hdr.contains(e.relatedTarget as Node)) close(); });
+
+  // Service spotlight preview
+  const card = $('[data-preview-card]', megaRoot);
+  const pvTitle = $('[data-pv-title]', megaRoot);
+  const pvText = $('[data-pv-text]', megaRoot);
+  $$<HTMLAnchorElement>('[data-preview]', megaRoot).forEach((a) => {
+    const show = () => {
+      if (!card || !pvTitle || !pvText) return;
+      pvTitle.textContent = a.dataset.title || '';
+      pvText.textContent = a.dataset.blurb || '';
+      card.animate([{ opacity: 0.4, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 350, easing: 'cubic-bezier(.16,1,.3,1)' });
+    };
+    a.addEventListener('pointerenter', show);
+    a.addEventListener('focus', show);
+  });
+}
+
+/* ---------- Mobile menu ---------- */
+function mobileMenu() {
+  const btn = $<HTMLButtonElement>('[data-burger]');
+  const menu = $('[data-mobile]');
+  if (!btn || !menu) return;
+  const set = (open: boolean) => {
+    btn.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    root.classList.toggle('menu-open', open);
+    if (open) menu.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 350, easing: 'cubic-bezier(.16,1,.3,1)' });
+  };
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) set(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  matchMedia('(min-width: 961px)').addEventListener('change', (e) => e.matches && set(false));
+}
+
+/* ---------- Reveal on scroll ---------- */
+function reveal() {
+  const els = $$('[data-reveal]');
+  if (!('IntersectionObserver' in window) || reduced) { els.forEach((e) => e.classList.add('is-in')); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  els.forEach((e) => io.observe(e));
+}
+
+/* ---------- Count-up numbers ---------- */
+function counters() {
+  const els = $$('[data-count]');
+  const run = (el: HTMLElement) => {
+    const to = Number(el.dataset.count);
+    if (reduced || !to) { el.textContent = (el.dataset.text || String(to)); return; }
+    const dur = 1600;
+    const t0 = performance.now();
+    const step = (t: number) => {
+      const p = Math.min(1, (t - t0) / dur);
+      const eased = 1 - Math.pow(1 - p, 4);
+      el.textContent = Math.round(to * eased).toLocaleString();
+      if (p < 1) requestAnimationFrame(step); else if (el.dataset.text) el.textContent = el.dataset.text;
+    };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { run(en.target as HTMLElement); io.unobserve(en.target); } }), { threshold: 0.5 });
+  els.forEach((e) => io.observe(e));
+}
+
+/* ---------- Pointer glow on cards ---------- */
+function glow() {
+  if (!matchMedia('(hover: hover)').matches) return;
+  document.addEventListener('pointermove', (e) => {
+    const card = (e.target as Element).closest<HTMLElement>('.card--glow, [data-glow]');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }, { passive: true });
+}
+
+/* ---------- Words light up as you scroll ---------- */
+function scrollWords() {
+  const blocks = $$('[data-words]');
+  if (!blocks.length) return;
+  blocks.forEach((b) => {
+    if (b.dataset.split) return;
+    const words = (b.textContent || '').trim().split(/\s+/);
+    b.innerHTML = `<span class="sr-only">${words.join(' ')}</span>` + words.map((w) => `<span class="sw" aria-hidden="true">${w}</span>`).join(' ');
+    b.dataset.split = '1';
+  });
+  if (reduced) { $$('.sw').forEach((s) => s.classList.add('on')); return; }
+  let ticking = false;
+  const update = () => {
+    const vh = innerHeight;
+    blocks.forEach((b) => {
+      const r = b.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+      const spans = b.querySelectorAll('.sw');
+      const lit = Math.round(p * spans.length);
+      spans.forEach((sp, i) => sp.classList.toggle('on', i < lit));
+    });
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+}
+
+/* ---------- Pinned horizontal case-study rail (desktop) ---------- */
+function hscroll() {
+  const sec = $('[data-hscroll]');
+  if (!sec) return;
+  const track = $('[data-hscroll-track]', sec)!;
+  const mq = matchMedia('(min-width: 961px) and (prefers-reduced-motion: no-preference)');
+  let ticking = false;
+  const size = () => {
+    if (!mq.matches) { sec.style.height = ''; track.style.transform = ''; return; }
+    const dist = track.scrollWidth - innerWidth + 80;
+    sec.style.height = `${innerHeight + Math.max(0, dist)}px`;
+    sec.dataset.dist = String(Math.max(0, dist));
+    update();
+  };
+  const update = () => {
+    ticking = false;
+    if (!mq.matches) return;
+    const r = sec.getBoundingClientRect();
+    const dist = Number(sec.dataset.dist || 0);
+    const p = Math.min(1, Math.max(0, -r.top / (sec.offsetHeight - innerHeight || 1)));
+    track.style.transform = `translate3d(${-p * dist}px,0,0)`;
+    sec.style.setProperty('--hp', String(p));
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', size);
+  mq.addEventListener('change', size);
+  window.addEventListener('load', size);
+  size();
+}
+
+/* ---------- Ember particles (hero canvas) ----------
+   Cheap by design: one pre-rendered glow sprite (no per-frame shadowBlur), ~30fps,
+   fewer particles on small or low-power devices, paused when off-screen or hidden. */
+function embers() {
+  const canvas = $<HTMLCanvasElement>('[data-embers]');
+  if (!canvas || reduced) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const small = innerWidth < 700;
+  const lowPower = (navigator.hardwareConcurrency || 4) <= 4;
+  const count = small ? (lowPower ? 16 : 24) : lowPower ? 36 : 56;
+  const dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 2);
+  // Glow sprite, drawn once.
+  const sprite = document.createElement('canvas');
+  sprite.width = sprite.height = 32;
+  const sg = sprite.getContext('2d')!;
+  const grad = sg.createRadialGradient(16, 16, 0, 16, 16, 16);
+  grad.addColorStop(0, 'rgba(255,236,170,1)');
+  grad.addColorStop(0.25, 'rgba(255,150,40,.9)');
+  grad.addColorStop(0.6, 'rgba(255,70,20,.25)');
+  grad.addColorStop(1, 'rgba(255,60,20,0)');
+  sg.fillStyle = grad; sg.fillRect(0, 0, 32, 32);
+
+  let w = 0, h = 0, raf = 0, visible = true, last = 0;
+  type P = { x: number; y: number; s: number; vy: number; vx: number; life: number; max: number; ph: number };
+  const ps: P[] = [];
+  const spawn = (o: P = {} as P): P => {
+    o.x = Math.random() * w; o.y = h + Math.random() * 40; o.s = Math.random() * 10 + 5;
+    o.vy = -(Math.random() * 0.9 + 0.45); o.vx = (Math.random() - 0.5) * 0.35; o.life = 0; o.max = 220 + Math.random() * 300; o.ph = Math.random() * 6;
+    return o;
+  };
+  const resize = () => {
+    const r = canvas.getBoundingClientRect();
+    w = r.width; h = r.height;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  let mx = -9999, my = -9999;
+  canvas.parentElement?.addEventListener('pointermove', (e) => { const r = canvas.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }, { passive: true });
+  const tick = (t: number) => {
+    raf = requestAnimationFrame(tick);
+    if (t - last < 32) return; // ~30fps is plenty for drifting embers
+    const step = Math.min(3, (t - last) / 16.7);
+    last = t;
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const p of ps) {
+      p.life += step;
+      const dx = p.x - mx, dy = p.y - my;
+      if (dx * dx + dy * dy < 12000) { p.vx += dx / 7000; p.vy += dy / 7000; }
+      p.x += (p.vx + Math.sin(p.life / 30 + p.ph) * 0.3) * step; p.y += p.vy * step;
+      ctx.globalAlpha = Math.max(0, Math.sin((p.life / p.max) * Math.PI));
+      ctx.drawImage(sprite, p.x - p.s / 2, p.y - p.s / 2, p.s, p.s);
+      if (p.life > p.max || p.y < -20) spawn(p);
+    }
+    ctx.globalAlpha = 1;
+  };
+  const start = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(tick); };
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+  resize();
+  for (let i = 0; i < count; i++) { const p = spawn(); p.y = Math.random() * h; p.life = Math.random() * p.max; ps.push(p); }
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; visible ? start() : stop(); }).observe(canvas);
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  addEventListener('resize', resize, { passive: true });
+  start();
+}
+
+/* ---------- Range sliders paint their fill ---------- */
+function ranges() {
+  const paint = (r: HTMLInputElement) => {
+    const p = ((Number(r.value) - Number(r.min)) / (Number(r.max) - Number(r.min))) * 100;
+    r.style.setProperty('--p', `${p}%`);
+  };
+  $$<HTMLInputElement>('input[type=range]').forEach((r) => { paint(r); r.addEventListener('input', () => paint(r)); });
+}
+
+/* ---------- YouTube facade: load the player only on click ---------- */
+function liteYT() {
+  $$('lite-yt').forEach((el) => {
+    const a = el.querySelector('a');
+    a?.addEventListener('click', (e) => {
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${el.dataset.id}?autoplay=1&rel=0`;
+      f.title = el.dataset.title || 'YouTube video';
+      f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen = true;
+      el.replaceChildren(f);
+    });
+  });
+}
+
+/* ---------- Magnetic buttons ---------- */
+function magnetic() {
+  if (reduced || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  $$('[data-magnetic]').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.25}px)`;
+    });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+  });
+}
+
+intro();
+header();
+mega();
+mobileMenu();
+reveal();
+counters();
+glow();
+taglineHover();
+scrollWords();
+hscroll();
+ranges();
+liteYT();
+magnetic();
+if (!root.classList.contains('intro')) heroBrandonPeek();
+const idle = (window as any).requestIdleCallback || ((cb: () => void) => setTimeout(cb, 200));
+addEventListener('load', () => idle(embers), { once: true });

@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../data/site';
+---
+<Base title="Start a Project | Contact Because Marketing" description="Tell us about your project. Websites, branding, lead generation, social media and pitch decks for small and mid-sized businesses. We reply within one business day. Katy & Houston, TX." path="/project-submit-form" crumbs={[{ name: 'Start a project', href: '/project-submit-form' }]}>
+  <PageHero kicker="Start a project" title="Let’s light<br/><em>it up.</em>" lead="Tell us where you want to go. We’ll reply within one business day with next steps, or grab 15 minutes on the calendar right now." crumbs={[{ name: 'Start a project', href: '/project-submit-form' }]} compact />
+  <section class="section--tight">
+    <div class="wrap psf">
+      <LeadForm name="project" />
+      <aside class="psf__side">
+        <a class="card card--glow psf__opt" href={SITE.calendly} target="_blank" rel="noopener"><span class="icon"><Icon name="calendar" /></span><strong>Book a 15-minute Zoom</strong><span class="muted">Pick a time that works for you.</span></a>
+        <a class="card card--glow psf__opt" href={SITE.phoneHref}><span class="icon"><Icon name="phone" /></span><strong>{SITE.phone}</strong><span class="muted">Call or text.</span></a>
+        <div class="card psf__opt"><span class="icon"><Icon name="shield" /></span><strong>Happiness Guarantee</strong><span class="muted">Walk away after the first draft and owe nothing more.</span></div>
+      </aside>
+    </div>
+  </section>
+</Base>
+<style>
+  .psf { display: grid; grid-template-columns: 1fr 340px; gap: 28px; align-items: start; }
+  .psf__side { display: grid; gap: 14px; position: sticky; top: calc(var(--header-h) + 20px); }
+  .psf__opt { display: grid; gap: 8px; text-decoration: none; } .psf__opt strong { font-size: 18px; }
+  @media (max-width: 900px) { .psf { grid-template-columns: 1fr; } .psf__side { position: static; } }
+</style>

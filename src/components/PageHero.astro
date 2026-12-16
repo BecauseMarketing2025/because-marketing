@@ -1,0 +1,23 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+interface Props { kicker?: string; title: string; lead?: string; crumbs?: { name: string; href: string }[]; compact?: boolean }
+const { kicker, title, lead, crumbs = [], compact = false } = Astro.props;
+---
+<section class:list={['ph', { 'ph--compact': compact }]}>
+  <div class="ph__bg" aria-hidden="true"></div>
+  <div class="wrap ph__inner">
+    {crumbs.length > 0 && <Breadcrumbs items={crumbs} />}
+    {kicker && <p class="kicker" data-reveal>{kicker}</p>}
+    <h1 class="h1 ph__title" data-reveal style="--d:1" set:html={title} />
+    {lead && <p class="lead" data-reveal style="--d:2">{lead}</p>}
+    <slot />
+  </div>
+</section>
+<style>
+  .ph { position: relative; padding: calc(var(--header-h) + clamp(56px, 9vw, 120px)) 0 clamp(48px, 7vw, 96px); overflow: hidden; }
+  .ph--compact { padding-bottom: 32px; }
+  .ph__bg { position: absolute; inset: 0; background: radial-gradient(60% 70% at 85% 0%, rgba(255, 90, 20, .22), transparent 65%), radial-gradient(40% 50% at 0% 100%, rgba(255, 174, 43, .08), transparent 70%); pointer-events: none; }
+  .ph__inner { position: relative; }
+  .ph__title { max-width: 16ch; }
+  .ph__title :global(em) { font-style: normal; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+</style>

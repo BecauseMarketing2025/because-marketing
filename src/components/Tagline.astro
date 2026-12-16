@@ -1,0 +1,34 @@
+---
+// "Your Brand On Fire" lockup. Adding .is-brandon collapses "BRAND ON" into "BRANDON"
+// (the founder's name hiding in the middle of the tagline) while "YOUR" and "FIRE" fall away.
+interface Props { as?: 'h1' | 'p' | 'div'; class?: string; stacked?: boolean; id?: string; hover?: boolean }
+const { as: Tag = 'div', class: cls, stacked = true, id, hover = false } = Astro.props;
+---
+<Tag class:list={['tg', cls, { 'tg--stacked': stacked }]} id={id} data-tagline data-tagline-hover={hover ? '' : undefined}>
+  <span class="sr-only">Your Brand On Fire</span>
+  <span class="tg__w tg__your" aria-hidden="true"><span>Your</span></span>
+  <span class="tg__name" aria-hidden="true"><span class="tg__brand">Brand</span><span class="tg__on">On</span></span>
+  <span class="tg__w tg__fire" aria-hidden="true"><span>Fire</span></span>
+  <span class="tg__sig" aria-hidden="true">Brandon Bain · Founder</span>
+</Tag>
+<style>
+  .tg { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .26em; margin: 0;
+    font-family: var(--display); font-weight: 900; font-stretch: 115%; text-transform: uppercase; line-height: .86; letter-spacing: -0.02em; }
+  .tg--stacked { flex-direction: column; align-items: flex-start; }
+  .tg__w { display: inline-block; transition: opacity .7s var(--ease-out), filter .7s var(--ease-out), transform .7s var(--ease-out); }
+  .tg__name { display: inline-flex; white-space: nowrap; }
+  .tg__brand, .tg__on {
+    background: var(--fire); background-size: 220% 100%; background-position: 20% 50%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .tg__on { margin-left: .26em; transition: margin-left .8s var(--ease-out); }
+  .tg__sig { position: absolute; left: 0; bottom: -2.2em; font: 700 clamp(11px, 1vw, 14px)/1 var(--body); letter-spacing: .4em; color: var(--fire-3); opacity: 0; transform: translateY(8px); transition: opacity .6s .15s, transform .6s .15s var(--ease-out); white-space: nowrap; }
+  .tg--stacked .tg__sig { bottom: auto; top: calc(66.6% + .2em); left: auto; position: absolute; }
+  .tg.is-brandon .tg__on { margin-left: 0; }
+  .tg.is-brandon .tg__w { opacity: .1; filter: blur(3px); }
+  .tg.is-brandon .tg__your { transform: translateX(-.15em); }
+  .tg.is-brandon .tg__fire { transform: translateX(.15em); }
+  .tg.is-brandon .tg__name { filter: drop-shadow(0 0 .35em rgba(255, 106, 19, .55)); }
+  .tg.is-brandon .tg__sig { opacity: 1; transform: none; }
+  .tg__name { transition: filter .8s var(--ease-out); }
+  @keyframes fireShift { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+</style>

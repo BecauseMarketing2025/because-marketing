@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+import Icon from '../components/Icon.astro';
+import { TOOLS, SITE } from '../data/site';
+import { u } from '../data/url';
+const extra = [
+  { href: '/strategy-guide', name: 'Marketing Strategy Guide', blurb: 'Our full playbook, free.', icon: 'book' },
+  { href: SITE.calendly, name: 'Free 15-minute consultation', blurb: 'Talk to a strategist. No pitch.', icon: 'calendar', ext: true },
+  { href: '/blog', name: 'Marketing Cheat Codes', blurb: 'Tactics you can use this week.', icon: 'spark' },
+];
+---
+<Base title="Free Marketing Tools & Resources" description="Free marketing tools from Because Marketing: marketing spend calculator, ROI calculator, website cost estimator, social media estimator, a free strategy guide and a free 15-minute consultation." path="/free-resources" crumbs={[{ name: 'Free resources', href: '/free-resources' }]}>
+  <PageHero kicker="Free resources" title="Free tools.<br/><em>Real answers.</em>" lead="We give first. Use these to plan, price and prove your marketing, no email required." crumbs={[{ name: 'Free resources', href: '/free-resources' }]} />
+  <section class="section--tight">
+    <div class="wrap grid grid-2">
+      {[...TOOLS, ...extra].map((t, i) => (
+        <a class="card card--glow res" href={'ext' in t && t.ext ? t.href : u(t.href)} target={'ext' in t && t.ext ? '_blank' : undefined} rel={'ext' in t && t.ext ? 'noopener' : undefined} data-reveal style={`--d:${i % 2}`}>
+          <span class="icon"><Icon name={t.icon} /></span>
+          <span><strong class="h3">{t.name}</strong><span class="muted">{t.blurb}</span></span>
+          <Icon name="arrow" class="res__go" />
+        </a>
+      ))}
+    </div>
+  </section>
+  <CTA />
+</Base>
+<style>
+  .res { display: grid; grid-template-columns: 44px 1fr 24px; gap: 18px; align-items: center; text-decoration: none; }
+  .res strong { display: block; margin-bottom: 4px; }
+  .res :global(.res__go) { width: 22px; color: var(--fire-3); transition: transform .3s var(--ease-out); }
+  .res:hover :global(.res__go) { transform: translateX(4px); }
+</style>

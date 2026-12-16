@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import PostCard from '../../../components/PostCard.astro';
+import CTA from '../../../components/CTA.astro';
+import { CATEGORIES } from '../../../data/blog';
+import { u } from '../../../data/url';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return CATEGORIES.map((c) => ({
+    params: { slug: c.slug },
+    props: { c, posts: posts.filter((p) => p.data.categories.includes(c.slug)).sort((a, b) => +b.data.date - +a.data.date) },
+  }));
+}
+const { c, posts } = Astro.props;
+const path = `/blog/categories/${c.slug}`;
+const crumbs = [{ name: 'Blog', href: '/blog' }, { name: c.label, href: path }];
+---
+<Base title={`${c.label} | Marketing Blog`} description={`${c.description} Articles from the Because Marketing blog.`} path={path} crumbs={crumbs} noindex={posts.length === 0}>
+  <PageHero kicker="Blog category" title={c.label} lead={c.description} crumbs={crumbs}>
+    <a class="link-arrow" href={u('/blog')}>← All articles</a>
+  </PageHero>
+  <section class="section--tight">
+    <div class="wrap">
+      {posts.length
+        ? <div class="grid grid-3">{posts.map((p, i) => <PostCard p={p} i={i} />)}</div>
+        : <p class="lead">New articles coming soon. In the meantime, <a href={u('/blog')}>browse every article</a>.</p>}
+    </div>
+  </section>
+  <CTA />
+</Base>

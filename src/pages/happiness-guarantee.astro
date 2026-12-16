@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+import { u } from '../data/url';
+---
+<Base title="Happiness Guarantee | Yes, We Do That" description="Our Happiness Guarantee: walk away from a project after the first draft and owe nothing more, or end a service contract early by paying half the remaining term, credited toward future work." path="/happiness-guarantee" crumbs={[{ name: 'Happiness Guarantee', href: '/happiness-guarantee' }]}>
+  <PageHero kicker="Happiness Guarantee" title="Yes. We<br/><em>do that.</em>" lead="We understand needs change. You can end an engagement for any reason, at any time. No hostage contracts, no hard feelings." crumbs={[{ name: 'Happiness Guarantee', href: '/happiness-guarantee' }]} />
+  <section class="section--tight">
+    <div class="wrap grid grid-2">
+      <div class="card g" data-reveal>
+        <p class="kicker">Project work</p>
+        <h2 class="h3">Websites, videos & marketing assets</h2>
+        <p>Projects are paid 50% at kickoff and 50% on delivery. If you don’t love the first rough draft, you can walk away and <strong>owe nothing more</strong>.</p>
+      </div>
+      <div class="card g" data-reveal style="--d:1">
+        <p class="kicker">Service contracts</p>
+        <h2 class="h3">Monthly management & campaigns</h2>
+        <p>End early by paying half of the remaining term. That payment becomes a <strong>credit good for 24 months</strong> toward a future engagement of equal or greater term and value.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="card exit" data-exit>
+        <p class="kicker">Early-exit calculator</p>
+        <div class="exit__grid">
+          <div class="field"><label for="x-fee">Monthly service fee (excluding ad spend) <output data-o="fee"></output></label><input class="range" id="x-fee" type="range" min="250" max="10000" step="50" value="1500" data-i="fee" /></div>
+          <div class="field"><label for="x-mo">Months remaining <output data-o="mo"></output></label><input class="range" id="x-mo" type="range" min="1" max="24" step="1" value="6" data-i="mo" /></div>
+        </div>
+        <p class="exit__f">Monthly fee × months remaining ÷ 2 = <strong class="fire-text" data-o="total"></strong> <span class="muted">(fully credited toward future work)</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap prose" style="margin-inline:0">
+      <h2>Need a breather instead?</h2>
+      <p>Contracts can be paused for one to two months on a case-by-case basis. The pause is simply added to the end of your term.</p>
+      <p>Questions? <a href={u('/project-submit-form')}>Send us a note</a> and we’ll walk you through it.</p>
+    </div>
+  </section>
+  <CTA />
+</Base>
+<script>
+  const r = document.querySelector<HTMLElement>('[data-exit]');
+  if (r) {
+    const g = (k: string) => Number(r.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value);
+    const o = (k: string) => r.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+    const c = () => { o('fee').textContent = '$' + g('fee').toLocaleString(); o('mo').textContent = String(g('mo')); o('total').textContent = '$' + Math.round((g('fee') * g('mo')) / 2).toLocaleString(); };
+    r.addEventListener('input', c); c();
+  }
+</script>
+<style>
+  .g p:last-child { margin: 0; color: var(--ink-2); } .g .h3 { margin-bottom: 12px; }
+  .exit__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 20px; }
+  .exit label { display: flex; justify-content: space-between; } .exit output { color: var(--fire-3); font-weight: 800; }
+  .exit__f { font-size: 20px; margin: 0; } .exit__f strong { font: 900 36px/1 var(--display); }
+  @media (max-width: 700px) { .exit__grid { grid-template-columns: 1fr; } }
+</style>

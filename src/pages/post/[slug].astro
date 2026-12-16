@@ -1,0 +1,65 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PostCard from '../../components/PostCard.astro';
+import CTA from '../../components/CTA.astro';
+import { CATEGORIES } from '../../data/blog';
+import { SITE } from '../../data/site';
+import { u, canonical, wixImg } from '../../data/url';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date);
+  return posts.map((p) => ({ params: { slug: p.id }, props: { p, more: posts.filter((x) => x.id !== p.id).slice(0, 3) } }));
+}
+const { p, more } = Astro.props as { p: CollectionEntry<'blog'>; more: CollectionEntry<'blog'>[] };
+const { Content } = await render(p);
+const path = `/post/${p.id}`;
+const crumbs = [{ name: 'Blog', href: '/blog' }, { name: p.data.title, href: path }];
+const cats = CATEGORIES.filter((c) => p.data.categories.includes(c.slug));
+const cover = p.data.cover ? wixImg(p.data.cover, 1200, 630) : undefined;
+const date = p.data.date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.data.title, description: p.data.description,
+  datePublished: p.data.date.toISOString(), dateModified: (p.data.updated ?? p.data.date).toISOString(),
+  url: canonical(path), mainEntityOfPage: canonical(path), ...(cover ? { image: cover } : {}),
+  author: { '@type': 'Person', '@id': `${SITE.canonical}/about#brandon`, name: SITE.founder.name, url: canonical('/about') },
+  publisher: { '@id': `${SITE.canonical}/#org` }, articleSection: cats.map((c) => c.label), timeRequired: `PT${p.data.minutes}M`,
+}];
+---
+<Base title={p.data.title} description={p.data.description} path={path} crumbs={crumbs} jsonLd={ld} type="article" image={cover} published={p.data.date.toISOString()}>
+  <article>
+    <header class="ph">
+      <div class="wrap ph__in">
+        <Breadcrumbs items={crumbs} />
+        <div class="ph__meta">
+          {cats.map((c) => <a class="pill pill--fire" href={u(`/blog/categories/${c.slug}`)}>{c.label}</a>)}
+          <span class="pill"><time datetime={p.data.date.toISOString()}>{date}</time></span>
+          <span class="pill">{p.data.minutes} min read</span>
+        </div>
+        <h1 class="ph__title">{p.data.title}</h1>
+        <p class="ph__by">By <a href={u('/about')}>{SITE.founder.name}</a>, Founder of Because Marketing</p>
+      </div>
+    </header>
+    {cover && (
+      <div class="wrap ph__cover"><img src={cover} alt="" width="1200" height="630" fetchpriority="high" decoding="async" /></div>
+    )}
+    <div class="wrap section--tight"><div class="prose"><Content /></div></div>
+  </article>
+  <aside class="section--tight section--line" aria-label="More articles">
+    <div class="wrap">
+      <h2 class="h2">Keep reading</h2>
+      <div class="grid grid-3">{more.map((m, i) => <PostCard p={m} i={i} />)}</div>
+    </div>
+  </aside>
+  <CTA title="Want us to do this for you?" />
+</Base>
+<style>
+  .ph { padding: calc(var(--header-h) + clamp(48px, 7vw, 96px)) 0 32px; background: radial-gradient(60% 70% at 85% 0%, rgba(255,90,20,.18), transparent 65%); }
+  .ph__in { max-width: 900px; }
+  .ph__meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .ph__meta a { text-decoration: none; }
+  .ph__title { font-size: clamp(34px, 5vw, 64px); font-weight: 850; font-stretch: 104%; line-height: 1.02; }
+  .ph__by { color: var(--muted); margin: 18px 0 0; } .ph__by a { color: var(--ink); }
+  .ph__cover img { width: 100%; max-width: 1100px; margin: 0 auto; border-radius: var(--radius-lg); aspect-ratio: 1200/630; object-fit: cover; }
+</style>

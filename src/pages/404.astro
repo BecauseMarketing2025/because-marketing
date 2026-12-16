@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { u } from '../data/url';
+---
+<Base title="Page Not Found" description="This page went up in smoke." path="/404" noindex>
+  <PageHero kicker="404" title="This page went<br/><em>up in smoke.</em>" lead="It may have moved when we rebuilt the site. Try one of these instead.">
+    <div class="btn-row"><a class="btn btn--fire" href={u('/')}>Home</a><a class="btn btn--ghost" href={u('/services')}>Services</a><a class="btn btn--ghost" href={u('/portfolio')}>Work</a><a class="btn btn--ghost" href={u('/blog')}>Blog</a></div>
+  </PageHero>
+</Base>

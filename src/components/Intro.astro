@@ -1,0 +1,41 @@
+---
+import Tagline from './Tagline.astro';
+// Shown once per browser session on the home page. A tiny inline script in <head> adds
+// html.intro before first paint only when it should play (not reduced motion, not seen yet),
+// so repeat visitors and no-JS visitors never see a flash.
+---
+<div class="intro" data-intro aria-hidden="true">
+  <div class="intro__glow"></div>
+  <div class="intro__stage">
+    <Tagline class="intro__tg" stacked={false} />
+  </div>
+  <div class="intro__sparks">{Array.from({ length: 14 }).map((_, i) => <i style={`--i:${i}`}></i>)}</div>
+  <button class="intro__skip" type="button" data-intro-skip tabindex="-1">Skip intro</button>
+</div>
+<style>
+  .intro { display: none; }
+  :global(html.intro) .intro {
+    display: grid; place-items: center; position: fixed; inset: 0; z-index: 1000; background: var(--bg); overflow: hidden;
+    animation: curtain .8s 2.5s var(--ease-out) forwards;
+  }
+  :global(html.intro) body { overflow: hidden; }
+  .intro__glow { position: absolute; inset: auto 0 -40vh; height: 80vh; background: radial-gradient(50% 60% at 50% 100%, rgba(255, 80, 20, .45), transparent 70%); opacity: 0; animation: glowUp 2.2s .6s var(--ease-out) forwards; }
+  .intro__stage { position: relative; padding-inline: 5vw; }
+  .intro__stage :global(.tg) { font-size: clamp(38px, 10vw, 150px); justify-content: center; }
+  .intro__stage :global(.tg__w > span), .intro__stage :global(.tg__brand), .intro__stage :global(.tg__on) { display: inline-block; animation: rise .8s var(--ease-out) both; }
+  .intro__stage :global(.tg__your > span) { animation-delay: .05s; }
+  .intro__stage :global(.tg__brand) { animation: rise .8s .15s var(--ease-out) both, fireShift 3s ease-in-out infinite alternate; }
+  .intro__stage :global(.tg__on) { animation: rise .8s .25s var(--ease-out) both, fireShift 3s ease-in-out infinite alternate; }
+  .intro__stage :global(.tg__fire > span) { animation-delay: .35s; }
+  .intro__stage :global(.tg__w), .intro__stage :global(.tg__name) { overflow: hidden; padding-block: .06em; }
+  .intro__stage :global(.tg__sig) { left: 50%; transform: translate(-50%, 8px); bottom: -1.6em; }
+  .intro__stage :global(.tg.is-brandon .tg__sig) { transform: translate(-50%, 0); }
+  .intro__sparks i { position: absolute; bottom: -20px; left: calc(8% + var(--i) * 6.4%); width: 5px; height: 5px; border-radius: 50%; background: var(--fire-3); box-shadow: 0 0 10px 2px rgba(255, 106, 19, .8); opacity: 0; animation: spark 2.4s calc(1s + var(--i) * 90ms) ease-out forwards; }
+  .intro__sparks i:nth-child(odd) { width: 3px; height: 3px; animation-duration: 2s; }
+  .intro__skip { position: absolute; right: 24px; bottom: 24px; background: none; border: 1px solid var(--line-2); color: var(--muted); border-radius: 999px; padding: 10px 16px; font-size: 13px; font-weight: 600; }
+  .intro__skip:hover { color: var(--ink); }
+  @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
+  @keyframes glowUp { to { opacity: 1; transform: translateY(-10vh); } }
+  @keyframes spark { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(calc((var(--i) - 7) * 6px), -70vh) scale(.3); } }
+  @keyframes curtain { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+</style>

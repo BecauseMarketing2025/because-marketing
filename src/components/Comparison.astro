@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+const cols = ['Because Marketing', 'Freelancer', 'Agency', 'In-house team'];
+const rows: { label: string; vals: (string | boolean)[] }[] = [
+  { label: 'Complete strategy (brand, web, leads, sales)', vals: [true, false, true, false] },
+  { label: 'Senior-level expertise', vals: [true, 'Varies', true, 'Varies'] },
+  { label: 'Typical cost', vals: ['$$', '$', '$$$$', '$$$$$'] },
+  { label: 'Built for small & mid-sized business', vals: [true, true, false, false] },
+  { label: 'Happiness Guarantee', vals: [true, false, false, false] },
+  { label: 'Ongoing management & live edits', vals: [true, 'Varies', true, true] },
+];
+---
+<section class="section cmp" aria-labelledby="cmp-title">
+  <div class="wrap">
+    <div class="cmp__head">
+      <p class="kicker" data-reveal>Why Because Marketing?</p>
+      <h2 class="h2" id="cmp-title" data-reveal style="--d:1">Agency firepower.<br /><span class="fire-text">Small-business price.</span></h2>
+      <p class="lead" data-reveal style="--d:2">Every business needs marketing. We built a model that fits your budget: senior expertise without the agency overhead or the cost of a full in-house team.</p>
+    </div>
+    <div class="cmp__scroll" data-reveal style="--d:2">
+      <table class="cmp__table">
+        <caption class="sr-only">Because Marketing compared with freelancers, agencies and in-house teams</caption>
+        <thead><tr><th scope="col"><span class="sr-only">Feature</span></th>{cols.map((c, i) => <th scope="col" class:list={{ us: i === 0 }}>{c}</th>)}</tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <th scope="row">{r.label}</th>
+              {r.vals.map((v, i) => (
+                <td class:list={{ us: i === 0 }}>
+                  {v === true ? <span class="yes"><Icon name="check" /><span class="sr-only">Yes</span></span>
+                    : v === false ? <span class="no"><Icon name="x" /><span class="sr-only">No</span></span>
+                    : <span class="txt">{v}</span>}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<style>
+  .cmp__head { max-width: 760px; margin-bottom: 40px; }
+  .cmp__scroll { overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--bg-2); }
+  .cmp__table { width: 100%; min-width: 680px; border-collapse: collapse; }
+  .cmp__table th, .cmp__table td { padding: 18px 20px; text-align: center; border-bottom: 1px solid var(--line); }
+  .cmp__table tbody tr:last-child > * { border-bottom: 0; }
+  .cmp__table thead th { font: 800 14px/1.2 var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+  .cmp__table tbody th { text-align: left; font-weight: 600; font-size: 15px; }
+  .cmp__table .us { background: linear-gradient(180deg, rgba(255,106,19,.16), rgba(255,106,19,.06)); color: var(--ink); }
+  .cmp__table thead .us { color: var(--fire-3); }
+  .yes, .no { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; }
+  .yes { background: var(--fire); color: #140700; } .no { color: var(--muted); }
+  .yes :global(svg), .no :global(svg) { width: 16px; height: 16px; }
+  .txt { font-weight: 700; color: var(--ink-2); }
+  .us .txt { color: var(--fire-3); }
+</style>

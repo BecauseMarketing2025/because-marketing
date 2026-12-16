@@ -1,0 +1,133 @@
+// Detail pages at /services/<slug>. Websites and Brand keep their existing top-level URLs (/websites, /brand).
+export type ServicePage = {
+  slug: string;
+  name: string;
+  title: string;
+  description: string;
+  kicker: string;
+  headline: string;
+  intro: string;
+  deliverables: { name: string; text: string }[];
+  outcomes: string[];
+  faqs: { q: string; a: string }[];
+  tool?: { href: string; label: string };
+};
+
+export const SERVICE_PAGES: ServicePage[] = [
+  {
+    slug: 'lead-generation',
+    name: 'Lead Generation & SEO',
+    title: 'Lead Generation & SEO Services in Houston',
+    description:
+      'Get found online and turn clicks into clients. Because Marketing builds measurable lead generation systems: local SEO, Google Business, paid ads, landing pages and tracking.',
+    kicker: 'Lead Generation',
+    headline: 'Let it rain (online leads).',
+    intro:
+      'If you can’t get someone’s attention, you’ve got nothing. We build lead systems that get you found, get you clicked and get your phone ringing, and we measure every step so you know exactly what each lead costs.',
+    deliverables: [
+      { name: 'Local & technical SEO', text: 'On-page SEO checklists, schema markup, site speed and Google Search Console set up right.' },
+      { name: 'Google Business & reviews', text: 'Claim, build out and grow your profile, with a system that fast-tracks happy clients to leave reviews.' },
+      { name: 'Paid ads', text: 'Google and Meta campaigns with split testing: small bake-off budgets first, then scale the winner.' },
+      { name: 'Landing pages', text: 'Offer-specific pages built to convert, not just to look good.' },
+      { name: 'Retargeting', text: 'Bring back the people who clicked but didn’t call.' },
+      { name: 'Click-2-Client tracking', text: 'Calls, forms and sales tied back to the source. If it can’t be measured, it doesn’t matter.' },
+    ],
+    outcomes: ['More qualified calls and forms', 'Known cost per lead', 'Rankings that compound month over month'],
+    faqs: [
+      { q: 'How long does SEO take to work?', a: 'Technical fixes and Google Business improvements can move local rankings in weeks. Competitive keywords usually take three to six months of consistent content and links. Paid ads produce leads from week one while SEO builds.' },
+      { q: 'Do you require long contracts?', a: 'No. Our Happiness Guarantee lets you end a service contract early by paying half of the remaining term, and that payment becomes a credit toward future work.' },
+      { q: 'How do I know it’s working?', a: 'We track calls, form fills and booked appointments back to their source and report cost per lead and return on ad spend in plain English.' },
+    ],
+    tool: { href: '/marketing-roi-calculator', label: 'Find your break-even' },
+  },
+  {
+    slug: 'social-media-marketing',
+    name: 'Social Media Marketing',
+    title: 'Social Media Marketing & Management',
+    description:
+      'Social media that pays off. Because Marketing plans, creates and manages on-brand content, community and ads across Facebook, Instagram, LinkedIn, TikTok and YouTube.',
+    kicker: 'Social Media',
+    headline: 'Social media that pays off.',
+    intro:
+      'You don’t want to be a stream of consciousness. Your social channels should be on-message, on-brand and on purpose, with content people actually want to engage with and a path from follower to buyer.',
+    deliverables: [
+      { name: 'Content calendar', text: 'A monthly plan tied to your offers, seasons and goals.' },
+      { name: 'Graphics, reels & video', text: 'Scroll-stopping creative in your brand standards.' },
+      { name: 'Community management', text: 'Replies, comments and DMs handled so nobody waits.' },
+      { name: 'Paid social', text: 'Lookalike audiences, retargeting and split-tested creative.' },
+      { name: 'Reporting', text: 'Reach, engagement and leads, in a monthly report you will actually read.' },
+    ],
+    outcomes: ['Consistent brand presence', 'Engaged community', 'Leads from social, not just likes'],
+    faqs: [
+      { q: 'Which platforms should my business be on?', a: 'Wherever your buyers already spend time. Most local service businesses win on Facebook, Instagram and Google Business; B2B usually belongs on LinkedIn and YouTube.' },
+      { q: 'How much does social media management cost?', a: 'It depends on platforms, posting frequency and whether video and ads are included. Use our social media estimator for a quick monthly range.' },
+    ],
+    tool: { href: '/social-media-management-estimator', label: 'Estimate your monthly cost' },
+  },
+  {
+    slug: 'marketing-automation',
+    name: 'Marketing Automation',
+    title: 'Marketing Automation & CRM Setup',
+    description:
+      'Follow-up that never forgets. Because Marketing sets up email drip campaigns, CRM workflows, lead routing and reporting so marketing runs consistently and measurably.',
+    kicker: 'Automation',
+    headline: 'Follow-up on autopilot.',
+    intro:
+      'The number one problem we see is letting leads slip. Automation makes your repetitive marketing tasks consistent and measurable, so every lead gets a timely, on-brand next step even when you’re busy running the business.',
+    deliverables: [
+      { name: 'Email drip campaigns', text: 'Welcome, nurture and re-engagement sequences that get people to raise their hand.' },
+      { name: 'CRM workflows', text: 'Lead routing, task reminders and pipeline stages that match how you sell.' },
+      { name: 'Forms & intake', text: 'Smart forms that qualify leads and push data where it belongs.' },
+      { name: 'Reporting dashboards', text: 'One place to see what is working and what isn’t.' },
+    ],
+    outcomes: ['No more lost leads', 'Shorter sales cycles', 'Hours back every week'],
+    faqs: [
+      { q: 'Which tools do you work with?', a: 'Wix Automations, Mailchimp, Constant Contact, HubSpot and most mainstream CRMs. We recommend the simplest tool that does the job.' },
+      { q: 'Is automation impersonal?', a: 'Done right, it’s the opposite. Automation makes sure the personal touch happens on time, every time.' },
+    ],
+  },
+  {
+    slug: 'pitch-decks-sales-materials',
+    name: 'Pitch Decks & Sales Materials',
+    title: 'Investor Pitch Decks & Sales Materials',
+    description:
+      'Pitch(ed) perfect. Investor pitch decks, go-to-market strategy, brochures and sales collateral from the team behind $20MM+ raised and $10MM in closed contracts.',
+    kicker: 'Moonshots',
+    headline: 'Pitch(ed) perfect.',
+    intro:
+      'Our clients have raised over $20MM in private equity and closed $10MM in contracts with materials we built. Whether it’s an investor deck, a go-to-market plan or the brochure your sales team hands over, we make the case impossible to ignore.',
+    deliverables: [
+      { name: 'Investor pitch decks', text: 'Story, numbers and design that answer the questions investors actually ask.' },
+      { name: 'Go-to-market strategy', text: 'Who you sell to, how you reach them and what it costs.' },
+      { name: 'Brand capital development', text: 'Positioning that makes your company worth more.' },
+      { name: 'Brochures & presentations', text: 'Leave-behinds and decks for prospective clients.' },
+      { name: 'Print & trade show', text: 'Business cards, flyers, door hangers and booth design, designed and procured.' },
+    ],
+    outcomes: ['Clear, confident story', 'Faster yeses', 'Materials your team is proud to send'],
+    faqs: [
+      { q: 'Can you help with the financial model in a deck?', a: 'We shape how the numbers are presented and make sure the story and the model agree. We work alongside your CFO or advisor on the model itself.' },
+      { q: 'How long does a pitch deck take?', a: 'Most decks take two to four weeks from kickoff, including a working session to pressure-test the story.' },
+    ],
+  },
+  {
+    slug: 'video-production',
+    name: 'Video, 3D & Graphic Design',
+    title: 'Video Production, 3D Renderings & Graphic Design',
+    description:
+      'Video production, 3D product renderings and graphic design for websites, ads and social. Pre- and post-production handled by the Because Marketing team.',
+    kicker: 'Video & 3D',
+    headline: 'Stop the scroll.',
+    intro:
+      'A genuine video testimonial is one of the most powerful forces in marketing. We handle pre- and post-production video, 3D renderings for product makers and the everyday graphic design that keeps your brand sharp.',
+    deliverables: [
+      { name: 'Video production', text: 'Planning, shooting direction, editing and motion graphics.' },
+      { name: 'Video testimonials', text: 'Real customers, real stories, cut for web and social.' },
+      { name: '3D renderings', text: 'Product visuals and illustrations before the first unit ships.' },
+      { name: 'Graphic design', text: 'Ads, social graphics, iconography and print.' },
+    ],
+    outcomes: ['Higher engagement', 'More trust on your site', 'Assets you can reuse everywhere'],
+    faqs: [
+      { q: 'Do you shoot on location in Houston?', a: 'Yes. We coordinate shoots across the Houston area and can direct remote shoots elsewhere.' },
+    ],
+  },
+];

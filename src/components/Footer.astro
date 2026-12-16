@@ -1,0 +1,58 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { SITE, SERVICES, TOOLS } from '../data/site';
+import { WORK } from '../data/work';
+import { u } from '../data/url';
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="ftr__big wrap" aria-hidden="true">
+    <span class="ftr__word">Because</span>
+  </div>
+  <div class="ftr__grid wrap">
+    <div class="ftr__brand">
+      <a href={u('/')}><Logo /></a>
+      <p class="muted">Websites, brands and lead engines for small and mid-sized businesses. Based in Katy, serving Houston and clients nationwide.</p>
+      <div class="ftr__badges">
+        <a class="pill" href={SITE.wixPartner} target="_blank" rel="noopener"><Icon name="star" /> Wix Legend Partner</a>
+        <a class="pill" href={u('/happiness-guarantee')}><Icon name="shield" /> Happiness Guarantee</a>
+      </div>
+    </div>
+    <nav aria-label="Services"><p class="ftr__h">Services</p><ul>{SERVICES.map((s) => <li><a href={u(s.href)}>{s.name}</a></li>)}</ul></nav>
+    <nav aria-label="Work"><p class="ftr__h">Work</p><ul>{WORK.map((w) => <li><a href={u(`/portfolio/${w.slug}`)}>{w.client}</a></li>)}<li><a href={u('/websites')}>All websites</a></li></ul></nav>
+    <nav aria-label="Free tools"><p class="ftr__h">Free tools</p><ul>{TOOLS.map((t) => <li><a href={u(t.href)}>{t.name}</a></li>)}<li><a href={u('/strategy-guide')}>Strategy Guide</a></li><li><a href={u('/blog')}>Blog</a></li></ul></nav>
+    <div>
+      <p class="ftr__h">Talk to a human</p>
+      <ul>
+        <li><a href={SITE.phoneHref}>{SITE.phone}</a></li>
+        <li><a href={SITE.calendly} target="_blank" rel="noopener">Book a 15-minute call</a></li>
+        <li><a href={u('/project-submit-form')}>Submit a project</a></li>
+        <li><a href={u('/about')}>About Brandon & the team</a></li>
+      </ul>
+      <p class="ftr__h" style="margin-top:22px">Sister company</p>
+      <ul><li><a href={SITE.sister.url} target="_blank" rel="noopener">{SITE.sister.name}</a></li></ul>
+    </div>
+  </div>
+  <div class="ftr__base wrap">
+    <p>© {year} Because Marketing. Your Brand On Fire.</p>
+    <p><a href={u('/privacy')}>Privacy</a> · <a href={u('/terms-and-conditions')}>Terms</a> · <a href={u('/sitemap-index.xml')}>Sitemap</a></p>
+  </div>
+</footer>
+<style>
+  .ftr { position: relative; border-top: 1px solid var(--line); padding-top: 40px; overflow: hidden; background: radial-gradient(60% 50% at 50% 0%, rgba(255,90,20,.08), transparent 70%); }
+  .ftr__big { pointer-events: none; }
+  .ftr__word { display: block; font: 900 min(16vw, 236px)/.8 var(--display); font-stretch: 108%; text-transform: uppercase; letter-spacing: -0.03em; color: transparent; -webkit-text-stroke: 1px rgba(246,242,236,.12); text-align: center; white-space: nowrap; }
+  .ftr__grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 32px; padding-block: 56px 40px; }
+  .ftr__brand p { margin: 18px 0; font-size: 15px; max-width: 34ch; }
+  .ftr__badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ftr__badges a { text-decoration: none; } .ftr__badges :global(svg) { width: 14px; height: 14px; color: var(--fire-3); }
+  .ftr__h { font: 700 12px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  .ftr ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .ftr ul a { text-decoration: none; color: var(--ink-2); font-size: 15px; transition: color .2s; }
+  .ftr ul a:hover { color: var(--fire-3); }
+  .ftr__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 24px 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .ftr__base p { margin: 0; } .ftr__base a { color: inherit; }
+  @media (max-width: 1000px) { .ftr__grid { grid-template-columns: 1fr 1fr; } .ftr__brand { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { .ftr__grid { grid-template-columns: 1fr; } }
+</style>

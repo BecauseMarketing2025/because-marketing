@@ -1,0 +1,117 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CTA from '../../components/CTA.astro';
+import CaseCover from '../../components/CaseCover.astro';
+import Icon from '../../components/Icon.astro';
+import { WORK, type CaseStudy } from '../../data/work';
+import { SITE } from '../../data/site';
+import { u, canonical } from '../../data/url';
+
+export function getStaticPaths() {
+  return WORK.map((w, i) => ({ params: { slug: w.slug }, props: { w, next: WORK[(i + 1) % WORK.length] } }));
+}
+const { w, next } = Astro.props as { w: CaseStudy; next: CaseStudy };
+const path = `/portfolio/${w.slug}`;
+const crumbs = [{ name: 'Work', href: '/portfolio' }, { name: w.client, href: path }];
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'Article', headline: w.title, description: w.description,
+  url: canonical(path), author: { '@id': `${SITE.canonical}/#org` }, publisher: { '@id': `${SITE.canonical}/#org` },
+  about: { '@type': 'Organization', name: w.client, ...(w.url && !w.url.includes('github.io') ? { url: w.url } : {}) },
+  datePublished: `${w.year}-01-01`,
+}];
+---
+<Base title={w.title} description={w.description} path={path} crumbs={crumbs} jsonLd={ld} type="article">
+  <article>
+    <header class="cs-hero" style={`--c-ac:${w.palette[1]}`}>
+      <div class="cs-hero__bg" aria-hidden="true"></div>
+      <div class="wrap">
+        <Breadcrumbs items={crumbs} />
+        <div class="cs-hero__tags" data-reveal>
+          {w.isNew && <span class="pill pill--fire">New client</span>}
+          <span class="pill">{w.industry}</span>
+          {w.location && <span class="pill"><Icon name="pin" /> {w.location}</span>}
+        </div>
+        <p class="kicker" data-reveal style="--d:1">{w.client}</p>
+        <h1 class="h1 cs-hero__title" data-reveal style="--d:2">{w.headline}</h1>
+        <p class="lead" data-reveal style="--d:3">{w.summary}</p>
+        {w.url && <a class="btn btn--ghost" href={w.url} target="_blank" rel="noopener" data-reveal style="--d:4">{w.urlLabel ?? 'Visit site'} <Icon name="arrow-up-right" /></a>}
+      </div>
+    </header>
+
+    <div class="wrap cs-shot" data-reveal="scale">
+      <div class="cs-shot__frame">
+        <div class="cs-shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>{w.urlLabel ?? w.client}</span></div>
+        {w.image
+          ? <Image src={w.image} alt={`${w.client} website homepage designed by Because Marketing`} widths={[700, 1100, 1440]} sizes="(max-width: 1280px) 100vw, 1240px" loading="eager" fetchpriority="high" />
+          : <div class="cs-shot__cover"><CaseCover w={w} large /></div>}
+      </div>
+    </div>
+
+    <section class="section--tight">
+      <div class="wrap cs-body">
+        <aside class="cs-facts">
+          <dl>
+            <div><dt>Client</dt><dd>{w.client}</dd></div>
+            <div><dt>Industry</dt><dd>{w.industry}</dd></div>
+            {w.location && <div><dt>Location</dt><dd>{w.location}</dd></div>}
+            <div><dt>Year</dt><dd>{w.year}</dd></div>
+            <div><dt>What we did</dt><dd>{w.services.join(', ')}</dd></div>
+          </dl>
+        </aside>
+        <div class="cs-main">
+          <h2 class="h3">The challenge</h2>
+          <p class="lead">{w.challenge}</p>
+          <h2 class="h3">What we built</h2>
+          <ol class="cs-steps">
+            {w.approach.map((a, i) => <li data-reveal style={`--d:${i}`}><span>{String(i + 1).padStart(2, '0')}</span><p>{a}</p></li>)}
+          </ol>
+          <h2 class="h3">Key features</h2>
+          <ul class="cs-feat">{w.features.map((f) => <li><Icon name="check" />{f}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <a class="next" href={u(`/portfolio/${next.slug}`)}>
+        <span class="muted">Next case study</span>
+        <span class="next__name">{next.client} <Icon name="arrow" /></span>
+      </a>
+    </div>
+  </section>
+  <CTA />
+</Base>
+<style>
+  .cs-hero { position: relative; padding: calc(var(--header-h) + clamp(48px, 7vw, 96px)) 0 clamp(40px, 5vw, 64px); overflow: hidden; }
+  .cs-hero__bg { position: absolute; inset: 0; background: radial-gradient(60% 80% at 90% 0%, color-mix(in srgb, var(--c-ac) 35%, transparent), transparent 65%); pointer-events: none; }
+  .cs-hero .wrap { position: relative; }
+  .cs-hero__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+  .cs-hero__tags :global(svg) { width: 13px; height: 13px; }
+  .cs-hero__title { max-width: 18ch; }
+  .cs-shot__frame { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line-2); box-shadow: 0 60px 120px -50px rgba(255, 90, 20, .35), var(--shadow); background: var(--bg-3); }
+  .cs-shot__bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #1c191e; border-bottom: 1px solid var(--line); }
+  .cs-shot__bar i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.15); }
+  .cs-shot__bar span { margin-left: 14px; font-size: 12px; color: var(--muted); }
+  .cs-shot__frame :global(img) { width: 100%; }
+  .cs-shot__cover { aspect-ratio: 16/9; }
+  .cs-body { display: grid; grid-template-columns: 300px 1fr; gap: clamp(32px, 6vw, 88px); padding-top: 32px; }
+  .cs-facts dl { margin: 0; display: grid; gap: 18px; position: sticky; top: calc(var(--header-h) + 24px); }
+  .cs-facts dt { font: 700 11px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .cs-facts dd { margin: 0; font-weight: 600; }
+  .cs-main .h3 { margin-top: 1.6em; } .cs-main .h3:first-child { margin-top: 0; }
+  .cs-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+  .cs-steps li { display: grid; grid-template-columns: 52px 1fr; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .cs-steps span { font: 900 18px/1.4 var(--display); color: var(--fire-3); }
+  .cs-steps p { margin: 0; color: var(--ink-2); }
+  .cs-feat { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .cs-feat li { display: inline-flex; gap: 8px; align-items: center; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line-2); font-weight: 600; font-size: 14px; }
+  .cs-feat :global(svg) { width: 16px; color: var(--fire-3); }
+  .next { display: flex; flex-direction: column; gap: 10px; padding: 48px 0; border-block: 1px solid var(--line); text-decoration: none; }
+  .next__name { display: flex; align-items: center; gap: 20px; font: 900 clamp(36px, 6vw, 88px)/1 var(--display); font-stretch: 112%; text-transform: uppercase; transition: color .3s; }
+  .next__name :global(svg) { width: clamp(32px, 5vw, 64px); height: auto; transition: transform .5s var(--ease-out); }
+  .next:hover .next__name { color: var(--fire-2); } .next:hover .next__name :global(svg) { transform: translateX(14px); }
+  @media (max-width: 860px) { .cs-body { grid-template-columns: 1fr; } .cs-facts dl { position: static; grid-template-columns: 1fr 1fr; } }
+</style>

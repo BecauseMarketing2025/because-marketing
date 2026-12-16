@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import FAQ from '../../components/FAQ.astro';
+import Icon from '../../components/Icon.astro';
+import { SERVICE_PAGES, type ServicePage } from '../../data/services';
+import { SERVICES, SITE } from '../../data/site';
+import { WORK } from '../../data/work';
+import { u, canonical } from '../../data/url';
+
+export function getStaticPaths() {
+  return SERVICE_PAGES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: ServicePage };
+const path = `/services/${s.slug}`;
+const crumbs = [{ name: 'Services', href: '/services' }, { name: s.name, href: path }];
+const related = SERVICES.filter((x) => x.slug !== s.slug).slice(0, 3);
+const work = WORK.slice(0, 3);
+const ld = [
+  {
+    '@context': 'https://schema.org', '@type': 'Service', name: s.name, serviceType: s.name, description: s.description,
+    url: canonical(path), provider: { '@id': `${SITE.canonical}/#org` },
+    areaServed: SITE.areaServed.map((name) => ({ '@type': 'Place', name })),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: s.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<Base title={s.title} description={s.description} path={path} crumbs={crumbs} jsonLd={ld}>
+  <PageHero kicker={s.kicker} title={s.headline} lead={s.intro} crumbs={crumbs}>
+    <div class="btn-row" data-reveal style="--d:3">
+      <a class="btn btn--fire" href={u('/project-submit-form')}>Get a plan <Icon name="arrow" /></a>
+      {s.tool && <a class="btn btn--ghost" href={u(s.tool.href)}>{s.tool.label}</a>}
+    </div>
+  </PageHero>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <h2 class="h2">What you get</h2>
+      <div class="grid grid-3 dl">
+        {s.deliverables.map((d, i) => (
+          <div class="card card--glow" data-reveal style={`--d:${i % 3}`}>
+            <span class="dl__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h3">{d.name}</h3>
+            <p class="muted">{d.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap outcomes">
+      <p class="kicker">The point of it all</p>
+      <ul>{s.outcomes.map((o, i) => <li data-reveal style={`--d:${i}`}><Icon name="flame" />{o}</li>)}</ul>
+    </div>
+  </section>
+
+  <FAQ items={s.faqs} />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="row-head"><h2 class="h2">Recent work</h2><a class="link-arrow" href={u('/portfolio')}>All case studies <Icon name="arrow" /></a></div>
+      <div class="grid grid-3">
+        {work.map((w) => <a class="card mini" href={u(`/portfolio/${w.slug}`)}><strong>{w.client}</strong><span class="muted">{w.industry}</span></a>)}
+      </div>
+      <div class="row-head" style="margin-top:56px"><h2 class="h2">Related services</h2></div>
+      <div class="grid grid-3">
+        {related.map((r) => <a class="card mini" href={u(r.href)}><span class="icon"><Icon name={r.icon} /></span><strong>{r.name}</strong><span class="muted">{r.blurb}</span></a>)}
+      </div>
+    </div>
+  </section>
+  <CTA />
+</Base>
+<style>
+  .dl { margin-top: 28px; }
+  .dl__n { font: 900 15px/1 var(--display); color: var(--fire-3); display: block; margin-bottom: 18px; }
+  .dl .h3 { margin-bottom: 8px; } .dl p { margin: 0; }
+  .outcomes ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .outcomes li { display: flex; align-items: center; gap: 18px; font: 900 clamp(30px, 5vw, 72px)/1.05 var(--display); font-stretch: 110%; text-transform: uppercase; }
+  .outcomes li :global(svg) { width: clamp(28px, 4vw, 56px); height: auto; color: var(--fire-2); flex: none; }
+  .row-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 24px; }
+  .row-head .h2 { margin: 0; }
+  .mini { display: grid; gap: 8px; text-decoration: none; align-content: start; }
+</style>

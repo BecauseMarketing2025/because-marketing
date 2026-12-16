@@ -1,0 +1,71 @@
+---
+import CalcPage from '../components/CalcPage.astro';
+import { SPEND } from '../data/calculators';
+import { u } from '../data/url';
+const faqs = [
+  { q: 'How much should a small business spend on marketing?', a: 'A common guideline is 5% to 20% of revenue. Newer businesses building awareness usually invest toward the top of that range, while established businesses with steady referrals sit closer to 5% to 8%.' },
+  { q: 'Should the budget include my website?', a: 'Yes. Your website, SEO, ads, social content, brand work and marketing tools all come out of the same growth budget. The calculator suggests a split across each.' },
+  { q: 'What if I can’t afford the suggested budget?', a: 'Start smaller and spend it where it compounds: a fast website, Google Business and reviews. Our pricing is built around your budget, so we can show you options at any level.' },
+];
+---
+<CalcPage title="How much should you <em>spend?</em>" seoTitle="Marketing Spend Calculator" path="/spend-calculator" kicker="Marketing spend calculator" lead="Every company has its own sales proposition, so there’s no one right number. Use this as a general guideline based on your revenue, your age and how crowded your market is." description="Free marketing budget calculator: estimate how much your business should spend on marketing based on revenue, business age, industry saturation and growth goals, with a suggested channel split." faqs={faqs}>
+  <div class="calc" data-spend>
+    <form class="calc__form card" onsubmit="return false">
+      <div class="field">
+        <label for="rev">Annual revenue <output data-o="rev">$750,000</output></label>
+        <input class="range" id="rev" type="range" min="50000" max="10000000" step="25000" value="750000" data-i="rev" />
+        <p class="calc__hint">Slide or type below.</p>
+        <input class="input" type="number" inputmode="numeric" min="0" step="1000" value="750000" aria-label="Annual revenue in dollars" data-i="revnum" />
+      </div>
+      <fieldset><legend>How long have you been in business?</legend>
+        <div class="seg">{SPEND.ages.map((a, i) => <><input type="radio" name="age" id={`age-${a.id}`} value={a.id} checked={i === 1} /><label for={`age-${a.id}`}>{a.label}</label></>)}</div>
+      </fieldset>
+      <fieldset><legend>How saturated is your industry?</legend>
+        <div class="seg">{SPEND.saturation.map((a, i) => <><input type="radio" name="sat" id={`sat-${a.id}`} value={a.id} checked={i === 1} /><label for={`sat-${a.id}`}>{a.label}</label></>)}</div>
+      </fieldset>
+      <fieldset><legend>What’s the goal this year?</legend>
+        <div class="seg">{SPEND.goals.map((a, i) => <><input type="radio" name="goal" id={`goal-${a.id}`} value={a.id} checked={i === 1} /><label for={`goal-${a.id}`}>{a.label}</label></>)}</div>
+      </fieldset>
+    </form>
+    <div class="calc__res" aria-live="polite">
+      <p class="kicker">Recommended annual budget</p>
+      <p class="calc__big" data-o="range">$60k–$90k</p>
+      <p class="calc__sub">That’s about <strong data-o="monthly">$6,250</strong> a month, or <strong data-o="pct">8–12%</strong> of revenue.</p>
+      <p class="kicker">Suggested split</p>
+      <div class="calc__bar" data-o="bar"></div>
+      <ul class="calc__legend" data-o="legend"></ul>
+      <a class="btn btn--fire" href={u('/project-submit-form')}>Build my plan</a>
+      <p class="calc__note">A guideline, not a quote. Based on common benchmarks of 5–20% of revenue.</p>
+    </div>
+  </div>
+</CalcPage>
+<script>
+  import { SPEND } from '../data/calculators';
+  const root = document.querySelector<HTMLElement>('[data-spend]')!;
+  const colors = ['#ff3b1f', '#ff6a13', '#ffae2b', '#ffe08a', '#f6f2ec'];
+  const k = (n: number) => (n >= 1e6 ? `$${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M` : n >= 1e4 ? `$${Math.round(n / 1000)}k` : `$${Math.round(n).toLocaleString()}`);
+  const range = root.querySelector<HTMLInputElement>('[data-i="rev"]')!;
+  const num = root.querySelector<HTMLInputElement>('[data-i="revnum"]')!;
+  const o = (s: string) => root.querySelector<HTMLElement>(`[data-o="${s}"]`)!;
+  const val = (name: string) => (root.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)!).value;
+  const calc = () => {
+    const rev = Math.max(0, Number(num.value) || 0);
+    const age = SPEND.ages.find((a) => a.id === val('age'))!;
+    const m = SPEND.saturation.find((a) => a.id === val('sat'))!.mult * SPEND.goals.find((a) => a.id === val('goal'))!.mult;
+    const lo = (rev * age.pct[0] * m) / 100, hi = (rev * age.pct[1] * m) / 100;
+    o('rev').textContent = '$' + rev.toLocaleString();
+    o('range').textContent = `${k(lo)}–${k(hi)}`;
+    o('monthly').textContent = '$' + Math.round((lo + hi) / 2 / 12).toLocaleString();
+    o('pct').textContent = `${(age.pct[0] * m).toFixed(0)}–${(age.pct[1] * m).toFixed(0)}%`;
+    const split = SPEND.split[age.id];
+    const mid = (lo + hi) / 2;
+    o('bar').innerHTML = Object.values(split).map((p, i) => `<i style="width:${p}%;background:${colors[i]}"></i>`).join('');
+    o('legend').innerHTML = Object.entries(split).map(([n, p], i) => `<li><b style="background:${colors[i]}"></b><span>${n}</span><span>${k((mid * p) / 100)}/yr</span></li>`).join('');
+    o('range').classList.remove('calc__pop'); void o('range').offsetWidth; o('range').classList.add('calc__pop');
+  };
+  const paint = () => range.style.setProperty('--p', `${((Number(range.value) - Number(range.min)) / (Number(range.max) - Number(range.min))) * 100}%`);
+  range.addEventListener('input', () => { num.value = range.value; calc(); });
+  num.addEventListener('input', () => { range.value = String(Math.min(Number(range.max), Number(num.value) || 0)); paint(); calc(); });
+  root.addEventListener('change', calc);
+  calc();
+</script>

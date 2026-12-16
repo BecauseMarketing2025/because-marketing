@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../data/site';
+import { u } from '../data/url';
+interface Props { title?: string; text?: string }
+const { title = 'Ready to grow your business?', text = 'Tell us where you want to go. We’ll show you the fastest way to get there, in a free 15-minute call.' } = Astro.props;
+---
+<section class="cta section" aria-labelledby="cta-title">
+  <div class="wrap cta__box" data-reveal="scale" data-glow>
+    <div class="cta__flame" aria-hidden="true"></div>
+    <p class="kicker">Let’s light it up</p>
+    <h2 class="h1 cta__title" id="cta-title">{title}</h2>
+    <p class="lead">{text}</p>
+    <div class="btn-row">
+      <a class="btn btn--fire" href={u('/project-submit-form')}>Start a project <Icon name="arrow" /></a>
+      <a class="btn btn--ghost" href={SITE.calendly} target="_blank" rel="noopener"><Icon name="calendar" /> Book a 15-min Zoom</a>
+      <a class="btn btn--ghost" href={SITE.phoneHref}><Icon name="phone" /> {SITE.phone}</a>
+    </div>
+  </div>
+</section>
+<style>
+  .cta__box { position: relative; overflow: hidden; border-radius: var(--radius-lg); padding: clamp(36px, 6vw, 88px); background: var(--bg-2); border: 1px solid var(--line); isolation: isolate; }
+  .cta__flame { position: absolute; inset: auto -10% -60% -10%; height: 120%; z-index: -1; background: radial-gradient(45% 55% at 70% 100%, rgba(255, 70, 20, .55), transparent 70%), radial-gradient(35% 45% at 25% 100%, rgba(255, 170, 40, .35), transparent 70%); filter: blur(10px); animation: flicker 5s ease-in-out infinite alternate; will-change: transform, opacity; }
+  .cta__title { max-width: 14ch; }
+  @keyframes flicker { 0% { transform: translateY(0) scaleY(1); opacity: .85; } 50% { transform: translateY(-3%) scaleY(1.05); opacity: 1; } 100% { transform: translateY(2%) scaleY(.97); opacity: .8; } }
+</style>

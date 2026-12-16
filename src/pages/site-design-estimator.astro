@@ -1,0 +1,70 @@
+---
+import CalcPage from '../components/CalcPage.astro';
+import { SITE_EST } from '../data/calculators';
+import { u } from '../data/url';
+const faqs = [
+  { q: 'How much does a small business website cost?', a: 'Most small business sites we build land between a few thousand and ten thousand dollars depending on pages, features like e-commerce or booking, and whether we write the copy. Our sites average 30–40% less than comparable agency builds.' },
+  { q: 'Do you build on Wix, WordPress or Shopify?', a: 'All three. We’re a Wix Legend Partner (Wix’s highest partner tier) with 200+ sites launched, and we build on WordPress and Shopify when they’re the better fit.' },
+  { q: 'What’s included in every website?', a: 'Custom design, mobile optimization, speed tuning, on-page SEO setup, Google connection, analytics and our Happiness Guarantee. See What’s in Every Website for the full list.' },
+  { q: 'How long does a website take?', a: 'Most sites launch in 3–6 weeks. Rush timelines are available for an additional fee.' },
+];
+---
+<CalcPage title="What will my <em>website cost?</em>" seoTitle="Website Design Cost Estimator" path="/site-design-estimator" kicker="Website estimator" lead="Build your site, see the price. No sales call required. We design on Wix, WordPress and Shopify." description="Use this free estimator to get a rough estimate for your new website design. Pick your platform, pages and features to see an instant price range from Because Marketing." faqs={faqs}>
+  <div class="calc" data-est>
+    <form class="calc__form card" onsubmit="return false">
+      <fieldset><legend>Platform</legend>
+        <div class="seg">{SITE_EST.platforms.map((p, i) => <><input type="radio" name="platform" id={`pf-${p.id}`} value={p.id} checked={i === 0} /><label for={`pf-${p.id}`}>{p.label}</label></>)}</div>
+      </fieldset>
+      <div class="field"><label for="e-pages">Number of pages <output data-o="pages"></output></label><input class="range" id="e-pages" type="range" min="1" max="40" step="1" value="6" data-i="pages" /><p class="calc__hint">Home, about, services, contact… each counts as one. Base price includes {SITE_EST.includedPages}.</p></div>
+      <fieldset><legend>Selling online?</legend>
+        <label class="check"><input type="checkbox" data-i="ecom" /><span><strong>E-commerce store</strong><span>Cart, checkout, shipping, taxes</span></span></label>
+        <div class="field ecom-n" hidden data-ecom><label for="e-prod">Products <output data-o="products"></output></label><input class="range" id="e-prod" type="range" min="5" max="500" step="5" value="25" data-i="products" /></div>
+      </fieldset>
+      <fieldset><legend>Features</legend>
+        <div class="grid grid-2" style="gap:10px">
+          {SITE_EST.features.map((f) => <label class="check"><input type="checkbox" value={f.id} data-feat checked={f.id === 'seo'} /><span><strong>{f.label}</strong><span>{f.note}</span></span></label>)}
+        </div>
+      </fieldset>
+      <label class="check"><input type="checkbox" data-i="rush" /><span><strong>Rush timeline</strong><span>Launch in under 3 weeks (+{SITE_EST.rush * 100}%)</span></span></label>
+    </form>
+    <div class="calc__res" aria-live="polite">
+      <p class="kicker">Estimated investment</p>
+      <p class="calc__big" data-o="range"></p>
+      <p class="calc__sub">one-time design & build</p>
+      <ul class="calc__rows" data-o="lines"></ul>
+      <p class="kicker">Optional monthly care plans</p>
+      <ul class="calc__rows">{SITE_EST.plans.map((p) => <li><span>{p.name} <small class="muted">· {p.note}</small></span><span>${p.price}/mo</span></li>)}</ul>
+      <a class="btn btn--fire" href={u('/project-submit-form')}>Get my official quote</a>
+      <p class="calc__note">Estimate only. Hosting, security and backups included on Wix. Covered by our Happiness Guarantee.</p>
+    </div>
+  </div>
+</CalcPage>
+<script>
+  import { SITE_EST as E } from '../data/calculators';
+  const root = document.querySelector<HTMLElement>('[data-est]')!;
+  const i = (k: string) => root.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+  const o = (k: string) => root.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+  const $ = (n: number) => '$' + (Math.round(n / 50) * 50).toLocaleString();
+  const calc = () => {
+    const pages = Number(i('pages').value);
+    o('pages').textContent = String(pages);
+    const lines: [string, number][] = [['Design & build (' + E.includedPages + ' pages)', E.base]];
+    const pf = E.platforms.find((p) => p.id === (root.querySelector<HTMLInputElement>('input[name=platform]:checked')!).value)!;
+    if (pf.add) lines.push([pf.label + ' build', pf.add]);
+    if (pages > E.includedPages) lines.push([`${pages - E.includedPages} extra pages`, (pages - E.includedPages) * E.perPage]);
+    const ecom = i('ecom').checked;
+    (root.querySelector('[data-ecom]') as HTMLElement).hidden = !ecom;
+    if (ecom) { const n = Number(i('products').value); o('products').textContent = String(n); lines.push([`E-commerce (${n} products)`, E.ecommerce.add + n * E.ecommerce.perProduct]); }
+    root.querySelectorAll<HTMLInputElement>('[data-feat]:checked').forEach((c) => {
+      const f = E.features.find((x) => x.id === c.value)!;
+      lines.push([f.label, 'perPage' in f && f.perPage ? f.perPage * pages : (f as { add: number }).add]);
+    });
+    let total = lines.reduce((s, l) => s + l[1], 0);
+    if (i('rush').checked) { const r = total * E.rush; lines.push(['Rush timeline', r]); total += r; }
+    o('range').textContent = `${$(total * E.range[0])}–${$(total * E.range[1])}`;
+    o('lines').innerHTML = lines.map(([n, v]) => `<li><span>${n}</span><span>${$(v)}</span></li>`).join('');
+  };
+  root.addEventListener('input', calc);
+  root.addEventListener('change', calc);
+  calc();
+</script>

@@ -1,0 +1,64 @@
+---
+import CalcPage from '../components/CalcPage.astro';
+import { SOCIAL } from '../data/calculators';
+import { u } from '../data/url';
+const faqs = [
+  { q: 'How much does social media management cost?', a: 'Most small businesses invest a few hundred to a few thousand dollars a month depending on the number of platforms, how often you post, how much video you want and whether ads and community management are included.' },
+  { q: 'Is ad spend included?', a: 'No. Ad spend goes directly to the platforms. Our management fee for running ads is a percentage of spend with a monthly minimum, shown separately in the estimate.' },
+  { q: 'Can I start small?', a: 'Absolutely. Many clients start with two platforms and three posts a week, then add video and ads once the content engine is running.' },
+];
+---
+<CalcPage title="Price out your <em>social.</em>" seoTitle="Social Media Management Cost Estimator" path="/social-media-management-estimator" kicker="Social media estimator" lead="Pick your platforms, posting rhythm and content style to see what monthly management might look like. For an official quote, let’s talk." description="Use this calculator to determine what our monthly social media management service might look like: platforms, posts per week, video, community management and ads. For an official quote, contact us!" faqs={faqs}>
+  <div class="calc" data-soc>
+    <form class="calc__form card" onsubmit="return false">
+      <fieldset><legend>Platforms</legend>
+        <div class="seg seg--multi">{SOCIAL.platforms.map((p, i) => <><input type="checkbox" id={`pl-${i}`} value={p} data-plat checked={i < 2} /><label for={`pl-${i}`}>{p}</label></>)}</div>
+      </fieldset>
+      <div class="field"><label for="s-posts">Posts per week (per platform) <output data-o="posts"></output></label><input class="range" id="s-posts" type="range" min="1" max="14" step="1" value="3" data-i="posts" /></div>
+      <fieldset><legend>Content style</legend>
+        <div class="seg">{SOCIAL.mixes.map((m, i) => <><input type="radio" name="mix" id={`mx-${m.id}`} value={m.id} checked={i === 1} /><label for={`mx-${m.id}`}>{m.label}</label></>)}</div>
+      </fieldset>
+      <label class="check"><input type="checkbox" data-i="community" checked /><span><strong>Community management</strong><span>Comments, DMs and reviews answered daily</span></span></label>
+      <label class="check"><input type="checkbox" data-i="ads" /><span><strong>Paid social ads</strong><span>Targeting, creative testing and optimization</span></span></label>
+      <div class="field" hidden data-ads><label for="s-ad">Monthly ad spend <output data-o="ad"></output></label><input class="range" id="s-ad" type="range" min="250" max="20000" step="250" value="1500" data-i="adspend" /></div>
+    </form>
+    <div class="calc__res" aria-live="polite">
+      <p class="kicker">Estimated monthly management</p>
+      <p class="calc__big" data-o="total"></p>
+      <p class="calc__sub">per month, plus a one-time <strong>${SOCIAL.setup}</strong> setup</p>
+      <ul class="calc__rows" data-o="lines"></ul>
+      <p class="calc__hint" data-o="volume"></p>
+      <a class="btn btn--fire" href={u('/project-submit-form')} style="margin-top:20px">Get my official quote</a>
+      <p class="calc__note">Ad spend is paid directly to the platforms and isn’t included.</p>
+    </div>
+  </div>
+</CalcPage>
+<script>
+  import { SOCIAL as S } from '../data/calculators';
+  const root = document.querySelector<HTMLElement>('[data-soc]')!;
+  const i = (k: string) => root.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+  const o = (k: string) => root.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+  const $ = (n: number) => '$' + (Math.round(n / 5) * 5).toLocaleString();
+  const calc = () => {
+    const plats = root.querySelectorAll('[data-plat]:checked').length;
+    const posts = Number(i('posts').value);
+    o('posts').textContent = String(posts);
+    const mix = S.mixes.find((m) => m.id === (root.querySelector<HTMLInputElement>('input[name=mix]:checked')!).value)!;
+    const monthlyPosts = Math.round(posts * 4.33 * plats);
+    const lines: [string, number][] = [
+      [`${plats} platform${plats === 1 ? '' : 's'}`, plats * S.perPlatform],
+      [`${monthlyPosts} posts / month · ${mix.label.toLowerCase()}`, monthlyPosts * S.perPost * mix.mult],
+    ];
+    if (i('community').checked) lines.push(['Community management', S.community]);
+    const ads = i('ads').checked;
+    (root.querySelector('[data-ads]') as HTMLElement).hidden = !ads;
+    if (ads) { const sp = Number(i('adspend').value); o('ad').textContent = '$' + sp.toLocaleString(); lines.push(['Ads management', Math.max(S.adsMin, sp * S.adsPct)]); }
+    const total = lines.reduce((s, l) => s + l[1], 0);
+    o('total').textContent = plats ? $(total) : '$0';
+    o('lines').innerHTML = lines.map(([n, v]) => `<li><span>${n}</span><span>${$(v)}</span></li>`).join('');
+    o('volume').textContent = plats ? `That’s about ${Math.round(monthlyPosts / 4.33)} pieces of content a week across your channels.` : 'Pick at least one platform.';
+  };
+  root.addEventListener('input', calc);
+  root.addEventListener('change', calc);
+  calc();
+</script>

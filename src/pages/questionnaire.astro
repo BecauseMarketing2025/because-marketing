@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import LeadForm from '../components/LeadForm.astro';
+---
+<Base title="Website Questionnaire" description="Our website questionnaire is the first step in aligning your vision for a site with ours. Tell us about your business, goals, pages, features and inspiration." path="/questionnaire" crumbs={[{ name: 'Website questionnaire', href: '/questionnaire' }]}>
+  <PageHero kicker="Website questionnaire" title="Step one of your<br/><em>new site.</em>" lead="The more we know, the closer the first draft lands. Ten minutes here saves weeks later." crumbs={[{ name: 'Website questionnaire', href: '/questionnaire' }]} compact />
+  <section class="section--tight"><div class="wrap" style="max-width:860px"><LeadForm name="website-questionnaire" variant="questionnaire" /></div></section>
+</Base>

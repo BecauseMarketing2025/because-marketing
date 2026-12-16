@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { u, wixImg } from '../data/url';
+interface Props { p: CollectionEntry<'blog'>; i?: number; feature?: boolean }
+const { p, i = 0, feature = false } = Astro.props;
+const date = p.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+---
+<a class:list={['pc card card--glow', { 'pc--feature': feature }]} href={u(`/post/${p.id}`)} data-reveal style={`--d:${i % 3}`}>
+  <div class="pc__img">
+    {p.data.cover
+      ? <img src={wixImg(p.data.cover, feature ? 1200 : 720, feature ? 700 : 420)} alt="" width={feature ? 1200 : 720} height={feature ? 700 : 420} loading={feature ? 'eager' : 'lazy'} decoding="async" />
+      : <div class="pc__ph" aria-hidden="true"><span>{p.data.title.split(' ').slice(0, 3).join(' ')}</span></div>}
+  </div>
+  <div class="pc__body">
+    <p class="pc__meta"><time datetime={p.data.date.toISOString()}>{date}</time> · {p.data.minutes} min read</p>
+    <h3 class="pc__title">{p.data.title}</h3>
+    {feature && <p class="muted">{p.data.excerpt}</p>}
+  </div>
+</a>
+<style>
+  .pc { display: grid; align-content: start; gap: 0; padding: 12px; text-decoration: none; }
+  .pc__img { aspect-ratio: 12/7; border-radius: 12px; overflow: hidden; background: var(--bg-3); }
+  .pc__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease-out); }
+  .pc:hover .pc__img img { transform: scale(1.05); }
+  .pc__ph { width: 100%; height: 100%; display: grid; place-items: end start; padding: 20px; background: radial-gradient(80% 90% at 100% 0%, rgba(255,90,20,.4), transparent 60%), var(--bg-3); }
+  .pc__ph span { font: 900 clamp(22px, 2.4vw, 32px)/1 var(--display); text-transform: uppercase; color: var(--ink); }
+  .pc__body { padding: 18px 10px 12px; }
+  .pc__meta { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .pc__title { font: 750 clamp(19px, 1.5vw, 22px)/1.2 var(--display); margin: 0; }
+  .pc--feature { grid-template-columns: 1.3fr 1fr; align-items: center; gap: 24px; }
+  .pc--feature .pc__title { font-size: clamp(26px, 3vw, 40px); text-transform: uppercase; font-weight: 850; margin-bottom: 14px; }
+  @media (max-width: 860px) { .pc--feature { grid-template-columns: 1fr; } }
+</style>
