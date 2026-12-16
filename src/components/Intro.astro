@@ -2,7 +2,7 @@
 import Tagline from './Tagline.astro';
 import { u } from '../data/url';
 import Embers from './Embers.astro';
-import { MATCH_CURVE, MATCH_CURVE_PORTRAIT } from '../data/match';
+import { MATCH_CURVE_CLOSE, MATCH_CURVE_WIDE } from '../data/match';
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 // variant "match" (preview at /intro-match): the screen opens dark and a lit match below the logo is the
@@ -23,13 +23,11 @@ const msrc = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
   style={`--burn-mask:url(${u('/brand/burn-mask.svg')});--burn-edge:url(${u('/brand/burn-edge.svg')})`}>
   {match ? (
     <Fragment>
-      <div class="imatch" data-imatch data-curve={MATCH_CURVE.join(',')} data-curve-portrait={MATCH_CURVE_PORTRAIT.join(',')}
-        data-webm={msrc('match-loop.webm')} data-mp4={msrc('match-loop.mp4')}
-        data-webm-portrait={msrc('match-portrait.webm')} data-mp4-portrait={msrc('match-portrait.mp4')}>
-        <picture>
-          <source media="(max-width: 700px)" srcset={msrc('match-portrait-poster.webp')} width="540" height="960" />
-          <img class="imatch__poster" src={msrc('match-poster.webp')} width="960" height="728" alt="" fetchpriority="high" />
-        </picture>
+      <!-- Close-up clip by default; add ?clip=wide to the preview URL to see the wide shot instead. -->
+      <div class="imatch" data-imatch data-curve={MATCH_CURVE_CLOSE.join(',')} data-curve-wide={MATCH_CURVE_WIDE.join(',')}
+        data-webm={msrc('match-close.webm')} data-mp4={msrc('match-close.mp4')}
+        data-webm-wide={msrc('match-wide.webm')} data-mp4-wide={msrc('match-wide.mp4')} data-poster-wide={msrc('match-wide-poster.webp')}>
+        <img class="imatch__poster" src={msrc('match-close-poster.webp')} width="540" height="702" alt="" fetchpriority="high" />
         <video class="imatch__vid" muted loop playsinline preload="auto" tabindex="-1"></video>
       </div>
       <div class="imatch-dark"></div>
@@ -83,9 +81,11 @@ const msrc = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
   @keyframes embersUp { from { top: 132vh; } to { top: -68vh; } }
   @keyframes burnAway { from { -webkit-mask-position: 50% 0%; mask-position: 50% 0%; } to { -webkit-mask-position: 50% 100%; mask-position: 50% 100%; visibility: hidden; } }
   /* ---- Match variant: the flame (28% across, 36% down its frame) sits on --fx/--fy, under the tagline. ---- */
-  :global(html.intro) .intro--match { --fx: 50%; --fy: 80%; --k: .7; --ign: 0; background: #050405; animation-delay: 3.4s; }
-  .imatch { position: absolute; left: var(--fx); top: var(--fy); width: clamp(440px, 40vw, 760px); aspect-ratio: 960 / 728; transform: translate(-28%, -36%); mix-blend-mode: screen; pointer-events: none;
-    -webkit-mask: radial-gradient(58% 66% at 36% 44%, #000 45%, transparent 100%); mask: radial-gradient(58% 66% at 36% 44%, #000 45%, transparent 100%); }
+  :global(html.intro) .intro--match { --fx: 50%; --fy: 74%; --k: .7; --ign: 0; background: #050405; animation-delay: 3.4s; }
+  .imatch { position: absolute; left: var(--fx); top: var(--fy); width: clamp(320px, 30vw, 520px); aspect-ratio: 540 / 702; transform: translate(-50.5%, -34%); mix-blend-mode: screen; pointer-events: none;
+    -webkit-mask: radial-gradient(60% 70% at 50% 50%, #000 50%, transparent 100%); mask: radial-gradient(60% 70% at 50% 50%, #000 50%, transparent 100%); }
+  /* The wide shot is shown at its own scale: smaller hand and flame, more dark space around them. */
+  .imatch.is-wide { width: clamp(230px, 21.6vw, 375px); }
   .imatch__poster, .imatch__vid { position: absolute; inset: 0; width: 100%; height: 100%; }
   .imatch-dark, .imatch-warm { position: absolute; left: var(--fx); top: var(--fy); width: 260vmax; height: 260vmax; margin: -130vmax 0 0 -130vmax; pointer-events: none; will-change: transform, opacity; z-index: 2; }
   /* Darkness centred on the flame, breathing with its brightness (--k). */
@@ -106,10 +106,9 @@ const msrc = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
   .intro--match .intro__skip { z-index: 3; }
   :global(html.intro .intro__embers--late) { animation-delay: 3.4s !important; }
   @media (max-width: 700px) {
-    :global(html.intro) .intro--match { --fy: 70%; }
-    /* Phones use the portrait clip (flame 44% across, 37% down its frame). */
-    .imatch { width: min(66vw, 340px); aspect-ratio: 540 / 960; transform: translate(-44%, -37%);
-      -webkit-mask: radial-gradient(80% 70% at 50% 45%, #000 55%, transparent 100%); mask: radial-gradient(80% 70% at 50% 45%, #000 55%, transparent 100%); }
+    :global(html.intro) .intro--match { --fy: 68%; }
+    .imatch { width: min(80vw, 380px); }
+    .imatch.is-wide { width: min(57.6vw, 274px); }
     .intro--match .intro__stage { padding-bottom: 16vh; }
     .intro--match .intro__stage :global(.tg) { font-size: clamp(34px, 11vw, 60px); }
   }
@@ -121,10 +120,11 @@ const msrc = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
   const intro = box?.closest<HTMLElement>('[data-intro]');
   if (box && intro && document.documentElement.classList.contains('intro')) {
     const v = box.querySelector('video')!;
-    const portrait = matchMedia('(max-width: 700px)').matches, d = box.dataset;
+    const wide = new URLSearchParams(location.search).get('clip') === 'wide', d = box.dataset;
     const webm = v.canPlayType('video/webm; codecs="vp9"');
-    v.src = (portrait ? (webm ? d.webmPortrait : d.mp4Portrait) : (webm ? d.webm : d.mp4)) || '';
-    const curve = ((portrait ? d.curvePortrait : d.curve) || '').split(',').map(Number);
+    if (wide) { box.querySelector('img')!.src = d.posterWide || ''; box.classList.add('is-wide'); }
+    v.src = (wide ? (webm ? d.webmWide : d.mp4Wide) : (webm ? d.webm : d.mp4)) || '';
+    const curve = ((wide ? d.curveWide : d.curve) || '').split(',').map(Number);
     v.play().catch(() => {});
     let k = .7, ign = 0, last = 0;
     const t0 = performance.now();
@@ -134,7 +134,7 @@ const msrc = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
       if (now - last < 32) return;
       last = now;
       const el = Math.max(0, now - t0);
-      const f = v.currentTime > 0 && !v.paused ? v.currentTime * 24 : (el / 1000) * 24;
+      const f = (v.currentTime > 0 && !v.paused ? v.currentTime : el / 1000) * 30;
       const i = Math.floor(f) % curve.length, j = (i + 1) % curve.length, w = f - Math.floor(f);
       const raw = curve[i] * (1 - w) + curve[j] * w;
       k += (.55 + raw * .4 + (Math.random() - .5) * .08 - k) * .55;
