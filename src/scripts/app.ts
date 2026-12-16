@@ -502,7 +502,9 @@ function navTab() {
       'C', Rt, H - R * 0.35, Rt + R * 0.35, H, Rt + R, H,
     ].map((n) => (typeof n === 'number' ? n.toFixed(1) : n)).join(' ');
     path.setAttribute('d', d + ' Z');
-    edge.setAttribute('d', d); // the fire outline follows the tab's top contour only
+    // The fire outline runs the full width of the screen along the bar's bottom edge and rises into the tab.
+    const sl = svg.getBoundingClientRect().left;
+    edge.setAttribute('d', `M${(-sl).toFixed(1)} ${H} L` + d.slice(1) + ` L${(innerWidth - sl).toFixed(1)} ${H}`);
   };
   const tick = () => {
     if (reduced) { x = tx; w = tw; v = 0; wob = 0; }
@@ -517,13 +519,15 @@ function navTab() {
     raf = moving ? requestAnimationFrame(tick) : 0;
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  addEventListener('resize', () => shown && draw(), { passive: true });
+  const mark = (el: HTMLElement | null) => items.forEach((t) => t.classList.toggle('is-tab', t === el));
   const showAt = (el: HTMLElement) => {
     target(el);
-    svg.classList.toggle('is-solo', !el.hasAttribute('data-mega'));
+    mark(el);
     if (!shown) { x = tx; w = tw; v = 0; wob = 0; shown = true; draw(); svg.classList.add('is-on'); }
     kick();
   };
-  const hide = () => { shown = false; svg.classList.remove('is-on'); };
+  const hide = () => { shown = false; svg.classList.remove('is-on'); mark(null); };
   const expanded = () => items.find((t) => t.getAttribute('aria-expanded') === 'true');
   items.forEach((el) => {
     el.addEventListener('pointerenter', () => showAt(el));
