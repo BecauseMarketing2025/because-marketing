@@ -1,5 +1,6 @@
 // Capture a case study: desktop + mobile screenshots after the hero settles, and 300 frames of a 10 s scroll (N=300).
 // Usage: node scripts/capture-case-study.cjs <slug> <url>   (needs Playwright + Chromium; output in /tmp/cap/out/<slug>)
+// Optional: DIST=<px> sets the scroll distance (default 3200; RohmTek uses 1500), N=<frames> the length.
 // Encode: ffmpeg -framerate 30 -i frames/f%03d.jpg -vf scale=960:600 -c:v libvpx-vp9 -b:v 0 -crf 42 -an public/work/<slug>.webm
 //         ffmpeg -framerate 30 -i frames/f%03d.jpg -vf scale=960:600 -c:v libx264 -crf 31 -preset slow -pix_fmt yuv420p -movflags +faststart -an public/work/<slug>.mp4
 const { chromium } = require('playwright');
@@ -34,7 +35,7 @@ async function settle(p) {
   const vctx = await b.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
   const v = await vctx.newPage(); await settle(v);
   const H = await v.evaluate(() => document.documentElement.scrollHeight);
-  const D = Math.max(0, Math.min(H - 800, 3200));
+  const D = Math.max(0, Math.min(H - 800, +process.env.DIST || 3200));
   console.log(slug, 'height', H, 'scroll', D);
   const N = +process.env.N || 150, hold = Math.round(N / 10);
   const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
