@@ -11,8 +11,9 @@ permissions:
   pages: write
   id-token: write
 
+# One run per event and branch, so the pull_request run can't cancel the push run that deploys.
 concurrency:
-  group: pages
+  group: preview-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
