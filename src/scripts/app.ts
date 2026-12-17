@@ -508,7 +508,8 @@ function navTab() {
   const path = svg.querySelector<SVGPathElement>('.hdr__tab-fill')!;
   const edge = svg.querySelector<SVGPathElement>('.hdr__tab-edge')!;
   const clip = svg.querySelector<SVGPathElement>('.hdr__tab-clip')!;
-  const lava = svg.querySelector<SVGGElement>('[data-lava]')!;
+  const fire = svg.querySelector<SVGGElement>('[data-fire]')!;
+  const embers = svg.querySelector<SVGGElement>('[data-embers]')!;
   const items = $$('.hdr__trigger, .hdr__link', nav);
   nav.classList.add('has-tab');
   const OFF = 40; // the svg starts 40px left of the nav
@@ -535,7 +536,10 @@ function navTab() {
     ].map((n) => (typeof n === 'number' ? n.toFixed(1) : n)).join(' ');
     path.setAttribute('d', d + ' Z');
     clip.setAttribute('d', d + ' Z');
-    lava.setAttribute('transform', `translate(${(L - 6).toFixed(1)} 0) scale(${((w + 12) / 110).toFixed(3)} 1)`);
+    // The flames sit on the tab's bottom edge and stretch to its width.
+    const ft = `translate(${(L - 6).toFixed(1)} ${H}) scale(${((w + 12) / 126).toFixed(3)} 1)`;
+    fire.setAttribute('transform', ft);
+    embers.setAttribute('transform', ft);
     // The fire outline runs the full width of the screen along the bar's bottom edge and rises into the tab.
     const sl = svg.getBoundingClientRect().left;
     edge.setAttribute('d', `M${(-sl).toFixed(1)} ${H} L` + d.slice(1) + ` L${(innerWidth - sl).toFixed(1)} ${H}`);
