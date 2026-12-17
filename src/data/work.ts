@@ -286,6 +286,36 @@ export const WORK: CaseStudy[] = [
     services: ['SEO', 'Local SEO', 'Content strategy', 'Reporting'],
   },
   {
+    slug: 'bedhead-marketing',
+    categories: ['Website Design'],
+    image: shot('bedhead-marketing'),
+    mobileImage: shot('bedhead-marketing-mobile'),
+    video: true,
+    client: 'Bedhead Marketing',
+    title: 'Bedhead Marketing Website Design Case Study',
+    description:
+      'Bedhead is a growth agency built only for mattress and bedding companies. Because Marketing designed and built a scroll-driven website that shows the work, the team and the category experience in one story.',
+    industry: 'Mattress & bedding marketing agency',
+    year: '2026',
+    url: 'https://www.bedheadmarketing.com/',
+    urlLabel: 'BedheadMarketing.com',
+    palette: ['#1b0d24', '#f47eb0', '#fdf8ee'],
+    mark: 'Bh',
+    headline: 'Waking up the bedding industry.',
+    summary:
+      'Bedhead works only with mattress and bedding companies: product, brand, 3D, digital and sales training. The site had to prove that specialist depth to manufacturers, retailers and suppliers in the first few seconds.',
+    challenge:
+      'Every agency in the category says the same things. Bedhead needed a site that felt as considered as the brands it builds, made its film and 3D work the hero, and turned years of industry experience into something a buyer could see at a glance.',
+    approach: [
+      'A cinematic 3D showroom hero with one clear promise: waking up the bedding industry.',
+      'A scroll-driven story that starts with how alike the category sounds, then shows how Bedhead helps a brand stand apart.',
+      'A floating wall of client films and 3D work, followed by the team and the numbers behind them.',
+      'Case studies, a launch-journey section and a guided project form that routes each enquiry to the right people.',
+    ],
+    features: ['Scroll-driven storytelling', '3D & film showcase', 'Team & experience section', 'Case study library', 'Guided project form'],
+    services: ['Website design', 'Development', 'Motion & interaction', 'Copywriting'],
+  },
+  {
     slug: 'bednet',
     categories: ['Application Development'],
     image: shot('bednet'),

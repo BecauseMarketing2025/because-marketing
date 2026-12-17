@@ -133,7 +133,7 @@ const process = [
       </div>
       <div class="work__rail" data-hscroll-rail>
         <ul class="work__track" data-hscroll-track>
-          {WORK.filter((w) => w.categories.some((c) => c !== 'SEO')).map((w, i) => (
+          {WORK.filter((w) => w.categories.includes('Website Design')).map((w, i) => (
             <li class="wc" style={`--i:${i}`}>
               <a href={u(`/portfolio/${w.slug}`)} class="wc__link">
                 <div class="wc__media">
