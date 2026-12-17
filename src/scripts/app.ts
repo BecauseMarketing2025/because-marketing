@@ -132,7 +132,14 @@ function mobileMenu() {
     btn.setAttribute('aria-expanded', String(open));
     menu.hidden = !open;
     root.classList.toggle('menu-open', open);
-    if (open) menu.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 350, easing: 'cubic-bezier(.16,1,.3,1)' });
+    if (open && !reduced) {
+      // Burst open from the menu button, then drop the rows in one after another.
+      const b = btn.getBoundingClientRect(), mr = menu.getBoundingClientRect();
+      const at = `${Math.round(b.left + b.width / 2)}px ${Math.round(b.top + b.height / 2 - mr.top)}px`;
+      menu.animate([{ clipPath: `circle(0px at ${at})` }, { clipPath: `circle(150% at ${at})` }], { duration: 620, easing: 'cubic-bezier(.65,0,.35,1)' });
+      $$('.mm__group, .mm__link, .mm__cta', menu).forEach((el, i) =>
+        el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 160 + i * 60, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
+    }
   };
   btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
   menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) set(false); });
@@ -406,6 +413,14 @@ function processLine() {
   addEventListener('resize', kick);
   steps.forEach((s) => s.addEventListener('transitionend', kick));
   update();
+}
+
+/* ---------- Phones: light up the service row nearest the middle of the screen ---------- */
+function svcHot() {
+  const rows = $$('.svc');
+  if (!rows.length || reduced || !matchMedia('(max-width: 760px)').matches) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-hot', e.isIntersecting)), { rootMargin: '-40% 0px -40% 0px' });
+  rows.forEach((r) => io.observe(r));
 }
 
 /* ---------- Ember particles (hero canvas) ----------
@@ -720,6 +735,7 @@ scrollWords();
 hscroll();
 flight();
 processLine();
+svcHot();
 ranges();
 liteYT();
 magnetic();

@@ -43,6 +43,12 @@ const rows: { label: string; vals: (string | boolean)[] }[] = [
   .cmp__head { max-width: 760px; margin-bottom: 40px; }
   .cmp__scroll { overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--bg-2); }
   .cmp__table { width: 100%; min-width: 680px; border-collapse: collapse; }
+  /* Phones: the feature names stay pinned on the left while the columns swipe. */
+  @media (max-width: 760px) {
+    .cmp__table { min-width: 560px; }
+    .cmp__table th, .cmp__table td { padding: 14px 12px; }
+    .cmp__table tbody th, .cmp__table thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--bg-2); box-shadow: 8px 0 14px -10px rgba(0, 0, 0, .9); font-size: 14px; min-width: 128px; }
+  }
   .cmp__table th, .cmp__table td { padding: 18px 20px; text-align: center; border-bottom: 1px solid var(--line); }
   .cmp__table tbody tr:last-child > * { border-bottom: 0; }
   .cmp__table thead th { font: 800 14px/1.2 var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }

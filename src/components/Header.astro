@@ -173,9 +173,9 @@ const path = Astro.url.pathname;
   </div>
 
   <!-- ===== Mobile menu ===== -->
-  <div class="mm" id="mobile-menu" data-mobile hidden>
+  <div class="mm" id="mobile-menu" data-mobile hidden style={`--mark:url(${u('/brand/phoenix-mark.png')})`}>
     <nav class="mm__inner" aria-label="Mobile">
-      <details class="mm__group" open>
+      <details class="mm__group">
         <summary>Services</summary>
         <ul>{SERVICES.map((s) => <li><a href={u(s.href)}><span class="icon"><Icon name={s.icon} /></span>{s.name}</a></li>)}<li><a href={u('/services')}>All services →</a></li></ul>
       </details>
@@ -292,7 +292,18 @@ const path = Astro.url.pathname;
   .mega__guarantee strong { font: 850 22px/1.1 var(--display); text-transform: uppercase; } .mega__guarantee small { color: var(--ink-2); }
 
   /* Mobile */
-  .mm { position: fixed; inset: var(--header-h) 0 0; background: var(--bg); overflow-y: auto; overscroll-behavior: contain; }
+  /* Mobile menu: bursts open from the menu button, rows drop in one after another, the open group glows. */
+  .mm { position: fixed; inset: var(--header-h) 0 0; overflow-y: auto; overscroll-behavior: contain;
+    background: radial-gradient(120% 60% at 50% 110%, rgba(255, 90, 20, .28), transparent 60%), radial-gradient(80% 40% at 100% 0%, rgba(255, 140, 30, .12), transparent 70%), var(--bg); }
+  .mm::after { content: ''; position: fixed; right: -60px; bottom: -40px; width: 300px; height: 300px; background: var(--mark) center / contain no-repeat; opacity: .06; pointer-events: none; }
+  .mm__group[open] summary { background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .mm__group[open] summary::after { -webkit-text-fill-color: var(--fire-3); }
+  .mm__group[open] li { animation: mmIn .45s var(--ease-out) both; }
+  .mm__group[open] li:nth-child(2) { animation-delay: .04s; } .mm__group[open] li:nth-child(3) { animation-delay: .08s; } .mm__group[open] li:nth-child(4) { animation-delay: .12s; }
+  .mm__group[open] li:nth-child(5) { animation-delay: .16s; } .mm__group[open] li:nth-child(6) { animation-delay: .2s; } .mm__group[open] li:nth-child(7) { animation-delay: .24s; }
+  .mm__group[open] li:nth-child(n+8) { animation-delay: .28s; }
+  @keyframes mmIn { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .mm__group[open] li { animation: none; } }
   .mm__inner { padding: 12px var(--gutter) 40px; display: grid; gap: 4px; }
   .mm__group { border-bottom: 1px solid var(--line); }
   .mm__group summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 18px 0; font: 850 28px/1 var(--display); font-stretch: 108%; text-transform: uppercase; }
