@@ -67,7 +67,11 @@ const process = [
         <h1 id="hero-title" class="sr-only">Because Marketing: Your Brand On Fire. Websites, branding and lead generation for growing businesses.</h1>
         <Tagline as="p" class="hero__tg" hover />
         <div class="hero__foot">
-          <p class="lead hero__lead">Websites, brands and lead engines for businesses that refuse to blend in. Senior-level marketing, sized to your budget, with a guarantee nobody else will put in writing.</p>
+          <div class="hero__leads">
+            <p class="lead hero__lead">Websites, brands and lead engines for businesses that refuse to blend in. Senior-level marketing, sized to your budget, with a guarantee nobody else will put in writing.</p>
+            <!-- Shown while the headline reads BRANDON BAIN (hover or tap): why the founder's name is hiding in the tagline. -->
+            <p class="lead hero__lead hero__lead--why" aria-hidden="true">My name sits in the middle of our tagline on purpose. Every brand we build carries it, so I treat your growth like my reputation depends on it. Because it does.</p>
+          </div>
           <div class="btn-row">
             <a class="btn btn--fire" href={u('/project-submit-form')} data-magnetic>Start a project <Icon name="arrow" /></a>
             <a class="btn btn--ghost" href={u('/portfolio')}>See the work</a>
@@ -349,6 +353,12 @@ const process = [
   :global(.hero__tg) { font-size: clamp(54px, 7.6vw, 132px); cursor: default; user-select: none; -webkit-tap-highlight-color: transparent; }
   .hero__foot { display: grid; gap: 28px; margin-top: clamp(36px, 4.5vw, 56px); max-width: 640px; }
   .hero__lead { margin: 0; }
+  /* Both paragraphs share one cell, so the swap never shifts the buttons. */
+  .hero__leads { display: grid; }
+  .hero__leads > * { grid-area: 1 / 1; transition: opacity .5s var(--ease-out), transform .6s var(--ease-out), filter .5s; }
+  .hero__lead--why { opacity: 0; transform: translateY(8px); filter: blur(4px); pointer-events: none; color: var(--ink); }
+  .hero:has(:global(.tg.is-brandon)) .hero__lead:not(.hero__lead--why) { opacity: 0; transform: translateY(-8px); filter: blur(4px); }
+  .hero:has(:global(.tg.is-brandon)) .hero__lead--why { opacity: 1; transform: none; filter: none; transition-delay: .15s; }
 
   /* The phoenix: rises out of the fire once the intro clears, follows the cursor, flares with BRANDON */
   .hero__phoenix { grid-area: 1 / 2; position: relative; z-index: 1; height: min(84svh, 860px); aspect-ratio: 741 / 1100; margin-left: 2vw; perspective: 1200px; transform: translate3d(0, calc(var(--sy, 0) * -80px), 0) scale(calc(1 + var(--sy, 0) * .08)); opacity: calc(1 - var(--sy, 0) * .7); }
