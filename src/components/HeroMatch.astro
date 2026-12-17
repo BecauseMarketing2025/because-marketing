@@ -92,11 +92,29 @@ const src = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const lit = Array.from(hero.querySelectorAll<HTMLElement>('.hero__tg, .hero__tilt, .btn-row .btn'));
 
-    // Each lit element's direction away from the flame, for its shadow.
+    const bird = hero.querySelector<HTMLElement>('[data-phoenix]');
+    const desktop = matchMedia('(min-width: 1001px)');
+    // Layout position (ignoring transforms such as the scroll lift) of an element inside the hero.
+    const offset = (el: HTMLElement) => {
+      let x = 0, y = 0, n: HTMLElement | null = el;
+      while (n && n !== hero) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent as HTMLElement | null; }
+      return { x, y };
+    };
     const aim = () => {
+      // On desktop the flame is locked to the phoenix: centred under it, a little below its base, at any
+      // screen size. (Phones keep the CSS position beside the logo.)
+      hero.style.removeProperty('--fx'); hero.style.removeProperty('--fy');
+      if (desktop.matches && bird) {
+        const o = offset(bird), h = bird.offsetHeight;
+        const fy = Math.min(o.y + h * 1.17, hero.offsetHeight * .86);
+        hero.style.setProperty('--fx', `${(o.x + bird.offsetWidth / 2).toFixed(1)}px`);
+        hero.style.setProperty('--fy', `${fy.toFixed(1)}px`);
+      }
+      // Each lit element's direction away from the flame, for its shadow.
       const r = hero.getBoundingClientRect(), cs = getComputedStyle(hero);
-      const fx = r.left + (parseFloat(cs.getPropertyValue('--fx')) / 100) * r.width;
-      const fy = r.top + (parseFloat(cs.getPropertyValue('--fy')) / 100) * r.height;
+      const v = (name: string, size: number) => { const t = cs.getPropertyValue(name).trim(); return t.endsWith('%') ? (parseFloat(t) / 100) * size : parseFloat(t); };
+      const fx = r.left + v('--fx', r.width);
+      const fy = r.top + v('--fy', r.height);
       for (const el of lit) {
         const b = el.getBoundingClientRect();
         const dx = b.left + b.width / 2 - fx, dy = b.top + b.height / 2 - fy, d = Math.hypot(dx, dy) || 1;
@@ -107,6 +125,8 @@ const src = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
     };
     aim();
     addEventListener('resize', aim, { passive: true });
+    addEventListener('load', aim, { once: true });
+    document.fonts?.ready.then(aim);
 
     if (!reduced) {
       // Play the clip once the page has loaded so it never competes with first paint.
