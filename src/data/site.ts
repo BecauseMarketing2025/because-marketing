@@ -55,6 +55,8 @@ export const SERVICES: Service[] = [
     blurb: 'Follow-up that never forgets. Email drips, CRM flows and reporting on autopilot.' },
   { slug: 'pitch-decks-sales-materials', href: '/services/pitch-decks-sales-materials', name: 'Pitch Decks & Sales Materials', short: 'Pitch Decks', icon: 'rocket', group: 'Sell',
     blurb: 'Investor decks, brochures and collateral behind $20MM+ raised and $10MM in closed contracts.' },
+  { slug: 'sales-training', href: '/services/sales-training', name: 'Sales Training', short: 'Sales Training', icon: 'handshake', group: 'Sell',
+    blurb: 'Scripts, process and coaching that help your team turn more leads into closed deals.' },
   { slug: 'video-production', href: '/services/video-production', name: 'Video, 3D & Graphic Design', short: 'Video & 3D', icon: 'play', group: 'Sell',
     blurb: 'Video production, 3D product renderings and graphics that stop the scroll.' },
 ];

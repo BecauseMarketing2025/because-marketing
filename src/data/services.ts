@@ -138,6 +138,32 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
   },
   {
+    slug: 'sales-training',
+    name: 'Sales Training',
+    title: 'Sales Training for Small Business Teams | Scripts, Process & Coaching',
+    description:
+      'Turn more leads into customers. Because Marketing trains small business sales teams with proven scripts, a clear sales process, objection handling, CRM habits and ongoing coaching.',
+    kicker: 'Sales Training',
+    headline: 'Leads are only half the job.',
+    intro:
+      'Marketing gets the phone to ring. What happens next decides whether you grow. We train your team to answer fast, ask better questions, handle objections and close with confidence, using a process built around how your customers actually buy.',
+    deliverables: [
+      { name: 'Sales process mapping', text: 'We map every step from first contact to signed deal, then tighten the gaps where good leads slip away.' },
+      { name: 'Scripts & talk tracks', text: 'Phone, email and in-person scripts for first calls, follow-ups and closing, written in your voice.' },
+      { name: 'Objection handling', text: 'The objections your team hears most, with clear, honest answers they can use without sounding canned.' },
+      { name: 'Live workshops', text: 'Hands-on sessions with role-play, real call reviews and practice until it sticks.' },
+      { name: 'CRM & follow-up habits', text: 'Simple routines so every lead gets a next step and nothing falls through the cracks.' },
+      { name: 'Coaching & scorecards', text: 'Ongoing coaching and simple metrics, like close rate and speed to lead, so you can see the improvement.' },
+    ],
+    outcomes: ['Higher close rates', 'Faster follow-up', 'A team that sells with confidence'],
+    faqs: [
+      { q: 'Who is sales training for?', a: 'Owners and small teams who sell by phone, in person or online: service businesses, retail and showrooms, B2B and professional services. New hires and seasoned reps both benefit.' },
+      { q: 'Is it in person or online?', a: 'Either. We run live workshops on site or over video, and back them up with written playbooks and recorded examples your team can revisit.' },
+      { q: 'How does it connect to our marketing?', a: 'Directly. We look at the leads your marketing brings in and where they drop off, then train to fix those exact moments, so you get more return from the same ad spend.' },
+    ],
+    tool: { href: '/marketing-roi-calculator', label: 'See what a better close rate is worth' },
+  },
+  {
     slug: 'video-production',
     name: 'Video, 3D & Graphic Design',
     title: 'Video Production, 3D Renderings & Graphic Design',
