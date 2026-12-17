@@ -396,6 +396,7 @@ const process = [
 </script>
 
 <style>
+  @property --tg-nb { syntax: '<length>'; inherits: true; initial-value: 0px; }
   /* Hero */
   .hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--header-h) + 24px) 0 clamp(64px, 9vh, 110px); overflow: hidden; isolation: isolate; }
   .hero__embers { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
@@ -406,7 +407,10 @@ const process = [
   :global(.hero__tg) { font-size: clamp(54px, 7.6vw, 132px); cursor: default; user-select: none; -webkit-tap-highlight-color: transparent; }
   /* FOUNDER sits tight under BAIN and lines up with its right edge (the negative margin cancels its trailing letter-spacing). */
   :global(.hero__tg .tg__bain) { justify-items: end; gap: 0; }
-  :global(.hero__tg .tg__role) { margin-right: -.4em; margin-top: -.2em; }
+  /* The N of BAIN has a little space after it (about 6.5% of the headline size), so FOUNDER is pulled in by that
+     much too; --tg-nb is worked out in the headline's own size (see @property) before FOUNDER uses it. */
+  :global(.hero__tg .tg__bain) { --tg-nb: .065em; }
+  :global(.hero__tg .tg__role) { margin-right: calc(-.4em + var(--tg-nb)); margin-top: -.2em; }
   .hero__foot { display: grid; gap: 28px; margin-top: clamp(36px, 4.5vw, 56px); max-width: 640px; }
   .hero__lead { margin: 0; }
   /* Both paragraphs share one cell, so the swap never shifts the buttons. */
