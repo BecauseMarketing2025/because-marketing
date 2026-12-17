@@ -31,6 +31,10 @@ const PHOENIX_VIDEO = true;
 <div class="match-floor" aria-hidden="true"></div>
 <div class="match-dark" aria-hidden="true"></div>
 <div class="match-warm" aria-hidden="true"></div>
+<div class="ember-bg" aria-hidden="true">
+  <video class="ember-bg__vid" muted loop playsinline preload="none" tabindex="-1" poster={src('embers-poster.webp')}
+    data-embers-bg data-webm={src('embers.webm')} data-mp4={src('embers.mp4')}></video>
+</div>
 <div class="match-veil" aria-hidden="true"></div>
 
 <style>
@@ -61,6 +65,16 @@ const PHOENIX_VIDEO = true;
   /* Before the match catches, all but the flame is black; this veil fades as it does (opacity only). */
   .match-veil { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(circle at var(--fx) var(--fy), rgba(5, 4, 5, .15) 0, #050405 16vmax); opacity: calc(1 - var(--ign)); will-change: opacity; }
 
+  /* Brandon's ember-and-smoke footage (Because-Atmosphere, a seamless 20s loop). Embers give off their own
+     light, so they sit above the darkness and screen-blend over everything (their black adds nothing), with the
+     glow centred on the phoenix (--ex/--ey/--ew set in aim()). They fade out over the headline so it stays clean. */
+  .ember-bg { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; mix-blend-mode: screen;
+    opacity: calc(var(--ign) * (1 - var(--sy, 0) * 1.2));
+    -webkit-mask: linear-gradient(90deg, rgba(0,0,0,.3) 0 30%, #000 58%); mask: linear-gradient(90deg, rgba(0,0,0,.3) 0 30%, #000 58%); }
+  .ember-bg__vid { position: absolute; left: var(--ex, 0); top: var(--ey, 0); width: var(--ew, 100%); aspect-ratio: 16 / 9; height: auto; max-width: none; }
+  @media (max-width: 1000px) {
+    .ember-bg { -webkit-mask: linear-gradient(180deg, #000 0 42%, rgba(0,0,0,.3) 62%); mask: linear-gradient(180deg, #000 0 42%, rgba(0,0,0,.3) 62%); }
+  }
   /* No ember storm or heat haze here: the match is the only light. */
   :global(.hero--match .hero__heat), :global(.hero--match .hero__embers) { display: none; }
   :global(.hero--match .hero__scroll) { z-index: 5; }
@@ -189,6 +203,19 @@ const PHOENIX_VIDEO = true;
         hero.style.setProperty('--fy', `${fy.toFixed(1)}px`);
       }
       fitPhoenix();
+      // Embers: the footage's glow (70% across, 57% down the frame) sits on the phoenix's body, and the
+      // footage always covers the hero.
+      {
+        const W = hero.offsetWidth, H = hero.offsetHeight, cs2 = getComputedStyle(hero);
+        const num = (n: string) => parseFloat(cs2.getPropertyValue(n)) || 0;
+        let cx = num('--bx'), cy = num('--by');
+        if (phxEl && num('--ph')) { cx = num('--pl') + num('--ph') * 600 / 814 * .5; cy = num('--pt') + num('--ph') * .42; }
+        if (!cx) { cx = W * .75; cy = H * .5; }
+        const ew = Math.max(W, H * 16 / 9, cx / .7, (W - cx) / .3, cy / .57 * 16 / 9, (H - cy) / .43 * 16 / 9) * 1.02;
+        hero.style.setProperty('--ew', `${ew.toFixed(1)}px`);
+        hero.style.setProperty('--ex', `${(cx - ew * .7).toFixed(1)}px`);
+        hero.style.setProperty('--ey', `${(cy - ew * 9 / 16 * .57).toFixed(1)}px`);
+      }
       // Each lit element's direction away from the flame, for its shadow.
       const r = hero.getBoundingClientRect(), cs = getComputedStyle(hero);
       const v = (name: string, size: number) => { const t = cs.getPropertyValue(name).trim(); return t.endsWith('%') ? (parseFloat(t) / 100) * size : parseFloat(t); };
@@ -218,6 +245,17 @@ const PHOENIX_VIDEO = true;
         };
         const idle = (window as any).requestIdleCallback || ((cb: () => void) => setTimeout(cb, 200));
         if (document.readyState === 'complete') idle(start); else addEventListener('load', () => idle(start), { once: true });
+      }
+
+      // Embers footage: loads at idle, plays only while the hero is on screen.
+      const emb = hero.querySelector<HTMLVideoElement>('[data-embers-bg]');
+      if (emb && !saveData) {
+        const loadEmb = () => {
+          emb.src = (emb.canPlayType('video/webm; codecs="vp9"') ? emb.dataset.webm : emb.dataset.mp4) || '';
+          new IntersectionObserver(([e]) => { if (e.isIntersecting) emb.play().catch(() => {}); else emb.pause(); }).observe(hero);
+        };
+        const idle = (window as any).requestIdleCallback || ((cb: () => void) => setTimeout(cb, 200));
+        if (document.readyState === 'complete') idle(loadEmb); else addEventListener('load', () => idle(loadEmb), { once: true });
       }
 
       // Fire-phoenix trial: rise once after the logo intro, then loop the second half; hover/tap peeks at the logo.
