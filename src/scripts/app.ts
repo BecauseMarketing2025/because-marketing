@@ -232,12 +232,20 @@ function hscroll() {
   const lead = () => (sec.classList.contains('work--handoff') && mq.matches ? (lastH || innerHeight) : 0);
   // Phones resize the viewport as the address bar shows and hides; re-measuring then would make the page jump,
   // so only a width change or a big height change re-sizes the pinned rail.
-  let lastW = 0, lastH = 0;
+  let lastW = 0, lastH = 0, tx = 0;
   const size = (e?: Event) => {
     if (e?.type === 'resize' && innerWidth === lastW && Math.abs(innerHeight - lastH) < 160) return;
     lastW = innerWidth; lastH = innerHeight;
-    if (!mq.matches) { sec.style.height = ''; track.style.transform = ''; return; }
-    const dist = track.scrollWidth - innerWidth + 80;
+    if (!mq.matches) { sec.style.height = ''; track.style.transform = ''; tx = 0; return; }
+    // Slide until the last card's right edge lines up with the right arrow (or the content edge), then release.
+    const last = track.lastElementChild as HTMLElement | null;
+    const nextBtn = sec.querySelector<HTMLElement>('[data-hscroll-arrows] button:last-child');
+    const head = sec.querySelector<HTMLElement>('.work__head') || sec;
+    const endX = nextBtn && nextBtn.offsetParent ? nextBtn.getBoundingClientRect().right : head.getBoundingClientRect().right;
+    // Measured from layout offsets so the hand-off's slide-in transforms on the cards don't skew it.
+    const lastRight = last ? track.getBoundingClientRect().left - tx + last.offsetLeft + last.offsetWidth
+      - (last.offsetParent === track ? 0 : track.offsetLeft) : 0;
+    const dist = last ? Math.round(lastRight - endX) : 0;
     sec.style.height = `${lastH + lead() + Math.max(0, dist)}px`;
     sec.dataset.dist = String(Math.max(0, dist));
     update();
@@ -248,7 +256,8 @@ function hscroll() {
     const r = sec.getBoundingClientRect();
     const dist = Number(sec.dataset.dist || 0);
     const p = Math.min(1, Math.max(0, (-r.top - lead()) / (dist || 1)));
-    track.style.transform = `translate3d(${-p * dist}px,0,0)`;
+    tx = -p * dist;
+    track.style.transform = `translate3d(${tx}px,0,0)`;
     sec.style.setProperty('--hp', String(p));
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
