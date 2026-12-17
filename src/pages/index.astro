@@ -433,6 +433,11 @@ const process = [
   :global(html:not(.intro)) .hero__shine { opacity: 1; }
   :global(html:not(.intro)) .hero__shine i { animation: shine 7s 2s ease-in-out infinite; }
   @keyframes rise { 0% { clip-path: inset(100% -25% -25% -25%); transform: translateY(14%) scale(.94); filter: brightness(2.4) drop-shadow(0 0 40px rgba(255, 120, 30, .9)); } 60% { clip-path: inset(-25% -25% -25% -25%); } 100% { clip-path: inset(-25% -25% -25% -25%); transform: none; filter: brightness(1) drop-shadow(0 0 24px rgba(255, 80, 20, .45)); } }
+  /* Lit-match hero: the logo fades up softly instead of the wipe from below, whose straight edge showed as a
+     hard line above the flame right after the intro. */
+  .hero--match .hero__bird { clip-path: none; opacity: 0; }
+  :global(html:not(.intro)) .hero--match .hero__bird { animation: riseSoft 1.6s .15s cubic-bezier(.2, .8, .2, 1) forwards, breathe 5s 2.4s ease-in-out infinite alternate; }
+  @keyframes riseSoft { 0% { opacity: 0; transform: translateY(6%) scale(.96); } 100% { opacity: 1; transform: none; } }
   @keyframes breathe { 0% { transform: none; } 100% { transform: translateY(-1.2%) scale(1.012); } }
   @keyframes glowIn { to { opacity: .85; } }
   @keyframes shine { 0%, 55% { transform: translateX(-70%); } 85%, 100% { transform: translateX(70%); } }
@@ -451,6 +456,7 @@ const process = [
   }
   @media (prefers-reduced-motion: reduce) {
     .hero__bird, :global(html:not(.intro)) .hero__bird { animation: none; clip-path: none; transform: none; }
+    .hero--match .hero__bird, :global(html:not(.intro)) .hero--match .hero__bird { animation: none; opacity: 1; }
     .hero__glow { opacity: .6; } .hero__shine { display: none; }
   }
 
