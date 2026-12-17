@@ -125,7 +125,9 @@ const process = [
       <p class="statement__text statement__text--punch" data-words>You built something worth believing in. We help you set your brand on fire!</p>
     </div>
     <div class="statement__torch" aria-hidden="true"></div>
-    <div class="statement__fade" aria-hidden="true"></div>
+    <div class="statement__fade">
+      <a class="statement__skip" href="#story" data-skip-story>Skip ahead <span aria-hidden="true">↓</span></a>
+    </div>
   </section>
   </div>
 
@@ -482,9 +484,16 @@ const process = [
   .statement .wrap { display: grid; justify-items: center; text-align: center; }
   /* Words fade in from the bottom of the screen too, matching the fade under the strip at the top.
      The fade sticks to the bottom of the viewport while the section scrolls past and takes no space. */
-  .statement { position: relative; }
+  .statement { position: relative; overflow: clip; } /* clip keeps the torch glow from spilling past the fade */
   .statement__fade { position: sticky; bottom: 0; z-index: 2; display: block; width: 100%; height: clamp(140px, 24vh, 260px); margin-bottom: calc(-1 * clamp(140px, 24vh, 260px)); pointer-events: none;
     background: linear-gradient(0deg, var(--bg) 0%, var(--bg) 14%, rgba(11, 10, 12, .8) 48%, rgba(11, 10, 12, 0) 100%); }
+  /* Skip button rides along at the bottom of the screen while the statement scrolls. */
+  .statement__skip { position: absolute; left: 50%; bottom: clamp(18px, 3vh, 32px); transform: translateX(-50%); pointer-events: auto; display: inline-flex; align-items: center; gap: 10px;
+    padding: 11px 20px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(20, 18, 22, .7); backdrop-filter: blur(8px); color: var(--ink-2); font: 700 14px/1 var(--body); text-decoration: none; transition: color .3s, border-color .3s, box-shadow .3s; }
+  .statement__skip span { color: var(--fire-3); display: inline-block; animation: skipBob 1.8s ease-in-out infinite; }
+  .statement__skip:hover, .statement__skip:focus-visible { color: var(--ink); border-color: rgba(255, 106, 19, .6); box-shadow: 0 0 30px -6px rgba(255, 106, 19, .6); }
+  @keyframes skipBob { 50% { transform: translateY(3px); } }
+  @media (prefers-reduced-motion: reduce) { .statement__skip span { animation: none; } }
   .statement__text { font: 800 clamp(30px, 4.4vw, 64px)/1.08 var(--display); font-stretch: 104%; letter-spacing: -0.015em; max-width: 22ch; margin: 0 auto; text-align: center; text-wrap: balance; }
   /* Words still to read sit small and faint; they grow to full size as they light, and the few at the reading edge glow. */
   /* Both paragraphs share one size, measure and leading; the gap between them is one line. */
