@@ -229,13 +229,17 @@ lite-yt iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: var(
 .calc__res .kicker { margin-bottom: 10px; }
 .calc__big { font: 900 clamp(44px, 5.4vw, 80px)/1 var(--display); font-stretch: 110%; margin: 0 0 6px; font-variant-numeric: tabular-nums; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .calc__sub { color: var(--ink-2); margin: 0 0 24px; }
-.calc__rows { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 0; }
-.calc__rows li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-.calc__rows li span:last-child { font-weight: 700; font-variant-numeric: tabular-nums; }
+/* Result stats sit in a two-column grid of small tiles (label above, number below) so the panel stays short. */
+.calc__rows { list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.calc__rows li { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, .025); font-size: 13.5px; line-height: 1.35; color: var(--muted); }
+.calc__rows li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.calc__rows li span:last-child { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.15; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (max-width: 380px) { .calc__rows li { padding: 12px; } }
 .calc__bar { display: flex; height: 14px; border-radius: 8px; overflow: hidden; margin: 6px 0 14px; background: rgba(255,255,255,.08); }
 .calc__bar i { display: block; height: 100%; transition: width .6s var(--ease-out); }
-.calc__legend { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 8px; font-size: 14px; }
-.calc__legend li { display: grid; grid-template-columns: 12px 1fr auto; gap: 10px; align-items: center; }
+.calc__legend { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px 16px; font-size: 14px; }
+.calc__legend li { display: grid; grid-template-columns: 12px 1fr; column-gap: 8px; row-gap: 2px; align-items: center; }
+.calc__legend li span:last-child { grid-column: 2; }
 .calc__legend b { width: 12px; height: 12px; border-radius: 3px; }
 .calc__legend span:last-child { font-weight: 700; font-variant-numeric: tabular-nums; }
 .calc__note { font-size: 13px; color: var(--muted); margin: 16px 0 0; }
