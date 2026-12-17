@@ -404,6 +404,9 @@ const process = [
   .hero__inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
   .hero__copy { position: relative; z-index: 2; grid-area: 1 / 1; }
   :global(.hero__tg) { font-size: clamp(54px, 7.6vw, 132px); cursor: default; user-select: none; -webkit-tap-highlight-color: transparent; }
+  /* FOUNDER lines up with the right edge of BAIN (the negative margin cancels its trailing letter-spacing). */
+  :global(.hero__tg .tg__bain) { justify-items: end; }
+  :global(.hero__tg .tg__role) { margin-right: -.4em; }
   .hero__foot { display: grid; gap: 28px; margin-top: clamp(36px, 4.5vw, 56px); max-width: 640px; }
   .hero__lead { margin: 0; }
   /* Both paragraphs share one cell, so the swap never shifts the buttons. */
