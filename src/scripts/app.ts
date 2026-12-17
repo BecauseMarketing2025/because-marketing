@@ -206,7 +206,7 @@ function scrollWords() {
     blocks.forEach((b) => {
       const r = b.getBoundingClientRect();
       if (r.bottom < -100 || r.top > vh + 100) return;
-      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.2)));
       const spans = b.querySelectorAll('.sw');
       const lit = Math.round(p * spans.length);
       spans.forEach((sp, i) => {

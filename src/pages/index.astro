@@ -121,7 +121,8 @@ const process = [
   <section class="section statement" id="proof">
     <div class="wrap">
       <p class="kicker" data-reveal>Why we exist</p>
-      <p class="statement__text" data-words>Most marketing is noise. Pretty websites nobody finds. Ads nobody measures. Agencies that cost more than they make you. We build the fire: brands people remember, sites that rank and sell, and numbers you can actually see.</p>
+      <p class="statement__text statement__text--body" data-words>Great businesses go unnoticed every day. Extraordinary products get outsold by ordinary ones. Somewhere along the way, the value of what they offer gets lost in how they communicate it. We exist to change that. To uncover what makes you different, give people a reason to care, and turn that spark into something impossible to ignore.</p>
+      <p class="statement__text statement__text--punch" data-words>You built something worth believing in. We help you set your brand on fire!</p>
     </div>
   </section>
   </div>
@@ -479,6 +480,10 @@ const process = [
   .statement .wrap { display: grid; justify-items: center; text-align: center; }
   .statement__text { font: 800 clamp(30px, 4.4vw, 64px)/1.08 var(--display); font-stretch: 104%; letter-spacing: -0.015em; max-width: 22ch; margin: 0 auto; text-align: center; text-wrap: balance; }
   /* Words still to read sit small and faint; they grow to full size as they light, and the few at the reading edge glow. */
+  .statement__text--body { font-size: clamp(24px, 2.7vw, 40px); line-height: 1.18; max-width: 34ch; }
+  .statement__text--punch { margin-top: clamp(36px, 5vw, 64px); max-width: 20ch; }
+  /* The last five words, "set your brand on fire!", stay lit in the fire gradient. */
+  .statement__text--punch :global(.sw.on:nth-last-child(-n+5)) { background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .statement__text :global(.sw) { display: inline-block; color: rgba(246, 242, 236, .37); transform: scale(.84); transform-origin: 50% 70%; transition: color .45s, transform .6s var(--ease-out), text-shadow .5s; }
   .statement__text :global(.sw.on) { color: var(--ink); transform: none; }
   .statement__text :global(.sw.hot) { color: var(--fire-3); text-shadow: 0 0 28px rgba(255, 106, 19, .5); }
