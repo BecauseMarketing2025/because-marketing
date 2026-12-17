@@ -1,6 +1,7 @@
 // Site-wide interactions. Everything here is progressive enhancement: pages are fully
 // readable and navigable without it. Work is deferred, passive and paused when off-screen.
 
+import { sparks } from './spark';
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = <T extends Element = HTMLElement>(s: string, el: ParentNode = document) => el.querySelector<T>(s);
@@ -233,6 +234,7 @@ function hscroll() {
   // Phones resize the viewport as the address bar shows and hides; re-measuring then would make the page jump,
   // so only a width change or a big height change re-sizes the pinned rail.
   let lastW = 0, lastH = 0, tx = 0;
+  const railSpark = () => sec.querySelector('.work__fuse .spark');
   const size = (e?: Event) => {
     if (e?.type === 'resize' && innerWidth === lastW && Math.abs(innerHeight - lastH) < 160) return;
     lastW = innerWidth; lastH = innerHeight;
@@ -259,6 +261,7 @@ function hscroll() {
     tx = -p * dist;
     track.style.transform = `translate3d(${tx}px,0,0)`;
     sec.style.setProperty('--hp', String(p));
+    railSpark()?.classList.toggle('is-out', p <= 0.002 || p >= 0.998);
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   // Prev / next arrows. Pinned (desktop): the rail moves 1px per 1px of page scroll, so step the page.
@@ -827,6 +830,7 @@ function calcTabs() {
   kick();
 }
 
+sparks();
 intro();
 header();
 uspSnap();

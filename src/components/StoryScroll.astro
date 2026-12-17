@@ -41,7 +41,7 @@ const stats = STATS.filter((s) => !s.text);
             </li>
           ))}
         </ol>
-        <div class="story__bar" aria-hidden="true"><i></i></div>
+        <div class="story__bar fuse" aria-hidden="true"><i data-spark></i></div>
       </div>
 
       <div class="story__vis" aria-hidden="true">
@@ -103,7 +103,7 @@ const stats = STATS.filter((s) => !s.text);
   [data-cap='3'] .story__t { background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
   .story__d { color: var(--ink-2); font-size: clamp(16px, 1.2vw, 18px); line-height: 1.55; margin: 0; max-width: 42ch; }
   .story__bar { margin-top: 28px; height: 3px; width: min(260px, 60%); border-radius: 3px; background: var(--line-2); overflow: hidden; }
-  .story__bar i { display: block; height: 100%; width: 100%; background: var(--fire); transform-origin: left; transform: scaleX(var(--p)); }
+  .story__bar i { display: block; height: 100%; border-radius: inherit; background: var(--fire); width: calc(var(--p) * 100%); }
 
   /* Browser frame */
   .sf { position: relative; border-radius: 14px; background: #1a171c; border: 1px solid var(--line-2); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8), 0 0 calc(var(--f) * 90px) calc(var(--f) * 6px) rgba(255, 90, 20, calc(var(--f) * .45)); transform: perspective(1400px) rotateY(calc(-8deg + var(--p) * 8deg)) rotateX(calc(4deg - var(--p) * 4deg)); }
@@ -240,6 +240,7 @@ const stats = STATS.filter((s) => !s.text);
       const p = clamp(-r.top / (r.height - innerHeight - tail));
       const st = s.style;
       st.setProperty('--p', p.toFixed(4));
+      s.querySelector('.story__bar .spark')?.classList.toggle('is-out', p <= 0.002 || p >= 0.998);
       st.setProperty('--k', ramp(p, 0.26, 0.44).toFixed(4));
       st.setProperty('--r', ramp(p, 0.36, 0.64).toFixed(4));
       st.setProperty('--f', ramp(p, 0.62, 0.74).toFixed(4));

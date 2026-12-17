@@ -252,3 +252,20 @@ lite-yt iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: var(
 .flyer__view { position: relative; flex: 1; min-height: 0; overflow: hidden; }
 .flyer__view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .fly-wait .wc:first-child .wc__media { visibility: hidden; }
+
+/* ---------- Fuse spark on progress lines ----------
+   .fuse is the track (an unlit, dashed fuse cord); the fill carries a .spark at its burning end. */
+.fuse { background: repeating-linear-gradient(90deg, #4a3c31 0 5px, #2b231d 5px 8px) !important; overflow: visible !important; }
+.fuse > * { position: relative; box-shadow: 0 0 10px rgba(255, 106, 19, .6); }
+.spark { --heat: .35; position: absolute; right: 0; top: 50%; z-index: 2; width: calc(8px + var(--heat) * 6px); height: calc(8px + var(--heat) * 6px); border-radius: 50%; background: #fff6d6; pointer-events: none;
+  box-shadow: 0 0 calc(8px + var(--heat) * 10px) calc(2px + var(--heat) * 4px) #ffae2b, 0 0 calc(18px + var(--heat) * 34px) calc(4px + var(--heat) * 10px) rgba(255, 90, 20, .7);
+  transform: translate(50%, -50%); animation: sparkFlicker .12s steps(2) infinite; }
+.spark i { position: absolute; left: 50%; top: 50%; width: calc(4px + var(--heat) * 8px); height: 2px; margin-top: -1px; border-radius: 2px; transform-origin: 0 50%; background: #ffd36b; box-shadow: 0 0 5px 1px rgba(255, 150, 40, .95); opacity: 0;
+  animation: sparkFly var(--sd) linear var(--sdl) infinite; }
+.spark i:nth-child(3n) { background: #fff3c4; } .spark i:nth-child(4n) { background: #ff8a1f; }
+@keyframes sparkFlicker { 50% { filter: brightness(1.35); } }
+@keyframes sparkFly { 0% { opacity: 1; transform: rotate(var(--a)) translateX(0) scale(1); } 100% { opacity: 0; transform: rotate(var(--a)) translateX(calc(var(--r) * (.8 + var(--heat) * 1.6))) scale(.3); } }
+/* Burnt all the way (or not lit yet): no spark. */
+.spark.is-out { opacity: 0; }
+.spark { transition: opacity .3s; }
+@media (prefers-reduced-motion: reduce) { .spark, .spark i { animation: none; } .spark i { display: none; } }

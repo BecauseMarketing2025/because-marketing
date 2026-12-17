@@ -26,6 +26,7 @@ const defaults: Record<string, number> = { site: 1, budget: 1, base: 1 };
 </div>
 <script>
   import { FINDER, CHANNELS, FINDER_BUDGETS } from '../../data/calculators';
+  import { sparkHTML } from '../../scripts/spark';
   const root = document.querySelector<HTMLElement>('[data-finder]')!;
   const o = (s: string) => root.querySelector<HTMLElement>(`[data-o="${s}"]`)!;
   const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -51,7 +52,7 @@ const defaults: Record<string, number> = { site: 1, budget: 1, base: 1 };
     o('list').innerHTML = top.map(([ch, s]) => {
       const share = s / sum;
       const dollars = Math.round((budget * share) / 50) * 50;
-      return `<li><div class="rank__h"><strong>${esc(CHANNELS[ch].name)}</strong><span>${Math.round(share * 100)}% · $${dollars.toLocaleString()}/mo</span></div><div class="rank__bar"><i style="width:${(s / max) * 100}%"></i></div><p>${esc(why[ch]?.t ?? CHANNELS[ch].what)}</p></li>`;
+      return `<li><div class="rank__h"><strong>${esc(CHANNELS[ch].name)}</strong><span>${Math.round(share * 100)}% · $${dollars.toLocaleString()}/mo</span></div><div class="rank__bar fuse"><i style="width:${(s / max) * 100}%">${sparkHTML(8)}</i></div><p>${esc(why[ch]?.t ?? CHANNELS[ch].what)}</p></li>`;
     }).join('');
     o('skip').textContent = ranked.slice(-3).map(([ch]) => CHANNELS[ch].name).join(', ') + '. Low fit for your answers right now.';
     o('top').classList.remove('calc__pop'); void o('top').offsetWidth; o('top').classList.add('calc__pop');

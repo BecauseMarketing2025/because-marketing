@@ -174,7 +174,7 @@ const process = [
           </li>
         </ul>
       </div>
-      <div class="work__progress wrap" aria-hidden="true"><span></span></div>
+      <div class="work__progress wrap" aria-hidden="true"><div class="work__fuse fuse"><span data-spark></span></div></div>
     </div>
   </section>
 
@@ -586,8 +586,9 @@ const process = [
   .wc__more { height: 100%; min-height: 300px; aspect-ratio: auto; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 40px; border-radius: var(--radius-lg); border: 1px dashed var(--line-2); text-decoration: none; color: var(--ink-2); }
   .wc__more .h2 { margin: 0; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .wc__more :global(svg) { width: 28px; color: var(--fire-3); margin-top: 12px; }
-  .work__progress { margin-top: 32px; height: 2px; background: var(--line); position: relative; }
-  .work__progress span { position: absolute; inset: 0; background: var(--fire); transform-origin: left; transform: scaleX(var(--hp, 0)); }
+  .work__progress { margin-top: 32px; }
+  .work__fuse { position: relative; height: 3px; border-radius: 3px; }
+  .work__fuse span { display: block; height: 100%; border-radius: inherit; background: var(--fire); width: calc(var(--hp, 0) * 100%); }
   @media (prefers-reduced-motion: reduce) {
     .work__sticky { position: relative; min-height: 0; padding-block: clamp(72px, 10vw, 120px); }
     .work__rail { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
