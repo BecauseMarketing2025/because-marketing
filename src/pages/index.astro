@@ -516,7 +516,12 @@ const process = [
   /* Unlit words only dim (no shrinking), so the word spacing stays even while it lights up. */
   .statement__text :global(.sw) { --base: rgba(246, 242, 236, .3); --h: 0; display: inline-block; color: color-mix(in srgb, var(--base), #ffae2b calc(var(--h) * 100%));
     text-shadow: 0 0 calc(var(--h) * 34px) rgba(255, 106, 19, calc(var(--h) * .85)), 0 0 calc(var(--h) * 8px) rgba(255, 224, 138, calc(var(--h) * .6));
-    transform: translateY(calc(var(--h) * -0.06em)); transition: color .45s, text-shadow .3s, transform .3s var(--ease-out); }
+    --bs: 1; --bx: 0px; --bo: 1; --bg: 0; position: relative; opacity: var(--bo);
+    transform: translate(var(--bx), calc(var(--h) * -0.06em)) scale(var(--bs)); transition: color .45s, text-shadow .3s; will-change: transform; }
+  /* Gloss: a soft white sheen over the top of the letters, like light on a bubble, strongest on the centre line. */
+  .statement__text :global(.sw::after) { content: attr(data-t); position: absolute; inset: 0; pointer-events: none; text-shadow: none; color: transparent;
+    background: linear-gradient(172deg, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, .3) 26%, rgba(255, 255, 255, 0) 42%, rgba(40, 18, 6, 0) 58%, rgba(40, 18, 6, .38) 100%);
+    -webkit-background-clip: text; background-clip: text; opacity: calc(var(--bg) * .9); }
   .statement__text :global(.sw.on) { --base: var(--ink); }
   .statement__text :global(.sw.hot) { --base: var(--fire-3); text-shadow: 0 0 28px rgba(255, 106, 19, .5); }
   /* Hover: the words near the cursor catch fire (app.ts statementTorch()). No background glow behind the text. */

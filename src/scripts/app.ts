@@ -200,7 +200,7 @@ function scrollWords() {
     const tmp = document.createElement('div');
     const lines = b.innerHTML.split(/<br\b[^>]*>/i).map((h) => { tmp.innerHTML = h; return (tmp.textContent || '').trim().split(/\s+/).filter(Boolean); });
     const words = lines.flat();
-    b.innerHTML = `<span class="sr-only">${words.join(' ')}</span>` + lines.map((ln) => ln.map((w) => `<span class="sw" aria-hidden="true">${w}</span>`).join(' ')).join('<br>');
+    b.innerHTML = `<span class="sr-only">${words.join(' ')}</span>` + lines.map((ln) => ln.map((w) => `<span class="sw" aria-hidden="true" data-t="${w}">${w}</span>`).join(' ')).join('<br>');
     b.dataset.split = '1';
   });
   if (reduced) { $$('.sw').forEach((s) => s.classList.add('on')); return; }
@@ -223,6 +223,51 @@ function scrollWords() {
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();
+}
+
+/* ---------- Statement "bubble" lens ----------
+   Each line swells a little as it crosses the middle of the screen and shrinks and fades as it moves
+   away, as if the text rolls over a glass dome. Words on a line scale together around the line's
+   centre (translate + scale per word), so word spacing stays even. --bg drives the gloss highlight. */
+function statementBubble() {
+  const sec = $('.statement');
+  if (!sec || reduced) return;
+  const paras = $$('[data-words]', sec);
+  type W = { el: HTMLElement; cx: number; cy: number; pcx: number; s: number };
+  let words: W[] = [];
+  const measure = () => {
+    words = [];
+    paras.forEach((p) => {
+      const pcx = p.offsetLeft + p.offsetWidth / 2;
+      $$('.sw', p).forEach((el) => words.push({ el, cx: el.offsetLeft + el.offsetWidth / 2, cy: el.offsetTop + el.offsetHeight / 2, pcx, s: 0 }));
+    });
+  };
+  const host = (paras[0]?.offsetParent as HTMLElement) || sec;
+  let raf = 0;
+  const frame = () => {
+    raf = 0;
+    const r = host.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > innerHeight + 200) return;
+    const mid = innerHeight / 2, R = innerHeight * 0.55;
+    for (const w of words) {
+      const d = Math.min(1, Math.abs(r.top + w.cy - mid) / R);
+      const f = (Math.cos(d * Math.PI) + 1) / 2; // 1 at the centre, 0 at the edge, smooth both ways
+      const sc = 0.9 + 0.23 * f;              // ~0.9 at the edges, ~1.13 at the centre
+      if (Math.abs(sc - w.s) < 0.002) continue;
+      w.s = sc;
+      const st = w.el.style;
+      st.setProperty('--bs', sc.toFixed(3));
+      st.setProperty('--bx', ((w.cx - w.pcx) * (sc - 1)).toFixed(1) + 'px');
+      st.setProperty('--bo', (0.45 + 0.55 * f).toFixed(3));
+      st.setProperty('--bg', (f * f).toFixed(3));
+    }
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  const remeasure = () => { measure(); words.forEach((w) => (w.s = 0)); kick(); };
+  measure(); frame();
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', remeasure, { passive: true });
+  document.fonts?.ready.then(remeasure);
 }
 
 /* ---------- Pinned horizontal case-study rail (desktop) ---------- */
@@ -939,7 +984,7 @@ counters();
 glow();
 taglineHover();
 scrollWords();
-statementTorch();
+statementTorch(); statementBubble();
 hscroll();
 flight();
 processLine();
