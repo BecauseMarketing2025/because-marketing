@@ -508,8 +508,9 @@ function navTab() {
   const path = svg.querySelector<SVGPathElement>('.hdr__tab-fill')!;
   const edge = svg.querySelector<SVGPathElement>('.hdr__tab-edge')!;
   const clip = svg.querySelector<SVGPathElement>('.hdr__tab-clip')!;
-  const fire = svg.querySelector<SVGGElement>('[data-fire]')!;
-  const embers = svg.querySelector<SVGGElement>('[data-embers]')!;
+  // The fill's gradient drifts gently while the tab shows; it holds still for reduced motion.
+  if (reduced) svg.querySelector('animateTransform')?.remove();
+  svg.pauseAnimations();
   const items = $$('.hdr__trigger, .hdr__link', nav);
   nav.classList.add('has-tab');
   const OFF = 40; // the svg starts 40px left of the nav
@@ -536,10 +537,6 @@ function navTab() {
     ].map((n) => (typeof n === 'number' ? n.toFixed(1) : n)).join(' ');
     path.setAttribute('d', d + ' Z');
     clip.setAttribute('d', d + ' Z');
-    // The flames sit on the tab's bottom edge and stretch to its width.
-    const ft = `translate(${(L - 6).toFixed(1)} ${H}) scale(${((w + 12) / 126).toFixed(3)} 1)`;
-    fire.setAttribute('transform', ft);
-    embers.setAttribute('transform', ft);
     // The fire outline runs the full width of the screen along the bar's bottom edge and rises into the tab.
     const sl = svg.getBoundingClientRect().left;
     edge.setAttribute('d', `M${(-sl).toFixed(1)} ${H} L` + d.slice(1) + ` L${(innerWidth - sl).toFixed(1)} ${H}`);
@@ -562,10 +559,10 @@ function navTab() {
   const showAt = (el: HTMLElement) => {
     target(el);
     mark(el);
-    if (!shown) { x = tx; w = tw; v = 0; wob = 0; shown = true; draw(); svg.classList.add('is-on'); }
+    if (!shown) { x = tx; w = tw; v = 0; wob = 0; shown = true; draw(); svg.classList.add('is-on'); svg.unpauseAnimations(); }
     kick();
   };
-  const hide = () => { shown = false; svg.classList.remove('is-on'); mark(null); };
+  const hide = () => { shown = false; svg.classList.remove('is-on'); svg.pauseAnimations(); mark(null); };
   const expanded = () => items.find((t) => t.getAttribute('aria-expanded') === 'true');
   items.forEach((el) => {
     el.addEventListener('pointerenter', () => showAt(el));
