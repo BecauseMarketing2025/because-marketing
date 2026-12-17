@@ -1,28 +1,82 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import LeadForm from '../components/LeadForm.astro';
 import Icon from '../components/Icon.astro';
-const inside = ['How to define your BECAUSE and your sales proposition', 'Choosing channels that fit your budget', 'How much to spend on marketing (and where)', 'Building a website that sells', 'Lead generation and follow-up systems', 'Measuring what matters: Click-2-Client tracking'];
+import { u } from '../data/url';
+
+const PDF = u('/guides/because-marketing-strategy-guide.pdf');
+const FILE = 'Because-Marketing-Strategy-Guide-2027.pdf';
+const stages = [
+  ['01', 'Purpose & Goals', 'Your “because,” your numbers and a budget you can defend.'],
+  ['02', 'Customer & Positioning', 'Who you serve, the job they hire you for and why you win.'],
+  ['03', 'Brand Identity', 'A look, voice and set of assets people recognize.'],
+  ['04', 'Sales Tools', 'Materials and process that close the leads you already get.'],
+  ['05', 'Marketing Infrastructure', 'Website, Google profile, CRM and reviews: plug the leaks.'],
+  ['06', 'Demand Generation', 'Channels, offers and creative that fill the bucket.'],
+  ['07', 'Measure & Grow', 'The numbers that matter and loyalty that compounds.'],
+];
+const pages = [
+  ['p04', 'The seven-stage system'],
+  ['p12', 'Positioning'],
+  ['p15', 'Worksheet: positioning & message'],
+  ['p28', 'Case study: Truly Guided Plumbing'],
+];
 ---
-<Base title="Free Marketing Strategy Guide" description="Download the free Because Marketing strategy guide: the playbook we use to plan budgets, pick channels, build websites that sell and measure marketing ROI for small businesses." path="/strategy-guide" crumbs={[{ name: 'Strategy guide', href: '/strategy-guide' }]}>
-  <PageHero kicker="Free download" title="The marketing<br/><em>strategy guide.</em>" lead="The same playbook we use with clients, free. Tell us where to send it." crumbs={[{ name: 'Strategy guide', href: '/strategy-guide' }]} />
+<Base title="Free Marketing Strategy Guide (PDF)" description="Download the free Because Marketing strategy guide: a seven-stage system for small businesses, from purpose and positioning to channels and ROI, with 11 fillable worksheets and a 90-day plan." path="/strategy-guide" crumbs={[{ name: 'Strategy guide', href: '/strategy-guide' }]}>
+  <PageHero kicker="Free download · 2027 edition" title="The marketing<br/><em>strategy guide.</em>" lead="The seven-stage system we use with clients, with 11 fillable worksheets and a 90-day action plan. No email required." crumbs={[{ name: 'Strategy guide', href: '/strategy-guide' }]}>
+    <div class="btn-row sg__cta" data-reveal style="--d:3">
+      <a class="btn btn--fire" href={PDF} download={FILE}>Download the free guide <Icon name="arrow" /></a>
+      <a class="btn btn--ghost" href={PDF} target="_blank" rel="noopener">Open in your browser</a>
+    </div>
+    <p class="sg__meta">PDF · 44 pages · 4.3 MB · type into the worksheets or print them</p>
+  </PageHero>
+
   <section class="section--tight">
     <div class="wrap sg">
+      <a class="sg__cover" href={PDF} download={FILE} aria-label="Download the strategy guide PDF">
+        <img src={u('/guides/strategy-guide-cover.webp')} width="640" height="828" alt="Cover of The Marketing Strategy Guide by Because Marketing" loading="eager" />
+      </a>
       <div>
-        <div class="sg__book" aria-hidden="true"><span>Strategy<br/>Guide</span><small>Because Marketing</small></div>
         <h2 class="h3">What’s inside</h2>
-        <ul class="sg__list">{inside.map((i) => <li><Icon name="check" />{i}</li>)}</ul>
+        <ol class="sg__stages">
+          {stages.map(([n, t, d]) => <li><span class="sg__n">{n}</span><div><strong>{t}</strong><p>{d}</p></div></li>)}
+        </ol>
+        <ul class="sg__list">
+          <li><Icon name="check" />11 fillable worksheets, from your lead math to a monthly scorecard</li>
+          <li><Icon name="check" />Case studies from recent client work</li>
+          <li><Icon name="check" />Principles from the marketers and researchers who wrote the playbook, credited</li>
+        </ul>
       </div>
-      <LeadForm name="strategy-guide" variant="guide" />
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <h2 class="h3">A look inside</h2>
+      <div class="sg__pages">
+        {pages.map(([f, c]) => <figure><img src={u(`/guides/strategy-guide-${f}.webp`)} width="440" height="569" alt={c} loading="lazy" /><figcaption>{c}</figcaption></figure>)}
+      </div>
+      <div class="btn-row" style="margin-top:28px"><a class="btn btn--fire" href={PDF} download={FILE}>Download the free guide <Icon name="arrow" /></a></div>
     </div>
   </section>
 </Base>
 <style>
-  .sg { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
-  .sg__book { width: min(260px, 70%); aspect-ratio: 3/4; border-radius: 6px 18px 18px 6px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; background: radial-gradient(120% 80% at 80% 100%, var(--fire-1), transparent 60%), linear-gradient(160deg, #241e22, #0b0a0c); box-shadow: -10px 0 0 #3a2a22 inset, 0 40px 80px -30px rgba(255,90,20,.6); transform: rotate(-4deg); margin-bottom: 40px; }
-  .sg__book span { font: 900 36px/.9 var(--display); text-transform: uppercase; } .sg__book small { color: var(--ink-2); letter-spacing: .2em; text-transform: uppercase; font-size: 10px; }
-  .sg__list { list-style: none; padding: 0; display: grid; gap: 12px; }
+  .sg__cta { margin-top: 28px; }
+  .sg__meta { margin-top: 12px; font-size: 14px; color: var(--muted); }
+  .sg { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+  .sg__cover { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 40px 80px -30px rgba(255, 90, 20, .45); transform: rotate(-2deg); transition: transform .4s var(--ease); }
+  .sg__cover:hover { transform: rotate(0) translateY(-4px); }
+  .sg__cover img { display: block; width: 100%; height: auto; }
+  .sg__stages { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 14px; }
+  .sg__stages li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: baseline; }
+  .sg__n { font: 900 22px/1 var(--display); background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sg__stages strong { font-family: var(--display); font-size: 18px; }
+  .sg__stages p { margin: 2px 0 0; color: var(--ink-2); font-size: 15px; }
+  .sg__list { list-style: none; padding: 0; display: grid; gap: 10px; }
   .sg__list li { display: flex; gap: 10px; color: var(--ink-2); } .sg__list :global(svg) { width: 18px; color: var(--fire-3); flex: none; margin-top: 4px; }
-  @media (max-width: 860px) { .sg { grid-template-columns: 1fr; } }
+  .sg__pages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 18px; }
+  .sg__pages figure { margin: 0; }
+  .sg__pages img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+  .sg__pages figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+  @media (max-width: 860px) { .sg { grid-template-columns: 1fr; } .sg__cover { max-width: 320px; } .sg__pages { grid-template-columns: repeat(2, 1fr); } }
 </style>
