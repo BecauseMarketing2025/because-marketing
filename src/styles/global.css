@@ -218,7 +218,7 @@ lite-yt iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: var(
 }
 
 /* ============ Calculator layout ============ */
-.calc { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+.calc { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.23fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
 .calc__form { display: grid; gap: 30px; }
 .calc__form .field > label, .calc__q { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; font-size: 15px; color: var(--ink); margin: 0 0 4px; }
 .calc__form output { color: var(--fire-3); font-weight: 800; font-variant-numeric: tabular-nums; }
