@@ -101,6 +101,8 @@ const PHOENIX_VIDEO = true;
   /* Hover / tap: the official logo and the real match come back. */
   :global(.hero--match.phx-on.phx-peek) .phx { opacity: 0; }
   :global(.hero--match.phx-on.phx-peek .hero__phoenix), :global(.hero--match.phx-on.phx-peek) .match { opacity: 1 !important; }
+  /* The logo now fills the fire phoenix's space, so the hand and match are brought in front of its BM letters. */
+  :global(.hero--match.phx-on) .match { z-index: 2; }
   @media (max-width: 1000px) {
     /* Phones: the fire phoenix sits on the logo itself (its body at 50% / 36% of the frame). */
     .phx { -webkit-mask: radial-gradient(58% 50% at 50% 40%, #000 60%, transparent 100%); mask: radial-gradient(58% 50% at 50% 40%, #000 60%, transparent 100%); }
@@ -142,11 +144,12 @@ const PHOENIX_VIDEO = true;
         Hp = Wc * 2.03;
         hx = px('--fx', W) + Wc * .008; hy = px('--fy', H) + Wc * .095;
       } else {
-        // Phones: the fire phoenix sits on the logo; the real match is then moved into the clip's hand.
-        Hp = bird.offsetHeight * 1.8;
-        const Wp0 = Hp * 600 / 814, o = offset(bird);
-        const top = o.y + bird.offsetHeight / 2 - Hp * .38;
-        hx = o.x + bird.offsetWidth / 2 - Wp0 * .5 + Wp0 * .437; hy = top + Hp * .673;
+        // Phones: the logo stays put and the fire clip is sized and placed so its bird matches it exactly;
+        // the real match is then moved into the clip's hand.
+        const o = offset(bird), bw = bird.offsetWidth;
+        Hp = bw / (.648 * 600 / 814);
+        const Wp0 = Hp * 600 / 814, left0 = o.x + bw / 2 - Wp0 * .496, top0 = o.y - Hp * .096;
+        hx = left0 + Wp0 * .437; hy = top0 + Hp * .673;
         const Wc = Hp / 2.03;
         hero.style.setProperty('--vw', `${Wc.toFixed(1)}px`);
         hero.style.setProperty('--fx', `${(hx - Wc * .008).toFixed(1)}px`);
@@ -156,11 +159,11 @@ const PHOENIX_VIDEO = true;
       hero.style.setProperty('--pl', `${left.toFixed(1)}px`);
       hero.style.setProperty('--pt', `${top.toFixed(1)}px`);
       hero.style.setProperty('--ph', `${Hp.toFixed(1)}px`);
-      // Logo: fills the fire phoenix's space, from its wingtips (9.2% down) to just above the match flame
-      // (59% down), centred on it (applied only while the fire clip is on).
+      // Logo: the same size and place as the fire phoenix. Measured: the fire bird's wings span 17.2%-82% of the
+      // clip's width, wingtips 9.6% down; the logo's wings span its full width from its top edge.
       const o = offset(bird), bw = bird.offsetWidth, bh = bird.offsetHeight;
-      const th = Hp * (.59 - .092), sc = th / bh;
-      const tcx = left + Wp * .5, tcy = top + Hp * .092 + th / 2;
+      const tw = Wp * .648, sc = tw / bw, th = bh * sc;
+      const tcx = left + Wp * (.172 + .324), tcy = top + Hp * .096 + th / 2;
       hero.style.setProperty('--lgx', `${(tcx - (o.x + bw / 2)).toFixed(1)}px`);
       hero.style.setProperty('--lgy', `${(tcy - (o.y + bh / 2)).toFixed(1)}px`);
       hero.style.setProperty('--lgs', sc.toFixed(4));
