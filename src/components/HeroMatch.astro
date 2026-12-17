@@ -113,7 +113,9 @@ const PHOENIX_VIDEO = true;
   /* ---- Fire-phoenix trial ---- Box, size and logo placement are computed in fitPhoenix() below. */
   .phx { position: absolute; left: var(--pl); top: var(--pt); height: var(--ph); aspect-ratio: 600 / 814; z-index: -1;
     pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity .35s ease;
-    -webkit-mask: radial-gradient(62% 60% at 50% 46%, #000 62%, transparent 100%); mask: radial-gradient(62% 60% at 50% 46%, #000 62%, transparent 100%); }
+    -webkit-mask: radial-gradient(64% 80% at 50% 62%, #000 62%, transparent 100%); mask: radial-gradient(64% 80% at 50% 62%, #000 62%, transparent 100%); }
+  /* The hand runs off the bottom of the hero, so the floor fade there is only a thin one. */
+  :global(.hero--match:has([data-phx]):not(.phx-off)) .match-floor { height: 7%; }
   :global(.hero--match.phx-on) .phx { opacity: 1; }
   .phx__vid { position: absolute; inset: 0; width: 100%; height: 100%; }
   /* From the first paint the clip's own opening frame (the unlit match, as its poster) is what shows, so nothing
@@ -202,11 +204,15 @@ const PHOENIX_VIDEO = true;
       const o = offset(bird), bw = bird.offsetWidth, bh = bird.offsetHeight;
       let Hp: number, left: number, top: number;
       if (desktop.matches) {
-        // Desktop: the real match is the anchor; the fire clip is fitted around it.
+        // Desktop: the clip stands on the bottom of the hero, so the hand runs off the bottom edge (no cut line
+        // under it), centred under the logo's place; the real match follows the clip.
         const Wc = box.offsetWidth;
         Hp = Wc * 2.03;
-        const hx = px('--fx', W) + Wc * .008, hy = px('--fy', H) + Wc * .095;
-        left = hx - Hp * 600 / 814 * .437; top = hy - Hp * .673;
+        const hx = px('--fx', W) + Wc * .008;
+        top = H - Hp * .96;
+        const hy = top + Hp * .673;
+        left = hx - Hp * 600 / 814 * .437;
+        hero.style.setProperty('--fy', `${(hy - Wc * .095).toFixed(1)}px`);
       } else {
         // Phones: the logo stays where it is and the clip is fitted around it; the real match follows the clip.
         Hp = bh / (LOGO_BOTTOM - LOGO_TOP);
@@ -226,7 +232,11 @@ const PHOENIX_VIDEO = true;
       hero.style.setProperty('--lgy', `${(tcy - (o.y + bh / 2)).toFixed(1)}px`);
       hero.style.setProperty('--lgs', sc.toFixed(4));
     };
+    // The hero is sticky (the next sections slide up over it). When it is taller than the screen, it sticks
+    // with its bottom edge on the screen's bottom, so its buttons can still be reached.
+    const stick = () => hero.style.setProperty('top', `${Math.min(0, innerHeight - hero.offsetHeight)}px`);
     const aim = () => {
+      stick();
       // On desktop the flame is locked to the phoenix: centred under it, a little below its base, at any
       // screen size. (Phones keep the CSS position beside the logo.)
       for (const n of ['--fx', '--fy', '--vw']) hero.style.removeProperty(n);

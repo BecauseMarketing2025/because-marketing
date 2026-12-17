@@ -63,6 +63,8 @@ const process = [
   noindex={!!preview}
 >
   <!-- ================= HERO ================= -->
+  <!-- The hero is sticky inside this stage: the USP strip and "Why we exist" slide up over it. -->
+  <div class="hero-stage">
   <section class:list={['hero noise', { 'hero--match': variant === 'match' }]} aria-labelledby="hero-title" data-hero>
     {variant === 'match' ? <HeroMatch /> : <HeroReel />}
     <canvas class="hero__embers" data-embers aria-hidden="true"></canvas>
@@ -128,6 +130,7 @@ const process = [
       <a class="statement__skip" href="#story" data-skip-story>Skip ahead <span aria-hidden="true">↓</span></a>
     </div>
   </section>
+  </div>
   </div>
 
   <!-- ================= STORY: spark to fire ================= -->
@@ -363,6 +366,15 @@ const process = [
 </Base>
 
 <script>
+  // The bar above the USP strip (it hides text passing under the menu) only shows once the strip is pinned,
+  // so it never darkens the hero while the strip slides up over it.
+  {
+    const pin = document.querySelector<HTMLElement>('.usp-pin'), usp = pin?.querySelector<HTMLElement>('.usp');
+    if (pin && usp) {
+      const check = () => pin.classList.toggle('is-stuck', usp.getBoundingClientRect().top <= parseFloat(getComputedStyle(usp).top) + 1);
+      addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); check();
+    }
+  }
   // Mini break-even calculator
   const box = document.querySelector<HTMLElement>('[data-roi-mini]');
   if (box) {
@@ -449,10 +461,15 @@ const process = [
   }
 
   /* Marquee */
+  /* Sticky hero: what follows it in the stage scrolls up over it. */
+  .hero-stage { position: relative; }
+  .hero-stage > .hero { position: sticky; top: 0; z-index: 0; }
+  .usp-pin { position: relative; z-index: 1; background: var(--bg); }
   .usp { border-block: 1px solid var(--line); background: var(--bg-2); padding-block: clamp(28px, 4vw, 44px); }
   @media (min-width: 1001px) {
     .usp { position: sticky; top: var(--header-h); z-index: 5; background: var(--bg-2); }
-    .usp::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--header-h); background: var(--bg); pointer-events: none; }
+    .usp::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--header-h); background: var(--bg); pointer-events: none; opacity: 0; }
+    .usp-pin.is-stuck .usp::before { opacity: 1; }
     .statement { padding-block: clamp(200px, 24vw, 380px); }
     /* Text scrolling up under the pinned strip fades to black before it reaches it. */
     .usp::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: clamp(160px, 26vh, 260px); pointer-events: none; background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 18%, rgba(11, 10, 12, .8) 50%, rgba(11, 10, 12, 0) 100%); }
