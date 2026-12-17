@@ -14,12 +14,20 @@ const ver = (file: string) => {
   return existsSync(path) ? createHash('sha1').update(readFileSync(path)).digest('hex').slice(0, 8) : '0';
 };
 const src = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
+// Trial (Dec 17): the flame grows into a fire phoenix. The 12s clip plays once after the logo intro, then its
+// second half (6s to 12s, which is the loop) repeats. Hovering it (or tapping on phones) brings back the
+// official logo and the real match; moving away returns to the fire phoenix. Set to false to switch it off.
+const PHOENIX_VIDEO = true;
 ---
 <div class="match" aria-hidden="true" data-match data-curve={CURVE.join(',')} data-fps={MATCH_FPS}>
   <img class="match__poster" src={src('match-close-poster.webp')} width="540" height="702" alt="" decoding="async" fetchpriority="high" />
   <video class="match__vid" muted loop playsinline preload="none" tabindex="-1"
     data-webm={src('match-close.webm')} data-mp4={src('match-close.mp4')}></video>
 </div>
+{PHOENIX_VIDEO && (
+  <video class="phx" aria-hidden="true" muted playsinline preload="none" tabindex="-1" data-phx
+    data-webm={src('phoenix-rise.webm')} data-mp4={src('phoenix-rise.mp4')}></video>
+)}
 <div class="match-floor" aria-hidden="true"></div>
 <div class="match-dark" aria-hidden="true"></div>
 <div class="match-warm" aria-hidden="true"></div>
@@ -80,6 +88,22 @@ const src = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
   @media (prefers-reduced-motion: reduce) {
     :global(.hero--match) { --ign: 1; }
   }
+  /* ---- Fire-phoenix trial ---- The clip's match tip (44.4% across, 73% down) sits on the real flame's spot,
+     and it is sized from the logo (--bh) so its phoenix covers where the logo is. */
+  .phx { position: absolute; left: var(--fx); top: var(--fy); height: calc(var(--bh, 420px) * 1.95); aspect-ratio: 600 / 814; z-index: -1; transform: translate(-44.4%, -73%);
+    pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity .7s var(--ease-out);
+    -webkit-mask: radial-gradient(62% 60% at 50% 46%, #000 62%, transparent 100%); mask: radial-gradient(62% 60% at 50% 46%, #000 62%, transparent 100%); }
+  :global(.hero--match.phx-on) .phx { opacity: 1; }
+  :global(.hero--match .hero__phoenix), :global(.hero--match) .match { transition: opacity .7s var(--ease-out); }
+  :global(.hero--match.phx-on .hero__phoenix), :global(.hero--match.phx-on) .match { opacity: 0 !important; }
+  /* Hover / tap: the official logo and the real match come back. */
+  :global(.hero--match.phx-on.phx-peek) .phx { opacity: 0; }
+  :global(.hero--match.phx-on.phx-peek .hero__phoenix), :global(.hero--match.phx-on.phx-peek) .match { opacity: 1 !important; }
+  @media (max-width: 1000px) {
+    /* Phones: the fire phoenix sits on the logo itself (its body at 50% / 36% of the frame). */
+    .phx { left: var(--bx); top: var(--by); height: calc(var(--bh, 300px) * 1.8); transform: translate(-50%, -38%);
+      -webkit-mask: radial-gradient(58% 50% at 50% 40%, #000 60%, transparent 100%); mask: radial-gradient(58% 50% at 50% 40%, #000 60%, transparent 100%); }
+  }
 </style>
 
 <script>
@@ -104,6 +128,12 @@ const src = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
       // On desktop the flame is locked to the phoenix: centred under it, a little below its base, at any
       // screen size. (Phones keep the CSS position beside the logo.)
       hero.style.removeProperty('--fx'); hero.style.removeProperty('--fy');
+      if (bird) {
+        const o = offset(bird);
+        hero.style.setProperty('--bh', `${bird.offsetHeight}px`);
+        hero.style.setProperty('--bx', `${(o.x + bird.offsetWidth / 2).toFixed(1)}px`);
+        hero.style.setProperty('--by', `${(o.y + bird.offsetHeight / 2).toFixed(1)}px`);
+      }
       if (desktop.matches && bird) {
         const o = offset(bird), h = bird.offsetHeight;
         const fy = Math.min(o.y + h * 1.17, hero.offsetHeight * .86);
@@ -139,6 +169,40 @@ const src = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
         };
         const idle = (window as any).requestIdleCallback || ((cb: () => void) => setTimeout(cb, 200));
         if (document.readyState === 'complete') idle(start); else addEventListener('load', () => idle(start), { once: true });
+      }
+
+      // Fire-phoenix trial: rise once after the logo intro, then loop the second half; hover/tap peeks at the logo.
+      const phx = hero.querySelector<HTMLVideoElement>('[data-phx]');
+      if (phx && !saveData) {
+        const LOOP_FROM = 6;
+        const load = () => {
+          phx.src = (phx.canPlayType('video/webm; codecs="vp9"') ? phx.dataset.webm : phx.dataset.mp4) || '';
+          phx.preload = 'auto';
+        };
+        let begun = false, visible = true;
+        const begin = () => {
+          if (begun || root.classList.contains('intro') || !visible) return;
+          begun = true;
+          phx.play().then(() => hero.classList.add('phx-on')).catch(() => {});
+        };
+        phx.addEventListener('ended', () => { phx.currentTime = LOOP_FROM; phx.play().catch(() => {}); });
+        new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (!begun) begin(); else if (visible) phx.play().catch(() => {}); else phx.pause(); }).observe(hero);
+        new MutationObserver(begin).observe(root, { attributes: true, attributeFilter: ['class'] });
+        const idle = (window as any).requestIdleCallback || ((cb: () => void) => setTimeout(cb, 200));
+        if (document.readyState === 'complete') idle(load); else addEventListener('load', () => idle(load), { once: true });
+        phx.addEventListener('canplay', begin);
+        // Hovering the fire phoenix (or the logo under it) shows the official logo; leaving shows the fire again.
+        const over = (x: number, y: number) => [phx, bird].some((el) => {
+          if (!el) return false;
+          const r = el.getBoundingClientRect();
+          return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+        });
+        if (matchMedia('(hover: hover)').matches) {
+          hero.addEventListener('pointermove', (e) => hero.classList.toggle('phx-peek', over(e.clientX, e.clientY)));
+          hero.addEventListener('pointerleave', () => hero.classList.remove('phx-peek'));
+        } else {
+          hero.addEventListener('click', (e) => { if (over(e.clientX, e.clientY)) hero.classList.toggle('phx-peek'); });
+        }
       }
 
       // Cursor sways the light a little toward it.
