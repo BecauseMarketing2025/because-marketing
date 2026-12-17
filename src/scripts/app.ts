@@ -196,8 +196,11 @@ function scrollWords() {
   if (!blocks.length) return;
   blocks.forEach((b) => {
     if (b.dataset.split) return;
-    const words = (b.textContent || '').trim().split(/\s+/);
-    b.innerHTML = `<span class="sr-only">${words.join(' ')}</span>` + words.map((w) => `<span class="sw" aria-hidden="true">${w}</span>`).join(' ');
+    // Line breaks (<br>) in the source are kept between the word spans.
+    const tmp = document.createElement('div');
+    const lines = b.innerHTML.split(/<br\b[^>]*>/i).map((h) => { tmp.innerHTML = h; return (tmp.textContent || '').trim().split(/\s+/).filter(Boolean); });
+    const words = lines.flat();
+    b.innerHTML = `<span class="sr-only">${words.join(' ')}</span>` + lines.map((ln) => ln.map((w) => `<span class="sw" aria-hidden="true">${w}</span>`).join(' ')).join('<br>');
     b.dataset.split = '1';
   });
   if (reduced) { $$('.sw').forEach((s) => s.classList.add('on')); return; }

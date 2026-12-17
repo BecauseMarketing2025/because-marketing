@@ -121,8 +121,8 @@ const process = [
   <section class="section statement" id="proof">
     <div class="wrap">
       <p class="kicker" data-reveal>Why we exist</p>
-      <p class="statement__text statement__text--body" data-words>Great businesses go unnoticed every day. Extraordinary products get outsold by ordinary ones. Somewhere along the way, the value of what they offer gets lost in how they communicate it. We exist to change that. To uncover what makes you different, give people a reason to care, and turn that spark into something impossible to ignore.</p>
-      <p class="statement__text statement__text--punch" data-words>You built something worth believing in. We help you set your brand on fire!</p>
+      <p class="statement__text statement__text--body" data-words>Great businesses go unnoticed. Extraordinary products get outsold by ordinary ones. We exist to uncover what makes you different and give people a reason to care.</p>
+      <p class="statement__text statement__text--punch" data-words>You built something worth believing in.<br />We help it catch fire.</p>
     </div>
     <div class="statement__torch" aria-hidden="true"></div>
     <div class="statement__fade">
@@ -499,8 +499,8 @@ const process = [
   /* Both paragraphs share one size, measure and leading; the gap between them is one line. */
   .statement__text--body, .statement__text--punch { font-size: clamp(42px, 8.6vw, 136px); line-height: 1.4; max-width: 15ch; }
   .statement__text--punch { margin-top: 1.4em; }
-  /* The last five words, "set your brand on fire!", stay lit in the fire gradient. */
-  .statement__text--punch :global(.sw.on:nth-last-child(-n+5)) { background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  /* The last two words, "catch fire.", stay lit in the fire gradient. */
+  .statement__text--punch :global(.sw.on:nth-last-child(-n+2)) { background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
   /* Unlit words only dim (no shrinking), so the word spacing stays even while it lights up. */
   .statement__text :global(.sw) { --base: rgba(246, 242, 236, .3); --h: 0; display: inline-block; color: color-mix(in srgb, var(--base), #ffae2b calc(var(--h) * 100%));
     text-shadow: 0 0 calc(var(--h) * 34px) rgba(255, 106, 19, calc(var(--h) * .85)), 0 0 calc(var(--h) * 8px) rgba(255, 224, 138, calc(var(--h) * .6));
