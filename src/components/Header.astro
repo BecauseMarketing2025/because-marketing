@@ -61,7 +61,7 @@ const path = Astro.url.pathname;
               <ul>
                 {SERVICES.filter((s) => s.group === g).map((s, i) => (
                   <li>
-                    <a class="mega__svc" href={u(s.href)} data-preview={s.slug} data-title={s.name} data-blurb={s.blurb}>
+                    <a class="mega__svc" href={u(s.href)} data-preview={s.slug} data-title={s.name} data-blurb={s.blurb} data-href={u(s.href)} data-short={s.short} data-more-href={u(s.more.href)} data-more-label={s.more.label}>
                       <span class="icon"><Icon name={s.icon} /></span>
                       <span><strong>{s.name}</strong><small>{s.blurb}</small></span>
                     </a>
@@ -76,8 +76,8 @@ const path = Astro.url.pathname;
           <p class="mega__ft-title" data-pv-title>Websites that work as hard as you do.</p>
           <p class="mega__ft-text" data-pv-text>200+ sites launched. Every one fast, interactive and built to rank.</p>
           <div class="btn-row">
-            <a class="btn btn--fire btn--sm" href={u('/services')}>All services</a>
-            <a class="link-arrow" href={u('/site-features')}>What’s in every site <Icon name="arrow" /></a>
+            <a class="btn btn--fire btn--sm" href={u('/services')} data-pv-go>All services</a>
+            <a class="link-arrow" href={u('/site-features')} data-pv-more><span data-pv-more-label>What’s in every site</span> <Icon name="arrow" /></a>
           </div>
           <div class="mega__embers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
         </aside>

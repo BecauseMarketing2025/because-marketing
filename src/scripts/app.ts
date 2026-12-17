@@ -114,11 +114,17 @@ function mega() {
   const card = $('[data-preview-card]', megaRoot);
   const pvTitle = $('[data-pv-title]', megaRoot);
   const pvText = $('[data-pv-text]', megaRoot);
+  const pvGo = $<HTMLAnchorElement>('[data-pv-go]', megaRoot);
+  const pvMore = $<HTMLAnchorElement>('[data-pv-more]', megaRoot);
+  const pvMoreLabel = $('[data-pv-more-label]', megaRoot);
   $$<HTMLAnchorElement>('[data-preview]', megaRoot).forEach((a) => {
     const show = () => {
       if (!card || !pvTitle || !pvText) return;
       pvTitle.textContent = a.dataset.title || '';
       pvText.textContent = a.dataset.blurb || '';
+      // The buttons follow the item: explore this service, plus its own next step.
+      if (pvGo) { pvGo.href = a.href; pvGo.textContent = `Explore ${a.dataset.short || ''}`.trim(); }
+      if (pvMore && pvMoreLabel) { pvMore.href = a.dataset.moreHref || pvMore.href; pvMoreLabel.textContent = a.dataset.moreLabel || ''; }
       card.animate([{ opacity: 0.4, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 350, easing: 'cubic-bezier(.16,1,.3,1)' });
     };
     a.addEventListener('pointerenter', show);

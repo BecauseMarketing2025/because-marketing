@@ -38,27 +38,28 @@ export type Service = {
   icon: string;
   blurb: string;
   group: 'Build' | 'Grow' | 'Sell';
+  more: { href: string; label: string }; // the menu spotlight's second link for this service
 };
 
 export const SERVICES: Service[] = [
   { slug: 'websites', href: '/websites', name: 'Website Design', short: 'Websites', icon: 'browser', group: 'Build',
-    blurb: 'Fast, interactive sites built to rank and built to sell. Wix, WordPress and Shopify.' },
+    blurb: 'Fast, interactive sites built to rank and built to sell. Wix, WordPress and Shopify.', more: { href: '/site-features', label: 'What’s in every site' } },
   { slug: 'brand', href: '/brand', name: 'Brand & Logo Design', short: 'Brand', icon: 'flame', group: 'Build',
-    blurb: 'Logos, refreshes and brand standards that make a first impression you can’t un-see.' },
+    blurb: 'Logos, refreshes and brand standards that make a first impression you can’t un-see.', more: { href: '/portfolio', label: 'See the brands we’ve built' } },
   { slug: 'app-development', href: '/services/app-development', name: 'App Development', short: 'Apps', icon: 'code', group: 'Build',
-    blurb: 'Custom web apps, member portals and dashboards, designed and built in-house.' },
+    blurb: 'Custom web apps, member portals and dashboards, designed and built in-house.', more: { href: '/portfolio/bednet', label: 'See the BedNet case study' } },
   { slug: 'lead-generation', href: '/services/lead-generation', name: 'Lead Generation & SEO', short: 'Lead Gen', icon: 'magnet', group: 'Grow',
-    blurb: 'Get found, get clicked, get calls. Measurable, scalable online lead systems.' },
+    blurb: 'Get found, get clicked, get calls. Measurable, scalable online lead systems.', more: { href: '/marketing-roi-calculator', label: 'Find your break-even' } },
   { slug: 'social-media-marketing', href: '/services/social-media-marketing', name: 'Social Media Marketing', short: 'Social', icon: 'chat', group: 'Grow',
-    blurb: 'Consistent, on-brand content and community that actually pays off.' },
+    blurb: 'Consistent, on-brand content and community that actually pays off.', more: { href: '/social-media-management-estimator', label: 'What DIY social really costs' } },
   { slug: 'marketing-automation', href: '/services/marketing-automation', name: 'Marketing Automation', short: 'Automation', icon: 'bolt', group: 'Grow',
-    blurb: 'Follow-up that never forgets. Email drips, CRM flows and reporting on autopilot.' },
+    blurb: 'Follow-up that never forgets. Email drips, CRM flows and reporting on autopilot.', more: { href: '/marketing-channel-finder', label: 'Find your best channels' } },
   { slug: 'pitch-decks-sales-materials', href: '/services/pitch-decks-sales-materials', name: 'Pitch Decks & Sales Materials', short: 'Pitch Decks', icon: 'rocket', group: 'Sell',
-    blurb: 'Investor decks, brochures and collateral behind $20MM+ raised and $10MM in closed contracts.' },
+    blurb: 'Investor decks, brochures and collateral behind $20MM+ raised and $10MM in closed contracts.', more: { href: '/strategy-guide', label: 'Get the free strategy guide' } },
   { slug: 'sales-training', href: '/services/sales-training', name: 'Sales Training', short: 'Sales Training', icon: 'handshake', group: 'Sell',
-    blurb: 'Scripts, process and coaching that help your team turn more leads into closed deals.' },
+    blurb: 'Scripts, process and coaching that help your team turn more leads into closed deals.', more: { href: '/marketing-roi-calculator', label: 'What a better close rate is worth' } },
   { slug: 'video-production', href: '/services/video-production', name: 'Video, 3D & Graphic Design', short: 'Video & 3D', icon: 'play', group: 'Sell',
-    blurb: 'Video production, 3D product renderings and graphics that stop the scroll.' },
+    blurb: 'Video production, 3D product renderings and graphics that stop the scroll.', more: { href: '/portfolio', label: 'See our work' } },
 ];
 
 export const TOOLS = [
