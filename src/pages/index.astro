@@ -124,6 +124,7 @@ const process = [
       <p class="statement__text statement__text--body" data-words>Great businesses go unnoticed every day. Extraordinary products get outsold by ordinary ones. Somewhere along the way, the value of what they offer gets lost in how they communicate it. We exist to change that. To uncover what makes you different, give people a reason to care, and turn that spark into something impossible to ignore.</p>
       <p class="statement__text statement__text--punch" data-words>You built something worth believing in. We help you set your brand on fire!</p>
     </div>
+    <div class="statement__fade" aria-hidden="true"></div>
   </section>
   </div>
 
@@ -449,7 +450,7 @@ const process = [
   @media (min-width: 1001px) {
     .usp { position: sticky; top: var(--header-h); z-index: 5; background: var(--bg-2); }
     .usp::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--header-h); background: var(--bg); pointer-events: none; }
-    .statement { padding-block: clamp(160px, 18vw, 280px); }
+    .statement { padding-block: clamp(200px, 24vw, 380px); }
     /* Text scrolling up under the pinned strip fades to black before it reaches it. */
     .usp::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: clamp(160px, 26vh, 260px); pointer-events: none; background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 18%, rgba(11, 10, 12, .8) 50%, rgba(11, 10, 12, 0) 100%); }
   }
@@ -478,10 +479,15 @@ const process = [
 
   /* Statement */
   .statement .wrap { display: grid; justify-items: center; text-align: center; }
+  /* Words fade in from the bottom of the screen too, matching the fade under the strip at the top.
+     The fade sticks to the bottom of the viewport while the section scrolls past and takes no space. */
+  .statement { position: relative; }
+  .statement__fade { position: sticky; bottom: 0; z-index: 2; display: block; width: 100%; height: clamp(140px, 24vh, 260px); margin-bottom: calc(-1 * clamp(140px, 24vh, 260px)); pointer-events: none;
+    background: linear-gradient(0deg, var(--bg) 0%, var(--bg) 14%, rgba(11, 10, 12, .8) 48%, rgba(11, 10, 12, 0) 100%); }
   .statement__text { font: 800 clamp(30px, 4.4vw, 64px)/1.08 var(--display); font-stretch: 104%; letter-spacing: -0.015em; max-width: 22ch; margin: 0 auto; text-align: center; text-wrap: balance; }
   /* Words still to read sit small and faint; they grow to full size as they light, and the few at the reading edge glow. */
   /* Both paragraphs share one size, measure and leading; the gap between them is one line. */
-  .statement__text--body, .statement__text--punch { font-size: clamp(30px, 4.2vw, 62px); line-height: 1.28; max-width: 30ch; }
+  .statement__text--body, .statement__text--punch { font-size: clamp(38px, 6.6vw, 100px); line-height: 1.22; max-width: 17ch; }
   .statement__text--punch { margin-top: 1.28em; }
   /* The last five words, "set your brand on fire!", stay lit in the fire gradient. */
   .statement__text--punch :global(.sw.on:nth-last-child(-n+5)) { background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
