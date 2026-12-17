@@ -124,6 +124,7 @@ const process = [
       <p class="statement__text statement__text--body" data-words>Great businesses go unnoticed every day. Extraordinary products get outsold by ordinary ones. Somewhere along the way, the value of what they offer gets lost in how they communicate it. We exist to change that. To uncover what makes you different, give people a reason to care, and turn that spark into something impossible to ignore.</p>
       <p class="statement__text statement__text--punch" data-words>You built something worth believing in. We help you set your brand on fire!</p>
     </div>
+    <div class="statement__torch" aria-hidden="true"></div>
     <div class="statement__fade" aria-hidden="true"></div>
   </section>
   </div>
@@ -487,14 +488,21 @@ const process = [
   .statement__text { font: 800 clamp(30px, 4.4vw, 64px)/1.08 var(--display); font-stretch: 104%; letter-spacing: -0.015em; max-width: 22ch; margin: 0 auto; text-align: center; text-wrap: balance; }
   /* Words still to read sit small and faint; they grow to full size as they light, and the few at the reading edge glow. */
   /* Both paragraphs share one size, measure and leading; the gap between them is one line. */
-  .statement__text--body, .statement__text--punch { font-size: clamp(38px, 6.6vw, 100px); line-height: 1.22; max-width: 17ch; }
-  .statement__text--punch { margin-top: 1.28em; }
+  .statement__text--body, .statement__text--punch { font-size: clamp(42px, 8.6vw, 136px); line-height: 1.4; max-width: 15ch; }
+  .statement__text--punch { margin-top: 1.4em; }
   /* The last five words, "set your brand on fire!", stay lit in the fire gradient. */
   .statement__text--punch :global(.sw.on:nth-last-child(-n+5)) { background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
   /* Unlit words only dim (no shrinking), so the word spacing stays even while it lights up. */
-  .statement__text :global(.sw) { display: inline-block; color: rgba(246, 242, 236, .3); transition: color .45s, text-shadow .5s; }
-  .statement__text :global(.sw.on) { color: var(--ink); }
-  .statement__text :global(.sw.hot) { color: var(--fire-3); text-shadow: 0 0 28px rgba(255, 106, 19, .5); }
+  .statement__text :global(.sw) { --base: rgba(246, 242, 236, .3); --h: 0; display: inline-block; color: color-mix(in srgb, var(--base), #ffae2b calc(var(--h) * 100%));
+    text-shadow: 0 0 calc(var(--h) * 34px) rgba(255, 106, 19, calc(var(--h) * .85)), 0 0 calc(var(--h) * 8px) rgba(255, 224, 138, calc(var(--h) * .6));
+    transform: translateY(calc(var(--h) * -0.06em)); transition: color .45s, text-shadow .3s, transform .3s var(--ease-out); }
+  .statement__text :global(.sw.on) { --base: var(--ink); }
+  .statement__text :global(.sw.hot) { --base: var(--fire-3); text-shadow: 0 0 28px rgba(255, 106, 19, .5); }
+  /* Hover: a torch follows the cursor and the words near it catch fire (app.ts statementTorch()). */
+  .statement__torch { position: absolute; left: 0; top: 0; z-index: 0; width: 640px; height: 640px; margin: -320px 0 0 -320px; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .5s;
+    background: radial-gradient(closest-side, rgba(255, 106, 19, .22), rgba(255, 59, 31, .08) 55%, transparent); transform: translate(var(--mx, 50vw), var(--my, 50%)); }
+  .statement.is-torch .statement__torch { opacity: 1; }
+  .statement .wrap { position: relative; z-index: 1; }
 
   /* Stats */
   .stat { border-top: 1px solid var(--line-2); padding-top: 22px; }
