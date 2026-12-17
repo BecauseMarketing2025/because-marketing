@@ -449,7 +449,7 @@ const process = [
   @media (min-width: 1001px) {
     .usp { position: sticky; top: var(--header-h); z-index: 5; background: var(--bg-2); }
     .usp::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--header-h); background: var(--bg); pointer-events: none; }
-    .statement { padding-block: clamp(140px, 16vw, 240px); }
+    .statement { padding-block: clamp(160px, 18vw, 280px); }
     /* Text scrolling up under the pinned strip fades to black before it reaches it. */
     .usp::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: clamp(160px, 26vh, 260px); pointer-events: none; background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 18%, rgba(11, 10, 12, .8) 50%, rgba(11, 10, 12, 0) 100%); }
   }
@@ -480,12 +480,14 @@ const process = [
   .statement .wrap { display: grid; justify-items: center; text-align: center; }
   .statement__text { font: 800 clamp(30px, 4.4vw, 64px)/1.08 var(--display); font-stretch: 104%; letter-spacing: -0.015em; max-width: 22ch; margin: 0 auto; text-align: center; text-wrap: balance; }
   /* Words still to read sit small and faint; they grow to full size as they light, and the few at the reading edge glow. */
-  .statement__text--body { font-size: clamp(24px, 2.7vw, 40px); line-height: 1.18; max-width: 34ch; }
-  .statement__text--punch { margin-top: clamp(36px, 5vw, 64px); max-width: 20ch; }
+  /* Both paragraphs share one size, measure and leading; the gap between them is one line. */
+  .statement__text--body, .statement__text--punch { font-size: clamp(30px, 4.2vw, 62px); line-height: 1.28; max-width: 30ch; }
+  .statement__text--punch { margin-top: 1.28em; }
   /* The last five words, "set your brand on fire!", stay lit in the fire gradient. */
   .statement__text--punch :global(.sw.on:nth-last-child(-n+5)) { background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .statement__text :global(.sw) { display: inline-block; color: rgba(246, 242, 236, .37); transform: scale(.84); transform-origin: 50% 70%; transition: color .45s, transform .6s var(--ease-out), text-shadow .5s; }
-  .statement__text :global(.sw.on) { color: var(--ink); transform: none; }
+  /* Unlit words only dim (no shrinking), so the word spacing stays even while it lights up. */
+  .statement__text :global(.sw) { display: inline-block; color: rgba(246, 242, 236, .3); transition: color .45s, text-shadow .5s; }
+  .statement__text :global(.sw.on) { color: var(--ink); }
   .statement__text :global(.sw.hot) { color: var(--fire-3); text-shadow: 0 0 28px rgba(255, 106, 19, .5); }
 
   /* Stats */
