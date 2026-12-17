@@ -202,7 +202,8 @@ const process = [
   </section>
 
   <!-- ================= PROCESS ================= -->
-  <section class="section process section--line" aria-labelledby="proc-title">
+  <section class="section process section--line" aria-labelledby="proc-title" data-proc-pin>
+    <div class="process__stage">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -213,7 +214,7 @@ const process = [
       </div>
       <!-- A fire line burns through the steps as you scroll; each step lights up when it arrives (app.ts processLine()). -->
       <div class="proc" data-proc>
-        <div class="proc__line" aria-hidden="true"><i class="proc__fill"></i><b class="proc__tip"></b></div>
+        <div class="proc__line" aria-hidden="true"><i class="proc__fill"></i><b class="proc__tip"><i style="--a:224deg;--r:25px;--sd:0.76s;--sdl:-0.80s"></i><i style="--a:266deg;--r:29px;--sd:0.41s;--sdl:-0.40s"></i><i style="--a:340deg;--r:24px;--sd:0.81s;--sdl:-0.10s"></i><i style="--a:169deg;--r:16px;--sd:0.64s;--sdl:-0.49s"></i><i style="--a:5deg;--r:16px;--sd:0.53s;--sdl:-0.78s"></i><i style="--a:276deg;--r:15px;--sd:0.76s;--sdl:-0.12s"></i><i style="--a:222deg;--r:14px;--sd:0.40s;--sdl:-0.74s"></i><i style="--a:75deg;--r:16px;--sd:0.84s;--sdl:-0.74s"></i><i style="--a:104deg;--r:29px;--sd:0.64s;--sdl:-0.58s"></i><i style="--a:74deg;--r:29px;--sd:0.71s;--sdl:-0.82s"></i><i style="--a:322deg;--r:17px;--sd:0.56s;--sdl:-0.14s"></i><i style="--a:52deg;--r:13px;--sd:0.54s;--sdl:-0.51s"></i><i style="--a:1deg;--r:24px;--sd:0.55s;--sdl:-0.26s"></i><i style="--a:295deg;--r:21px;--sd:0.54s;--sdl:-0.41s"></i></b></div>
         <ol class="proc__steps">
           {process.map((p, i) => (
             <li class="proc__step" data-reveal style={`--d:${i}`}>
@@ -226,6 +227,7 @@ const process = [
           ))}
         </ol>
       </div>
+    </div>
     </div>
   </section>
 
@@ -529,10 +531,36 @@ const process = [
   /* Process: a fire timeline */
   .proc { --pp: 1; position: relative; margin-top: clamp(40px, 5vw, 64px); }
   .proc__steps { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 2.4vw, 36px); }
-  .proc__line { position: absolute; width: 0; height: 0; background: var(--line-2); border-radius: 2px; }
-  .proc__fill { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #ff3b1f, #ff6a13 40%, #ffae2b 80%, #ffe08a); box-shadow: 0 0 14px rgba(255, 106, 19, .7); transform-origin: 0 50%; transform: scaleX(var(--pp)); }
-  .proc__tip { position: absolute; top: 50%; left: calc(var(--pp) * 100%); width: 12px; height: 12px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 10px 3px #ffae2b, 0 0 26px 8px rgba(255, 90, 20, .7); transform: translate(-50%, -50%); opacity: 0; transition: opacity .3s; }
+  /* The unburnt line is a fuse cord; the burnt part glows. --heat (0 -> 1) grows as the flame nears the end. */
+  .proc__line { position: absolute; width: 0; height: 0; border-radius: 3px; background: repeating-linear-gradient(90deg, #4a3c31 0 5px, #2b231d 5px 8px); }
+  .proc--v .proc__line { background: repeating-linear-gradient(180deg, #4a3c31 0 5px, #2b231d 5px 8px); }
+  .proc__fill { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #ff3b1f, #ff6a13 40%, #ffae2b 80%, #ffe08a); box-shadow: 0 0 calc(10px + var(--heat, 0) * 14px) rgba(255, 106, 19, .75); transform-origin: 0 50%; transform: scaleX(var(--pp)); }
+  .proc__tip { position: absolute; top: 50%; left: calc(var(--pp) * 100%); width: calc(10px + var(--heat, 0) * 6px); height: calc(10px + var(--heat, 0) * 6px); border-radius: 50%; background: #fff6d6;
+    box-shadow: 0 0 calc(8px + var(--heat, 0) * 10px) calc(3px + var(--heat, 0) * 4px) #ffae2b, 0 0 calc(22px + var(--heat, 0) * 40px) calc(6px + var(--heat, 0) * 14px) rgba(255, 90, 20, .7);
+    transform: translate(-50%, -50%); opacity: 0; transition: opacity .3s; animation: fuseFlicker .12s steps(2) infinite; }
   .proc.is-burning .proc__tip { opacity: 1; }
+  @keyframes fuseFlicker { 50% { filter: brightness(1.35); } }
+  /* Sparks spray off the burning tip, further and faster as it nears the end. */
+  .proc__tip i { position: absolute; left: 50%; top: 50%; width: calc(5px + var(--heat, 0) * 9px); height: 2px; margin-top: -1px; border-radius: 2px; transform-origin: 0 50%; background: #ffd36b; box-shadow: 0 0 5px 1px rgba(255, 150, 40, .95); opacity: 0;
+    animation: fuseSpark var(--sd) linear var(--sdl) infinite; animation-play-state: paused; }
+  .proc.is-burning .proc__tip i { animation-play-state: running; }
+  .proc__tip i:nth-child(3n) { background: #fff3c4; } .proc__tip i:nth-child(4n) { background: #ff8a1f; }
+  @keyframes fuseSpark {
+    0% { opacity: 1; transform: rotate(var(--a)) translateX(0) scale(1); }
+    100% { opacity: 0; transform: rotate(var(--a)) translateX(calc(var(--r) * (.8 + var(--heat, 0) * 2.2))) scale(.3); }
+  }
+  /* When the fuse reaches the end, the last step goes off with a flash. */
+  .proc__node::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #ffae2b; opacity: 0; pointer-events: none; }
+  .proc.is-done .proc__step:last-child .proc__node::after { animation: fuseBoom 1.1s var(--ease-out) both; }
+  .proc.is-done .proc__step:last-child .proc__node { box-shadow: 0 0 0 9px rgba(255, 106, 19, .18), 0 0 80px 10px rgba(255, 90, 20, .7); }
+  @keyframes fuseBoom { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(3.2); border-width: 1px; } }
+  /* Desktop: the section pins while the fuse burns through the steps. */
+  @media (min-width: 961px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+    .process[data-proc-pin] { height: 280vh; padding-block: 0; }
+    .process__stage { position: sticky; top: 0; height: 100vh; display: grid; align-content: center; padding-top: var(--header-h); }
+    .process .sec-head { margin-bottom: 0; }
+    .proc { margin-top: clamp(28px, 4vh, 56px); }
+  }
   .proc--v .proc__fill { background: linear-gradient(180deg, #ff3b1f, #ff6a13 40%, #ffae2b 80%, #ffe08a); transform-origin: 50% 0; transform: scaleY(var(--pp)); }
   .proc--v .proc__tip { left: 50%; top: calc(var(--pp) * 100%); }
   .proc__step { position: relative; transition: opacity .5s; }

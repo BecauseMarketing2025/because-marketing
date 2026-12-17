@@ -349,6 +349,7 @@ function processLine() {
   const proc = $('[data-proc]');
   if (!proc || reduced) return;
   const line = $('.proc__line', proc)!;
+  const pin = $('[data-proc-pin]');
   const steps = $$('.proc__step', proc);
   const nodes = steps.map((s) => $('.proc__node', s)!);
   if (nodes.length < 2) return;
@@ -361,8 +362,8 @@ function processLine() {
     const fx = f.left + f.width / 2 - r.left, fy = f.top + f.height / 2 - r.top;
     const lx = l.left + l.width / 2 - r.left, ly = l.top + l.height / 2 - r.top;
     Object.assign(line.style, vertical
-      ? { left: `${fx - 1}px`, top: `${fy}px`, width: '2px', height: `${ly - fy}px` }
-      : { left: `${fx}px`, top: `${fy - 1}px`, width: `${lx - fx}px`, height: '2px' });
+      ? { left: `${fx - 2}px`, top: `${fy}px`, width: '4px', height: `${ly - fy}px` }
+      : { left: `${fx}px`, top: `${fy - 2}px`, width: `${lx - fx}px`, height: '4px' });
     a0 = vertical ? fy : fx; len = Math.max(1, vertical ? ly - fy : lx - fx);
     return r;
   };
@@ -371,10 +372,17 @@ function processLine() {
     raf = 0;
     const r = layout(), vh = innerHeight;
     // Across: burns over ~45% of a screen of scroll once the steps are well in view. Down: the flame follows a point 60% down the screen.
-    const p = vertical ? (vh * 0.6 - (r.top + a0)) / len : (vh * 0.78 - r.top) / (vh * 0.5);
+    // Pinned (desktop): the fuse burns across the pinned screen's scroll. Otherwise: across, over ~half a screen of
+    // scroll once the steps are in view; down (phones), the flame follows a point 60% down the screen.
+    const pr = pin?.getBoundingClientRect();
+    const pinned = !!pin && getComputedStyle(pin.firstElementChild as Element).position === 'sticky';
+    const p = pinned ? ((-pr!.top / Math.max(1, pr!.height - vh)) - 0.06) / 0.84
+      : vertical ? (vh * 0.6 - (r.top + a0)) / len : (vh * 0.78 - r.top) / (vh * 0.5);
     const pp = Math.max(0, Math.min(1, p));
     proc.style.setProperty('--pp', pp.toFixed(4));
     proc.classList.toggle('is-burning', pp > 0 && pp < 1);
+    proc.style.setProperty('--heat', (pp * pp).toFixed(3));
+    proc.classList.toggle('is-done', pp >= 1);
     const end = a0 + pp * len;
     nodes.forEach((n, i) => {
       const b = n.getBoundingClientRect();
