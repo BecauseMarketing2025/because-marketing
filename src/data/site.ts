@@ -45,6 +45,8 @@ export const SERVICES: Service[] = [
     blurb: 'Fast, interactive sites built to rank and built to sell. Wix, WordPress and Shopify.' },
   { slug: 'brand', href: '/brand', name: 'Brand & Logo Design', short: 'Brand', icon: 'flame', group: 'Build',
     blurb: 'Logos, refreshes and brand standards that make a first impression you can’t un-see.' },
+  { slug: 'app-development', href: '/services/app-development', name: 'App Development', short: 'Apps', icon: 'code', group: 'Build',
+    blurb: 'Custom web apps, member portals and dashboards, designed and built in-house.' },
   { slug: 'lead-generation', href: '/services/lead-generation', name: 'Lead Generation & SEO', short: 'Lead Gen', icon: 'magnet', group: 'Grow',
     blurb: 'Get found, get clicked, get calls. Measurable, scalable online lead systems.' },
   { slug: 'social-media-marketing', href: '/services/social-media-marketing', name: 'Social Media Marketing', short: 'Social', icon: 'chat', group: 'Grow',

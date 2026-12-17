@@ -11,9 +11,37 @@ export type ServicePage = {
   outcomes: string[];
   faqs: { q: string; a: string }[];
   tool?: { href: string; label: string };
+  work?: string[]; // case study slugs to show under "Recent work"
 };
 
 export const SERVICE_PAGES: ServicePage[] = [
+  {
+    slug: 'app-development',
+    name: 'App Development',
+    title: 'Custom Web App Development | Portals, Dashboards & Member Apps',
+    description:
+      'Because Marketing designs and builds custom web applications: member portals, private networks, dashboards, booking and quoting tools, with sign-in, approvals and integrations done right.',
+    kicker: 'App Development',
+    headline: 'When a website isn’t enough.',
+    intro:
+      'Some ideas need more than pages. Member portals, private networks, quoting tools and dashboards. We design and build custom web apps that look as good as your brand and work as hard as your team, from the first wireframe to launch day and beyond.',
+    deliverables: [
+      { name: 'Product strategy & UX', text: 'We map users, roles and the jobs they need done, then wireframe the flows before a line of code is written.' },
+      { name: 'Interface design', text: 'On-brand screens for desktop and mobile, with a component system that keeps every new feature consistent.' },
+      { name: 'Accounts & sign-in', text: 'Secure sign-up, social sign-in, approvals and role-based access so the right people see the right things.' },
+      { name: 'Dashboards & data', text: 'Live metrics, feeds, leaderboards and admin views that turn data into decisions.' },
+      { name: 'Integrations', text: 'CRMs, payments, email, calendars and third-party APIs wired together so nothing is copied by hand.' },
+      { name: 'Launch & care', text: 'Hosting, monitoring, analytics and a roadmap for the next release, not a hand-off and a goodbye.' },
+    ],
+    outcomes: ['Ideas shipped, not stuck', 'Less manual work', 'A product people come back to'],
+    faqs: [
+      { q: 'What kind of apps do you build?', a: 'Web applications that run in the browser on any device: member portals, private communities, client dashboards, quoting and booking tools, and internal tools that replace spreadsheets.' },
+      { q: 'How long does a custom app take?', a: 'A focused first version usually takes eight to sixteen weeks, depending on features and integrations. We scope a launch version first, then add to it in planned releases.' },
+      { q: 'Can it connect to the tools we already use?', a: 'Usually, yes. We regularly connect apps to CRMs, payment processors, email platforms, calendars and sign-in providers such as LinkedIn and Google.' },
+    ],
+    tool: { href: '/marketing-roi-calculator', label: 'Run your ROI' },
+    work: ['bednet', 'texas-pro-fleet'],
+  },
   {
     slug: 'lead-generation',
     name: 'Lead Generation & SEO',

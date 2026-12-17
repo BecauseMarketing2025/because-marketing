@@ -16,7 +16,8 @@ const { s } = Astro.props as { s: ServicePage };
 const path = `/services/${s.slug}`;
 const crumbs = [{ name: 'Services', href: '/services' }, { name: s.name, href: path }];
 const related = SERVICES.filter((x) => x.slug !== s.slug).slice(0, 3);
-const work = WORK.slice(0, 3);
+const picked = (s.work ?? []).map((slug) => WORK.find((w) => w.slug === slug)).filter((w) => !!w);
+const work = [...picked, ...WORK.filter((w) => !picked.includes(w))].slice(0, 3);
 const ld = [
   {
     '@context': 'https://schema.org', '@type': 'Service', name: s.name, serviceType: s.name, description: s.description,
