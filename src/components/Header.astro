@@ -241,7 +241,10 @@ const path = Astro.url.pathname;
   .mega__panel.is-active { display: grid; }
   @keyframes megaIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
   .mega__label { font: 700 11px/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
-  .mega__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  /* Build, Grow and Sell share one row grid (subgrid), so the items in each row line up at the top. */
+  .mega__cols { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: auto; column-gap: 20px; }
+  .mega__col { display: grid; grid-row: span 4; grid-template-rows: subgrid; align-content: start; }
+  .mega__col ul { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-items: start; list-style: none; margin: 0; padding: 0; }
   .mega ul { list-style: none; margin: 0; padding: 0; }
   .mega__svc { display: flex; gap: 14px; padding: 12px; margin: 0 -12px; border-radius: 14px; text-decoration: none; transition: background .2s; }
   .mega__svc:hover, .mega__svc:focus-visible { background: rgba(255,255,255,.05); }
