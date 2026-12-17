@@ -112,12 +112,12 @@ const process = [
   <StoryScroll />
 
   <!-- ================= WORK (pinned horizontal rail on desktop) ================= -->
-  <section class="work" data-hscroll aria-labelledby="work-title">
+  <section class="work work--handoff" data-hscroll aria-labelledby="work-title">
     <div class="work__sticky">
       <div class="wrap work__head">
         <div>
           <p class="kicker">Case studies</p>
-          <h2 class="h2" id="work-title">Work that’s <span class="fire-text">on fire.</span></h2>
+          <h2 class="h2" id="work-title">Brands <span class="fire-text">Blowing Up!</span></h2>
         </div>
         <div class="work__ctrl">
           <a class="link-arrow" href={u('/portfolio')}>All case studies <Icon name="arrow" /></a>
@@ -130,7 +130,7 @@ const process = [
       <div class="work__rail" data-hscroll-rail>
         <ul class="work__track" data-hscroll-track>
           {WORK.filter((w) => w.categories.some((c) => c !== 'SEO')).map((w, i) => (
-            <li class="wc">
+            <li class="wc" style={`--i:${i}`}>
               <a href={u(`/portfolio/${w.slug}`)} class="wc__link">
                 <div class="wc__media">
                   <CaseMedia w={w} widths={[480, 760, 1100]} sizes="(max-width: 960px) 82vw, 560px" />
@@ -146,7 +146,7 @@ const process = [
               </a>
             </li>
           ))}
-          <li class="wc wc--end">
+          <li class="wc wc--end" style="--i:9">
             <a href={u('/websites')} class="wc__more">
               <span class="h2">200+</span>
               <span>more sites we’ve built</span>
@@ -460,6 +460,15 @@ const process = [
 
   /* Work rail */
   .work { position: relative; }
+  /* Desktop hand-off from the story (app.ts flight()): the rail's stage slides up hidden under the still-pinned
+     story, then the story text crossfades into this heading, the Lakeside frame shrinks into the first card and
+     the other sites slide in from the right to meet it. --h is the hand-off progress, --he the eased version. */
+  @media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
+    .work--handoff { margin-top: -200vh; }
+    .work.fly-pre .work__sticky { visibility: hidden; }
+    .work.fly-wait .work__head, .work.fly-wait .work__progress, .work.fly-wait .wc:first-child .wc__meta { opacity: clamp(0, calc(var(--h, 1) * 2.2 - 1.1), 1); transform: translateY(calc((1 - var(--he, 1)) * 28px)); }
+    .work.fly-wait .wc:not(:first-child) { opacity: clamp(0, calc(var(--he, 1) * 1.6), 1); transform: translateX(calc((1 - var(--he, 1)) * (55vw + var(--i) * 9vw))); }
+  }
   .work__sticky { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: calc(var(--header-h) + 24px) 40px; overflow: hidden; }
   .work__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 36px; }
   .work__head .h2 { margin: 0; }

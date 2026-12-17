@@ -221,10 +221,12 @@ function hscroll() {
   const track = $('[data-hscroll-track]', sec)!;
   const mq = matchMedia('(min-width: 961px) and (prefers-reduced-motion: no-preference)');
   let ticking = false;
+  // With the story hand-off, the first screen of the pinned rail is the hand-off itself; sliding starts after it.
+  const lead = () => (sec.classList.contains('work--handoff') && mq.matches ? innerHeight : 0);
   const size = () => {
     if (!mq.matches) { sec.style.height = ''; track.style.transform = ''; return; }
     const dist = track.scrollWidth - innerWidth + 80;
-    sec.style.height = `${innerHeight + Math.max(0, dist)}px`;
+    sec.style.height = `${innerHeight + lead() + Math.max(0, dist)}px`;
     sec.dataset.dist = String(Math.max(0, dist));
     update();
   };
@@ -233,7 +235,7 @@ function hscroll() {
     if (!mq.matches) return;
     const r = sec.getBoundingClientRect();
     const dist = Number(sec.dataset.dist || 0);
-    const p = Math.min(1, Math.max(0, -r.top / (sec.offsetHeight - innerHeight || 1)));
+    const p = Math.min(1, Math.max(0, (-r.top - lead()) / (dist || 1)));
     track.style.transform = `translate3d(${-p * dist}px,0,0)`;
     sec.style.setProperty('--hp', String(p));
   };
@@ -248,7 +250,7 @@ function hscroll() {
     const step = () => { const c = track.children[0] as HTMLElement; return c ? c.offsetWidth + 28 : innerWidth * 0.8; };
     const state = () => {
       if (mq.matches) {
-        const dist = Number(sec.dataset.dist || 0), top = -sec.getBoundingClientRect().top;
+        const dist = Number(sec.dataset.dist || 0), top = -sec.getBoundingClientRect().top - lead();
         prev.disabled = top <= 2; next.disabled = top >= dist - 2;
       } else {
         prev.disabled = rail.scrollLeft <= 2; next.disabled = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 2;
@@ -258,7 +260,7 @@ function hscroll() {
       const b = (e.target as HTMLElement).closest('button'); if (!b) return;
       const d = Number(b.dataset.dir) * step();
       if (mq.matches) {
-        const start = sec.getBoundingClientRect().top + scrollY, dist = Number(sec.dataset.dist || 0);
+        const start = sec.getBoundingClientRect().top + scrollY + lead(), dist = Number(sec.dataset.dist || 0);
         const target = Math.min(start + dist, Math.max(start, scrollY + d));
         scrollTo({ top: target, behavior: 'smooth' });
       } else rail.scrollBy({ left: d, behavior: 'smooth' });
@@ -275,18 +277,15 @@ function hscroll() {
 }
 
 /* ---------- Story -> case study hand-off (desktop) ----------
-   At the end of "From spark to fire", the Lakeside site in the browser frame shrinks and flies down to
-   become the first card of the "Work that's on fire" rail, which then pins and slides on with the scroll.
-   A fixed "flyer" copy is drawn between the frame's and the card's live positions, so both ends match
-   exactly and it works at any scroll speed or window size. Phones, tablets and reduced motion skip it. */
+   The rail section is pulled up under the story's last two screens (CSS margin-top: -200vh), so for one
+   screen of scroll both are pinned on top of each other. Over that screen the story text crossfades into the
+   "Brands Blowing Up!" heading, a fixed "flyer" copy of the Lakeside browser frame shrinks into the first
+   card's spot, and the other cards slide in from the right to meet it. Then the rail slides on with the
+   scroll. Phones, tablets and reduced motion skip all of it (the CSS only applies on desktop). */
 function flight() {
   const story = $('[data-story]');
   const work = $('[data-hscroll]');
-  if (!story || !work) return;
-  // Only when the rail comes straight after the story.
-  let el = story.nextElementSibling;
-  while (el && el.tagName === 'SCRIPT') el = el.nextElementSibling;
-  if (el !== work) return;
+  if (!story || !work || !work.classList.contains('work--handoff')) return;
   const frame = $('.sf', story);
   const srcImg = $<HTMLImageElement>('.sf__after img', story);
   const media = $('.wc:first-child .wc__media', work);
@@ -305,25 +304,28 @@ function flight() {
   const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const reset = () => {
     fly.classList.remove('is-on'); on = false;
-    story.classList.remove('is-handoff', 'is-flown'); work.classList.remove('fly-wait');
+    story.classList.remove('is-handoff', 'is-flown'); work.classList.remove('fly-wait', 'fly-pre');
   };
   const update = () => {
     raf = 0;
     if (!mq.matches) return reset();
-    const vh = innerHeight, lead = vh * 0.45;
-    const wr = work.getBoundingClientRect();
-    const t = Math.max(0, Math.min(1, 1 - wr.top / (vh + lead)));
-    story.classList.toggle('is-handoff', wr.top < vh + lead + vh * 0.35);
+    const vh = innerHeight;
+    const top = work.getBoundingClientRect().top;
+    const t = Math.max(0, Math.min(1, -top / vh)), e = ease(t);
+    story.classList.toggle('is-handoff', top < vh * 0.5);
     story.classList.toggle('is-flown', t > 0);
+    work.classList.toggle('fly-pre', top > 0);
     work.classList.toggle('fly-wait', t < 1);
-    const flying = t > 0 && t < 1;
-    if (!flying) { if (on) { fly.classList.remove('is-on'); on = false; } return; }
+    story.style.setProperty('--h', t.toFixed(4));
+    work.style.setProperty('--h', t.toFixed(4));
+    work.style.setProperty('--he', e.toFixed(4));
+    if (!(t > 0 && t < 1)) { if (on) { fly.classList.remove('is-on'); on = false; } return; }
     if (!on) {
       img.src = srcImg.currentSrc || srcImg.src;
       const ti = media.querySelector('img'); if (ti) ti.loading = 'eager';
       fly.classList.add('is-on'); on = true;
     }
-    const a = frame.getBoundingClientRect(), b = media.getBoundingClientRect(), e = ease(t);
+    const a = frame.getBoundingClientRect(), b = media.getBoundingClientRect();
     fly.style.width = `${lerp(a.width, b.width, e)}px`;
     fly.style.height = `${lerp(a.height, b.height, e)}px`;
     fly.style.transform = `translate3d(${lerp(a.left, b.left, e)}px, ${lerp(a.top, b.top, e)}px, 0)`;
