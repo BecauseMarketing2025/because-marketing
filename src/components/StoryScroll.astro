@@ -142,7 +142,7 @@ const stats = STATS.filter((s) => !s.text);
   .story__glow { transition: opacity .5s; } .story.is-flown .story__glow { opacity: 0; }
   /* Desktop hand-off to the case study rail: one extra screen of scroll at the end, held on the finished scene,
      while the text fades out (--h comes from app.ts flight()). */
-  @media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) {
     .story[data-handoff] { height: 460vh; }
     .story.is-flown .story__copy { opacity: clamp(0, calc(1 - var(--h, 0) * 2.2), 1); transform: translateY(calc(var(--h, 0) * -28px)); }
     .story.is-flown .story__stats { opacity: clamp(0, calc(1 - var(--h, 0) * 2.2), 1); }
@@ -187,6 +187,7 @@ const stats = STATS.filter((s) => !s.text);
     .story__stats small { font-size: 12px; }
   }
   @media (max-height: 700px) and (max-width: 900px) { .story__d { display: none; } }
+  @media (max-width: 900px) and (prefers-reduced-motion: no-preference) { .story[data-handoff] { height: 420vh; } }
 
   /* Reduced motion: no pinning, show the finished site and all three steps */
   @media (prefers-reduced-motion: reduce) {
@@ -205,7 +206,7 @@ const stats = STATS.filter((s) => !s.text);
     const ramp = (x: number, a: number, b: number) => clamp((x - a) / (b - a));
     const vid = s.querySelector<HTMLVideoElement>('[data-story-video]');
     const canVid = matchMedia('(min-width: 901px) and (pointer: fine)').matches && !(navigator as any).connection?.saveData;
-    const handoffMq = matchMedia('(min-width: 961px)');
+    const handoffMq = matchMedia('(prefers-reduced-motion: no-preference)');
     const counts = Array.from(s.querySelectorAll<HTMLElement>('[data-story-count]'));
     let scene = 0, counted = false, raf = 0, visible = false;
     counts.forEach((c) => (c.textContent = '0'));

@@ -476,14 +476,16 @@ const process = [
   .work { position: relative; }
   /* Desktop hand-off from the story (app.ts flight()): the rail's stage slides up hidden under the still-pinned
      story, then the story text crossfades into this heading, the Lakeside frame shrinks into the first card and
-     the other sites slide in from the right to meet it. --h is the hand-off progress, --he the eased version. */
-  @media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
+     the other sites slide in from the right to meet it. --h is the hand-off progress, --he the eased version.
+     Phones get the same moment; only reduced motion gets the plain swipe rail. */
+  @media (prefers-reduced-motion: no-preference) {
     .work--handoff { margin-top: -200vh; }
     .work.fly-pre .work__sticky { visibility: hidden; }
     .work.fly-wait .work__head, .work.fly-wait .work__progress, .work.fly-wait .wc:first-child .wc__meta { opacity: clamp(0, calc(var(--h, 1) * 2.2 - 1.1), 1); transform: translateY(calc((1 - var(--he, 1)) * 28px)); }
     .work.fly-wait .wc:not(:first-child) { opacity: clamp(0, calc(var(--he, 1) * 1.6), 1); transform: translateX(calc((1 - var(--he, 1)) * (55vw + var(--i) * 9vw))); }
   }
-  .work__sticky { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: calc(var(--header-h) + 24px) 40px; overflow: hidden; }
+  .work__sticky { position: sticky; top: 0; height: 100svh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: calc(var(--header-h) + 24px) 40px; overflow: hidden; }
+  @media (max-width: 960px) { .work__sticky { padding-block: calc(var(--header-h) + 8px) 24px; } .work__head { margin-bottom: 22px !important; } .work__head .h2 { font-size: clamp(32px, 9vw, 56px); } }
   .work__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 36px; }
   .work__head .h2 { margin: 0; }
   /* Cards fade out to black at both edges of the screen as they slide. The left fade grows in once the rail
@@ -504,6 +506,8 @@ const process = [
   .wc { flex: 0 0 min(560px, 82vw); }
   .wc__link { display: block; text-decoration: none; }
   .wc__media { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius-lg); overflow: hidden; background: var(--bg-3); border: 1px solid var(--line); }
+  /* Phones: bigger, squarer cards fill the pinned screen. */
+  @media (max-width: 960px) { .wc { flex-basis: 84vw; } .wc__media { aspect-ratio: 6 / 5; } .wc__meta { padding-top: 14px; } .wc__title { font-size: 22px; } }
   .wc__media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1s var(--ease-out); }
   .wc__link:hover .wc__media :global(img), .wc__link:hover .wc__media :global(.cover) { transform: scale(1.05); }
   .wc__new { position: absolute; top: 16px; left: 16px; backdrop-filter: blur(8px); }
@@ -519,7 +523,7 @@ const process = [
   .wc__more :global(svg) { width: 28px; color: var(--fire-3); margin-top: 12px; }
   .work__progress { margin-top: 32px; height: 2px; background: var(--line); position: relative; }
   .work__progress span { position: absolute; inset: 0; background: var(--fire); transform-origin: left; transform: scaleX(var(--hp, 0)); }
-  @media (max-width: 960px), (prefers-reduced-motion: reduce) {
+  @media (prefers-reduced-motion: reduce) {
     .work__sticky { position: relative; min-height: 0; padding-block: clamp(72px, 10vw, 120px); }
     .work__rail { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
     .work__rail::-webkit-scrollbar { display: none; }
@@ -586,6 +590,29 @@ const process = [
   }
   @media (max-width: 480px) {
     .proc__step { padding-left: 76px; } .proc__node { width: 56px; height: 56px; } .proc__node :global(svg) { width: 24px; height: 24px; }
+  }
+  /* Phones: the section pins too. The fuse runs across four icons at the top and the lit step's details
+     swap in underneath, one step at a time (only once the script is live, so the plain list is the fallback). */
+  @media (max-width: 960px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+    .process[data-proc-pin] { height: 340vh; padding-block: 0; }
+    .process__stage { position: sticky; top: 0; height: 100svh; display: grid; align-content: center; padding-top: var(--header-h); }
+    .process .sec-head { margin-bottom: 0; gap: 12px; }
+    .process .sec-head .lead { font-size: 15px; }
+    .proc.is-live { margin-top: 30px; }
+    .proc.is-live .proc__steps { grid-template-columns: repeat(4, 1fr); gap: 0; }
+    .proc.is-live .proc__step { display: contents; }
+    .proc.is-live .proc__node { position: relative; left: auto; top: auto; grid-row: 1; justify-self: center; width: 56px; height: 56px; }
+    .proc.is-live .proc__node :global(svg) { width: 24px; height: 24px; }
+    .proc.is-live .proc__step:nth-child(1) .proc__node { grid-column: 1; }
+    .proc.is-live .proc__step:nth-child(2) .proc__node { grid-column: 2; }
+    .proc.is-live .proc__step:nth-child(3) .proc__node { grid-column: 3; }
+    .proc.is-live .proc__step:nth-child(4) .proc__node { grid-column: 4; }
+    .proc.is-live .proc__step > :not(.proc__node) { grid-column: 1 / -1; opacity: 0; transform: translateY(14px); visibility: hidden; transition: opacity .45s, transform .55s var(--ease-out), visibility 0s .45s; }
+    .proc.is-live .proc__meta { grid-row: 2; margin: 26px 0 8px; }
+    .proc.is-live .proc__t { grid-row: 3; font-size: 30px; }
+    .proc.is-live .proc__d { grid-row: 4; font-size: 15px; }
+    .proc.is-live .proc__more { grid-row: 5; margin-top: 14px; padding-top: 14px; }
+    .proc.is-live .proc__step.is-current > :not(.proc__node) { opacity: 1; transform: none; visibility: visible; transition: opacity .45s .1s, transform .55s .1s var(--ease-out), visibility 0s; }
   }
 
   /* ROI teaser */

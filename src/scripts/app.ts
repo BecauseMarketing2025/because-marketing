@@ -219,14 +219,19 @@ function hscroll() {
   const sec = $('[data-hscroll]');
   if (!sec) return;
   const track = $('[data-hscroll-track]', sec)!;
-  const mq = matchMedia('(min-width: 961px) and (prefers-reduced-motion: no-preference)');
+  const mq = matchMedia('(prefers-reduced-motion: no-preference)');
   let ticking = false;
   // With the story hand-off, the first screen of the pinned rail is the hand-off itself; sliding starts after it.
-  const lead = () => (sec.classList.contains('work--handoff') && mq.matches ? innerHeight : 0);
-  const size = () => {
+  const lead = () => (sec.classList.contains('work--handoff') && mq.matches ? (lastH || innerHeight) : 0);
+  // Phones resize the viewport as the address bar shows and hides; re-measuring then would make the page jump,
+  // so only a width change or a big height change re-sizes the pinned rail.
+  let lastW = 0, lastH = 0;
+  const size = (e?: Event) => {
+    if (e?.type === 'resize' && innerWidth === lastW && Math.abs(innerHeight - lastH) < 160) return;
+    lastW = innerWidth; lastH = innerHeight;
     if (!mq.matches) { sec.style.height = ''; track.style.transform = ''; return; }
     const dist = track.scrollWidth - innerWidth + 80;
-    sec.style.height = `${innerHeight + lead() + Math.max(0, dist)}px`;
+    sec.style.height = `${lastH + lead() + Math.max(0, dist)}px`;
     sec.dataset.dist = String(Math.max(0, dist));
     update();
   };
@@ -290,7 +295,7 @@ function flight() {
   const srcImg = $<HTMLImageElement>('.sf__after img', story);
   const media = $('.wc:first-child .wc__media', work);
   if (!frame || !srcImg || !media) return;
-  const mq = matchMedia('(min-width: 961px) and (prefers-reduced-motion: no-preference)');
+  const mq = matchMedia('(prefers-reduced-motion: no-preference)');
   const fly = document.createElement('div');
   fly.className = 'flyer';
   fly.setAttribute('aria-hidden', 'true');
@@ -389,6 +394,9 @@ function processLine() {
       const c = vertical ? b.top + b.height / 2 - r.top : b.left + b.width / 2 - r.left;
       steps[i].classList.toggle('is-lit', c <= end + 2);
     });
+    // The step the flame last reached (phones show only this one's details).
+    const cur = Math.max(0, steps.reduce((k, st, i) => (st.classList.contains('is-lit') ? i : k), 0));
+    steps.forEach((st, i) => st.classList.toggle('is-current', i === cur));
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(update); };
   proc.classList.add('is-live');
