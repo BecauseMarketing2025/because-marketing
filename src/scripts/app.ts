@@ -274,6 +274,72 @@ function hscroll() {
   size();
 }
 
+/* ---------- Story -> case study hand-off (desktop) ----------
+   At the end of "From spark to fire", the Lakeside site in the browser frame shrinks and flies down to
+   become the first card of the "Work that's on fire" rail, which then pins and slides on with the scroll.
+   A fixed "flyer" copy is drawn between the frame's and the card's live positions, so both ends match
+   exactly and it works at any scroll speed or window size. Phones, tablets and reduced motion skip it. */
+function flight() {
+  const story = $('[data-story]');
+  const work = $('[data-hscroll]');
+  if (!story || !work) return;
+  // Only when the rail comes straight after the story.
+  let el = story.nextElementSibling;
+  while (el && el.tagName === 'SCRIPT') el = el.nextElementSibling;
+  if (el !== work) return;
+  const frame = $('.sf', story);
+  const srcImg = $<HTMLImageElement>('.sf__after img', story);
+  const media = $('.wc:first-child .wc__media', work);
+  if (!frame || !srcImg || !media) return;
+  const mq = matchMedia('(min-width: 961px) and (prefers-reduced-motion: no-preference)');
+  const fly = document.createElement('div');
+  fly.className = 'flyer';
+  fly.setAttribute('aria-hidden', 'true');
+  fly.innerHTML = '<div class="flyer__chrome"><i></i><i></i><i></i><span>lakesidefloorstogo.com</span></div><div class="flyer__view"><img alt="" decoding="async"></div>';
+  document.body.append(fly);
+  const chrome = fly.firstElementChild as HTMLElement;
+  const img = fly.querySelector('img')!;
+  const CH = 34;
+  let raf = 0, on = false;
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+  const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const reset = () => {
+    fly.classList.remove('is-on'); on = false;
+    story.classList.remove('is-handoff', 'is-flown'); work.classList.remove('fly-wait');
+  };
+  const update = () => {
+    raf = 0;
+    if (!mq.matches) return reset();
+    const vh = innerHeight, lead = vh * 0.45;
+    const wr = work.getBoundingClientRect();
+    const t = Math.max(0, Math.min(1, 1 - wr.top / (vh + lead)));
+    story.classList.toggle('is-handoff', wr.top < vh + lead + vh * 0.35);
+    story.classList.toggle('is-flown', t > 0);
+    work.classList.toggle('fly-wait', t < 1);
+    const flying = t > 0 && t < 1;
+    if (!flying) { if (on) { fly.classList.remove('is-on'); on = false; } return; }
+    if (!on) {
+      img.src = srcImg.currentSrc || srcImg.src;
+      const ti = media.querySelector('img'); if (ti) ti.loading = 'eager';
+      fly.classList.add('is-on'); on = true;
+    }
+    const a = frame.getBoundingClientRect(), b = media.getBoundingClientRect(), e = ease(t);
+    fly.style.width = `${lerp(a.width, b.width, e)}px`;
+    fly.style.height = `${lerp(a.height, b.height, e)}px`;
+    fly.style.transform = `translate3d(${lerp(a.left, b.left, e)}px, ${lerp(a.top, b.top, e)}px, 0)`;
+    fly.style.borderRadius = `${lerp(14, 28, e)}px`;
+    fly.style.boxShadow = `0 40px 80px -40px rgba(0,0,0,.8), 0 0 ${90 * (1 - e)}px ${6 * (1 - e)}px rgba(255,90,20,${0.45 * (1 - e)})`;
+    const ch = CH * (1 - Math.min(1, e * 1.4));
+    chrome.style.height = `${ch}px`;
+    chrome.style.opacity = String(ch / CH);
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(update); };
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', kick);
+  mq.addEventListener('change', kick);
+  update();
+}
+
 /* ---------- Ember particles (hero canvas) ----------
    Cheap by design: one pre-rendered glow sprite (no per-frame shadowBlur), ~30fps,
    fewer particles on small or low-power devices, paused when off-screen or hidden. */
@@ -584,6 +650,7 @@ glow();
 taglineHover();
 scrollWords();
 hscroll();
+flight();
 ranges();
 liteYT();
 magnetic();

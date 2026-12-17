@@ -86,7 +86,7 @@ const stats = STATS.filter((s) => !s.text);
 </section>
 
 <style>
-  .story { --p: 0; --r: 0; --k: 0; --f: 0; position: relative; height: 360vh; border-top: 1px solid var(--line); }
+  .story { --p: 0; --r: 0; --k: 0; --f: 0; position: relative; height: 400vh; border-top: 1px solid var(--line); }
   .story__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; padding-top: var(--header-h); }
   .story__grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-areas: 'copy vis' 'stats vis'; column-gap: clamp(32px, 5vw, 80px); row-gap: 28px; align-items: center; }
   .story__copy { grid-area: copy; align-self: end; }
@@ -136,6 +136,10 @@ const stats = STATS.filter((s) => !s.text);
   .story:not([data-burning]) .sf__view :global(.sf__embers) { display: none; }
   .sf__after :global(img), .sf__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .sf__vid { opacity: 0; transition: opacity .6s; } .sf__vid.is-on { opacity: 1; }
+  /* Just before the site flies down into the case study rail (app.ts flight()), the scroll-through fades back to the top of the page. */
+  .story.is-handoff .sf__vid { opacity: 0; }
+  .story.is-flown .sf { visibility: hidden; }
+  .story__glow { transition: opacity .5s; } .story.is-flown .story__glow { opacity: 0; }
   .sf__tag { position: absolute; z-index: 5; left: 16px; bottom: -14px; font: 700 11px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; padding: 8px 12px; border-radius: 99px; transition: opacity .4s; }
   .sf__tag--before { background: #3a3734; color: #bdb8b1; }
   .sf__tag--after { background: var(--fire); color: #140700; opacity: 0; }

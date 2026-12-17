@@ -111,32 +111,6 @@ const process = [
   <!-- ================= STORY: spark to fire ================= -->
   <StoryScroll />
 
-  <!-- ================= SERVICES ================= -->
-  <section class="section services" aria-labelledby="svc-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="kicker" data-reveal>What we do</p>
-          <h2 class="h2" id="svc-title" data-reveal style="--d:1">Expert marketing<br /> for <span class="fire-text">any size.</span></h2>
-        </div>
-        <p class="lead" data-reveal style="--d:2">Build it, grow it, sell it. One team for the whole journey, so nothing gets lost between the logo designer, the web developer and the ad guy.</p>
-      </div>
-      <ol class="svc-list" data-svc-list>
-        {SERVICES.map((s, i) => (
-          <li data-reveal style={`--d:${i % 3}`}>
-            <a class="svc" href={u(s.href)}>
-              <span class="svc__n">{String(i + 1).padStart(2, '0')}</span>
-              {svcImg(s.slug) ? <span class="svc__pv" aria-hidden="true"><Image src={svcImg(s.slug)!} alt="" widths={[240, 440]} sizes="220px" loading="lazy" decoding="async" /></span> : <span></span>}
-              <span class="svc__name">{s.name}</span>
-              <span class="svc__blurb">{s.blurb}</span>
-              <span class="svc__go"><Icon name="arrow-up-right" /></span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
   <!-- ================= WORK (pinned horizontal rail on desktop) ================= -->
   <section class="work" data-hscroll aria-labelledby="work-title">
     <div class="work__sticky">
@@ -182,6 +156,32 @@ const process = [
         </ul>
       </div>
       <div class="work__progress wrap" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section class="section services" aria-labelledby="svc-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker" data-reveal>What we do</p>
+          <h2 class="h2" id="svc-title" data-reveal style="--d:1">Expert marketing<br /> for <span class="fire-text">any size.</span></h2>
+        </div>
+        <p class="lead" data-reveal style="--d:2">Build it, grow it, sell it. One team for the whole journey, so nothing gets lost between the logo designer, the web developer and the ad guy.</p>
+      </div>
+      <ol class="svc-list" data-svc-list>
+        {SERVICES.map((s, i) => (
+          <li data-reveal style={`--d:${i % 3}`}>
+            <a class="svc" href={u(s.href)}>
+              <span class="svc__n">{String(i + 1).padStart(2, '0')}</span>
+              {svcImg(s.slug) ? <span class="svc__pv" aria-hidden="true"><Image src={svcImg(s.slug)!} alt="" widths={[240, 440]} sizes="220px" loading="lazy" decoding="async" /></span> : <span></span>}
+              <span class="svc__name">{s.name}</span>
+              <span class="svc__blurb">{s.blurb}</span>
+              <span class="svc__go"><Icon name="arrow-up-right" /></span>
+            </a>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
