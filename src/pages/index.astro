@@ -124,7 +124,6 @@ const process = [
       <p class="statement__text statement__text--body" data-words>Great businesses go unnoticed. Extraordinary products get outsold by ordinary ones. We exist to uncover what makes you different and give people a reason to care.</p>
       <p class="statement__text statement__text--punch" data-words>You built something worth believing in.<br />We help it catch fire.</p>
     </div>
-    <div class="statement__torch" aria-hidden="true"></div>
     <div class="statement__fade">
       <a class="statement__skip" href="#story" data-skip-story>Skip ahead <span aria-hidden="true">↓</span></a>
     </div>
@@ -484,7 +483,7 @@ const process = [
   .statement .wrap { display: grid; justify-items: center; text-align: center; }
   /* Words fade in from the bottom of the screen too, matching the fade under the strip at the top.
      The fade sticks to the bottom of the viewport while the section scrolls past and takes no space. */
-  .statement { position: relative; overflow: clip; } /* clip keeps the torch glow from spilling past the fade */
+  .statement { position: relative; overflow: clip; } /* nothing inside may glow past the section edges */
   .statement__fade { position: sticky; bottom: 0; z-index: 2; display: block; width: 100%; height: clamp(140px, 24vh, 260px); margin-bottom: calc(-1 * clamp(140px, 24vh, 260px)); pointer-events: none;
     background: linear-gradient(0deg, var(--bg) 0%, var(--bg) 14%, rgba(11, 10, 12, .8) 48%, rgba(11, 10, 12, 0) 100%); }
   /* Skip button rides along at the bottom of the screen while the statement scrolls. */
@@ -507,10 +506,7 @@ const process = [
     transform: translateY(calc(var(--h) * -0.06em)); transition: color .45s, text-shadow .3s, transform .3s var(--ease-out); }
   .statement__text :global(.sw.on) { --base: var(--ink); }
   .statement__text :global(.sw.hot) { --base: var(--fire-3); text-shadow: 0 0 28px rgba(255, 106, 19, .5); }
-  /* Hover: a torch follows the cursor and the words near it catch fire (app.ts statementTorch()). */
-  .statement__torch { position: absolute; left: 0; top: 0; z-index: 0; width: 640px; height: 640px; margin: -320px 0 0 -320px; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .5s;
-    background: radial-gradient(closest-side, rgba(255, 106, 19, .22), rgba(255, 59, 31, .08) 55%, transparent); transform: translate(var(--mx, 50vw), var(--my, 50%)); }
-  .statement.is-torch .statement__torch { opacity: 1; }
+  /* Hover: the words near the cursor catch fire (app.ts statementTorch()). No background glow behind the text. */
   .statement .wrap { position: relative; z-index: 1; }
 
   /* Stats */

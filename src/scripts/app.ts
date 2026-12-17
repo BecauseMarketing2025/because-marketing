@@ -834,11 +834,10 @@ function calcTabs() {
 }
 
 /* ---------- "Why we exist" torch ----------
-   On a mouse, a soft fire glow follows the cursor and the words within reach catch fire, hottest under it. */
+   On a mouse, the words within reach of the cursor catch fire, hottest under it. */
 function statementTorch() {
   const sec = $('.statement');
   if (!sec || reduced || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const torch = $('.statement__torch', sec);
   let words: { el: HTMLElement; x: number; y: number; h: number }[] = [];
   let mx = 0, my = 0, raf = 0, inside = false;
   const measure = () => {
@@ -852,14 +851,11 @@ function statementTorch() {
       const h = inside ? Math.max(0, 1 - d / R) ** 1.6 : 0;
       if (Math.abs(h - w.h) > 0.01) { w.h = h; w.el.style.setProperty('--h', h.toFixed(3)); }
     }
-    const r = sec.getBoundingClientRect();
-    torch?.style.setProperty('--mx', `${mx - r.left}px`);
-    torch?.style.setProperty('--my', `${my - r.top}px`);
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
-  sec.addEventListener('pointerenter', () => { measure(); inside = true; sec.classList.add('is-torch'); });
+  sec.addEventListener('pointerenter', () => { measure(); inside = true; });
   sec.addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; kick(); });
-  sec.addEventListener('pointerleave', () => { inside = false; sec.classList.remove('is-torch'); kick(); });
+  sec.addEventListener('pointerleave', () => { inside = false; kick(); });
   addEventListener('scroll', () => { if (inside) kick(); }, { passive: true });
   addEventListener('resize', () => { if (inside) measure(); }, { passive: true });
 }
