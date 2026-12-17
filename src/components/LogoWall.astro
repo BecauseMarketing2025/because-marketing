@@ -38,9 +38,28 @@ const first = logos.slice(0, 10);
   .lw__slot { position: relative; display: grid; place-items: center; height: clamp(120px, 12vw, 170px); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   /* Swaps are a plain cross-fade: opacity only, both logos stacked in the same cell.
      :global because swapped-in logos are created by script and don't carry Astro's scoping attribute. */
-  .lw__slot :global(img) { grid-area: 1 / 1; max-width: 78%; object-fit: contain; opacity: .82; transition: opacity 1.2s ease-in-out; }
+  .lw__slot :global(img) { grid-area: 1 / 1; position: relative; z-index: 1; max-width: 78%; object-fit: contain; opacity: .82;
+    transition: opacity 1.2s ease-in-out, transform .5s cubic-bezier(.2,.8,.2,1), filter .5s ease; }
   .lw__slot :global(img).is-out, .lw__slot :global(img).is-in { opacity: 0; }
-  .lw__slot:hover img { opacity: 1; }
+  /* Hover: the tile warms from below with an ember glow, a fire line burns out from the centre of
+     the bottom edge, and the logo lifts with a warm halo. Fine pointers only, so taps don't stick. */
+  .lw__slot { overflow: hidden; isolation: isolate; }
+  .lw__slot::before { content: ''; position: absolute; inset: 0; z-index: 0; opacity: 0;
+    background: radial-gradient(120% 90% at 50% 115%, rgba(255,106,19,.30), rgba(255,59,31,.10) 45%, transparent 70%);
+    transition: opacity .5s ease; }
+  .lw__slot::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; z-index: 2;
+    background: linear-gradient(100deg, #FF3B1F, #FF6A13, #FFAE2B, #FFE08A); box-shadow: 0 0 12px rgba(255,106,19,.8);
+    transform: scaleX(0); transition: transform .55s cubic-bezier(.2,.8,.2,1); }
+  @media (hover: hover) and (pointer: fine) {
+    .lw__slot:hover::before { opacity: 1; }
+    .lw__slot:hover::after { transform: scaleX(1); }
+    .lw__slot:hover :global(img):not(.is-out):not(.is-in) { opacity: 1; transform: translateY(-6px) scale(1.06);
+      filter: drop-shadow(0 6px 14px rgba(255,106,19,.55)) drop-shadow(0 0 2px rgba(255,174,43,.6)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lw__slot :global(img), .lw__slot::after { transition: opacity .3s ease; }
+    .lw__slot:hover :global(img) { transform: none; }
+  }
   @media (max-width: 700px) {
     .lw__grid { grid-template-columns: repeat(3, 1fr); }
     .lw__slot:nth-child(n + 7) { display: none; }
