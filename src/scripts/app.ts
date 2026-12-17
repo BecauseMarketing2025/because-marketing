@@ -521,9 +521,9 @@ function navTab() {
   };
   const draw = () => {
     const H = svg.clientHeight;
-    const R = 16 + Math.min(Math.abs(v) * 0.6, 12);        // flare radius grows with speed
+    const R = 16 + Math.min(Math.abs(v) * 0.3, 6);        // flare radius grows with speed
     const rr = 18;                                          // top corner radius
-    const lean = Math.max(-7, Math.min(7, v * 0.5));      // the top trails behind the base
+    const lean = Math.max(-3.5, Math.min(3.5, v * 0.25));      // the top trails behind the base
     const L = x, Rt = x + w, tl = L - lean, tr = Rt - lean;
     const d = [
       'M', L - R, H,
@@ -544,10 +544,10 @@ function navTab() {
   const tick = () => {
     if (reduced) { x = tx; w = tw; v = 0; wob = 0; }
     else {
-      v = (v + (tx - x) * 0.14) * 0.74; x += v;
-      vw = (vw + (tw - w) * 0.16) * 0.72; w += vw;
+      v = (v + (tx - x) * 0.14) * 0.62; x += v;
+      vw = (vw + (tw - w) * 0.16) * 0.62; w += vw;
       // The top edge swells while moving and jiggles back when it stops.
-      wobV = (wobV + (Math.min(Math.abs(v) * 0.35, 5) - wob) * 0.2) * 0.8; wob += wobV;
+      wobV = (wobV + (Math.min(Math.abs(v) * 0.175, 2.5) - wob) * 0.2) * 0.65; wob += wobV;
     }
     draw();
     const moving = Math.abs(v) > 0.03 || Math.abs(tx - x) > 0.2 || Math.abs(vw) > 0.03 || Math.abs(wob) > 0.05;
