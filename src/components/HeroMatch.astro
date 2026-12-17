@@ -90,19 +90,20 @@ const PHOENIX_VIDEO = true;
   }
   /* ---- Fire-phoenix trial ---- The clip's match tip (44.4% across, 73% down) sits on the real flame's spot,
      and it is sized from the logo (--bh) so its phoenix covers where the logo is. */
-  .phx { position: absolute; left: var(--fx); top: var(--fy); height: calc(var(--bh, 420px) * 1.95); aspect-ratio: 600 / 814; z-index: -1; transform: translate(-44.4%, -73%);
-    pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity .7s var(--ease-out);
+  .phx { position: absolute; left: var(--pl); top: var(--pt); height: var(--ph); aspect-ratio: 600 / 814; z-index: -1;
+    pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity .35s ease;
     -webkit-mask: radial-gradient(62% 60% at 50% 46%, #000 62%, transparent 100%); mask: radial-gradient(62% 60% at 50% 46%, #000 62%, transparent 100%); }
   :global(.hero--match.phx-on) .phx { opacity: 1; }
-  :global(.hero--match .hero__phoenix), :global(.hero--match) .match { transition: opacity .7s var(--ease-out); }
+  /* While the fire clip is on, the logo is moved and scaled onto the fire phoenix so the hover swap is in place. */
+  :global(.hero--match.phx-on .hero__phoenix) { translate: var(--lgx, 0) var(--lgy, 0); scale: var(--lgs, 1); }
+  :global(.hero--match .hero__phoenix), :global(.hero--match) .match { transition: opacity .35s ease; }
   :global(.hero--match.phx-on .hero__phoenix), :global(.hero--match.phx-on) .match { opacity: 0 !important; }
   /* Hover / tap: the official logo and the real match come back. */
   :global(.hero--match.phx-on.phx-peek) .phx { opacity: 0; }
   :global(.hero--match.phx-on.phx-peek .hero__phoenix), :global(.hero--match.phx-on.phx-peek) .match { opacity: 1 !important; }
   @media (max-width: 1000px) {
     /* Phones: the fire phoenix sits on the logo itself (its body at 50% / 36% of the frame). */
-    .phx { left: var(--bx); top: var(--by); height: calc(var(--bh, 300px) * 1.8); transform: translate(-50%, -38%);
-      -webkit-mask: radial-gradient(58% 50% at 50% 40%, #000 60%, transparent 100%); mask: radial-gradient(58% 50% at 50% 40%, #000 60%, transparent 100%); }
+    .phx { -webkit-mask: radial-gradient(58% 50% at 50% 40%, #000 60%, transparent 100%); mask: radial-gradient(58% 50% at 50% 40%, #000 60%, transparent 100%); }
   }
 </style>
 
@@ -124,10 +125,50 @@ const PHOENIX_VIDEO = true;
       while (n && n !== hero) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent as HTMLElement | null; }
       return { x, y };
     };
+    // Fire-phoenix trial: the clip, the real match and the logo are fitted to each other so hovering is a
+    // straight swap in place. Measured in the clips: the fire clip's match head sits 43.7% across / 67.3% down,
+    // its wings start 9.2% down; the real clip's match head is 0.8% of its width
+    // right of and 9.5% of its width below the flame point (--fx/--fy). A clip height of 2.03x the real clip's
+    // width makes the two hands and matches the same size.
+    const phxEl = hero.querySelector<HTMLElement>('[data-phx]');
+    const fitPhoenix = () => {
+      if (!phxEl || !bird) return;
+      const cs = getComputedStyle(hero), W = hero.offsetWidth, H = hero.offsetHeight;
+      const px = (name: string, size: number) => { const t = cs.getPropertyValue(name).trim(); return t.endsWith('%') ? (parseFloat(t) / 100) * size : parseFloat(t); };
+      let Hp: number, hx: number, hy: number;
+      if (desktop.matches) {
+        // Desktop: the real match is the anchor; the fire clip is fitted around it.
+        const Wc = box.offsetWidth;
+        Hp = Wc * 2.03;
+        hx = px('--fx', W) + Wc * .008; hy = px('--fy', H) + Wc * .095;
+      } else {
+        // Phones: the fire phoenix sits on the logo; the real match is then moved into the clip's hand.
+        Hp = bird.offsetHeight * 1.8;
+        const Wp0 = Hp * 600 / 814, o = offset(bird);
+        const top = o.y + bird.offsetHeight / 2 - Hp * .38;
+        hx = o.x + bird.offsetWidth / 2 - Wp0 * .5 + Wp0 * .437; hy = top + Hp * .673;
+        const Wc = Hp / 2.03;
+        hero.style.setProperty('--vw', `${Wc.toFixed(1)}px`);
+        hero.style.setProperty('--fx', `${(hx - Wc * .008).toFixed(1)}px`);
+        hero.style.setProperty('--fy', `${(hy - Wc * .095).toFixed(1)}px`);
+      }
+      const Wp = Hp * 600 / 814, left = hx - Wp * .437, top = hy - Hp * .673;
+      hero.style.setProperty('--pl', `${left.toFixed(1)}px`);
+      hero.style.setProperty('--pt', `${top.toFixed(1)}px`);
+      hero.style.setProperty('--ph', `${Hp.toFixed(1)}px`);
+      // Logo: fills the fire phoenix's space, from its wingtips (9.2% down) to just above the match flame
+      // (59% down), centred on it (applied only while the fire clip is on).
+      const o = offset(bird), bw = bird.offsetWidth, bh = bird.offsetHeight;
+      const th = Hp * (.59 - .092), sc = th / bh;
+      const tcx = left + Wp * .5, tcy = top + Hp * .092 + th / 2;
+      hero.style.setProperty('--lgx', `${(tcx - (o.x + bw / 2)).toFixed(1)}px`);
+      hero.style.setProperty('--lgy', `${(tcy - (o.y + bh / 2)).toFixed(1)}px`);
+      hero.style.setProperty('--lgs', sc.toFixed(4));
+    };
     const aim = () => {
       // On desktop the flame is locked to the phoenix: centred under it, a little below its base, at any
       // screen size. (Phones keep the CSS position beside the logo.)
-      hero.style.removeProperty('--fx'); hero.style.removeProperty('--fy');
+      for (const n of ['--fx', '--fy', '--vw']) hero.style.removeProperty(n);
       if (bird) {
         const o = offset(bird);
         hero.style.setProperty('--bh', `${bird.offsetHeight}px`);
@@ -140,6 +181,7 @@ const PHOENIX_VIDEO = true;
         hero.style.setProperty('--fx', `${(o.x + bird.offsetWidth / 2).toFixed(1)}px`);
         hero.style.setProperty('--fy', `${fy.toFixed(1)}px`);
       }
+      fitPhoenix();
       // Each lit element's direction away from the flame, for its shadow.
       const r = hero.getBoundingClientRect(), cs = getComputedStyle(hero);
       const v = (name: string, size: number) => { const t = cs.getPropertyValue(name).trim(); return t.endsWith('%') ? (parseFloat(t) / 100) * size : parseFloat(t); };
