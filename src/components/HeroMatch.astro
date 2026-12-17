@@ -25,7 +25,7 @@ const PHOENIX_VIDEO = true;
     data-webm={src('match-close.webm')} data-mp4={src('match-close.mp4')}></video>
 </div>
 {PHOENIX_VIDEO && (
-  <video class="phx" aria-hidden="true" muted playsinline preload="none" tabindex="-1" data-phx
+  <video class="phx" aria-hidden="true" muted playsinline preload="none" tabindex="-1" data-phx poster={src('phoenix-rise-poster.webp')}
     data-webm={src('phoenix-rise.webm')} data-mp4={src('phoenix-rise.mp4')}></video>
 )}
 <div class="match-floor" aria-hidden="true"></div>
@@ -62,7 +62,7 @@ const PHOENIX_VIDEO = true;
     opacity: calc(1 - var(--sy, 0) * 1.4); }
   .match-warm { z-index: 3; width: 140vmax; height: 140vmax; margin: -70vmax 0 0 -70vmax; mix-blend-mode: soft-light;
     background: radial-gradient(circle, rgba(255, 174, 43, .9) 0, rgba(255, 106, 19, .55) 6%, rgba(255, 59, 31, .18) 16%, transparent 30%);
-    transform: scale(calc(.93 + var(--k) * .186)); opacity: calc((.5 + var(--k) * .5) * var(--ign) * (1 - var(--sy, 0) * 1.4)); }
+    transform: scale(calc(.93 + var(--k) * .186)); opacity: calc((.5 + var(--k) * .5) * var(--lit, var(--ign)) * (1 - var(--sy, 0) * 1.4)); }
 
   /* Before the match catches, all but the flame is black; this veil fades as it does (opacity only). */
   .match-veil { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(circle at var(--fx) var(--fy), rgba(5, 4, 5, .15) 0, #050405 16vmax); opacity: calc(1 - var(--ign)); will-change: opacity; }
@@ -71,7 +71,7 @@ const PHOENIX_VIDEO = true;
      light, so they sit above the darkness and screen-blend over everything (their black adds nothing), with the
      glow centred on the phoenix (--ex/--ey/--ew set in aim()). They fade out over the headline so it stays clean. */
   .ember-bg { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; mix-blend-mode: screen;
-    opacity: calc(var(--ign) * (1 - var(--sy, 0) * 1.2));
+    opacity: calc(var(--lit, var(--ign)) * (1 - var(--sy, 0) * 1.2));
     -webkit-mask: linear-gradient(90deg, rgba(0,0,0,.3) 0 30%, #000 58%); mask: linear-gradient(90deg, rgba(0,0,0,.3) 0 30%, #000 58%); }
   .ember-bg__vid { position: absolute; left: var(--ex, 0); top: var(--ey, 0); width: var(--ew, 100%); aspect-ratio: 16 / 9; height: auto; max-width: none; }
   @media (max-width: 1000px) {
@@ -109,6 +109,10 @@ const PHOENIX_VIDEO = true;
     pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity .35s ease;
     -webkit-mask: radial-gradient(62% 60% at 50% 46%, #000 62%, transparent 100%); mask: radial-gradient(62% 60% at 50% 46%, #000 62%, transparent 100%); }
   :global(.hero--match.phx-on) .phx { opacity: 1; }
+  /* From the first paint the clip's own opening frame (the unlit match, as its poster) is what shows, so nothing
+     else flashes before it plays. The real match and the logo only appear if the clip can't play (phx-off). */
+  :global(.hero--match:not(.phx-off)) .phx { opacity: 1; }
+  :global(.hero--match:where(:has([data-phx]):not(.phx-off)) .hero__phoenix), :global(.hero--match:where(:has([data-phx]):not(.phx-off))) .match { opacity: 0 !important; }
   /* While the fire clip is on, the logo is moved and scaled into the fire phoenix's space above the flame. */
   :global(.hero--match.phx-on .hero__phoenix) { translate: var(--lgx, 0) var(--lgy, 0); scale: var(--lgs, 1); transition: opacity .35s ease; }
   :global(.hero--match.phx-on .hero__phoenix), :global(.hero--match.phx-on) .match { opacity: 0 !important; }
@@ -236,6 +240,8 @@ const PHOENIX_VIDEO = true;
     addEventListener('load', aim, { once: true });
     document.fonts?.ready.then(aim);
 
+    // Reduced motion: no clip, so the still real match and the logo show.
+    if (reduced) hero.classList.add('phx-off');
     if (!reduced) {
       // Play the clip once the page has loaded so it never competes with first paint.
       const saveData = (navigator as any).connection?.saveData;
@@ -262,7 +268,14 @@ const PHOENIX_VIDEO = true;
 
       // Fire-phoenix trial: rise once after the logo intro, then loop the second half; hover/tap peeks at the logo.
       const phx = hero.querySelector<HTMLVideoElement>('[data-phx]');
+      // No clip (data saver, error, or nothing after 8s): fall back to the real match and the logo.
+      const phxOff = () => { if (!hero.classList.contains('phx-on')) hero.classList.add('phx-off'); };
+      if (phx && saveData) phxOff();
       if (phx && !saveData) {
+        phx.addEventListener('error', phxOff);
+        const fallback = () => setTimeout(phxOff, 8000);
+        if (root.classList.contains('intro')) new MutationObserver((_, mo) => { if (!root.classList.contains('intro')) { mo.disconnect(); fallback(); } }).observe(root, { attributes: true, attributeFilter: ['class'] });
+        else fallback();
         const LOOP_FROM = 6;
         const load = () => {
           phx.src = (phx.canPlayType('video/webm; codecs="vp9"') ? phx.dataset.webm : phx.dataset.mp4) || '';
@@ -306,7 +319,7 @@ const PHOENIX_VIDEO = true;
       }
 
       // ~30fps light loop: follows the video's frame when it plays, otherwise runs the same curve on a clock.
-      let ign = 0, k = .7, last = 0, onScreen = true;
+      let ign = 0, lit = 0, k = .7, last = 0, onScreen = true;
       const t0 = performance.now();
       new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen) requestAnimationFrame(tick); }).observe(hero);
       function tick(now: number) {
@@ -323,9 +336,14 @@ const PHOENIX_VIDEO = true;
         k += (target - k) * .55;
         // The light comes up once the intro has cleared, like the match was just lit.
         if (!root.classList.contains('intro')) ign = Math.min(1, ign + .035);
+        // With the fire-phoenix clip, its warm light and the embers wait for it to start (or fall back), so no
+        // glow hangs in the air before its match is lit.
+        const clipReady = !hero.querySelector('[data-phx]') || hero.classList.contains('phx-on') || hero.classList.contains('phx-off');
+        if (clipReady) lit = Math.min(ign, lit + .035);
         lx += (tx - lx) * .08; ly += (ty - ly) * .08;
         hero.style.setProperty('--k', k.toFixed(3));
         hero.style.setProperty('--ign', ign.toFixed(3));
+        hero.style.setProperty('--lit', lit.toFixed(3));
         hero.style.setProperty('--lx', `${lx.toFixed(1)}px`);
         hero.style.setProperty('--ly', `${ly.toFixed(1)}px`);
       }
