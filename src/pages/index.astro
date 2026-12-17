@@ -33,13 +33,13 @@ const USPS = [
   { icon: 'dial', t: 'Sized to your budget', d: 'No mystery retainers. A clear plan built around what you invest.', cta: 'Find your budget', href: '/spend-calculator' },
 ];
 const process = [
-  { n: '01', t: 'Consult', d: 'A free 15-minute call. We learn your goals, your budget and what “winning” looks like for you.', when: '15 minutes · free',
+  { n: '01', icon: 'chat', t: 'Consult', d: 'A free 15-minute call. We learn your goals, your budget and what “winning” looks like for you.', when: '15 minutes · free',
     more: ['Where your leads come from today and where they leak', 'Your numbers: average sale, margin, close rate', 'Honest answer on whether we’re the right fit'] },
-  { n: '02', t: 'Strategize', d: 'A plan sized to your budget: what to build, where to show up and how we’ll measure it.', when: 'About 1 week',
+  { n: '02', icon: 'target', t: 'Strategize', d: 'A plan sized to your budget: what to build, where to show up and how we’ll measure it.', when: 'About 1 week',
     more: ['Competitor and keyword research', 'Channel plan and budget split', 'Clear deliverables, timeline and price in writing'] },
-  { n: '03', t: 'Ignite', d: 'We design, write and build. You see drafts early and often. Walk away after the first draft if it’s not right.', when: '2–6 weeks',
+  { n: '03', icon: 'flame', t: 'Ignite', d: 'We design, write and build. You see drafts early and often. Walk away after the first draft if it’s not right.', when: '2–6 weeks',
     more: ['Brand, website, ads and content built in-house', 'Tracking on every call, form and click', 'Happiness Guarantee: walk away after draft one'] },
-  { n: '04', t: 'Scale', d: 'We track every lead back to its source, double down on what works and cut what doesn’t.', when: 'Ongoing, month to month',
+  { n: '04', icon: 'chart', t: 'Scale', d: 'We track every lead back to its source, double down on what works and cut what doesn’t.', when: 'Ongoing, month to month',
     more: ['Monthly report in plain English', 'Budget moves toward what’s producing', 'New tests every month: offers, pages, audiences'] },
 ];
 ---
@@ -207,19 +207,21 @@ const process = [
         </div>
         <p class="lead" data-reveal style="--d:2">No mystery retainers. No six-month “discovery.” A clear path from first call to measurable growth.</p>
       </div>
-      <ol class="steps">
-        {process.map((p, i) => (
-          <li class="step card card--glow" data-reveal style={`--d:${i}`} tabindex="0">
-            <span class="step__n">{p.n}</span>
-            <h3 class="h3">{p.t}</h3>
-            <p class="muted">{p.d}</p>
-            <div class="step__more">
-              <p class="step__when"><Icon name="calendar" /> {p.when}</p>
-              <ul>{p.more.map((m) => <li><Icon name="check" />{m}</li>)}</ul>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <!-- A fire line burns through the steps as you scroll; each step lights up when it arrives (app.ts processLine()). -->
+      <div class="proc" data-proc>
+        <div class="proc__line" aria-hidden="true"><i class="proc__fill"></i><b class="proc__tip"></b></div>
+        <ol class="proc__steps">
+          {process.map((p, i) => (
+            <li class="proc__step" data-reveal style={`--d:${i}`}>
+              <span class="proc__node" aria-hidden="true"><Icon name={p.icon} /></span>
+              <p class="proc__meta"><b>{p.n}</b><span>{p.when}</span></p>
+              <h3 class="proc__t">{p.t}</h3>
+              <p class="proc__d">{p.d}</p>
+              <ul class="proc__more">{p.more.map((m) => <li><Icon name="check" />{m}</li>)}</ul>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -514,29 +516,39 @@ const process = [
     .work__progress { display: none; }
   }
 
-  /* Process */
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: s; }
-  .step { position: relative; display: flex; flex-direction: column; outline: none; }
-  .step:focus-visible { box-shadow: 0 0 0 2px var(--fire-3); }
-  .step__more { display: grid; grid-template-rows: 1fr; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
-  .step__more > * { min-height: 0; }
-  .step__when { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 13px; font-weight: 700; color: var(--fire-3); letter-spacing: .02em; }
-  .step__when :global(svg) { width: 16px; height: 16px; }
-  .step__more ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; font-size: 14px; color: var(--ink-2); }
-  .step__more li { display: grid; grid-template-columns: 16px 1fr; gap: 9px; align-items: start; }
-  .step__more li :global(svg) { width: 16px; height: 16px; color: var(--fire-2); margin-top: 2px; }
-  @media (hover: hover) and (min-width: 961px) {
-    .step__more { grid-template-rows: 0fr; opacity: 0; margin-top: 0; padding-top: 0; border-color: transparent; overflow: hidden; transition: grid-template-rows .5s var(--ease-out), opacity .4s, margin .5s var(--ease-out), padding .5s var(--ease-out), border-color .4s; }
-    .step__more > * { overflow: hidden; }
-    .steps:hover .step:not(:hover) { opacity: .55; }
-    .step { transition: opacity .4s, transform .5s var(--ease-out), border-color .3s; }
-    .step:hover, .step:focus-within { transform: translateY(-6px); }
-    .step:hover .step__more, .step:focus-within .step__more { grid-template-rows: 1fr; opacity: 1; margin-top: 18px; padding-top: 18px; border-color: var(--line); }
-    .steps { align-items: start; }
+  /* Process: a fire timeline */
+  .proc { --pp: 1; position: relative; margin-top: clamp(40px, 5vw, 64px); }
+  .proc__steps { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 2.4vw, 36px); }
+  .proc__line { position: absolute; width: 0; height: 0; background: var(--line-2); border-radius: 2px; }
+  .proc__fill { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #ff3b1f, #ff6a13 40%, #ffae2b 80%, #ffe08a); box-shadow: 0 0 14px rgba(255, 106, 19, .7); transform-origin: 0 50%; transform: scaleX(var(--pp)); }
+  .proc__tip { position: absolute; top: 50%; left: calc(var(--pp) * 100%); width: 12px; height: 12px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 10px 3px #ffae2b, 0 0 26px 8px rgba(255, 90, 20, .7); transform: translate(-50%, -50%); opacity: 0; transition: opacity .3s; }
+  .proc.is-burning .proc__tip { opacity: 1; }
+  .proc--v .proc__fill { background: linear-gradient(180deg, #ff3b1f, #ff6a13 40%, #ffae2b 80%, #ffe08a); transform-origin: 50% 0; transform: scaleY(var(--pp)); }
+  .proc--v .proc__tip { left: 50%; top: calc(var(--pp) * 100%); }
+  .proc__step { position: relative; transition: opacity .5s; }
+  .proc.is-live .proc__step:not(.is-lit) { opacity: .42; }
+  .proc__node { position: relative; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--bg-2); border: 1px solid var(--line-2); color: var(--muted); transition: background .5s, color .5s, box-shadow .6s, border-color .5s; }
+  .proc__node :global(svg) { width: 30px; height: 30px; }
+  .proc__step.is-lit .proc__node, .proc:not(.is-live) .proc__node { background: var(--fire); color: #140700; border-color: transparent; box-shadow: 0 0 0 7px rgba(255, 106, 19, .14), 0 0 44px rgba(255, 90, 20, .55); }
+  .proc.is-live .proc__step.is-lit .proc__node { animation: procPop .7s var(--ease-out); }
+  @keyframes procPop { 0% { transform: scale(.8); } 55% { transform: scale(1.14); } 100% { transform: scale(1); } }
+  .proc__meta { display: flex; align-items: center; gap: 10px; margin: 26px 0 10px; font: 700 12px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--fire-3); }
+  .proc__meta b { color: var(--ink); }
+  .proc__meta span::before { content: '·'; margin-right: 10px; color: var(--muted); }
+  .proc__t { font: 900 clamp(26px, 2.4vw, 34px)/1 var(--display); text-transform: uppercase; margin: 0 0 12px; }
+  .proc__d { color: var(--ink-2); font-size: 16px; line-height: 1.55; margin: 0; }
+  .proc__more { list-style: none; margin: 20px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); display: grid; gap: 10px; font-size: 14px; color: var(--muted); }
+  .proc__more li { display: grid; grid-template-columns: 16px 1fr; gap: 10px; align-items: start; }
+  .proc__more :global(svg) { width: 16px; height: 16px; color: var(--fire-2); margin-top: 2px; }
+  @media (max-width: 960px) {
+    .proc__steps { grid-template-columns: 1fr; gap: 44px; }
+    .proc__step { padding-left: 96px; min-height: 72px; }
+    .proc__node { position: absolute; left: 0; top: 0; }
+    .proc__meta { margin-top: 8px; }
   }
-  .step__n { display: block; font: 900 64px/1 var(--display); font-stretch: 120%; color: transparent; -webkit-text-stroke: 1.5px rgba(255, 106, 19, .7); margin-bottom: 28px; }
-  @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) {
+    .proc__step { padding-left: 76px; } .proc__node { width: 56px; height: 56px; } .proc__node :global(svg) { width: 24px; height: 24px; }
+  }
 
   /* ROI teaser */
   .roi { background: radial-gradient(60% 80% at 100% 50%, rgba(255, 90, 20, .12), transparent 70%); }

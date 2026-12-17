@@ -342,6 +342,56 @@ function flight() {
   update();
 }
 
+/* ---------- "From spark to wildfire": the fire line burns through the steps with the scroll ----------
+   The line is laid between the first and last step icons (across on desktop, down on phones), filled by
+   scroll position, and each step lights up as the flame reaches its icon. Reduced motion: all lit, no line. */
+function processLine() {
+  const proc = $('[data-proc]');
+  if (!proc || reduced) return;
+  const line = $('.proc__line', proc)!;
+  const steps = $$('.proc__step', proc);
+  const nodes = steps.map((s) => $('.proc__node', s)!);
+  if (nodes.length < 2) return;
+  let vertical = false, a0 = 0, len = 1, raf = 0;
+  const layout = () => {
+    const r = proc.getBoundingClientRect();
+    const f = nodes[0].getBoundingClientRect(), l = nodes[nodes.length - 1].getBoundingClientRect();
+    vertical = Math.abs(l.top - f.top) > Math.abs(l.left - f.left);
+    proc.classList.toggle('proc--v', vertical);
+    const fx = f.left + f.width / 2 - r.left, fy = f.top + f.height / 2 - r.top;
+    const lx = l.left + l.width / 2 - r.left, ly = l.top + l.height / 2 - r.top;
+    Object.assign(line.style, vertical
+      ? { left: `${fx - 1}px`, top: `${fy}px`, width: '2px', height: `${ly - fy}px` }
+      : { left: `${fx}px`, top: `${fy - 1}px`, width: `${lx - fx}px`, height: '2px' });
+    a0 = vertical ? fy : fx; len = Math.max(1, vertical ? ly - fy : lx - fx);
+    return r;
+  };
+  // Laid out every frame while in view, so the line stays centred on the icons while the steps reveal.
+  const update = () => {
+    raf = 0;
+    const r = layout(), vh = innerHeight;
+    // Across: burns over ~45% of a screen of scroll once the steps are well in view. Down: the flame follows a point 60% down the screen.
+    const p = vertical ? (vh * 0.6 - (r.top + a0)) / len : (vh * 0.78 - r.top) / (vh * 0.5);
+    const pp = Math.max(0, Math.min(1, p));
+    proc.style.setProperty('--pp', pp.toFixed(4));
+    proc.classList.toggle('is-burning', pp > 0 && pp < 1);
+    const end = a0 + pp * len;
+    nodes.forEach((n, i) => {
+      const b = n.getBoundingClientRect();
+      const c = vertical ? b.top + b.height / 2 - r.top : b.left + b.width / 2 - r.left;
+      steps[i].classList.toggle('is-lit', c <= end + 2);
+    });
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(update); };
+  proc.classList.add('is-live');
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { kick(); addEventListener('scroll', kick, { passive: true }); } else removeEventListener('scroll', kick);
+  }, { rootMargin: '20% 0px' }).observe(proc);
+  addEventListener('resize', kick);
+  steps.forEach((s) => s.addEventListener('transitionend', kick));
+  update();
+}
+
 /* ---------- Ember particles (hero canvas) ----------
    Cheap by design: one pre-rendered glow sprite (no per-frame shadowBlur), ~30fps,
    fewer particles on small or low-power devices, paused when off-screen or hidden. */
@@ -653,6 +703,7 @@ taglineHover();
 scrollWords();
 hscroll();
 flight();
+processLine();
 ranges();
 liteYT();
 magnetic();
