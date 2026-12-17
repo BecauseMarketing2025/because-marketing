@@ -1,0 +1,88 @@
+---
+import { u } from '../../data/url';
+const now = [
+  { id: 'visits', label: 'Monthly website visitors', min: 100, max: 50000, step: 100, value: 2000 },
+  { id: 'conv', label: 'Visitors who become leads', min: 0.2, max: 15, step: 0.1, value: 1.5, unit: '%', hint: 'Calls, forms and bookings ÷ visitors. Most dated sites sit at 1–2%.' },
+  { id: 'close', label: 'Leads who become customers', min: 1, max: 90, step: 1, value: 25, unit: '%' },
+  { id: 'ticket', label: 'Average customer value', min: 50, max: 50000, step: 50, value: 1500 },
+];
+const after = [
+  { id: 'conv2', label: 'Lead rate after a rebuild', min: 0.2, max: 15, step: 0.1, value: 3.5, unit: '%', hint: 'A fast, modern site with clear calls to action commonly reaches 3–6%.' },
+  { id: 'lift', label: 'Traffic lift from better SEO', min: 0, max: 200, step: 5, value: 25, unit: '%' },
+];
+---
+<div class="calc" data-web>
+  <form class="calc__form card" onsubmit="return false">
+    <p class="kicker">Today</p>
+    {now.map((s) => (
+      <div class="field">
+        <label for={`w-${s.id}`}>{s.label} <output data-o={s.id}></output></label>
+        <input class="range" id={`w-${s.id}`} type="range" min={s.min} max={s.max} step={s.step} value={s.value} data-i={s.id} data-unit={s.unit ?? ''} />
+        {s.hint && <p class="calc__hint">{s.hint}</p>}
+      </div>
+    ))}
+    <p class="kicker">After a rebuild</p>
+    {after.map((s) => (
+      <div class="field">
+        <label for={`w-${s.id}`}>{s.label} <output data-o={s.id}></output></label>
+        <input class="range" id={`w-${s.id}`} type="range" min={s.min} max={s.max} step={s.step} value={s.value} data-i={s.id} data-unit={s.unit ?? ''} />
+        {s.hint && <p class="calc__hint">{s.hint}</p>}
+      </div>
+    ))}
+  </form>
+  <div class="calc__res" aria-live="polite">
+    <p class="kicker">Left on the table every year</p>
+    <p class="calc__big" data-o="gap"></p>
+    <p class="calc__sub">in extra revenue a stronger website could bring in.</p>
+    <div class="vs">
+      <div><span>Today</span><b data-o="revNow"></b><i class="vs__bar"><i data-o="barNow"></i></i></div>
+      <div><span>After rebuild</span><b data-o="revNew"></b><i class="vs__bar"><i data-o="barNew"></i></i></div>
+    </div>
+    <ul class="calc__rows">
+      <li><span>Leads a month</span><span data-o="leads"></span></li>
+      <li><span>New customers a month</span><span data-o="cust"></span></li>
+      <li><span>Revenue per visitor</span><span data-o="rpv"></span></li>
+    </ul>
+    <a class="btn btn--fire" href={u('/project-submit-form')}>Get my official quote</a>
+    <p class="calc__note">An estimate for planning, not a promise of results.</p>
+  </div>
+</div>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-web]')!;
+  const inp = (k: string) => root.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+  const g = (k: string) => Number(inp(k).value);
+  const o = (k: string) => root.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+  const $ = (n: number) => '$' + Math.round(n).toLocaleString();
+  const k$ = (n: number) => (n >= 1e6 ? `$${(n / 1e6).toFixed(1)}M` : n >= 1e4 ? `$${Math.round(n / 1000)}k` : $(n));
+  const calc = () => {
+    for (const el of root.querySelectorAll<HTMLInputElement>('[data-i]')) {
+      const unit = el.dataset.unit, v = Number(el.value);
+      o(el.dataset.i!).textContent = unit ? `${v}${unit}` : el.dataset.i === 'visits' ? v.toLocaleString() : $(v);
+    }
+    const visits = g('visits'), conv = g('conv') / 100, close = g('close') / 100, ticket = g('ticket');
+    const visits2 = visits * (1 + g('lift') / 100), conv2 = g('conv2') / 100;
+    const leads = visits * conv, leads2 = visits2 * conv2;
+    const revNow = leads * close * ticket * 12, revNew = leads2 * close * ticket * 12;
+    const gap = Math.max(0, revNew - revNow);
+    o('gap').textContent = k$(gap);
+    o('revNow').textContent = `${k$(revNow)}/yr`; o('revNew').textContent = `${k$(revNew)}/yr`;
+    const max = Math.max(revNow, revNew, 1);
+    o('barNow').style.width = `${(revNow / max) * 100}%`; o('barNew').style.width = `${(revNew / max) * 100}%`;
+    const f = (a: number, b: number) => `${Math.round(a).toLocaleString()} → ${Math.round(b).toLocaleString()}`;
+    o('leads').textContent = f(leads, leads2);
+    o('cust').textContent = f(leads * close, leads2 * close);
+    o('rpv').textContent = `$${(revNow / 12 / visits).toFixed(2)} → $${(revNew / 12 / visits2).toFixed(2)}`;
+    o('gap').classList.remove('calc__pop'); void o('gap').offsetWidth; o('gap').classList.add('calc__pop');
+  };
+  root.addEventListener('input', calc);
+  calc();
+</script>
+<style>
+  .vs { display: grid; gap: 14px; margin: 4px 0 22px; }
+  .vs > div { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 14px; }
+  .vs span { color: var(--muted); }
+  .vs b { font-variant-numeric: tabular-nums; }
+  .vs__bar { grid-column: 1 / -1; display: block; height: 10px; border-radius: 6px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .vs__bar i { display: block; height: 100%; border-radius: 6px; background: rgba(255,255,255,.35); transition: width .6s var(--ease-out); }
+  .vs > div:last-child .vs__bar i { background: var(--fire); }
+</style>

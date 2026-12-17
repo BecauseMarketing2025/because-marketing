@@ -15,6 +15,11 @@ import HeroReel from '../components/HeroReel.astro';
 import HeroMatch from '../components/HeroMatch.astro';
 import StoryScroll from '../components/StoryScroll.astro';
 import PostCard from '../components/PostCard.astro';
+import RoiCalc from '../components/calc/RoiCalc.astro';
+import SpendCalc from '../components/calc/SpendCalc.astro';
+import ChannelCalc from '../components/calc/ChannelCalc.astro';
+import WebsiteCalc from '../components/calc/WebsiteCalc.astro';
+import SocialCalc from '../components/calc/SocialCalc.astro';
 import { SITE, STATS, SERVICES, TOOLS } from '../data/site';
 import { WORK } from '../data/work';
 import { u } from '../data/url';
@@ -31,6 +36,15 @@ const USPS = [
   { icon: 'shield', t: 'Love it or walk', d: 'Not feeling the first draft? Walk away and owe nothing more.', cta: 'See the guarantee', href: '/happiness-guarantee' },
   { icon: 'target', t: 'Every lead tracked', d: 'See which dollar brought in which client, from first click to close.', cta: 'Run your ROI', href: '/marketing-roi-calculator' },
   { icon: 'dial', t: 'Sized to your budget', d: 'No mystery retainers. A clear plan built around what you invest.', cta: 'Find your budget', href: '/spend-calculator' },
+];
+// Tabs on the home calculator card. Break-even is the quick teaser; the rest are the full calculators.
+const CALC_TABS = [
+  { id: 'breakeven', label: 'Break-even', icon: 'target', href: '/marketing-roi-calculator', full: 'Open the full ROI calculator' },
+  { id: 'roi', label: 'ROI', icon: 'chart', href: '/marketing-roi-calculator', full: 'Open the ROI calculator page' },
+  { id: 'spend', label: 'Spend', icon: 'dial', href: '/spend-calculator', full: 'Open the spend calculator page' },
+  { id: 'channels', label: 'Channel Finder', icon: 'magnet', href: '/marketing-channel-finder', full: 'Open the channel finder page' },
+  { id: 'website', label: 'Website ROI', icon: 'browser', href: '/site-design-estimator', full: 'Open the website ROI page' },
+  { id: 'social', label: 'Social Media Time', icon: 'chat', href: '/social-media-management-estimator', full: 'Open the social media time page' },
 ];
 const process = [
   { n: '01', icon: 'chat', t: 'Consult', d: 'A free 15-minute call. We learn your goals, your budget and what “winning” looks like for you.', when: '15 minutes · free',
@@ -231,36 +245,69 @@ const process = [
     </div>
   </section>
 
-  <!-- ================= ROI TEASER ================= -->
+  <!-- ================= CALCULATORS ================= -->
+  <!-- Every free calculator, right here. Tabs styled like the mega menu's liquid tab (app.ts calcTabs()). -->
   <section class="section roi" aria-labelledby="roi-title">
-    <div class="wrap roi__grid">
-      <div>
-        <p class="kicker" data-reveal>Click-2-Client</p>
-        <h2 class="h2" id="roi-title" data-reveal style="--d:1">If it can’t be measured, <span class="fire-text">it doesn’t matter.</span></h2>
-        <p class="lead" data-reveal style="--d:2">Slide the numbers. See how many customers it takes for your marketing to pay for itself.</p>
-        <a class="link-arrow" href={u('/marketing-roi-calculator')} data-reveal style="--d:3">Open the full ROI calculator <Icon name="arrow" /></a>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker" data-reveal>Click-2-Client</p>
+          <h2 class="h2" id="roi-title" data-reveal style="--d:1">If it can’t be measured, <span class="fire-text">it doesn’t matter.</span></h2>
+        </div>
+        <p class="lead" data-reveal style="--d:2">Slide the numbers. See how many customers it takes for your marketing to pay for itself, then try every other calculator without leaving the page.</p>
       </div>
-      <div class="card roi__card" data-reveal="scale" data-roi-mini>
-        <div class="field">
-          <label for="mini-spend">Monthly marketing budget <output data-out="spend">$2,500</output></label>
-          <input class="range" type="range" id="mini-spend" min="500" max="20000" step="250" value="2500" data-in="spend" />
+      <div class="card ctabs" data-reveal="scale" data-ctabs>
+        <div class="ctabs__bar">
+          <div class="ctabs__track" role="tablist" aria-label="Free calculators">
+            <svg class="ctabs__tab" aria-hidden="true" focusable="false" data-ctab-svg>
+              <defs>
+                <linearGradient id="ctab-edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff3b1f" /><stop offset=".5" stop-color="#ff6a13" /><stop offset="1" stop-color="#ffae2b" /></linearGradient>
+                <linearGradient id="ctab-burn" x1="0" y1=".18" x2="1.6" y2="0">
+                  <stop offset="0" stop-color="#ff3b1f" /><stop offset=".3" stop-color="#ff6a13" /><stop offset=".62" stop-color="#ffae2b" /><stop offset="1" stop-color="#ffe08a" />
+                  <animateTransform attributeName="gradientTransform" type="translate" values="0 0; -.6 0; 0 0" keyTimes="0; .5; 1" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1" dur="9s" repeatCount="indefinite" />
+                </linearGradient>
+              </defs>
+              <path class="ctabs__fill" d="" />
+              <path class="ctabs__edge" d="" />
+            </svg>
+            {CALC_TABS.map((t, i) => (
+              <button class="ctabs__btn" type="button" role="tab" id={`ctab-${t.id}`} aria-controls={`cpanel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-full={u(t.href)} data-full-label={t.full}>
+                <Icon name={t.icon} />{t.label}
+              </button>
+            ))}
+          </div>
         </div>
-        <div class="field">
-          <label for="mini-sale">Average sale value <output data-out="sale">$1,500</output></label>
-          <input class="range" type="range" id="mini-sale" min="100" max="100000" step="100" value="1500" data-in="sale" />
+        <div class="ctabs__panels">
+          <div class="ctabs__panel" role="tabpanel" id="cpanel-breakeven" aria-labelledby="ctab-breakeven">
+            <div class="be" data-roi-mini>
+              <div class="be__fields">
+                <div class="field">
+                  <label for="mini-spend">Monthly marketing budget <output data-out="spend">$2,500</output></label>
+                  <input class="range" type="range" id="mini-spend" min="500" max="20000" step="250" value="2500" data-in="spend" />
+                </div>
+                <div class="field">
+                  <label for="mini-sale">Average sale value <output data-out="sale">$1,500</output></label>
+                  <input class="range" type="range" id="mini-sale" min="100" max="100000" step="100" value="1500" data-in="sale" />
+                </div>
+                <div class="field">
+                  <label for="mini-margin">Gross margin <output data-out="margin">50%</output></label>
+                  <input class="range" type="range" id="mini-margin" min="10" max="90" step="5" value="50" data-in="margin" />
+                </div>
+              </div>
+              <div class="roi__out">
+                <div><p class="roi__big" data-out="be">4</p><p class="muted">new customers a month to break even</p></div>
+                <div class="roi__bars" aria-hidden="true">{Array.from({ length: 12 }).map((_, i) => <i style={`--i:${i}`}></i>)}</div>
+                <a class="btn btn--fire be__cta" href={u('/project-submit-form')}>Help me hit these numbers</a>
+              </div>
+            </div>
+          </div>
+          <div class="ctabs__panel" role="tabpanel" id="cpanel-roi" aria-labelledby="ctab-roi" hidden><RoiCalc /></div>
+          <div class="ctabs__panel" role="tabpanel" id="cpanel-spend" aria-labelledby="ctab-spend" hidden><SpendCalc /></div>
+          <div class="ctabs__panel" role="tabpanel" id="cpanel-channels" aria-labelledby="ctab-channels" hidden><ChannelCalc /></div>
+          <div class="ctabs__panel" role="tabpanel" id="cpanel-website" aria-labelledby="ctab-website" hidden><WebsiteCalc /></div>
+          <div class="ctabs__panel" role="tabpanel" id="cpanel-social" aria-labelledby="ctab-social" hidden><SocialCalc /></div>
         </div>
-        <div class="field">
-          <label for="mini-margin">Gross margin <output data-out="margin">50%</output></label>
-          <input class="range" type="range" id="mini-margin" min="10" max="90" step="5" value="50" data-in="margin" />
-        </div>
-        <div class="roi__out">
-          <div><p class="roi__big" data-out="be">4</p><p class="muted">new customers a month to break even</p></div>
-          <div class="roi__bars" aria-hidden="true">{Array.from({ length: 12 }).map((_, i) => <i style={`--i:${i}`}></i>)}</div>
-        </div>
-        <div class="roi__tools">
-          <p class="muted">More free calculators</p>
-          <div class="roi__btns">{TOOLS.map((t) => <a class="btn btn--ghost btn--sm" href={u(t.href)}><Icon name={t.icon} />{t.name.replace('Marketing ', '').replace(' Calculator', '')}</a>)}</div>
-        </div>
+        <a class="link-arrow ctabs__full" href={u('/marketing-roi-calculator')} data-ctab-full><span data-ctab-full-label>Open the full ROI calculator</span> <Icon name="arrow" /></a>
       </div>
     </div>
   </section>
@@ -274,7 +321,7 @@ const process = [
       <div class="sec-head logos__head">
         <div>
           <p class="kicker" data-reveal>Trusted by</p>
-          <h2 class="h2" id="logos-title" data-reveal style="--d:1">Brands we’ve <span class="fire-text">set on fire.</span></h2>
+          <h2 class="h2" id="logos-title" data-reveal style="--d:1">Brands <span class="fire-text">on fire.</span></h2>
         </div>
       </div>
       <LogoWall />
@@ -636,22 +683,42 @@ const process = [
 
   /* ROI teaser */
   .roi { background: radial-gradient(60% 80% at 100% 50%, rgba(255, 90, 20, .12), transparent 70%); }
-  .roi__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
-  .roi__card { display: grid; gap: 22px; }
-  .roi__card label { display: flex; justify-content: space-between; }
-  .roi__card output { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
-  .roi__out { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding-top: 20px; border-top: 1px solid var(--line); }
+  /* Calculator card with liquid tabs */
+  .ctabs { padding: 0; overflow: clip; }
+  .ctabs__bar { position: relative; overflow-x: auto; scrollbar-width: none; padding: 18px clamp(18px, 3vw, 36px) 0; }
+  .ctabs__bar::-webkit-scrollbar { display: none; }
+  .ctabs__track { position: relative; display: flex; gap: 4px; width: max-content; min-width: 100%; padding-bottom: 0; }
+  .ctabs__tab { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .ctabs__fill { fill: url(#ctab-burn); }
+  .ctabs__edge { fill: none; stroke: url(#ctab-edge); stroke-width: 1.5; stroke-linecap: round; }
+  .ctabs__btn { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 9px; padding: 13px 20px 15px; border: 0; background: none; color: var(--ink-2); font: 700 15px/1 var(--body); white-space: nowrap; cursor: pointer; border-radius: 16px 16px 0 0; transition: color .3s; }
+  .ctabs__btn :global(svg) { width: 18px; height: 18px; }
+  .ctabs__btn:hover { color: var(--ink); }
+  .ctabs__btn[aria-selected='true'] { color: #140700; }
+  .ctabs__btn:focus-visible { outline: 2px solid var(--fire-3); outline-offset: -4px; }
+  /* No-JS / before the tab draws: a plain fire underline marks the selected tab. */
+  .ctabs:not(.is-live) .ctabs__btn[aria-selected='true'] { background: var(--fire); }
+  .ctabs__panels { padding: clamp(22px, 3vw, 40px) clamp(18px, 3vw, 36px) 8px; }
+  .ctabs__panel.is-in { animation: ctabIn .55s var(--ease-out); }
+  @keyframes ctabIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .ctabs__panel :global(.calc__res) { top: calc(var(--header-h) + 20px); }
+  .ctabs__full { display: inline-flex; margin: 0 clamp(18px, 3vw, 36px) clamp(22px, 3vw, 32px); }
+  .roi__out { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; }
   .roi__out p { margin: 0; }
   .roi__big { font: 900 clamp(60px, 7vw, 96px)/1 var(--display); font-stretch: 115%; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
   .roi__bars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; height: 64px; align-items: end; }
   .roi__bars i { display: block; height: calc(20% + var(--i) * 7%); border-radius: 4px; background: rgba(255,255,255,.1); transition: background .3s; }
   .roi__bars i.on { background: linear-gradient(var(--fire-3), var(--fire-1)); }
-  .roi__tools { padding-top: 20px; border-top: 1px solid var(--line); }
-  .roi__tools p { margin: 0 0 12px; font-size: 13px; }
-  .roi__btns { display: flex; flex-wrap: wrap; gap: 8px; }
-  .roi__btns :global(.btn) { padding: 9px 14px; font-size: 13px; gap: 8px; }
-  .roi__btns :global(svg) { width: 16px; height: 16px; }
-  @media (max-width: 860px) { .roi__grid { grid-template-columns: 1fr; } }
+  /* On phones the tab bar scrolls sideways; fade its right edge so the hidden tabs read as "more this way". */
+  @media (max-width: 760px) { .ctabs__bar { -webkit-mask: linear-gradient(90deg, #000 calc(100% - 44px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 44px), transparent); } .ctabs__bar.is-end { -webkit-mask: none; mask: none; } }
+  .be { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .be__fields { display: grid; gap: 26px; }
+  .be label { display: flex; justify-content: space-between; font-weight: 700; }
+  .be output { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .be .roi__out { border-top: 0; padding-top: 0; border-radius: var(--radius-lg); padding: clamp(22px, 3vw, 36px); background: radial-gradient(90% 70% at 100% 0%, rgba(255, 90, 20, .25), transparent 60%), var(--bg-2); border: 1px solid var(--line-2); }
+  .be__cta { grid-column: 1 / -1; justify-self: start; }
+  @media (max-width: 860px) { .be { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .ctabs__btn { padding: 12px 15px 14px; font-size: 14px; } }
 
   /* Guarantee + tools */
   .g-card { display: grid; gap: 14px; align-content: start; background: radial-gradient(90% 90% at 0% 0%, rgba(255, 174, 43, .14), transparent 60%), var(--bg-2); }

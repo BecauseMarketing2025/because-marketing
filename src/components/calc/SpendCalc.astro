@@ -1,0 +1,81 @@
+---
+import { SPEND } from '../../data/calculators';
+import { u } from '../../data/url';
+---
+<div class="calc" data-spend>
+  <form class="calc__form card" onsubmit="return false">
+    <div class="field">
+      <label for="rev">Annual revenue <output data-o="rev">$750,000</output></label>
+      <input class="range" id="rev" type="range" min="50000" max="10000000" step="25000" value="750000" data-i="rev" />
+      <input class="input" type="number" inputmode="numeric" min="0" step="1000" value="750000" aria-label="Annual revenue in dollars" data-i="revnum" />
+    </div>
+    <div class="field">
+      <label for="growth">Growth goal for the next 12 months <output data-o="growth">20%</output></label>
+      <input class="range" id="growth" type="range" min="0" max="100" step="5" value="20" data-i="growth" />
+    </div>
+    <fieldset><legend>How crowded is your market?</legend>
+      <div class="seg">{SPEND.saturation.map((a, i) => <><input type="radio" name="sat" id={`sat-${a.id}`} value={a.id} checked={i === 1} /><label for={`sat-${a.id}`}>{a.label}</label></>)}</div>
+    </fieldset>
+    <fieldset><legend>How long have you been in business?</legend>
+      <div class="seg">{SPEND.ages.map((a, i) => <><input type="radio" name="age" id={`age-${a.id}`} value={a.id} checked={i === 1} /><label for={`age-${a.id}`}>{a.label}</label></>)}</div>
+    </fieldset>
+    <fieldset><legend>How much business comes from word of mouth?</legend>
+      <div class="seg">{SPEND.wordOfMouth.map((a, i) => <><input type="radio" name="wom" id={`wom-${a.id}`} value={a.id} checked={i === 1} /><label for={`wom-${a.id}`}>{a.label}</label></>)}</div>
+    </fieldset>
+  </form>
+  <div class="calc__res" aria-live="polite">
+    <p class="kicker">Recommended annual budget</p>
+    <p class="calc__big" data-o="range" style="font-size:clamp(40px,4.6vw,72px);white-space:nowrap"></p>
+    <p class="calc__sub">About <strong data-o="monthly"></strong> a month, or <strong data-o="pct"></strong> of revenue.</p>
+    <ul class="calc__rows">
+      <li><span>New revenue you’re aiming for</span><span data-o="target"></span></li>
+      <li><span>Marketing cost per $1 of new revenue</span><span data-o="per"></span></li>
+    </ul>
+    <p class="kicker">Suggested split</p>
+    <div class="calc__bar" data-o="bar"></div>
+    <ul class="calc__legend" data-o="legend"></ul>
+    <a class="btn btn--fire" href={u('/project-submit-form')}>Build my plan</a>
+    <p class="calc__note">A guideline, not a quote. Based on common benchmarks, adjusted for your growth goal and market.</p>
+  </div>
+</div>
+<script>
+  import { SPEND } from '../../data/calculators';
+  const root = document.querySelector<HTMLElement>('[data-spend]')!;
+  const colors = ['#ff3b1f', '#ff6a13', '#ffae2b', '#ffe08a', '#f6f2ec'];
+  const k = (n: number) => (n >= 1e6 ? `$${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M` : n >= 1e4 ? `$${Math.round(n / 1000)}k` : `$${Math.round(n).toLocaleString()}`);
+  const range = root.querySelector<HTMLInputElement>('[data-i="rev"]')!;
+  const num = root.querySelector<HTMLInputElement>('[data-i="revnum"]')!;
+  const growth = root.querySelector<HTMLInputElement>('[data-i="growth"]')!;
+  const o = (s: string) => root.querySelector<HTMLElement>(`[data-o="${s}"]`)!;
+  const val = (name: string) => root.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)!.value;
+  const calc = () => {
+    const rev = Math.max(0, Number(num.value) || 0), gr = Number(growth.value);
+    const age = SPEND.ages.find((a) => a.id === val('age'))!;
+    const sat = SPEND.saturation.find((a) => a.id === val('sat'))!;
+    const gm = Math.min(SPEND.growth.maxMult, SPEND.growth.atZero + gr * SPEND.growth.perPoint);
+    const m = sat.mult * SPEND.wordOfMouth.find((a) => a.id === val('wom'))!.mult * gm;
+    const pLo = Math.min(SPEND.maxPct, age.pct[0] * m), pHi = Math.min(SPEND.maxPct, age.pct[1] * m);
+    const lo = (rev * pLo) / 100, hi = (rev * pHi) / 100, mid = (lo + hi) / 2;
+    o('rev').textContent = '$' + rev.toLocaleString();
+    o('growth').textContent = gr === 0 ? 'Hold steady' : `+${gr}%`;
+    o('range').textContent = `${k(lo)}–${k(hi)}`;
+    o('monthly').textContent = '$' + Math.round(mid / 12).toLocaleString();
+    o('pct').textContent = `${pLo.toFixed(0)}–${pHi.toFixed(0)}%`;
+    const target = (rev * gr) / 100;
+    o('target').textContent = gr ? k(target) : '—';
+    o('per').textContent = gr ? `$${(mid / target).toFixed(2)}` : '—';
+    // Crowded markets shift budget toward brand; wide-open markets toward search.
+    const split = { ...SPEND.split[age.id] };
+    if (sat.id === 'high') { split['Brand & website'] += 6; split['Search (SEO + Google)'] -= 6; }
+    if (sat.id === 'low') { split['Brand & website'] -= 4; split['Search (SEO + Google)'] += 4; }
+    o('bar').innerHTML = Object.values(split).map((p, i) => `<i style="width:${p}%;background:${colors[i]}"></i>`).join('');
+    o('legend').innerHTML = Object.entries(split).map(([n, p], i) => `<li><b style="background:${colors[i]}"></b><span>${n}</span><span>${k((mid * p) / 100)}/yr</span></li>`).join('');
+    o('range').classList.remove('calc__pop'); void o('range').offsetWidth; o('range').classList.add('calc__pop');
+  };
+  const paint = () => range.style.setProperty('--p', `${((Number(range.value) - Number(range.min)) / (Number(range.max) - Number(range.min))) * 100}%`);
+  range.addEventListener('input', () => { num.value = range.value; calc(); });
+  num.addEventListener('input', () => { range.value = String(Math.min(Number(range.max), Number(num.value) || 0)); paint(); calc(); });
+  growth.addEventListener('input', calc);
+  root.addEventListener('change', calc);
+  calc();
+</script>

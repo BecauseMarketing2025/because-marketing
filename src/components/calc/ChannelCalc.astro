@@ -1,0 +1,75 @@
+---
+import { FINDER } from '../../data/calculators';
+import { u } from '../../data/url';
+const defaults: Record<string, number> = { site: 1, budget: 1, base: 1 };
+---
+<div class="calc" data-finder>
+  <form class="calc__form card" onsubmit="return false">
+    {FINDER.map((q, qi) => (
+      <fieldset>
+        <legend><span class="fq">{qi + 1}</span>{q.q}</legend>
+        <div class="seg">{q.options.map((op, i) => <><input type="radio" name={q.id} id={`${q.id}-${i}`} value={i} checked={i === (defaults[q.id] ?? 0)} /><label for={`${q.id}-${i}`}>{op.label}</label></>)}</div>
+      </fieldset>
+    ))}
+  </form>
+  <div class="calc__res" aria-live="polite">
+    <p class="kicker">Your best bet</p>
+    <p class="calc__big calc__big--sm" data-o="top"></p>
+    <p class="calc__sub" data-o="topwhat"></p>
+    <p class="kicker">Your ranked plan</p>
+    <ol class="rank" data-o="list"></ol>
+    <p class="kicker">Skip for now</p>
+    <p class="calc__hint finder-skip" data-o="skip"></p>
+    <a class="btn btn--fire" href={u('/project-submit-form')}>Build this plan with me</a>
+    <p class="calc__note">A starting point based on common patterns, not a guarantee. Dollar amounts split the middle of your budget answer.</p>
+  </div>
+</div>
+<script>
+  import { FINDER, CHANNELS, FINDER_BUDGETS } from '../../data/calculators';
+  const root = document.querySelector<HTMLElement>('[data-finder]')!;
+  const o = (s: string) => root.querySelector<HTMLElement>(`[data-o="${s}"]`)!;
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const calc = () => {
+    const score: Record<string, number> = Object.fromEntries(Object.keys(CHANNELS).map((k) => [k, 2]));
+    const why: Record<string, { w: number; t: string }> = {};
+    let budget = FINDER_BUDGETS[1];
+    for (const q of FINDER) {
+      const i = Number(root.querySelector<HTMLInputElement>(`input[name="${q.id}"]:checked`)!.value);
+      const op = q.options[i];
+      if (q.id === 'budget') budget = FINDER_BUDGETS[i];
+      const lead = Math.max(...Object.values(op.w)); // a reason belongs to the channels it argues for most
+      for (const [ch, w] of Object.entries(op.w)) {
+        score[ch] += w;
+        if (op.why && w === lead && (!why[ch] || w > why[ch].w)) why[ch] = { w, t: op.why };
+      }
+    }
+    const ranked = Object.entries(score).sort((a, b) => b[1] - a[1]);
+    const top = ranked.slice(0, 5).filter(([, s]) => s > 2);
+    const sum = top.reduce((a, [, s]) => a + s, 0), max = top[0][1];
+    o('top').textContent = CHANNELS[top[0][0]].name;
+    o('topwhat').textContent = why[top[0][0]]?.t ?? CHANNELS[top[0][0]].what;
+    o('list').innerHTML = top.map(([ch, s]) => {
+      const share = s / sum;
+      const dollars = Math.round((budget * share) / 50) * 50;
+      return `<li><div class="rank__h"><strong>${esc(CHANNELS[ch].name)}</strong><span>${Math.round(share * 100)}% · $${dollars.toLocaleString()}/mo</span></div><div class="rank__bar"><i style="width:${(s / max) * 100}%"></i></div><p>${esc(why[ch]?.t ?? CHANNELS[ch].what)}</p></li>`;
+    }).join('');
+    o('skip').textContent = ranked.slice(-3).map(([ch]) => CHANNELS[ch].name).join(', ') + '. Low fit for your answers right now.';
+    o('top').classList.remove('calc__pop'); void o('top').offsetWidth; o('top').classList.add('calc__pop');
+  };
+  root.addEventListener('change', calc);
+  calc();
+</script>
+<style>
+  .finder-skip { margin-bottom: 24px; }
+  legend { display: flex; align-items: center; gap: 10px; }
+  .fq { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(255,106,19,.16); color: var(--fire-3); font-size: 12px; font-weight: 800; flex: none; }
+  .calc__big--sm { font-size: clamp(34px, 4vw, 52px); line-height: 1.05; }
+  .rank { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 16px; counter-reset: r; }
+  .rank :global(li) { counter-increment: r; }
+  .rank :global(.rank__h) { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: 15px; }
+  .rank :global(.rank__h strong)::before { content: counter(r) '. '; color: var(--fire-3); }
+  .rank :global(.rank__h span) { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rank :global(.rank__bar) { height: 8px; border-radius: 6px; background: rgba(255,255,255,.08); margin: 8px 0; overflow: hidden; }
+  .rank :global(.rank__bar i) { display: block; height: 100%; background: var(--fire); border-radius: 6px; transition: width .6s var(--ease-out); }
+  .rank :global(p) { margin: 0; font-size: 14px; color: var(--ink-2); }
+</style>

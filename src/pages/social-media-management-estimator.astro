@@ -1,64 +1,12 @@
 ---
 import CalcPage from '../components/CalcPage.astro';
-import { u } from '../data/url';
+import SocialCalc from '../components/calc/SocialCalc.astro';
 const faqs = [
   { q: 'How long does social media management take?', a: 'More than most owners expect. Planning, shooting, designing, writing, posting and replying to comments typically takes 30 to 90 minutes per post, plus daily time engaging. For two or three platforms that adds up to 20 to 40 hours a month.' },
   { q: 'Should I manage social media myself or hire it out?', a: 'Compare what your hours are worth with what the work costs to hand off. If the calculator shows your time is worth more than a management plan, outsourcing pays for itself, and you get consistency, strategy and better content on top.' },
   { q: 'How often should a business post?', a: 'Three to five times a week per platform is a solid rhythm for most small businesses. Consistency matters more than volume: a steady three posts a week beats seven one week and none the next.' },
 ];
-const sliders = [
-  { id: 'plats', label: 'Platforms you post on', min: 1, max: 8, step: 1, value: 3 },
-  { id: 'posts', label: 'Posts per week, per platform', min: 1, max: 14, step: 1, value: 3 },
-  { id: 'mins', label: 'Minutes per post', min: 10, max: 180, step: 5, value: 45, hint: 'Ideas, photos or video, design, caption, posting.' },
-  { id: 'engage', label: 'Minutes a day replying and engaging', min: 0, max: 120, step: 5, value: 20 },
-  { id: 'rate', label: 'What an hour of your time is worth', min: 20, max: 500, step: 5, value: 100, hint: 'What you’d earn spending that hour on sales or the work you’re best at.' },
-];
 ---
 <CalcPage title="What is DIY social <em>really costing you?</em>" seoTitle="Social Media Management Time & Cost Calculator" path="/social-media-management-estimator" kicker="Social media calculator" lead="Doing your own social feels free. Count the hours and what they’re worth, and see what it actually costs to run it yourself." description="Free social media management calculator: see how many hours a month your business spends on social media and what that time costs, based on platforms, posting frequency and the value of your time." faqs={faqs}>
-  <div class="calc" data-soc>
-    <form class="calc__form card" onsubmit="return false">
-      {sliders.map((s) => (
-        <div class="field">
-          <label for={`s-${s.id}`}>{s.label} <output data-o={s.id}></output></label>
-          <input class="range" id={`s-${s.id}`} type="range" min={s.min} max={s.max} step={s.step} value={s.value} data-i={s.id} />
-          {s.hint && <p class="calc__hint">{s.hint}</p>}
-        </div>
-      ))}
-    </form>
-    <div class="calc__res" aria-live="polite">
-      <p class="kicker">Your time on social, per year</p>
-      <p class="calc__big" data-o="yr"></p>
-      <p class="calc__sub">That’s <strong data-o="hrs"></strong> hours a month, or <strong data-o="weeks"></strong> full work weeks a year.</p>
-      <ul class="calc__rows">
-        <li><span>Posts a month</span><span data-o="pm"></span></li>
-        <li><span>Hours creating content</span><span data-o="hc"></span></li>
-        <li><span>Hours engaging</span><span data-o="he"></span></li>
-        <li><span>Value of that time, monthly</span><span data-o="mo"></span></li>
-      </ul>
-      <a class="btn btn--fire" href={u('/project-submit-form')}>Take this off my plate</a>
-      <p class="calc__note">Compare the monthly number with a management quote. If your time costs more, handing it off pays for itself.</p>
-    </div>
-  </div>
+  <SocialCalc />
 </CalcPage>
-<script>
-  const root = document.querySelector<HTMLElement>('[data-soc]')!;
-  const g = (k: string) => Number(root.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value);
-  const o = (k: string) => root.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
-  const $ = (n: number) => '$' + Math.round(n).toLocaleString();
-  const calc = () => {
-    const plats = g('plats'), posts = g('posts'), mins = g('mins'), engage = g('engage'), rate = g('rate');
-    o('plats').textContent = String(plats); o('posts').textContent = String(posts);
-    o('mins').textContent = `${mins} min`; o('engage').textContent = `${engage} min`; o('rate').textContent = $(rate);
-    const pm = plats * posts * 4.33;
-    const hc = (pm * mins) / 60, he = (engage * 30.4) / 60, hrs = hc + he;
-    o('pm').textContent = Math.round(pm).toLocaleString();
-    o('hc').textContent = hc.toFixed(1); o('he').textContent = he.toFixed(1);
-    o('hrs').textContent = Math.round(hrs).toLocaleString();
-    o('weeks').textContent = ((hrs * 12) / 40).toFixed(1);
-    o('mo').textContent = $(hrs * rate);
-    o('yr').textContent = $(hrs * rate * 12);
-    o('yr').classList.remove('calc__pop'); void o('yr').offsetWidth; o('yr').classList.add('calc__pop');
-  };
-  root.addEventListener('input', calc);
-  calc();
-</script>

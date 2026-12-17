@@ -731,6 +731,102 @@ function navTab() {
   }).observe(nav, { attributes: true, subtree: true, attributeFilter: ['aria-expanded'] });
 }
 
+/* ---------- Home calculator tabs ----------
+   Same liquid tab as the mega menu: a fire-gradient tab that slides (with a little lean and wobble) to the
+   selected calculator and flares into a fire line along the bottom of the tab bar. Panels swap in place. */
+function calcTabs() {
+  const box = $('[data-ctabs]');
+  if (!box) return;
+  const track = $('.ctabs__track', box)!;
+  const svg = $<SVGSVGElement>('[data-ctab-svg]', box)!;
+  const fill = svg.querySelector<SVGPathElement>('.ctabs__fill')!;
+  const edge = svg.querySelector<SVGPathElement>('.ctabs__edge')!;
+  const tabs = $$<HTMLButtonElement>('[role="tab"]', box);
+  const full = $<HTMLAnchorElement>('[data-ctab-full]', box);
+  const fullLabel = $('[data-ctab-full-label]', box);
+  if (reduced) svg.querySelector('animateTransform')?.remove();
+  box.classList.add('is-live');
+  let x = 0, v = 0, w = 0, vw = 0, tx = 0, tw = 0, raf = 0, wob = 0, wobV = 0, drawn = false;
+  let cur = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+  if (cur < 0) cur = 0;
+  const target = () => { const t = tabs[cur]; tx = t.offsetLeft; tw = t.offsetWidth; };
+  const draw = () => {
+    const H = svg.clientHeight, W = svg.clientWidth;
+    const R = 14 + Math.min(Math.abs(v) * 0.3, 6);
+    const rr = 16;
+    const lean = Math.max(-3.5, Math.min(3.5, v * 0.25));
+    const L = x, Rt = x + w, tl = L - lean, tr = Rt - lean;
+    const d = [
+      'M', L - R, H,
+      'C', L - R * 0.35, H, L, H - R * 0.35, L, H - R,
+      'L', tl, rr,
+      'Q', tl, 0, tl + rr, 0,
+      'C', tl + w * 0.33, -wob, tr - w * 0.33, -wob, tr - rr, 0,
+      'Q', tr, 0, tr, rr,
+      'L', Rt, H - R,
+      'C', Rt, H - R * 0.35, Rt + R * 0.35, H, Rt + R, H,
+    ].map((n) => (typeof n === 'number' ? n.toFixed(1) : n)).join(' ');
+    fill.setAttribute('d', d + ' Z');
+    // The fire line runs the width of the card along the bottom of the bar and rises into the tab.
+    const pad = track.offsetLeft + 40;
+    edge.setAttribute('d', `M${(-pad).toFixed(1)} ${H} L` + d.slice(1) + ` L${(Math.max(W, track.scrollWidth) + pad).toFixed(1)} ${H}`);
+  };
+  const tick = () => {
+    if (reduced || !drawn) { x = tx; w = tw; v = 0; wob = 0; drawn = true; }
+    else {
+      v = (v + (tx - x) * 0.14) * 0.62; x += v;
+      vw = (vw + (tw - w) * 0.16) * 0.62; w += vw;
+      wobV = (wobV + (Math.min(Math.abs(v) * 0.175, 2.5) - wob) * 0.2) * 0.65; wob += wobV;
+    }
+    draw();
+    const moving = Math.abs(v) > 0.03 || Math.abs(tx - x) > 0.2 || Math.abs(vw) > 0.03 || Math.abs(wob) > 0.05;
+    raf = moving ? requestAnimationFrame(tick) : 0;
+  };
+  const kick = () => { target(); if (!raf) raf = requestAnimationFrame(tick); };
+  const select = (i: number, focus = false) => {
+    if (i === cur) return;
+    cur = i;
+    tabs.forEach((t, j) => {
+      const on = j === i;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls')!)!;
+      panel.hidden = !on;
+      if (on) { panel.classList.remove('is-in'); void panel.offsetWidth; panel.classList.add('is-in'); }
+    });
+    const t = tabs[i];
+    if (full) { full.href = t.dataset.full!; if (fullLabel) fullLabel.textContent = t.dataset.fullLabel!; }
+    if (focus) t.focus();
+    // Keep the chosen tab in view when the bar scrolls sideways on a phone.
+    const bar = track.parentElement!;
+    const l = t.offsetLeft - 24, r = t.offsetLeft + t.offsetWidth + 24;
+    if (l < bar.scrollLeft || r > bar.scrollLeft + bar.clientWidth) bar.scrollTo({ left: l, behavior: reduced ? 'auto' : 'smooth' });
+    // The page may have moved under the reader if the new panel is shorter; keep the tabs on screen.
+    const top = box.getBoundingClientRect().top;
+    if (top < 0) scrollTo({ top: scrollY + top - 90, behavior: reduced ? 'auto' : 'smooth' });
+    kick();
+  };
+  tabs.forEach((t, i) => t.addEventListener('click', () => select(i)));
+  const bar = track.parentElement!;
+  const ends = () => bar.classList.toggle('is-end', bar.scrollLeft >= bar.scrollWidth - bar.clientWidth - 4);
+  bar.addEventListener('scroll', ends, { passive: true });
+  addEventListener('resize', ends, { passive: true });
+  ends();
+  track.addEventListener('keydown', (e) => {
+    const k = (e as KeyboardEvent).key;
+    const n = k === 'ArrowRight' ? cur + 1 : k === 'ArrowLeft' ? cur - 1 : k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : -1;
+    if (n === -1 && k !== 'ArrowLeft') return;
+    e.preventDefault();
+    select((n + tabs.length) % tabs.length, true);
+  });
+  // The gradient drifts only while the card is on screen.
+  svg.pauseAnimations();
+  new IntersectionObserver(([en]) => (en.isIntersecting ? svg.unpauseAnimations() : svg.pauseAnimations())).observe(box);
+  addEventListener('resize', () => { target(); x = tx; w = tw; draw(); }, { passive: true });
+  document.fonts?.ready.then(() => { target(); x = tx; w = tw; draw(); });
+  kick();
+}
+
 intro();
 header();
 uspSnap();
@@ -750,6 +846,7 @@ liteYT();
 magnetic();
 caseVideos();
 navTab();
+calcTabs();
 logoWall();
 phoenix();
 if (!root.classList.contains('intro')) heroBrandonPeek();
