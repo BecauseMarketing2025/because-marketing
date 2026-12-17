@@ -472,7 +472,11 @@ const process = [
   .work__sticky { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: calc(var(--header-h) + 24px) 40px; overflow: hidden; }
   .work__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 36px; }
   .work__head .h2 { margin: 0; }
-  .work__rail { overflow: hidden; }
+  /* Cards fade out to black at both edges of the screen as they slide. The left fade grows in once the rail
+     starts moving (--hp), so the first card is crisp when it lands. */
+  .work__rail { --fade: max(var(--gutter), 16vw); --fadeL: calc(var(--fade) * clamp(0, var(--hp, 0) * 14, 1)); overflow: hidden;
+    -webkit-mask: linear-gradient(90deg, transparent, rgba(0,0,0,.35) calc(var(--fadeL) * .45), #000 var(--fadeL), #000 calc(100% - var(--fade)), rgba(0,0,0,.35) calc(100% - var(--fade) * .45), transparent);
+    mask: linear-gradient(90deg, transparent, rgba(0,0,0,.35) calc(var(--fadeL) * .45), #000 var(--fadeL), #000 calc(100% - var(--fade)), rgba(0,0,0,.35) calc(100% - var(--fade) * .45), transparent); }
   .work__ctrl { display: flex; align-items: center; gap: 24px; }
   .work__arrows { display: flex; gap: 10px; }
   .work__arrows[hidden] { display: none; }
