@@ -25,8 +25,13 @@ const PHOENIX_VIDEO = true;
     data-webm={src('match-close.webm')} data-mp4={src('match-close.mp4')}></video>
 </div>
 {PHOENIX_VIDEO && (
-  <video class="phx" aria-hidden="true" muted playsinline preload="none" tabindex="-1" data-phx poster={src('phoenix-rise-poster.webp')}
-    data-webm={src('phoenix-rise.webm')} data-mp4={src('phoenix-rise.mp4')}></video>
+  <div class="phx" aria-hidden="true">
+    <video class="phx__vid" muted playsinline preload="none" tabindex="-1" data-phx poster={src('phoenix-rise-poster.webp')}
+      data-webm={src('phoenix-rise.webm')} data-mp4={src('phoenix-rise.mp4')}></video>
+  </div>
+)}
+{PHOENIX_VIDEO && (
+  <style is:inline set:html={`.hero--match{--burn-in:url(${src('burn-in.webp')});--burn-out:url(${src('burn-out.webp')});--burn-edge:url(${src('burn-edge.webp')})}`}></style>
 )}
 <div class="match-floor" aria-hidden="true"></div>
 <div class="match-dark" aria-hidden="true"></div>
@@ -38,6 +43,7 @@ const PHOENIX_VIDEO = true;
 <div class="match-veil" aria-hidden="true"></div>
 
 <style>
+  @property --burn { syntax: '<number>'; inherits: true; initial-value: 0; }
   /* Where the flame sits in the hero. The clip is positioned so its flame (50.5% across, 34% down the
      frame) lands exactly on --fx / --fy; the hand rises from the bottom of the hero. */
   :global(.hero--match) { --fx: 79%; --fy: 72%; --vw: clamp(300px, 27vw, 500px); --k: .7; --ign: 0; background: #050405; }
@@ -109,28 +115,56 @@ const PHOENIX_VIDEO = true;
     pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity .35s ease;
     -webkit-mask: radial-gradient(62% 60% at 50% 46%, #000 62%, transparent 100%); mask: radial-gradient(62% 60% at 50% 46%, #000 62%, transparent 100%); }
   :global(.hero--match.phx-on) .phx { opacity: 1; }
+  .phx__vid { position: absolute; inset: 0; width: 100%; height: 100%; }
   /* From the first paint the clip's own opening frame (the unlit match, as its poster) is what shows, so nothing
      else flashes before it plays. The real match and the logo only appear if the clip can't play (phx-off). */
   :global(.hero--match:not(.phx-off)) .phx { opacity: 1; }
-  :global(.hero--match:where(:has([data-phx]):not(.phx-off)) .hero__phoenix), :global(.hero--match:where(:has([data-phx]):not(.phx-off))) .match { opacity: 0 !important; }
+  :global(.hero--match:where(:has([data-phx]):not(.phx-off):not(.phx-on)) .hero__phoenix), :global(.hero--match:where(:has([data-phx]):not(.phx-off))) .match { opacity: 0 !important; }
   /* While the fire clip is on, the logo is moved and scaled into the fire phoenix's space above the flame. */
-  :global(.hero--match.phx-on .hero__phoenix) { translate: var(--lgx, 0) var(--lgy, 0); scale: var(--lgs, 1); transition: opacity .35s ease; }
-  :global(.hero--match.phx-on .hero__phoenix), :global(.hero--match.phx-on) .match { opacity: 0 !important; }
-  /* Hover / tap: only what is above the match head changes. The clip keeps showing its own hand and match
-     (cut just above the match head), the real flame burns on that match head, and the logo sits above it. */
-  :global(.hero--match.phx-on.phx-peek) .phx {
-    -webkit-mask: linear-gradient(180deg, transparent 0 66.6%, #000 67.6%), radial-gradient(62% 60% at 50% 46%, #000 62%, transparent 100%);
-    mask: linear-gradient(180deg, transparent 0 66.6%, #000 67.6%), radial-gradient(62% 60% at 50% 46%, #000 62%, transparent 100%);
-    -webkit-mask-composite: source-in; mask-composite: intersect; }
-  :global(.hero--match.phx-on.phx-peek) .match { opacity: 1 !important; transition: none;
+  :global(.hero--match.phx-on .hero__phoenix) { translate: var(--lgx, 0) var(--lgy, 0); scale: var(--lgs, 1); }
+
+  /* ---- Ignite (hover / tap) ----
+     --burn runs 0 to 1. A ragged, glowing burn line climbs from the match head to the top: below it the official
+     logo has caught, above it the fire phoenix is still burning. Hover off runs it back down.
+     The line in clip terms is c = .72 - .75 * burn (fraction of the clip's height; the match head is at .673).
+     The logo spans .096 to .57 of the clip, so the same line in the logo is f = (c - .096) / .474.
+     The clip and the logo use the same ragged edge at the same scale (one tile = the logo's width and height),
+     so the fire ends exactly where the logo begins. */
+  :global(.hero--match) { --burn: 0; transition: --burn 1s cubic-bezier(.45, .05, .3, 1); }
+  :global(.hero--match.phx-on.phx-peek) { --burn: 1; }
+  /* The clip keeps its own hand and match (below the head) and the fire above the line. */
+  :global(.hero--match.phx-on) .phx__vid {
+    -webkit-mask: var(--burn-out) repeat-x, linear-gradient(180deg, transparent 0 66.6%, #000 67.6%) no-repeat;
+    mask: var(--burn-out) repeat-x, linear-gradient(180deg, transparent 0 66.6%, #000 67.6%) no-repeat;
+    -webkit-mask-size: 43.3% 142.2%, 100% 100%; mask-size: 43.3% 142.2%, 100% 100%;
+    -webkit-mask-position: 49.3% calc((-.009 + .75 * var(--burn)) * 236.97%), 0 0; mask-position: 49.3% calc((-.009 + .75 * var(--burn)) * 236.97%), 0 0; }
+  /* The logo shows below the line. */
+  :global(.hero--match.phx-on .hero__shine) { display: none; }
+  /* A mask clips a drop-shadow at the element's box, so the logo's halo filters are off here (the glow behind it stays). */
+  :global(.hero--match.phx-on .hero__bird), :global(.hero--match.phx-on .hero__tilt) { filter: none !important; }
+  :global(.hero--match.phx-on .hero__bird) {
+    -webkit-mask: var(--burn-in) no-repeat; mask: var(--burn-in) no-repeat;
+    -webkit-mask-size: 100% 300%; mask-size: 100% 300%;
+    -webkit-mask-position: 0 calc((.0918 + .7911 * var(--burn)) * 100%); mask-position: 0 calc((.0918 + .7911 * var(--burn)) * 100%); }
+  /* The glowing ember edge, only on the logo's own shape, strongest mid-burn. */
+  :global(.hero__burn) { display: none; }
+  :global(.hero--match.phx-on .hero__burn) { display: block; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+    -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat;
+    background: var(--burn-edge) no-repeat; background-size: 100% 300%; background-position: 0 calc((.0918 + .7911 * var(--burn)) * 100%);
+    opacity: clamp(0, min(var(--burn) * 6, (1 - var(--burn)) * 6), 1); }
+  :global(.hero--match.phx-on .hero__glow) { opacity: calc((.35 + var(--k) * .55) * var(--burn)) !important; }
+  /* The real flame takes over on the match head as the fire leaves it. */
+  :global(.hero--match.phx-on) .match { opacity: clamp(0, var(--burn) * 6, 1) !important; transition: none;
     -webkit-mask: linear-gradient(180deg, #000 0 40.5%, transparent 41.5%); mask: linear-gradient(180deg, #000 0 40.5%, transparent 41.5%); }
-  :global(.hero--match.phx-on.phx-peek .hero__phoenix) { opacity: 1 !important; }
+  /* Sparks thrown off the burn line. */
+  :global(.hero__spark) { position: absolute; width: 4px; height: 4px; margin: -2px; border-radius: 50%; pointer-events: none;
+    background: #ffd27a; box-shadow: 0 0 6px 2px rgba(255, 120, 30, .9); animation: heroSpark var(--t, .9s) ease-out forwards; }
+  @keyframes heroSpark { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(var(--sx, 0px), var(--syy, -60px)) scale(.3); } }
   @media (max-width: 1000px) {
     .phx { -webkit-mask: radial-gradient(58% 50% at 50% 40%, #000 60%, transparent 100%); mask: radial-gradient(58% 50% at 50% 40%, #000 60%, transparent 100%); }
-    :global(.hero--match.phx-on.phx-peek) .phx {
-      -webkit-mask: linear-gradient(180deg, transparent 0 66.6%, #000 67.6%), radial-gradient(58% 50% at 50% 40%, #000 60%, transparent 100%);
-      mask: linear-gradient(180deg, transparent 0 66.6%, #000 67.6%), radial-gradient(58% 50% at 50% 40%, #000 60%, transparent 100%);
-      -webkit-mask-composite: source-in; mask-composite: intersect; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.hero--match) { transition: none; }
   }
 </style>
 
@@ -294,16 +328,41 @@ const PHOENIX_VIDEO = true;
         if (document.readyState === 'complete') idle(load); else addEventListener('load', () => idle(load), { once: true });
         phx.addEventListener('canplay', begin);
         // Hovering the fire phoenix (or the logo under it) shows the official logo; leaving shows the fire again.
+        // Ignite: while the burn line climbs (or falls back), it throws off a few sparks from where it is.
+        let sparkRun = 0;
+        const sparks = () => {
+          if (!bird) return;
+          const run = ++sparkRun, t0s = performance.now();
+          const drop = () => {
+            if (run !== sparkRun || performance.now() - t0s > 950) return;
+            const burn = parseFloat(getComputedStyle(hero).getPropertyValue('--burn')) || 0;
+            const f = (.72 - .75 * burn - .096) / .474;
+            if (f > -.02 && f < 1.02) for (let n = 0; n < 2; n++) {
+              const sp = document.createElement('i');
+              sp.className = 'hero__spark';
+              sp.style.left = `${(22 + Math.random() * 56).toFixed(1)}%`;
+              sp.style.top = `${(f * 100 + (Math.random() - .5) * 4).toFixed(1)}%`;
+              sp.style.setProperty('--sx', `${((Math.random() - .5) * 40).toFixed(0)}px`);
+              sp.style.setProperty('--syy', `${(-30 - Math.random() * 60).toFixed(0)}px`);
+              sp.style.setProperty('--t', `${(.6 + Math.random() * .6).toFixed(2)}s`);
+              sp.addEventListener('animationend', () => sp.remove());
+              bird.appendChild(sp);
+            }
+            setTimeout(drop, 60);
+          };
+          drop();
+        };
         const over = (x: number, y: number) => [phx, bird].some((el) => {
           if (!el) return false;
           const r = el.getBoundingClientRect();
           return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
         });
         if (matchMedia('(hover: hover)').matches) {
-          hero.addEventListener('pointermove', (e) => hero.classList.toggle('phx-peek', over(e.clientX, e.clientY)));
-          hero.addEventListener('pointerleave', () => hero.classList.remove('phx-peek'));
+          const peek = (on: boolean) => { if (on !== hero.classList.contains('phx-peek')) { hero.classList.toggle('phx-peek', on); sparks(); } };
+          hero.addEventListener('pointermove', (e) => peek(over(e.clientX, e.clientY)));
+          hero.addEventListener('pointerleave', () => peek(false));
         } else {
-          hero.addEventListener('click', (e) => { if (over(e.clientX, e.clientY)) hero.classList.toggle('phx-peek'); });
+          hero.addEventListener('click', (e) => { if (over(e.clientX, e.clientY)) { hero.classList.toggle('phx-peek'); sparks(); } });
         }
       }
 
