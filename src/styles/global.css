@@ -242,6 +242,20 @@ lite-yt iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: var(
 .calc__pop { animation: pop .45s var(--ease-out); }
 @keyframes pop { 0% { transform: scale(.96); opacity: .6; } 100% { transform: none; opacity: 1; } }
 @media (max-width: 900px) { .calc { grid-template-columns: 1fr; } .calc__res { position: relative; top: 0; } }
+/* Multi-step calculator forms (app.ts calcSteps()) */
+.cstep__head { display: grid; gap: 12px; }
+.cstep__count { margin: 0; font: 700 12px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--fire-3); }
+.cstep__bar { position: relative; height: 3px; border-radius: 3px; }
+.cstep__bar i { display: block; height: 100%; border-radius: inherit; background: var(--fire); transition: width .6s var(--ease-out); }
+.cstep { display: grid; gap: 30px; }
+.cstep[hidden], .cstep__nav [hidden] { display: none; }
+.cstep.is-in { animation: cstepIn .5s var(--ease-out); }
+@keyframes cstepIn { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+.cstep__title { margin: 0 0 -8px; }
+.cstep__nav { display: flex; gap: 10px; justify-content: space-between; padding-top: 6px; border-top: 1px solid var(--line); padding-top: 22px; }
+.cstep__nav [data-next], .cstep__nav [data-results] { margin-left: auto; }
+@media (min-width: 901px) { .cstep__nav [data-results] { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cstep.is-in { animation: none; } }
 
 /* Story -> case study rail hand-off (app.ts flight()): the Lakeside browser frame flies down and lands as the first card. */
 .flyer { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; display: none; flex-direction: column; overflow: hidden; background: #1a171c; border: 1px solid var(--line-2); transform-origin: 0 0; will-change: transform, width, height; }

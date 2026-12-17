@@ -860,6 +860,74 @@ function statementTorch() {
   addEventListener('resize', () => { if (inside) measure(); }, { passive: true });
 }
 
+/* ---------- Calculator steps ----------
+   A calculator form with more than four inputs becomes a short multi-step flow: a few questions at a time,
+   a fuse progress bar, Back / Next step. Every input stays in the form, so the results keep updating live.
+   A "kicker" heading inside the form starts a new step and becomes its title; otherwise steps hold three inputs. */
+function calcSteps() {
+  $$('.calc__form').forEach((form) => {
+    if (form.dataset.stepped) return;
+    const kids = Array.from(form.children) as HTMLElement[];
+    const inputs = kids.filter((k) => k.matches('.field, fieldset'));
+    if (inputs.length <= 4) return;
+    form.dataset.stepped = '1';
+    const hasHeads = kids.some((k) => k.matches('.kicker'));
+    const groups: { title: string; els: HTMLElement[] }[] = [];
+    for (const k of kids) {
+      if (k.matches('.kicker')) { groups.push({ title: k.textContent || '', els: [] }); k.remove(); continue; }
+      let g = groups[groups.length - 1];
+      if (!g || (!hasHeads && g.els.length >= 3)) { g = { title: '', els: [] }; groups.push(g); }
+      g.els.push(k);
+    }
+    const n = groups.length;
+    const head = document.createElement('div');
+    head.className = 'cstep__head';
+    head.innerHTML = `<p class="cstep__count" aria-live="polite"></p><div class="cstep__bar fuse" aria-hidden="true"><i data-spark></i></div>`;
+    const steps = groups.map((g, i) => {
+      const d = document.createElement('div');
+      d.className = 'cstep';
+      d.setAttribute('role', 'group');
+      d.setAttribute('aria-label', `Step ${i + 1} of ${n}`);
+      if (g.title) { const t = document.createElement('p'); t.className = 'kicker cstep__title'; t.textContent = g.title; d.append(t); }
+      d.append(...g.els);
+      return d;
+    });
+    const nav = document.createElement('div');
+    nav.className = 'cstep__nav';
+    nav.innerHTML = `<button type="button" class="btn btn--ghost btn--sm" data-back>Back</button><button type="button" class="btn btn--fire btn--sm" data-next>Next step</button><button type="button" class="btn btn--fire btn--sm" data-results>See my results</button>`;
+    form.replaceChildren(head, ...steps, nav);
+    sparks(head);
+    const count = head.querySelector('.cstep__count')!;
+    const fill = head.querySelector<HTMLElement>('.cstep__bar i')!;
+    const back = nav.querySelector<HTMLButtonElement>('[data-back]')!;
+    const next = nav.querySelector<HTMLButtonElement>('[data-next]')!;
+    const res = nav.querySelector<HTMLButtonElement>('[data-results]')!;
+    const results = form.closest('.calc')?.querySelector<HTMLElement>('.calc__res');
+    let cur = 0;
+    const show = (i: number, focus = false) => {
+      cur = Math.max(0, Math.min(n - 1, i));
+      steps.forEach((st, j) => { st.hidden = j !== cur; });
+      steps[cur].classList.remove('is-in'); void steps[cur].offsetWidth; steps[cur].classList.add('is-in');
+      count.textContent = `Step ${cur + 1} of ${n}`;
+      fill.style.width = `${((cur + 1) / n) * 100}%`;
+      fill.querySelector('.spark')?.classList.toggle('is-out', cur === n - 1);
+      back.hidden = cur === 0;
+      next.hidden = cur === n - 1;
+      // On the last step, phones get a jump down to the results (on wide screens they sit right beside the form).
+      res.hidden = cur !== n - 1;
+      if (focus) steps[cur].querySelector<HTMLElement>('input, select, textarea')?.focus({ preventScroll: true });
+      // If the top of the form scrolled away, bring it back so the new questions start in view.
+      const top = form.getBoundingClientRect().top;
+      if (focus && top < 70) scrollTo({ top: scrollY + top - 100, behavior: reduced ? 'auto' : 'smooth' });
+    };
+    back.addEventListener('click', () => show(cur - 1, true));
+    next.addEventListener('click', () => show(cur + 1, true));
+    res.addEventListener('click', () => results?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }));
+    show(0);
+  });
+}
+
+calcSteps();
 sparks();
 intro();
 header();
