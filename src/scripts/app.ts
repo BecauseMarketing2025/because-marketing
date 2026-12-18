@@ -196,8 +196,11 @@ function scrollWords() {
   if (!blocks.length) return;
   blocks.forEach((b) => {
     if (b.dataset.split) return;
-    const words = (b.textContent || '').trim().split(/\s+/);
-    b.innerHTML = `<span class="sr-only">${words.join(' ')}</span>` + words.map((w) => `<span class="sw" aria-hidden="true">${w}</span>`).join(' ');
+    // Line breaks (<br>) in the source are kept between the word spans.
+    const tmp = document.createElement('div');
+    const lines = b.innerHTML.split(/<br\b[^>]*>/i).map((h) => { tmp.innerHTML = h; return (tmp.textContent || '').trim().split(/\s+/).filter(Boolean); });
+    const words = lines.flat();
+    b.innerHTML = `<span class="sr-only">${words.join(' ')}</span>` + lines.map((ln) => ln.map((w) => `<span class="sw" aria-hidden="true" data-t="${w}">${w}</span>`).join(' ')).join('<br>');
     b.dataset.split = '1';
   });
   if (reduced) { $$('.sw').forEach((s) => s.classList.add('on')); return; }
@@ -222,6 +225,51 @@ function scrollWords() {
   update();
 }
 
+/* ---------- Statement "bubble" lens ----------
+   Each line swells a little as it crosses the middle of the screen and shrinks and fades as it moves
+   away, as if the text rolls over a glass dome. Words on a line scale together around the line's
+   centre (translate + scale per word), so word spacing stays even. --bg drives the gloss highlight. */
+function statementBubble() {
+  const sec = $('.statement');
+  if (!sec || reduced) return;
+  const paras = $$('[data-words]', sec);
+  type W = { el: HTMLElement; cx: number; cy: number; pcx: number; s: number };
+  let words: W[] = [];
+  const measure = () => {
+    words = [];
+    paras.forEach((p) => {
+      const pcx = p.offsetLeft + p.offsetWidth / 2;
+      $$('.sw', p).forEach((el) => words.push({ el, cx: el.offsetLeft + el.offsetWidth / 2, cy: el.offsetTop + el.offsetHeight / 2, pcx, s: 0 }));
+    });
+  };
+  const host = (paras[0]?.offsetParent as HTMLElement) || sec;
+  let raf = 0;
+  const frame = () => {
+    raf = 0;
+    const r = host.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > innerHeight + 200) return;
+    const mid = innerHeight / 2, R = innerHeight * 0.55;
+    for (const w of words) {
+      const d = Math.min(1, Math.abs(r.top + w.cy - mid) / R);
+      const f = (Math.cos(d * Math.PI) + 1) / 2; // 1 at the centre, 0 at the edge, smooth both ways
+      const sc = 0.9 + 0.23 * f;              // ~0.9 at the edges, ~1.13 at the centre
+      if (Math.abs(sc - w.s) < 0.002) continue;
+      w.s = sc;
+      const st = w.el.style;
+      st.setProperty('--bs', sc.toFixed(3));
+      st.setProperty('--bx', ((w.cx - w.pcx) * (sc - 1)).toFixed(1) + 'px');
+      st.setProperty('--bo', (0.45 + 0.55 * f).toFixed(3));
+      st.setProperty('--bg', (f * f).toFixed(3));
+    }
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  const remeasure = () => { measure(); words.forEach((w) => (w.s = 0)); kick(); };
+  measure(); frame();
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', remeasure, { passive: true });
+  document.fonts?.ready.then(remeasure);
+}
+
 /* ---------- Pinned horizontal case-study rail (desktop) ---------- */
 function hscroll() {
   const sec = $('[data-hscroll]');
@@ -233,7 +281,44 @@ function hscroll() {
   const lead = () => (sec.classList.contains('work--handoff') && mq.matches ? (lastH || innerHeight) : 0);
   // Phones resize the viewport as the address bar shows and hides; re-measuring then would make the page jump,
   // so only a width change or a big height change re-sizes the pinned rail.
-  let lastW = 0, lastH = 0, tx = 0;
+  let lastW = 0, lastH = 0, tx = 0, tail = 0;
+  // Device showcase after the rail lands: the Bedhead card zooms into a big browser window, then an iPad,
+  // an iPhone and the copy arrive. q runs 0..1 over the extra pinned distance (tail).
+  const dv = $('[data-devices]', sec);
+  const dvDesk = dv && $<HTMLElement>('[data-dv-desk]', dv), dvSlot = dv && $<HTMLElement>('[data-dv-slot]', dv);
+  const dvPad = dv && $<HTMLElement>('[data-dv-pad]', dv), dvPhone = dv && $<HTMLElement>('[data-dv-phone]', dv);
+  const dvVideo = dv && $<HTMLVideoElement>('[data-dv-video]', dv);
+  const dvT = dv ? $$<HTMLElement>('[data-dv-t]', dv) : [], dvB = dv ? $$<HTMLElement>('[data-dv-b]', dv) : [];
+  const bhCard = $<HTMLElement>('.wc--bedhead .wc__media', sec);
+  const seg = (q: number, a: number, b: number) => Math.min(1, Math.max(0, (q - a) / (b - a)));
+  const io = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const oc = (t: number) => 1 - Math.pow(1 - t, 3);
+  let dvPlaying = false;
+  const devices = (q: number) => {
+    if (!dv || !dvDesk || !dvSlot || !bhCard) return;
+    sec.classList.toggle('dv-on', q > 0);
+    sec.classList.toggle('dv-live', q > 0.6);
+    sec.style.setProperty('--q', q.toFixed(4));
+    // Zoom: the desk window flies (position: fixed) from the card's rect to its slot, then settles into the slot.
+    const z = io(seg(q, 0, 0.36));
+    if (q > 0 && z < 1) {
+      const a = bhCard.getBoundingClientRect(), b = dvSlot.getBoundingClientRect();
+      const L = (x: number, y: number) => x + (y - x) * z;
+      dvDesk.classList.add('is-flying');
+      Object.assign(dvDesk.style, { left: `${L(a.left, b.left)}px`, top: `${L(a.top, b.top)}px`, width: `${L(a.width, b.width)}px`, height: `${L(a.height, b.height)}px` });
+    } else {
+      dvDesk.classList.remove('is-flying');
+      Object.assign(dvDesk.style, { left: '', top: '', width: '', height: '' });
+    }
+    const pa = oc(seg(q, 0.28, 0.6)), ph = oc(seg(q, 0.38, 0.7));
+    if (dvPad) { dvPad.style.transform = `translate3d(${(1 - pa) * 18}vw, ${(1 - pa) * 70}vh, 0) rotate(${(1 - pa) * 10}deg)`; dvPad.style.opacity = String(Math.min(1, pa * 3)); }
+    if (dvPhone) { dvPhone.style.transform = `translate3d(${(1 - ph) * -10}vw, ${(1 - ph) * 80}vh, 0) rotate(${(1 - ph) * -12}deg)`; dvPhone.style.opacity = String(Math.min(1, ph * 3)); }
+    const reveal = (el: HTMLElement, t: number) => { el.style.opacity = String(t); el.style.transform = `translate3d(${(1 - t) * 40}px, 0, 0)`; };
+    dvT.forEach((el, i) => reveal(el, oc(seg(q, i === dvT.length - 1 ? 0.84 : 0.52 + i * 0.05, i === dvT.length - 1 ? 0.94 : 0.68 + i * 0.05))));
+    dvB.forEach((el, i) => reveal(el, oc(seg(q, 0.64 + i * 0.07, 0.78 + i * 0.07))));
+    const play = q > 0 && q < 1;
+    if (dvVideo && play !== dvPlaying) { dvPlaying = play; if (play) dvVideo.play().catch(() => {}); else dvVideo.pause(); }
+  };
   const railSpark = () => sec.querySelector('.work__fuse .spark');
   const size = (e?: Event) => {
     if (e?.type === 'resize' && innerWidth === lastW && Math.abs(innerHeight - lastH) < 160) return;
@@ -248,7 +333,8 @@ function hscroll() {
     const lastRight = last ? track.getBoundingClientRect().left - tx + last.offsetLeft + last.offsetWidth
       - (last.offsetParent === track ? 0 : track.offsetLeft) : 0;
     const dist = last ? Math.round(lastRight - endX) : 0;
-    sec.style.height = `${lastH + lead() + Math.max(0, dist)}px`;
+    tail = dv ? Math.round(lastH * 1.9) : 0;
+    sec.style.height = `${lastH + lead() + Math.max(0, dist) + tail}px`;
     sec.dataset.dist = String(Math.max(0, dist));
     update();
   };
@@ -260,6 +346,7 @@ function hscroll() {
     const p = Math.min(1, Math.max(0, (-r.top - lead()) / (dist || 1)));
     tx = -p * dist;
     track.style.transform = `translate3d(${tx}px,0,0)`;
+    if (tail) devices(Math.min(1, Math.max(0, (-r.top - lead() - dist) / tail)));
     sec.style.setProperty('--hp', String(p));
     railSpark()?.classList.toggle('is-out', p <= 0.002 || p >= 0.998);
   };
@@ -532,24 +619,49 @@ function liteYT() {
 function phoenix() {
   const hero = $('[data-hero]'), bird = $('[data-phoenix]');
   if (!hero || !bird || reduced) return;
-  let raf = 0, px = 0, py = 0, sy = 0;
-  const paint = () => {
+  // The logo stays still; a warm light follows the cursor across it (--lpx/--lpy: the light's spot in % of the
+  // logo box; --ldx/--ldy: its direction from the logo's centre, -1 to 1, for the shadow and the hot side).
+  // Without a cursor (phones) the light drifts slowly on its own.
+  // The same light also plays over the hero copy (--cx/--cy: % of .hero__copylight's box).
+  const copy = $('.hero__copylight', hero);
+  let raf = 0, sy = 0, tx = 30, ty = 22, x = 30, y = 22, on = true;
+  let ctx = 30, cty = 30, cx = 30, cy = 30;
+  const fine = matchMedia('(pointer: fine)').matches;
+  let pointer = false;
+  const t0 = performance.now();
+  const tick = (now: number) => {
     raf = 0;
-    bird.style.setProperty('--ry', `${(px * 14).toFixed(2)}deg`);
-    bird.style.setProperty('--rx', `${(-py * 10).toFixed(2)}deg`);
+    if (!pointer) {
+      const t = (now - t0) / 1000;
+      tx = 50 + Math.sin(t * 0.33) * 42; ty = 40 + Math.sin(t * 0.21 + 1.2) * 30;
+      ctx = 50 + Math.sin(t * 0.27 + .6) * 46; cty = 45 + Math.sin(t * 0.19 + 2.1) * 40;
+    }
+    x += (tx - x) * 0.09; y += (ty - y) * 0.09;
+    cx += (ctx - cx) * 0.09; cy += (cty - cy) * 0.09;
+    if (copy) { copy.style.setProperty('--cx', `${cx.toFixed(1)}%`); copy.style.setProperty('--cy', `${cy.toFixed(1)}%`); }
+    const dx = Math.max(-1, Math.min(1, (x - 50) / 60)), dy = Math.max(-1, Math.min(1, (y - 50) / 60));
+    bird.style.setProperty('--lpx', `${x.toFixed(1)}%`);
+    bird.style.setProperty('--lpy', `${y.toFixed(1)}%`);
+    bird.style.setProperty('--ldx', dx.toFixed(3));
+    bird.style.setProperty('--ldy', dy.toFixed(3));
     bird.style.setProperty('--sy', sy.toFixed(3));
+    if (on && (!pointer || Math.abs(tx - x) > 0.1 || Math.abs(ty - y) > 0.1 || Math.abs(ctx - cx) > 0.1 || Math.abs(cty - cy) > 0.1)) raf = requestAnimationFrame(tick);
   };
-  const queue = () => { if (!raf) raf = requestAnimationFrame(paint); };
-  if (matchMedia('(pointer: fine)').matches) {
+  const queue = () => { if (!raf && on) raf = requestAnimationFrame(tick); };
+  if (fine) {
     hero.addEventListener('pointermove', (e) => {
       const r = bird.getBoundingClientRect();
-      px = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2)));
-      py = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (innerHeight / 2)));
+      pointer = true;
+      tx = ((e.clientX - r.left) / r.width) * 100;
+      ty = ((e.clientY - r.top) / r.height) * 100;
+      if (copy) { const c = copy.getBoundingClientRect(); ctx = ((e.clientX - c.left) / c.width) * 100; cty = ((e.clientY - c.top) / c.height) * 100; }
       queue();
     });
-    hero.addEventListener('pointerleave', () => { px = py = 0; queue(); });
+    hero.addEventListener('pointerleave', () => { pointer = false; queue(); });
   }
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) queue(); }).observe(hero);
   addEventListener('scroll', () => { sy = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight || 1))); queue(); }, { passive: true });
+  queue();
 }
 
 /* ---------- Snap: leaving the hero downward settles the selling-points strip right under the menu ---------- */
@@ -831,11 +943,10 @@ function calcTabs() {
 }
 
 /* ---------- "Why we exist" torch ----------
-   On a mouse, a soft fire glow follows the cursor and the words within reach catch fire, hottest under it. */
+   On a mouse, the words within reach of the cursor catch fire, hottest under it. */
 function statementTorch() {
   const sec = $('.statement');
   if (!sec || reduced || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const torch = $('.statement__torch', sec);
   let words: { el: HTMLElement; x: number; y: number; h: number }[] = [];
   let mx = 0, my = 0, raf = 0, inside = false;
   const measure = () => {
@@ -849,18 +960,83 @@ function statementTorch() {
       const h = inside ? Math.max(0, 1 - d / R) ** 1.6 : 0;
       if (Math.abs(h - w.h) > 0.01) { w.h = h; w.el.style.setProperty('--h', h.toFixed(3)); }
     }
-    const r = sec.getBoundingClientRect();
-    torch?.style.setProperty('--mx', `${mx - r.left}px`);
-    torch?.style.setProperty('--my', `${my - r.top}px`);
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
-  sec.addEventListener('pointerenter', () => { measure(); inside = true; sec.classList.add('is-torch'); });
+  sec.addEventListener('pointerenter', () => { measure(); inside = true; });
   sec.addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; kick(); });
-  sec.addEventListener('pointerleave', () => { inside = false; sec.classList.remove('is-torch'); kick(); });
+  sec.addEventListener('pointerleave', () => { inside = false; kick(); });
   addEventListener('scroll', () => { if (inside) kick(); }, { passive: true });
   addEventListener('resize', () => { if (inside) measure(); }, { passive: true });
 }
 
+/* ---------- Calculator steps ----------
+   A calculator form with more than four inputs becomes a short multi-step flow: a few questions at a time,
+   a fuse progress bar, Back / Next step. Every input stays in the form, so the results keep updating live.
+   A "kicker" heading inside the form starts a new step and becomes its title; otherwise steps hold three inputs. */
+function calcSteps() {
+  $$('.calc__form').forEach((form) => {
+    if (form.dataset.stepped) return;
+    const kids = Array.from(form.children) as HTMLElement[];
+    const inputs = kids.filter((k) => k.matches('.field, fieldset'));
+    if (inputs.length <= 4) return;
+    form.dataset.stepped = '1';
+    const hasHeads = kids.some((k) => k.matches('.kicker'));
+    const groups: { title: string; els: HTMLElement[] }[] = [];
+    for (const k of kids) {
+      if (k.matches('.kicker')) { groups.push({ title: k.textContent || '', els: [] }); k.remove(); continue; }
+      let g = groups[groups.length - 1];
+      if (!g || (!hasHeads && g.els.length >= 3)) { g = { title: '', els: [] }; groups.push(g); }
+      g.els.push(k);
+    }
+    const n = groups.length;
+    const head = document.createElement('div');
+    head.className = 'cstep__head';
+    head.innerHTML = `<p class="cstep__count" aria-live="polite"></p><div class="cstep__bar fuse" aria-hidden="true"><i data-spark></i></div>`;
+    const steps = groups.map((g, i) => {
+      const d = document.createElement('div');
+      d.className = 'cstep';
+      d.setAttribute('role', 'group');
+      d.setAttribute('aria-label', `Step ${i + 1} of ${n}`);
+      if (g.title) { const t = document.createElement('p'); t.className = 'kicker cstep__title'; t.textContent = g.title; d.append(t); }
+      d.append(...g.els);
+      return d;
+    });
+    const nav = document.createElement('div');
+    nav.className = 'cstep__nav';
+    nav.innerHTML = `<button type="button" class="btn btn--ghost btn--sm" data-back>Back</button><button type="button" class="btn btn--fire btn--sm" data-next>Next step</button><button type="button" class="btn btn--fire btn--sm" data-results>See my results</button>`;
+    form.replaceChildren(head, ...steps, nav);
+    sparks(head);
+    const count = head.querySelector('.cstep__count')!;
+    const fill = head.querySelector<HTMLElement>('.cstep__bar i')!;
+    const back = nav.querySelector<HTMLButtonElement>('[data-back]')!;
+    const next = nav.querySelector<HTMLButtonElement>('[data-next]')!;
+    const res = nav.querySelector<HTMLButtonElement>('[data-results]')!;
+    const results = form.closest('.calc')?.querySelector<HTMLElement>('.calc__res');
+    let cur = 0;
+    const show = (i: number, focus = false) => {
+      cur = Math.max(0, Math.min(n - 1, i));
+      steps.forEach((st, j) => { st.hidden = j !== cur; });
+      steps[cur].classList.remove('is-in'); void steps[cur].offsetWidth; steps[cur].classList.add('is-in');
+      count.textContent = `Step ${cur + 1} of ${n}`;
+      fill.style.width = `${((cur + 1) / n) * 100}%`;
+      fill.querySelector('.spark')?.classList.toggle('is-out', cur === n - 1);
+      back.hidden = cur === 0;
+      next.hidden = cur === n - 1;
+      // On the last step, phones get a jump down to the results (on wide screens they sit right beside the form).
+      res.hidden = cur !== n - 1;
+      if (focus) steps[cur].querySelector<HTMLElement>('input, select, textarea')?.focus({ preventScroll: true });
+      // If the top of the form scrolled away, bring it back so the new questions start in view.
+      const top = form.getBoundingClientRect().top;
+      if (focus && top < 70) scrollTo({ top: scrollY + top - 100, behavior: reduced ? 'auto' : 'smooth' });
+    };
+    back.addEventListener('click', () => show(cur - 1, true));
+    next.addEventListener('click', () => show(cur + 1, true));
+    res.addEventListener('click', () => results?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }));
+    show(0);
+  });
+}
+
+calcSteps();
 sparks();
 intro();
 header();
@@ -872,7 +1048,7 @@ counters();
 glow();
 taglineHover();
 scrollWords();
-statementTorch();
+statementTorch(); statementBubble();
 hscroll();
 flight();
 processLine();

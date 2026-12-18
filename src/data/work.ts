@@ -294,7 +294,7 @@ export const WORK: CaseStudy[] = [
     client: 'Bedhead Marketing',
     title: 'Bedhead Marketing Website Design Case Study',
     description:
-      'Bedhead is a growth agency built only for mattress and bedding companies. Because Marketing designed and built a scroll-driven website that shows the work, the team and the category experience in one story.',
+      'Bedhead Marketing is Because Marketing’s sister company, focused on building bedding brands. Because Marketing designed and built a scroll-driven website that shows the work, the team and the category experience in one story.',
     industry: 'Mattress & bedding marketing agency',
     year: '2026',
     url: 'https://www.bedheadmarketing.com/',
@@ -303,7 +303,7 @@ export const WORK: CaseStudy[] = [
     mark: 'Bh',
     headline: 'Waking up the bedding industry.',
     summary:
-      'Bedhead works only with mattress and bedding companies: product, brand, 3D, digital and sales training. The site had to prove that specialist depth to manufacturers, retailers and suppliers in the first few seconds.',
+      'Bedhead Marketing is Because Marketing’s sister company, focused on building bedding brands. It works only with mattress and bedding companies: product, brand, 3D, digital and sales training. The site had to prove that specialist depth to manufacturers, retailers and suppliers in the first few seconds.',
     challenge:
       'Every agency in the category says the same things. Bedhead needed a site that felt as considered as the brands it builds, made its film and 3D work the hero, and turned years of industry experience into something a buyer could see at a glance.',
     approach: [

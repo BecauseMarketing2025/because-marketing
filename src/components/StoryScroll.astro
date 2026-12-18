@@ -66,7 +66,7 @@ const stats = STATS.filter((s) => !s.text);
             <Embers id="story-embers" class="sf__embers" />
           </div>
           <span class="sf__tag sf__tag--before">The usual template</span>
-          <span class="sf__tag sf__tag--after">Lakeside Floors To Go · our build</span>
+          <span class="sf__tag sf__tag--after">Because Marketing Design</span>
         </div>
 
         <!-- Brand pieces that fly in during the spark -->
@@ -86,7 +86,7 @@ const stats = STATS.filter((s) => !s.text);
 </section>
 
 <style>
-  .story { --p: 0; --r: 0; --k: 0; --f: 0; position: relative; height: 360vh; border-top: 1px solid var(--line); }
+  .story { --p: 0; --r: 0; --k: 0; --f: 0; position: relative; height: 300vh; border-top: 1px solid var(--line); }
   .story__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; padding-top: var(--header-h); }
   .story__grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-areas: 'copy vis' 'stats vis'; column-gap: clamp(32px, 5vw, 80px); row-gap: 28px; align-items: center; }
   .story__copy { grid-area: copy; align-self: end; }
@@ -143,14 +143,18 @@ const stats = STATS.filter((s) => !s.text);
   /* Desktop hand-off to the case study rail: one extra screen of scroll at the end, held on the finished scene,
      while the text fades out (--h comes from app.ts flight()). */
   @media (prefers-reduced-motion: no-preference) {
-    .story[data-handoff] { height: 460vh; }
+    .story[data-handoff] { height: 390vh; }
     .story.is-flown .story__copy { opacity: clamp(0, calc(1 - var(--h, 0) * 2.2), 1); transform: translateY(calc(var(--h, 0) * -28px)); }
     .story.is-flown .story__stats { opacity: clamp(0, calc(1 - var(--h, 0) * 2.2), 1); }
   }
   .sf__tag { position: absolute; z-index: 5; left: 16px; bottom: -14px; font: 700 11px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; padding: 8px 12px; border-radius: 99px; transition: opacity .4s; }
   .sf__tag--before { background: #3a3734; color: #bdb8b1; }
   .sf__tag--after { background: var(--fire); color: #140700; opacity: 0; }
-  [data-scene='3'] .sf__tag--before { opacity: 0; } [data-scene='3'] .sf__tag--after { opacity: 1; }
+  /* By step 02 the grey "usual template" pill has turned into the fire "Because Marketing Design" bubble. */
+  .sf__tag { transition: opacity .45s, transform .55s cubic-bezier(.3, 1.4, .5, 1); }
+  .sf__tag--after { transform: scale(.7); transform-origin: 20% 50%; }
+  [data-scene='2'] .sf__tag--before, [data-scene='3'] .sf__tag--before { opacity: 0; transform: scale(.85); }
+  [data-scene='2'] .sf__tag--after, [data-scene='3'] .sf__tag--after { opacity: 1; transform: none; }
 
   /* Brand pieces: fly in with --k (0 -> 1 during the spark), drift away as the fire takes over */
   .bp { position: absolute; z-index: 2; border-radius: 12px; background: #17141a; border: 1px solid var(--line-2); box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .9); opacity: calc(var(--k) * (1 - var(--f))); }
@@ -170,7 +174,7 @@ const stats = STATS.filter((s) => !s.text);
   .story__stats small { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; max-width: 16ch; }
 
   @media (max-width: 900px) {
-    .story { height: 320vh; }
+    .story { height: 270vh; }
     .story__stage { align-items: flex-start; padding-top: calc(var(--header-h) + 12px); }
     .story__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'vis' 'stats'; row-gap: 22px; }
     .story__copy { min-height: 0; }
@@ -187,7 +191,7 @@ const stats = STATS.filter((s) => !s.text);
     .story__stats small { font-size: 12px; }
   }
   @media (max-height: 700px) and (max-width: 900px) { .story__d { display: none; } }
-  @media (max-width: 900px) and (prefers-reduced-motion: no-preference) { .story[data-handoff] { height: 420vh; } }
+  @media (max-width: 900px) and (prefers-reduced-motion: no-preference) { .story[data-handoff] { height: 360vh; } }
 
   /* Reduced motion: no pinning, show the finished site and all three steps */
   @media (prefers-reduced-motion: reduce) {
@@ -241,13 +245,13 @@ const stats = STATS.filter((s) => !s.text);
       const st = s.style;
       st.setProperty('--p', p.toFixed(4));
       s.querySelector('.story__bar .spark')?.classList.toggle('is-out', p <= 0.002 || p >= 0.998);
-      st.setProperty('--k', ramp(p, 0.26, 0.44).toFixed(4));
-      st.setProperty('--r', ramp(p, 0.36, 0.64).toFixed(4));
-      st.setProperty('--f', ramp(p, 0.62, 0.74).toFixed(4));
-      s.toggleAttribute('data-lit', p > 0.62);
-      const rr = ramp(p, 0.36, 0.64);
+      st.setProperty('--k', ramp(p, 0.05, 0.24).toFixed(4));
+      st.setProperty('--r', ramp(p, 0.18, 0.52).toFixed(4));
+      st.setProperty('--f', ramp(p, 0.5, 0.64).toFixed(4));
+      s.toggleAttribute('data-lit', p > 0.5);
+      const rr = ramp(p, 0.18, 0.52);
       s.toggleAttribute('data-burning', rr > 0 && rr < 1);
-      const n = p < 0.3 ? 1 : p < 0.66 ? 2 : 3;
+      const n = p < 0.16 ? 1 : p < 0.54 ? 2 : 3;
       if (n !== scene) {
         scene = n;
         s.dataset.scene = String(n);

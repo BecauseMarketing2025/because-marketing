@@ -13,15 +13,15 @@ const year = new Date().getFullYear();
   <div class="ftr__grid wrap">
     <div class="ftr__brand">
       <a href={u('/')}><Logo /></a>
-      <p class="muted">Websites, brands and lead engines for small and mid-sized businesses. Based in Katy, serving Houston and clients nationwide.</p>
+      <p class="muted">Websites, brands and lead engines for small and mid-sized businesses. Based in Houston, TX, serving clients nationwide.</p>
       <div class="ftr__badges">
         <a class="pill" href={SITE.wixPartner} target="_blank" rel="noopener"><Icon name="star" /> Wix Legend Partner</a>
         <a class="pill" href={u('/happiness-guarantee')}><Icon name="shield" /> Happiness Guarantee</a>
       </div>
     </div>
-    <nav aria-label="Services"><p class="ftr__h">Services</p><ul>{SERVICES.map((s) => <li><a href={u(s.href)}>{s.name}</a></li>)}</ul></nav>
-    <nav aria-label="Work"><p class="ftr__h">Work</p><ul>{WORK.map((w) => <li><a href={u(`/portfolio/${w.slug}`)}>{w.client}</a></li>)}<li><a href={u('/websites')}>All websites</a></li></ul></nav>
-    <nav aria-label="Free tools"><p class="ftr__h">Free tools</p><ul>{TOOLS.map((t) => <li><a href={u(t.href)}>{t.name}</a></li>)}<li><a href={u('/strategy-guide')}>Strategy Guide</a></li><li><a href={u('/blog')}>Blog</a></li></ul></nav>
+    <nav class="ftr__fold" aria-label="Services"><p class="ftr__h">Services</p><ul>{SERVICES.map((s) => <li><a href={u(s.href)}>{s.name}</a></li>)}</ul></nav>
+    <nav class="ftr__fold" aria-label="Work"><p class="ftr__h">Work</p><ul>{WORK.map((w) => <li><a href={u(`/portfolio/${w.slug}`)}>{w.client}</a></li>)}<li><a href={u('/websites')}>All websites</a></li></ul></nav>
+    <nav class="ftr__fold" aria-label="Free tools"><p class="ftr__h">Free tools</p><ul>{TOOLS.map((t) => <li><a href={u(t.href)}>{t.name}</a></li>)}<li><a href={u('/strategy-guide')}>Strategy Guide</a></li><li><a href={u('/blog')}>Blog</a></li></ul></nav>
     <div>
       <p class="ftr__h">Talk to a human</p>
       <ul>
@@ -55,4 +55,31 @@ const year = new Date().getFullYear();
   .ftr__base p { margin: 0; } .ftr__base a { color: inherit; }
   @media (max-width: 1000px) { .ftr__grid { grid-template-columns: 1fr 1fr; } .ftr__brand { grid-column: 1 / -1; } }
   @media (max-width: 520px) { .ftr__grid { gap: 28px 18px; } .ftr ul a { font-size: 14px; } }
+  /* Phones: the three long link lists fold into tap-to-open rows, so the footer is one screen instead of three.
+     Only once the script has run (.ftr--js), so without JavaScript every link stays visible. */
+  @media (max-width: 600px) {
+    .ftr__grid { grid-template-columns: 1fr; gap: 0; padding-block: 40px 28px; }
+    .ftr__brand { margin-bottom: 20px; }
+    .ftr__grid > div:last-child { margin-top: 26px; }
+    .ftr--js .ftr__fold { border-bottom: 1px solid var(--line); }
+    .ftr--js .ftr__fold:first-of-type { border-top: 1px solid var(--line); }
+    .ftr--js .ftr__fold .ftr__h { margin: 0; padding: 18px 0; display: flex; justify-content: space-between; align-items: center; cursor: pointer; color: var(--ink-2); }
+    .ftr--js .ftr__fold .ftr__h::after { content: ''; width: 9px; height: 9px; border: solid var(--fire-3); border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); transition: transform .3s var(--ease-out); }
+    .ftr--js .ftr__fold.is-open .ftr__h::after { transform: translateY(2px) rotate(-135deg); }
+    .ftr--js .ftr__fold ul { display: none; padding-bottom: 18px; }
+    .ftr--js .ftr__fold.is-open ul { display: grid; }
+  }
 </style>
+<script>
+  const ftr = document.querySelector<HTMLElement>('.ftr');
+  if (ftr) {
+    ftr.classList.add('ftr--js');
+    ftr.querySelectorAll<HTMLElement>('.ftr__fold').forEach((nav) => {
+      const h = nav.querySelector<HTMLElement>('.ftr__h')!;
+      h.setAttribute('role', 'button'); h.tabIndex = 0; h.setAttribute('aria-expanded', 'false');
+      const toggle = () => { const open = nav.classList.toggle('is-open'); h.setAttribute('aria-expanded', String(open)); };
+      h.addEventListener('click', toggle);
+      h.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    });
+  }
+</script>

@@ -42,7 +42,7 @@ const ld = [{
       </div>
     </header>
     {cover && (
-      <div class="wrap ph__cover"><img src={cover} alt="" width="1200" height="630" fetchpriority="high" decoding="async" /></div>
+      <div class="wrap ph__cover"><img src={cover} alt={p.data.title} width="1200" height="630" fetchpriority="high" decoding="async" /></div>
     )}
     <div class="wrap section--tight"><div class="prose"><Content /></div></div>
   </article>

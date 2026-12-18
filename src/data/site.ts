@@ -8,7 +8,7 @@ export const SITE = {
     'Because Marketing is a Houston-area marketing agency building high-converting websites, bold brands, lead generation and sales materials for small and mid-sized businesses. Wix Legend Partner with 200+ sites launched.',
   phone: '713.855.6022',
   phoneHref: 'tel:+17138556022',
-  city: 'Katy',
+  city: 'Houston',
   region: 'TX',
   country: 'US',
   areaServed: ['Houston', 'Katy', 'Sugar Land', 'Cypress', 'Fort Bend County', 'Texas', 'United States'],
