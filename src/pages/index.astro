@@ -37,11 +37,11 @@ const svcImgs = import.meta.glob<{ default: ImageMetadata }>('../assets/services
 const svcImg = (slug: string) => svcImgs[`../assets/services/${slug}.jpg`]?.default;
 const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 const USPS = [
-  { icon: 'team', t: 'Every angle covered', d: 'Sales, brand, marketing and business pros on every single account.', cta: 'Meet the team', href: '/about' },
-  { icon: 'shield', t: 'Love it or walk', d: 'Not feeling the first draft? Walk away and owe nothing more.', cta: 'See the guarantee', href: '/happiness-guarantee' },
-  { icon: 'target', t: 'Every lead tracked', d: 'See which dollar brought in which client, from first click to close.', cta: 'Run your ROI', href: '/marketing-roi-calculator' },
-  { icon: 'dial', t: 'Sized to your budget', d: 'No mystery retainers. A clear plan built around what you invest.', cta: 'Find your budget', href: '/spend-calculator' },
-];
+  { icon: 'target', t: 'Find your edge', d: 'Strategy first: what sets you apart and who needs to hear it.', cta: 'Get the strategy guide', href: '/strategy-guide' },
+  { icon: 'bolt', t: 'Build the systems', d: 'Websites and automations that catch every lead.', cta: 'See the systems', href: '/services/marketing-automation' },
+  { icon: 'flame', t: 'Ignite the brand', d: 'A bold identity people stop for and remember.', cta: 'See brand work', href: '/brand' },
+  { icon: 'rocket', t: 'Grow the business', d: 'Lead gen and sales tools that fill the pipeline.', cta: 'Grow your leads', href: '/services/lead-generation' },
+]
 // Tabs on the home calculator card. Break-even is the quick teaser; the rest are the full calculators.
 const CALC_TABS = [
   { id: 'breakeven', label: 'Break-even', icon: 'target', href: '/marketing-roi-calculator', full: 'Open the full ROI calculator' },
@@ -102,6 +102,7 @@ const process = [
             <a class="btn btn--fire" href={u('/project-submit-form')} data-magnetic>Start a project <Icon name="arrow" /></a>
             <a class="btn btn--ghost" href={u('/portfolio')}>See the work</a>
           </div>
+          <p class="hero__promise"><a href={u('/happiness-guarantee')}><Icon name="shield" /> Love it or walk away</a><span aria-hidden="true">·</span><a href={u('/spend-calculator')}><Icon name="dial" /> Sized to your budget</a></p>
         </div>
       </div>
     </div>
@@ -465,6 +466,12 @@ const process = [
   :global(.hero__tg .tg__role) { margin-right: calc(-.4em + var(--tg-nb)); margin-top: -.2em; }
   .hero__foot { display: grid; gap: 28px; margin-top: clamp(36px, 4.5vw, 56px); max-width: 640px; }
   .hero__lead { margin: 0; }
+  /* The two promises sit under the buttons, above the darkness like the buttons. */
+  .hero__promise { position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: -8px 0 0; font-size: 14px; color: var(--ink-2); }
+  .hero__promise a { display: inline-flex; align-items: center; gap: 7px; color: inherit; text-decoration: none; transition: color .2s; }
+  .hero__promise a:hover { color: var(--fire-3); }
+  .hero__promise :global(svg) { width: 16px; height: 16px; color: var(--fire-3); }
+  .hero__promise span { color: var(--muted); }
   /* Both paragraphs share one cell, so the swap never shifts the buttons. */
   .hero__leads { display: grid; }
   .hero__leads > * { grid-area: 1 / 1; transition: opacity .5s var(--ease-out), transform .6s var(--ease-out), filter .5s; }
@@ -515,9 +522,9 @@ const process = [
   /* Desktop: the hero ends where the feature strip begins, so the strip sits at the bottom of the first screen.
      Short screens keep a usable hero and show only the top of the strip. */
   @media (min-width: 1001px) {
-    .hero { min-height: max(600px, calc(100svh - var(--usp-h, 220px))); padding-bottom: clamp(32px, 5vh, 56px); }
-    :global(.hero__tg) { font-size: clamp(54px, min(6.8vw, 11.5svh), 124px); }
-    .hero__foot { margin-top: clamp(24px, 3.4vh, 44px); gap: 24px; }
+    .hero { min-height: max(600px, calc(100svh - var(--usp-h, 220px))); padding-top: calc(var(--header-h) + 10px); padding-bottom: clamp(20px, 3vh, 40px); }
+    :global(.hero__tg) { font-size: clamp(54px, min(6.8vw, 10.8svh), 124px); }
+    .hero__foot { margin-top: clamp(20px, 3vh, 40px); gap: 22px; }
     .hero__scroll { display: none; }
   }
   @media (max-width: 1000px) {
