@@ -87,7 +87,7 @@ const process = [
       <div class="hero__copy">
         <p class="kicker hero__kicker">Expert brand &amp; growth agency</p>
         <h1 id="hero-title" class="sr-only">Because Marketing: Your Brand On Fire. Websites, branding and lead generation for growing businesses.</h1>
-        <Tagline as="p" class="hero__tg" hover />
+        <Tagline as="p" class="hero__tg" hover={variant !== 'match'} />
         <div class="hero__foot">
           <div class="hero__leads">
             <p class="lead hero__lead">Websites, brands and lead engines for businesses that refuse to blend in. Senior-level marketing, sized to your budget, with a guarantee nobody else will put in writing.</p>
@@ -137,6 +137,7 @@ const process = [
     </div>
   </section>
   </div>
+  {variant === 'match' && <div class="hero-hold" aria-hidden="true"></div>}
   </div>
 
   <!-- ================= STORY: spark to fire ================= -->
@@ -521,12 +522,18 @@ const process = [
   .hero-stage { position: relative; }
   .hero-stage > .hero { position: sticky; top: 0; z-index: 0; }
   .usp-pin { position: relative; z-index: 1; background: var(--bg); }
+  /* Lit-match hero: the strip (and all that follows) holds at its first-screen place for --hold px of scrolling
+     while the phoenix ignites; the spacer after it gives the sticky that room and covers the hero meanwhile. */
+  .hero--match ~ .usp-pin { position: sticky; top: var(--pin-top, 100svh); }
+  .hero-hold { position: relative; z-index: 0; height: var(--hold, 0px); background: var(--bg); }
   .usp { border-block: 1px solid var(--line); background: var(--bg-2); padding-block: clamp(28px, 4vw, 44px); }
   @media (min-width: 1001px) {
     .usp { position: sticky; top: var(--header-h); z-index: 5; background: var(--bg-2); }
     .usp::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--header-h); background: var(--bg); pointer-events: none; opacity: 0; }
     .usp-pin.is-stuck .usp::before { opacity: 1; }
     .statement { padding-block: clamp(200px, 24vw, 380px); }
+    /* The hold spacer after it already adds that much dark space. */
+    .hero-stage:has(.hero-hold) .statement { padding-bottom: max(80px, calc(clamp(200px, 24vw, 380px) - var(--hold, 0px))); }
     /* Text scrolling up under the pinned strip fades to black before it reaches it. */
     .usp::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: clamp(160px, 26vh, 260px); pointer-events: none; background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 18%, rgba(11, 10, 12, .8) 50%, rgba(11, 10, 12, 0) 100%); }
   }

@@ -636,8 +636,11 @@ function phoenix() {
     });
     hero.addEventListener('pointerleave', () => { px = py = 0; queue(); });
   }
-  addEventListener('scroll', () => { sy = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight || 1))); queue(); }, { passive: true });
+  addEventListener('scroll', () => { sy = Math.min(1, Math.max(0, (scrollY - holdPx()) / (hero.offsetHeight || 1))); queue(); }, { passive: true });
 }
+
+/** Scroll distance the lit-match hero holds the first screen for (0 on pages without it). */
+const holdPx = () => parseFloat(getComputedStyle(root).getPropertyValue('--hold')) || 0;
 
 /* ---------- Snap: leaving the hero downward settles the selling-points strip right under the menu ---------- */
 function uspSnap() {
@@ -648,6 +651,15 @@ function uspSnap() {
   const headerH = () => parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) || 72;
   const settle = () => {
     if (snapping || dir <= 0 || root.classList.contains('intro')) return;
+    // Lit-match hero: the first screen holds for --hold px while the phoenix ignites; a scroll that stops
+    // part-way through finishes the ignite instead of jumping past it.
+    const hold = holdPx();
+    if (hold && scrollY < hold - 4) {
+      snapping = true;
+      window.scrollTo({ top: hold, behavior: reduced ? 'auto' : 'smooth' });
+      window.setTimeout(() => { snapping = false; }, 700);
+      return;
+    }
     const top = strip.getBoundingClientRect().top - headerH();
     // Only between the bottom of the hero's first glance and the strip reaching the menu.
     if (top > 4 && top < innerHeight * 0.8) {
