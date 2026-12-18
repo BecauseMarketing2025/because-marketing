@@ -36,18 +36,6 @@ const SWATCH = [['#FF3B1F', 'Ember'], ['#FF6A13', 'Flame'], ['#FFAE2B', 'Blaze']
   <div class="bs__stage">
     <div class="wrap bs__grid">
 
-      <!-- Stage rail: lights up as you go, doubles as navigation -->
-      <nav class="bs__rail" aria-label="Stages">
-        <p class="kicker bs__kick">How we build</p>
-        <ol class="bs__steps">
-          {STAGES.map((s, i) => (
-            <li><button type="button" class="bs__step" data-go={i + 1}><span class="bs__num">{String(i + 1).padStart(2, '0')}</span><span class="bs__nm">{s.name}</span><span class="bs__sh" aria-hidden="true">{s.short}</span></button></li>
-          ))}
-        </ol>
-        <div class="bs__fuse" aria-hidden="true"><i></i></div>
-        <a class="bs__skip" href="#after-build" data-bs-skip>Skip ahead <span aria-hidden="true">↓</span></a>
-      </nav>
-
       <!-- The canvas -->
       <div class="bs__canvas-wrap">
         <div class="bs__canvas" data-bs-canvas aria-hidden="true">
@@ -208,7 +196,6 @@ const SWATCH = [['#FF3B1F', 'Ember'], ['#FF6A13', 'Flame'], ['#FFAE2B', 'Blaze']
         </div>
         {STAGES.map((s, i) => (
           <div class="bs__panel" data-panel={i + 1}>
-            <p class="bs__count"><b>{String(i + 1).padStart(2, '0')}</b> / 07</p>
             <h3 class="bs__name">{s.name}</h3>
             <p class="bs__line">{s.line}</p>
             <ul class="bs__list">{s.bullets.map((b) => <li><Icon name="check" />{b}</li>)}</ul>
@@ -226,10 +213,31 @@ const SWATCH = [['#FF3B1F', 'Ember'], ['#FF6A13', 'Flame'], ['#FFAE2B', 'Blaze']
         </div>
       </div>
 
+      <!-- Progress bar along the bottom: each stage's label turns into a thumbnail of what it built (the brand kit) -->
+      <nav class="bs__bar" aria-label="Stages">
+        <div class="bs__track" aria-hidden="true"><i></i></div>
+        <ol class="bs__steps">
+          {STAGES.map((s, i) => (
+            <li><button type="button" class="bs__step" data-go={i + 1}>
+              <span class="bs__tile" aria-hidden="true">
+                {i === 0 && <span class="tl tl--txt">ON<br />FIRE</span>}
+                {i === 1 && <img src={mark} alt="" loading="lazy" decoding="async" />}
+                {i === 2 && <span class="tl tl--deck"><i></i><i></i><i></i></span>}
+                {i === 3 && <span class="tl tl--ic"><Icon name="handshake" /></span>}
+                {i === 4 && <img class="tl--shot" src={u('/build/bm-home-poster.webp')} alt="" loading="lazy" decoding="async" />}
+                {i === 5 && <span class="tl tl--ic"><Icon name="magnet" /></span>}
+                {i === 6 && <span class="tl tl--ic"><Icon name="chart" /></span>}
+              </span>
+              <span class="bs__num">{String(i + 1).padStart(2, '0')}</span><span class="bs__nm">{s.short}</span>
+            </button></li>
+          ))}
+        </ol>
+        <a class="bs__skip" href="#after-build" data-bs-skip>Skip <span aria-hidden="true">↓</span></a>
+      </nav>
+
       <!-- Phone controls -->
       <div class="bs__nav" aria-hidden="true">
         <button type="button" class="bs__arrow bs__arrow--prev" data-step="-1" tabindex="-1" aria-label="Previous stage"><Icon name="arrow" /></button>
-        <span class="bs__dots">{[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => <i data-dot={i}></i>)}</span>
         <button type="button" class="bs__arrow" data-step="1" tabindex="-1" aria-label="Next stage"><Icon name="arrow" /></button>
       </div>
     </div>
@@ -271,55 +279,70 @@ const SWATCH = [['#FF3B1F', 'Ember'], ['#FF6A13', 'Flame'], ['#FFAE2B', 'Blaze']
     :global(html.js) .bs { height: calc(100svh + 9 * 38vh); }
     .bs__stage { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; padding-top: var(--header-h); overflow: hidden; }
   }
-  .bs__grid { width: min(1400px, 100% - 2 * var(--gutter)); display: grid; grid-template-columns: 190px minmax(0, 1fr) 300px; gap: clamp(24px, 3vw, 48px); align-items: center; }
+  /* Full screen: the scene takes all the room left of the copy column; the kit bar runs along the bottom. */
+  .bs__grid { width: min(2400px, 100% - 2 * var(--gutter)); display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 28vw, 620px); grid-template-areas: 'vis copy' 'bar bar'; column-gap: clamp(28px, 4vw, 80px); align-items: center; }
+  @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+    .bs__grid { height: 100%; grid-template-rows: minmax(0, 1fr) auto; padding-block: 8px 18px; }
+  }
+  .bs__canvas-wrap { grid-area: vis; }
+  .bs__panels { grid-area: copy; }
+  .bs__bar { grid-area: bar; }
+  /* One warm glow behind the whole section instead of a boxed canvas */
+  .bs__stage { background: radial-gradient(60% 70% at 38% 50%, rgba(255, 80, 20, calc(.06 + var(--p) * .1)), transparent 70%); }
 
-  /* ---------- Rail ---------- */
-  .bs__rail { position: relative; align-self: center; }
-  .bs__kick { margin-bottom: 22px; }
-  .bs__steps { list-style: none; margin: 0; padding: 0 0 0 22px; display: grid; gap: 4px; }
-  .bs__step { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: baseline; gap: 12px; width: 100%; padding: 9px 0; color: var(--muted); font: 600 15px/1.2 var(--body); transition: color .35s; }
-  .bs__step:hover { color: var(--ink); }
-  .bs__step:focus-visible { outline: 2px solid var(--fire-3); outline-offset: 4px; border-radius: 6px; }
-  .bs__num { font: 800 12px/1 var(--display); letter-spacing: .08em; color: var(--line-2); transition: color .35s; min-width: 2ch; }
-  .bs__sh { display: none; }
-  .bs__step.is-past .bs__num { color: var(--fire-2); }
-  .bs__step.is-past { color: var(--ink-2); }
-  .bs__step[aria-current='step'] { color: var(--ink); }
+  /* ---------- Kit bar ---------- */
+  .bs__bar { position: relative; display: flex; align-items: center; gap: 16px; padding-top: 16px; }
+  .bs__track { position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 2px; background: var(--line); }
+  .bs__track i { position: absolute; inset: 0 auto 0 0; width: calc(var(--p) * 100%); border-radius: inherit; background: var(--fire); box-shadow: 0 0 10px rgba(255, 110, 20, .7); }
+  .bs__track i::after { content: ''; position: absolute; right: -4px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--fire-4); box-shadow: 0 0 10px 3px rgba(255, 170, 40, .8); opacity: clamp(0, calc(var(--p) * 40), 1); }
+  .bs__steps { list-style: none; margin: 0; padding: 0; flex: 1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+  .bs__step { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 9px; width: 100%; padding: 6px 8px; border-radius: 12px; color: var(--muted); font: 600 clamp(13px, .8vw, 17px)/1.15 var(--body); transition: color .35s, background .35s; white-space: nowrap; }
+  .bs__step:hover { color: var(--ink); background: rgba(255, 255, 255, .04); }
+  .bs__step:focus-visible { outline: 2px solid var(--fire-3); outline-offset: 2px; }
+  .bs__num { font: 800 11px/1 var(--display); letter-spacing: .08em; color: var(--line-2); transition: color .35s; }
+  .bs__nm { overflow: hidden; text-overflow: ellipsis; }
+  .bs__step.is-past { color: var(--ink-2); } .bs__step.is-past .bs__num { color: var(--fire-2); }
+  .bs__step[aria-current='step'] { color: var(--ink); background: rgba(255, 106, 19, .1); box-shadow: inset 0 0 0 1px rgba(255, 106, 19, .45); }
   .bs__step[aria-current='step'] .bs__num { color: var(--fire-3); }
-  .bs__step[aria-current='step'] .bs__nm { background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .bs__fuse { position: absolute; left: 0; top: 44px; bottom: 52px; width: 2px; border-radius: 2px; background: var(--line); }
-  .bs__fuse i { position: absolute; inset: 0 0 auto; height: calc(var(--p) * 100%); border-radius: inherit; background: linear-gradient(180deg, var(--fire-1), var(--fire-3)); box-shadow: 0 0 10px rgba(255, 110, 20, .7); }
-  .bs__fuse i::after { content: ''; position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--fire-4); box-shadow: 0 0 10px 3px rgba(255, 170, 40, .8); opacity: clamp(0, calc(var(--p) * 40), 1); }
-  .bs__skip { display: inline-flex; gap: 6px; margin: 22px 0 0 22px; font: 600 13px/1 var(--body); color: var(--muted); text-decoration: none; padding: 9px 14px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line-2); transition: color .3s, box-shadow .3s; }
+  /* Thumbnail: hidden until its stage is built, then it pops in where the number was */
+  .bs__tile { flex: none; width: 0; height: 34px; border-radius: 8px; overflow: hidden; opacity: 0; transform: scale(.4); transition: width .45s cubic-bezier(.3, 1.3, .5, 1), opacity .35s, transform .45s cubic-bezier(.3, 1.4, .5, 1); background: #1a171c; box-shadow: inset 0 0 0 1px rgba(255, 120, 30, .4); display: grid; place-items: center; }
+  .bs__step.is-past .bs__tile { width: 34px; opacity: 1; transform: none; }
+  .bs__step.is-past .bs__num { display: none; }
+  .bs__tile img { width: 70%; height: auto; } .bs__tile .tl--shot { width: 100%; height: 100%; object-fit: cover; }
+  .tl--txt { font: 900 9px/1 var(--display); text-align: center; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tl--deck { display: flex; align-items: flex-end; gap: 2px; height: 16px; } .tl--deck i { width: 4px; background: var(--fire); border-radius: 1px; } .tl--deck i:nth-child(1) { height: 40%; } .tl--deck i:nth-child(2) { height: 70%; } .tl--deck i:nth-child(3) { height: 100%; }
+  .tl--ic { color: var(--fire-3); } .tl--ic :global(svg) { width: 17px; height: 17px; }
+  .bs__skip { flex: none; display: inline-flex; gap: 6px; font: 600 13px/1 var(--body); color: var(--muted); text-decoration: none; padding: 9px 14px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line-2); transition: color .3s, box-shadow .3s; }
   .bs__skip:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--fire-2); }
 
   /* ---------- Panels ---------- */
   .bs__panels { display: grid; grid-template-columns: minmax(0, 1fr); align-self: center; min-width: 0; }
   .bs__panel { grid-area: 1 / 1; min-width: 0; align-self: center; opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity .45s, transform .6s var(--ease-out), visibility 0s .45s; }
   .bs__panel.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .5s .12s, transform .7s .12s var(--ease-out), visibility 0s; }
-  .bs__h { font-size: clamp(30px, 3vw, 46px); margin-bottom: 18px; }
-  .bs__count { font: 700 13px/1 var(--display); letter-spacing: .14em; color: var(--muted); margin: 0 0 14px; }
-  .bs__count b { color: var(--fire-3); }
-  .bs__name { font: 900 clamp(28px, 2.7vw, 40px)/1.02 var(--display); letter-spacing: -.01em; margin: 0 0 14px; text-wrap: balance; }
+  .bs__h { font-size: clamp(32px, 3.4vw, 76px); margin-bottom: 18px; }
+  .bs__name { font: 900 clamp(30px, 3vw, 68px)/1.02 var(--display); letter-spacing: -.01em; margin: 0 0 14px; text-wrap: balance; }
   .bs__name--big { font-size: clamp(32px, 3vw, 46px); }
-  .bs__line { color: var(--ink-2); font-size: 16.5px; line-height: 1.55; margin: 0 0 18px; }
+  .bs__line { color: var(--ink-2); font-size: clamp(16px, 1.15vw, 24px); line-height: 1.55; margin: 0 0 18px; }
   .bs__list { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 10px; }
-  .bs__list li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; color: var(--ink); }
+  .bs__list li { display: flex; gap: 10px; align-items: flex-start; font-size: clamp(15px, 1vw, 21px); line-height: 1.4; color: var(--ink); }
   .bs__list :global(svg) { width: 18px; height: 18px; flex: none; margin-top: 1px; color: var(--fire-2); }
-  .bs__more { font-size: 14px; }
+  .bs__more { font-size: clamp(14px, .85vw, 18px); }
   .bs__cue { font: 600 13px/1 var(--body); letter-spacing: .04em; color: var(--fire-3); margin: 8px 0 0; }
   .bs__cue-m { display: none; }
   .bs__panel .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
   /* ---------- Canvas ---------- */
-  .bs__canvas-wrap { position: relative; min-width: 0; }
+  .bs__canvas-wrap { position: relative; min-width: 0; min-height: 0; height: 100%; display: grid; place-items: center; }
   .bs__canvas {
-    position: relative; aspect-ratio: 5 / 4; max-height: calc(100svh - var(--header-h) - 56px); margin-inline: auto;
-    container-type: size; isolation: isolate; overflow: hidden; border-radius: 22px; border: 1px solid var(--line);
-    background: radial-gradient(120% 90% at 50% 0%, #1b171d, #0d0b0e 70%);
+    position: relative; aspect-ratio: 5 / 4; width: 100%; max-height: 100%; margin-inline: auto;
+    container-type: size; isolation: isolate;
     font: 400 1.5cqw/1.25 var(--body); color: var(--ink);
   }
-  .bs__canvas::before { content: ''; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(246, 242, 236, .07) 1px, transparent 1.2px); background-size: 3.2cqw 3.2cqw; mask: radial-gradient(80% 80% at 50% 50%, #000, transparent); }
+  .bs__canvas::before { content: ''; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(246, 242, 236, .07) 1px, transparent 1.2px); background-size: 3.2cqw 3.2cqw; mask: radial-gradient(60% 60% at 50% 50%, #000, transparent); }
+  .bs__embers { overflow: hidden; mask: linear-gradient(transparent, #000 25%); }
+  /* Supporting pieces sit back so the stage's one hero reads first */
+  .pc { filter: none; transition: transform .9s var(--d) cubic-bezier(.2, .8, .2, 1), opacity .55s var(--d), filter .6s; }
+  .pc[data-quiet] { filter: brightness(.55) saturate(.75); }
   .bs__glow { position: absolute; inset: 15% 20%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 90, 20, .32), transparent); filter: blur(10px); opacity: calc(.25 + var(--p) * .75); transition: opacity .6s; }
 
   /* Every piece: centred on (--x, --y) in canvas %, then scaled and rotated. Values come from the script. */
@@ -553,15 +576,15 @@ const SWATCH = [['#FF3B1F', 'Ember'], ['#FF6A13', 'Flame'], ['#FFAE2B', 'Blaze']
   .ad em { justify-self: start; font: 700 1.1cqw/1 var(--body); font-style: normal; color: #160800; background: var(--fire); padding: .7cqw 1.2cqw; border-radius: 3cqw; }
   .ad small { position: absolute; top: .8cqw; right: 1cqw; font-size: .9cqw; color: var(--muted); }
   /* Leads land in the laptop with a pulse */
-  .pc--laptop::after { content: ''; position: absolute; left: 50%; top: 45%; width: 12cqw; aspect-ratio: 1; margin: -6cqw 0 0 -6cqw; border-radius: 50%; border: .3cqw solid var(--fire-3); opacity: 0; pointer-events: none; }
-  .bs[data-s='6'] .pc--laptop::after { animation: ring 1.2s 1.6s ease-out infinite; }
+  .pc--search::after { content: ''; position: absolute; left: 50%; top: 45%; width: 12cqw; aspect-ratio: 1; margin: -6cqw 0 0 -6cqw; border-radius: 50%; border: .3cqw solid var(--fire-3); opacity: 0; pointer-events: none; }
+  .bs[data-s='6'] .pc--search::after { animation: ring 1.2s 1.6s ease-out infinite; }
   @keyframes ring { 0% { opacity: .9; transform: scale(.3); } 100% { opacity: 0; transform: scale(2.2); } }
   /* Leads stream from the three channels into the laptop */
   .leads, .flow { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
   .leads i, .flow i { position: absolute; left: 0; top: 0; width: 1.6cqw; height: 1.6cqw; margin: -.8cqw 0 0 -.8cqw; border-radius: 50%; background: radial-gradient(circle, #fff3c4, var(--fire-2) 60%, transparent 70%); box-shadow: 0 0 1.4cqw .3cqw rgba(255, 120, 30, .7); opacity: 0; }
-  .leads i:nth-child(3n + 1) { --sx: 22cqw; --sy: 26cqh; } .leads i:nth-child(3n + 2) { --sx: 84cqw; --sy: 26cqh; } .leads i:nth-child(3n + 3) { --sx: 20cqw; --sy: 80cqh; }
+  .leads i:nth-child(3n + 1) { --sx: 16cqw; --sy: 80cqh; } .leads i:nth-child(3n + 2) { --sx: 86cqw; --sy: 72cqh; } .leads i:nth-child(3n + 3) { --sx: 50cqw; --sy: 60cqh; }
   .bs[data-s='6'] .leads i { animation: lead 2.4s calc(1s + var(--i) * .32s) cubic-bezier(.5, 0, .6, 1) infinite; }
-  @keyframes lead { 0% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(.6); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(54cqw, 52cqh) scale(1.1); } }
+  @keyframes lead { 0% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(.6); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(50cqw, 38cqh) scale(1.1); } }
 
   /* 7 · Automation */
   .pc--crm { width: 46cqw; }
@@ -601,7 +624,7 @@ const SWATCH = [['#FF3B1F', 'Ember'], ['#FF6A13', 'Flame'], ['#FFAE2B', 'Blaze']
   /* Leads leave the site, into the pipeline */
   .flow i { --sx: 18cqw; --sy: 50cqh; }
   .bs[data-s='7'] .flow i { animation: flow 2.2s calc(.9s + var(--i) * .44s) ease-in-out infinite; }
-  @keyframes flow { 0% { opacity: 0; transform: translate(18cqw, 50cqh) scale(.6); } 15%, 85% { opacity: 1; } 100% { opacity: 0; transform: translate(36cqw, 22cqh) scale(1); } }
+  @keyframes flow { 0% { opacity: 0; transform: translate(14cqw, 55cqh) scale(.6); } 15%, 85% { opacity: 1; } 100% { opacity: 0; transform: translate(26cqw, 34cqh) scale(1); } }
 
   /* 8 · System fuse */
   .sysline { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
@@ -617,27 +640,31 @@ const SWATCH = [['#FF3B1F', 'Ember'], ['#FF6A13', 'Flame'], ['#FFAE2B', 'Blaze']
   @media (max-width: 900px) {
     .bs { padding-block: clamp(56px, 12vw, 96px); }
     .bs__grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-    .bs__rail { order: 1; }
+    .bs__grid { grid-template-areas: none; grid-template-rows: none; }
+    .bs__canvas-wrap, .bs__panels, .bs__bar { grid-area: auto; }
+    .bs__canvas-wrap { height: auto; }
+    .bs__bar { order: 1; padding-top: 0; }
+    .bs__track { display: none; }
+    .bs__tile { height: 22px; border-radius: 6px; } .bs__step.is-past .bs__tile { width: 22px; }
+    .tl--ic :global(svg) { width: 13px; height: 13px; } .tl--txt { font-size: 6px; }
     .bs__canvas-wrap { order: 2; }
     .bs__nav { order: 3; }
     .bs__panels { order: 4; align-self: start; }
     .bs__panel { align-self: start; }
-    .bs__kick, .bs__fuse, .bs__skip, .bs__nm { display: none; }
-    .bs__sh { display: inline; }
+    .bs__skip { display: none; }
     .bs__steps { padding: 2px 0 6px; display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
     .bs__steps::-webkit-scrollbar { display: none; }
     .bs__steps li { scroll-snap-align: center; flex: none; }
     .bs__step { width: auto; gap: 7px; padding: 9px 13px; border-radius: 99px; font-size: 13.5px; box-shadow: inset 0 0 0 1px var(--line-2); white-space: nowrap; }
     .bs__step[aria-current='step'] { box-shadow: inset 0 0 0 1px var(--fire-2); background: rgba(255, 106, 19, .1); }
-    .bs__canvas { aspect-ratio: 1 / 1; max-height: none; border-radius: 18px; touch-action: pan-y; font-size: 1.7cqw; }
-    .bs__hint { display: block; position: absolute; right: 12px; bottom: 10px; margin: 0; font: 600 12px/1 var(--body); color: var(--ink-2); background: rgba(11, 10, 12, .7); padding: 7px 11px; border-radius: 99px; transition: opacity .4s; }
+    .bs__canvas { aspect-ratio: 1 / 1; max-height: none; touch-action: pan-y; font-size: 1.7cqw; }
+    .bs__hint { display: block; position: absolute; left: 50%; transform: translateX(-50%); bottom: 18px; margin: 0; font: 600 12px/1 var(--body); color: var(--ink-2); background: rgba(11, 10, 12, .7); padding: 7px 11px; border-radius: 99px; transition: opacity .4s; }
     .bs[data-touched] .bs__hint { opacity: 0; }
-    .bs__nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .bs__nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: -54px; position: relative; z-index: 2; pointer-events: none; padding-inline: 8px; }
+    .bs__nav button { pointer-events: auto; background: rgba(11, 10, 12, .75); }
     .bs__arrow { all: unset; cursor: pointer; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink); }
     .bs__arrow :global(svg) { width: 18px; height: 18px; } .bs__arrow--prev :global(svg) { transform: scaleX(-1); }
     .bs__arrow:disabled { opacity: .3; cursor: default; }
-    .bs__dots { display: flex; gap: 6px; } .bs__dots i { width: 6px; height: 6px; border-radius: 6px; background: var(--line-2); transition: width .3s, background .3s; }
-    .bs__dots i.is-on { width: 20px; background: var(--fire-2); }
     .bs__cue-d { display: none; } .bs__cue-m { display: inline; }
     .bs__h { font-size: clamp(30px, 8vw, 40px); }
     .bs__name { font-size: clamp(26px, 7vw, 34px); }
@@ -656,34 +683,35 @@ const SWATCH = [['#FF3B1F', 'Ember'], ['#FF6A13', 'Flame'], ['#FFAE2B', 'Blaze']
 </style>
 
 <script>
-  type P = [number, number, number?, number?, number?, number?]; // x, y, scale, rotate, delay (s), opacity (0 = fly there while fading out)
+  // x, y (in % of the canvas), scale, rotate (deg), delay (s), opacity (0 = fly there while fading out), quiet (1 = supporting piece, dimmed)
+  type P = [number, number, number?, number?, number?, number?, number?];
   // Where every piece sits in each beat (0 intro, 1–7 stages, 8 the whole system). A missing beat = hidden.
+  // Each stage has ONE hero, big and centred; anything else is smaller and quiet.
   const LAYOUT: Record<string, Partial<Record<number, P>>> = {
-    card:   { 0: [50, 50, 1.25], 1: [50, 84, .6, -4], 3: [50, 82, .95, -2, .2], 8: [62, 74, .55, 0] },
-    brief:  { 1: [50, 50, 1, 0, 1.4], 2: [19, 17, .42, -3], 8: [14, 26, .36] },
-    logo:   { 2: [50, 47, 1], 3: [39, 79, .18, 0, 0, 0], 8: [38, 74, .55] },
-    pal:    { 2: [76, 28, 1, 3, .9] },
-    type:   { 2: [77, 72, 1, -3, 1.1] },
-    deck:   { 3: [50, 33, 1, 0, .5], 4: [29, 24, .8], 5: [45, 44, 1.3, 0, 0, 0], 8: [86, 26, .48] },
-    broch:  { 3: [17, 58, 1, -8, .75] },
-    one:    { 3: [83, 58, 1, 7, .9] },
-    talk:   { 4: [76, 25, .95, 0, .2] },
-    obj:    { 4: [36, 56, 1, 0, .4] },
-    meter:  { 4: [84, 56, .95, 0, .6] },
-    coach:  { 4: [50, 85, 1, 0, .8] },
-    chip1:  { 5: [17, 20, 1, -3, 1.1] },
-    chip2:  { 5: [15, 76, 1, 2, 1.3] },
-    chip3:  { 5: [79, 19, 1, 3, 1.5] },
-    toast:  { 7: [22, 21, 1, 0, 1.3] },
-    laptop: { 5: [45, 46, 1, 0, .25], 6: [54, 52, .7], 7: [20, 50, .42], 8: [50, 26, .44] },
-    tab:    { 5: [82, 55, 1, 0, .6] },
-    phone:  { 5: [67, 70, 1, 0, .8], 6: [70, 66, .85] },
-    search: { 6: [22, 24, 1, -2, .3], 8: [14, 74, .58] },
-    social: { 6: [84, 27, 1, 3, .5] },
-    ad:     { 6: [22, 80, 1, 2, .7] },
-    crm:    { 7: [62, 28, 1, 0, .2], 8: [87, 74, .44] },
-    mail:   { 7: [47, 76, 1, 0, .4] },
-    dash:   { 7: [80, 74, 1, 0, .6] },
+    card:   { 0: [50, 50, 1.5], 1: [50, 90, .5, -4, 0, 0], 3: [76, 82, .75, -4, .5, 1, 1], 8: [62, 74, .55, 0] },
+    brief:  { 1: [50, 50, 1.3, 0, 1.4], 8: [14, 26, .36] },
+    logo:   { 2: [50, 47, 1.35], 3: [50, 30, .25, 0, 0, 0], 8: [38, 74, .55] },
+    pal:    { 2: [17, 80, .72, -3, 1.2, 1, 1] },
+    type:   { 2: [84, 80, .72, 3, 1.4, 1, 1] },
+    deck:   { 3: [50, 42, 1.45, 0, .4], 4: [50, 42, .9, 0, 0, 0], 5: [48, 44, 1.3, 0, 0, 0], 8: [86, 26, .48] },
+    broch:  { 3: [15, 78, .8, -8, .7, 1, 1] },
+    one:    { 3: [86, 20, .75, 7, .8, 1, 1] },
+    obj:    { 4: [50, 45, 1.45, 0, .2] },
+    talk:   { 4: [20, 79, .66, -2, .6, 1, 1] },
+    meter:  { 4: [82, 79, .72, 2, .7, 1, 1] },
+    laptop: { 5: [50, 46, 1.38, 0, .25], 8: [50, 26, .44] },
+    tab:    { 5: [88, 64, .8, 0, .7, 1, 1] },
+    phone:  { 5: [12, 66, .9, 0, .85, 1, 1] },
+    chip1:  { 5: [24, 12, 1.15, -3, 1.1] },
+    chip2:  { 5: [50, 88, 1.15, 0, 1.25] },
+    chip3:  { 5: [76, 12, 1.15, 3, 1.4] },
+    search: { 6: [50, 34, 1.6, 0, .2], 8: [14, 74, .58] },
+    social: { 6: [86, 74, .72, 3, .6, 1, 1] },
+    ad:     { 6: [16, 79, .72, -2, .7, 1, 1] },
+    crm:    { 7: [52, 42, 1.4, 0, .2], 8: [87, 74, .44] },
+    mail:   { 7: [30, 82, .7, 0, .6, 1, 1] },
+    dash:   { 7: [76, 82, .7, 0, .7, 1, 1] },
+    toast:  { 7: [80, 12, 1.1, 2, 1.3] },
   };
   const N = 9;
 
@@ -708,13 +736,14 @@ const SWATCH = [['#FF3B1F', 'Ember'], ['#FF6A13', 'Flame'], ['#FFAE2B', 'Blaze']
         for (let i = n; i >= 0 && !at; i--) at = L[i];
         for (let i = n; i < N && !at; i++) at = L[i];
       }
-      const [x, y, sc = 1, r = 0, d = 0, o = 1] = at || [50, 50];
+      const [x, y, sc = 1, r = 0, d = 0, o = 1, q = 0] = at || [50, 50];
       if (o === 0) on = false;
       const st = el.style;
       st.setProperty('--x', String(x)); st.setProperty('--y', String(y));
       st.setProperty('--s', String(on || o === 0 ? sc : sc * .82)); st.setProperty('--r', `${r}deg`);
       st.setProperty('--o', on ? '1' : '0'); st.setProperty('--d', `${on ? d : 0}s`);
       el.toggleAttribute('data-off', !on);
+      el.toggleAttribute('data-quiet', on && q === 1);
       // A piece that has just arrived gets a light sweep
       if (on && el.dataset.was !== '1') { el.removeAttribute('data-sheen'); void el.offsetWidth; el.setAttribute('data-sheen', ''); }
       el.dataset.was = on ? '1' : '0';
