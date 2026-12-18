@@ -79,8 +79,11 @@ const process = [
       <div class="hero__phoenix" data-phoenix aria-hidden="true">
         <span class="hero__glow"></span>
         <div class="hero__tilt">
+          <img class="hero__shade" src={u('/brand/phoenix-hero.webp')} width="741" height="1100" alt="" decoding="async" />
           <img class="hero__bird" src={u('/brand/phoenix-hero.webp')} width="741" height="1100" alt="" decoding="async" fetchpriority="high" />
           <span class="hero__shine" style={`--m:url(${u('/brand/phoenix-hero.webp')})`}><i></i></span>
+          <span class="hero__cool" style={`--m:url(${u('/brand/phoenix-hero.webp')})`}></span>
+          <span class="hero__light" style={`--m:url(${u('/brand/phoenix-hero.webp')})`}></span>
         </div>
         <span class="hero__burn" style={`--m:url(${u('/brand/phoenix-hero.webp')})`}></span>
       </div>
@@ -460,8 +463,22 @@ const process = [
 
   /* The phoenix: rises out of the fire once the intro clears, follows the cursor, flares with BRANDON */
   .hero__phoenix { grid-area: 1 / 2; position: relative; z-index: 1; height: min(84svh, 860px); aspect-ratio: 741 / 1100; margin-left: 2vw; perspective: 1200px; transform: translate3d(0, calc(var(--sy, 0) * -80px), 0) scale(calc(1 + var(--sy, 0) * .08)); opacity: calc(1 - var(--sy, 0) * .7); }
-  .hero__tilt { position: absolute; inset: 0; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform .9s var(--ease-out); }
-  .hero__tilt img, .hero__shine { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero__tilt { position: absolute; inset: 0; }
+  .hero__tilt img, .hero__shine, .hero__light { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* Cursor light (app.ts phoenix()): a warm sheen and hot spot on the logo where the light is, and a soft
+     shadow thrown to the far side. The logo itself never moves. */
+  .hero__light { pointer-events: none; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; mix-blend-mode: screen;
+    background:
+      radial-gradient(circle at var(--lpx, 30%) var(--lpy, 22%), rgba(255, 246, 220, .85) 0, rgba(255, 214, 140, .45) 9%, transparent 24%),
+      radial-gradient(circle at var(--lpx, 30%) var(--lpy, 22%), rgba(255, 150, 40, .55) 0, rgba(255, 90, 20, .22) 30%, transparent 58%);
+    opacity: 0; transition: opacity 1s; }
+  :global(html:not(.intro)) .hero__light { opacity: 1; }
+  .hero__shade { filter: brightness(0) blur(14px); opacity: 0; transform: translate(calc(var(--ldx, 0) * -22px), calc(var(--ldy, 0) * -18px + 10px)) scale(.98); transition: opacity 1s; }
+  :global(html:not(.intro)) .hero__shade { opacity: .75; }
+  /* The far side of the logo cools a little. */
+  .hero__cool { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; mix-blend-mode: multiply;
+    background: radial-gradient(circle at var(--lpx, 30%) var(--lpy, 22%), transparent 0, transparent 35%, rgba(70, 30, 30, .55) 95%); opacity: 0; transition: opacity 1s; }
+  :global(html:not(.intro)) .hero__cool { opacity: 1; }
   .hero__bird { filter: drop-shadow(0 0 24px rgba(255, 80, 20, .45)); clip-path: inset(100% -25% -25% -25%); transform: translateY(14%) scale(.94); }
   .hero__glow { position: absolute; inset: -30% -60%; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(255, 96, 24, .5) 0, rgba(255, 60, 20, .16) 35%, transparent 62%); opacity: 0; transform: scale(1); transition: opacity .8s, transform .8s var(--ease-out); }
   .hero__shine { -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; overflow: hidden; opacity: 0; mix-blend-mode: screen; }

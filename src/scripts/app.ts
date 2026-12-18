@@ -619,24 +619,42 @@ function liteYT() {
 function phoenix() {
   const hero = $('[data-hero]'), bird = $('[data-phoenix]');
   if (!hero || !bird || reduced) return;
-  let raf = 0, px = 0, py = 0, sy = 0;
-  const paint = () => {
+  // The logo stays still; a warm light follows the cursor across it (--lpx/--lpy: the light's spot in % of the
+  // logo box; --ldx/--ldy: its direction from the logo's centre, -1 to 1, for the shadow and the hot side).
+  // Without a cursor (phones) the light drifts slowly on its own.
+  let raf = 0, sy = 0, tx = 30, ty = 22, x = 30, y = 22, on = true;
+  const fine = matchMedia('(pointer: fine)').matches;
+  let pointer = false;
+  const t0 = performance.now();
+  const tick = (now: number) => {
     raf = 0;
-    bird.style.setProperty('--ry', `${(px * 14).toFixed(2)}deg`);
-    bird.style.setProperty('--rx', `${(-py * 10).toFixed(2)}deg`);
+    if (!pointer) {
+      const t = (now - t0) / 1000;
+      tx = 50 + Math.sin(t * 0.33) * 42; ty = 40 + Math.sin(t * 0.21 + 1.2) * 30;
+    }
+    x += (tx - x) * 0.09; y += (ty - y) * 0.09;
+    const dx = Math.max(-1, Math.min(1, (x - 50) / 60)), dy = Math.max(-1, Math.min(1, (y - 50) / 60));
+    bird.style.setProperty('--lpx', `${x.toFixed(1)}%`);
+    bird.style.setProperty('--lpy', `${y.toFixed(1)}%`);
+    bird.style.setProperty('--ldx', dx.toFixed(3));
+    bird.style.setProperty('--ldy', dy.toFixed(3));
     bird.style.setProperty('--sy', sy.toFixed(3));
+    if (on && (!pointer || Math.abs(tx - x) > 0.1 || Math.abs(ty - y) > 0.1)) raf = requestAnimationFrame(tick);
   };
-  const queue = () => { if (!raf) raf = requestAnimationFrame(paint); };
-  if (matchMedia('(pointer: fine)').matches) {
+  const queue = () => { if (!raf && on) raf = requestAnimationFrame(tick); };
+  if (fine) {
     hero.addEventListener('pointermove', (e) => {
       const r = bird.getBoundingClientRect();
-      px = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2)));
-      py = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (innerHeight / 2)));
+      pointer = true;
+      tx = ((e.clientX - r.left) / r.width) * 100;
+      ty = ((e.clientY - r.top) / r.height) * 100;
       queue();
     });
-    hero.addEventListener('pointerleave', () => { px = py = 0; queue(); });
+    hero.addEventListener('pointerleave', () => { pointer = false; queue(); });
   }
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) queue(); }).observe(hero);
   addEventListener('scroll', () => { sy = Math.min(1, Math.max(0, (scrollY - holdPx()) / (hero.offsetHeight || 1))); queue(); }, { passive: true });
+  queue();
 }
 
 /** Scroll distance the lit-match hero holds the first screen for (0 on pages without it). */

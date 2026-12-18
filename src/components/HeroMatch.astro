@@ -141,6 +141,9 @@ const PHOENIX_VIDEO = true;
     -webkit-mask-position: 38.9% calc((-.009 + .75 * var(--burn)) * 236.97%), 0 0; mask-position: 38.9% calc((-.009 + .75 * var(--burn)) * 236.97%), 0 0; }
   /* The logo shows below the line. */
   :global(.hero--match.phx-on .hero__shine) { display: none; }
+  /* The cursor light, cooling and shadow belong to the logo, so they come and go with it. */
+  :global(html:not(.intro) .hero--match.phx-on .hero__light), :global(html:not(.intro) .hero--match.phx-on .hero__cool) { opacity: var(--burn); transition: none; }
+  :global(html:not(.intro) .hero--match.phx-on .hero__shade) { opacity: calc(var(--burn) * .75); transition: none; }
   /* A mask clips a drop-shadow at the element's box, so the logo's halo filters are off here (the glow behind it stays). */
   :global(.hero--match.phx-on .hero__bird), :global(.hero--match.phx-on .hero__tilt) { filter: none !important; }
   :global(.hero--match.phx-on .hero__bird) {
