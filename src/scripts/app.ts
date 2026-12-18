@@ -281,7 +281,44 @@ function hscroll() {
   const lead = () => (sec.classList.contains('work--handoff') && mq.matches ? (lastH || innerHeight) : 0);
   // Phones resize the viewport as the address bar shows and hides; re-measuring then would make the page jump,
   // so only a width change or a big height change re-sizes the pinned rail.
-  let lastW = 0, lastH = 0, tx = 0;
+  let lastW = 0, lastH = 0, tx = 0, tail = 0;
+  // Device showcase after the rail lands: the Bedhead card zooms into a big browser window, then an iPad,
+  // an iPhone and the copy arrive. q runs 0..1 over the extra pinned distance (tail).
+  const dv = $('[data-devices]', sec);
+  const dvDesk = dv && $<HTMLElement>('[data-dv-desk]', dv), dvSlot = dv && $<HTMLElement>('[data-dv-slot]', dv);
+  const dvPad = dv && $<HTMLElement>('[data-dv-pad]', dv), dvPhone = dv && $<HTMLElement>('[data-dv-phone]', dv);
+  const dvVideo = dv && $<HTMLVideoElement>('[data-dv-video]', dv);
+  const dvT = dv ? $$<HTMLElement>('[data-dv-t]', dv) : [], dvB = dv ? $$<HTMLElement>('[data-dv-b]', dv) : [];
+  const bhCard = $<HTMLElement>('.wc--bedhead .wc__media', sec);
+  const seg = (q: number, a: number, b: number) => Math.min(1, Math.max(0, (q - a) / (b - a)));
+  const io = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const oc = (t: number) => 1 - Math.pow(1 - t, 3);
+  let dvPlaying = false;
+  const devices = (q: number) => {
+    if (!dv || !dvDesk || !dvSlot || !bhCard) return;
+    sec.classList.toggle('dv-on', q > 0);
+    sec.classList.toggle('dv-live', q > 0.6);
+    sec.style.setProperty('--q', q.toFixed(4));
+    // Zoom: the desk window flies (position: fixed) from the card's rect to its slot, then settles into the slot.
+    const z = io(seg(q, 0, 0.36));
+    if (q > 0 && z < 1) {
+      const a = bhCard.getBoundingClientRect(), b = dvSlot.getBoundingClientRect();
+      const L = (x: number, y: number) => x + (y - x) * z;
+      dvDesk.classList.add('is-flying');
+      Object.assign(dvDesk.style, { left: `${L(a.left, b.left)}px`, top: `${L(a.top, b.top)}px`, width: `${L(a.width, b.width)}px`, height: `${L(a.height, b.height)}px` });
+    } else {
+      dvDesk.classList.remove('is-flying');
+      Object.assign(dvDesk.style, { left: '', top: '', width: '', height: '' });
+    }
+    const pa = oc(seg(q, 0.28, 0.6)), ph = oc(seg(q, 0.38, 0.7));
+    if (dvPad) { dvPad.style.transform = `translate3d(${(1 - pa) * 18}vw, ${(1 - pa) * 70}vh, 0) rotate(${(1 - pa) * 10}deg)`; dvPad.style.opacity = String(Math.min(1, pa * 3)); }
+    if (dvPhone) { dvPhone.style.transform = `translate3d(${(1 - ph) * -10}vw, ${(1 - ph) * 80}vh, 0) rotate(${(1 - ph) * -12}deg)`; dvPhone.style.opacity = String(Math.min(1, ph * 3)); }
+    const reveal = (el: HTMLElement, t: number) => { el.style.opacity = String(t); el.style.transform = `translate3d(${(1 - t) * 40}px, 0, 0)`; };
+    dvT.forEach((el, i) => reveal(el, oc(seg(q, i === dvT.length - 1 ? 0.84 : 0.52 + i * 0.05, i === dvT.length - 1 ? 0.94 : 0.68 + i * 0.05))));
+    dvB.forEach((el, i) => reveal(el, oc(seg(q, 0.64 + i * 0.07, 0.78 + i * 0.07))));
+    const play = q > 0 && q < 1;
+    if (dvVideo && play !== dvPlaying) { dvPlaying = play; if (play) dvVideo.play().catch(() => {}); else dvVideo.pause(); }
+  };
   const railSpark = () => sec.querySelector('.work__fuse .spark');
   const size = (e?: Event) => {
     if (e?.type === 'resize' && innerWidth === lastW && Math.abs(innerHeight - lastH) < 160) return;
@@ -296,7 +333,8 @@ function hscroll() {
     const lastRight = last ? track.getBoundingClientRect().left - tx + last.offsetLeft + last.offsetWidth
       - (last.offsetParent === track ? 0 : track.offsetLeft) : 0;
     const dist = last ? Math.round(lastRight - endX) : 0;
-    sec.style.height = `${lastH + lead() + Math.max(0, dist)}px`;
+    tail = dv ? Math.round(lastH * 1.9) : 0;
+    sec.style.height = `${lastH + lead() + Math.max(0, dist) + tail}px`;
     sec.dataset.dist = String(Math.max(0, dist));
     update();
   };
@@ -308,6 +346,7 @@ function hscroll() {
     const p = Math.min(1, Math.max(0, (-r.top - lead()) / (dist || 1)));
     tx = -p * dist;
     track.style.transform = `translate3d(${tx}px,0,0)`;
+    if (tail) devices(Math.min(1, Math.max(0, (-r.top - lead() - dist) / tail)));
     sec.style.setProperty('--hp', String(p));
     railSpark()?.classList.toggle('is-out', p <= 0.002 || p >= 0.998);
   };
