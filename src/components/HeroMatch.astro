@@ -383,7 +383,13 @@ const PHOENIX_VIDEO = true;
           sparks();
           cycleT = window.setTimeout(flip, HOLD);
         };
-        new MutationObserver((_, mo) => { if (hero.classList.contains('phx-on')) { mo.disconnect(); clearTimeout(cycleT); cycleT = window.setTimeout(flip, HOLD); } }).observe(hero, { attributes: true, attributeFilter: ['class'] });
+        // Starts once the clip plays, or once the page falls back to the still logo (a phone in low-power mode, data
+        // saver, a clip that can't load), where the headline still switches to BRANDON on the same beat.
+        const startCycle = () => {
+          if (!hero.classList.contains('phx-on') && !hero.classList.contains('phx-off')) return false;
+          clearTimeout(cycleT); cycleT = window.setTimeout(flip, HOLD); return true;
+        };
+        if (!startCycle()) new MutationObserver((_, mo) => { if (startCycle()) mo.disconnect(); }).observe(hero, { attributes: true, attributeFilter: ['class'] });
       }
 
       // Cursor sways the light a little toward it.
