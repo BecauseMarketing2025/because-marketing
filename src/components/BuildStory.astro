@@ -158,10 +158,10 @@ const SWATCH = [['#FF3B1F', 'Ember'], ['#FF6A13', 'Flame'], ['#FFAE2B', 'Blaze']
             <div class="crm sh"><b class="crm__t">Pipeline</b>
               <div class="crm__cols">
                 {['New', 'Qualified', 'Proposal', 'Won'].map((c, i) => (
-                  <div class="crm__col"><small>{c}</small>{Array.from({ length: 3 - Math.min(i, 2) }).map(() => <i></i>)}</div>
+                  <div class="crm__col"><small>{c}</small><i class="crm__slot"></i>{Array.from({ length: [2, 2, 1, 1][i] }).map(() => <i></i>)}</div>
                 ))}
               </div>
-              <i class="crm__mover"></i>
+              <i class="crm__mover"><span class="crm__flame"></span></i>
             </div>
           </div>
           <div class="pc pc--mail" data-pc="mail">
@@ -595,9 +595,29 @@ const SWATCH = [['#FF3B1F', 'Ember'], ['#FF6A13', 'Flame'], ['#FFAE2B', 'Blaze']
   .crm__col small { font-size: 1.05cqw; color: var(--muted); margin-bottom: .3cqw; }
   .crm__col i { height: 2.4cqw; border-radius: .5cqw; background: #2a2530; border-left: .35cqw solid var(--fire-2); }
   .crm__col:last-child i { background: rgba(255, 106, 19, .2); border-color: var(--fire-4); }
-  .crm__mover { position: absolute; left: 3cqw; top: 6.6cqw; width: 8.6cqw; height: 2.4cqw; border-radius: .5cqw; background: var(--fire); box-shadow: 0 0 1.6cqw rgba(255, 110, 20, .6); opacity: 0; }
-  .bs[data-s='7'] .crm__mover { animation: mover 3.6s 1s cubic-bezier(.6, 0, .3, 1) infinite; }
-  @keyframes mover { 0% { opacity: 0; transform: none; } 8% { opacity: 1; } 30% { transform: translateX(10.6cqw); } 55% { transform: translateX(21.2cqw); } 80%, 92% { opacity: 1; transform: translateX(31.8cqw); } 100% { opacity: 0; transform: translateX(31.8cqw); } }
+  /* Row 1 is the lead's lane: New holds it as a plain card, the other columns leave the slot open */
+  .crm__col i.crm__slot { background: transparent; border: 1px dashed rgba(246, 242, 236, .12); }
+  .crm__col:first-child i.crm__slot { background: #2a2530; border: 0; border-left: .35cqw solid var(--fire-2); }
+  .bs[data-s='7'] .crm__col:first-child i.crm__slot { visibility: hidden; }
+  /* The lead: turns orange in New, then gets hotter and darker column by column until it's on fire in Won.
+     Geometry: column pitch = (46 - 3.6 - 3) / 4 + 1 = 10.85cqw; first slot top-left = (2.8, 7.42)cqw. */
+  .crm__mover { --c: 10.85cqw; position: absolute; left: 2.8cqw; top: 7.42cqw; width: 7.85cqw; height: 2.4cqw; border-radius: .5cqw; background: #2a2530; border-left: .35cqw solid var(--fire-2); opacity: 0; }
+  .crm__flame { position: absolute; left: 6%; right: 6%; bottom: 55%; height: 5cqw; border-radius: 50% 50% 40% 40% / 70% 70% 30% 30%; background: radial-gradient(50% 60% at 50% 85%, #fff3c4, #ffc04a 30%, #ff6a13 55%, rgba(255, 59, 31, 0) 75%); filter: blur(.25cqw); transform-origin: 50% 100%; opacity: 0; pointer-events: none; }
+  .bs[data-s='7'] .crm__mover { animation: lead-run 7s 1s cubic-bezier(.6, 0, .3, 1) infinite; }
+  .bs[data-s='7'] .crm__flame { animation: lead-flame 7s 1s ease-out infinite, flicker .18s steps(2) infinite alternate; }
+  @keyframes lead-run {
+    0% { opacity: 1; transform: none; background-color: #2a2530; border-color: var(--fire-2); box-shadow: none; }
+    12% { opacity: 1; transform: none; background-color: #ffa24a; border-color: #ffe08a; box-shadow: 0 0 1.2cqw rgba(255, 160, 60, .55); }
+    16% { opacity: 1; transform: translateX(0) scale(1.06); }
+    28%, 34% { opacity: 1; transform: translateX(var(--c)); background-color: #ff6a13; border-color: #ffb347; box-shadow: 0 0 1.6cqw rgba(255, 106, 19, .65); }
+    46%, 52% { opacity: 1; transform: translateX(calc(var(--c) * 2)); background-color: #e0340d; border-color: #ff8a2a; box-shadow: 0 0 2.2cqw rgba(255, 70, 20, .75); }
+    64% { opacity: 1; transform: translateX(calc(var(--c) * 3)); background-color: #a51b07; border-color: #ff5a1f; box-shadow: 0 0 2.8cqw rgba(255, 59, 31, .85); }
+    72%, 92% { opacity: 1; transform: translateX(calc(var(--c) * 3)); background-color: #6a1004; border-color: #ffae2b; box-shadow: 0 0 3.6cqw .5cqw rgba(255, 80, 20, .95), inset 0 0 1.4cqw rgba(255, 130, 40, .85); }
+    97% { opacity: 0; transform: translateX(calc(var(--c) * 3)); background-color: #6a1004; }
+    100% { opacity: 0; transform: none; background-color: #2a2530; }
+  }
+  @keyframes lead-flame { 0%, 62% { opacity: 0; scale: .2 .1; } 70% { opacity: 1; scale: 1 1; } 92% { opacity: 1; scale: 1.05 1.1; } 97%, 100% { opacity: 0; scale: .6 .4; } }
+  @keyframes flicker { from { transform: skewX(-4deg) scaleY(.94); } to { transform: skewX(4deg) scaleY(1.06); } }
   .pc--mail { width: 27cqw; }
   .mail { padding: 1.8cqw; border-radius: 1.2cqw; background: rgba(23, 20, 26, .96); border: 1px solid var(--line-2); display: grid; gap: .8cqw; box-shadow: 0 2cqw 4cqw -1.5cqw rgba(0, 0, 0, .9); }
   .mail b { margin-bottom: .4cqw; }
