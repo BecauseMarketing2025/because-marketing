@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 const cols = ['Because Marketing', 'Freelancer', 'Agency', 'In-house team'];
+const short = ['Us', 'Freelancer', 'Agency', 'In-house'];
 const rows: { label: string; vals: (string | boolean)[] }[] = [
   { label: 'Complete strategy (brand, web, leads, sales)', vals: [true, false, true, false] },
   { label: 'Senior-level expertise', vals: [true, 'Varies', true, 'Varies'] },
@@ -26,7 +27,7 @@ const rows: { label: string; vals: (string | boolean)[] }[] = [
             <tr>
               <th scope="row">{r.label}</th>
               {r.vals.map((v, i) => (
-                <td class:list={{ us: i === 0 }}>
+                <td class:list={{ us: i === 0 }} data-col={short[i]}>
                   {v === true ? <span class="yes"><Icon name="check" /><span class="sr-only">Yes</span></span>
                     : v === false ? <span class="no"><Icon name="x" /><span class="sr-only">No</span></span>
                     : <span class="txt">{v}</span>}
@@ -43,8 +44,8 @@ const rows: { label: string; vals: (string | boolean)[] }[] = [
   .cmp__head { max-width: 760px; margin-bottom: 40px; }
   .cmp__scroll { overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--bg-2); }
   .cmp__table { width: 100%; min-width: 680px; border-collapse: collapse; }
-  /* Phones: the feature names stay pinned on the left while the columns swipe. */
-  @media (max-width: 760px) {
+  /* Tablets: the feature names stay pinned on the left while the columns swipe. */
+  @media (max-width: 760px) and (min-width: 601px) {
     .cmp__table { min-width: 560px; }
     .cmp__table th, .cmp__table td { padding: 14px 12px; }
     .cmp__table tbody th, .cmp__table thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--bg-2); box-shadow: 8px 0 14px -10px rgba(0, 0, 0, .9); font-size: 14px; min-width: 128px; }
@@ -60,4 +61,20 @@ const rows: { label: string; vals: (string | boolean)[] }[] = [
   .yes :global(svg), .no :global(svg) { width: 16px; height: 16px; }
   .txt { font-weight: 700; color: var(--ink-2); }
   .us .txt { color: var(--fire-3); }
+  /* Phones: no sideways swipe. Each feature is its own row: the name on top, then four labelled cells. */
+  @media (max-width: 600px) {
+    .cmp__scroll { overflow: visible; }
+    .cmp__table, .cmp__table tbody { display: block; min-width: 0; }
+    .cmp__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .cmp__table tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+    .cmp__table tbody tr:last-child { border-bottom: 0; }
+    .cmp__table th, .cmp__table td { border-bottom: 0; }
+    .cmp__table tbody th { grid-column: 1 / -1; padding: 16px 16px 6px; font-size: 15px; }
+    .cmp__table td { padding: 8px 4px 14px; display: grid; justify-items: center; align-content: start; gap: 6px; min-height: 64px; }
+    .cmp__table td::before { content: attr(data-col); font: 700 10.5px/1.1 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .cmp__table td.us { border-radius: 12px 12px 0 0; }
+    .cmp__table td.us::before { color: var(--fire-3); }
+    .yes, .no { width: 26px; height: 26px; }
+    .txt { font-size: 14px; line-height: 26px; }
+  }
 </style>

@@ -63,5 +63,10 @@ const sub = (t: (typeof TESTIMONIALS)[number]) => [t.role, t.company].filter(Boo
   .tst__who span { color: #6b625a; }
   .tst__card :global(.tst__ph) { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(255,106,19,.45); }
   .tst__foot { margin-top: 36px; display: flex; justify-content: center; }
+  @media (max-width: 600px) {
+    .tst__track { align-items: flex-start; }
+    .tst__card { padding: 22px; gap: 14px; }
+    .tst__card blockquote { font-size: 17px; flex: none; }
+  }
   @keyframes tscroll { to { transform: translateX(calc(-50% - 10px)); } }
 </style>

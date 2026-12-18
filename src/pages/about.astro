@@ -86,4 +86,6 @@ const ld = [{
   .where { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
   .where .h3 { margin-bottom: 6px; } .where p { margin: 0; }
   @media (max-width: 860px) { .bio { grid-template-columns: 1fr; } .bio__card { position: static; max-width: 360px; } }
+  /* Phones: the founder card is a compact name badge instead of a full-screen monogram. */
+  @media (max-width: 600px) { .bio__card { display: grid; grid-template-columns: 76px 1fr; column-gap: 16px; align-items: center; padding: 16px; max-width: none; } .bio__mono { grid-row: 1 / span 2; width: 76px; margin: 0; font-size: 34px; border-radius: 14px; } .bio__name { font-size: 22px; align-self: end; } .bio__card .muted { margin: 0; align-self: start; } }
 </style>
