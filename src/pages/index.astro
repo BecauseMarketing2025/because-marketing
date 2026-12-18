@@ -30,9 +30,9 @@ const bhPoster = await getImage({ src: bhDesk, width: 1100, format: 'webp' });
 // Hero variant. The live home page uses the lit-match hero (Brandon picked it, Dec 16);
 // 'phoenix' keeps the earlier phoenix reel available. `preview` pages are noindexed.
 // `services`: 'list' is the live services list; 'build' swaps in the "Watch us build Because Marketing" scroll story
-// (compare page /services-story, until Brandon picks one).
+// Brandon picked the story for the live home page (Dec 18); 'list' keeps the old services list available.
 interface Props { variant?: 'phoenix' | 'match'; preview?: string; services?: 'list' | 'build' }
-const { variant = 'match', preview, services = 'list' } = Astro.props;
+const { variant = 'match', preview, services = 'build' } = Astro.props;
 const svcImgs = import.meta.glob<{ default: ImageMetadata }>('../assets/services/*.jpg', { eager: true });
 const svcImg = (slug: string) => svcImgs[`../assets/services/${slug}.jpg`]?.default;
 const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
