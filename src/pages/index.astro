@@ -13,6 +13,7 @@ import LogoWall from '../components/LogoWall.astro';
 import HeroReel from '../components/HeroReel.astro';
 import HeroMatch from '../components/HeroMatch.astro';
 import StoryScroll from '../components/StoryScroll.astro';
+import BuildStory from '../components/BuildStory.astro';
 import PostCard from '../components/PostCard.astro';
 import RoiCalc from '../components/calc/RoiCalc.astro';
 import SpendCalc from '../components/calc/SpendCalc.astro';
@@ -28,8 +29,10 @@ const bhPoster = await getImage({ src: bhDesk, width: 1100, format: 'webp' });
 
 // Hero variant. The live home page uses the lit-match hero (Brandon picked it, Dec 16);
 // 'phoenix' keeps the earlier phoenix reel available. `preview` pages are noindexed.
-interface Props { variant?: 'phoenix' | 'match'; preview?: string }
-const { variant = 'match', preview } = Astro.props;
+// `services`: 'list' is the live services list; 'build' swaps in the "Watch us build Because Marketing" scroll story
+// (compare page /services-story, until Brandon picks one).
+interface Props { variant?: 'phoenix' | 'match'; preview?: string; services?: 'list' | 'build' }
+const { variant = 'match', preview, services = 'list' } = Astro.props;
 const svcImgs = import.meta.glob<{ default: ImageMetadata }>('../assets/services/*.jpg', { eager: true });
 const svcImg = (slug: string) => svcImgs[`../assets/services/${slug}.jpg`]?.default;
 const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
@@ -217,6 +220,7 @@ const process = [
   </section>
 
   <!-- ================= SERVICES ================= -->
+  {services === 'build' ? <BuildStory /> : (
   <section class="section services" aria-labelledby="svc-title">
     <div class="wrap">
       <div class="sec-head">
@@ -241,6 +245,7 @@ const process = [
       </ol>
     </div>
   </section>
+  )}
 
   <!-- ================= PROCESS ================= -->
   <section class="section process section--line" aria-labelledby="proc-title" data-proc-pin>
