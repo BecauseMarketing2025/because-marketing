@@ -4,9 +4,9 @@
 export const SEO: Record<string, { title?: string; description?: string }> = {
   '/': {
     title: 'Because Marketing | Houston Web Design & Marketing Agency',
-    description: 'Websites, branding, SEO and lead generation for small and mid-sized businesses. Wix Legend Partner with 200+ sites launched. Based in Katy, serving Houston.',
+    description: 'Websites, branding, SEO and lead generation for small and mid-sized businesses. Wix Legend Partner with 200+ sites launched. Based in Houston, TX.',
   },
-  '/about': { description: 'Meet founder Brandon Bain and the Katy, TX team behind 200+ websites, $20MM+ raised by clients and the only Happiness Guarantee in marketing.' },
+  '/about': { description: 'Meet founder Brandon Bain and the Houston, TX team behind 200+ websites, $20MM+ raised by clients and the only Happiness Guarantee in marketing.' },
   '/blog': { description: 'Marketing Cheat Codes: plain-talk strategy, sales psychology, reviews and social media advice for small business owners from founder Brandon Bain.' },
   '/brand': {
     title: 'Brand & Logo Design Agency in Houston | Because Marketing',
@@ -30,7 +30,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
   '/portfolio/texas-pro-fleet': { description: 'Texas Pro Fleet got a scroll-story website, an industries library, a fleet report builder and a customer portal, built on Wix Studio with Velo code.' },
   '/portfolio/truly-guided-plumbing': { description: 'A website for Truly Guided Plumbing, a family-owned Greater Houston plumber: emergency help up front, every service explained and easy online booking.' },
   '/portfolio/xtreme-living': { description: 'An immersive dark-luxury website for Xtreme Luxury Living’s self-funded rental program: architectural storytelling and an eligibility flow.' },
-  '/project-submit-form': { description: 'Tell us about your project: websites, branding, lead generation, social media or pitch decks. We reply within one business day. Katy & Houston, TX.' },
+  '/project-submit-form': { description: 'Tell us about your project: websites, branding, lead generation, social media or pitch decks. We reply within one business day. Houston, TX.' },
   '/services': {
     title: 'Marketing Services: Web, Branding & SEO | Because Marketing',
     description: 'Website design, branding, app development, SEO and lead generation, social media, automation, pitch decks, sales training and video for small business.',
@@ -57,6 +57,6 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
   '/strategy-guide': { description: 'Get the free Because Marketing strategy guide: how we plan budgets, pick channels, build websites that sell and measure marketing ROI.' },
   '/websites': {
     title: 'Website Design Houston | Wix & WordPress | Because Marketing',
-    description: 'Professional websites and online stores that rank, build trust and set up the sale. Wix Legend Partner with 200+ sites launched. Houston & Katy, TX.',
+    description: 'Professional websites and online stores that rank, build trust and set up the sale. Wix Legend Partner with 200+ sites launched. Houston, TX.',
   },
 };
