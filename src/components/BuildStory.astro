@@ -158,7 +158,7 @@ const SWATCH = [['#FF3B1F', 'Ember'], ['#FF6A13', 'Flame'], ['#FFAE2B', 'Blaze']
             <div class="crm sh"><b class="crm__t">Pipeline</b>
               <div class="crm__cols">
                 {['New', 'Qualified', 'Proposal', 'Won'].map((c, i) => (
-                  <div class="crm__col"><small>{c}</small><i class="crm__slot"></i>{Array.from({ length: [2, 2, 1, 1][i] }).map(() => <i></i>)}</div>
+                  <div class="crm__col"><small>{c}</small>{i === 0 && <i class="crm__lead"></i>}<span class="crm__stack">{Array.from({ length: [2, 2, 1, 1][i] }).map(() => <i></i>)}</span></div>
                 ))}
               </div>
               <i class="crm__mover"><span class="crm__flame"></span></i>
@@ -595,10 +595,17 @@ const SWATCH = [['#FF3B1F', 'Ember'], ['#FF6A13', 'Flame'], ['#FFAE2B', 'Blaze']
   .crm__col small { font-size: 1.05cqw; color: var(--muted); margin-bottom: .3cqw; }
   .crm__col i { height: 2.4cqw; border-radius: .5cqw; background: #2a2530; border-left: .35cqw solid var(--fire-2); }
   .crm__col:last-child i { background: rgba(255, 106, 19, .2); border-color: var(--fire-4); }
-  /* Row 1 is the lead's lane: New holds it as a plain card, the other columns leave the slot open */
-  .crm__col i.crm__slot { background: transparent; border: 1px dashed rgba(246, 242, 236, .12); }
-  .crm__col:first-child i.crm__slot { background: #2a2530; border: 0; border-left: .35cqw solid var(--fire-2); }
-  .bs[data-s='7'] .crm__col:first-child i.crm__slot { visibility: hidden; }
+  /* Like a real board: the lead takes the top spot in each column and pushes that column's cards down a row */
+  .crm__stack { display: grid; gap: .7cqw; }
+  .bs[data-s='7'] .crm__lead { visibility: hidden; }
+  .bs[data-s='7'] .crm__col:nth-child(1) .crm__stack { animation: stack-new 7s 1s cubic-bezier(.6, 0, .3, 1) infinite; }
+  .bs[data-s='7'] .crm__col:nth-child(2) .crm__stack { animation: stack-q 7s 1s cubic-bezier(.6, 0, .3, 1) infinite; }
+  .bs[data-s='7'] .crm__col:nth-child(3) .crm__stack { animation: stack-p 7s 1s cubic-bezier(.6, 0, .3, 1) infinite; }
+  .bs[data-s='7'] .crm__col:nth-child(4) .crm__stack { animation: stack-w 7s 1s cubic-bezier(.6, 0, .3, 1) infinite; }
+  @keyframes stack-new { 0%, 18% { transform: none; } 28%, 97% { transform: translateY(-3.1cqw); } 100% { transform: none; } }
+  @keyframes stack-q { 0%, 18% { transform: none; } 26%, 36% { transform: translateY(3.1cqw); } 46%, 100% { transform: none; } }
+  @keyframes stack-p { 0%, 36% { transform: none; } 44%, 54% { transform: translateY(3.1cqw); } 64%, 100% { transform: none; } }
+  @keyframes stack-w { 0%, 54% { transform: none; } 62%, 95% { transform: translateY(3.1cqw); } 100% { transform: none; } }
   /* The lead: turns orange in New, then gets hotter and darker column by column until it's on fire in Won.
      Geometry: column pitch = (46 - 3.6 - 3) / 4 + 1 = 10.85cqw; first slot top-left = (2.8, 7.42)cqw. */
   .crm__mover { --c: 10.85cqw; position: absolute; left: 2.8cqw; top: 7.42cqw; width: 7.85cqw; height: 2.4cqw; border-radius: .5cqw; background: #2a2530; border-left: .35cqw solid var(--fire-2); opacity: 0; }
