@@ -780,7 +780,9 @@ const SWATCH = [['#FF3B1F', 'Ember'], ['#FF6A13', 'Flame'], ['#FFAE2B', 'Blaze']
       arrows[0].disabled = n === 0; arrows[1].disabled = n === N - 1;
       if (!desk.matches) {
         s.style.setProperty('--p', String(n / (N - 1)));
-        steps[Math.max(0, Math.min(6, n - 1))]?.scrollIntoView?.({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+        // Centre the active step in its own strip only; scrollIntoView would also scroll the page to it.
+        const st = steps[Math.max(0, Math.min(6, n - 1))]?.closest('li') as HTMLElement | null, bar = st?.closest<HTMLElement>('.bs__steps');
+        if (st && bar) { const a = st.getBoundingClientRect(), c = bar.getBoundingClientRect(); bar.scrollTo({ left: bar.scrollLeft + a.left - c.left - (c.width - a.width) / 2, behavior: 'smooth' }); }
       }
       if (n >= 4) vid?.setAttribute('preload', 'auto');
       playVid();

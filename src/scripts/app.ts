@@ -622,7 +622,10 @@ function phoenix() {
   // The logo stays still; a warm light follows the cursor across it (--lpx/--lpy: the light's spot in % of the
   // logo box; --ldx/--ldy: its direction from the logo's centre, -1 to 1, for the shadow and the hot side).
   // Without a cursor (phones) the light drifts slowly on its own.
+  // The same light also plays over the hero copy (--cx/--cy: % of .hero__copylight's box).
+  const copy = $('.hero__copylight', hero);
   let raf = 0, sy = 0, tx = 30, ty = 22, x = 30, y = 22, on = true;
+  let ctx = 30, cty = 30, cx = 30, cy = 30;
   const fine = matchMedia('(pointer: fine)').matches;
   let pointer = false;
   const t0 = performance.now();
@@ -631,15 +634,18 @@ function phoenix() {
     if (!pointer) {
       const t = (now - t0) / 1000;
       tx = 50 + Math.sin(t * 0.33) * 42; ty = 40 + Math.sin(t * 0.21 + 1.2) * 30;
+      ctx = 50 + Math.sin(t * 0.27 + .6) * 46; cty = 45 + Math.sin(t * 0.19 + 2.1) * 40;
     }
     x += (tx - x) * 0.09; y += (ty - y) * 0.09;
+    cx += (ctx - cx) * 0.09; cy += (cty - cy) * 0.09;
+    if (copy) { copy.style.setProperty('--cx', `${cx.toFixed(1)}%`); copy.style.setProperty('--cy', `${cy.toFixed(1)}%`); }
     const dx = Math.max(-1, Math.min(1, (x - 50) / 60)), dy = Math.max(-1, Math.min(1, (y - 50) / 60));
     bird.style.setProperty('--lpx', `${x.toFixed(1)}%`);
     bird.style.setProperty('--lpy', `${y.toFixed(1)}%`);
     bird.style.setProperty('--ldx', dx.toFixed(3));
     bird.style.setProperty('--ldy', dy.toFixed(3));
     bird.style.setProperty('--sy', sy.toFixed(3));
-    if (on && (!pointer || Math.abs(tx - x) > 0.1 || Math.abs(ty - y) > 0.1)) raf = requestAnimationFrame(tick);
+    if (on && (!pointer || Math.abs(tx - x) > 0.1 || Math.abs(ty - y) > 0.1 || Math.abs(ctx - cx) > 0.1 || Math.abs(cty - cy) > 0.1)) raf = requestAnimationFrame(tick);
   };
   const queue = () => { if (!raf && on) raf = requestAnimationFrame(tick); };
   if (fine) {
@@ -648,6 +654,7 @@ function phoenix() {
       pointer = true;
       tx = ((e.clientX - r.left) / r.width) * 100;
       ty = ((e.clientY - r.top) / r.height) * 100;
+      if (copy) { const c = copy.getBoundingClientRect(); ctx = ((e.clientX - c.left) / c.width) * 100; cty = ((e.clientY - c.top) / c.height) * 100; }
       queue();
     });
     hero.addEventListener('pointerleave', () => { pointer = false; queue(); });

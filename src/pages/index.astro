@@ -88,6 +88,7 @@ const process = [
         <span class="hero__burn" style={`--m:url(${u('/brand/phoenix-hero.webp')})`}></span>
       </div>
       <div class="hero__copy">
+        <span class="hero__copylight" aria-hidden="true"></span>
         <p class="kicker hero__kicker">Expert brand &amp; growth agency</p>
         <h1 id="hero-title" class="sr-only">Because Marketing: Your Brand On Fire. Websites, branding and lead generation for growing businesses.</h1>
         <Tagline as="p" class="hero__tg" hover={variant !== 'match'} />
@@ -445,6 +446,17 @@ const process = [
   @keyframes heat { to { transform: translateY(-4%) scale(1.04); } }
   .hero__inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
   .hero__copy { position: relative; z-index: 2; grid-area: 1 / 1; }
+  /* Cursor light on the copy (app.ts phoenix()): an overlay blend lifts the letters where the light is and
+     keeps the near-black page dark (overlay doubles darks, so the background barely changes). */
+  .hero__copylight { position: absolute; inset: -8% -6%; z-index: 5; pointer-events: none; mix-blend-mode: overlay; opacity: 0; transition: opacity 1.2s;
+    background: radial-gradient(circle at var(--cx, 30%) var(--cy, 30%), rgba(255, 236, 200, .95) 0, rgba(255, 190, 110, .6) 12%, rgba(255, 150, 70, .25) 26%, transparent 42%); }
+  /* A second, tighter pass makes the hot spot read on the bright letters. */
+  .hero__copylight::after { content: ''; position: absolute; inset: 0; mix-blend-mode: overlay;
+    background: radial-gradient(circle at var(--cx, 30%) var(--cy, 30%), rgba(255, 240, 210, .9) 0, rgba(255, 200, 120, .4) 10%, transparent 24%); }
+  /* Soft edges, so the light's box never shows where it crosses the phoenix (phones) or the page. */
+  .hero__copylight { -webkit-mask: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-composite: source-in;
+    mask: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-composite: intersect; }
+  :global(html:not(.intro)) .hero__copylight { opacity: 1; }
   :global(.hero__tg) { font-size: clamp(54px, 7.6vw, 132px); cursor: default; user-select: none; -webkit-tap-highlight-color: transparent; }
   /* FOUNDER sits tight under BAIN and lines up with its right edge (the negative margin cancels its trailing letter-spacing). */
   :global(.hero__tg .tg__bain) { justify-items: end; gap: 0; }
