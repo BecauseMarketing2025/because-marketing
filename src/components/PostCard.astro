@@ -8,7 +8,7 @@ const date = p.data.date.toLocaleDateString('en-US', { month: 'short', day: 'num
 <a class:list={['pc card card--glow', { 'pc--feature': feature }]} href={u(`/post/${p.id}`)} data-reveal style={`--d:${i % 3}`}>
   <div class="pc__img">
     {p.data.cover
-      ? <img src={wixImg(p.data.cover, feature ? 1200 : 720, feature ? 700 : 420)} alt="" width={feature ? 1200 : 720} height={feature ? 700 : 420} loading={feature ? 'eager' : 'lazy'} decoding="async" />
+      ? <img src={wixImg(p.data.cover, feature ? 1200 : 720, feature ? 700 : 420)} alt={p.data.title} width={feature ? 1200 : 720} height={feature ? 700 : 420} loading={feature ? 'eager' : 'lazy'} decoding="async" />
       : <div class="pc__ph" aria-hidden="true"><span>{p.data.title.split(' ').slice(0, 3).join(' ')}</span></div>}
   </div>
   <div class="pc__body">

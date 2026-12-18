@@ -1,0 +1,62 @@
+// Search-result titles and descriptions, kept apart from on-page copy so they can be tuned for Google
+// (titles about 60 characters, descriptions about 150-160) without changing what visitors read on the page.
+// Keys are production paths. Base.astro uses these when present.
+export const SEO: Record<string, { title?: string; description?: string }> = {
+  '/': {
+    title: 'Because Marketing | Houston Web Design & Marketing Agency',
+    description: 'Websites, branding, SEO and lead generation for small and mid-sized businesses. Wix Legend Partner with 200+ sites launched. Based in Katy, serving Houston.',
+  },
+  '/about': { description: 'Meet founder Brandon Bain and the Katy, TX team behind 200+ websites, $20MM+ raised by clients and the only Happiness Guarantee in marketing.' },
+  '/blog': { description: 'Marketing Cheat Codes: plain-talk strategy, sales psychology, reviews and social media advice for small business owners from founder Brandon Bain.' },
+  '/brand': {
+    title: 'Brand & Logo Design Agency in Houston | Because Marketing',
+    description: 'Logo design, logo refreshes and brand guidelines that define what makes you different, applied across every touchpoint. Houston brand design agency.',
+  },
+  '/free-resources': { description: 'Free marketing tools: ROI, spend, website ROI and social media calculators, a channel finder, a strategy guide and a free 15-minute consultation.' },
+  '/happiness-guarantee': { description: 'Walk away after the first draft and owe nothing more, or end a service contract early for half the remaining term, credited to future work.' },
+  '/marketing-channel-finder': { description: 'Answer nine quick questions and get a ranked plan across SEO, Google Ads, social, email, direct mail and billboards, with a suggested budget split.' },
+  '/marketing-roi-calculator': { description: 'See your true marketing ROI with margin, average ticket, repeat customers and referrals. Get break-even, ROAS, lifetime value and LTV:CAC in seconds.' },
+  '/portfolio': { description: 'Case studies from Because Marketing: websites, brands, apps and SEO for Lakeside Floors To Go, Texas Pro Fleet, RohmTek, Bedhead Marketing and more.' },
+  '/portfolio/bedhead-marketing': { description: 'Bedhead Marketing is our sister company, focused on building bedding brands. We designed and built its scroll-driven site for mattress industry buyers.' },
+  '/portfolio/bednet': {
+    title: 'BedNet Industry Network App Case Study | Because Marketing',
+    description: 'BedNet is a members-only network for mattress and furniture pros. We built the web app: verified applications, LinkedIn sign-in and member approvals.',
+  },
+  '/portfolio/cowboy-jack': { description: 'A kid-friendly, parent-approved website for Cowboy Jack: episodes, a merch shop, a rewards program and partner pages in one bright, playful brand.' },
+  '/portfolio/know-your-worth-counseling': { description: 'How Because Marketing runs SEO for Know Your Worth Counseling: statewide telehealth visibility across Texas, service-page structure and local signals.' },
+  '/portfolio/lakeside': { description: 'How we rebuilt the homepage for Lakeside Floors To Go, a family-owned Huffman, TX flooring showroom, with a cinematic hero and live sale countdown.' },
+  '/portfolio/rohmtek': { description: 'A website redesign for RohmTek, a Houston analytical instrument rental and lab services company, with an instrument finder for every field job.' },
+  '/portfolio/school-safety-solutions': { description: 'School Safety Solutions helps K-12 schools with safety assessments, training and support. We built a calm, credible Wix Studio site for school leaders.' },
+  '/portfolio/texas-pro-fleet': { description: 'Texas Pro Fleet got a scroll-story website, an industries library, a fleet report builder and a customer portal, built on Wix Studio with Velo code.' },
+  '/portfolio/truly-guided-plumbing': { description: 'A website for Truly Guided Plumbing, a family-owned Greater Houston plumber: emergency help up front, every service explained and easy online booking.' },
+  '/portfolio/xtreme-living': { description: 'An immersive dark-luxury website for Xtreme Luxury Living’s self-funded rental program: architectural storytelling and an eligibility flow.' },
+  '/project-submit-form': { description: 'Tell us about your project: websites, branding, lead generation, social media or pitch decks. We reply within one business day. Katy & Houston, TX.' },
+  '/services': {
+    title: 'Marketing Services: Web, Branding & SEO | Because Marketing',
+    description: 'Website design, branding, app development, SEO and lead generation, social media, automation, pitch decks, sales training and video for small business.',
+  },
+  '/services/app-development': {
+    title: 'Custom Web App Development | Because Marketing',
+    description: 'Custom web apps built right: member portals, private networks, dashboards, booking and quoting tools, with sign-in, approvals and integrations.',
+  },
+  '/services/lead-generation': { description: 'Get found and turn clicks into clients with measurable lead generation: local SEO, Google Business, paid ads, landing pages and call tracking.' },
+  '/services/marketing-automation': { description: 'Follow-up that never forgets: email drip campaigns, CRM workflows, lead routing and reporting so your marketing runs consistently and measurably.' },
+  '/services/sales-training': {
+    title: 'Sales Training for Small Business | Because Marketing',
+    description: 'Turn more leads into customers with proven scripts, a clear sales process, objection handling, CRM habits and ongoing coaching for your team.',
+  },
+  '/services/social-media-marketing': { description: 'Social media that pays off: on-brand content, community management and ads across Facebook, Instagram, LinkedIn, TikTok and YouTube.' },
+  '/services/video-production': { title: 'Video Production & 3D Renderings | Because Marketing' },
+  '/site-design-estimator': { description: 'Free website ROI calculator: estimate what your site earns today and what a redesign could add from better conversion rates and SEO traffic.' },
+  '/site-features': { description: 'What goes into every Because Marketing website: custom, interactive, fast, built to rank and built to sell, at 30–40% less than comparable agencies.' },
+  '/social-media-management-estimator': {
+    title: 'Social Media Time & Cost Calculator | Because Marketing',
+    description: 'See how many hours a month your business spends on social media and what that time really costs, based on platforms, posting and your hourly value.',
+  },
+  '/spend-calculator': { description: 'How much should you spend on marketing? Estimate a budget from revenue, growth goals, competition and business age, with a suggested channel split.' },
+  '/strategy-guide': { description: 'Get the free Because Marketing strategy guide: how we plan budgets, pick channels, build websites that sell and measure marketing ROI.' },
+  '/websites': {
+    title: 'Website Design Houston | Wix & WordPress | Because Marketing',
+    description: 'Professional websites and online stores that rank, build trust and set up the sale. Wix Legend Partner with 200+ sites launched. Houston & Katy, TX.',
+  },
+};

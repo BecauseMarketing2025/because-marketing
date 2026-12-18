@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import Intro from '../components/Intro.astro';
 import { SITE } from '../data/site';
 import { u, canonical } from '../data/url';
+import { SEO } from '../data/seo';
 
 interface Props {
   title: string;
@@ -18,13 +19,16 @@ interface Props {
   published?: string;
   noindex?: boolean;
 }
-const {
-  title, description, image = SITE.ogImage, type = 'website', jsonLd = [], crumbs, published,
-} = Astro.props;
+const { image = SITE.ogImage, type = 'website', jsonLd = [], crumbs, published } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.props.path ?? (Astro.url.pathname.replace(base, '') || '/');
 const canon = canonical(path === '/' ? '' : path);
-const fullTitle = title.includes('Because Marketing') ? title : `${title} | Because Marketing`;
+// Search titles / descriptions: a tuned override from data/seo.ts wins over the page's own.
+const seo = SEO[path] ?? {};
+const title = seo.title ?? Astro.props.title;
+const description = seo.description ?? Astro.props.description;
+// Add the brand unless the title already has it or would run past what Google shows (~62 characters).
+const fullTitle = title.includes('Because Marketing') || title.length + 20 > 62 ? title : `${title} | Because Marketing`;
 const ogImage = image.startsWith('http') ? image : SITE.canonical + image;
 const noindex = Astro.props.noindex || import.meta.env.PUBLIC_NOINDEX === 'true';
 
