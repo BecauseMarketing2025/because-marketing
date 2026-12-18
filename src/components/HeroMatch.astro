@@ -206,8 +206,11 @@ const PHOENIX_VIDEO = true;
       if (desktop.matches) {
         // Desktop: the clip stands on the bottom of the hero, so the hand runs off the bottom edge (no cut line
         // under it), centred under the logo's place; the real match follows the clip.
-        const Wc = box.offsetWidth;
-        Hp = Wc * 2.03;
+        // The clip is capped so its wingtips stay just under the menu, keeping the phoenix up in the top right.
+        const headH = parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) || 72;
+        Hp = Math.min(box.offsetWidth * 2.03, (H - headH - 8) / (.96 - .092));
+        const Wc = Hp / 2.03;
+        hero.style.setProperty('--vw', `${Wc.toFixed(1)}px`);
         const hx = px('--fx', W) + Wc * .008;
         top = H - Hp * .96;
         const hy = top + Hp * .673;
@@ -235,7 +238,10 @@ const PHOENIX_VIDEO = true;
     // The hero is sticky (the next sections slide up over it). When it is taller than the screen, it sticks
     // with its bottom edge on the screen's bottom, so its buttons can still be reached.
     const stick = () => hero.style.setProperty('top', `${Math.min(0, innerHeight - hero.offsetHeight)}px`);
+    // Desktop: the hero leaves room for the feature strip, so the strip starts inside the first screen.
+    const usp = document.querySelector<HTMLElement>('.usp');
     const aim = () => {
+      if (usp) root.style.setProperty('--usp-h', `${usp.offsetHeight}px`);
       stick();
       // On desktop the flame is locked to the phoenix: centred under it, a little below its base, at any
       // screen size. (Phones keep the CSS position beside the logo.)

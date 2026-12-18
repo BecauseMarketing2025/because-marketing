@@ -483,6 +483,14 @@ const process = [
   .hero__scroll { position: absolute; left: 50%; bottom: 22px; width: 26px; height: 42px; border: 1.5px solid var(--line-2); border-radius: 20px; transform: translateX(-50%); }
   .hero__scroll span { position: absolute; left: 50%; top: 8px; width: 3px; height: 8px; margin-left: -1.5px; border-radius: 2px; background: var(--fire-3); animation: wheel 1.8s ease-in-out infinite; }
   @keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 80% { transform: translateY(14px); opacity: 0; } 100% { opacity: 0; } }
+  /* Desktop: the hero ends where the feature strip begins, so the strip sits at the bottom of the first screen.
+     Short screens keep a usable hero and show only the top of the strip. */
+  @media (min-width: 1001px) {
+    .hero { min-height: max(600px, calc(100svh - var(--usp-h, 220px))); padding-bottom: clamp(32px, 5vh, 56px); }
+    :global(.hero__tg) { font-size: clamp(54px, min(6.8vw, 11.5svh), 124px); }
+    .hero__foot { margin-top: clamp(24px, 3.4vh, 44px); gap: 24px; }
+    .hero__scroll { display: none; }
+  }
   @media (max-width: 1000px) {
     .hero { min-height: 100svh; align-items: flex-end; }
     .hero__inner { grid-template-columns: minmax(0, 1fr); }
