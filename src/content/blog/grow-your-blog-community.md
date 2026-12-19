@@ -1,6 +1,7 @@
 ---
 title: "Why \"Giving Back\" is always a part of Wealth Strategy"
 date: 2018-10-12T11:08:00.387Z
+updated: 2026-12-19T12:00:00.000Z
 excerpt: "When I talk to clients, one of the first questions I get is, \"How much money are we going to have to give?\" They are often absolutely shocked when I say \"$0.00 is okay\"."
 description: "Why giving back belongs in every wealth strategy, why your time can matter more than cash, and how cause marketing delivers results on multiple fronts."
 categories: ["your-community"]

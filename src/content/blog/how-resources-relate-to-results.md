@@ -1,6 +1,7 @@
 ---
 title: "How Resources Relate to Results"
 date: 2021-09-10T16:18:36.568Z
+updated: 2026-12-19T12:00:00.000Z
 excerpt: "In Marketing, Time is one of your most valuable resources (and ours as well). If we have more time, then we have more opportunities to learn."
 description: "Why marketing quality is a function of time, how budget-based pricing works, and how to decide whether a marketer is the right fit for your project."
 categories: ["marketing-strategy"]

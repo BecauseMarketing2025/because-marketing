@@ -48,3 +48,15 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      # Tell Bing (and other IndexNow engines) about every URL in the live sitemap, so new
+      # articles are picked up right after a deploy. Google reads the sitemap's lastmod instead.
+      - name: Notify IndexNow
+        continue-on-error: true
+        run: |
+          sleep 30
+          KEY=9dab5f4a2b435a6dde6e7f47dbd6b807
+          URLS=$(curl -fsSL https://www.becausemarketing.net/sitemap-0.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | jq -R . | jq -sc .)
+          jq -n --arg key "$KEY" --argjson urls "$URLS" \
+            '{host:"www.becausemarketing.net", key:$key, keyLocation:("https://www.becausemarketing.net/"+$key+".txt"), urlList:$urls}' \
+            | curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+                -H 'Content-Type: application/json; charset=utf-8' --data-binary @-

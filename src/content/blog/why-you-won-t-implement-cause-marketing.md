@@ -1,6 +1,7 @@
 ---
 title: "Why You Won't Implement Cause Marketing"
 date: 2018-10-12T13:35:18.425Z
+updated: 2026-12-19T12:00:00.000Z
 excerpt: "When I was a child, my dad would always tell me, \"The only problem with giving is that you get so much in return\". It's absolutely true!"
 description: "Why businesses resist cause marketing, why giving is an investment not a loss, and how a big \"Because\" helps companies win against competitors."
 categories: ["your-community", "marketing-strategy"]

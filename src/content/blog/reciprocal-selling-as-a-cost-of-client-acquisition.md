@@ -1,6 +1,7 @@
 ---
 title: "Reciprocal Selling: As a Cost of Client Acquisition"
 date: 2021-10-14T11:18:21.419Z
+updated: 2026-12-19T12:00:00.000Z
 excerpt: "What is Reciprocal Selling? Why giving first builds the trust that drives buying behavior, plus 7 ways to build a reciprocal relationship with a prospect."
 description: "What is reciprocal selling? Why giving first builds trust, and 7 ideas for building reciprocal relationships with prospects as part of client acquisition cost."
 categories: ["marketing-strategy"]
