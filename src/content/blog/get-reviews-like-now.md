@@ -35,3 +35,4 @@ tool: "/marketing-roi-calculator"
 <h2>Your next step</h2>
 <p>Get your free Google marketing kit here: <a href="https://marketingkit.withgoogle.com" rel="noopener">marketingkit.withgoogle.com</a></p>
 <p>If you need help in building your online reputation, <a href="../services">check out our services</a>.</p>
+<p><strong>Keep reading:</strong> <a href="/post/google-business-profile-checklist">The Google Business Profile Checklist</a> and <a href="/post/email-automations-every-small-business-needs">the 5 emails every small business should automate</a>, including the review request.</p>

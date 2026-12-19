@@ -53,3 +53,4 @@ tool: "/spend-calculator"
 <li><strong>Advertising Effectiveness:</strong> In marketing, "If you can't measure it, it doesn't exist". You must always determine which campaigns are creating the most impact (add resources to those) and note which campaigns are struggling (pull resources from those). You'll create more efficiency with your marketing dollars! Run your numbers with our <a href="../marketing-roi-calculator">marketing ROI calculator</a>.</li>
 </ul>
 <p>Course correction is a big key to an effective advertising/marketing campaign, but you can't correct if you don't know the data. So make sure you're implementing the right tools to measure.</p>
+<p><strong>Keep reading:</strong> <a href="/post/how-much-should-a-small-business-spend-on-marketing">How much should a small business spend on marketing?</a> and <a href="/post/how-to-calculate-marketing-roi">how to calculate marketing ROI</a>.</p>

@@ -4,6 +4,7 @@ date: 2021-09-10T16:18:36.568Z
 excerpt: "In Marketing, Time is one of your most valuable resources (and ours as well). If we have more time, then we have more opportunities to learn."
 description: "Why marketing quality is a function of time, how budget-based pricing works, and how to decide whether a marketer is the right fit for your project."
 categories: []
+cover: "/blog/covers/how-resources-relate-to-results.jpg"
 minutes: 2
 takeaways:
   - "More time means more iterations, and better results."

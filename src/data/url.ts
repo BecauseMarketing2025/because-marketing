@@ -16,6 +16,8 @@ export const canonical = (path: string) => {
 };
 
 export const wixImg = (id: string, w = 1200, h = 800) => {
+  // Covers made by scripts/make-post-covers.cjs are local files (already 1200x630).
+  if (id.startsWith('/')) return u(id);
   const ext = id.split('.').pop();
   return `https://static.wixstatic.com/media/${id}/v1/fill/w_${w},h_${h},q_80,enc_auto/img.${ext}`;
 };

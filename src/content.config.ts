@@ -18,6 +18,8 @@ const blog = defineCollection({
     takeaways: z.array(z.string()).default([]),
     // Free tool promoted at the end of the post (a calculator path from TOOLS in data/blog.ts).
     tool: z.string().optional(),
+    // Questions answered at the end of the post, also published as FAQPage structured data.
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
   }),
 });
 
