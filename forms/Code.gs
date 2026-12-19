@@ -1,0 +1,227 @@
+/**
+ * Because Marketing website forms backend (Google Apps Script web app).
+ *
+ * What it does for every submission from www.becausemarketing.net:
+ *   1. Emails a lead notification to NOTIFY_TO (reply goes straight to the visitor).
+ *   2. Emails the visitor an on-brand confirmation (reply goes to NOTIFY_TO).
+ *   3. Logs the submission to a Google Sheet ("Because Marketing website leads") as a backup.
+ *
+ * Deploy: Deploy > New deployment > Web app, Execute as: Me, Who has access: Anyone.
+ * Put the /exec URL in src/data/site.ts (formEndpoint) or the repo variable PUBLIC_FORM_ENDPOINT.
+ * Run sendTestEmails() once from the editor to authorize and preview both emails.
+ */
+const CONFIG = {
+  NOTIFY_TO: 'brandon@becausemarketing.net',
+  FROM_NAME: 'Because Marketing',
+  SITE: 'https://www.becausemarketing.net',
+  PHONE: '713.855.6022',
+  PHONE_HREF: 'tel:+17138556022',
+  CALENDLY: 'https://calendly.com/because-marketing/15min',
+  LOGO: 'https://www.becausemarketing.net/email/logo.png',
+  SHEET_NAME: 'Because Marketing website leads',
+  // Confirmation emails per address per hour, and per hour overall (spam brake).
+  MAX_PER_ADDRESS: 3,
+  MAX_PER_HOUR: 40,
+};
+
+const FORMS = {
+  project: { label: 'Start a project', subject: (f) => `We've got your project details, ${f}` },
+  'website-questionnaire': { label: 'Website questionnaire', subject: (f) => `Your website questionnaire is in, ${f}` },
+};
+
+// Field order and labels for the emails and the sheet. Anything else posted is appended after these.
+const FIELDS = [
+  ['name', 'Name'], ['email', 'Email'], ['phone', 'Phone'], ['company', 'Company'], ['website', 'Current website'],
+  ['services', 'Help with'], ['budget', 'Budget'], ['timeline', 'Timeline'], ['message', 'About the project'],
+  ['business', 'Business & ideal customer'], ['primary_action', '#1 visitor action'], ['pages', 'Pages needed'],
+  ['inspiration', 'Sites they love'], ['competitors', 'Competitors'], ['assets', 'Already has'],
+  ['features', 'Features needed'], ['timing_budget', 'Launch date & budget'],
+];
+const SKIP = { 'form-name': 1, company_url: 1, page: 1 };
+
+function doGet() {
+  return json_({ ok: true, service: 'because-marketing-forms' });
+}
+
+function doPost(e) {
+  try {
+    const p = (e && e.parameters) || {};
+    const one = (k) => String((p[k] && p[k][0]) || '').trim();
+    if (one('company_url')) return json_({ ok: true }); // honeypot: bots fill it, people never see it
+
+    const formName = FORMS[one('form-name')] ? one('form-name') : 'project';
+    const data = {};
+    Object.keys(p).forEach((k) => {
+      if (SKIP[k]) return;
+      const v = p[k].map((x) => String(x).trim()).filter(String);
+      if (v.length) data[k] = v.join(', ').slice(0, 5000);
+    });
+    const email = (data.email || '').toLowerCase();
+    if (!data.name || !/^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}$/i.test(email)) {
+      return json_({ ok: false, error: 'Please add your name and a valid email.' });
+    }
+    const source = one('page') || CONFIG.SITE;
+
+    log_(formName, data, source);
+    notify_(formName, data, source);
+    if (allowConfirmation_(email)) confirm_(formName, data);
+    return json_({ ok: true });
+  } catch (err) {
+    console.error(err);
+    try { MailApp.sendEmail(CONFIG.NOTIFY_TO, 'Website form error', String(err && err.stack || err)); } catch (_) {}
+    return json_({ ok: false, error: 'Server error' });
+  }
+}
+
+/* ---------- emails ---------- */
+
+function notify_(formName, data, source) {
+  const form = FORMS[formName];
+  const rows = orderedRows_(data);
+  const html = shell_({
+    preheader: `${data.name} sent the ${form.label} form`,
+    kicker: `New lead · ${form.label}`,
+    title: esc_(data.name) + (data.company ? `<br><span style="color:#FFAE2B">${esc_(data.company)}</span>` : ''),
+    body:
+      `<p style="margin:0 0 18px">Hit reply to answer ${esc_(firstName_(data.name))} directly.</p>` +
+      table_(rows) +
+      `<p style="margin:18px 0 0;font-size:13px;color:#8a837b">Sent from <a href="${esc_(source)}" style="color:#8a837b">${esc_(source)}</a> · ${esc_(stamp_())}</p>`,
+    cta: data.phone ? { href: 'tel:' + data.phone.replace(/[^\d+]/g, ''), label: `Call ${esc_(firstName_(data.name))}` } : null,
+    footer: false,
+  });
+  MailApp.sendEmail({
+    to: CONFIG.NOTIFY_TO,
+    replyTo: data.email,
+    name: 'Because Marketing website',
+    subject: `New lead: ${data.name}${data.company ? ' (' + data.company + ')' : ''} · ${form.label}`,
+    htmlBody: html,
+    body: rows.map((r) => `${r[0]}: ${r[1]}`).join('\n') + `\n\nSent from ${source}`,
+  });
+}
+
+function confirm_(formName, data) {
+  const form = FORMS[formName];
+  const first = firstName_(data.name);
+  const recap = orderedRows_(data).filter((r) => ['Help with', 'Budget', 'Timeline', 'About the project', 'Business & ideal customer', 'Pages needed', 'Features needed', 'Launch date & budget'].indexOf(r[0]) > -1);
+  const html = shell_({
+    preheader: 'Thanks for reaching out. Here is what happens next.',
+    kicker: 'Got it',
+    title: 'You’re on<br><span style="color:#FF6A13">our radar.</span>',
+    body:
+      `<p style="margin:0 0 16px">Hi ${esc_(first)},</p>` +
+      `<p style="margin:0 0 16px">Thanks for telling us about ${data.company ? esc_(data.company) : 'your business'}. A real person (usually Brandon, our founder) will read every word and get back to you <strong style="color:#F6F2EC">within one business day</strong>.</p>` +
+      `<p style="margin:0 0 8px">Want to move faster? Grab 15 minutes on the calendar and we’ll talk it through.</p>`,
+    cta: { href: CONFIG.CALENDLY, label: 'Book a 15-minute call' },
+    after:
+      (recap.length ? `<p style="margin:28px 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a837b;font-weight:700">What you sent us</p>` + table_(recap) : '') +
+      `<p style="margin:26px 0 0">Talk soon,<br><strong style="color:#F6F2EC">The Because Marketing team</strong></p>` +
+      `<p style="margin:6px 0 0;font-size:14px;color:#8a837b">Prefer the phone? Call or text <a href="${CONFIG.PHONE_HREF}" style="color:#FFAE2B;text-decoration:none">${CONFIG.PHONE}</a>.</p>`,
+    footer: true,
+  });
+  MailApp.sendEmail({
+    to: data.email,
+    replyTo: CONFIG.NOTIFY_TO,
+    name: CONFIG.FROM_NAME,
+    subject: form.subject(first),
+    htmlBody: html,
+    body:
+      `Hi ${first},\n\nThanks for reaching out to Because Marketing. We'll get back to you within one business day.\n\n` +
+      `Want to move faster? Book a 15-minute call: ${CONFIG.CALENDLY}\nOr call/text ${CONFIG.PHONE}.\n\nTalk soon,\nThe Because Marketing team\n${CONFIG.SITE}`,
+  });
+}
+
+/** Shared dark, fire-accented layout. Table-based with inline styles so Gmail, Outlook and Apple Mail agree. */
+function shell_(o) {
+  const font = "font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif";
+  const display = "font-family:Archivo,'Arial Black','Helvetica Neue',Helvetica,Arial,sans-serif";
+  const btn = o.cta
+    ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0 4px"><tr><td bgcolor="#FF6A13" style="border-radius:999px;background:#FF6A13;background-image:linear-gradient(100deg,#FF3B1F 0%,#FF6A13 40%,#FFAE2B 80%,#FFE08A 100%)">` +
+      `<a href="${o.cta.href}" style="display:inline-block;padding:15px 28px;${font};font-size:16px;font-weight:700;color:#140a05;text-decoration:none;border-radius:999px">${o.cta.label} &rarr;</a></td></tr></table>`
+    : '';
+  const foot = o.footer
+    ? `<tr><td style="padding:26px 36px 34px;border-top:1px solid #2a2529;${font};font-size:13px;line-height:1.6;color:#8a837b">` +
+      `<strong style="color:#c9c2b9">Because Marketing</strong> · Your Brand On Fire<br>Houston, TX · <a href="${CONFIG.PHONE_HREF}" style="color:#8a837b">${CONFIG.PHONE}</a> · <a href="${CONFIG.SITE}" style="color:#8a837b">becausemarketing.net</a><br>` +
+      `You’re getting this because you filled out a form on our website. We’ll only use your details to reply.</td></tr>`
+    : '';
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="supported-color-schemes" content="dark light"><title>Because Marketing</title></head>` +
+    `<body style="margin:0;padding:0;background:#0b0a0c" bgcolor="#0b0a0c">` +
+    `<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc_(o.preheader)}</div>` +
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0b0a0c" style="background:#0b0a0c"><tr><td align="center" style="padding:28px 12px">` +
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:#121014;border:1px solid #2a2529;border-radius:20px;overflow:hidden" bgcolor="#121014">` +
+    `<tr><td height="6" style="height:6px;line-height:6px;font-size:0;background:#FF6A13;background-image:linear-gradient(100deg,#FF3B1F 0%,#FF6A13 40%,#FFAE2B 80%,#FFE08A 100%)" bgcolor="#FF6A13">&nbsp;</td></tr>` +
+    `<tr><td style="padding:30px 36px 6px"><a href="${CONFIG.SITE}"><img src="${CONFIG.LOGO}" width="84" height="134" alt="Because Marketing" style="display:block;border:0;width:84px;height:134px"></a></td></tr>` +
+    `<tr><td style="padding:22px 36px 0;${font}">` +
+    `<p style="margin:0 0 10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#FFAE2B">${o.kicker}</p>` +
+    `<h1 style="margin:0 0 22px;${display};font-size:40px;line-height:1.02;font-weight:900;letter-spacing:-.01em;color:#F6F2EC">${o.title}</h1>` +
+    `<div style="font-size:16px;line-height:1.6;color:#c9c2b9">${o.body}${btn}${o.after || ''}</div></td></tr>` +
+    `<tr><td style="height:30px;line-height:30px;font-size:0">&nbsp;</td></tr>${foot}</table>` +
+    `</td></tr></table></body></html>`;
+}
+
+function table_(rows) {
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #2a2529;border-radius:14px;border-collapse:separate;background:#0f0d10" bgcolor="#0f0d10">` +
+    rows.map((r, i) =>
+      `<tr><td valign="top" style="padding:12px 16px;${i ? 'border-top:1px solid #2a2529;' : ''}width:34%;font-size:13px;color:#8a837b;font-family:Inter,Helvetica,Arial,sans-serif">${esc_(r[0])}</td>` +
+      `<td valign="top" style="padding:12px 16px;${i ? 'border-top:1px solid #2a2529;' : ''}font-size:15px;line-height:1.5;color:#F6F2EC;font-family:Inter,Helvetica,Arial,sans-serif">${linkify_(r[0], r[1])}</td></tr>`
+    ).join('') + `</table>`;
+}
+
+/* ---------- helpers ---------- */
+
+function orderedRows_(data) {
+  const known = {};
+  const rows = [];
+  FIELDS.forEach(([k, label]) => { known[k] = 1; if (data[k]) rows.push([label, data[k]]); });
+  Object.keys(data).forEach((k) => { if (!known[k]) rows.push([k.replace(/_/g, ' '), data[k]]); });
+  return rows;
+}
+
+function linkify_(label, v) {
+  const s = esc_(v).replace(/\n/g, '<br>');
+  if (label === 'Email') return `<a href="mailto:${esc_(v)}" style="color:#FFAE2B">${s}</a>`;
+  if (label === 'Phone') return `<a href="tel:${esc_(v.replace(/[^\d+]/g, ''))}" style="color:#FFAE2B">${s}</a>`;
+  if (/^https?:\/\/\S+$/i.test(v)) return `<a href="${esc_(v)}" style="color:#FFAE2B">${s}</a>`;
+  return s;
+}
+
+function allowConfirmation_(email) {
+  const cache = CacheService.getScriptCache();
+  const k1 = 'a:' + Utilities.base64EncodeWebSafe(email).slice(0, 200);
+  const k2 = 'h:' + Utilities.formatDate(new Date(), 'UTC', 'yyyyMMddHH');
+  const n1 = Number(cache.get(k1) || 0), n2 = Number(cache.get(k2) || 0);
+  if (n1 >= CONFIG.MAX_PER_ADDRESS || n2 >= CONFIG.MAX_PER_HOUR) return false;
+  cache.put(k1, String(n1 + 1), 3600);
+  cache.put(k2, String(n2 + 1), 3600);
+  return true;
+}
+
+function log_(formName, data, source) {
+  try {
+    const props = PropertiesService.getScriptProperties();
+    let ss;
+    const id = props.getProperty('SHEET_ID');
+    if (id) ss = SpreadsheetApp.openById(id);
+    else { ss = SpreadsheetApp.create(CONFIG.SHEET_NAME); props.setProperty('SHEET_ID', ss.getId()); }
+    const sh = ss.getSheets()[0];
+    const header = ['Received', 'Form', 'Page'].concat(FIELDS.map((f) => f[1]));
+    if (sh.getLastRow() === 0) { sh.appendRow(header); sh.setFrozenRows(1); }
+    sh.appendRow([new Date(), FORMS[formName].label, source].concat(FIELDS.map((f) => data[f[0]] || '')));
+  } catch (err) {
+    console.error('Sheet log failed', err); // never block the emails on the backup log
+  }
+}
+
+function firstName_(n) { return String(n || '').trim().split(/\s+/)[0] || 'there'; }
+function stamp_() { return Utilities.formatDate(new Date(), 'America/Chicago', "EEE, MMM d 'at' h:mm a z"); }
+function esc_(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+
+/** Run once from the editor: authorizes the script and sends you both emails as a preview. */
+function sendTestEmails() {
+  const res = doPost({ parameters: {
+    'form-name': ['project'], name: ['Test Lead'], email: [CONFIG.NOTIFY_TO], phone: ['713-555-0100'], company: ['Test Co'],
+    services: ['Website', 'Lead generation & SEO'], budget: ['$5,000–$10,000'], timeline: ['Within a month'],
+    website: ['https://example.com'], message: ['This is a test submission from sendTestEmails().'], page: [CONFIG.SITE + '/project-submit-form'],
+  } });
+  console.log(res.getContent());
+}
