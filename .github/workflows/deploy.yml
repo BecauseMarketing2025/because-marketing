@@ -1,5 +1,7 @@
-name: Preview on GitHub Pages
+name: Deploy to GitHub Pages
 
+# main  -> production build for www.becausemarketing.net (indexable, served at the domain root)
+# other branches / PRs -> build + URL check only, nothing is deployed
 on:
   push:
     branches: [main, site/modern-rebuild]
@@ -11,9 +13,8 @@ permissions:
   pages: write
   id-token: write
 
-# One run per event and branch, so the pull_request run can't cancel the push run that deploys.
 concurrency:
-  group: preview-${{ github.event_name }}-${{ github.ref }}
+  group: deploy-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -26,21 +27,19 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Build (preview, noindex)
+      - name: Build (production)
         run: npm run build
         env:
-          DEPLOY_SITE: https://becausemarketing2025.github.io
-          DEPLOY_BASE: /because-marketing/
-          PUBLIC_NOINDEX: 'true'
+          # Contact form endpoint (Formspree, Web3Forms...). Set under Settings > Secrets and variables > Actions > Variables.
+          PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT }}
       - run: npm run check
+      - run: echo "www.becausemarketing.net" > dist/CNAME
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
-  # Deploys once Pages is enabled (Settings > Pages > Source: GitHub Actions).
-  # Skipped for pull_request events so PR checks stay green before that.
   deploy:
-    if: github.event_name != 'pull_request' && vars.PAGES_ENABLED == 'true'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:

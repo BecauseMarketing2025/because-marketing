@@ -23,7 +23,7 @@ Node 22+.
 | Vercel | `vercel.json` |
 | Anything else | Astro also writes a meta-refresh page at each old path |
 
-**Preview:** once GitHub Pages is enabled (Settings → Pages → Source: GitHub Actions) and the repo variable `PAGES_ENABLED=true` is set, `.github/workflows/preview.yml` publishes to GitHub Pages at `/because-marketing/` with `noindex` and a blocking `robots.txt`, so the preview never competes with the live site in Google.
+**Deploy:** `.github/workflows/deploy.yml` builds every push and PR. Pushes to `main` deploy the production build to GitHub Pages with the custom domain `www.becausemarketing.net` (Settings → Pages → Custom domain). Set the repo variable `PUBLIC_FORM_ENDPOINT` so the contact form delivers messages. Other branches only build and run the URL check.
 
 **Production build:** run `npm run build` with no env vars. Canonicals always point to `https://www.becausemarketing.net`.
 
