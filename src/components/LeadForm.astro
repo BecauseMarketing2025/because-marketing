@@ -6,12 +6,12 @@
 import Icon from './Icon.astro';
 import { SITE } from '../data/site';
 import { u } from '../data/url';
-interface Props { name: string; variant?: 'project' | 'questionnaire' | 'guide' }
+interface Props { name: string; variant?: 'project' | 'questionnaire' | 'guide' | 'contact' }
 const { name, variant = 'project' } = Astro.props;
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || SITE.formEndpoint || '';
 const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social media', 'Marketing automation', 'Pitch deck / sales materials', 'Video / 3D', 'Not sure yet'];
 ---
-<form class="lf card" name={name} method="POST" action={endpoint || u('/thank-you')} data-netlify="true" netlify-honeypot="company_url" data-lead-form data-endpoint={endpoint} data-thanks={u('/thank-you')}>
+<form class="lf card" name={name} method="POST" action={endpoint || u('/thank-you')} data-netlify="true" netlify-honeypot="company_url" data-lead-form data-endpoint={endpoint} data-thanks={variant === 'guide' ? undefined : u('/thank-you')} data-done={variant === 'guide' ? 'Sent! Check your inbox for the guide.' : undefined}>
   <input type="hidden" name="form-name" value={name} />
   <p class="sr-only"><label>Leave this empty <input name="company_url" tabindex="-1" autocomplete="off" /></label></p>
   <div class="lf__grid">
@@ -37,6 +37,9 @@ const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social me
     <div class="field"><label for={`${name}-site`}>Current website (if any)</label><input class="input" id={`${name}-site`} name="website" type="url" inputmode="url" placeholder="https://" /></div>
     <div class="field"><label for={`${name}-msg`}>Tell us about the project *</label><textarea class="textarea" id={`${name}-msg`} name="message" required placeholder="Goals, challenges, what winning looks like…"></textarea></div>
   </>}
+  {variant === 'contact' && <>
+    <div class="field"><label for={`${name}-msg`}>How can we help? *</label><textarea class="textarea" id={`${name}-msg`} name="message" required placeholder="A quick question, a project idea, anything."></textarea></div>
+  </>}
   {variant === 'questionnaire' && <>
     <div class="field"><label for={`${name}-site`}>Current website (if any)</label><input class="input" id={`${name}-site`} name="website" type="url" placeholder="https://" /></div>
     <div class="field"><label for={`${name}-q1`}>What does your business do, and who is your ideal customer? *</label><textarea class="textarea" id={`${name}-q1`} name="business" required></textarea></div>
@@ -50,8 +53,11 @@ const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social me
     <div class="field"><label for={`${name}-q6`}>Features you need</label><input class="input" id={`${name}-q6`} name="features" placeholder="Booking, store, blog, portal, calculators…" /></div>
     <div class="field"><label for={`${name}-q7`}>Launch date and budget</label><input class="input" id={`${name}-q7`} name="timing_budget" /></div>
   </>}
+  {variant === 'guide'
+    ? <p class="muted lf__fine">We’ll email you the guide. No spam, and we never share your details.</p>
+    : null}
   <div class="lf__foot">
-    <button class="btn btn--fire" type="submit">{variant === 'guide' ? 'Send me the guide' : 'Send it'} <Icon name="arrow" /></button>
+    <button class="btn btn--fire" type="submit">{variant === 'guide' ? 'Email me the guide' : 'Send it'} <Icon name="arrow" /></button>
     <p class="muted lf__alt">Prefer to talk? <a href={SITE.calendly} target="_blank" rel="noopener">Book 15 minutes</a> or call <a href={SITE.phoneHref}>{SITE.phone}</a>.</p>
   </div>
   <p class="lf__status" role="status" aria-live="polite" data-status></p>
@@ -78,9 +84,16 @@ const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social me
         const out = await res.json().catch(() => ({ ok: true }));
         if (out.ok === false) { status.textContent = out.error || 'Please check the form and try again.'; return; }
         form.reset();
-        status.textContent = 'Got it! We’ll be in touch within one business day.';
-        (window as any).dataLayer?.push({ event: 'generate_lead', form_name: form.getAttribute('name') });
-        if (form.dataset.thanks) location.href = form.dataset.thanks;
+        status.textContent = form.dataset.done || 'Got it! We’ll be in touch within one business day.';
+        // Google Analytics: count the lead, then move on (never wait more than a second for it).
+        const thanks = form.dataset.thanks;
+        let gone = false;
+        const go = () => { if (!gone && thanks) { gone = true; location.href = thanks; } };
+        const gtag = (window as any).gtag;
+        if (gtag) {
+          gtag('event', 'generate_lead', { form_name: form.getAttribute('name'), event_callback: go, event_timeout: 1000 });
+          setTimeout(go, 1100);
+        } else go();
       } catch {
         status.innerHTML = 'Something went wrong. Please call <a href="tel:+17138556022">713.855.6022</a> or <a href="https://calendly.com/because-marketing/15min">book a call</a>.';
       } finally { btn.disabled = false; }
@@ -92,6 +105,7 @@ const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social me
   .lf__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .lf__fs { border: 0; padding: 0; margin: 0; } .lf__fs legend { font-weight: 600; font-size: 14px; color: var(--ink-2); margin-bottom: 10px; padding: 0; }
   .lf__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+  .lf__fine { margin: -8px 0 0; font-size: 13px; }
   .lf__alt { margin: 0; font-size: 14px; } .lf__alt a { color: var(--ink); }
   .lf__status { margin: 0; min-height: 1em; color: var(--fire-3); font-weight: 600; } .lf__status :global(a) { color: var(--ink); }
   @media (max-width: 640px) { .lf__grid { grid-template-columns: 1fr; } }

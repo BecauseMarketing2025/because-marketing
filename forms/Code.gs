@@ -18,6 +18,7 @@ const CONFIG = {
   PHONE_HREF: 'tel:+17138556022',
   CALENDLY: 'https://calendly.com/because-marketing/15min',
   LOGO: 'https://www.becausemarketing.net/email/logo.png',
+  GUIDE: 'https://www.becausemarketing.net/guides/because-marketing-strategy-guide.pdf',
   SHEET_NAME: 'Because Marketing website leads',
   // Confirmation emails per address per hour, and per hour overall (spam brake).
   MAX_PER_ADDRESS: 3,
@@ -27,6 +28,9 @@ const CONFIG = {
 const FORMS = {
   project: { label: 'Start a project', subject: (f) => `We've got your project details, ${f}` },
   'website-questionnaire': { label: 'Website questionnaire', subject: (f) => `Your website questionnaire is in, ${f}` },
+  contact: { label: 'Contact', subject: (f) => `Thanks for reaching out, ${f}` },
+  // Strategy guide signups: no "we'll reply" promise, just the guide link.
+  'strategy-guide': { label: 'Strategy guide signup', subject: (f) => `Your Because Marketing strategy guide, ${f}`, guide: true },
 };
 
 // Field order and labels for the emails and the sheet. Anything else posted is appended after these.
@@ -102,6 +106,7 @@ function notify_(formName, data, source) {
 function confirm_(formName, data) {
   const form = FORMS[formName];
   const first = firstName_(data.name);
+  if (form.guide) return confirmGuide_(form, data, first);
   const recap = orderedRows_(data).filter((r) => ['Help with', 'Budget', 'Timeline', 'About the project', 'Business & ideal customer', 'Pages needed', 'Features needed', 'Launch date & budget'].indexOf(r[0]) > -1);
   const html = shell_({
     preheader: 'Thanks for reaching out. Here is what happens next.',
@@ -127,6 +132,30 @@ function confirm_(formName, data) {
     body:
       `Hi ${first},\n\nThanks for reaching out to Because Marketing. We'll get back to you within one business day.\n\n` +
       `Want to move faster? Book a 15-minute call: ${CONFIG.CALENDLY}\nOr call/text ${CONFIG.PHONE}.\n\nTalk soon,\nThe Because Marketing team\n${CONFIG.SITE}`,
+  });
+}
+
+function confirmGuide_(form, data, first) {
+  const html = shell_({
+    preheader: 'Here is your copy of the 2027 marketing strategy guide.',
+    kicker: 'Your free guide',
+    title: 'Your brand<br><span style="color:#FF6A13">on fire.</span>',
+    body:
+      `<p style="margin:0 0 16px">Hi ${esc_(first)},</p>` +
+      `<p style="margin:0 0 8px">Here’s your copy of the Because Marketing strategy guide: the seven-stage system we use with clients, 11 fillable worksheets and a 90-day plan.</p>`,
+    cta: { href: CONFIG.GUIDE, label: 'Download the guide (PDF)' },
+    after:
+      `<p style="margin:26px 0 0">When you’re ready to put it to work, grab 15 minutes with us: <a href="${CONFIG.CALENDLY}" style="color:#FFAE2B">book a call</a>.</p>` +
+      `<p style="margin:18px 0 0">Talk soon,<br><strong style="color:#F6F2EC">The Because Marketing team</strong></p>`,
+    footer: true,
+  });
+  MailApp.sendEmail({
+    to: data.email,
+    replyTo: CONFIG.NOTIFY_TO,
+    name: CONFIG.FROM_NAME,
+    subject: form.subject(first),
+    htmlBody: html,
+    body: `Hi ${first},\n\nHere's your copy of the Because Marketing strategy guide:\n${CONFIG.GUIDE}\n\nWhen you're ready to put it to work, book 15 minutes: ${CONFIG.CALENDLY}\n\nThe Because Marketing team\n${CONFIG.SITE}`,
   });
 }
 

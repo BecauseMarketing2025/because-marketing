@@ -38,11 +38,6 @@
       "permanent": true
     },
     {
-      "source": "/contact",
-      "destination": "/project-submit-form",
-      "permanent": true
-    },
-    {
       "source": "/recon",
       "destination": "https://pages.becausemarketing.net/recon",
       "permanent": true

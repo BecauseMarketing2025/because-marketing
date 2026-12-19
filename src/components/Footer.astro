@@ -18,6 +18,11 @@ const year = new Date().getFullYear();
         <a class="pill" href={SITE.wixPartner} target="_blank" rel="noopener"><Icon name="star" /> Wix Legend Partner</a>
         <a class="pill" href={u('/happiness-guarantee')}><Icon name="shield" /> Happiness Guarantee</a>
       </div>
+      <ul class="ftr__social" aria-label="Find us online">
+        <li><a href={SITE.google} target="_blank" rel="noopener" aria-label="Because Marketing reviews on Google"><Icon name="google" /></a></li>
+        <li><a href={SITE.social.linkedin} target="_blank" rel="noopener" aria-label="Because Marketing on LinkedIn"><Icon name="linkedin" /></a></li>
+        <li><a href={SITE.social.facebook} target="_blank" rel="noopener" aria-label="Because Marketing on Facebook"><Icon name="facebook" /></a></li>
+      </ul>
     </div>
     <nav class="ftr__fold" aria-label="Services"><p class="ftr__h">Services</p><ul>{SERVICES.map((s) => <li><a href={u(s.href)}>{s.name}</a></li>)}</ul></nav>
     <nav class="ftr__fold" aria-label="Work"><p class="ftr__h">Work</p><ul>{WORK.map((w) => <li><a href={u(`/portfolio/${w.slug}`)}>{w.short ?? w.client}</a></li>)}<li><a href={u('/websites')}>All websites</a></li></ul></nav>
@@ -26,7 +31,9 @@ const year = new Date().getFullYear();
       <p class="ftr__h">Talk to a human</p>
       <ul>
         <li><a href={SITE.phoneHref}>{SITE.phone}</a></li>
+        <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
         <li><a href={SITE.calendly} target="_blank" rel="noopener">Book a 15-minute call</a></li>
+        <li><a href={u('/contact')}>Contact us</a></li>
         <li><a href={u('/project-submit-form')}>Submit a project</a></li>
         <li><a href={u('/about')}>About Brandon & the team</a></li>
       </ul>
@@ -47,6 +54,10 @@ const year = new Date().getFullYear();
   .ftr__brand p { margin: 18px 0; font-size: 15px; max-width: 34ch; }
   .ftr__badges { display: flex; flex-wrap: wrap; gap: 8px; }
   .ftr__badges a { text-decoration: none; } .ftr__badges :global(svg) { width: 14px; height: 14px; color: var(--fire-3); }
+  .ftr ul.ftr__social { display: flex; gap: 10px; margin-top: 18px; }
+  .ftr__social a { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink-2); transition: color .2s, border-color .2s; }
+  .ftr__social a:hover { color: var(--fire-3); border-color: var(--fire-3); }
+  .ftr__social :global(svg) { width: 18px; height: 18px; }
   .ftr__h { font: 700 12px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
   .ftr ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
   .ftr ul a { text-decoration: none; color: var(--ink-2); font-size: 15px; transition: color .2s; }

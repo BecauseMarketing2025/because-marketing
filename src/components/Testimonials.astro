@@ -1,5 +1,5 @@
 ---
-import { TESTIMONIALS } from '../data/site';
+import { TESTIMONIALS, SITE } from '../data/site';
 import Icon from './Icon.astro';
 import { u } from '../data/url';
 import { Image } from 'astro:assets';
@@ -16,6 +16,7 @@ const sub = (t: (typeof TESTIMONIALS)[number]) => [t.role, t.company].filter(Boo
   <div class="wrap tst__head">
     <p class="kicker" data-reveal>Happy clients</p>
     <h2 class="h2" id="tst-title" data-reveal style="--d:1">Don’t take our word for it.</h2>
+    <a class="tst__all" href={SITE.google} target="_blank" rel="noopener" data-reveal style="--d:2">Read every review on Google <Icon name="arrow" /></a>
   </div>
   {rows.map((row, r) => (
     <div class:list={['tst__row', { 'tst__row--rev': r === 1 }]} style={`--dur:${row.length * 17 + r * 10}s`}>
@@ -47,6 +48,8 @@ const sub = (t: (typeof TESTIMONIALS)[number]) => [t.role, t.company].filter(Boo
 <style>
   .tst { overflow: hidden; }
   .tst__head { margin-bottom: 40px; }
+  .tst__all { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+  .tst__all :global(svg) { width: 16px; height: 16px; }
   .tst__row { overflow: hidden; padding-block: 10px; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
   .tst__track { display: flex; gap: 20px; width: max-content; animation: tscroll var(--dur, 70s) linear infinite; }
   .tst__row--rev .tst__track { animation-direction: reverse; }
