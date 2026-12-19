@@ -13,6 +13,8 @@ export const SITE = {
   country: 'US',
   areaServed: ['Houston', 'Katy', 'Sugar Land', 'Cypress', 'Fort Bend County', 'Texas', 'United States'],
   calendly: 'https://calendly.com/because-marketing/15min',
+  // Website forms backend (Google Apps Script web app, source in /forms/Code.gs).
+  formEndpoint: '',
   founder: { name: 'Brandon Bain', title: 'Founder & CEO' },
   sister: { name: 'Bedhead Marketing', url: 'https://www.bedheadmarketing.com' },
   wixPartner: 'https://www.wix.com/marketplace',
