@@ -75,9 +75,11 @@ const ld = [org, ...(path === '/' ? [website] : []), ...(breadcrumb ? [breadcrum
   <link rel="canonical" href={canon} />
   {noindex && <meta name="robots" content="noindex, nofollow" />}
   <meta name="theme-color" content="#0b0a0c" />
-  <link rel="icon" href={u('/favicon-48.png')} type="image/png" sizes="48x48" />
-  <link rel="icon" href={u('/favicon-32.png')} type="image/png" sizes="32x32" />
-  <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
+  <link rel="icon" href={u('/favicon.ico?v=3')} sizes="any" />
+  <link rel="icon" href={u('/favicon-48.png?v=3')} type="image/png" sizes="48x48" />
+  <link rel="icon" href={u('/favicon-32.png?v=3')} type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href={u('/apple-touch-icon.png?v=3')} />
+  <link rel="manifest" href={u('/site.webmanifest')} />
   <link rel="preload" href={u('/fonts/archivo.woff2')} as="font" type="font/woff2" crossorigin />
   <link rel="preload" href={u('/fonts/inter.woff2')} as="font" type="font/woff2" crossorigin />
   <style is:inline set:html={`@font-face{font-family:'Archivo';src:url('${u('/fonts/archivo.woff2')}') format('woff2-variations');font-weight:100 900;font-stretch:62% 125%;font-display:swap}@font-face{font-family:'Inter';src:url('${u('/fonts/inter.woff2')}') format('woff2-variations');font-weight:100 900;font-display:swap}`}></style>
