@@ -16,7 +16,7 @@ const vercel = {
   trailingSlash: false,
   redirects: [
     ...Object.entries(legacyRedirects).map(([source, destination]) => ({ source, destination, permanent: true })),
-    ...wildcardRedirects.map(([from, to]) => ({ source: from.replace('/*', '/:path*'), destination: to, permanent: true })),
+    ...wildcardRedirects.map(([from, to]) => ({ source: from.replace('/*', '/:path*'), destination: to.replace(':splat', ':path*'), permanent: true })),
   ],
   headers: [
     { source: '/_astro/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
