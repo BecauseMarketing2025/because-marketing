@@ -7,7 +7,8 @@
     "prebuild": "node scripts/gen-redirects.mjs",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "node scripts/check-urls.mjs"
+    "check": "node scripts/check-urls.mjs",
+    "covers": "node scripts/make-post-covers.cjs"
   },
   "repository": {
     "type": "git",

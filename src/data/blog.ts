@@ -13,4 +13,6 @@ export const TOOLS: Record<string, { name: string; blurb: string; cta: string }>
   '/spend-calculator': { name: 'Marketing Spend Calculator', blurb: 'Estimate how much to spend on marketing from your revenue, growth goals and market, with a suggested channel split.', cta: 'Find your budget' },
   '/marketing-roi-calculator': { name: 'Marketing ROI Calculator', blurb: 'See your true return using margin, average ticket, repeat customers and referrals. Get break-even, ROAS and lifetime value.', cta: 'Run your numbers' },
   '/marketing-channel-finder': { name: 'Marketing Channel Finder', blurb: 'Answer nine quick questions and get a ranked list of the channels that fit your business best.', cta: 'Find your channels' },
+  '/site-design-estimator': { name: 'Website ROI Calculator', blurb: 'See how many leads and how much revenue a better website could add, from your traffic, conversion rate and average sale.', cta: 'See what your site could earn' },
+  '/social-media-management-estimator': { name: 'Social Media Time Calculator', blurb: 'Add up the hours DIY social really takes each month and what that time is worth.', cta: 'Count your hours' },
 };

@@ -31,6 +31,9 @@ const html = (p.body ?? '').replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_m, d: strin
   headings.push({ depth: +d, slug, text });
   return `<h${d} id="${slug}">${inner}</h${d}>`;
 });
+// FAQ from front matter: rendered after the post and published as FAQPage data.
+const faq = p.data.faq;
+if (faq.length) headings.push({ depth: 2, slug: 'faq', text: 'Frequently asked questions' });
 const path = `/post/${p.id}`;
 const url = canonical(path);
 const crumbs = [{ name: 'Blog', href: '/blog' }, { name: p.data.title, href: path }];
@@ -58,7 +61,9 @@ const ld = [{
   author: { '@type': 'Person', '@id': `${SITE.canonical}/about#brandon`, name: SITE.founder.name, url: canonical('/about') },
   publisher: { '@id': `${SITE.canonical}/#org` }, articleSection: cats.map((c) => c.label), timeRequired: `PT${p.data.minutes}M`,
   ...(toc.length ? { hasPart: toc.filter((h) => h.depth === 2).map((h) => ({ '@type': 'WebPageElement', name: h.text, url: `${url}#${h.slug}` })) } : {}),
-}];
+}, ...(faq.length ? [{
+  '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}] : [])];
 ---
 <Base title={p.data.title} description={p.data.description} path={path} crumbs={crumbs} jsonLd={ld} type="article" image={cover} published={p.data.date.toISOString()}>
   <div class="rp" aria-hidden="true"><i data-rp></i></div>
@@ -103,7 +108,11 @@ const ld = [{
             <ul>{p.data.takeaways.map((t) => <li>{t}</li>)}</ul>
           </aside>
         )}
-        <div class="prose" data-prose set:html={html} />
+        <div class="prose" data-prose>
+          <Fragment set:html={html} />
+          {faq.length > 0 && <h2 id="faq">Frequently asked questions</h2>}
+          {faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}
+        </div>
 
         {tool && (
           <a class="tool card card--glow" href={u(tool.href)}>
@@ -310,6 +319,10 @@ const ld = [{
   .prose :global(blockquote) { position: relative; padding: 28px 28px 24px 32px; border-left: 0; border-radius: var(--radius); background: var(--bg-2); box-shadow: inset 3px 0 0 var(--fire-2); }
   .prose :global(blockquote)::before { content: '\201C'; position: absolute; right: 20px; top: -6px; font: 900 96px/1 var(--display); background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; opacity: .55; }
   .prose :global(blockquote p) { margin: 0; }
+  .prose :global(table) { display: block; overflow-x: auto; width: 100%; margin: 2em 0; border-collapse: collapse; font-size: .92em; line-height: 1.45; }
+  .prose :global(th), .prose :global(td) { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); min-width: 130px; }
+  .prose :global(thead th) { font: 700 12px/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--fire-3); border-bottom: 2px solid var(--line-2); }
+  .prose :global(tbody tr:nth-child(odd)) { background: var(--bg-2); }
   .prose :global(figure img) { border: 1px solid var(--line); }
   .prose :global(a:hover) { color: var(--fire-4); }
 
