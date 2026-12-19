@@ -1,5 +1,6 @@
 ---
-// Posts to PUBLIC_FORM_ENDPOINT when set (Formspree, Web3Forms, Basin, a Wix/Zapier webhook…).
+// Posts to the forms backend (Google Apps Script in /forms: emails Brandon + an on-brand confirmation to the visitor).
+// The URL lives in SITE.formEndpoint; the PUBLIC_FORM_ENDPOINT build variable overrides it.
 // On Netlify, the data-netlify attribute makes it work with zero config.
 // With neither, the script shows a friendly fallback with phone + booking links.
 import Icon from './Icon.astro';
@@ -7,10 +8,10 @@ import { SITE } from '../data/site';
 import { u } from '../data/url';
 interface Props { name: string; variant?: 'project' | 'questionnaire' | 'guide' }
 const { name, variant = 'project' } = Astro.props;
-const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || SITE.formEndpoint || '';
 const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social media', 'Marketing automation', 'Pitch deck / sales materials', 'Video / 3D', 'Not sure yet'];
 ---
-<form class="lf card" name={name} method="POST" action={endpoint || u('/thank-you')} data-netlify="true" netlify-honeypot="company_url" data-lead-form data-endpoint={endpoint}>
+<form class="lf card" name={name} method="POST" action={endpoint || u('/thank-you')} data-netlify="true" netlify-honeypot="company_url" data-lead-form data-endpoint={endpoint} data-thanks={u('/thank-you')}>
   <input type="hidden" name="form-name" value={name} />
   <p class="sr-only"><label>Leave this empty <input name="company_url" tabindex="-1" autocomplete="off" /></label></p>
   <div class="lf__grid">
@@ -70,11 +71,16 @@ const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social me
       }
       btn.disabled = true; status.textContent = 'Sending…';
       try {
-        const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const body = new FormData(form);
+        body.set('page', location.href.split('#')[0]);
+        const res = await fetch(endpoint, { method: 'POST', body, headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error(String(res.status));
+        const out = await res.json().catch(() => ({ ok: true }));
+        if (out.ok === false) { status.textContent = out.error || 'Please check the form and try again.'; return; }
         form.reset();
         status.textContent = 'Got it! We’ll be in touch within one business day.';
         (window as any).dataLayer?.push({ event: 'generate_lead', form_name: form.getAttribute('name') });
+        if (form.dataset.thanks) location.href = form.dataset.thanks;
       } catch {
         status.innerHTML = 'Something went wrong. Please call <a href="tel:+17138556022">713.855.6022</a> or <a href="https://calendly.com/because-marketing/15min">book a call</a>.';
       } finally { btn.disabled = false; }

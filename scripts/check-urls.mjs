@@ -21,6 +21,8 @@ const OLD = [
   '/coachlaurietracker/lexi-gillett', '/coachlaurietracker/keith-russell', '/coachlaurietracker/caroline-rice',
   '/coachlaurietracker/everly-hydock', '/coachlaurietracker/lil-joe-muehlberg',
   '/recon', '/golf', '/golf-log',
+  // Also seen in Search Console (Dec 19 2026)
+  '/home', '/contact', '/sitemap.xml', '/blog-feed.xml',
 ];
 
 let kept = 0, redirected = 0;
@@ -28,7 +30,7 @@ const missing = [];
 let wix = 0;
 for (const url of OLD) {
   if (wixPrefixes.some((p) => url.startsWith(p))) { wix++; continue; } // forwarded to the Wix subdomain by 404.astro
-  const file = url === '/' ? 'dist/index.html' : `dist${url}.html`;
+  const file = url === '/' ? 'dist/index.html' : url.endsWith('.xml') ? `dist${url}` : `dist${url}.html`;
   if (legacyRedirects[url]) {
     if (!existsSync(file) || !readFileSync(file, 'utf8').includes('http-equiv="refresh"')) missing.push(`${url} (redirect page missing)`);
     else redirected++;
