@@ -6,7 +6,7 @@ import Embers from './Embers.astro';
 // A tiny inline script in <head> adds html.intro before first paint only when it should play
 // (not on clicks between pages, not with reduced motion), so no-JS visitors never see a flash.
 ---
-<div class="intro" data-intro aria-hidden="true" style={`--burn-mask:url(${u('/brand/burn-mask.svg')});--burn-edge:url(${u('/brand/burn-edge.svg')})`}>
+<div class="intro" data-intro aria-hidden="true" style={`--burn-mask:url(${u('/brand/burn-mask-intro.svg')});--burn-edge:url(${u('/brand/burn-edge.svg')})`}>
   <div class="intro__glow"></div>
   <img class="intro__bgbird" src={u('/brand/phoenix-hero.webp')} width="741" height="1100" alt="" />
   <div class="intro__stage">
@@ -16,6 +16,7 @@ import Embers from './Embers.astro';
   <div class="intro__sparks">{Array.from({ length: 14 }).map((_, i) => <i style={`--i:${i}`}></i>)}</div>
   <button class="intro__skip" type="button" data-intro-skip tabindex="-1">Skip intro</button>
 </div>
+<div class="intro-shade" aria-hidden="true" style={`--burn-mask:url(${u('/brand/burn-mask-intro.svg')})`}><i></i></div>
 <Embers id="intro-embers" class="intro__embers" />
 <style>
   .intro { display: none; }
@@ -58,5 +59,11 @@ import Embers from './Embers.astro';
   :global(.intro__embers) { position: fixed !important; z-index: 1001; top: 132vh; height: 24vh; display: none !important; }
   :global(html.intro .intro__embers) { display: block !important; animation: embersUp 2.2s 2.4s linear forwards; }
   @keyframes embersUp { from { top: 132vh; } to { top: -68vh; } }
+  /* Soft shadow under the jagged burn edge, so the intro reads as a sheet lying on top of the page.
+     Same mask, nudged down, blurred by the wrapper (a filter on the masked element itself would be clipped). */
+  .intro-shade { display: none; }
+  :global(html.intro) .intro-shade { display: block; position: fixed; inset: 0; z-index: 999; pointer-events: none; filter: blur(16px); opacity: .85; animation: shadeOut 2.2s 2.4s linear forwards; }
+  .intro-shade i { position: absolute; inset: 0; transform: translateY(22px); background: #000; -webkit-mask: var(--burn-mask) 50% 0% / 100% 300% no-repeat; mask: var(--burn-mask) 50% 0% / 100% 300% no-repeat; animation: burnAway 2.2s 2.4s linear forwards; }
+  @keyframes shadeOut { to { visibility: hidden; } }
   @keyframes burnAway { from { -webkit-mask-position: 50% 0%; mask-position: 50% 0%; } to { -webkit-mask-position: 50% 100%; mask-position: 50% 100%; visibility: hidden; } }
 </style>
