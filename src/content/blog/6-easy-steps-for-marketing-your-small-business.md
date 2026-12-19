@@ -3,14 +3,21 @@ title: "6 Easy Steps for Marketing your Small Business"
 date: 2018-10-12T12:56:56.752Z
 excerpt: "When it comes to marketing, A LOT has changed over the last decade. Most small businesses do their own marketing."
 description: "A practical 6-step DIY marketing plan for small businesses: introspection, strategy, content, awareness, automated follow-up and tracking."
-categories: []
-minutes: 4
-cover: d12b1c_b6cdd9bf5a544267a57393c7c337c162~mv2.jpg
+categories: ["getting-started", "marketing-cheat-codes"]
+minutes: 5
+cover: "/blog/covers/6-easy-steps-for-marketing-your-small-business.jpg"
 takeaways:
   - "Budget, a plan and real time are the three things DIY marketing costs you."
   - "Know who you are and who you sell to before you spend a dollar."
   - "Automate the follow-up and track every campaign so you can course-correct."
 tool: "/spend-calculator"
+faq:
+  - q: "How do I market my small business on my own?"
+    a: "Start by defining who you serve and what makes you different, then pick one or two channels where those customers spend time, create helpful content for them, automate your follow-up and track every campaign so you can adjust."
+  - q: "How much time does DIY marketing take?"
+    a: "More than most owners expect. Planning, creating content, running ads, following up and reporting can take several hours every week, which is why it helps to count that time as a real cost."
+  - q: "What should a small business do first in marketing?"
+    a: "Get clear on your ideal customer and your message, make sure your website and Google Business Profile are in good shape, and set up tracking before you spend money on ads."
 ---
 <p>When it comes to marketing, A LOT has changed over the last decade.</p>
 <p>Most small businesses do their own marketing because they either can't hire a big firm, aren't interested in managing an employee (or paying for one) or no one is providing services that fit their niche &amp; company size.</p>

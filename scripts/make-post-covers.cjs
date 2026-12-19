@@ -36,7 +36,8 @@ const jobs = fs.readdirSync(blogDir).filter((f) => f.endsWith('.md')).flatMap((f
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   for (const j of jobs) {
     // Title: the part before a colon or question mark is the headline; the rest is the subline.
-    const m = j.title.match(/^(.+?[?:])\s+(.+)$/);
+    // A trailing "(...)" also becomes the subline.
+    const m = j.title.match(/^(.+?[?:])\s+(.+)$/) || j.title.match(/^(.+?)\s+\((.+)\)$/);
     const head = m ? m[1].replace(/:$/, '') : j.title;
     const sub = m ? m[2] : '';
     await page.setContent(`<!doctype html><html><head><style>
