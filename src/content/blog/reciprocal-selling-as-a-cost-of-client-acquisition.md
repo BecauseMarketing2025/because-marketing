@@ -6,8 +6,14 @@ description: "What is reciprocal selling? Why giving first builds trust, and 7 i
 categories: []
 minutes: 5
 cover: d12b1c_4122f8f5a9084f6c991fcbfee4c7b9ae~mv2.jpg
+takeaways:
+  - "Fear of loss moves buyers more than the hope of gain, so trust wins the sale."
+  - "Treat the gift as part of your client acquisition cost."
+  - "Give sincerely, don't sell in the same breath, and never hold a gift over anyone."
+tool: "/marketing-roi-calculator"
 ---
 <p>In sales, we're constantly focused on concepts like: Qualifying, Uncovering Need, Features &amp; Benefits, Demonstration, Closing...these are critically important steps to the traditional sales process. However, a paradigm shift has occurred where the winners are online content creators and thought leaders. Why do these companies win? Because of TRUST, the primary driver of buying behavior.</p>
+<h2>Why buyers need trust first</h2>
 <p>On the aggregate, people are moved more by the "fear of loss" than the "desire to gain". For example, the phrase, "Take this opportunity!" isn't as powerful as "Don't make a buying mistake!". As a result of our internal hard-wiring, we instinctively seek brands/service providers we trust.</p>
 <p>Reciprocity helps build that trust and familiarity. Giving as part of the sales process should not be "bolted-on", but a new foundation to be built-around. When a person or group is focused on your needs and helps you before any transaction is required, those feelings of reciprocity are developed.</p>
 <p>In my experience, the ability to demonstrate value, insight &amp; kindness helps put your service/product in a position of strength. This is why the Freemium model has been so successful, people getting familiar with a light version of a product (that adds value to their lives) which allows them to trust it more deeply, but also want to return the favor.</p>
@@ -37,6 +43,3 @@ cover: d12b1c_4122f8f5a9084f6c991fcbfee4c7b9ae~mv2.jpg
 <li>Make sure you're tracking all lines of advertising. You want to be able to assign value to your efforts and allocate resources to the most efficient marketing channels. Give this model a little more time, but make sure you're getting accurate feedback on how the customer came to you.</li>
 <li>BE.CAUSE.MARKETING. Because this is a longer sales process, you'll need justifiable reasons to contact them on a regular basis. If you are talking to them about your beliefs and passions for making an impact in the world, you have an unassailable reason to keep in touch without "selling".</li>
 </ul>
-<p><em>Brandon Bain is a Sales Optimization Strategist masquerading as a Marketer. Brandon has been called-upon for years to build sales funnels, partner channels, create marketing systems and gain market share for a wide variety of highly competitive industries.</em></p>
-<figure><img src="https://static.wixstatic.com/media/d12b1c_e091804cf3104deb82c1ba991f959608~mv2.png/v1/fit/w_1200,h_1200,q_80,enc_auto/img.png" srcset="https://static.wixstatic.com/media/d12b1c_e091804cf3104deb82c1ba991f959608~mv2.png/v1/fit/w_640,h_640,q_80,enc_auto/img.png 640w, https://static.wixstatic.com/media/d12b1c_e091804cf3104deb82c1ba991f959608~mv2.png/v1/fit/w_1200,h_1200,q_80,enc_auto/img.png 1200w" sizes="(max-width: 760px) 100vw, 720px" alt="Brandon Bain, founder of Because Marketing" loading="lazy" decoding="async"></figure>
-<p><em>As a believer in Cause Marketing, Brandon believes that the most important asset a company has is not its product or service, but its "BECAUSE". Every company has to ask themselves the question, "Why, do we do this", but only those that have the "BECAUSE...." are the ones that can truly connect with their audience.</em></p>

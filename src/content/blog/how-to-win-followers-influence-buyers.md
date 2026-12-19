@@ -6,15 +6,23 @@ description: "Dale Carnegie's lessons still apply online. How to build trust wit
 categories: ["marketing-strategy", "marketing-cheat-codes"]
 minutes: 4
 cover: d12b1c_71d7af96490541c3bf30a5221ad68a22~mv2.png
+takeaways:
+  - "Buying is emotional, so trust is the most important part of the sale."
+  - "Asking relevant follow-up questions makes people like you more."
+  - "Invite your audience into your blogs, videos, forums, social posts and live events."
+tool: "/marketing-channel-finder"
 ---
 <p><strong>Sure, the book written in 1936 is old, but a lot of lessons Carnegie preaches in "How to Win Friends and Influence People" absolutely still apply! **See book lessons at conclusion of article.</strong></p>
 <p><strong>Today, we continue down the path of developing meaningful relationships with our clients by implementing proven sales psychology (adapted for 2018). This is not "taking advantage" in a Svengalian way, rather using our understanding of how people behave and adapting our communications to more properly align to these findings.</strong></p>
+<h2>People buy from people they trust</h2>
 <p>In our blog "<a href="reciprocal-selling-as-a-cost-of-client-acquisition">How to get raving clients</a>", we discuss how people behave when buying a product or service. Hint: it's not rational, but emotional. It's not to say we are behaving <em>irrationally</em>, <strong>we actually believe we are acting out of reason</strong>. However, it's our value-judgements that we project onto data which is most important, and that's experiential/interpretative/emotional.</p>
 <p>Okay, I digress. If we accept as a premise that people behave emotionally (as a hard-coded defense mechanism we've been largely unable to transcend), then ipso facto, TRUST becomes the most critical element of the sales process.</p>
 <p>Wow! That's a lot of words to say, "We buy from people we trust".</p>
 <p>We've discussed in our previous blogs how to create more trust in the sales process; a big one is by <a href="reciprocal-selling-as-a-cost-of-client-acquisition">Reciprocal Selling</a>. Now, let's discuss using online communications.</p>
+<h2>Ask questions, get liked</h2>
 <p>A <a href="http://www.hbs.edu/faculty/Pages/item.aspx?num=52115" rel="noopener">social experiment</a> was conducted by Harvard University that shows how to get others to like you more and it's simple, <strong>Ask Questions, particularly relevant follow-up questions about the other person.</strong></p>
 <p>So how can we adapt this proven concept into developing trust with our disembodied audience online? The key translatable element is "interest and engagement". Having genuine interest in your audience and actively seeking to engage them is what endears them to you (individually) and to your brand.</p>
+<h2>Build trust with every kind of content</h2>
 <p>Here's a few tips based on the content you're creating:</p>
 <ul>
 <li><strong>Blog:</strong> Start off with a Big Question that you get from your audience or that you KNOW is on their collective mind. Alternatively, have a Q &amp; A and provide accreditation to the originator of the inquiries. You can even tag all who contribute when you post the blog on social media.</li>
@@ -23,8 +31,6 @@ cover: d12b1c_71d7af96490541c3bf30a5221ad68a22~mv2.png
 <li><strong>Social Media:</strong> Engaging the audience on social media can take many forms. A great way to start a spark is to bring up a newsworthy question that relates to your business and ask for (feedback, help, ideas, contribution). People love to be a part of solving large problems, but be careful not to look incompetent. Also, try not to be to inwardly focused like "Which logo do you like better?". A more interesting way to approach this is, "<em>When you were choosing your logo and torn between two, how did you decide? Pictures &amp; stories please</em>!"</li>
 <li><strong>Live Events:</strong> Take a poll from your audience about "4 things we are going to do on our live cast" and follow-through. A big way to engage the audience is to allow them to participate in the generation of the content.</li>
 </ul>
-<figure><img src="https://static.wixstatic.com/media/d12b1c_e091804cf3104deb82c1ba991f959608~mv2.png/v1/fit/w_1200,h_1200,q_80,enc_auto/img.png" srcset="https://static.wixstatic.com/media/d12b1c_e091804cf3104deb82c1ba991f959608~mv2.png/v1/fit/w_640,h_640,q_80,enc_auto/img.png 640w, https://static.wixstatic.com/media/d12b1c_e091804cf3104deb82c1ba991f959608~mv2.png/v1/fit/w_1200,h_1200,q_80,enc_auto/img.png 1200w" sizes="(max-width: 760px) 100vw, 720px" alt="Brandon Bain, founder of Because Marketing" loading="lazy" decoding="async"></figure>
-<p><em>Brandon Bain is the founder of Because Marketing, a company dedicated to helping small businesses deliver big results! Married for 13 years to his wife Traci, Brandon is a proud father of 3: A 9-yr old boy and twin 5-yr old girls. Brandon loves helping companies boot-strap and develop business channels.</em></p>
 <h2>Six Ways to Make People Like You</h2>
 <ol>
 <li><strong>Become genuinely interested in other people.</strong> "You can make more friends in two months by being interested in them, than in two years by making them interested in you." The only way to make quality, lasting friendships is to learn to be genuinely interested in them and their interests.</li>

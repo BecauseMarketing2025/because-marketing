@@ -5,12 +5,20 @@ excerpt: "In Marketing, Time is one of your most valuable resources (and ours as
 description: "Why marketing quality is a function of time, how budget-based pricing works, and how to decide whether a marketer is the right fit for your project."
 categories: []
 minutes: 2
+takeaways:
+  - "More time means more iterations, and better results."
+  - "Weigh total cost, quality and guarantee, not just the hourly rate."
+  - "Give a marketer your budget and timeline and let them tell you what's possible."
+tool: "/spend-calculator"
 ---
 <p>In Marketing, Time is one of your most valuable resources (and ours as well). If we have more time, then we have more opportunities to learn, better developed plans, more iterations, more results to review and ultimately better outcomes. <strong>That's why our pricing model is based on your budget. It allows us to account for our time and attention.</strong></p>
+<h2>Why we price by budget</h2>
 <p>We talk to clients every day that want to know what they will get for their marketing spend with us. We often can set the expectation on the deliverable with a combination of showing our work, discussing the number of hours it took to complete that project and giving the client our hourly rate options (single project, short campaign, long-term engagement).</p>
+<h2>See what time does to quality</h2>
 <p><strong>The difference in quality is time</strong>. The more time we have to work on a project, the more detailed nuances we can attend to. See the video below for a visual representation of that concept.</p>
 <lite-yt data-id="m3jmSrYCWYI" data-title="The difference in quality is time"><a class="lite-yt" href="https://www.youtube.com/watch?v=m3jmSrYCWYI" style="background-image:url(https://i.ytimg.com/vi/m3jmSrYCWYI/hqdefault.jpg)" aria-label="Play video: The difference in quality is time"><span class="lite-yt__play" aria-hidden="true"></span></a></lite-yt>
 <p>(skip to the end to see the results)</p>
+<h2>Look past the hourly rate</h2>
 <p>An hourly rate is only one piece of the information you'll need when determining who to trust with your marketing projects. The other factors are:</p>
 <ul>
 <li><strong>Total expense:</strong> Hourly rate multiplied by the total project hours</li>

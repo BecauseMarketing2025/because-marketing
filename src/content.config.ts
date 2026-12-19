@@ -14,6 +14,10 @@ const blog = defineCollection({
     categories: z.array(z.string()).default([]),
     minutes: z.number().default(3),
     cover: z.string().optional(),
+    // Shown as a "Key takeaways" box at the top of the post.
+    takeaways: z.array(z.string()).default([]),
+    // Free tool promoted at the end of the post (a calculator path from TOOLS in data/blog.ts).
+    tool: z.string().optional(),
   }),
 });
 
