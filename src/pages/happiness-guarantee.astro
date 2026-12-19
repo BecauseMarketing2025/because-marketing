@@ -35,10 +35,30 @@ import { u } from '../data/url';
   </section>
 
   <section class="section--tight">
-    <div class="wrap prose" style="margin-inline:0">
-      <h2>Need a breather instead?</h2>
-      <p>Contracts can be paused for one to two months on a case-by-case basis. The pause is simply added to the end of your term.</p>
-      <p>Questions? <a href={u('/project-submit-form')}>Send us a note</a> and we’ll walk you through it.</p>
+    <div class="wrap">
+      <div class="card pause" data-reveal>
+        <div class="pause__copy">
+          <p class="kicker">Pause option</p>
+          <h2 class="h3">Need a breather instead?</h2>
+          <p>Contracts can be paused for one to two months on a case-by-case basis. Nothing is lost: the paused months are simply added to the end of your term.</p>
+          <div class="btn-row">
+            <a class="btn btn--ghost btn--sm" href={u('/project-submit-form')}>Ask about a pause <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        <figure class="pause__viz" aria-label="Example: a 12-month term with a 2-month pause. The two paused months move to the end of the term.">
+          <ol class="pause__bar" aria-hidden="true">
+            {Array.from({ length: 14 }, (_, i) => {
+              const state = i === 5 || i === 6 ? 'paused' : i >= 12 ? 'added' : 'active';
+              return <li class={`m m--${state}`}><span>{state === 'paused' ? '❚❚' : ''}</span></li>;
+            })}
+          </ol>
+          <figcaption class="pause__legend">
+            <span><i class="m m--active"></i>Active month</span>
+            <span><i class="m m--paused"></i>Paused</span>
+            <span><i class="m m--added"></i>Added to the end</span>
+          </figcaption>
+        </figure>
+      </div>
     </div>
   </section>
   <CTA />
@@ -57,5 +77,19 @@ import { u } from '../data/url';
   .exit__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 20px; }
   .exit label { display: flex; justify-content: space-between; } .exit output { color: var(--fire-3); font-weight: 800; }
   .exit__f { font-size: 20px; margin: 0; } .exit__f strong { font: 900 36px/1 var(--display); }
+  .pause { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+  .pause__copy .h3 { margin-bottom: 12px; }
+  .pause__copy p:not(.kicker) { color: var(--ink-2); margin: 0 0 22px; }
+  .pause__viz { margin: 0; }
+  .pause__bar { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(14, 1fr); gap: 6px; }
+  .pause__bar .m { height: 56px; }
+  .m { display: grid; place-items: center; border-radius: 8px; font-size: 11px; color: var(--ink); }
+  .m--active { background: rgba(255, 255, 255, .09); border: 1px solid var(--line-2); }
+  .m--paused { background: repeating-linear-gradient(135deg, rgba(255, 174, 43, .18) 0 6px, transparent 6px 12px); border: 1px dashed rgba(255, 174, 43, .6); color: var(--fire-3); }
+  .m--added { background: var(--fire); box-shadow: 0 8px 24px -10px rgba(255, 90, 20, .8); }
+  .pause__legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: var(--muted); }
+  .pause__legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .pause__legend i { width: 14px; height: 14px; border-radius: 4px; }
   @media (max-width: 700px) { .exit__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .pause { grid-template-columns: 1fr; } .pause__bar { gap: 4px; } .pause__bar .m { height: 40px; border-radius: 6px; } .pause__bar span { display: none; } }
 </style>
