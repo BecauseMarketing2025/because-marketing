@@ -86,7 +86,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Websi
   <section class="section section--line">
     <div class="wrap">
       <div class="row"><div><p class="kicker">Featured builds</p><h2 class="h2">Case studies</h2></div><a class="link-arrow" href={u('/portfolio')}>All case studies <Icon name="arrow" /></a></div>
-      <div class="grid grid-3">{WORK.filter((w) => w.categories.includes('Website Design')).map((w) => <a class="card card--glow mini" href={u(`/portfolio/${w.slug}`)}>{w.image && <Image class="mini__img" src={w.image} alt="" widths={[400, 640]} sizes="(max-width: 860px) 90vw, 380px" loading="lazy" decoding="async" />}{w.isNew && <span class="pill pill--fire">New</span>}<strong>{w.client}</strong><span class="muted">{w.industry}</span></a>)}</div>
+      <div class="grid grid-3">{WORK.filter((w) => w.categories.includes('Website Design')).map((w) => <a class="card card--glow mini" href={u(`/portfolio/${w.slug}`)}>{w.image && <Image class="mini__img" src={w.image} alt={`${w.client} website by Because Marketing`} widths={[400, 640]} sizes="(max-width: 860px) 90vw, 380px" loading="lazy" decoding="async" />}{w.isNew && <span class="pill pill--fire">New</span>}<strong>{w.client}</strong><span class="muted">{w.industry}</span></a>)}</div>
     </div>
   </section>
 

@@ -81,6 +81,26 @@
       "source": "/forum/:path*",
       "destination": "/blog",
       "permanent": true
+    },
+    {
+      "source": "/blog/tags/:path*",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/hashtags/:path*",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/author/:path*",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/profile/:path*",
+      "destination": "/about",
+      "permanent": true
     }
   ],
   "headers": [

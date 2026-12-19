@@ -2,12 +2,21 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { u } from '../data/url';
-import { WIX_HOST, wixPrefixes } from '../data/redirects.mjs';
+import { wildcardRedirects } from '../data/redirects.mjs';
+// GitHub Pages can't run server rules, so old Wix URL patterns are forwarded here.
+const rules = wildcardRedirects.map(([from, to]) => [from.replace(/\*$/, ''), to]);
 ---
 <Base title="Page Not Found" description="This page went up in smoke." path="/404" noindex>
-  <script is:inline define:vars={{ WIX_HOST, wixPrefixes }}>
-    // Pages still served by the old Wix site (e.g. golf student tracker) forward there.
-    if (wixPrefixes.some((p) => location.pathname.startsWith(p))) location.replace(WIX_HOST + location.pathname + location.search);
+  <script is:inline define:vars={{ rules }}>
+    // Old Wix URL patterns (and the Wix-only student tracker) forward to their new home.
+    // Trailing-slash variants of real pages (e.g. /about/) drop the slash.
+    (function () {
+      var p = location.pathname;
+      for (var i = 0; i < rules.length; i++) {
+        if (p.indexOf(rules[i][0]) === 0) return location.replace(rules[i][1].replace(':splat', p.slice(rules[i][0].length)) + location.search);
+      }
+      if (p.length > 1 && p.slice(-1) === '/') location.replace(p.replace(/\/+$/, '') + location.search);
+    })();
   </script>
   <PageHero kicker="404" title="This page went<br/><em>up in smoke.</em>" lead="It may have moved when we rebuilt the site. Try one of these instead.">
     <div class="btn-row"><a class="btn btn--fire" href={u('/')}>Home</a><a class="btn btn--ghost" href={u('/services')}>Services</a><a class="btn btn--ghost" href={u('/portfolio')}>Work</a><a class="btn btn--ghost" href={u('/blog')}>Blog</a></div>

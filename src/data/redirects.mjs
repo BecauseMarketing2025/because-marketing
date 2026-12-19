@@ -27,4 +27,8 @@ export const wildcardRedirects = [
   ['/blog/page/*', '/blog'],
   ['/coachlaurietracker/*', WIX_HOST + '/coachlaurietracker/:splat'],
   ['/forum/*', '/blog'],
+  ['/blog/tags/*', '/blog'],
+  ['/blog/hashtags/*', '/blog'],
+  ['/blog/author/*', '/about'],
+  ['/profile/*', '/about'],
 ];
