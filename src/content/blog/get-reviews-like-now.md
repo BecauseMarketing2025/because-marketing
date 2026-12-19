@@ -3,14 +3,21 @@ title: "Get Reviews...like NOW!"
 date: 2019-12-31T16:56:08.682Z
 excerpt: "TLDR; Care deeply about your online reputation and take action! Social proof produces one of the highest levels of conversion."
 description: "Social proof converts. Five ways to build your online reputation and get more Google and Yelp reviews from happy customers, without gaming the system."
-categories: []
+categories: ["marketing-cheat-codes"]
 minutes: 3
-cover: d12b1c_c52f9f3e62744d17ae59cece2e1ebf73~mv2.jpg
+cover: "/blog/covers/get-reviews-like-now.jpg"
 takeaways:
   - "Buyers lean on reviews to avoid a buying mistake, so reputation drives conversion."
   - "Make it easy for happy clients to review you and give unhappy ones a private way to vent."
   - "Reply to every review and collect video testimonials."
 tool: "/marketing-roi-calculator"
+faq:
+  - q: "How do I get more Google reviews?"
+    a: "Ask every customer right after a good experience, send a direct review link by text or email, make it take less than a minute and reply to every review you receive."
+  - q: "Is it OK to offer a discount for reviews?"
+    a: "No. Google does not allow incentives for reviews, and asking only the customers you expect to be happy also breaks its policies. Ask everyone, and make it easy."
+  - q: "Should I respond to negative reviews?"
+    a: "Yes. A calm, professional reply that acknowledges the problem and offers to make it right shows future customers how you treat people, which often matters more than the review itself."
 ---
 <p>TLDR; Care deeply about your online reputation and take action!</p>
 <h2>Why social proof converts</h2>

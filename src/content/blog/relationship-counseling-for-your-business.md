@@ -3,13 +3,21 @@ title: "Relationship Counseling for your Business"
 date: 2018-10-12T13:10:13.820Z
 excerpt: "This is the book we wish Dr. Gray wrote, but there's a lot of transferrable business lessons from his teachings."
 description: "Business lessons from relationship counseling: give first, use the law of reciprocity, and build Relationship Automation with unique, useful content."
-categories: []
-minutes: 3
-cover: d12b1c_dd47ed9d076341d19648ee0dac2c66df~mv2.png
+categories: ["marketing-strategy"]
+minutes: 4
+cover: "/blog/covers/relationship-counseling-for-your-business.jpg"
 takeaways:
   - "The goal isn't awareness or preference. It's evangelism."
   - "Useful, unique content is the modern version of the dollar bill in the mailer."
   - "Know your clients well enough that what you give actually matters to them."
+tool: "/marketing-roi-calculator"
+faq:
+  - q: "What is relationship marketing?"
+    a: "Relationship marketing focuses on long-term connections with customers instead of one-time sales, using useful content, great service and steady follow-up to turn buyers into fans."
+  - q: "How do you turn customers into evangelists?"
+    a: "Give more than they expect, stay in touch with content that helps them, make it easy to refer you and thank them when they do."
+  - q: "What kind of content builds relationships?"
+    a: "Content that is unique and useful to your specific customers: answers to their questions, tools, guides, behind-the-scenes stories and results from people like them."
 ---
 <figure><img src="https://static.wixstatic.com/media/d12b1c_9b22a9ad937d4ee9b6801d8dcdfee245~mv2.png/v1/fit/w_1200,h_1200,q_80,enc_auto/img.png" srcset="https://static.wixstatic.com/media/d12b1c_9b22a9ad937d4ee9b6801d8dcdfee245~mv2.png/v1/fit/w_640,h_640,q_80,enc_auto/img.png 640w, https://static.wixstatic.com/media/d12b1c_9b22a9ad937d4ee9b6801d8dcdfee245~mv2.png/v1/fit/w_1200,h_1200,q_80,enc_auto/img.png 1200w" sizes="(max-width: 760px) 100vw, 720px" alt="Relationship counseling for your business" loading="lazy" decoding="async"></figure>
 <p>This is the book we wish Dr. Gray wrote, but there's a lot of transferrable business lessons from his teachings.</p>
@@ -33,3 +41,4 @@ takeaways:
 <p>✓ I'm a leader in my industry.</p>
 <p>✓ My value is not in the tools I give, it's my experience in applying them!</p>
 <p>I highly recommend <em>giving</em> as a business practice! It's a principle that our company is founded on, but also an incredible way to connect with clients that have a high likelihood of becoming an Evangelist as they are buying from you because of the relationship (emotion) that you helped develop.</p>
+<p><strong>Keep reading:</strong> <a href="/post/email-automations-every-small-business-needs">The 5 emails every small business should automate</a> and <a href="/post/speed-to-lead-lead-response-time">Speed to lead</a>.</p>

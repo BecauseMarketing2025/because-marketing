@@ -3,14 +3,21 @@ title: "Reciprocal Selling: As a Cost of Client Acquisition"
 date: 2021-10-14T11:18:21.419Z
 excerpt: "What is Reciprocal Selling? Why giving first builds the trust that drives buying behavior, plus 7 ways to build a reciprocal relationship with a prospect."
 description: "What is reciprocal selling? Why giving first builds trust, and 7 ideas for building reciprocal relationships with prospects as part of client acquisition cost."
-categories: []
-minutes: 5
-cover: d12b1c_4122f8f5a9084f6c991fcbfee4c7b9ae~mv2.jpg
+categories: ["marketing-strategy"]
+minutes: 6
+cover: "/blog/covers/reciprocal-selling-as-a-cost-of-client-acquisition.jpg"
 takeaways:
   - "Fear of loss moves buyers more than the hope of gain, so trust wins the sale."
   - "Treat the gift as part of your client acquisition cost."
   - "Give sincerely, don't sell in the same breath, and never hold a gift over anyone."
 tool: "/marketing-roi-calculator"
+faq:
+  - q: "What is reciprocal selling?"
+    a: "Reciprocal selling means giving a prospect something of real value first, such as advice, a tool or a small service, which builds trust and makes them more likely to do business with you."
+  - q: "Is a free gift part of client acquisition cost?"
+    a: "Yes. Anything you spend to win a customer, including free consultations, samples or gifts, belongs in your client acquisition cost, so you can judge whether it pays off."
+  - q: "Does giving first really increase sales?"
+    a: "When it's sincere and relevant, yes. People naturally want to return a favor, and a useful gift shows what working with you would be like."
 ---
 <p>In sales, we're constantly focused on concepts like: Qualifying, Uncovering Need, Features &amp; Benefits, Demonstration, Closing...these are critically important steps to the traditional sales process. However, a paradigm shift has occurred where the winners are online content creators and thought leaders. Why do these companies win? Because of TRUST, the primary driver of buying behavior.</p>
 <h2>Why buyers need trust first</h2>
@@ -43,3 +50,4 @@ tool: "/marketing-roi-calculator"
 <li>Make sure you're tracking all lines of advertising. You want to be able to assign value to your efforts and allocate resources to the most efficient marketing channels. Give this model a little more time, but make sure you're getting accurate feedback on how the customer came to you.</li>
 <li>BE.CAUSE.MARKETING. Because this is a longer sales process, you'll need justifiable reasons to contact them on a regular basis. If you are talking to them about your beliefs and passions for making an impact in the world, you have an unassailable reason to keep in touch without "selling".</li>
 </ul>
+<p><strong>Keep reading:</strong> <a href="/post/email-automations-every-small-business-needs">The 5 emails every small business should automate</a>.</p>
