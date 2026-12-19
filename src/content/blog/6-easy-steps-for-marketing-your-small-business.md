@@ -1,6 +1,7 @@
 ---
 title: "6 Easy Steps for Marketing your Small Business"
 date: 2018-10-12T12:56:56.752Z
+updated: 2026-12-19T12:00:00.000Z
 excerpt: "When it comes to marketing, A LOT has changed over the last decade. Most small businesses do their own marketing."
 description: "A practical 6-step DIY marketing plan for small businesses: introspection, strategy, content, awareness, automated follow-up and tracking."
 categories: ["getting-started", "marketing-cheat-codes"]

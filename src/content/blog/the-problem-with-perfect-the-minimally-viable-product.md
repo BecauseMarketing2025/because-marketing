@@ -1,6 +1,7 @@
 ---
 title: "The Problem with Perfect: The Minimally Viable Product"
 date: 2021-09-10T16:05:51.632Z
+updated: 2026-12-19T12:00:00.000Z
 excerpt: "Minimally Viable: the minimal execution required to serve a market. Premier: the leading product/service on the market. Why done is better than perfect."
 description: "Done is better than perfect. Why launching a minimally viable product and learning from the market beats waiting for perfection, in product and in marketing."
 categories: ["marketing-strategy"]

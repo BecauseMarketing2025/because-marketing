@@ -40,3 +40,31 @@ for (const url of OLD) {
 console.log(`Old URLs: ${OLD.length} · kept at same path: ${kept} · 301 redirected: ${redirected} · forwarded to Wix by 404: ${wix}`);
 if (missing.length) { console.error('MISSING:\n  ' + missing.join('\n  ')); process.exit(1); }
 console.log('All legacy URLs resolve.');
+
+// Search Console safety net: every indexable page in the build must be listed in the sitemap,
+// and every blog post must be there with a lastmod, so new articles are found without manual steps.
+import { readdirSync, statSync } from 'node:fs';
+const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
+const listed = new Set([...sitemap.matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)].map((m) => m[1].replace(/\/$/, '') || '/'));
+const walk = (dir) => readdirSync(dir).flatMap((f) => {
+  const p = `${dir}/${f}`;
+  return statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') ? [p] : [];
+});
+const unlisted = [];
+for (const file of walk('dist')) {
+  const html = readFileSync(file, 'utf8');
+  if (/<meta name="robots" content="[^"]*noindex/.test(html) || html.includes('http-equiv="refresh"')) continue;
+  const path = file === 'dist/index.html' ? '/' : file.slice(4).replace(/\.html$/, '');
+  if (!listed.has(path)) unlisted.push(path);
+}
+const posts = readdirSync('src/content/blog').map((f) => '/post/' + f.replace(/\.mdx?$/, ''));
+const postsMissing = posts.filter((p) => !listed.has(p));
+const noLastmod = posts.filter((p) => !new RegExp(`/${p.slice(1)}</loc>(<[^>]+>[^<]*</[^>]+>)*?<lastmod>`).test(sitemap));
+console.log(`Sitemap: ${listed.size} URLs · ${posts.length} posts`);
+const problems = [
+  ...unlisted.map((p) => `${p} is indexable but not in the sitemap`),
+  ...postsMissing.map((p) => `${p} (post) is not in the sitemap`),
+  ...noLastmod.filter((p) => !postsMissing.includes(p)).map((p) => `${p} has no lastmod in the sitemap`),
+];
+if (problems.length) { console.error('SITEMAP:\n  ' + problems.join('\n  ')); process.exit(1); }
+console.log('Every indexable page and post is in the sitemap.');

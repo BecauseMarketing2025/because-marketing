@@ -1,6 +1,7 @@
 ---
 title: "Relationship Counseling for your Business"
 date: 2018-10-12T13:10:13.820Z
+updated: 2026-12-19T12:00:00.000Z
 excerpt: "This is the book we wish Dr. Gray wrote, but there's a lot of transferrable business lessons from his teachings."
 description: "Business lessons from relationship counseling: give first, use the law of reciprocity, and build Relationship Automation with unique, useful content."
 categories: ["marketing-strategy"]

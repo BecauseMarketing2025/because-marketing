@@ -1,6 +1,7 @@
 ---
 title: "How to Win Followers & Influence Buyers"
 date: 2021-10-14T11:25:17.012Z
+updated: 2026-12-19T12:00:00.000Z
 excerpt: "Sure, the book written in 1936 is old, but a lot of lessons Carnegie preaches in \"How to Win Friends and Influence People\" absolutely still apply!"
 description: "Dale Carnegie's lessons still apply online. How to build trust with your audience through blogs, video, forums, social media and live events."
 categories: ["marketing-strategy", "marketing-cheat-codes"]

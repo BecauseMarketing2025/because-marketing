@@ -1,6 +1,7 @@
 ---
 title: "Get Reviews...like NOW!"
 date: 2019-12-31T16:56:08.682Z
+updated: 2026-12-19T12:00:00.000Z
 excerpt: "TLDR; Care deeply about your online reputation and take action! Social proof produces one of the highest levels of conversion."
 description: "Social proof converts. Five ways to build your online reputation and get more Google and Yelp reviews from happy customers, without gaming the system."
 categories: ["marketing-cheat-codes"]
