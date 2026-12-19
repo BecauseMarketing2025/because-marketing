@@ -11,6 +11,8 @@ export type Category = (typeof CATEGORIES)[number];
 export type CaseStudy = {
   slug: string; // /portfolio/<slug>. "lakeside" and "cowboy-jack" keep their existing Wix URLs.
   client: string;
+  /** Shorter name for tight lists such as the footer. */
+  short?: string;
   title: string; // SEO title
   description: string; // meta description
   industry: string;
@@ -261,6 +263,7 @@ export const WORK: CaseStudy[] = [
     image: shot('know-your-worth-counseling'),
     mobileImage: shot('know-your-worth-counseling-mobile'),
     client: 'Know Your Worth Counseling',
+    short: 'Know Your Worth',
     title: 'Know Your Worth Counseling SEO Case Study',
     description:
       'Know Your Worth Counseling and Wellness offers online counseling and medication management across Texas. Because Marketing runs their SEO: statewide telehealth visibility, service-page search structure and local signals.',
