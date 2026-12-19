@@ -3,14 +3,21 @@ title: "The Problem with Perfect: The Minimally Viable Product"
 date: 2021-09-10T16:05:51.632Z
 excerpt: "Minimally Viable: the minimal execution required to serve a market. Premier: the leading product/service on the market. Why done is better than perfect."
 description: "Done is better than perfect. Why launching a minimally viable product and learning from the market beats waiting for perfection, in product and in marketing."
-categories: []
-minutes: 2
-cover: nsplsh_7077634b46374c342d6e6f~mv2_d_5184_3456_s_4_2.jpg
+categories: ["marketing-strategy"]
+minutes: 3
+cover: "/blog/covers/the-problem-with-perfect-the-minimally-viable-product.jpg"
 takeaways:
   - "You can't reach perfect without real clients and real feedback."
   - "Run small, cheap tests and put the budget behind the winner."
   - "The winner often isn't the ad you spent the most time on."
 tool: "/marketing-roi-calculator"
+faq:
+  - q: "What is a minimally viable product?"
+    a: "A minimally viable product, or MVP, is the simplest version of a product or campaign that can be launched to real customers so you can learn from their response before investing more."
+  - q: "Why is done better than perfect in marketing?"
+    a: "Real results beat assumptions. Launching sooner gives you data about what customers respond to, which makes the next version better than months of polishing in private."
+  - q: "How do you test a marketing idea cheaply?"
+    a: "Run two or three small versions at once with a modest budget, measure cost per lead or sale, then move your budget to the winner."
 ---
 <p>Definitions:</p>
 <p><em>Minimally Viable: The minimal execution required to serve a market</em></p>
@@ -36,3 +43,4 @@ tool: "/marketing-roi-calculator"
 <p>In this "bake-off" we use small budgets (like $50/each ad) to see which one is executing better and then apply the full ad budget to the winning ad. Surprisingly, it's not always the one you put a ton of time into which really reinforces the MVP mantra!</p>
 <h2>Launch, then learn</h2>
 <p>We don't believe in throwing crappy products/services into the market, that doesn't meet the MVP code. However, we recommend spending your time LEARNING FROM THE MARKET, and not feeling the pressure to launch with the premier solution.</p>
+<p><strong>Keep reading:</strong> <a href="/post/does-your-business-need-a-custom-web-app">Does your business need a custom web app?</a>.</p>

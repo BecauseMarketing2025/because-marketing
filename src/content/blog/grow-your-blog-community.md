@@ -4,12 +4,20 @@ date: 2018-10-12T11:08:00.387Z
 excerpt: "When I talk to clients, one of the first questions I get is, \"How much money are we going to have to give?\" They are often absolutely shocked when I say \"$0.00 is okay\"."
 description: "Why giving back belongs in every wealth strategy, why your time can matter more than cash, and how cause marketing delivers results on multiple fronts."
 categories: ["your-community"]
-minutes: 2
-cover: d12b1c_7d7feba7a0954b8e8d249c61c2f74ed7~mv2.jpg
+minutes: 3
+cover: "/blog/covers/grow-your-blog-community.jpg"
 takeaways:
   - "Giving back doesn't have to mean writing a check."
   - "Time is the gift people relate to most, because everyone has the same amount."
   - "A purpose bigger than profit keeps you going when times get hard."
+tool: "/marketing-roi-calculator"
+faq:
+  - q: "Why should a business give back?"
+    a: "Giving back builds trust and loyalty with customers and employees, strengthens your community and gives your business a purpose beyond profit that keeps people motivated."
+  - q: "Can a small business give back without spending money?"
+    a: "Yes. Volunteering time, donating your skills, sponsoring a local team or hosting a community event can matter as much as a cash donation."
+  - q: "Is giving back part of a wealth strategy?"
+    a: "For many business owners it is. Giving can bring tax benefits, stronger relationships and reputation, and the satisfaction that keeps you building over the long run."
 ---
 <p class="lead">When I talk to clients, one of the first questions I get is, "How much money are we going to have to give?" They are often absolutely shocked when I say "$0.00 is okay".</p>
 <h2>Your time counts more than cash</h2>
@@ -30,3 +38,4 @@ takeaways:
 <li>Create excitement and camaraderie among employees</li>
 <li>Provide your company license to "Play by a different set of rules"</li>
 </ol>
+<p><strong>Keep reading:</strong> <a href="/post/cause-marketing-examples">Cause marketing examples that actually grew the business</a>.</p>

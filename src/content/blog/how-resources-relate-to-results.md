@@ -3,7 +3,7 @@ title: "How Resources Relate to Results"
 date: 2021-09-10T16:18:36.568Z
 excerpt: "In Marketing, Time is one of your most valuable resources (and ours as well). If we have more time, then we have more opportunities to learn."
 description: "Why marketing quality is a function of time, how budget-based pricing works, and how to decide whether a marketer is the right fit for your project."
-categories: []
+categories: ["marketing-strategy"]
 cover: "/blog/covers/how-resources-relate-to-results.jpg"
 minutes: 2
 takeaways:
@@ -11,6 +11,13 @@ takeaways:
   - "Weigh total cost, quality and guarantee, not just the hourly rate."
   - "Give a marketer your budget and timeline and let them tell you what's possible."
 tool: "/spend-calculator"
+faq:
+  - q: "Why do marketing agencies ask for my budget?"
+    a: "Your budget tells the agency how much time it can invest, and time is what drives quality. Sharing it lets them design the best plan you can afford instead of guessing."
+  - q: "Is a cheaper marketer a better deal?"
+    a: "Not always. Compare total cost, the quality of past work, how results are measured and what happens if you're unhappy, not just the hourly rate."
+  - q: "How do I know if I should hire a marketer?"
+    a: "If marketing keeps getting pushed aside, your results have stalled or you need skills you don't have, a marketer can usually return more than they cost. Start by defining the goal and budget."
 ---
 <p>In Marketing, Time is one of your most valuable resources (and ours as well). If we have more time, then we have more opportunities to learn, better developed plans, more iterations, more results to review and ultimately better outcomes. <strong>That's why our pricing model is based on your budget. It allows us to account for our time and attention.</strong></p>
 <h2>Why we price by budget</h2>
@@ -32,3 +39,4 @@ tool: "/spend-calculator"
 <p>✓ Listen to them speak: Do they know what they are talking about? Can they explain it in a simple, clear way? Ask them for their initial thoughts &amp; opinions about the project. Is it consistent with what your company is looking to achieve?</p>
 <p>✓ Similar Client: Does the marketer have crossover or direct experience in your industry?</p>
 <p><strong>✭ Pro Tip:</strong> <em>When you pick a marketing company, give them the budget and timelines; they should be able to tell you the deliverable within those constraints. It's much easier than telling you how much it would cost. If you only have a budget, they can give you options to produce slower and faster.</em></p>
+<p><strong>Keep reading:</strong> <a href="/post/marketing-agency-vs-freelancer-vs-in-house">Agency vs. freelancer vs. in-house</a>.</p>

@@ -4,13 +4,20 @@ date: 2021-10-14T11:25:17.012Z
 excerpt: "Sure, the book written in 1936 is old, but a lot of lessons Carnegie preaches in \"How to Win Friends and Influence People\" absolutely still apply!"
 description: "Dale Carnegie's lessons still apply online. How to build trust with your audience through blogs, video, forums, social media and live events."
 categories: ["marketing-strategy", "marketing-cheat-codes"]
-minutes: 4
-cover: d12b1c_71d7af96490541c3bf30a5221ad68a22~mv2.png
+minutes: 5
+cover: "/blog/covers/how-to-win-followers-influence-buyers.jpg"
 takeaways:
   - "Buying is emotional, so trust is the most important part of the sale."
   - "Asking relevant follow-up questions makes people like you more."
   - "Invite your audience into your blogs, videos, forums, social posts and live events."
 tool: "/marketing-channel-finder"
+faq:
+  - q: "How do you build trust with customers online?"
+    a: "Be consistently helpful. Share useful blogs and videos, answer questions in forums and social media, show real people and real results, and follow through on what you promise."
+  - q: "Does Dale Carnegie's advice still work in marketing?"
+    a: "Yes. Showing genuine interest in people, listening and making them feel important work as well in comments, emails and videos as they do in person."
+  - q: "Why does trust matter so much in buying decisions?"
+    a: "People buy emotionally and justify with logic. When they trust you, they feel less risk, which makes them more likely to buy and to come back."
 ---
 <p><strong>Sure, the book written in 1936 is old, but a lot of lessons Carnegie preaches in "How to Win Friends and Influence People" absolutely still apply! **See book lessons at conclusion of article.</strong></p>
 <p><strong>Today, we continue down the path of developing meaningful relationships with our clients by implementing proven sales psychology (adapted for 2018). This is not "taking advantage" in a Svengalian way, rather using our understanding of how people behave and adapting our communications to more properly align to these findings.</strong></p>
@@ -41,3 +48,4 @@ tool: "/marketing-channel-finder"
 <li><strong>Make the other person feel important – and do it sincerely.</strong> The golden rule is to treat other people how we would like to be treated. We love to feel important and so does everyone else. People will talk to us for hours if we allow them to talk about themselves. If we can make people feel important in a sincere and appreciative way, then we will win all the friends we could ever dream of.</li>
 </ol>
 <p>**Citation: <a href="https://en.wikipedia.org/wiki/How_to_Win_Friends_and_Influence_People" rel="noopener">How to Win Friends and Influence People (Wikipedia)</a></p>
+<p><strong>Keep reading:</strong> <a href="/post/short-form-video-for-small-business">Short-form video for owners who hate being on camera</a>.</p>
