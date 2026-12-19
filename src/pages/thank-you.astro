@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { u } from '../data/url';
+---
+<Base title="Thank You" description="Thanks for reaching out to Because Marketing." path="/thank-you" noindex>
+  <PageHero kicker="Got it" title="You’re on<br/><em>our radar.</em>" lead="We’ll be in touch within one business day. In the meantime, run your numbers.">
+    <div class="btn-row"><a class="btn btn--fire" href={u('/marketing-roi-calculator')}>ROI calculator</a><a class="btn btn--ghost" href={u('/blog')}>Read the blog</a></div>
+  </PageHero>
+</Base>

@@ -1,0 +1,92 @@
+---
+// Posts to PUBLIC_FORM_ENDPOINT when set (Formspree, Web3Forms, Basin, a Wix/Zapier webhook…).
+// On Netlify, the data-netlify attribute makes it work with zero config.
+// With neither, the script shows a friendly fallback with phone + booking links.
+import Icon from './Icon.astro';
+import { SITE } from '../data/site';
+import { u } from '../data/url';
+interface Props { name: string; variant?: 'project' | 'questionnaire' | 'guide' }
+const { name, variant = 'project' } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social media', 'Marketing automation', 'Pitch deck / sales materials', 'Video / 3D', 'Not sure yet'];
+---
+<form class="lf card" name={name} method="POST" action={endpoint || u('/thank-you')} data-netlify="true" netlify-honeypot="company_url" data-lead-form data-endpoint={endpoint}>
+  <input type="hidden" name="form-name" value={name} />
+  <p class="sr-only"><label>Leave this empty <input name="company_url" tabindex="-1" autocomplete="off" /></label></p>
+  <div class="lf__grid">
+    <div class="field"><label for={`${name}-name`}>Your name *</label><input class="input" id={`${name}-name`} name="name" autocomplete="name" required /></div>
+    <div class="field"><label for={`${name}-email`}>Email *</label><input class="input" id={`${name}-email`} name="email" type="email" autocomplete="email" required /></div>
+    {variant !== 'guide' && <>
+      <div class="field"><label for={`${name}-phone`}>Phone</label><input class="input" id={`${name}-phone`} name="phone" type="tel" autocomplete="tel" /></div>
+      <div class="field"><label for={`${name}-company`}>Company</label><input class="input" id={`${name}-company`} name="company" autocomplete="organization" /></div>
+    </>}
+  </div>
+  {variant === 'project' && <>
+    <fieldset class="lf__fs"><legend>What can we help with?</legend>
+      <div class="seg">{services.map((s, i) => <><input type="checkbox" name="services" id={`${name}-s${i}`} value={s} /><label for={`${name}-s${i}`}>{s}</label></>)}</div>
+    </fieldset>
+    <div class="lf__grid">
+      <div class="field"><label for={`${name}-budget`}>Budget</label>
+        <select class="select" id={`${name}-budget`} name="budget"><option value="">Choose a range</option><option>Under $2,500</option><option>$2,500–$5,000</option><option>$5,000–$10,000</option><option>$10,000–$25,000</option><option>$25,000+</option><option>Monthly: under $1,000</option><option>Monthly: $1,000–$5,000</option><option>Monthly: $5,000+</option></select>
+      </div>
+      <div class="field"><label for={`${name}-timeline`}>Timeline</label>
+        <select class="select" id={`${name}-timeline`} name="timeline"><option value="">When do you need it?</option><option>ASAP</option><option>Within a month</option><option>1–3 months</option><option>Just exploring</option></select>
+      </div>
+    </div>
+    <div class="field"><label for={`${name}-site`}>Current website (if any)</label><input class="input" id={`${name}-site`} name="website" type="url" inputmode="url" placeholder="https://" /></div>
+    <div class="field"><label for={`${name}-msg`}>Tell us about the project *</label><textarea class="textarea" id={`${name}-msg`} name="message" required placeholder="Goals, challenges, what winning looks like…"></textarea></div>
+  </>}
+  {variant === 'questionnaire' && <>
+    <div class="field"><label for={`${name}-site`}>Current website (if any)</label><input class="input" id={`${name}-site`} name="website" type="url" placeholder="https://" /></div>
+    <div class="field"><label for={`${name}-q1`}>What does your business do, and who is your ideal customer? *</label><textarea class="textarea" id={`${name}-q1`} name="business" required></textarea></div>
+    <div class="field"><label for={`${name}-q2`}>What is the #1 thing a visitor should do on your site?</label><input class="input" id={`${name}-q2`} name="primary_action" placeholder="Call, book, buy, request a quote…" /></div>
+    <div class="field"><label for={`${name}-q3`}>Which pages do you need?</label><textarea class="textarea" id={`${name}-q3`} name="pages" placeholder="Home, About, Services, Contact…"></textarea></div>
+    <div class="field"><label for={`${name}-q4`}>Three websites you love (and why)</label><textarea class="textarea" id={`${name}-q4`} name="inspiration"></textarea></div>
+    <div class="field"><label for={`${name}-q5`}>Who are your top competitors?</label><input class="input" id={`${name}-q5`} name="competitors" /></div>
+    <fieldset class="lf__fs"><legend>What do you already have?</legend>
+      <div class="seg">{['Logo', 'Brand colors & fonts', 'Photos', 'Written copy', 'Domain name', 'Hosting'].map((s, i) => <><input type="checkbox" name="assets" id={`${name}-a${i}`} value={s} /><label for={`${name}-a${i}`}>{s}</label></>)}</div>
+    </fieldset>
+    <div class="field"><label for={`${name}-q6`}>Features you need</label><input class="input" id={`${name}-q6`} name="features" placeholder="Booking, store, blog, portal, calculators…" /></div>
+    <div class="field"><label for={`${name}-q7`}>Launch date and budget</label><input class="input" id={`${name}-q7`} name="timing_budget" /></div>
+  </>}
+  <div class="lf__foot">
+    <button class="btn btn--fire" type="submit">{variant === 'guide' ? 'Send me the guide' : 'Send it'} <Icon name="arrow" /></button>
+    <p class="muted lf__alt">Prefer to talk? <a href={SITE.calendly} target="_blank" rel="noopener">Book 15 minutes</a> or call <a href={SITE.phoneHref}>{SITE.phone}</a>.</p>
+  </div>
+  <p class="lf__status" role="status" aria-live="polite" data-status></p>
+</form>
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-lead-form]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      const endpoint = form.dataset.endpoint;
+      const status = form.querySelector<HTMLElement>('[data-status]')!;
+      const netlify = /netlify\.app$/.test(location.hostname) || document.documentElement.dataset.host === 'netlify';
+      if (!endpoint && netlify) return; // let Netlify Forms handle the POST
+      e.preventDefault();
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      if (!endpoint) {
+        status.innerHTML = 'Thanks! Online submissions aren’t switched on in this preview yet. Please <a href="https://calendly.com/because-marketing/15min" target="_blank" rel="noopener">book a 15-minute call</a> or call <a href="tel:+17138556022">713.855.6022</a>.';
+        return;
+      }
+      btn.disabled = true; status.textContent = 'Sending…';
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        status.textContent = 'Got it! We’ll be in touch within one business day.';
+        (window as any).dataLayer?.push({ event: 'generate_lead', form_name: form.getAttribute('name') });
+      } catch {
+        status.innerHTML = 'Something went wrong. Please call <a href="tel:+17138556022">713.855.6022</a> or <a href="https://calendly.com/because-marketing/15min">book a call</a>.';
+      } finally { btn.disabled = false; }
+    });
+  });
+</script>
+<style>
+  .lf { display: grid; gap: 22px; }
+  .lf__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .lf__fs { border: 0; padding: 0; margin: 0; } .lf__fs legend { font-weight: 600; font-size: 14px; color: var(--ink-2); margin-bottom: 10px; padding: 0; }
+  .lf__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+  .lf__alt { margin: 0; font-size: 14px; } .lf__alt a { color: var(--ink); }
+  .lf__status { margin: 0; min-height: 1em; color: var(--fire-3); font-weight: 600; } .lf__status :global(a) { color: var(--ink); }
+  @media (max-width: 640px) { .lf__grid { grid-template-columns: 1fr; } }
+</style>

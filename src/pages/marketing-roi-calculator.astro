@@ -1,0 +1,13 @@
+---
+import CalcPage from '../components/CalcPage.astro';
+import RoiCalc from '../components/calc/RoiCalc.astro';
+const faqs = [
+  { q: 'How do you calculate marketing ROI?', a: 'Marketing ROI = (gross profit from marketing − marketing cost) ÷ marketing cost. Gross profit counts the first sale, repeat purchases and the customers your new customers refer, multiplied by your gross margin.' },
+  { q: 'Why include repeat customers and referrals?', a: 'Because that’s where most of the profit hides. A campaign that only breaks even on the first sale can be hugely profitable once repeat purchases and referrals are counted. Judging marketing on the first sale alone undervalues it.' },
+  { q: 'What is a good LTV to CAC ratio?', a: 'Lifetime value (in gross profit) divided by the cost to acquire a customer. 3:1 or better is healthy. Under 1:1 means each customer costs more than they’re worth.' },
+  { q: 'What’s a good cost per lead?', a: 'It varies widely by industry. Local services often see $20–$150 per lead, while B2B and high-ticket services can run several hundred dollars. What matters is cost per customer compared to what a customer is worth.' },
+];
+---
+<CalcPage title="What’s your marketing <em>really</em> worth?" seoTitle="Marketing ROI Calculator" path="/marketing-roi-calculator" kicker="ROI calculator" lead="Most people judge marketing on the first sale. Add margin, repeat customers and referrals, and the real return comes into view." description="Free marketing ROI calculator: see true return on marketing spend using margin, average ticket, repeat customer rate and referrals. Get break-even, ROAS, customer lifetime value and LTV:CAC." faqs={faqs}>
+  <RoiCalc />
+</CalcPage>

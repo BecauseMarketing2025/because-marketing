@@ -1,0 +1,56 @@
+---
+import { u } from '../../data/url';
+const sliders = [
+  { id: 'plats', label: 'Platforms you post on', min: 1, max: 8, step: 1, value: 3 },
+  { id: 'posts', label: 'Posts per week, per platform', min: 1, max: 14, step: 1, value: 3 },
+  { id: 'mins', label: 'Minutes per post', min: 10, max: 180, step: 5, value: 45, hint: 'Ideas, photos or video, design, caption, posting.' },
+  { id: 'engage', label: 'Minutes a day replying and engaging', min: 0, max: 120, step: 5, value: 20 },
+  { id: 'rate', label: 'What an hour of your time is worth', min: 20, max: 500, step: 5, value: 100, hint: 'What you’d earn spending that hour on sales or the work you’re best at.' },
+];
+---
+<div class="calc" data-soc>
+  <form class="calc__form card" onsubmit="return false">
+    {sliders.map((s) => (
+      <div class="field">
+        <label for={`s-${s.id}`}>{s.label} <output data-o={s.id}></output></label>
+        <input class="range" id={`s-${s.id}`} type="range" min={s.min} max={s.max} step={s.step} value={s.value} data-i={s.id} />
+        {s.hint && <p class="calc__hint">{s.hint}</p>}
+      </div>
+    ))}
+  </form>
+  <div class="calc__res" aria-live="polite">
+    <p class="kicker">Your time on social, per year</p>
+    <p class="calc__big" data-o="yr"></p>
+    <p class="calc__sub">That’s <strong data-o="hrs"></strong> hours a month, or <strong data-o="weeks"></strong> full work weeks a year.</p>
+    <ul class="calc__rows">
+      <li><span>Posts a month</span><span data-o="pm"></span></li>
+      <li><span>Hours creating content</span><span data-o="hc"></span></li>
+      <li><span>Hours engaging</span><span data-o="he"></span></li>
+      <li><span>Value of that time, monthly</span><span data-o="mo"></span></li>
+    </ul>
+    <a class="btn btn--fire" href={u('/project-submit-form')}>Take this off my plate</a>
+    <p class="calc__note">Compare the monthly number with a management quote. If your time costs more, handing it off pays for itself.</p>
+  </div>
+</div>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-soc]')!;
+  const g = (k: string) => Number(root.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value);
+  const o = (k: string) => root.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+  const $ = (n: number) => '$' + Math.round(n).toLocaleString();
+  const calc = () => {
+    const plats = g('plats'), posts = g('posts'), mins = g('mins'), engage = g('engage'), rate = g('rate');
+    o('plats').textContent = String(plats); o('posts').textContent = String(posts);
+    o('mins').textContent = `${mins} min`; o('engage').textContent = `${engage} min`; o('rate').textContent = $(rate);
+    const pm = plats * posts * 4.33;
+    const hc = (pm * mins) / 60, he = (engage * 30.4) / 60, hrs = hc + he;
+    o('pm').textContent = Math.round(pm).toLocaleString();
+    o('hc').textContent = hc.toFixed(1); o('he').textContent = he.toFixed(1);
+    o('hrs').textContent = Math.round(hrs).toLocaleString();
+    o('weeks').textContent = ((hrs * 12) / 40).toFixed(1);
+    o('mo').textContent = $(hrs * rate);
+    o('yr').textContent = $(hrs * rate * 12);
+    o('yr').classList.remove('calc__pop'); void o('yr').offsetWidth; o('yr').classList.add('calc__pop');
+  };
+  root.addEventListener('input', calc);
+  calc();
+</script>

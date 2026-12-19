@@ -1,0 +1,20 @@
+---
+// Phoenix mark + wordmark set like the official logo: BE·CAUSE (CAUSE in fire) over MARKETING.
+import mark from '../assets/phoenix-mark-96.png';
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<span class:list={['logo', cls]}>
+  <span class="sr-only">Because Marketing</span>
+  <img class="logo__mark" src={mark.src} width="32" height="48" alt="" aria-hidden="true" decoding="async" />
+  <span class="logo__type" aria-hidden="true"><b>BE<em>CAUSE</em></b><i>MARKETING</i></span>
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo__mark { width: 26px; height: 39px; flex: none; object-fit: contain; transition: transform .5s var(--ease-out), filter .5s; filter: drop-shadow(0 0 8px rgba(255, 90, 20, .35)); }
+  a:hover .logo__mark { transform: translateY(-2px) scale(1.06); filter: drop-shadow(0 0 14px rgba(255, 120, 30, .7)); }
+  .logo__type { display: grid; line-height: 1; font-family: var(--display); }
+  .logo__type b { font-weight: 900; font-stretch: 112%; font-size: 19px; letter-spacing: .02em; }
+  .logo__type em { font-style: normal; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .logo__type i { font-style: normal; font-weight: 700; font-size: 8.6px; letter-spacing: .5em; color: var(--ink-2); margin-top: 4px; }
+</style>

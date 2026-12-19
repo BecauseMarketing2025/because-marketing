@@ -1,0 +1,50 @@
+name: Deploy to GitHub Pages
+
+# main  -> production build for www.becausemarketing.net (indexable, served at the domain root)
+# other branches / PRs -> build + URL check only, nothing is deployed
+on:
+  push:
+    branches: [main, site/modern-rebuild]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: deploy-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build (production)
+        run: npm run build
+        env:
+          # Contact form endpoint (Formspree, Web3Forms...). Set under Settings > Secrets and variables > Actions > Variables.
+          PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT }}
+      - run: npm run check
+      - run: echo "www.becausemarketing.net" > dist/CNAME
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

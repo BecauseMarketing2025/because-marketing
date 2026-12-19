@@ -1,0 +1,936 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Tagline from '../components/Tagline.astro';
+import Icon from '../components/Icon.astro';
+import CTA from '../components/CTA.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Comparison from '../components/Comparison.astro';
+import CaseMedia from '../components/CaseMedia.astro';
+import LogoWall from '../components/LogoWall.astro';
+import HeroReel from '../components/HeroReel.astro';
+import HeroMatch from '../components/HeroMatch.astro';
+import StoryScroll from '../components/StoryScroll.astro';
+import BuildStory from '../components/BuildStory.astro';
+import PostCard from '../components/PostCard.astro';
+import RoiCalc from '../components/calc/RoiCalc.astro';
+import SpendCalc from '../components/calc/SpendCalc.astro';
+import ChannelCalc from '../components/calc/ChannelCalc.astro';
+import WebsiteCalc from '../components/calc/WebsiteCalc.astro';
+import SocialCalc from '../components/calc/SocialCalc.astro';
+import { SITE, STATS, SERVICES, TOOLS } from '../data/site';
+import { WORK } from '../data/work';
+import { u } from '../data/url';
+import bhDesk from '../assets/work/bedhead-marketing.jpg';
+import bhPhone from '../assets/work/bedhead-marketing-mobile.jpg';
+const bhPoster = await getImage({ src: bhDesk, width: 1100, format: 'webp' });
+
+// Hero variant. The live home page uses the lit-match hero (Brandon picked it, Dec 16);
+// 'phoenix' keeps the earlier phoenix reel available. `preview` pages are noindexed.
+// `services`: 'list' is the live services list; 'build' swaps in the "Watch us build Because Marketing" scroll story
+// Brandon picked the story for the live home page (Dec 18); 'list' keeps the old services list available.
+interface Props { variant?: 'phoenix' | 'match'; preview?: string; services?: 'list' | 'build' }
+const { variant = 'match', preview, services = 'build' } = Astro.props;
+const svcImgs = import.meta.glob<{ default: ImageMetadata }>('../assets/services/*.jpg', { eager: true });
+const svcImg = (slug: string) => svcImgs[`../assets/services/${slug}.jpg`]?.default;
+const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const USPS = [
+  { icon: 'target', t: 'Find your edge', d: 'Strategy first: what sets you apart and who needs to hear it.', cta: 'Get the strategy guide', href: '/strategy-guide' },
+  { icon: 'bolt', t: 'Build the systems', d: 'Websites and automations that catch every lead.', cta: 'See the systems', href: '/services/marketing-automation' },
+  { icon: 'flame', t: 'Ignite the brand', d: 'A bold identity people stop for and remember.', cta: 'See brand work', href: '/brand' },
+  { icon: 'rocket', t: 'Grow the business', d: 'Lead gen and sales tools that fill the pipeline.', cta: 'Grow your leads', href: '/services/lead-generation' },
+]
+// Tabs on the home calculator card. Break-even is the quick teaser; the rest are the full calculators.
+const CALC_TABS = [
+  { id: 'breakeven', label: 'Break-even', icon: 'target', href: '/marketing-roi-calculator', full: 'Open the full ROI calculator' },
+  { id: 'roi', label: 'ROI', icon: 'chart', href: '/marketing-roi-calculator', full: 'Open the ROI calculator page' },
+  { id: 'spend', label: 'Spend', icon: 'dial', href: '/spend-calculator', full: 'Open the spend calculator page' },
+  { id: 'channels', label: 'Channel Finder', icon: 'magnet', href: '/marketing-channel-finder', full: 'Open the channel finder page' },
+  { id: 'website', label: 'Website ROI', icon: 'browser', href: '/site-design-estimator', full: 'Open the website ROI page' },
+  { id: 'social', label: 'Social Media Time', icon: 'chat', href: '/social-media-management-estimator', full: 'Open the social media time page' },
+];
+const process = [
+  { n: '01', icon: 'chat', t: 'Consult', d: 'A free 15-minute call. We learn your goals, your budget and what “winning” looks like for you.', when: '15 minutes · free',
+    more: ['Where your leads come from today and where they leak', 'Your numbers: average sale, margin, close rate', 'Honest answer on whether we’re the right fit'] },
+  { n: '02', icon: 'target', t: 'Strategize', d: 'A plan sized to your budget: what to build, where to show up and how we’ll measure it.', when: 'About 1 week',
+    more: ['Competitor and keyword research', 'Channel plan and budget split', 'Clear deliverables, timeline and price in writing'] },
+  { n: '03', icon: 'flame', t: 'Ignite', d: 'We design, write and build. You see drafts early and often. Walk away after the first draft if it’s not right.', when: '2–6 weeks',
+    more: ['Brand, website, ads and content built in-house', 'Tracking on every call, form and click', 'Happiness Guarantee: walk away after draft one'] },
+  { n: '04', icon: 'chart', t: 'Scale', d: 'We track every lead back to its source, double down on what works and cut what doesn’t.', when: 'Ongoing, month to month',
+    more: ['Monthly report in plain English', 'Budget moves toward what’s producing', 'New tests every month: offers, pages, audiences'] },
+];
+---
+<Base
+  title="Because Marketing | Houston Marketing Agency · Websites, Branding & Lead Generation"
+  description="Your Brand On Fire. Because Marketing builds high-converting websites, bold brands, lead generation and pitch decks for small and mid-sized businesses. Wix Legend Partner, 200+ sites launched. Houston, TX."
+  path={preview ?? '/'}
+  noindex={!!preview}
+>
+  <!-- ================= HERO ================= -->
+  <!-- The hero is sticky inside this stage: the USP strip and "Why we exist" slide up over it. -->
+  <div class="hero-stage">
+  <section class:list={['hero noise', { 'hero--match': variant === 'match' }]} aria-labelledby="hero-title" data-hero>
+    {variant === 'match' ? <HeroMatch /> : <HeroReel />}
+    <canvas class="hero__embers" data-embers aria-hidden="true"></canvas>
+    <div class="hero__heat" aria-hidden="true"></div>
+    <div class="wrap hero__inner">
+      <div class="hero__phoenix" data-phoenix aria-hidden="true">
+        <span class="hero__glow"></span>
+        <div class="hero__tilt">
+          <img class="hero__shade" src={u('/brand/phoenix-hero.webp')} width="741" height="1100" alt="" decoding="async" />
+          <img class="hero__bird" src={u('/brand/phoenix-hero.webp')} width="741" height="1100" alt="" decoding="async" fetchpriority="high" />
+          <span class="hero__shine" style={`--m:url(${u('/brand/phoenix-hero.webp')})`}><i></i></span>
+          <span class="hero__cool" style={`--m:url(${u('/brand/phoenix-hero.webp')})`}></span>
+          <span class="hero__light" style={`--m:url(${u('/brand/phoenix-hero.webp')})`}></span>
+        </div>
+        <span class="hero__burn" style={`--m:url(${u('/brand/phoenix-hero.webp')})`}></span>
+      </div>
+      <div class="hero__copy">
+        <span class="hero__copylight" aria-hidden="true"></span>
+        <p class="kicker hero__kicker">Expert brand &amp; growth agency</p>
+        <h1 id="hero-title" class="sr-only">Because Marketing: Your Brand On Fire. Websites, branding and lead generation for growing businesses.</h1>
+        <Tagline as="p" class="hero__tg" hover={variant !== 'match'} />
+        <div class="hero__foot">
+          <div class="hero__leads">
+            <p class="lead hero__lead">Websites, brands and lead engines for businesses that refuse to blend in. Senior-level marketing, sized to your budget, with a guarantee nobody else will put in writing.</p>
+            <!-- Shown while the headline reads BRANDON BAIN (hover or tap): why the founder's name is hiding in the tagline. -->
+            <p class="lead hero__lead hero__lead--why" aria-hidden="true">The founder’s name sits in the middle of our tagline on purpose. Every brand we build carries it, so your growth gets treated like the founder’s own reputation depends on it. Because it does.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn--fire" href={u('/project-submit-form')} data-magnetic>Start a project <Icon name="arrow" /></a>
+            <a class="btn btn--ghost" href={u('/portfolio')}>See the work</a>
+          </div>
+          <p class="hero__promise"><a href={u('/happiness-guarantee')}><Icon name="shield" /> Love it or walk away</a><span aria-hidden="true">·</span><a href={u('/spend-calculator')}><Icon name="dial" /> Sized to your budget</a></p>
+        </div>
+      </div>
+    </div>
+    <a class="hero__scroll" href="#proof" aria-label="Scroll to learn more"><span></span></a>
+  </section>
+
+  <!-- USPs stick under the menu while "Why we exist" scrolls up behind them -->
+  <div class="usp-pin">
+  <!-- ================= WHY US (USPs) ================= -->
+  <section class="usp" aria-labelledby="usp-title">
+    <h2 class="sr-only" id="usp-title">Why businesses choose Because Marketing</h2>
+    <ul class="wrap usp__grid">
+      {USPS.map((x, i) => (
+        <li class="usp__item" data-reveal style={`--d:${i}`}>
+          <a class="usp__card" href={u(x.href)}>
+            <span class="usp__icon"><Icon name={x.icon} /></span>
+            <span class="usp__body">
+              <h3 class="usp__t">{x.t}</h3>
+              <p class="usp__d">{x.d}</p>
+              <span class="usp__go">{x.cta} <Icon name="arrow" /></span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- ================= STATEMENT ================= -->
+  <section class="section statement" id="proof">
+    <div class="wrap">
+      <p class="kicker" data-reveal>Why we exist</p>
+      <p class="statement__text statement__text--body" data-words>Great businesses go unnoticed. Extraordinary products get outsold by ordinary ones. We exist to uncover what makes you different and give people a reason to care.</p>
+      <p class="statement__text statement__text--punch" data-words>You built something worth believing in.<br />We help it catch fire.</p>
+    </div>
+    <div class="statement__fade">
+      <a class="statement__skip" href="#story" data-skip-story>Skip ahead <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+  </div>
+  </div>
+
+  <!-- ================= STORY: spark to fire ================= -->
+  <StoryScroll />
+
+  <!-- ================= WORK (pinned horizontal rail on desktop) ================= -->
+  <section class="work work--handoff" data-hscroll aria-labelledby="work-title">
+    <div class="work__sticky">
+      <div class="wrap work__head">
+        <div>
+          <p class="kicker">Case studies</p>
+          <h2 class="h2" id="work-title">Brands <span class="fire-text">Blowing Up!</span></h2>
+        </div>
+        <div class="work__ctrl">
+          <a class="link-arrow" href={u('/portfolio')}>All case studies <Icon name="arrow" /></a>
+          <div class="work__arrows" data-hscroll-arrows hidden>
+            <button type="button" class="work__arrow work__arrow--prev" data-dir="-1" aria-label="Previous case study"><Icon name="arrow" /></button>
+            <button type="button" class="work__arrow" data-dir="1" aria-label="Next case study"><Icon name="arrow" /></button>
+          </div>
+        </div>
+      </div>
+      <div class="work__rail" data-hscroll-rail>
+        <ul class="work__track" data-hscroll-track>
+          {WORK.filter((w) => w.categories.includes('Website Design')).map((w, i) => (
+            <li class:list={['wc', { 'wc--bedhead': w.slug === 'bedhead-marketing' }]} style={`--i:${i}`}>
+              <a href={u(`/portfolio/${w.slug}`)} class="wc__link">
+                <div class="wc__media">
+                  <CaseMedia w={w} widths={[480, 760, 1100]} sizes="(max-width: 960px) 82vw, 560px" />
+                  {w.isNew && <span class="pill pill--fire wc__new">New client</span>}
+                </div>
+                <div class="wc__meta">
+                  <div>
+                    <h3 class="wc__title">{w.client}</h3>
+                    <p class="wc__ind">{w.categories.join(' · ')} · {w.industry}</p>
+                  </div>
+                  <span class="wc__go"><Icon name="arrow-up-right" /></span>
+                </div>
+              </a>
+            </li>
+          ))}
+          <li class="wc wc--end" style="--i:9">
+            <a href={u('/websites')} class="wc__more">
+              <span class="h2">200+</span>
+              <span>more sites we’ve built</span>
+              <Icon name="arrow" />
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="work__progress wrap" aria-hidden="true"><div class="work__fuse fuse"><span data-spark></span></div></div>
+      <!-- Device showcase (app.ts hscroll()): once the rail lands, the Bedhead card zooms into a big browser
+           window, an iPad and an iPhone rise in beside it and the copy builds on the right. -->
+      <div class="dv" data-devices aria-labelledby="dv-title">
+        <div class="wrap dv__grid">
+          <div class="dv__stage">
+            <div class="dv__slot" data-dv-slot>
+              <div class="dv__desk" data-dv-desk>
+                <video muted loop playsinline preload="none" poster={bhPoster.src} aria-hidden="true" data-dv-video>
+                  <source src={u('/work/bedhead-marketing.webm')} type="video/webm" />
+                  <source src={u('/work/bedhead-marketing.mp4')} type="video/mp4" />
+                </video>
+              </div>
+            </div>
+            <div class="dv__pad" data-dv-pad aria-hidden="true"><div class="dv__screen"><Image src={bhDesk} alt="" widths={[420, 640]} sizes="(max-width: 960px) 40vw, 320px" /></div></div>
+            <div class="dv__phone" data-dv-phone aria-hidden="true"><div class="dv__screen"><Image src={bhPhone} alt="" widths={[200, 320]} sizes="(max-width: 960px) 22vw, 150px" /></div></div>
+          </div>
+          <div class="dv__copy">
+            <p class="kicker" data-dv-t>Built for every screen</p>
+            <h3 class="h2 dv__title" id="dv-title" data-dv-t><span class="dv__nw">Pixel-perfect.</span> <span class="fire-text">Everywhere.</span></h3>
+            <p class="dv__note" data-dv-t><b>Bedhead Marketing</b> is our sister company, focused on building bedding brands. We built its site to work as hard on a phone as on a desktop.</p>
+            <ul class="dv__list">
+              <li data-dv-b><b>Mobile-first design</b><span>Built for the thumb first, then scaled up to the big screen.</span></li>
+              <li data-dv-b><b>Built to rank</b><span>SEO, speed and clean structure baked into every page.</span></li>
+              <li data-dv-b><b>Conversion machines</b><span>Every scroll leads to a call, a form or a sale.</span></li>
+            </ul>
+            <a class="link-arrow dv__cta" href={u('/portfolio/bedhead-marketing')} data-dv-t>See the Bedhead build <Icon name="arrow" /></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  {services === 'build' ? <BuildStory /> : (
+  <section class="section services" aria-labelledby="svc-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker" data-reveal>What we do</p>
+          <h2 class="h2" id="svc-title" data-reveal style="--d:1">Expert marketing<br /> for <span class="fire-text">any size.</span></h2>
+        </div>
+        <p class="lead" data-reveal style="--d:2">Build it, grow it, sell it. One team for the whole journey, so nothing gets lost between the logo designer, the web developer and the ad guy.</p>
+      </div>
+      <ol class="svc-list" data-svc-list>
+        {SERVICES.map((s, i) => (
+          <li data-reveal style={`--d:${i % 3}`}>
+            <a class="svc" href={u(s.href)}>
+              <span class="svc__n">{String(i + 1).padStart(2, '0')}</span>
+              {svcImg(s.slug) ? <span class="svc__pv" aria-hidden="true"><Image src={svcImg(s.slug)!} alt="" widths={[240, 440]} sizes="220px" loading="lazy" decoding="async" /></span> : <span></span>}
+              <span class="svc__name">{s.name}</span>
+              <span class="svc__blurb">{s.blurb}</span>
+              <span class="svc__go"><Icon name="arrow-up-right" /></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  )}
+
+  <!-- ================= PROCESS ================= -->
+  <section class="section process section--line" aria-labelledby="proc-title" data-proc-pin>
+    <div class="process__stage">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker" data-reveal>How it works</p>
+          <h2 class="h2" id="proc-title" data-reveal style="--d:1">From spark<br />to <span class="fire-text">wildfire.</span></h2>
+        </div>
+        <p class="lead" data-reveal style="--d:2">No mystery retainers. No six-month “discovery.” A clear path from first call to measurable growth.</p>
+      </div>
+      <!-- A fire line burns through the steps as you scroll; each step lights up when it arrives (app.ts processLine()). -->
+      <div class="proc" data-proc>
+        <div class="proc__line" aria-hidden="true"><i class="proc__fill"></i><b class="proc__tip"><i style="--a:224deg;--r:25px;--sd:0.76s;--sdl:-0.80s"></i><i style="--a:266deg;--r:29px;--sd:0.41s;--sdl:-0.40s"></i><i style="--a:340deg;--r:24px;--sd:0.81s;--sdl:-0.10s"></i><i style="--a:169deg;--r:16px;--sd:0.64s;--sdl:-0.49s"></i><i style="--a:5deg;--r:16px;--sd:0.53s;--sdl:-0.78s"></i><i style="--a:276deg;--r:15px;--sd:0.76s;--sdl:-0.12s"></i><i style="--a:222deg;--r:14px;--sd:0.40s;--sdl:-0.74s"></i><i style="--a:75deg;--r:16px;--sd:0.84s;--sdl:-0.74s"></i><i style="--a:104deg;--r:29px;--sd:0.64s;--sdl:-0.58s"></i><i style="--a:74deg;--r:29px;--sd:0.71s;--sdl:-0.82s"></i><i style="--a:322deg;--r:17px;--sd:0.56s;--sdl:-0.14s"></i><i style="--a:52deg;--r:13px;--sd:0.54s;--sdl:-0.51s"></i><i style="--a:1deg;--r:24px;--sd:0.55s;--sdl:-0.26s"></i><i style="--a:295deg;--r:21px;--sd:0.54s;--sdl:-0.41s"></i></b></div>
+        <ol class="proc__steps">
+          {process.map((p, i) => (
+            <li class="proc__step" data-reveal style={`--d:${i}`}>
+              <span class="proc__node" aria-hidden="true"><Icon name={p.icon} /></span>
+              <p class="proc__meta"><b>{p.n}</b><span>{p.when}</span></p>
+              <h3 class="proc__t">{p.t}</h3>
+              <p class="proc__d">{p.d}</p>
+              <ul class="proc__more">{p.more.map((m) => <li><Icon name="check" />{m}</li>)}</ul>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ================= CALCULATORS ================= -->
+  <!-- Every free calculator, right here. Tabs styled like the mega menu's liquid tab (app.ts calcTabs()). -->
+  <section class="section roi" aria-labelledby="roi-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker" data-reveal>Click-2-Client</p>
+          <h2 class="h2" id="roi-title" data-reveal style="--d:1">If it can’t be measured, <span class="fire-text">it doesn’t matter.</span></h2>
+        </div>
+        <p class="lead" data-reveal style="--d:2">Slide the numbers. See how many customers it takes for your marketing to pay for itself, then try every other calculator without leaving the page.</p>
+      </div>
+      <div class="card ctabs" data-reveal="scale" data-ctabs>
+        <div class="ctabs__bar">
+          <div class="ctabs__track" role="tablist" aria-label="Free calculators">
+            <svg class="ctabs__tab" aria-hidden="true" focusable="false" data-ctab-svg>
+              <defs>
+                <linearGradient id="ctab-edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff3b1f" /><stop offset=".5" stop-color="#ff6a13" /><stop offset="1" stop-color="#ffae2b" /></linearGradient>
+                <linearGradient id="ctab-burn" x1="0" y1=".18" x2="1.6" y2="0">
+                  <stop offset="0" stop-color="#ff3b1f" /><stop offset=".3" stop-color="#ff6a13" /><stop offset=".62" stop-color="#ffae2b" /><stop offset="1" stop-color="#ffe08a" />
+                  <animateTransform attributeName="gradientTransform" type="translate" values="0 0; -.6 0; 0 0" keyTimes="0; .5; 1" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1" dur="9s" repeatCount="indefinite" />
+                </linearGradient>
+              </defs>
+              <path class="ctabs__fill" d="" />
+              <path class="ctabs__edge" d="" />
+            </svg>
+            {CALC_TABS.map((t, i) => (
+              <button class="ctabs__btn" type="button" role="tab" id={`ctab-${t.id}`} aria-controls={`cpanel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-full={u(t.href)} data-full-label={t.full}>
+                <Icon name={t.icon} />{t.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="ctabs__panels">
+          <div class="ctabs__panel" role="tabpanel" id="cpanel-breakeven" aria-labelledby="ctab-breakeven">
+            <div class="be" data-roi-mini>
+              <div class="be__fields">
+                <div class="field">
+                  <label for="mini-spend">Monthly marketing budget <output data-out="spend">$2,500</output></label>
+                  <input class="range" type="range" id="mini-spend" min="500" max="20000" step="250" value="2500" data-in="spend" />
+                </div>
+                <div class="field">
+                  <label for="mini-sale">Average sale value <output data-out="sale">$1,500</output></label>
+                  <input class="range" type="range" id="mini-sale" min="100" max="100000" step="100" value="1500" data-in="sale" />
+                </div>
+                <div class="field">
+                  <label for="mini-margin">Gross margin <output data-out="margin">50%</output></label>
+                  <input class="range" type="range" id="mini-margin" min="10" max="90" step="5" value="50" data-in="margin" />
+                </div>
+              </div>
+              <div class="roi__out">
+                <div><p class="roi__big" data-out="be">4</p><p class="muted">new customers a month to break even</p></div>
+                <div class="roi__bars" aria-hidden="true">{Array.from({ length: 12 }).map((_, i) => <i style={`--i:${i}`}></i>)}</div>
+                <a class="btn btn--fire be__cta" href={u('/project-submit-form')}>Help me hit these numbers</a>
+              </div>
+            </div>
+          </div>
+          <div class="ctabs__panel" role="tabpanel" id="cpanel-roi" aria-labelledby="ctab-roi" hidden><RoiCalc /></div>
+          <div class="ctabs__panel" role="tabpanel" id="cpanel-spend" aria-labelledby="ctab-spend" hidden><SpendCalc /></div>
+          <div class="ctabs__panel" role="tabpanel" id="cpanel-channels" aria-labelledby="ctab-channels" hidden><ChannelCalc /></div>
+          <div class="ctabs__panel" role="tabpanel" id="cpanel-website" aria-labelledby="ctab-website" hidden><WebsiteCalc /></div>
+          <div class="ctabs__panel" role="tabpanel" id="cpanel-social" aria-labelledby="ctab-social" hidden><SocialCalc /></div>
+        </div>
+        <a class="link-arrow ctabs__full" href={u('/marketing-roi-calculator')} data-ctab-full><span data-ctab-full-label>Open the full ROI calculator</span> <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COMPARISON ================= -->
+  <Comparison />
+
+  <!-- ================= CLIENT LOGOS ================= -->
+  <section class="section logos" aria-labelledby="logos-title">
+    <div class="wrap">
+      <div class="sec-head logos__head">
+        <div>
+          <p class="kicker" data-reveal>Trusted by</p>
+          <h2 class="h2" id="logos-title" data-reveal style="--d:1">Brands <span class="fire-text">on fire.</span></h2>
+        </div>
+      </div>
+      <LogoWall />
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <Testimonials />
+
+  <!-- ================= GUARANTEE + TOOLS ================= -->
+  <section class="section guarantee" aria-labelledby="g-title">
+    <div class="wrap grid grid-2">
+      <div class="card g-card" data-reveal data-glow>
+        <span class="icon"><Icon name="shield" /></span>
+        <h2 class="h2" id="g-title">The Happiness<br />Guarantee.</h2>
+        <p class="lead">Projects are 50% to start, 50% on delivery. Don’t love the first draft? Walk away and owe nothing more. Service contracts can end anytime for half the remaining term, and that becomes credit toward future work.</p>
+        <a class="link-arrow" href={u('/happiness-guarantee')}>Read the guarantee <Icon name="arrow" /></a>
+      </div>
+      <div class="tools" data-reveal style="--d:1">
+        <p class="kicker">Free tools</p>
+        <ul>
+          {TOOLS.map((t) => (
+            <li><a href={u(t.href)} class="tool-row"><span class="icon"><Icon name={t.icon} /></span><span><strong>{t.name}</strong><small>{t.blurb}</small></span><Icon name="arrow" class="tool-row__go" /></a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BLOG ================= -->
+  <section class="section section--line" aria-labelledby="blog-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker" data-reveal>Marketing cheat codes</p>
+          <h2 class="h2" id="blog-title" data-reveal style="--d:1">Steal our playbook.</h2>
+        </div>
+        <a class="link-arrow" href={u('/blog')} data-reveal style="--d:2">All articles <Icon name="arrow" /></a>
+      </div>
+      <div class="grid grid-3">
+        {posts.map((p, i) => <PostCard p={p} i={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Base>
+
+<script>
+  // The bar above the USP strip (it hides text passing under the menu) only shows once the strip is pinned,
+  // so it never darkens the hero while the strip slides up over it.
+  {
+    const pin = document.querySelector<HTMLElement>('.usp-pin'), usp = pin?.querySelector<HTMLElement>('.usp');
+    if (pin && usp) {
+      const check = () => pin.classList.toggle('is-stuck', usp.getBoundingClientRect().top <= parseFloat(getComputedStyle(usp).top) + 1);
+      addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); check();
+    }
+  }
+  // Mini break-even calculator
+  const box = document.querySelector<HTMLElement>('[data-roi-mini]');
+  if (box) {
+    const get = (k: string) => Number(box.querySelector<HTMLInputElement>(`[data-in="${k}"]`)!.value);
+    const out = (k: string) => box.querySelectorAll<HTMLElement>(`[data-out="${k}"]`);
+    const money = (n: number) => '$' + Math.round(n).toLocaleString();
+    const calc = () => {
+      const spend = get('spend'), sale = get('sale'), margin = get('margin') / 100;
+      out('spend').forEach((e) => (e.textContent = money(spend)));
+      out('sale').forEach((e) => (e.textContent = money(sale)));
+      out('margin').forEach((e) => (e.textContent = Math.round(margin * 100) + '%'));
+      const be = Math.max(1, Math.ceil(spend / (sale * margin)));
+      out('be').forEach((e) => (e.textContent = be.toLocaleString()));
+      box.querySelectorAll('.roi__bars i').forEach((b, i) => b.classList.toggle('on', i < be));
+    };
+    box.addEventListener('input', calc);
+    calc();
+  }
+</script>
+
+<style>
+  @property --tg-nb { syntax: '<length>'; inherits: true; initial-value: 0px; }
+  /* Hero */
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--header-h) + 24px) 0 clamp(64px, 9vh, 110px); overflow: hidden; isolation: isolate; }
+  .hero__embers { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .hero__heat { position: absolute; inset: auto -20% -40% -20%; height: 90%; z-index: -2; background: radial-gradient(45% 60% at 72% 100%, rgba(255, 70, 20, .42), transparent 70%), radial-gradient(30% 40% at 20% 100%, rgba(255, 170, 40, .16), transparent 70%); animation: heat 8s ease-in-out infinite alternate; will-change: transform; }
+  @keyframes heat { to { transform: translateY(-4%) scale(1.04); } }
+  .hero__inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .hero__copy { position: relative; z-index: 2; grid-area: 1 / 1; }
+  /* Cursor light on the copy (app.ts phoenix()): an overlay blend lifts the letters where the light is and
+     keeps the near-black page dark (overlay doubles darks, so the background barely changes). */
+  .hero__copylight { position: absolute; inset: -8% -6%; z-index: 5; pointer-events: none; mix-blend-mode: overlay; opacity: 0; transition: opacity 1.2s;
+    background: radial-gradient(circle at var(--cx, 30%) var(--cy, 30%), rgba(255, 236, 200, .95) 0, rgba(255, 190, 110, .6) 12%, rgba(255, 150, 70, .25) 26%, transparent 42%); }
+  /* A second, tighter pass makes the hot spot read on the bright letters. */
+  .hero__copylight::after { content: ''; position: absolute; inset: 0; mix-blend-mode: overlay;
+    background: radial-gradient(circle at var(--cx, 30%) var(--cy, 30%), rgba(255, 240, 210, .9) 0, rgba(255, 200, 120, .4) 10%, transparent 24%); }
+  /* Soft edges, so the light's box never shows where it crosses the phoenix (phones) or the page. */
+  .hero__copylight { -webkit-mask: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-composite: source-in;
+    mask: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-composite: intersect; }
+  :global(html:not(.intro)) .hero__copylight { opacity: 1; }
+  :global(.hero__tg) { font-size: clamp(54px, 7.6vw, 132px); cursor: default; user-select: none; -webkit-tap-highlight-color: transparent; }
+  /* FOUNDER sits tight under BAIN and lines up with its right edge (the negative margin cancels its trailing letter-spacing). */
+  :global(.hero__tg .tg__bain) { justify-items: end; gap: 0; }
+  /* The N of BAIN has a little space after it (about 6.5% of the headline size), so FOUNDER is pulled in by that
+     much too; --tg-nb is worked out in the headline's own size (see @property) before FOUNDER uses it. */
+  :global(.hero__tg .tg__bain) { --tg-nb: .065em; }
+  :global(.hero__tg .tg__role) { margin-right: calc(-.4em + var(--tg-nb)); margin-top: -.2em; }
+  .hero__foot { display: grid; gap: 28px; margin-top: clamp(36px, 4.5vw, 56px); max-width: 640px; }
+  .hero__lead { margin: 0; }
+  /* The two promises sit under the buttons, above the darkness like the buttons. */
+  .hero__promise { position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: -8px 0 0; font-size: 14px; color: var(--ink-2); }
+  .hero__promise a { display: inline-flex; align-items: center; gap: 7px; color: inherit; text-decoration: none; transition: color .2s; }
+  .hero__promise a:hover { color: var(--fire-3); }
+  .hero__promise :global(svg) { width: 16px; height: 16px; color: var(--fire-3); }
+  .hero__promise span { color: var(--muted); }
+  /* Both paragraphs share one cell, so the swap never shifts the buttons. */
+  .hero__leads { display: grid; }
+  .hero__leads > * { grid-area: 1 / 1; transition: opacity .5s var(--ease-out), transform .6s var(--ease-out), filter .5s; }
+  .hero__lead--why { opacity: 0; transform: translateY(8px); filter: blur(4px); pointer-events: none; color: var(--ink); }
+  .hero:has(:global(.tg.is-brandon)) .hero__lead:not(.hero__lead--why) { opacity: 0; transform: translateY(-8px); filter: blur(4px); }
+  .hero:has(:global(.tg.is-brandon)) .hero__lead--why { opacity: 1; transform: none; filter: none; transition-delay: .15s; }
+
+  /* The phoenix: rises out of the fire once the intro clears, follows the cursor, flares with BRANDON */
+  .hero__phoenix { grid-area: 1 / 2; position: relative; z-index: 1; height: min(84svh, 860px); aspect-ratio: 741 / 1100; margin-left: 2vw; perspective: 1200px; transform: translate3d(0, calc(var(--sy, 0) * -80px), 0) scale(calc(1 + var(--sy, 0) * .08)); opacity: calc(1 - var(--sy, 0) * .7); }
+  .hero__tilt { position: absolute; inset: 0; }
+  .hero__tilt img, .hero__shine, .hero__light { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* Cursor light (app.ts phoenix()): a warm sheen and hot spot on the logo where the light is, and a soft
+     shadow thrown to the far side. The logo itself never moves. */
+  .hero__light { pointer-events: none; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; mix-blend-mode: screen;
+    background:
+      radial-gradient(circle at var(--lpx, 30%) var(--lpy, 22%), rgba(255, 246, 220, .85) 0, rgba(255, 214, 140, .45) 9%, transparent 24%),
+      radial-gradient(circle at var(--lpx, 30%) var(--lpy, 22%), rgba(255, 150, 40, .55) 0, rgba(255, 90, 20, .22) 30%, transparent 58%);
+    opacity: 0; transition: opacity 1s; }
+  :global(html:not(.intro)) .hero__light { opacity: 1; }
+  .hero__shade { filter: brightness(0) blur(14px); opacity: 0; transform: translate(calc(var(--ldx, 0) * -22px), calc(var(--ldy, 0) * -18px + 10px)) scale(.98); transition: opacity 1s; }
+  :global(html:not(.intro)) .hero__shade { opacity: .75; }
+  /* The far side of the logo cools a little. */
+  .hero__cool { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; mix-blend-mode: multiply;
+    background: radial-gradient(circle at var(--lpx, 30%) var(--lpy, 22%), transparent 0, transparent 35%, rgba(70, 30, 30, .55) 95%); opacity: 0; transition: opacity 1s; }
+  :global(html:not(.intro)) .hero__cool { opacity: 1; }
+  .hero__bird { filter: drop-shadow(0 0 24px rgba(255, 80, 20, .45)); clip-path: inset(100% -25% -25% -25%); transform: translateY(14%) scale(.94); }
+  .hero__glow { position: absolute; inset: -30% -60%; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(255, 96, 24, .5) 0, rgba(255, 60, 20, .16) 35%, transparent 62%); opacity: 0; transform: scale(1); transition: opacity .8s, transform .8s var(--ease-out); }
+  .hero__shine { -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; overflow: hidden; opacity: 0; mix-blend-mode: screen; }
+  .hero__shine i { position: absolute; inset: -20% -60%; background: linear-gradient(105deg, transparent 42%, rgba(255, 240, 200, .75) 50%, transparent 58%); transform: translateX(-70%); }
+  :global(html:not(.intro)) .hero__bird { animation: rise 2s .15s cubic-bezier(.2, .8, .2, 1) forwards, breathe 5s 2.4s ease-in-out infinite alternate; }
+  :global(html:not(.intro)) .hero__glow { animation: glowIn 2.4s .5s ease-out forwards; }
+  :global(html:not(.intro)) .hero__shine { opacity: 1; }
+  :global(html:not(.intro)) .hero__shine i { animation: shine 7s 2s ease-in-out infinite; }
+  @keyframes rise { 0% { clip-path: inset(100% -25% -25% -25%); transform: translateY(14%) scale(.94); filter: brightness(2.4) drop-shadow(0 0 40px rgba(255, 120, 30, .9)); } 60% { clip-path: inset(-25% -25% -25% -25%); } 100% { clip-path: inset(-25% -25% -25% -25%); transform: none; filter: brightness(1) drop-shadow(0 0 24px rgba(255, 80, 20, .45)); } }
+  /* Lit-match hero: the logo fades up softly instead of the wipe from below, whose straight edge showed as a
+     hard line above the flame right after the intro. */
+  .hero--match .hero__bird { clip-path: none; opacity: 0; }
+  :global(html:not(.intro)) .hero--match .hero__bird { animation: riseSoft 1.6s .15s cubic-bezier(.2, .8, .2, 1) forwards, breathe 5s 2.4s ease-in-out infinite alternate; }
+  @keyframes riseSoft { 0% { opacity: 0; transform: translateY(6%) scale(.96); } 100% { opacity: 1; transform: none; } }
+  @keyframes breathe { 0% { transform: none; } 100% { transform: translateY(-1.2%) scale(1.012); } }
+  @keyframes glowIn { to { opacity: .85; } }
+  @keyframes shine { 0%, 55% { transform: translateX(-70%); } 85%, 100% { transform: translateX(70%); } }
+  .hero:has(:global(.tg.is-brandon)) .hero__glow { opacity: 1 !important; transform: scale(1.25); }
+
+  .hero__scroll { position: absolute; left: 50%; bottom: 22px; width: 26px; height: 42px; border: 1.5px solid var(--line-2); border-radius: 20px; transform: translateX(-50%); }
+  .hero__scroll span { position: absolute; left: 50%; top: 8px; width: 3px; height: 8px; margin-left: -1.5px; border-radius: 2px; background: var(--fire-3); animation: wheel 1.8s ease-in-out infinite; }
+  @keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 80% { transform: translateY(14px); opacity: 0; } 100% { opacity: 0; } }
+  /* Desktop: the hero ends where the feature strip begins, so the strip sits at the bottom of the first screen.
+     Short screens keep a usable hero and show only the top of the strip. */
+  @media (min-width: 1001px) {
+    .hero { min-height: max(600px, calc(100svh - var(--usp-h, 220px))); padding-top: calc(var(--header-h) + 10px); padding-bottom: clamp(20px, 3vh, 40px); }
+    :global(.hero__tg) { font-size: clamp(54px, min(6.8vw, 10.8svh), 124px); }
+    .hero__foot { margin-top: clamp(20px, 3vh, 40px); gap: 22px; }
+    .hero__scroll { display: none; }
+  }
+  @media (max-width: 1000px) {
+    .hero { min-height: 100svh; align-items: flex-end; }
+    .hero__inner { grid-template-columns: minmax(0, 1fr); }
+    .hero__phoenix { grid-area: 1 / 1; justify-self: center; align-self: start; height: min(42svh, 440px); margin: 0 0 20px; }
+    .hero__copy { grid-area: 2 / 1; }
+    :global(.hero__tg) { font-size: clamp(48px, 12.4vw, 120px); }
+    .hero__scroll { display: none; }
+  }
+  @media (max-width: 600px) {
+    .hero { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+    :global(.hero__tg) { font-size: clamp(38px, 11vw, 56px); }
+    .hero__kicker { margin-bottom: 10px; font-size: 11px; }
+    .hero__foot { margin-top: 16px; gap: 16px; }
+    .hero__lead { font-size: 15px; line-height: 1.45; }
+    .hero .btn-row { flex-wrap: nowrap; }
+    .hero .btn-row .btn { padding-inline: 18px; min-height: 48px; font-size: 15px; white-space: nowrap; }
+  }
+  /* Very short phones: the buttons matter more than the paragraph. */
+  @media (max-width: 600px) and (max-height: 620px) { .hero__leads { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__bird, :global(html:not(.intro)) .hero__bird { animation: none; clip-path: none; transform: none; }
+    .hero--match .hero__bird, :global(html:not(.intro)) .hero--match .hero__bird { animation: none; opacity: 1; }
+    .hero__glow { opacity: .6; } .hero__shine { display: none; }
+  }
+
+  /* Marquee */
+  /* Sticky hero: what follows it in the stage scrolls up over it. */
+  .hero-stage { position: relative; }
+  .hero-stage > .hero { position: sticky; top: 0; z-index: 0; }
+  .usp-pin { position: relative; z-index: 1; background: var(--bg); }
+  .usp { border-block: 1px solid var(--line); background: var(--bg-2); padding-block: clamp(28px, 4vw, 44px); }
+  @media (min-width: 1001px) {
+    .usp { position: sticky; top: var(--header-h); z-index: 5; background: var(--bg-2); }
+    .usp::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--header-h); background: var(--bg); pointer-events: none; opacity: 0; }
+    .usp-pin.is-stuck .usp::before { opacity: 1; }
+    .statement { padding-block: clamp(200px, 24vw, 380px); }
+    /* Text scrolling up under the pinned strip fades to black before it reaches it. */
+    .usp::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: clamp(160px, 26vh, 260px); pointer-events: none; background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 18%, rgba(11, 10, 12, .8) 50%, rgba(11, 10, 12, 0) 100%); }
+  }
+  .usp__grid { list-style: none; padding: 0; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+  .usp__item { display: flex; min-width: 0; }
+  .usp__item + .usp__item { border-left: 1px solid var(--line); }
+  .usp__card { position: relative; flex: 1; display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; padding: 6px clamp(16px, 2vw, 28px); text-decoration: none; color: inherit; border-radius: 16px; transition: background .35s; }
+  .usp__item:first-child .usp__card { padding-left: 0; }
+  .usp__item:first-child .usp__card::after { left: 0; }
+  .usp__card::after { content: ''; position: absolute; left: clamp(16px, 2vw, 28px); right: clamp(16px, 2vw, 28px); bottom: -12px; height: 2px; border-radius: 2px; background: var(--fire); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease-out); }
+  .usp__card:hover::after, .usp__card:focus-visible::after { transform: scaleX(1); }
+  .usp__icon { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; color: #140700; background: var(--fire); box-shadow: 0 10px 30px -12px rgba(255, 90, 20, .7); transition: transform .5s var(--ease-out); }
+  .usp__card:hover .usp__icon { transform: rotate(-8deg) scale(1.08); }
+  .usp__icon :global(svg) { width: 22px; height: 22px; }
+  .usp__body { display: grid; gap: 6px; min-width: 0; }
+  .usp__t { font: 800 clamp(17px, 1.35vw, 20px)/1.1 var(--display); font-stretch: 108%; margin: 0; white-space: nowrap; }
+  .usp__d { margin: 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.5; }
+  .usp__go { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--fire-3); opacity: .75; transition: opacity .3s, gap .3s; }
+  .usp__go :global(svg) { width: 14px; height: 14px; }
+  .usp__card:hover .usp__go { opacity: 1; gap: 10px; }
+  @media (max-width: 1200px) { .usp__t { white-space: normal; } }
+  @media (max-width: 1000px) { .usp__grid { grid-template-columns: 1fr 1fr; row-gap: 28px; } .usp__item:nth-child(3) { border-left: 0; } .usp__item:nth-child(3) .usp__card { padding-left: 0; } }
+  @media (max-width: 560px) { .usp__grid { grid-template-columns: 1fr; } .usp__item + .usp__item { border-left: 0; border-top: 1px solid var(--line); padding-top: 20px; } .usp__card { padding-left: 0; } }
+  .logos { padding-block: clamp(80px, 10vw, 140px); }
+  .logos__head { margin-bottom: clamp(32px, 4vw, 56px); }
+
+  /* Statement */
+  .statement .wrap { display: grid; justify-items: center; text-align: center; }
+  /* Words fade in from the bottom of the screen too, matching the fade under the strip at the top.
+     The fade sticks to the bottom of the viewport while the section scrolls past and takes no space. */
+  .statement { position: relative; overflow: clip; } /* nothing inside may glow past the section edges */
+  .statement__fade { position: sticky; bottom: 0; z-index: 2; display: block; width: 100%; height: clamp(140px, 24vh, 260px); margin-bottom: calc(-1 * clamp(140px, 24vh, 260px)); pointer-events: none;
+    background: linear-gradient(0deg, var(--bg) 0%, var(--bg) 14%, rgba(11, 10, 12, .8) 48%, rgba(11, 10, 12, 0) 100%); }
+  /* Skip button rides along at the bottom of the screen while the statement scrolls. */
+  .statement__skip { position: absolute; left: 50%; bottom: clamp(18px, 3vh, 32px); transform: translateX(-50%); pointer-events: auto; display: inline-flex; align-items: center; gap: 10px;
+    padding: 11px 20px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(20, 18, 22, .7); backdrop-filter: blur(8px); color: var(--ink-2); font: 700 14px/1 var(--body); text-decoration: none; transition: color .3s, border-color .3s, box-shadow .3s; }
+  .statement__skip span { color: var(--fire-3); display: inline-block; animation: skipBob 1.8s ease-in-out infinite; }
+  .statement__skip:hover, .statement__skip:focus-visible { color: var(--ink); border-color: rgba(255, 106, 19, .6); box-shadow: 0 0 30px -6px rgba(255, 106, 19, .6); }
+  @keyframes skipBob { 50% { transform: translateY(3px); } }
+  @media (prefers-reduced-motion: reduce) { .statement__skip span { animation: none; } }
+  .statement__text { font: 800 clamp(30px, 4.4vw, 64px)/1.08 var(--display); font-stretch: 104%; letter-spacing: -0.015em; max-width: 22ch; margin: 0 auto; text-align: center; text-wrap: balance; }
+  /* Words still to read sit small and faint; they grow to full size as they light, and the few at the reading edge glow. */
+  /* Both paragraphs share one size, measure and leading; the gap between them is one line. */
+  .statement__text--body, .statement__text--punch { font-size: clamp(42px, 8.6vw, 136px); line-height: 1.4; max-width: 15ch; }
+  .statement__text--punch { margin-top: 1.4em; }
+  /* The last two words, "catch fire.", stay lit in the fire gradient. */
+  .statement__text--punch :global(.sw.on:nth-last-child(-n+2)) { background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  /* Unlit words only dim (no shrinking), so the word spacing stays even while it lights up. */
+  .statement__text :global(.sw) { --base: rgba(246, 242, 236, .3); --h: 0; display: inline-block; color: color-mix(in srgb, var(--base), #ffae2b calc(var(--h) * 100%));
+    text-shadow: 0 0 calc(var(--h) * 34px) rgba(255, 106, 19, calc(var(--h) * .85)), 0 0 calc(var(--h) * 8px) rgba(255, 224, 138, calc(var(--h) * .6));
+    --bs: 1; --bx: 0px; --bo: 1; --bg: 0; position: relative; opacity: var(--bo);
+    transform: translate(var(--bx), calc(var(--h) * -0.06em)) scale(var(--bs)); transition: color .45s, text-shadow .3s; will-change: transform; }
+  /* Gloss: a soft white sheen over the top of the letters, like light on a bubble, strongest on the centre line. */
+  .statement__text :global(.sw::after) { content: attr(data-t); position: absolute; inset: 0; pointer-events: none; text-shadow: none; color: transparent;
+    background: linear-gradient(172deg, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, .3) 26%, rgba(255, 255, 255, 0) 42%, rgba(40, 18, 6, 0) 58%, rgba(40, 18, 6, .38) 100%);
+    -webkit-background-clip: text; background-clip: text; opacity: calc(var(--bg) * .9); }
+  .statement__text :global(.sw.on) { --base: var(--ink); }
+  .statement__text :global(.sw.hot) { --base: var(--fire-3); text-shadow: 0 0 28px rgba(255, 106, 19, .5); }
+  /* Hover: the words near the cursor catch fire (app.ts statementTorch()). No background glow behind the text. */
+  .statement .wrap { position: relative; z-index: 1; }
+
+  /* Stats */
+  .stat { border-top: 1px solid var(--line-2); padding-top: 22px; }
+  .stat__num { font: 900 clamp(44px, 4.6vw, 70px)/1.15 var(--display); padding-bottom: .04em; font-stretch: 100%; white-space: nowrap; margin: 0 0 10px; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat__label { font-weight: 700; margin: 0; }
+  .stat__note { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
+
+  /* Section heads */
+  .sec-head { display: grid; grid-template-columns: 1fr minmax(0, 460px); gap: 32px; align-items: end; margin-bottom: clamp(36px, 5vw, 64px); }
+  .sec-head .lead { margin: 0; }
+  @media (max-width: 860px) { .sec-head { grid-template-columns: 1fr; } }
+  /* How it works: the intro sits right under the title, wide enough for two lines. */
+  .process .sec-head { grid-template-columns: 1fr; gap: 18px; }
+  .process .sec-head .lead { max-width: 62ch; text-wrap: balance; }
+
+  /* Services list */
+  .svc-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  /* Hover: the row grows taller and a photo of real work opens up inside it, next to the service name. */
+  .svc__pv { width: 0; height: 0; border-radius: 12px; overflow: hidden; opacity: 0; transition: width .55s var(--ease-out), height .55s var(--ease-out), opacity .4s; box-shadow: 0 18px 40px -18px rgba(0,0,0,.7); }
+  .svc__pv :global(img) { width: 220px; height: 165px; object-fit: cover; display: block; }
+  @media (hover: hover) and (pointer: fine) {
+    .svc:hover .svc__pv, .svc:focus-visible .svc__pv { width: 220px; height: 165px; opacity: 1; }
+    /* The empty image column still has a gap; pull the name back over it until the image opens. */
+    .svc__pv + .svc__name { margin-left: -24px; transition: margin .55s var(--ease-out), transform .5s var(--ease-out), color .3s; }
+    .svc:hover .svc__pv + .svc__name, .svc:focus-visible .svc__pv + .svc__name { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .svc__pv { transition: none; } }
+  .svc { position: relative; display: grid; grid-template-columns: 60px auto minmax(0, 1.1fr) minmax(0, 1fr) 56px; gap: 24px; align-items: center; padding: 28px 8px; border-bottom: 1px solid var(--line); text-decoration: none; overflow: hidden; isolation: isolate; }
+  .svc::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--fire); transform: scaleY(0); transform-origin: bottom; transition: transform .55s var(--ease-out); }
+  .svc:hover::before, .svc:focus-visible::before { transform: scaleY(1); }
+  .svc__n { font: 600 14px/1 var(--body); color: var(--muted); transition: color .3s; }
+  .svc__name { font: 850 clamp(24px, 3vw, 44px)/1 var(--display); font-stretch: 108%; text-transform: uppercase; transition: transform .5s var(--ease-out), color .3s; }
+  .svc__blurb { color: var(--ink-2); font-size: 15px; transition: color .3s; }
+  .svc__go { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-2); transition: all .4s var(--ease-out); }
+  .svc__go :global(svg) { width: 20px; height: 20px; }
+  .svc:hover .svc__n, .svc:hover .svc__name, .svc:hover .svc__blurb { color: #140700; }
+  .svc:hover .svc__name { transform: translateX(10px); }
+  .svc:hover .svc__go { background: #140700; color: var(--fire-3); border-color: transparent; transform: rotate(45deg); }
+  @media (max-width: 760px) { .svc > span:nth-child(2):empty { display: none; } .svc { grid-template-columns: 40px 1fr 44px; gap: 14px; padding: 22px 0; } .svc__blurb { grid-column: 2; grid-row: 2; font-size: 14px; } .svc__go { grid-row: 1; grid-column: 3; width: 44px; height: 44px; } }
+  /* Phones: each service shows its picture as a thumbnail, which lights up as the row scrolls into the middle. */
+  @media (max-width: 760px) {
+    .svc:has(.svc__pv) { grid-template-columns: 84px 1fr 44px; }
+    .svc:has(.svc__pv) .svc__n { display: none; }
+    .svc__pv { grid-column: 1; grid-row: 1 / span 2; width: 84px; height: 84px; opacity: .55; filter: grayscale(.6); transform: scale(.92); transition: opacity .5s, filter .5s, transform .6s var(--ease-out); }
+    .svc__pv :global(img) { width: 84px; height: 84px; }
+    .svc.is-hot .svc__pv { opacity: 1; filter: none; transform: none; box-shadow: 0 0 0 2px rgba(255, 106, 19, .6), 0 12px 30px -10px rgba(255, 90, 20, .6); }
+    .svc__name { font-size: clamp(18px, 5.3vw, 24px); font-stretch: 100%; overflow-wrap: normal; word-break: normal; hyphens: manual; }
+    .svc.is-hot .svc__name { background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  }
+
+  /* Work rail */
+  .work { position: relative; }
+  /* Desktop hand-off from the story (app.ts flight()): the rail's stage slides up hidden under the still-pinned
+     story, then the story text crossfades into this heading, the Lakeside frame shrinks into the first card and
+     the other sites slide in from the right to meet it. --h is the hand-off progress, --he the eased version.
+     Phones get the same moment; only reduced motion gets the plain swipe rail. */
+  @media (prefers-reduced-motion: no-preference) {
+    .work--handoff { margin-top: -200vh; }
+    .work.fly-pre .work__sticky { visibility: hidden; }
+    .work.fly-wait .work__head, .work.fly-wait .work__progress, .work.fly-wait .wc:first-child .wc__meta { opacity: clamp(0, calc(var(--h, 1) * 2.2 - 1.1), 1); transform: translateY(calc((1 - var(--he, 1)) * 28px)); }
+    .work.fly-wait .wc:not(:first-child) { opacity: clamp(0, calc(var(--he, 1) * 1.6), 1); transform: translateX(calc((1 - var(--he, 1)) * (55vw + var(--i) * 9vw))); }
+  }
+  .work__sticky { position: sticky; top: 0; height: 100svh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: calc(var(--header-h) + 24px) 40px; overflow: hidden; }
+  @media (max-width: 960px) { .work__sticky { padding-block: calc(var(--header-h) + 8px) 24px; } .work__head { margin-bottom: 22px !important; } .work__head .h2 { font-size: clamp(32px, 9vw, 56px); } }
+  .work__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 36px; }
+  .work__head .h2 { margin: 0; }
+  /* Cards fade out to black at both edges of the screen as they slide. The left fade grows in once the rail
+     starts moving (--hp), so the first card is crisp when it lands. */
+  .work__rail { --fade: max(var(--gutter), 16vw); --fadeL: calc(var(--fade) * clamp(0, var(--hp, 0) * 14, 1)); overflow: hidden;
+    -webkit-mask: linear-gradient(90deg, transparent, rgba(0,0,0,.35) calc(var(--fadeL) * .45), #000 var(--fadeL), #000 calc(100% - var(--fade)), rgba(0,0,0,.35) calc(100% - var(--fade) * .45), transparent);
+    mask: linear-gradient(90deg, transparent, rgba(0,0,0,.35) calc(var(--fadeL) * .45), #000 var(--fadeL), #000 calc(100% - var(--fade)), rgba(0,0,0,.35) calc(100% - var(--fade) * .45), transparent); }
+  .work__ctrl { display: flex; align-items: center; gap: 24px; }
+  .work__arrows { display: flex; gap: 10px; }
+  .work__arrows[hidden] { display: none; }
+  .work__arrow { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; transition: all .3s var(--ease-out); }
+  .work__arrow :global(svg) { width: 20px; height: 20px; }
+  .work__arrow--prev :global(svg) { transform: rotate(180deg); }
+  .work__arrow:hover:not(:disabled) { background: var(--fire); color: #140700; border-color: transparent; }
+  .work__arrow:disabled { opacity: .3; cursor: default; }
+  @media (max-width: 560px) { .work__ctrl .link-arrow { display: none; } .work__head { align-items: center; } }
+  .work__track { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0 var(--gutter) 0 max(var(--gutter), calc((100vw - 1240px) / 2)); will-change: transform; }
+  .wc { flex: 0 0 min(560px, 82vw); }
+  .wc__link { display: block; text-decoration: none; }
+  .wc__media { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius-lg); overflow: hidden; background: var(--bg-3); border: 1px solid var(--line); }
+  /* Phones: bigger, squarer cards fill the pinned screen. */
+  @media (max-width: 960px) { .wc { flex-basis: 84vw; } .wc__media { aspect-ratio: 6 / 5; } .wc__meta { padding-top: 14px; } .wc__title { font-size: 22px; } }
+  .wc__media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1s var(--ease-out); }
+  .wc__link:hover .wc__media :global(img), .wc__link:hover .wc__media :global(.cover) { transform: scale(1.05); }
+  .wc__new { position: absolute; top: 16px; left: 16px; backdrop-filter: blur(8px); }
+  .wc__meta { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 4px 0; }
+  .wc__title { font: 850 clamp(22px, 2.2vw, 30px)/1 var(--display); text-transform: uppercase; margin: 0 0 6px; }
+  .wc__ind { color: var(--muted); margin: 0; font-size: 15px; }
+  .wc__go { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.06); transition: all .4s var(--ease-out); }
+  .wc__go :global(svg) { width: 20px; }
+  .wc__link:hover .wc__go { background: var(--fire); color: #140700; transform: rotate(45deg); }
+  .wc--end { flex-basis: min(360px, 70vw); }
+  .wc__more { height: 100%; min-height: 300px; aspect-ratio: auto; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 40px; border-radius: var(--radius-lg); border: 1px dashed var(--line-2); text-decoration: none; color: var(--ink-2); }
+  .wc__more .h2 { margin: 0; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .wc__more :global(svg) { width: 28px; color: var(--fire-3); margin-top: 12px; }
+  .work__progress { margin-top: 32px; }
+  .work__fuse { position: relative; height: 3px; border-radius: 3px; }
+  .work__fuse span { display: block; height: 100%; border-radius: inherit; background: var(--fire); width: calc(var(--hp, 0) * 100%); }
+  @media (prefers-reduced-motion: reduce) {
+    .work__sticky { position: relative; min-height: 0; padding-block: clamp(72px, 10vw, 120px); }
+    .work__rail { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .work__rail::-webkit-scrollbar { display: none; }
+    .wc { scroll-snap-align: start; }
+    .work__track { padding-left: var(--gutter); scroll-padding-left: var(--gutter); }
+    .work__progress { display: none; }
+  }
+
+
+  /* Device showcase. Pinned: an overlay on the rail's sticky screen, driven by --q from hscroll().
+     Reduced motion: a plain block under the rail. */
+  .dv__grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+  .dv__stage { position: relative; padding: 0 6% 9% 4%; }
+  .dv__slot { position: relative; aspect-ratio: 16 / 10; }
+  .dv__desk { position: absolute; inset: 0; z-index: 1; border-radius: var(--radius-lg); overflow: hidden; background: var(--bg-3); border: 1px solid var(--line-2);
+    box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9), 0 0 80px -30px rgba(255, 106, 19, .35); }
+  .dv__desk video { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  /* Modern iPhone / iPad Pro frames: thin even bezels (the screen is inset by % of each frame's own box),
+     rounded corners drawn as true circles (horizontal / vertical radii), a graphite metal rim, a Dynamic
+     Island on the phone and a tiny camera on the tablet's long edge. */
+  .dv__pad, .dv__phone { position: absolute; z-index: 2; background: #050506;
+    box-shadow: 0 0 0 1px #5d5d63, 0 0 0 2.5px #1d1d20, 0 34px 70px -22px rgba(0, 0, 0, .95), inset 0 0 0 1px rgba(255, 255, 255, .08); }
+  .dv__pad { right: 0; bottom: 0; width: 40%; aspect-ratio: 4 / 3; border-radius: 5.5% / 7.33%; }
+  .dv__phone { left: 0; bottom: -2%; width: 16%; aspect-ratio: 9 / 19.5; border-radius: 15% / 6.92%; }
+  .dv__pad .dv__screen { position: absolute; inset: 4% 3%; width: auto; height: auto; border-radius: 2.66% / 3.62%; }
+  .dv__phone .dv__screen { position: absolute; inset: 1.39% 3%; width: auto; height: auto; border-radius: 12.8% / 5.7%; }
+  .dv__phone::before { content: ''; position: absolute; top: 2.7%; left: 50%; width: 30%; height: 3.7%; border-radius: 99px; background: #000; transform: translateX(-50%); z-index: 2; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); }
+  .dv__phone::after { content: ''; position: absolute; right: -3px; top: 23%; width: 3px; height: 11%; border-radius: 0 2px 2px 0; background: linear-gradient(90deg, #2a2a2e, #6a6a70); }
+  .dv__pad::before { content: ''; position: absolute; top: 1.5%; left: 50%; width: 1.1%; aspect-ratio: 1; border-radius: 50%; background: #1b1d26; transform: translateX(-50%); }
+  .dv__screen { width: 100%; height: 100%; overflow: hidden; background: var(--bg-3); }
+  /* A soft glass reflection across each screen. */
+  .dv__screen::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: linear-gradient(125deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 38%); }
+  .dv__screen :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+  .dv__title { margin: 0 0 26px; font-size: clamp(30px, 3.1vw, 52px); }
+  .dv__nw { white-space: nowrap; }
+  .dv__note { color: var(--ink-2); font-size: 16.5px; line-height: 1.55; margin: -10px 0 24px; max-width: 46ch; }
+  .dv__note b { color: var(--ink); }
+  .dv__list { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 18px; }
+  .dv__list li { position: relative; padding-left: 34px; display: grid; gap: 4px; }
+  .dv__list li::before { content: ''; position: absolute; left: 0; top: .2em; width: 20px; height: 20px; border-radius: 50%; background: var(--fire); box-shadow: 0 0 18px rgba(255, 106, 19, .6); }
+  .dv__list li::after { content: ''; position: absolute; left: 6px; top: calc(.2em + 5px); width: 6px; height: 9px; border: solid #140700; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+  .dv__list b { font: 800 clamp(19px, 1.7vw, 24px)/1.15 var(--display); }
+  .dv__list span { color: var(--muted); font-size: 15.5px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .dv { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; padding-top: var(--header-h); pointer-events: none; visibility: hidden; }
+    .work.dv-on .dv { visibility: visible; }
+    .work.dv-live .dv { pointer-events: auto; }
+    .work.dv-on .wc--bedhead .wc__media { visibility: hidden; }
+    .work.dv-on .work__head, .work.dv-on .work__rail, .work.dv-on .work__progress { opacity: calc(1 - min(1, var(--q, 0) * 5)); }
+    .work.dv-on .wc--bedhead .wc__meta { opacity: 0; }
+    .dv__desk.is-flying { position: fixed; inset: auto; z-index: 4; }
+    [data-dv-t], [data-dv-b] { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .dv { padding-block: 40px clamp(72px, 10vw, 120px); } }
+  @media (max-width: 960px) {
+    .dv { align-items: flex-start; padding-top: calc(var(--header-h) + 16px); }
+    .dv__grid { grid-template-columns: 1fr; gap: 18px; }
+    .dv__stage { padding: 0 4% 11% 6%; max-width: 560px; }
+    .dv__title { font-size: clamp(30px, 8.6vw, 44px); margin-bottom: 14px; }
+    .dv__list { gap: 10px; margin-bottom: 16px; }
+    .dv__note { font-size: 14px; margin: -4px 0 12px; }
+    .dv__list span { font-size: 14px; }
+  }
+  @media (max-width: 960px) and (max-height: 760px) { .dv__list span { display: none; } }
+
+  /* Process: a fire timeline */
+  .proc { --pp: 1; position: relative; margin-top: clamp(40px, 5vw, 64px); }
+  .proc__steps { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 2.4vw, 36px); }
+  /* The unburnt line is a fuse cord; the burnt part glows. --heat (0 -> 1) grows as the flame nears the end. */
+  .proc__line { position: absolute; width: 0; height: 0; border-radius: 3px; background: repeating-linear-gradient(90deg, #4a3c31 0 5px, #2b231d 5px 8px); }
+  .proc--v .proc__line { background: repeating-linear-gradient(180deg, #4a3c31 0 5px, #2b231d 5px 8px); }
+  .proc__fill { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #ff3b1f, #ff6a13 40%, #ffae2b 80%, #ffe08a); box-shadow: 0 0 calc(10px + var(--heat, 0) * 14px) rgba(255, 106, 19, .75); transform-origin: 0 50%; transform: scaleX(var(--pp)); }
+  .proc__tip { position: absolute; top: 50%; left: calc(var(--pp) * 100%); width: calc(10px + var(--heat, 0) * 6px); height: calc(10px + var(--heat, 0) * 6px); border-radius: 50%; background: #fff6d6;
+    box-shadow: 0 0 calc(8px + var(--heat, 0) * 10px) calc(3px + var(--heat, 0) * 4px) #ffae2b, 0 0 calc(22px + var(--heat, 0) * 40px) calc(6px + var(--heat, 0) * 14px) rgba(255, 90, 20, .7);
+    transform: translate(-50%, -50%); opacity: 0; transition: opacity .3s; animation: fuseFlicker .12s steps(2) infinite; }
+  .proc.is-burning .proc__tip { opacity: 1; }
+  @keyframes fuseFlicker { 50% { filter: brightness(1.35); } }
+  /* Sparks spray off the burning tip, further and faster as it nears the end. */
+  .proc__tip i { position: absolute; left: 50%; top: 50%; width: calc(5px + var(--heat, 0) * 9px); height: 2px; margin-top: -1px; border-radius: 2px; transform-origin: 0 50%; background: #ffd36b; box-shadow: 0 0 5px 1px rgba(255, 150, 40, .95); opacity: 0;
+    animation: fuseSpark var(--sd) linear var(--sdl) infinite; animation-play-state: paused; }
+  .proc.is-burning .proc__tip i { animation-play-state: running; }
+  .proc__tip i:nth-child(3n) { background: #fff3c4; } .proc__tip i:nth-child(4n) { background: #ff8a1f; }
+  @keyframes fuseSpark {
+    0% { opacity: 1; transform: rotate(var(--a)) translateX(0) scale(1); }
+    100% { opacity: 0; transform: rotate(var(--a)) translateX(calc(var(--r) * (.8 + var(--heat, 0) * 2.2))) scale(.3); }
+  }
+  /* When the fuse reaches the end, the last step goes off with a flash. */
+  .proc__node::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #ffae2b; opacity: 0; pointer-events: none; }
+  .proc.is-done .proc__step:last-child .proc__node::after { animation: fuseBoom 1.1s var(--ease-out) both; }
+  .proc.is-done .proc__step:last-child .proc__node { box-shadow: 0 0 0 9px rgba(255, 106, 19, .18), 0 0 80px 10px rgba(255, 90, 20, .7); }
+  @keyframes fuseBoom { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(3.2); border-width: 1px; } }
+  /* Desktop: the section pins while the fuse burns through the steps. */
+  @media (min-width: 961px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+    .process[data-proc-pin] { height: 280vh; padding-block: 0; }
+    .process__stage { position: sticky; top: 0; height: 100vh; display: grid; align-content: center; padding-top: var(--header-h); }
+    .process .sec-head { margin-bottom: 0; }
+    .proc { margin-top: clamp(28px, 4vh, 56px); }
+  }
+  @media (min-width: 961px) and (min-height: 760px) and (max-height: 860px) and (prefers-reduced-motion: no-preference) {
+    .process .sec-head { gap: 12px; }
+    .process .sec-head .h2 { font-size: clamp(40px, 7.2vh, 64px); }
+    .process .sec-head .lead { font-size: 17px; }
+    .proc { margin-top: 24px; }
+  }
+  .proc--v .proc__fill { background: linear-gradient(180deg, #ff3b1f, #ff6a13 40%, #ffae2b 80%, #ffe08a); transform-origin: 50% 0; transform: scaleY(var(--pp)); }
+  .proc--v .proc__tip { left: 50%; top: calc(var(--pp) * 100%); }
+  .proc__step { position: relative; transition: opacity .5s; }
+  .proc.is-live .proc__step:not(.is-lit) { opacity: .42; }
+  .proc__node { position: relative; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--bg-2); border: 1px solid var(--line-2); color: var(--muted); transition: background .5s, color .5s, box-shadow .6s, border-color .5s; }
+  .proc__node :global(svg) { width: 30px; height: 30px; }
+  .proc__step.is-lit .proc__node, .proc:not(.is-live) .proc__node { background: var(--fire); color: #140700; border-color: transparent; box-shadow: 0 0 0 7px rgba(255, 106, 19, .14), 0 0 44px rgba(255, 90, 20, .55); }
+  .proc.is-live .proc__step.is-lit .proc__node { animation: procPop .7s var(--ease-out); }
+  @keyframes procPop { 0% { transform: scale(.8); } 55% { transform: scale(1.14); } 100% { transform: scale(1); } }
+  .proc__meta { display: flex; align-items: center; gap: 10px; margin: 26px 0 10px; font: 700 12px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--fire-3); }
+  .proc__meta b { color: var(--ink); }
+  .proc__meta span::before { content: '·'; margin-right: 10px; color: var(--muted); }
+  .proc__t { font: 900 clamp(26px, 2.4vw, 34px)/1 var(--display); text-transform: uppercase; margin: 0 0 12px; }
+  .proc__d { color: var(--ink-2); font-size: 16px; line-height: 1.55; margin: 0; }
+  .proc__more { list-style: none; margin: 20px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); display: grid; gap: 10px; font-size: 14px; color: var(--muted); }
+  .proc__more li { display: grid; grid-template-columns: 16px 1fr; gap: 10px; align-items: start; }
+  .proc__more :global(svg) { width: 16px; height: 16px; color: var(--fire-2); margin-top: 2px; }
+  @media (max-width: 960px) {
+    .proc__steps { grid-template-columns: 1fr; gap: 44px; }
+    .proc__step { padding-left: 96px; min-height: 72px; }
+    .proc__node { position: absolute; left: 0; top: 0; }
+    .proc__meta { margin-top: 8px; }
+  }
+  @media (max-width: 480px) {
+    .proc__step { padding-left: 76px; } .proc__node { width: 56px; height: 56px; } .proc__node :global(svg) { width: 24px; height: 24px; }
+  }
+  /* Phones: the section pins too. The fuse runs across four icons at the top and the lit step's details
+     swap in underneath, one step at a time (only once the script is live, so the plain list is the fallback). */
+  @media (max-width: 960px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+    .process[data-proc-pin] { height: 340vh; padding-block: 0; }
+    .process__stage { position: sticky; top: 0; height: 100svh; display: grid; align-content: center; padding-top: var(--header-h); }
+    .process .sec-head { margin-bottom: 0; gap: 12px; }
+    .process .sec-head .lead { font-size: 15px; }
+    .proc.is-live { margin-top: 30px; }
+    .proc.is-live .proc__steps { grid-template-columns: repeat(4, 1fr); gap: 0; }
+    .proc.is-live .proc__step { display: contents; }
+    .proc.is-live .proc__node { position: relative; left: auto; top: auto; grid-row: 1; justify-self: center; width: 56px; height: 56px; }
+    .proc.is-live .proc__node :global(svg) { width: 24px; height: 24px; }
+    .proc.is-live .proc__step:nth-child(1) .proc__node { grid-column: 1; }
+    .proc.is-live .proc__step:nth-child(2) .proc__node { grid-column: 2; }
+    .proc.is-live .proc__step:nth-child(3) .proc__node { grid-column: 3; }
+    .proc.is-live .proc__step:nth-child(4) .proc__node { grid-column: 4; }
+    .proc.is-live .proc__step > :not(.proc__node) { grid-column: 1 / -1; opacity: 0; transform: translateY(14px); visibility: hidden; transition: opacity .45s, transform .55s var(--ease-out), visibility 0s .45s; }
+    .proc.is-live .proc__meta { grid-row: 2; margin: 26px 0 8px; }
+    .proc.is-live .proc__t { grid-row: 3; font-size: 30px; }
+    .proc.is-live .proc__d { grid-row: 4; font-size: 15px; }
+    .proc.is-live .proc__more { grid-row: 5; margin-top: 14px; padding-top: 14px; }
+    .proc.is-live .proc__step.is-current > :not(.proc__node) { opacity: 1; transform: none; visibility: visible; transition: opacity .45s .1s, transform .55s .1s var(--ease-out), visibility 0s; }
+  }
+
+  /* ROI teaser */
+  .roi { background: radial-gradient(60% 80% at 100% 50%, rgba(255, 90, 20, .12), transparent 70%); }
+  /* Calculator card with liquid tabs */
+  .ctabs { padding: 0; overflow: clip; }
+  .ctabs__bar { position: relative; overflow-x: auto; scrollbar-width: none; padding: 18px clamp(18px, 3vw, 36px) 0; }
+  .ctabs__bar::-webkit-scrollbar { display: none; }
+  .ctabs__track { position: relative; display: flex; gap: 4px; width: max-content; min-width: 100%; padding-bottom: 0; }
+  .ctabs__tab { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .ctabs__fill { fill: url(#ctab-burn); }
+  .ctabs__edge { fill: none; stroke: url(#ctab-edge); stroke-width: 1.5; stroke-linecap: round; }
+  .ctabs__btn { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 9px; padding: 13px 20px 15px; border: 0; background: none; color: var(--ink-2); font: 700 15px/1 var(--body); white-space: nowrap; cursor: pointer; border-radius: 16px 16px 0 0; transition: color .3s; }
+  .ctabs__btn :global(svg) { width: 18px; height: 18px; }
+  .ctabs__btn:hover { color: var(--ink); }
+  .ctabs__btn[aria-selected='true'] { color: #140700; }
+  .ctabs__btn:focus-visible { outline: 2px solid var(--fire-3); outline-offset: -4px; }
+  /* No-JS / before the tab draws: a plain fire underline marks the selected tab. */
+  .ctabs:not(.is-live) .ctabs__btn[aria-selected='true'] { background: var(--fire); }
+  .ctabs__panels { padding: clamp(22px, 3vw, 40px) clamp(18px, 3vw, 36px) 8px; }
+  .ctabs__panel.is-in { animation: ctabIn .55s var(--ease-out); }
+  @keyframes ctabIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .ctabs__panel :global(.calc__res) { top: calc(var(--header-h) + 20px); }
+  .ctabs__full { display: inline-flex; margin: 0 clamp(18px, 3vw, 36px) clamp(22px, 3vw, 32px); }
+  .roi__out { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; }
+  .roi__out p { margin: 0; }
+  .roi__big { font: 900 clamp(60px, 7vw, 96px)/1 var(--display); font-stretch: 115%; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+  .roi__bars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; height: 64px; align-items: end; }
+  .roi__bars i { display: block; height: calc(20% + var(--i) * 7%); border-radius: 4px; background: rgba(255,255,255,.1); transition: background .3s; }
+  .roi__bars i.on { background: linear-gradient(var(--fire-3), var(--fire-1)); }
+  /* On phones the tab bar scrolls sideways; fade its right edge so the hidden tabs read as "more this way". */
+  @media (max-width: 760px) { .ctabs__bar { -webkit-mask: linear-gradient(90deg, #000 calc(100% - 44px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 44px), transparent); } .ctabs__bar.is-end { -webkit-mask: none; mask: none; } }
+  .be { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.23fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .be__fields { display: grid; gap: 26px; }
+  .be label { display: flex; justify-content: space-between; font-weight: 700; }
+  .be output { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .be .roi__out { border-top: 0; padding-top: 0; border-radius: var(--radius-lg); padding: clamp(22px, 3vw, 36px); background: radial-gradient(90% 70% at 100% 0%, rgba(255, 90, 20, .25), transparent 60%), var(--bg-2); border: 1px solid var(--line-2); }
+  .be__cta { grid-column: 1 / -1; justify-self: start; }
+  @media (max-width: 860px) { .be { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .ctabs__btn { padding: 12px 15px 14px; font-size: 14px; } }
+
+  /* Guarantee + tools */
+  .g-card { display: grid; gap: 14px; align-content: start; background: radial-gradient(90% 90% at 0% 0%, rgba(255, 174, 43, .14), transparent 60%), var(--bg-2); }
+  .g-card .h2 { margin: 8px 0 0; }
+  .tools ul { list-style: none; margin: 0; padding: 0; }
+  .tool-row { display: grid; grid-template-columns: 44px 1fr 24px; gap: 16px; align-items: center; padding: 20px 4px; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .3s var(--ease-out); }
+  .tool-row:hover { padding-left: 14px; }
+  .tool-row strong { display: block; } .tool-row small { color: var(--muted); }
+  .tool-row :global(.tool-row__go) { width: 20px; color: var(--fire-3); }
+
+  /* Blog cards */
+  .post-card { display: grid; align-content: start; gap: 8px; text-decoration: none; padding: 14px 14px 24px; }
+  .post-card img { width: 100%; aspect-ratio: 12/7; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
+  .post-card .h3, .post-card__meta { padding-inline: 8px; margin: 0; }
+  .post-card__meta { font-size: 13px; }
+</style>

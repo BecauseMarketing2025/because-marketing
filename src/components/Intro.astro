@@ -1,0 +1,57 @@
+---
+import Tagline from './Tagline.astro';
+import { u } from '../data/url';
+import Embers from './Embers.astro';
+// Plays on every entry to the site (arriving from outside, or a reload), on any page.
+// A tiny inline script in <head> adds html.intro before first paint only when it should play
+// (not on clicks between pages, not with reduced motion), so no-JS visitors never see a flash.
+---
+<div class="intro" data-intro aria-hidden="true" style={`--burn-mask:url(${u('/brand/burn-mask.svg')});--burn-edge:url(${u('/brand/burn-edge.svg')})`}>
+  <div class="intro__glow"></div>
+  <div class="intro__stage">
+    <img class="intro__bird" src={u('/brand/phoenix-hero.webp')} width="741" height="1100" alt="" />
+    <Tagline class="intro__tg" stacked={false} />
+  </div>
+  <div class="intro__sparks">{Array.from({ length: 14 }).map((_, i) => <i style={`--i:${i}`}></i>)}</div>
+  <button class="intro__skip" type="button" data-intro-skip tabindex="-1">Skip intro</button>
+</div>
+<Embers id="intro-embers" class="intro__embers" />
+<style>
+  .intro { display: none; }
+  :global(html.intro) .intro {
+    display: grid; place-items: center; position: fixed; inset: 0; z-index: 1000; background: var(--bg); overflow: hidden;
+    /* Exit: the screen burns away from the bottom up, revealing the site. The mask is a tall image:
+       opaque on top, transparent below, with a ragged (turbulence-displaced) edge between them. */
+    -webkit-mask: var(--burn-mask) 50% 0% / 100% 300% no-repeat; mask: var(--burn-mask) 50% 0% / 100% 300% no-repeat;
+    animation: burnAway 2.2s 2.4s linear forwards;
+  }
+  :global(html.intro) body { overflow: hidden; }
+  .intro__glow { position: absolute; inset: auto 0 -40vh; height: 80vh; background: radial-gradient(50% 60% at 50% 100%, rgba(255, 80, 20, .45), transparent 70%); opacity: 0; animation: glowUp 2.2s .6s var(--ease-out) forwards; }
+  .intro__stage { position: relative; padding-inline: 5vw; display: grid; justify-items: center; gap: clamp(16px, 3vh, 32px); }
+  .intro__bird { height: clamp(120px, 24vh, 240px); width: auto; clip-path: inset(100% -30% -30% -30%); filter: brightness(2.2) drop-shadow(0 0 30px rgba(255, 110, 30, .9)); animation: birdIn 1.1s .05s cubic-bezier(.2, .8, .2, 1) forwards; }
+  @keyframes birdIn { 70% { clip-path: inset(-30%); } 99% { clip-path: inset(-30%); } to { clip-path: none; filter: brightness(1) drop-shadow(0 0 22px rgba(255, 80, 20, .55)); } }
+  .intro__stage :global(.tg) { font-size: clamp(38px, 10vw, 150px); justify-content: center; }
+  .intro__stage :global(.tg__w > span), .intro__stage :global(.tg__brand), .intro__stage :global(.tg__on) { display: inline-block; animation: rise .8s var(--ease-out) both; }
+  .intro__stage :global(.tg__your > span) { animation-delay: .05s; }
+  .intro__stage :global(.tg__brand) { animation: rise .8s .15s var(--ease-out) both, fireShift 3s ease-in-out infinite alternate; }
+  .intro__stage :global(.tg__on) { animation: rise .8s .25s var(--ease-out) both, fireShift 3s ease-in-out infinite alternate; }
+  .intro__stage :global(.tg__fire > span) { animation-delay: .35s; }
+  /* Words rise from behind a bottom clip; the clip is dropped once they land so the soft BRANDON glow is never boxed in. */
+  .intro__stage :global(.tg__w), .intro__stage :global(.tg__name) { padding-block: .06em; clip-path: inset(-1em -1em 0 -1em); animation: unclip 0s 1.15s forwards; }
+  @keyframes unclip { to { clip-path: none; } }
+  /* The intro's BRANDON moment stays simple: no BAIN / Founder (that's the hero's hover), FIRE just dims. */
+  .intro__stage :global(.tg__bain) { display: none; }
+  .intro__stage :global(.tg.is-brandon .tg__fire) { opacity: .1; }
+  .intro__sparks i { position: absolute; bottom: -20px; left: calc(8% + var(--i) * 6.4%); width: 5px; height: 5px; border-radius: 50%; background: var(--fire-3); box-shadow: 0 0 10px 2px rgba(255, 106, 19, .8); opacity: 0; animation: spark 2.4s calc(1s + var(--i) * 90ms) ease-out forwards; }
+  .intro__sparks i:nth-child(odd) { width: 3px; height: 3px; animation-duration: 2s; }
+  .intro__skip { position: absolute; right: 24px; bottom: 24px; background: none; border: 1px solid var(--line-2); color: var(--muted); border-radius: 999px; padding: 10px 16px; font-size: 13px; font-weight: 600; }
+  .intro__skip:hover { color: var(--ink); }
+  @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
+  @keyframes glowUp { to { opacity: 1; transform: translateY(-10vh); } }
+  @keyframes spark { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(calc((var(--i) - 7) * 6px), -70vh) scale(.3); } }
+  /* The smoldering ember line rides the burn edge up the screen (edge 150% -> -50%; line is 75% down a 24vh canvas). */
+  :global(.intro__embers) { position: fixed !important; z-index: 1001; top: 132vh; height: 24vh; display: none !important; }
+  :global(html.intro .intro__embers) { display: block !important; animation: embersUp 2.2s 2.4s linear forwards; }
+  @keyframes embersUp { from { top: 132vh; } to { top: -68vh; } }
+  @keyframes burnAway { from { -webkit-mask-position: 50% 0%; mask-position: 50% 0%; } to { -webkit-mask-position: 50% 100%; mask-position: 50% 100%; visibility: hidden; } }
+</style>

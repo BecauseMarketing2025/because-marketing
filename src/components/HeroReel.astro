@@ -1,0 +1,49 @@
+---
+// Hero showreel: a muted ~20-second loop of client sites, logo reveals and results, dimmed behind
+// the phoenix and headline. Phones, reduced motion and data saver get the still poster only; on
+// desktop the video is requested after the page has loaded, so it never competes with first paint.
+import { u } from '../data/url';
+import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+const ver = (file: string) => {
+  const path = `${process.cwd()}/public/reel/${file}`;
+  return existsSync(path) ? createHash('sha1').update(readFileSync(path)).digest('hex').slice(0, 8) : '0';
+};
+---
+<div class="reel" aria-hidden="true">
+  <img class="reel__poster" src={`${u('/reel/hero-reel-poster.webp')}?v=${ver('hero-reel-poster.webp')}`} width="960" height="540" alt="" decoding="async" fetchpriority="low" />
+  <video class="reel__vid" data-hero-reel muted loop playsinline preload="none" tabindex="-1"
+    data-webm={`${u('/reel/hero-reel.webm')}?v=${ver('hero-reel.webm')}`} data-mp4={`${u('/reel/hero-reel.mp4')}?v=${ver('hero-reel.mp4')}`}></video>
+</div>
+
+<style>
+  /* Desktop: the reel sits behind the phoenix, on the right, and fades out before the headline. */
+  .reel { position: absolute; inset: 0 0 0 34%; z-index: -3; overflow: hidden; pointer-events: none; -webkit-mask: linear-gradient(90deg, transparent 0%, #000 30%); mask: linear-gradient(90deg, transparent 0%, #000 30%); }
+  .reel__poster, .reel__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .26; filter: saturate(.9); }
+  .reel__vid { opacity: 0; transition: opacity 1.2s ease; }
+  .reel__vid.is-on { opacity: .3; }
+  /* Keep the headline side dark and fade the reel into the page at the bottom. */
+  .reel::after { content: ''; position: absolute; inset: 0; background:
+    linear-gradient(90deg, rgba(11, 10, 12, .6) 40%, rgba(11, 10, 12, .2) 70%, rgba(11, 10, 12, .45) 100%),
+    linear-gradient(180deg, rgba(11, 10, 12, .7) 0%, transparent 22%, transparent 70%, var(--bg) 100%); }
+  @media (max-width: 1000px) {
+    .reel { inset: 0; -webkit-mask: none; mask: none; }
+    .reel__poster { opacity: .2; }
+    .reel::after { background: linear-gradient(180deg, rgba(11, 10, 12, .5) 0%, rgba(11, 10, 12, .35) 40%, var(--bg) 92%); }
+  }
+</style>
+
+<script>
+  const v = document.querySelector<HTMLVideoElement>('[data-hero-reel]');
+  const ok = matchMedia('(min-width: 1001px) and (prefers-reduced-motion: no-preference)').matches && !(navigator as any).connection?.saveData;
+  if (v && ok) {
+    const start = () => {
+      v.src = (v.canPlayType('video/webm; codecs="vp9"') ? v.dataset.webm : v.dataset.mp4) || '';
+      v.addEventListener('playing', () => v.classList.add('is-on'), { once: true });
+      // Play only while the hero is on screen.
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }).observe(v);
+    };
+    const idle = (window as any).requestIdleCallback || ((cb: () => void) => setTimeout(cb, 300));
+    if (document.readyState === 'complete') idle(start); else addEventListener('load', () => idle(start), { once: true });
+  }
+</script>

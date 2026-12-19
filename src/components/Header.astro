@@ -1,0 +1,328 @@
+---
+import { Image } from 'astro:assets';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { SERVICES, TOOLS, RESOURCES, SITE } from '../data/site';
+import { WORK } from '../data/work';
+import { u } from '../data/url';
+
+const groups = ['Build', 'Grow', 'Sell'] as const;
+const featured = WORK.filter((w) => w.image).slice(0, 4);
+const newClient = WORK.find((w) => w.isNew);
+const path = Astro.url.pathname;
+---
+<header class="hdr" data-header>
+  <div class="hdr__bar wrap">
+    <a href={u('/')} class="hdr__logo"><Logo /></a>
+
+    <nav class="hdr__nav" aria-label="Main" data-goo-nav>
+      <!-- Liquid tab: the hovered or open item grows a tab that melts down into the dropdown panel. -->
+      <svg class="hdr__tab" aria-hidden="true" focusable="false" data-tab>
+        <defs>
+          <linearGradient id="hdr-tab-edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff3b1f" /><stop offset=".5" stop-color="#ff6a13" /><stop offset="1" stop-color="#ffae2b" /></linearGradient>
+          <clipPath id="hdr-tab-clip"><path class="hdr__tab-clip" d="" /></clipPath>
+          <!-- The logo's fire gradient, wider than the tab so it can drift slowly back and forth inside it. -->
+          <linearGradient id="hdr-tab-burn" x1="0" y1=".18" x2="1.6" y2="0">
+            <stop offset="0" stop-color="#ff3b1f" /><stop offset=".3" stop-color="#ff6a13" /><stop offset=".62" stop-color="#ffae2b" /><stop offset="1" stop-color="#ffe08a" />
+            <animateTransform attributeName="gradientTransform" type="translate" values="0 0; -.6 0; 0 0" keyTimes="0; .5; 1" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1" dur="9s" repeatCount="indefinite" />
+          </linearGradient>
+        </defs>
+        <g clip-path="url(#hdr-tab-clip)">
+          <path class="hdr__tab-fill" d="" />
+        </g>
+        <path class="hdr__tab-edge" d="" />
+      </svg>
+      <ul class="hdr__list">
+        <li><button class="hdr__trigger" aria-expanded="false" aria-controls="mega-services" data-mega="services">Services<span class="chev" aria-hidden="true"></span></button></li>
+        <li><button class="hdr__trigger" aria-expanded="false" aria-controls="mega-work" data-mega="work">Work<span class="chev" aria-hidden="true"></span></button></li>
+        <li><button class="hdr__trigger" aria-expanded="false" aria-controls="mega-tools" data-mega="tools">Tools<span class="chev" aria-hidden="true"></span></button></li>
+        <li><button class="hdr__trigger" aria-expanded="false" aria-controls="mega-learn" data-mega="learn">Learn<span class="chev" aria-hidden="true"></span></button></li>
+        <li><button class="hdr__trigger" aria-expanded="false" aria-controls="mega-about" data-mega="about">About<span class="chev" aria-hidden="true"></span></button></li>
+      </ul>
+    </nav>
+
+    <div class="hdr__cta">
+      <a class="hdr__phone" href={SITE.phoneHref}><Icon name="phone" /><span>{SITE.phone}</span></a>
+      <a class="btn btn--fire btn--sm" href={u('/project-submit-form')}>Start a project</a>
+      <button class="hdr__burger" aria-expanded="false" aria-controls="mobile-menu" data-burger>
+        <span class="sr-only">Menu</span><i></i><i></i><i></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== Mega panels (desktop) ===== -->
+  <div class="mega" data-mega-root hidden>
+    <div class="mega__inner wrap">
+      <section class="mega__panel mega__panel--services" id="mega-services" data-panel="services" aria-label="Services">
+        <div class="mega__cols">
+          {groups.map((g) => (
+            <div class="mega__col">
+              <p class="mega__label">{g}</p>
+              <ul>
+                {SERVICES.filter((s) => s.group === g).map((s, i) => (
+                  <li>
+                    <a class="mega__svc" href={u(s.href)} data-preview={s.slug} data-title={s.name} data-blurb={s.blurb} data-href={u(s.href)} data-short={s.short} data-more-href={u(s.more.href)} data-more-label={s.more.label}>
+                      <span class="icon"><Icon name={s.icon} /></span>
+                      <span><strong>{s.name}</strong><small>{s.blurb}</small></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <aside class="mega__feature" data-preview-card>
+          <p class="mega__label">Spotlight</p>
+          <p class="mega__ft-title" data-pv-title>Websites that work as hard as you do.</p>
+          <p class="mega__ft-text" data-pv-text>200+ sites launched. Every one fast, interactive and built to rank.</p>
+          <div class="btn-row">
+            <a class="btn btn--fire btn--sm" href={u('/services')} data-pv-go>All services</a>
+            <a class="link-arrow" href={u('/site-features')} data-pv-more><span data-pv-more-label>What’s in every site</span> <Icon name="arrow" /></a>
+          </div>
+          <div class="mega__embers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        </aside>
+      </section>
+
+      <section class="mega__panel" id="mega-work" data-panel="work" aria-label="Our work">
+        <div class="mega__work">
+          {featured.map((w) => (
+            <a class="mega__case" href={u(`/portfolio/${w.slug}`)}>
+              <span class="mega__thumb">
+                {w.image && <Image src={w.image} alt="" width={420} height={262} loading="lazy" decoding="async" />}
+              </span>
+              <strong>{w.client}</strong>
+              <small>{w.industry}</small>
+            </a>
+          ))}
+        </div>
+        <aside class="mega__side">
+          {newClient && (
+            <a class="mega__new" href={u(`/portfolio/${newClient.slug}`)}>
+              <span class="pill pill--fire">New client</span>
+              <strong>{newClient.client}</strong>
+              <small>{newClient.industry}</small>
+            </a>
+          )}
+          <a class="mega__more" href={u('/portfolio')}>All case studies <Icon name="arrow" /></a>
+          <a class="mega__more" href={u('/websites')}>200+ sites we’ve built <Icon name="arrow" /></a>
+        </aside>
+      </section>
+
+      <section class="mega__panel" id="mega-tools" data-panel="tools" aria-label="Free tools">
+        <div class="mega__tools">
+          {TOOLS.map((t, i) => (
+            <a class="mega__tool" href={u(t.href)} style={`--i:${i}`}>
+              <span class="icon"><Icon name={t.icon} /></span>
+              <strong>{t.name}</strong>
+              <small>{t.blurb}</small>
+              <span class="mega__tool-go">Try it free <Icon name="arrow" /></span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="mega__panel" id="mega-learn" data-panel="learn" aria-label="Learn">
+        <div class="mega__learn">
+          <ul>
+            {RESOURCES.map((r) => (
+              <li><a class="mega__res" href={u(r.href)}><strong>{r.name}</strong><small>{r.blurb}</small></a></li>
+            ))}
+          </ul>
+          <a class="mega__guarantee" href={u('/happiness-guarantee')}>
+            <span class="icon"><Icon name="shield" /></span>
+            <strong>The Happiness Guarantee</strong>
+            <small>Walk away after the first draft and owe nothing more. No hostage contracts.</small>
+          </a>
+        </div>
+      </section>
+
+      <section class="mega__panel" id="mega-about" data-panel="about" aria-label="About us">
+        <div class="mega__about">
+          <div class="mega__col">
+            <p class="mega__label">Who we are</p>
+            <ul>
+              <li><a class="mega__res" href={u('/about')}><strong>Our story</strong><small>There’s a name in the fire. Here’s why.</small></a></li>
+              <li><a class="mega__res" href={u('/about#founder')}><strong>Meet the founder</strong><small>Brandon Bain, a sales strategist masquerading as a marketer.</small></a></li>
+              <li><a class="mega__res" href={u('/about#values')}><strong>What we believe</strong><small>The fine print we live by.</small></a></li>
+              <li><a class="mega__res" href={u('/about#where')}><strong>Where we are</strong><small>Houston, Texas. Serving clients nationwide.</small></a></li>
+            </ul>
+          </div>
+          <div class="mega__col">
+            <p class="mega__label">Why clients stay</p>
+            <ul>
+              <li><a class="mega__res" href={u('/happiness-guarantee')}><strong>The Happiness Guarantee</strong><small>Walk away after the first draft and owe nothing more.</small></a></li>
+              <li><a class="mega__res" href={u('/#reviews')}><strong>Client reviews</strong><small>In their words, not ours.</small></a></li>
+              <li><a class="mega__res" href={u('/portfolio')}><strong>Case studies</strong><small>Real builds, real results.</small></a></li>
+              <li><a class="mega__res" href={u('/websites')}><strong>200+ sites we’ve built</strong><small>Every industry. Every budget.</small></a></li>
+            </ul>
+          </div>
+          <aside class="mega__founder">
+            <img class="mega__founder-mark" src={u('/brand/phoenix-mark.png')} width="64" height="64" alt="" loading="lazy" decoding="async" />
+            <p class="mega__label">From the founder</p>
+            <p class="mega__ft-title">Your brand gets my name on it.</p>
+            <p class="mega__ft-text">Look closely at YOUR BRAND ON FIRE. Right in the middle: BRANDON. — {SITE.founder.name}, {SITE.founder.title}</p>
+            <ul class="mega__facts"><li><b>200+</b>sites launched</li><li><b>$20MM+</b>raised by clients</li><li><b>Legend</b>Wix partner tier</li></ul>
+            <div class="btn-row">
+              <a class="btn btn--fire btn--sm" href={SITE.calendly} target="_blank" rel="noopener">Book 15 minutes</a>
+              <a class="link-arrow" href={SITE.phoneHref}>{SITE.phone} <Icon name="arrow" /></a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===== Mobile menu ===== -->
+  <div class="mm" id="mobile-menu" data-mobile hidden style={`--mark:url(${u('/brand/phoenix-mark.png')})`}>
+    <nav class="mm__inner" aria-label="Mobile">
+      <details class="mm__group">
+        <summary>Services</summary>
+        <ul>{SERVICES.map((s) => <li><a href={u(s.href)}><span class="icon"><Icon name={s.icon} /></span>{s.name}</a></li>)}<li><a href={u('/services')}>All services →</a></li></ul>
+      </details>
+      <details class="mm__group">
+        <summary>Work</summary>
+        <ul>{WORK.map((w) => <li><a href={u(`/portfolio/${w.slug}`)}>{w.client}{w.isNew && <span class="pill pill--fire">New</span>}</a></li>)}<li><a href={u('/websites')}>200+ sites we’ve built →</a></li></ul>
+      </details>
+      <details class="mm__group">
+        <summary>Free tools</summary>
+        <ul>{TOOLS.map((t) => <li><a href={u(t.href)}>{t.name}</a></li>)}</ul>
+      </details>
+      <details class="mm__group">
+        <summary>Learn</summary>
+        <ul>{RESOURCES.map((r) => <li><a href={u(r.href)}>{r.name}</a></li>)}</ul>
+      </details>
+      <a class="mm__link" href={u('/about')}>About</a>
+      <div class="mm__cta">
+        <a class="btn btn--fire" href={u('/project-submit-form')}>Start a project</a>
+        <a class="btn btn--ghost" href={SITE.calendly} target="_blank" rel="noopener">Book a 15-min call</a>
+        <a class="mm__phone" href={SITE.phoneHref}><Icon name="phone" /> {SITE.phone}</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .hdr { position: fixed; inset: 0 0 auto; z-index: 100; transition: transform .45s var(--ease-out); }
+  .hdr::before { content: ''; position: absolute; inset: 0; background: rgba(11,10,12,.72); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--line); opacity: 0; transition: opacity .3s; }
+  :global(.is-scrolled) .hdr::before, :global(.mega-open) .hdr::before, :global(.menu-open) .hdr::before { opacity: 1; }
+  .hdr__bar { position: relative; height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .hdr__logo { text-decoration: none; }
+  .hdr__list { position: relative; z-index: 1; display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .hdr__nav { position: relative; }
+  /* The tab spans from just above the item to the header's bottom edge, 40px wider each side for the flares. */
+  .hdr__tab { position: absolute; left: -40px; top: -5px; width: calc(100% + 80px); height: calc(var(--header-h) - 11px); overflow: visible; pointer-events: none; transform-origin: 50% 100%; transform: scaleY(0); opacity: 0; transition: transform .45s cubic-bezier(.3, 1.2, .5, 1), opacity .25s; }
+  .hdr__tab.is-on { transform: none; opacity: 1; }
+  .hdr__tab-fill { fill: url(#hdr-tab-burn); }
+  .hdr__tab-edge { fill: none; stroke: url(#hdr-tab-edge); stroke-width: 1.5; stroke-linecap: round; }
+  /* The item the tab sits on reads in black on the fire fill. */
+  :global(.has-tab) .is-tab, :global(.has-tab) .is-tab:hover { color: #140700; }
+  /* While a dropdown is open, the header's bottom rule gives way so the tab flows straight into it. */
+  :global(.mega-open) .hdr::before { border-bottom-color: transparent; background: rgba(14, 12, 16, .96); }
+  :global(.has-tab) .hdr__trigger:hover, :global(.has-tab) .hdr__link:hover, :global(.has-tab) .hdr__trigger[aria-expanded='true'] { background: none; }
+  .hdr__trigger, .hdr__link { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 999px; border: 0; background: none; font-weight: 600; font-size: 15px; color: var(--ink-2); text-decoration: none; transition: color .2s, background .2s; }
+  .hdr__trigger:hover, .hdr__link:hover, .hdr__trigger[aria-expanded='true'] { color: var(--ink); background: rgba(255,255,255,.06); }
+  .chev { width: 7px; height: 7px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--ease-out); }
+  .hdr__trigger[aria-expanded='true'] .chev { transform: translateY(1px) rotate(225deg); }
+  .hdr__cta { display: flex; align-items: center; gap: 14px; }
+  .hdr__phone { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; color: var(--ink-2); text-decoration: none; }
+  .hdr__phone :global(svg) { width: 16px; height: 16px; color: var(--fire-3); }
+  .hdr__burger { display: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); position: relative; }
+  .hdr__burger i { position: absolute; left: 13px; right: 13px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .35s var(--ease-out), opacity .2s; }
+  .hdr__burger i:nth-of-type(1) { top: 16px; } .hdr__burger i:nth-of-type(2) { top: 22px; right: 18px; } .hdr__burger i:nth-of-type(3) { top: 28px; }
+  .hdr__burger[aria-expanded='true'] i:nth-of-type(1) { transform: translateY(6px) rotate(45deg); }
+  .hdr__burger[aria-expanded='true'] i:nth-of-type(2) { opacity: 0; }
+  .hdr__burger[aria-expanded='true'] i:nth-of-type(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  /* Mega */
+  .mega { position: absolute; left: 0; right: 0; top: 100%; background: #0e0c10; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; height: var(--mh, 0px); transition: height .45s var(--ease-out); }
+  .mega__inner { position: relative; padding-block: 28px 34px; }
+  .mega__panel { display: none; gap: 28px; grid-template-columns: 1fr 340px; animation: megaIn .45s var(--ease-out); }
+  .mega__panel.is-active { display: grid; }
+  @keyframes megaIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  .mega__label { font: 700 11px/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+  /* Build, Grow and Sell share one row grid (subgrid), so the items in each row line up at the top. */
+  .mega__cols { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: auto; column-gap: 20px; }
+  .mega__cols > .mega__col { display: grid; grid-row: span 4; grid-template-rows: subgrid; align-content: start; }
+  .mega__cols > .mega__col ul { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-items: start; list-style: none; margin: 0; padding: 0; }
+  .mega ul { list-style: none; margin: 0; padding: 0; }
+  .mega__svc { display: flex; gap: 14px; padding: 12px; margin: 0 -12px; border-radius: 14px; text-decoration: none; transition: background .2s; }
+  .mega__svc:hover, .mega__svc:focus-visible { background: rgba(255,255,255,.05); }
+  .mega__svc .icon { width: 38px; height: 38px; flex: none; transition: transform .3s var(--ease-out), background .3s; }
+  .mega__svc:hover .icon { transform: rotate(-8deg) scale(1.08); background: var(--fire); color: #140700; }
+  .mega__svc strong { display: block; font-size: 15px; }
+  .mega__svc small { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; margin-top: 2px; }
+  .mega__feature { position: relative; overflow: hidden; border-radius: var(--radius); padding: 26px; background: radial-gradient(120% 90% at 100% 100%, rgba(255,90,20,.35), transparent 60%), var(--bg-3); border: 1px solid var(--line); display: flex; flex-direction: column; }
+  .mega__ft-title { font: 850 26px/1.05 var(--display); font-stretch: 105%; text-transform: uppercase; margin: 0 0 10px; }
+  .mega__ft-text { color: var(--ink-2); font-size: 14px; margin-bottom: 20px; flex: 1; }
+  .mega__embers span { position: absolute; bottom: -10px; width: 6px; height: 6px; border-radius: 50%; background: var(--fire-3); box-shadow: 0 0 12px var(--fire-2); animation: ember 4s linear infinite; opacity: 0; }
+  .mega__embers span:nth-child(1) { right: 20%; animation-delay: 0s; } .mega__embers span:nth-child(2) { right: 40%; animation-delay: 1.2s; } .mega__embers span:nth-child(3) { right: 12%; animation-delay: 2.1s; } .mega__embers span:nth-child(4) { right: 30%; animation-delay: 2.9s; } .mega__embers span:nth-child(5) { right: 55%; animation-delay: 3.4s; }
+  @keyframes ember { 0% { transform: translate(0,0) scale(1); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(-30px,-220px) scale(.2); opacity: 0; } }
+  .mega__work { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .mega__case { text-decoration: none; display: grid; gap: 4px; }
+  .mega__thumb { display: block; aspect-ratio: 16/10; border-radius: 14px; overflow: hidden; margin-bottom: 8px; background: var(--bg-3); border: 1px solid var(--line); }
+  .mega__thumb :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .8s var(--ease-out); }
+  .mega__case:hover .mega__thumb :global(img) { transform: scale(1.06); }
+  .mega__case strong { font-size: 15px; } .mega__case small { color: var(--muted); font-size: 13px; }
+  .mega__side { display: grid; gap: 10px; align-content: start; }
+  .mega__new { display: grid; gap: 6px; padding: 20px; border-radius: var(--radius); text-decoration: none; background: linear-gradient(135deg, rgba(232,165,152,.18), rgba(255,106,19,.12)); border: 1px solid var(--line); justify-items: start; }
+  .mega__new strong { font: 800 20px/1.1 var(--display); } .mega__new small { color: var(--ink-2); }
+  .mega__more { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); text-decoration: none; font-weight: 600; transition: background .2s, border-color .2s; }
+  .mega__more:hover { background: rgba(255,255,255,.05); border-color: var(--line-2); }
+  .mega__more :global(svg) { width: 18px; color: var(--fire-3); }
+  #mega-tools.is-active, #mega-learn.is-active { grid-template-columns: 1fr; }
+  .mega__tools { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  .mega__tool { display: grid; gap: 10px; align-content: start; padding: 20px; border-radius: var(--radius); border: 1px solid var(--line); text-decoration: none; background: var(--bg-2); transition: transform .4s var(--ease-out), border-color .3s; animation: megaIn .5s var(--ease-out) both; animation-delay: calc(var(--i) * 50ms); }
+  .mega__tool:hover { transform: translateY(-4px); border-color: rgba(255,106,19,.5); }
+  .mega__tool strong { font: 800 18px/1.15 var(--display); }
+  .mega__tool small { color: var(--muted); font-size: 13px; }
+  .mega__tool-go { display: inline-flex; gap: 6px; align-items: center; color: var(--fire-3); font-weight: 700; font-size: 13px; }
+  .mega__tool-go :global(svg) { width: 14px; }
+  .mega__learn { display: grid; grid-template-columns: 1fr 360px; gap: 28px; }
+  .mega__about { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr 420px; gap: 40px; align-items: start; }
+  .mega__about ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .mega__founder { position: relative; padding: 26px; border-radius: var(--radius); background: radial-gradient(90% 80% at 100% 100%, rgba(255, 90, 20, .3), transparent 65%), var(--bg-3); border: 1px solid var(--line); overflow: hidden; }
+  .mega__founder-mark { position: absolute; right: -14px; bottom: -18px; width: 150px; height: auto; opacity: .16; pointer-events: none; }
+  .mega__facts { display: grid !important; grid-template-columns: repeat(3, auto); justify-content: start; gap: 18px !important; margin: 16px 0 20px !important; }
+  .mega__facts li { font-size: 12px; color: var(--muted); } .mega__facts b { display: block; font: 900 20px/1.1 var(--display); background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .mega__learn ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 20px; }
+  .mega__res { display: block; padding: 12px; margin: 0 -12px; border-radius: 12px; text-decoration: none; }
+  .mega__res:hover { background: rgba(255,255,255,.05); }
+  .mega__res strong { display: block; font-size: 15px; } .mega__res small { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+  .mega__guarantee { display: grid; gap: 10px; padding: 24px; border-radius: var(--radius); text-decoration: none; background: radial-gradient(100% 100% at 0% 0%, rgba(255,174,43,.2), transparent 60%), var(--bg-3); border: 1px solid var(--line); }
+  .mega__guarantee strong { font: 850 22px/1.1 var(--display); text-transform: uppercase; } .mega__guarantee small { color: var(--ink-2); }
+
+  /* Mobile */
+  /* Mobile menu: bursts open from the menu button, rows drop in one after another, the open group glows. */
+  .mm { position: fixed; inset: var(--header-h) 0 0; overflow-y: auto; overscroll-behavior: contain;
+    background: radial-gradient(120% 60% at 50% 110%, rgba(255, 90, 20, .28), transparent 60%), radial-gradient(80% 40% at 100% 0%, rgba(255, 140, 30, .12), transparent 70%), var(--bg); }
+  .mm::after { content: ''; position: fixed; right: -60px; bottom: -40px; width: 300px; height: 300px; background: var(--mark) center / contain no-repeat; opacity: .06; pointer-events: none; }
+  .mm__group[open] summary { background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .mm__group[open] summary::after { -webkit-text-fill-color: var(--fire-3); }
+  .mm__group[open] li { animation: mmIn .45s var(--ease-out) both; }
+  .mm__group[open] li:nth-child(2) { animation-delay: .04s; } .mm__group[open] li:nth-child(3) { animation-delay: .08s; } .mm__group[open] li:nth-child(4) { animation-delay: .12s; }
+  .mm__group[open] li:nth-child(5) { animation-delay: .16s; } .mm__group[open] li:nth-child(6) { animation-delay: .2s; } .mm__group[open] li:nth-child(7) { animation-delay: .24s; }
+  .mm__group[open] li:nth-child(n+8) { animation-delay: .28s; }
+  @keyframes mmIn { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .mm__group[open] li { animation: none; } }
+  .mm__inner { padding: 12px var(--gutter) 40px; display: grid; gap: 4px; }
+  .mm__group { border-bottom: 1px solid var(--line); }
+  .mm__group summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 18px 0; font: 850 28px/1 var(--display); font-stretch: 108%; text-transform: uppercase; }
+  .mm__group summary::-webkit-details-marker { display: none; }
+  .mm__group summary::after { content: '+'; font-weight: 400; color: var(--fire-3); transition: transform .3s; }
+  .mm__group[open] summary::after { transform: rotate(45deg); }
+  .mm__group ul { list-style: none; margin: 0; padding: 0 0 16px; display: grid; gap: 2px; }
+  .mm__group a { display: flex; align-items: center; gap: 12px; padding: 10px 0; text-decoration: none; color: var(--ink-2); font-weight: 600; }
+  .mm__group .icon { width: 34px; height: 34px; }
+  .mm__link { display: block; padding: 18px 0; font: 850 28px/1 var(--display); font-stretch: 108%; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--line); }
+  .mm__cta { display: grid; gap: 12px; margin-top: 28px; }
+  .mm__phone { display: inline-flex; gap: 8px; align-items: center; justify-content: center; padding: 12px; color: var(--ink-2); text-decoration: none; font-weight: 600; }
+  .mm__phone :global(svg) { width: 16px; }
+
+  @media (max-width: 1100px) { .hdr__phone { display: none; } }
+  @media (max-width: 960px) {
+    .hdr__nav, .mega { display: none !important; }
+    .hdr__burger { display: block; }
+    :global(.menu-open) { overflow: hidden; }
+  }
+  @media (max-width: 420px) { .hdr__cta .btn { display: none; } }
+</style>

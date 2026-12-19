@@ -1,0 +1,21 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { SITE } from '../data/site';
+import { u } from '../data/url';
+---
+<Legal title="Privacy Policy" description="How Because Marketing collects, uses and protects information submitted through becausemarketing.net." path="/privacy" updated="December 2026">
+  <p>This policy explains how Because Marketing (“we”, “us”) handles information collected through becausemarketing.net.</p>
+  <h2>What we collect</h2>
+  <p>When you submit a form, we collect the details you provide, such as your name, email, phone number, company and project information. Our calculators run entirely in your browser; the numbers you enter are not sent to us unless you submit a form.</p>
+  <p>Like most websites, our hosting provider and any analytics tools we use may collect standard technical information such as your browser type, pages visited and approximate location.</p>
+  <h2>How we use it</h2>
+  <p>We use your information to respond to your inquiry, provide proposals and services, send materials you requested (such as the strategy guide) and improve our website. We do not sell your personal information.</p>
+  <h2>Sharing</h2>
+  <p>We share information only with service providers that help us operate (for example form processing, email and scheduling tools), when required by law, or with your consent.</p>
+  <h2>Third-party links and embeds</h2>
+  <p>Our site links to third-party sites and may embed content such as YouTube videos and Calendly scheduling. Those services have their own privacy policies.</p>
+  <h2>Your choices</h2>
+  <p>You can ask us to access, correct or delete the personal information you’ve shared with us, and you can unsubscribe from marketing emails at any time.</p>
+  <h2>Contact</h2>
+  <p>Questions about this policy? Call {SITE.phone} or use our <a href={u("/project-submit-form")}>contact form</a>.</p>
+</Legal>

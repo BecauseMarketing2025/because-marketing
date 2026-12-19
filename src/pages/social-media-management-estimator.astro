@@ -1,0 +1,12 @@
+---
+import CalcPage from '../components/CalcPage.astro';
+import SocialCalc from '../components/calc/SocialCalc.astro';
+const faqs = [
+  { q: 'How long does social media management take?', a: 'More than most owners expect. Planning, shooting, designing, writing, posting and replying to comments typically takes 30 to 90 minutes per post, plus daily time engaging. For two or three platforms that adds up to 20 to 40 hours a month.' },
+  { q: 'Should I manage social media myself or hire it out?', a: 'Compare what your hours are worth with what the work costs to hand off. If the calculator shows your time is worth more than a management plan, outsourcing pays for itself, and you get consistency, strategy and better content on top.' },
+  { q: 'How often should a business post?', a: 'Three to five times a week per platform is a solid rhythm for most small businesses. Consistency matters more than volume: a steady three posts a week beats seven one week and none the next.' },
+];
+---
+<CalcPage title="What is DIY social <em>really costing you?</em>" seoTitle="Social Media Management Time & Cost Calculator" path="/social-media-management-estimator" kicker="Social media calculator" lead="Doing your own social feels free. Count the hours and what they’re worth, and see what it actually costs to run it yourself." description="Free social media management calculator: see how many hours a month your business spends on social media and what that time costs, based on platforms, posting frequency and the value of your time." faqs={faqs}>
+  <SocialCalc />
+</CalcPage>

@@ -1,0 +1,12 @@
+---
+import CalcPage from '../components/CalcPage.astro';
+import WebsiteCalc from '../components/calc/WebsiteCalc.astro';
+const faqs = [
+  { q: 'What is a good website conversion rate?', a: 'For service businesses, 2% to 5% of visitors becoming leads is typical, and a well-built site with clear calls to action can reach 5% to 10%. E-commerce stores usually convert 1% to 3%.' },
+  { q: 'How much can a website redesign improve conversions?', a: 'It depends on where you start. Fixing speed, mobile layout, trust signals and calls to action commonly lifts lead conversion by 50% to 200% on dated sites. Use conservative numbers here if you’re unsure.' },
+  { q: 'What does a new website cost?', a: 'Every site is scoped to the business and budget. Book a free 15-minute call and we’ll give you an official quote, then you can compare it to the revenue gap this calculator shows.' },
+];
+---
+<CalcPage title="What is your website <em>leaving on the table?</em>" seoTitle="Website ROI Calculator" path="/site-design-estimator" kicker="Website calculator" lead="Your website is either your best salesperson or a leaky bucket. Plug in your numbers to see what it earns now, and what a rebuild could be worth each year." description="Free website ROI calculator: estimate how much revenue your website generates today and how much a redesign could add from better conversion rates and SEO traffic. See the revenue gap before you budget a new site." faqs={faqs}>
+  <WebsiteCalc />
+</CalcPage>

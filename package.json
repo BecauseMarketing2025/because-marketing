@@ -1,0 +1,32 @@
+{
+  "name": "because-marketing",
+  "version": "1.0.0",
+  "description": "Because Marketing website (becausemarketing.net)",
+  "scripts": {
+    "dev": "astro dev",
+    "prebuild": "node scripts/gen-redirects.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "node scripts/check-urls.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BecauseMarketing2025/because-marketing.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BecauseMarketing2025/because-marketing/issues"
+  },
+  "homepage": "https://github.com/BecauseMarketing2025/because-marketing#readme",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}

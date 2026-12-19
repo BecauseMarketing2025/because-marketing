@@ -1,0 +1,13 @@
+---
+import CalcPage from '../components/CalcPage.astro';
+import SpendCalc from '../components/calc/SpendCalc.astro';
+const faqs = [
+  { q: 'How much should a small business spend on marketing?', a: 'A common guideline is 5% to 15% of revenue. Newer businesses and businesses chasing fast growth invest toward the top of that range; established businesses with steady word of mouth sit closer to 4% to 7%.' },
+  { q: 'How does my growth goal change the budget?', a: 'Holding steady takes a maintenance budget. Growth means buying attention you don’t have yet, and every point of growth above about 20% a year gets more expensive because you’re reaching colder audiences.' },
+  { q: 'Why does a saturated market need more?', a: 'More competitors bid on the same searches, feeds and billboards, so the price of attention goes up. You also need a sharper brand to stand out, which is why crowded markets get a bigger share for brand and website.' },
+  { q: 'What if I can’t afford the suggested budget?', a: 'Start smaller and spend it where it compounds: a fast website, Google Business and reviews, and your existing customers. Try our channel finder to see where your first dollars should go.' },
+];
+---
+<CalcPage title="How much should you <em>spend?</em>" seoTitle="Marketing Spend Calculator" path="/spend-calculator" kicker="Marketing spend calculator" lead="Tell us where you are and how fast you want to grow. We’ll give you a budget range, what it means per month, and how to split it." description="Free marketing budget calculator: estimate how much to spend on marketing based on revenue, growth goals, market saturation, business age and word of mouth, with a suggested channel split." faqs={faqs}>
+  <SpendCalc />
+</CalcPage>

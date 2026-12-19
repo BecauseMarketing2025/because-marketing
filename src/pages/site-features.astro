@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+import Icon from '../components/Icon.astro';
+import { u } from '../data/url';
+const features = [
+  { icon: 'spark', t: 'Customized', d: 'Built from the ground up for your business. Every element is checked against your website goals, never dropped in from a template.' },
+  { icon: 'bolt', t: 'Interactive', d: 'Interactive sites convert more visitors, rank better and simply feel better. Calculators, sliders and scroll storytelling come standard.' },
+  { icon: 'dial', t: 'Fast loading', d: 'Designed to load fast on any phone without giving up visual quality or storytelling. Speed is a ranking factor and a conversion factor.' },
+  { icon: 'chart', t: 'High ranking', d: 'An extensive on-page SEO checklist, structured data and a Google Search Console connection give every site an SEO head start.' },
+  { icon: 'star', t: 'Beautiful', d: 'Custom graphic design, iconography, copywriting and video elements that make your brand unforgettable.' },
+  { icon: 'magnet', t: 'Effective', d: 'Every site is built around a lead generation or online sales goal, with tracking so the results are measurable.' },
+];
+---
+<Base title="What’s in Every Website" description="Learn about what goes into every website from Because Marketing: customized, interactive, fast loading, high ranking, beautiful and effective, at 30–40% less than competitors on average." path="/site-features" crumbs={[{ name: 'Websites', href: '/websites' }, { name: 'Site features', href: '/site-features' }]}>
+  <PageHero kicker="Website features" title="Standard on<br/><em>every build.</em>" lead="The things other agencies upsell are table stakes for us." crumbs={[{ name: 'Websites', href: '/websites' }, { name: 'Site features', href: '/site-features' }]} />
+  <section class="section--tight">
+    <div class="wrap feats">
+      {features.map((f, i) => (
+        <div class="feat" data-reveal style={`--d:${i % 3}`}>
+          <span class="feat__n">{String(i + 1).padStart(2, '0')}</span>
+          <span class="icon"><Icon name={f.icon} /></span>
+          <h2 class="h2">{f.t}</h2>
+          <p class="lead">{f.d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap quote card" data-reveal="scale" data-glow>
+      <p class="kicker">Get an instant quote</p>
+      <h2 class="h1">30–40% less<br/><span class="fire-text">than competitors.</span></h2>
+      <p class="lead">On average, our websites cost 30% to 40% less than comparable builds. See what a stronger site could be worth to you first.</p>
+      <a class="btn btn--fire" href={u('/site-design-estimator')}>Run the website calculator <Icon name="arrow" /></a>
+    </div>
+  </section>
+  <CTA />
+</Base>
+<style>
+  .feats { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 5vw, 80px); }
+  .feat { position: relative; padding: 40px 0; border-top: 1px solid var(--line); display: grid; gap: 14px; }
+  .feat .h2 { margin: 0; } .feat .lead { margin: 0; font-size: 18px; }
+  .feat__n { position: absolute; right: 0; top: 40px; font: 900 14px/1 var(--display); color: var(--muted); }
+  .quote { padding: clamp(32px, 6vw, 80px); }
+  @media (max-width: 860px) { .feats { grid-template-columns: 1fr; } }
+</style>

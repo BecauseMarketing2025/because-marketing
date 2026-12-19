@@ -1,0 +1,33 @@
+---
+// Shared shell for calculator pages: hero, calculator slot, explainer, FAQ, CTA.
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import CTA from './CTA.astro';
+import FAQ from './FAQ.astro';
+import Icon from './Icon.astro';
+import { TOOLS, SITE } from '../data/site';
+import { u, canonical } from '../data/url';
+interface Props { title: string; seoTitle: string; description: string; path: string; kicker: string; lead: string; faqs: { q: string; a: string }[] }
+const { title, seoTitle, description, path, kicker, lead, faqs } = Astro.props;
+const crumbs = [{ name: 'Free tools', href: '/free-resources' }, { name: seoTitle, href: path }];
+const others = TOOLS.filter((t) => t.href !== path);
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: seoTitle, url: canonical(path), applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, provider: { '@id': `${SITE.canonical}/#org` }, description },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title={seoTitle} description={description} path={path} crumbs={crumbs} jsonLd={ld}>
+  <PageHero kicker={kicker} title={title} lead={lead} crumbs={crumbs} compact />
+  <section class="section--tight"><div class="wrap"><slot /></div></section>
+  <FAQ items={faqs} />
+  <section class="section--tight">
+    <div class="wrap">
+      <h2 class="h3">More free tools</h2>
+      <div class="grid grid-3">
+        {others.map((t) => <a class="card card--glow tl" href={u(t.href)}><span class="icon"><Icon name={t.icon} /></span><strong>{t.name}</strong><span class="muted">{t.blurb}</span></a>)}
+      </div>
+    </div>
+  </section>
+  <CTA title="Want the official number?" text="Calculators give a ballpark. A free 15-minute call gets you a real plan and a real quote." />
+</Base>
+<style>.tl { display: grid; gap: 10px; text-decoration: none; align-content: start; }</style>

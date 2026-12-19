@@ -1,0 +1,13 @@
+---
+import CalcPage from '../components/CalcPage.astro';
+import ChannelCalc from '../components/calc/ChannelCalc.astro';
+const faqs = [
+  { q: 'Should I do SEO or Google Ads?', a: 'Ads buy leads today and stop the day you stop paying. SEO takes three to six months to build but keeps producing. Most local businesses do both: ads to fund the present, SEO to lower costs in the future.' },
+  { q: 'Do direct mail and billboards still work?', a: 'Yes, for the right business. Mail works when your customers live in a defined area and skew older. Billboards build broad local awareness, but only pay off with enough budget for frequency and a website that converts the traffic they create.' },
+  { q: 'Is social media worth it for my business?', a: 'Organic social keeps you top of mind and supports every other channel, especially for visual products. Paid social is where it becomes a lead source, because you can target exactly who sees your offer.' },
+  { q: 'Why is my website in the results?', a: 'Every channel sends people to your website. If it is slow, dated or hard to act on, you pay for clicks that never turn into calls. Fixing it first makes every other dollar work harder.' },
+];
+---
+<CalcPage title="Where should your <em>marketing dollars</em> go?" seoTitle="Marketing Channel Finder" path="/marketing-channel-finder" kicker="Channel finder" lead="SEO, ads, social, mailers, billboards? Answer nine quick questions and get a ranked plan for your business, with how to split the budget." description="Free marketing channel finder: answer nine questions about your business and get a ranked recommendation across SEO, Google Ads, social media, direct mail, billboards, email and more, with a budget split." faqs={faqs}>
+  <ChannelCalc />
+</CalcPage>

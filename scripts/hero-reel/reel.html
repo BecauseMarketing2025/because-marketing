@@ -1,0 +1,37 @@
+<!doctype html><html><head><style>
+@font-face{font-family:A;src:url(../../public/fonts/archivo.woff2)}
+@font-face{font-family:I;src:url(../../public/fonts/inter.woff2)}
+html,body{margin:0;background:#0b0806;width:960px;height:540px;overflow:hidden}
+.l{position:absolute;inset:0;opacity:0;display:grid;place-items:center}
+.l video{width:960px;height:600px;object-fit:cover;position:absolute;top:-30px;left:0}
+.num b{font:900 190px/1 A;letter-spacing:-.02em;background:linear-gradient(100deg,#FF3B1F,#FF6A13 35%,#FFAE2B 70%,#FFE08A);-webkit-background-clip:text;color:transparent;display:block;text-align:center}
+.num span{display:block;text-align:center;font:600 30px/1.2 I;color:#F6F2EC;letter-spacing:.06em;text-transform:uppercase;margin-top:10px}
+.logo img{max-width:420px;max-height:200px;filter:drop-shadow(0 0 30px rgba(255,110,30,.55))}
+.bg{background:radial-gradient(60% 70% at 50% 60%,#3a1407,#0b0806 70%)}
+</style></head><body>
+<div id=s></div>
+<script>
+const R='../..';
+const seq=[
+ ['clip','lakeside',2.0],['logo','cowboy',1.1],['clip','cowboy-jack',2.0],['num','200+|websites launched',1.5],
+ ['clip','rohmtek',2.0],['logo','tpf',1.1],['clip','texas-pro-fleet',2.0],['num','$20MM+|raised by our clients',1.5],
+ ['clip','xtreme-living',2.0],['logo','sss',1.1],['clip','school-safety-solutions',2.0],['num','$10MM|in contracts closed',1.5]];
+let t0=0;const L=[];
+for(const [k,v,d] of seq){const el=document.createElement('div');el.className='l '+k+(k!=='clip'?' bg':'');
+ if(k==='clip'){const vi=document.createElement('video');vi.src=R+'/public/work/'+v+'.webm';vi.muted=true;vi.preload='auto';el.appendChild(vi);el.v=vi}
+ else if(k==='logo'){el.innerHTML='<img src="'+R+'/src/assets/logos/'+v+'.png">'}
+ else{const [n,l]=v.split('|');el.innerHTML='<div><b>'+n+'</b><span>'+l+'</span></div>'}
+ document.getElementById('s').appendChild(el);L.push({el,k,s:t0,d});t0+=d}
+window.TOTAL=t0;const X=.35;
+window.setT=async(t)=>{const ps=[];
+ for(const x of L){let lt=t-x.s; if(lt<-X&&t>TOTAL-X)lt=t-TOTAL-x.s; // wrap for loop crossfade
+  let o=lt<-X||lt>x.d?0:lt<0?1+lt/X:1; // fade in over previous end
+  // the incoming layer fades in on top; outgoing stays at 1 underneath
+  x.el.style.opacity=o; x.el.style.zIndex=Math.round((x.s+ (lt<0?100:0))*10);
+  const p=Math.max(0,Math.min(1,(lt+X)/(x.d+X)));
+  if(x.k==='clip'){x.el.style.transform='scale('+(1.04-.04*p)+')';
+   if(o>0){const vt=2.2+(lt+X)*1.4; if(Math.abs(x.el.v.currentTime-vt)>.001){ps.push(new Promise(r=>{x.el.v.addEventListener('seeked',r,{once:true});x.el.v.currentTime=vt}))}}}
+  else if(x.k==='logo'){const img=x.el.firstChild;const e=Math.min(1,(lt+X)/.7);img.style.transform='scale('+(.86+.14*(1-Math.pow(1-e,3)))+')';img.style.opacity=e;img.style.filter='blur('+(8*(1-e))+'px) drop-shadow(0 0 30px rgba(255,110,30,.55))'}
+  else{const e=Math.min(1,(lt+X)/.6);x.el.firstChild.style.transform='translateY('+(30*(1-Math.pow(1-e,3)))+'px)'}}
+ await Promise.all(ps)};
+</script></body></html>

@@ -1,0 +1,353 @@
+import type { ImageMetadata } from 'astro';
+
+// Screenshots are captured from the live sites after the hero has fully loaded (1440x900 desktop, 390x844 @2x mobile).
+// Hover videos live in public/work/<slug>.webm|.mp4 (960x600, 10 s slow scroll, muted).
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/work/*.jpg', { eager: true });
+const shot = (name: string) => shots[`../assets/work/${name}.jpg`]?.default;
+
+export const CATEGORIES = ['Website Design', 'Application Development', 'SEO'] as const;
+export type Category = (typeof CATEGORIES)[number];
+
+export type CaseStudy = {
+  slug: string; // /portfolio/<slug>. "lakeside" and "cowboy-jack" keep their existing Wix URLs.
+  client: string;
+  /** Shorter name for tight lists such as the footer. */
+  short?: string;
+  title: string; // SEO title
+  description: string; // meta description
+  industry: string;
+  location?: string;
+  year: string;
+  url?: string;
+  urlLabel?: string;
+  image?: ImageMetadata;
+  mobileImage?: ImageMetadata;
+  video?: boolean; // has /work/<slug>.webm + .mp4 hover preview
+  categories: Category[];
+  palette: [string, string, string]; // bg, accent, ink for the typographic cover when no screenshot
+  mark: string; // big letterform for the typographic cover
+  headline: string;
+  summary: string;
+  challenge: string;
+  approach: string[];
+  features: string[];
+  services: string[];
+  isNew?: boolean;
+  featured?: boolean;
+};
+
+export const WORK: CaseStudy[] = [
+  {
+    slug: 'lakeside',
+    categories: ['Website Design'],
+    image: shot('lakeside'),
+    mobileImage: shot('lakeside-mobile'),
+    video: true,
+    client: 'Lakeside Floors To Go',
+    title: 'Lakeside Floors To Go Website Case Study',
+    description:
+      'How Because Marketing rebuilt the homepage for Lakeside Floors To Go, a family-owned Huffman, TX flooring showroom, with a cinematic hero, live sale countdown and commercial sector pages.',
+    industry: 'Flooring retail & commercial installs',
+    location: 'Huffman, TX',
+    year: '2026',
+    url: 'https://becausemarketing2025.github.io/lakeside-floors/',
+    urlLabel: 'View the homepage concept',
+    palette: ['#14181f', '#d1222f', '#f6f1ea'],
+    mark: 'L',
+    headline: 'Floors for the way you live.',
+    summary:
+      'A family-owned showroom since 2000 deserved a homepage that feels like walking into the store: warm rooms, real people and a clear path to a free in-home measure.',
+    challenge:
+      'Homeowners shop flooring online long before they visit. Lakeside needed to compete with big-box retailers on first impression while making their local, family-run service the reason to choose them, and they needed to speak to builders, schools and property managers on the same site.',
+    approach: [
+      'Cinematic full-bleed hero with rotating stories: shop floors, visit the showroom, easy financing.',
+      'Live sale countdown bar that turns seasonal promotions into urgency without discount clutter.',
+      'Proof up front: years serving neighbors, product categories and five-star service in one glance.',
+      'Commercial sector entry points for builders, education, government, healthcare, multifamily, office and retail.',
+    ],
+    features: ['Free in-home measure booking', 'Financing calculator path', 'Partner (builder) login', 'Sale countdown', 'Sector landing hooks'],
+    services: ['Website design', 'Copywriting', 'Local SEO', 'Photography direction'],
+    featured: true,
+  },
+  {
+    slug: 'cowboy-jack',
+    categories: ['Website Design'],
+    image: shot('cowboy-jack'),
+    mobileImage: shot('cowboy-jack-mobile'),
+    video: true,
+    client: 'Cowboy Jack',
+    title: 'Cowboy Jack Website Case Study',
+    description:
+      'A kid-friendly, parent-approved website concept for Cowboy Jack (YouTube @CowboyJackShow): episodes, a merch shop, a rewards program and partner pages in one bright, playful brand world.',
+    industry: 'Kids’ entertainment & creator brand',
+    year: '2026',
+    url: 'https://becausemarketing2025.github.io/cowboy-jack/',
+    urlLabel: 'View the website concept',
+    palette: ['#1d3b8f', '#f5a623', '#fff8ec'],
+    mark: 'CJ',
+    headline: 'Yee-haw meets e-commerce.',
+    summary:
+      'Cowboy Jack is a YouTube creator for little explorers. We built a brand world that kids love and parents trust, with a path from every episode to the shop, the app and the rewards club.',
+    challenge:
+      'A YouTube channel builds an audience, but the platform owns it. Cowboy Jack needed a home base that turns viewers into subscribers, customers and partners, while staying safe, simple and fun for families.',
+    approach: [
+      'Rotating hero for featured episodes, brand spotlights and new merch.',
+      'Separate lanes for kids (episodes and free stuff) and grown-ups (parents, shop, partners).',
+      'Rewards program and flipbook experiences to keep families coming back.',
+      'Built-in accessibility controls so every kid can join the ride.',
+    ],
+    features: ['Episode hub', 'Merch shop', 'Rewards program', 'Partner / sponsor page', 'Accessibility toolbar'],
+    services: ['Brand world', 'Website design', 'E-commerce', 'Loyalty program'],
+    featured: true,
+  },
+  {
+    slug: 'texas-pro-fleet',
+    categories: ['Website Design', 'Application Development'],
+    image: shot('texas-pro-fleet'),
+    mobileImage: shot('texas-pro-fleet-mobile'),
+    video: true,
+    client: 'Texas Pro Fleet',
+    title: 'Texas Pro Fleet Website Case Study',
+    description:
+      'Texas Pro Fleet, led by Luke Prentiss, got a scroll-story website, an industries library, a fleet report builder and a customer portal, built on Wix Studio with custom Velo code.',
+    industry: 'Commercial fleet leasing',
+    location: 'Texas',
+    year: '2026',
+    // texasprofleet.com 301s to an unrelated site as of Dec 2026, so no outbound link until that's fixed.
+    urlLabel: 'TexasProFleet.com',
+    palette: ['#13202d', '#b8893b', '#f4f1ea'],
+    mark: 'TPF',
+    headline: 'Acquire smarter. Manage better. Replace strategically.',
+    summary:
+      'Luke Prentiss helps Texas businesses lease and manage fleets. We built a site that sells the strategy, not just the vehicle, with a report builder that turns a conversation into a deliverable.',
+    challenge:
+      'Fleet leasing is a trust sale with a long cycle. Luke needed a site that proves expertise before the first call, captures serious leads with real fleet data and gives customers a reason to log in after the deal closes.',
+    approach: [
+      'Scroll-story homepage that walks owners from one service truck to a growing fleet.',
+      'Industries library powered by a CMS so every vertical gets its own search-friendly page.',
+      '“Begin your report” intake that feeds a custom fleet report builder and shareable report pages.',
+      'Customer portal with mileage logs, warranty terms and account activity.',
+    ],
+    features: ['Fleet report builder', 'Customer portal', 'Industries CMS', 'Lead intake to CRM', '9 core pages'],
+    services: ['Website design', 'Custom web app', 'Wix Velo development', 'Lead generation'],
+    featured: true,
+  },
+  {
+    slug: 'xtreme-living',
+    categories: ['Website Design'],
+    image: shot('xtreme-living'),
+    mobileImage: shot('xtreme-living-mobile'),
+    video: true,
+    client: 'Xtreme Luxury Living',
+    title: 'Xtreme Luxury Living Website Case Study',
+    description:
+      'An immersive, dark-luxury website for Xtreme Luxury Living’s self-funded luxury rental program: architectural storytelling, a five-year portfolio program and an eligibility flow.',
+    industry: 'Luxury real estate investment',
+    location: 'Houston, TX',
+    year: '2026',
+    palette: ['#070b14', '#c9d4e6', '#f1f4f9'],
+    mark: 'XL',
+    headline: 'Self-funded luxury rentals.',
+    summary:
+      'Three homes a year. Five years. Fifteen homes. We turned a sophisticated investment program into an architectural, sheet-by-sheet story with one clear next step: check your eligibility.',
+    challenge:
+      'Investment programs live or die on clarity and credibility. Xtreme Living needed to explain a multi-part program (new townhomes, energy subsidies, in-house financing) to high-net-worth buyers without it reading like a brochure.',
+    approach: [
+      'Blueprint-inspired navigation: every section is a numbered “sheet” with a progress rail.',
+      'Cinematic dusk photography and site films that sell the lifestyle and the build quality.',
+      'Program explainer that breaks the five-year plan into simple, scannable steps.',
+      'Eligibility check as the single primary call to action across the site.',
+    ],
+    features: ['Clickable prototype', 'Eligibility flow', 'Program explainer', 'Video storytelling', 'Wix Studio build'],
+    services: ['Website design', 'Investor messaging', 'Prototype & UX', 'Video direction'],
+    featured: true,
+  },
+  {
+    slug: 'rohmtek',
+    categories: ['Website Design'],
+    image: shot('rohmtek'),
+    mobileImage: shot('rohmtek-mobile'),
+    video: true,
+    client: 'RohmTek',
+    title: 'RohmTek Website Redesign Case Study',
+    description:
+      'A website redesign for RohmTek, a Houston analytical instrument rental and lab services company: field-ready XRF and FT-IR rentals, lab testing, Pulse data delivery and Bruker instrument sales, with an instrument finder that matches each job to the right tool.',
+    industry: 'Analytical instruments & lab services',
+    location: 'Houston, TX',
+    year: '2026',
+    url: 'https://becausemarketing2025.github.io/RohmTek/',
+    urlLabel: 'View the website redesign',
+    palette: ['#0b0f0c', '#2bd14a', '#eef6ef'],
+    mark: 'Rt',
+    headline: 'Field-ready instruments. Lab-grade results.',
+    summary:
+      'RohmTek rents handheld analytical instruments, runs a Houston lab and delivers results through its own data portal, for oil & gas, mining, metals, battery and semiconductor teams. The redesign makes a deeply technical offer feel simple.',
+    challenge:
+      'Buyers range from field geologists to lab managers, and the catalog is deeply technical: Bruker FT-IR and XRF, Thermo Niton, Olympus Vanta and more. RohmTek needed a site that serves experts fast, walks newcomers to the right instrument and turns both into quote requests.',
+    approach: [
+      'A cinematic, field-to-lab hero that rotates through the three things RohmTek does: rent, analyze and deliver.',
+      'Five clear service lanes: equipment rentals, laboratory services, Pulse data delivery, Bruker instrument sales and service & calibration.',
+      'An instrument finder: answer three questions about what you are testing and where, and see the matching instruments instantly.',
+      'Individual pages for every instrument, structured for search, each with specs and a direct quote path.',
+    ],
+    features: ['Instrument finder', 'Rental catalog', 'Instrument detail pages', 'Lab services', 'Pulse data portal page', 'Bruker sales hub', 'Quote requests'],
+    services: ['Website design', 'Technical copywriting', 'SEO structure', 'Interactive tools'],
+  },
+  {
+    slug: 'school-safety-solutions',
+    categories: ['Website Design'],
+    image: shot('school-safety-solutions'),
+    mobileImage: shot('school-safety-solutions-mobile'),
+    video: true,
+    client: 'School Safety Solutions',
+    title: 'School Safety Solutions Website Case Study',
+    description:
+      'School Safety Solutions LLC helps K-12 schools align safety strategy with expert assessments, training and support. We built a calm, credible Wix Studio site for school leaders.',
+    industry: 'K-12 school safety training',
+    location: 'Texas',
+    year: '2026',
+    url: 'https://www.schoolsafetysolutionsllc.com',
+    urlLabel: 'SchoolSafetySolutionsLLC.com',
+    palette: ['#0f2a44', '#f2b134', '#f3f6f9'],
+    mark: 'S³',
+    headline: 'Create a safer learning environment.',
+    summary:
+      'School leaders need a partner they can trust with their students and staff. The site communicates calm expertise and makes it simple to request an assessment or training.',
+    challenge:
+      'Safety is an emotional, high-stakes purchase made by committees. The site had to feel reassuring rather than alarming, show credentials fast and give administrators clear next steps.',
+    approach: [
+      'A calm, confident visual system: steady navy, warm accents, lots of breathing room.',
+      'Services framed around how schools buy: assessments, training and ongoing support.',
+      'Resources section that builds trust before the first meeting.',
+      'Built on Wix Studio so the team can update trainings and resources themselves.',
+    ],
+    features: ['Services overview', 'Resources library', 'Contact & assessment requests', 'Wix Studio build'],
+    services: ['Website design', 'Brand messaging', 'Wix Studio'],
+  },
+  {
+    slug: 'truly-guided-plumbing',
+    categories: ['Website Design'],
+    image: shot('truly-guided-plumbing'),
+    mobileImage: shot('truly-guided-plumbing-mobile'),
+    video: true,
+    client: 'Truly Guided Plumbing',
+    title: 'Truly Guided Plumbing Website Case Study',
+    description:
+      'A website for Truly Guided Plumbing, a family-owned, owner-operated plumbing company serving homeowners, businesses and property managers across Greater Houston: emergency help up front, every service explained and an easy path to book.',
+    industry: 'Residential & commercial plumbing',
+    location: 'Greater Houston, TX',
+    year: '2026',
+    url: 'https://www.trulyguidedplumbing.com/',
+    urlLabel: 'TrulyGuidedPlumbing.com',
+    palette: ['#1f4e5f', '#5fb7c4', '#f2f8f9'],
+    mark: 'TG',
+    headline: 'Plumbing, guided right.',
+    summary:
+      'Branden and Alex run a family-owned plumbing company built on honest guidance and owner-operated accountability. Their site had to feel as trustworthy as they are, and get a homeowner with a leak to the phone fast.',
+    challenge:
+      'Plumbing is a crowded, price-driven search, and most competitor sites look the same. Truly Guided needed to stand out as the family you can trust, explain why they inspect before quoting, and serve both homeowners and commercial property managers without one audience drowning out the other.',
+    approach: [
+      'A rotating hero with the real family and van, with separate paths for homeowners and commercial customers.',
+      'Emergency phone number and license in a bar on every page, plus Call Now and Book Online always in reach.',
+      'A room-by-room services explorer (bathroom, kitchen, exterior, laundry, utility, drainage) so people find their exact problem.',
+      'A simple four-step process and plain-talk FAQ that explain inspect-before-pricing up front.',
+      'An interactive Greater Houston service-area map and city list built for local search.',
+    ],
+    features: ['Emergency call bar', 'Room-by-room services explorer', 'Homeowner & commercial paths', 'Interactive service-area map', 'Online booking & request form'],
+    services: ['Website design', 'Copywriting', 'Local SEO', 'Booking & lead capture'],
+    isNew: true,
+  },
+  {
+    slug: 'know-your-worth-counseling',
+    categories: ['SEO'],
+    image: shot('know-your-worth-counseling'),
+    mobileImage: shot('know-your-worth-counseling-mobile'),
+    client: 'Know Your Worth Counseling',
+    short: 'Know Your Worth',
+    title: 'Know Your Worth Counseling SEO Case Study',
+    description:
+      'Know Your Worth Counseling and Wellness offers online counseling and medication management across Texas. Because Marketing runs their SEO: statewide telehealth visibility, service-page search structure and local signals.',
+    industry: 'Mental health & telehealth',
+    location: 'Southlake, TX · serving all of Texas',
+    year: '2026',
+    url: 'https://knowyourworthcounseling.com',
+    urlLabel: 'KnowYourWorthCounseling.com',
+    palette: ['#2b2238', '#e8a598', '#fbf5f2'],
+    mark: 'K',
+    headline: 'Found by the people who need it most.',
+    summary:
+      'A women-owned virtual practice offering counseling, EMDR and psychiatric medication management statewide. Our job is search: making sure Texans looking for online therapy find Know Your Worth first.',
+    challenge:
+      'Online therapy is one of the most competitive searches in Texas, crowded by national telehealth brands with huge budgets. A local, statewide practice needed to show up for “online counseling in Texas” and for each specialty, without sounding like an ad.',
+    approach: [
+      'Keyword map built around how people actually search: by need (anxiety, couples, teens), by treatment (EMDR, medication management) and by place.',
+      'On-page SEO across every service page: titles, headings, internal links and FAQ structure that answers real questions.',
+      'Statewide telehealth targeting anchored by the Southlake office, with Google Business Profile and local citation work.',
+      'Monthly reporting on rankings, calls and booked sessions, so effort goes where it produces appointments.',
+    ],
+    features: ['Keyword strategy', 'On-page optimization', 'Google Business Profile', 'Local citations', 'Monthly ranking reports'],
+    services: ['SEO', 'Local SEO', 'Content strategy', 'Reporting'],
+  },
+  {
+    slug: 'bedhead-marketing',
+    categories: ['Website Design'],
+    image: shot('bedhead-marketing'),
+    mobileImage: shot('bedhead-marketing-mobile'),
+    video: true,
+    client: 'Bedhead Marketing',
+    title: 'Bedhead Marketing Website Design Case Study',
+    description:
+      'Bedhead Marketing is Because Marketing’s sister company, focused on building bedding brands. Because Marketing designed and built a scroll-driven website that shows the work, the team and the category experience in one story.',
+    industry: 'Mattress & bedding marketing agency',
+    year: '2026',
+    url: 'https://www.bedheadmarketing.com/',
+    urlLabel: 'BedheadMarketing.com',
+    palette: ['#1b0d24', '#f47eb0', '#fdf8ee'],
+    mark: 'Bh',
+    headline: 'Waking up the bedding industry.',
+    summary:
+      'Bedhead Marketing is Because Marketing’s sister company, focused on building bedding brands. It works only with mattress and bedding companies: product, brand, 3D, digital and sales training. The site had to prove that specialist depth to manufacturers, retailers and suppliers in the first few seconds.',
+    challenge:
+      'Every agency in the category says the same things. Bedhead needed a site that felt as considered as the brands it builds, made its film and 3D work the hero, and turned years of industry experience into something a buyer could see at a glance.',
+    approach: [
+      'A cinematic 3D showroom hero with one clear promise: waking up the bedding industry.',
+      'A scroll-driven story that starts with how alike the category sounds, then shows how Bedhead helps a brand stand apart.',
+      'A floating wall of client films and 3D work, followed by the team and the numbers behind them.',
+      'Case studies, a launch-journey section and a guided project form that routes each enquiry to the right people.',
+    ],
+    features: ['Scroll-driven storytelling', '3D & film showcase', 'Team & experience section', 'Case study library', 'Guided project form'],
+    services: ['Website design', 'Development', 'Motion & interaction', 'Copywriting'],
+  },
+  {
+    slug: 'bednet',
+    categories: ['Application Development'],
+    image: shot('bednet'),
+    mobileImage: shot('bednet-mobile'),
+    video: true,
+    client: 'BedNet (Bedhead Network)',
+    title: 'BedNet Private Industry Network App Case Study',
+    description:
+      'BedNet is a private, members-only network for mattress and furniture industry professionals. Because Marketing designed and built the web app: verified applications, LinkedIn sign-in, member approvals and a daily editorial note.',
+    industry: 'Mattress & furniture industry network',
+    year: '2026',
+    url: 'https://www.bedheadnetwork.com',
+    urlLabel: 'BedheadNetwork.com',
+    palette: ['#1b0d24', '#e07aa0', '#fdf8ee'],
+    mark: 'Bn',
+    headline: 'Connect with industry leaders.',
+    summary:
+      'Manufacturers, retailers, distributors and suppliers in the sleep and furniture business needed a place of their own. BedNet is a private network where every member is verified and every conversation is with someone in the trade.',
+    challenge:
+      'Open social networks are noisy and full of people outside the industry. BedNet needed to feel exclusive and trustworthy from the first screen, keep the wrong people out without slowing the right people down, and give members a reason to come back every day.',
+    approach: [
+      'A calm, editorial first screen: who it’s for, what members get and one clear choice between signing in and applying.',
+      'Apply with LinkedIn: name, photo and email import in one click, with a manual path for anyone who prefers it.',
+      'Application and approval flow so every member is a verified industry professional before they get access.',
+      '“A note for today”: a short daily editorial line that gives members a reason to open the app.',
+    ],
+    features: ['Members-only access', 'LinkedIn sign-in & sharing', 'Application & approval flow', 'Member profiles', 'Daily editorial note'],
+    services: ['Web app design', 'Application development', 'Authentication & onboarding', 'Brand'],
+  },
+];
+
+export const workHref = (slug: string) => `/portfolio/${slug}`;
