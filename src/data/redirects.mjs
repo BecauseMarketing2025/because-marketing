@@ -2,30 +2,29 @@
 // Every other existing URL (pages, /post/*, /blog/categories/*, /portfolio/*) keeps its exact path.
 // These are emitted three ways: Astro static redirect pages (GitHub Pages / any static host),
 // public/_redirects (Netlify / Cloudflare Pages) and vercel.json, all as 301s.
+// The old Wix site (Bcmx) keeps serving pages that need Wix forms and CMS data
+// (Coach Laurie's golf log and student tracker) and Brandon's B41N page.
+// It lives on its own subdomain; these paths forward there with the same path.
+export const WIX_HOST = 'https://pages.becausemarketing.net';
+export const wixPaths = ['/recon', '/golf', '/golf-log', '/b41n'];
+export const wixPrefixes = ['/coachlaurietracker/'];
+
 export const legacyRedirects = {
   '/blank-1': '/',
   '/v-commerce': '/websites',
   '/v-commerce2': '/websites',
   '/etj': '/portfolio',
-  '/b41n': '/about',
   '/brandon-bain-music': '/about',
   '/online-reputation': '/services/lead-generation',
   '/home': '/',
   '/contact': '/project-submit-form',
-  '/coachlaurietracker/paityn-schlabach': '/',
-  '/coachlaurietracker/addy-ondracek': '/',
-  '/coachlaurietracker/izzy-gillett': '/',
-  '/coachlaurietracker/lexi-gillett': '/',
-  '/coachlaurietracker/keith-russell': '/',
-  '/coachlaurietracker/caroline-rice': '/',
-  '/coachlaurietracker/everly-hydock': '/',
-  '/coachlaurietracker/lil-joe-muehlberg': '/',
+  ...Object.fromEntries(wixPaths.map((p) => [p, WIX_HOST + p])),
 };
 
 // Pattern redirects that only real hosts can do (not GitHub Pages).
 export const wildcardRedirects = [
   ['/single-post/*', '/blog'],
   ['/blog/page/*', '/blog'],
-  ['/coachlaurietracker/*', '/'],
+  ['/coachlaurietracker/*', WIX_HOST + '/coachlaurietracker/:splat'],
   ['/forum/*', '/blog'],
 ];

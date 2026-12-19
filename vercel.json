@@ -23,11 +23,6 @@
       "permanent": true
     },
     {
-      "source": "/b41n",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
       "source": "/brandon-bain-music",
       "destination": "/about",
       "permanent": true
@@ -48,43 +43,23 @@
       "permanent": true
     },
     {
-      "source": "/coachlaurietracker/paityn-schlabach",
-      "destination": "/",
+      "source": "/recon",
+      "destination": "https://pages.becausemarketing.net/recon",
       "permanent": true
     },
     {
-      "source": "/coachlaurietracker/addy-ondracek",
-      "destination": "/",
+      "source": "/golf",
+      "destination": "https://pages.becausemarketing.net/golf",
       "permanent": true
     },
     {
-      "source": "/coachlaurietracker/izzy-gillett",
-      "destination": "/",
+      "source": "/golf-log",
+      "destination": "https://pages.becausemarketing.net/golf-log",
       "permanent": true
     },
     {
-      "source": "/coachlaurietracker/lexi-gillett",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/coachlaurietracker/keith-russell",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/coachlaurietracker/caroline-rice",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/coachlaurietracker/everly-hydock",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/coachlaurietracker/lil-joe-muehlberg",
-      "destination": "/",
+      "source": "/b41n",
+      "destination": "https://pages.becausemarketing.net/b41n",
       "permanent": true
     },
     {
@@ -99,7 +74,7 @@
     },
     {
       "source": "/coachlaurietracker/:path*",
-      "destination": "/",
+      "destination": "https://pages.becausemarketing.net/coachlaurietracker/:path*",
       "permanent": true
     },
     {
