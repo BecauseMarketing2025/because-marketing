@@ -742,7 +742,7 @@ function htmlToText(html, keepHeads) {
   const doc = new DOMParser().parseFromString(html, 'text/html');
   const out = [];
   doc.querySelectorAll('p').forEach(p => {
-    const t = p.textContent.replace(/ /g, ' ').trim();
+    const t = p.textContent.replace(/ /g, ' ').trim();
     if (!t) { out.push(''); return; }
     const head = keepHeads && p.querySelector('strong,b') && t.length < 40;
     out.push((head ? '# ' : '') + t);
