@@ -8,7 +8,7 @@ import Embers from './Embers.astro';
 ---
 <div class="intro" data-intro aria-hidden="true" style={`--burn-mask:url(${u('/brand/burn-mask.svg')});--burn-edge:url(${u('/brand/burn-edge.svg')})`}>
   <div class="intro__glow"></div>
-  <img class="intro__bedhead" src={u('/brand/bedhead-mark-fire.webp')} width="1200" height="1145" alt="" />
+  <img class="intro__bgbird" src={u('/brand/phoenix-hero.webp')} width="741" height="1100" alt="" />
   <div class="intro__stage">
     <img class="intro__bird" src={u('/brand/phoenix-hero.webp')} width="741" height="1100" alt="" />
     <Tagline class="intro__tg" stacked={false} />
@@ -27,9 +27,9 @@ import Embers from './Embers.astro';
     animation: burnAway 2.2s 2.4s linear forwards;
   }
   :global(html.intro) body { overflow: hidden; }
-  /* Bedhead (sister company) head mark: big and faint behind everything, dead centre of the screen. */
-  .intro__bedhead { position: absolute; top: 50%; left: 50%; width: min(94vw, 88vh); height: auto; max-width: none; transform: translate(-50%, -50%) scale(.92); opacity: 0; pointer-events: none; animation: bedheadIn 1.6s .2s var(--ease-out) forwards; }
-  @keyframes bedheadIn { to { opacity: .1; transform: translate(-50%, -50%) scale(1); } }
+  /* The phoenix logo again, big and faint behind everything, dead centre of the screen. */
+  .intro__bgbird { position: absolute; top: 50%; left: 50%; height: min(92vh, 128vw); width: auto; max-width: none; transform: translate(-50%, -50%) scale(.92); opacity: 0; pointer-events: none; animation: bgBirdIn 1.6s .2s var(--ease-out) forwards; }
+  @keyframes bgBirdIn { to { opacity: .1; transform: translate(-50%, -50%) scale(1); } }
   .intro__glow { position: absolute; inset: auto 0 -40vh; height: 80vh; background: radial-gradient(50% 60% at 50% 100%, rgba(255, 80, 20, .45), transparent 70%); opacity: 0; animation: glowUp 2.2s .6s var(--ease-out) forwards; }
   .intro__stage { position: relative; z-index: 1; padding-inline: 5vw; display: grid; justify-items: center; gap: clamp(16px, 3vh, 32px); }
   .intro__bird { height: clamp(120px, 24vh, 240px); width: auto; clip-path: inset(100% -30% -30% -30%); filter: brightness(2.2) drop-shadow(0 0 30px rgba(255, 110, 30, .9)); animation: birdIn 1.1s .05s cubic-bezier(.2, .8, .2, 1) forwards; }
