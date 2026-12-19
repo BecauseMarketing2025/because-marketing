@@ -83,13 +83,16 @@ export const RESOURCES = [
 
 // Testimonials. `source` says where each quote was published; quotes are verbatim
 // excerpts (trimmed with "…") from that source. Never add a quote that isn't public.
-// source: 'site' = the old Wix site; 'google' = Google Business Profile review (5★);
+// source: 'site' = the old Wix site; 'google' = Google Business Profile review (5★).
+// All 18 five-star Google reviews are here (checked Dec 19 2026); the one 3★ review is left out on purpose.
 // 'linkedin' / 'facebook' = recommendations (no star rating, so no stars shown).
 export type Testimonial = { name: string; role: string; company: string; quote: string; source: 'site' | 'google' | 'linkedin' | 'facebook' };
 export const TESTIMONIALS: Testimonial[] = [
   { name: 'Walter Ulrich', role: 'President & CEO', company: 'Medical Bridges', source: 'site',
     quote: 'Red hot BeCAuse Marketing upgraded Medical Bridge’s website from the stone age to state of the art…' },
-  { name: 'Patrick Blake', role: 'CEO', company: 'Lone Star Industrial Materials', source: 'google',
+  { name: 'George Claude', role: '', company: '', source: 'google',
+    quote: 'Amazing people with sound advice. Definitely use them' },
+  { name: 'Patrick Blake', role: 'CEO', company: 'Lone Star Industrial Materials', source: 'site',
     quote: 'Being a serial entrepreneur Brandon has been an invaluable asset to all of my entities…' },
   { name: 'Nicole Hawkins', role: 'Marketing', company: 'Chrysler / Mopar', source: 'site',
     quote: 'They were great to work with and exceeded all expectations! They delivered on what was promised plus some…' },
@@ -97,10 +100,10 @@ export const TESTIMONIALS: Testimonial[] = [
     quote: 'I’ve used Because Marketing for several projects and they have always exceeded my expectations. Brandon and his team provide cost-effective marketing solutions that deliver results!' },
   { name: 'Shannon Snider', role: '', company: 'Legacy Contractors, LLC', source: 'google',
     quote: 'We couldn’t be more thrilled with the quality of ideas and value we continuously receive from Because Marketing and their team…' },
-  { name: 'Nancy G Baker', role: 'Independent Agent', company: 'Sandler Partners', source: 'linkedin',
-    quote: 'Brandon is my go-to resource when helping my contacts leverage their marketing dollars…' },
-  { name: 'Jessica Carollo', role: 'Marketing', company: 'Moore Control Systems Inc.', source: 'site',
-    quote: 'Because Marketing has been incredible to work with from the start…' },
+  { name: 'Nancy G Baker', role: 'Independent Agent', company: 'Sandler Partners', source: 'google',
+    quote: 'Because Marketing is my go-to resource when helping my contacts leverage their marketing dollars…' },
+  { name: 'Jessica Carollo', role: 'Marketing', company: 'Moore Control Systems Inc.', source: 'google',
+    quote: 'Brandon has been incredible to work with from the start… He is prompt and thorough and is a joy to work with. I highly recommend him!' },
   { name: 'Mark Kinsley', role: '', company: '', source: 'google',
     quote: 'The team from Because Marketing has been instrumental in developing a robust website for managing all of our marketing assets, creating sparkling product videos…' },
   { name: 'Sandy Flint', role: '', company: '', source: 'google',
@@ -125,8 +128,10 @@ export const TESTIMONIALS: Testimonial[] = [
     quote: 'These guys are the best marketing firm we have worked with on our web site. Super good at what they do and very fast.' },
   { name: 'Austin Werner', role: '', company: '', source: 'google',
     quote: 'The knowledge, responsiveness, quality and attention to detail are second to none.' },
-  { name: 'Mikel O’Leary', role: '', company: '', source: 'facebook',
-    quote: 'Brandon took my general thoughts and ideas and ran with them!' },
+  { name: 'Mikel O’Leary', role: '', company: '', source: 'google',
+    quote: 'Brandon was gracious and quick to help me in refining items on my site… I know he would be a great choice for others with greater needs than me.' },
+  { name: 'Sohil Chopra', role: '', company: '', source: 'google',
+    quote: 'Awesome, Out of the Box Thinkers! Best in Marketing :)' },
   { name: 'Roxanne Worsham', role: '', company: '', source: 'google',
     quote: 'Brandon is so easy to work with. He is always available. Brandon is super creative and a true genius in his field!' },
   { name: 'Belle Lundon', role: 'Singer / Songwriter / Actress', company: '', source: 'site',
