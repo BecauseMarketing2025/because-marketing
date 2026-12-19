@@ -6,6 +6,11 @@ description: "A practical 6-step DIY marketing plan for small businesses: intros
 categories: []
 minutes: 4
 cover: d12b1c_b6cdd9bf5a544267a57393c7c337c162~mv2.jpg
+takeaways:
+  - "Budget, a plan and real time are the three things DIY marketing costs you."
+  - "Know who you are and who you sell to before you spend a dollar."
+  - "Automate the follow-up and track every campaign so you can course-correct."
+tool: "/spend-calculator"
 ---
 <p>When it comes to marketing, A LOT has changed over the last decade.</p>
 <p>Most small businesses do their own marketing because they either can't hire a big firm, aren't interested in managing an employee (or paying for one) or no one is providing services that fit their niche &amp; company size.</p>
@@ -48,5 +53,3 @@ cover: d12b1c_b6cdd9bf5a544267a57393c7c337c162~mv2.jpg
 <li><strong>Advertising Effectiveness:</strong> In marketing, "If you can't measure it, it doesn't exist". You must always determine which campaigns are creating the most impact (add resources to those) and note which campaigns are struggling (pull resources from those). You'll create more efficiency with your marketing dollars! Run your numbers with our <a href="../marketing-roi-calculator">marketing ROI calculator</a>.</li>
 </ul>
 <p>Course correction is a big key to an effective advertising/marketing campaign, but you can't correct if you don't know the data. So make sure you're implementing the right tools to measure.</p>
-<figure><img src="https://static.wixstatic.com/media/d12b1c_e4aa251bd065446984a4b5d2e5c8e0d7~mv2.png/v1/fit/w_1200,h_1200,q_80,enc_auto/img.png" srcset="https://static.wixstatic.com/media/d12b1c_e4aa251bd065446984a4b5d2e5c8e0d7~mv2.png/v1/fit/w_640,h_640,q_80,enc_auto/img.png 640w, https://static.wixstatic.com/media/d12b1c_e4aa251bd065446984a4b5d2e5c8e0d7~mv2.png/v1/fit/w_1200,h_1200,q_80,enc_auto/img.png 1200w" sizes="(max-width: 760px) 100vw, 720px" alt="Brandon Bain, founder of Because Marketing" loading="lazy" decoding="async"></figure>
-<p><em>About the Author: Having founded a successful network security start-up, Brandon Bain has over a decade of experience in developing comprehensive digital marketing strategies for a wide variety of industries. With a background in marketing &amp; business development, Brandon is uniquely able to create effective communication action plans that drive financial results. Brandon's expertise in brand management, thought leadership and corporate communications is built on his passionate commitment for purpose-driven organizational goals. Brandon believes that, "When you love the process, the results will take care of themselves".</em></p>
