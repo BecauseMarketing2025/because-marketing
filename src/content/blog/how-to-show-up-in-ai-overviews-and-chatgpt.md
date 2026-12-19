@@ -62,3 +62,4 @@ faq:
 <li>Ask the AI tools those ten questions monthly and note who they mention.</li>
 </ol>
 <p>Want a partner for it? This is part of our <a href="/services/lead-generation">Lead Generation and SEO service</a>. Or use the <a href="/marketing-channel-finder">Marketing Channel Finder</a> to see how search fits with your other channels.</p>
+<p>Go deeper with our AI search series: <a href="/post/how-ai-is-changing-seo">How AI is changing SEO</a>, <a href="/post/what-is-geo-generative-engine-optimization">What is GEO?</a>, <a href="/post/what-is-aeo-answer-engine-optimization">What is AEO?</a>, <a href="/post/schema-markup-for-ai-search">schema markup for AI search</a>, <a href="/post/should-you-use-ai-to-write-website-content">using AI to write content</a> and <a href="/post/how-to-track-traffic-from-ai-search">tracking AI traffic</a>.</p>
