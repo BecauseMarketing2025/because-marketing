@@ -40,7 +40,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: 'Can it connect to the tools we already use?', a: 'Usually, yes. We regularly connect apps to CRMs, payment processors, email platforms, calendars and sign-in providers such as LinkedIn and Google.' },
     ],
     tool: { href: '/marketing-roi-calculator', label: 'Run your ROI' },
-    work: ['bednet', 'texas-pro-fleet'],
+    work: ['bednet', 'coach-laurie-golf', 'texas-pro-fleet'],
   },
   {
     slug: 'lead-generation',
