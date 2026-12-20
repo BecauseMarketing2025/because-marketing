@@ -34,8 +34,10 @@ export type CaseStudy = {
   services: string[];
   isNew?: boolean;
   featured?: boolean;
-  /** Only on its own case study page and on the service pages that showcase it: left out of the home page, menus, footer, portfolio grid and "next" links. */
+  /** Left out of the home page, menus, footer and "next" links. It still shows on its own page, on service pages that showcase it and, with `inPortfolio`, in the /portfolio grid. */
   unlisted?: boolean;
+  /** Show an unlisted case study in the /portfolio grid anyway. */
+  inPortfolio?: boolean;
 };
 
 export const WORK: CaseStudy[] = [
@@ -321,36 +323,6 @@ export const WORK: CaseStudy[] = [
     services: ['Website design', 'Development', 'Motion & interaction', 'Copywriting'],
   },
   {
-    slug: 'bednet',
-    categories: ['Application Development'],
-    image: shot('bednet'),
-    mobileImage: shot('bednet-mobile'),
-    video: true,
-    client: 'BedNet (Bedhead Network)',
-    title: 'BedNet Private Industry Network App Case Study',
-    description:
-      'BedNet is a private, members-only network for mattress and furniture industry professionals. Because Marketing designed and built the web app: verified applications, LinkedIn sign-in, member approvals and a daily editorial note.',
-    industry: 'Mattress & furniture industry network',
-    year: '2026',
-    url: 'https://www.bedheadnetwork.com',
-    urlLabel: 'BedheadNetwork.com',
-    palette: ['#1b0d24', '#e07aa0', '#fdf8ee'],
-    mark: 'Bn',
-    headline: 'Connect with industry leaders.',
-    summary:
-      'Manufacturers, retailers, distributors and suppliers in the sleep and furniture business needed a place of their own. BedNet is a private network where every member is verified and every conversation is with someone in the trade.',
-    challenge:
-      'Open social networks are noisy and full of people outside the industry. BedNet needed to feel exclusive and trustworthy from the first screen, keep the wrong people out without slowing the right people down, and give members a reason to come back every day.',
-    approach: [
-      'A calm, editorial first screen: who it’s for, what members get and one clear choice between signing in and applying.',
-      'Apply with LinkedIn: name, photo and email import in one click, with a manual path for anyone who prefers it.',
-      'Application and approval flow so every member is a verified industry professional before they get access.',
-      '“A note for today”: a short daily editorial line that gives members a reason to open the app.',
-    ],
-    features: ['Members-only access', 'LinkedIn sign-in & sharing', 'Application & approval flow', 'Member profiles', 'Daily editorial note'],
-    services: ['Web app design', 'Application development', 'Authentication & onboarding', 'Brand'],
-  },
-  {
     slug: 'coach-laurie-golf',
     categories: ['Application Development'],
     image: shot('coach-laurie-golf'),
@@ -381,9 +353,40 @@ export const WORK: CaseStudy[] = [
     services: ['Web app design', 'Application development', 'Data migration', 'Brand'],
   },
   {
+    slug: 'bednet',
+    categories: ['Application Development'],
+    image: shot('bednet'),
+    mobileImage: shot('bednet-mobile'),
+    video: true,
+    client: 'BedNet (Bedhead Network)',
+    title: 'BedNet Private Industry Network App Case Study',
+    description:
+      'BedNet is a private, members-only network for mattress and furniture industry professionals. Because Marketing designed and built the web app: verified applications, LinkedIn sign-in, member approvals and a daily editorial note.',
+    industry: 'Mattress & furniture industry network',
+    year: '2026',
+    url: 'https://www.bedheadnetwork.com',
+    urlLabel: 'BedheadNetwork.com',
+    palette: ['#1b0d24', '#e07aa0', '#fdf8ee'],
+    mark: 'Bn',
+    headline: 'Connect with industry leaders.',
+    summary:
+      'Manufacturers, retailers, distributors and suppliers in the sleep and furniture business needed a place of their own. BedNet is a private network where every member is verified and every conversation is with someone in the trade.',
+    challenge:
+      'Open social networks are noisy and full of people outside the industry. BedNet needed to feel exclusive and trustworthy from the first screen, keep the wrong people out without slowing the right people down, and give members a reason to come back every day.',
+    approach: [
+      'A calm, editorial first screen: who it’s for, what members get and one clear choice between signing in and applying.',
+      'Apply with LinkedIn: name, photo and email import in one click, with a manual path for anyone who prefers it.',
+      'Application and approval flow so every member is a verified industry professional before they get access.',
+      '“A note for today”: a short daily editorial line that gives members a reason to open the app.',
+    ],
+    features: ['Members-only access', 'LinkedIn sign-in & sharing', 'Application & approval flow', 'Member profiles', 'Daily editorial note'],
+    services: ['Web app design', 'Application development', 'Authentication & onboarding', 'Brand'],
+  },
+  {
     slug: 'isa-handicap-app',
     categories: ['Application Development'],
     unlisted: true,
+    inPortfolio: true, // Brandon, Dec 20: on /portfolio next to BedNet, still not on the home page
     image: shot('isa-handicap-app'),
     mobileImage: shot('isa-handicap-app-mobile'),
     video: true,
@@ -418,5 +421,8 @@ export const WORK: CaseStudy[] = [
 
 /** Case studies for the home page, menus, footer and portfolio grid. */
 export const LISTED = WORK.filter((w) => !w.unlisted);
+
+/** Case studies for the /portfolio grid. */
+export const PORTFOLIO = WORK.filter((w) => !w.unlisted || w.inPortfolio);
 
 export const workHref = (slug: string) => `/portfolio/${slug}`;
