@@ -27,7 +27,7 @@ const PHOENIX_VIDEO = true;
 {PHOENIX_VIDEO && (
   <div class="phx" aria-hidden="true">
     <video class="phx__vid" muted playsinline preload="none" tabindex="-1" data-phx poster={src('phoenix-rise-poster.webp')}
-      data-webm={src('phoenix-rise.webm')} data-mp4={src('phoenix-rise.mp4')}></video>
+      data-mp4={src('phoenix-rise.mp4')}></video>
   </div>
 )}
 {PHOENIX_VIDEO && (
@@ -339,21 +339,26 @@ const PHOENIX_VIDEO = true;
         if (root.classList.contains('intro')) new MutationObserver((_, mo) => { if (!root.classList.contains('intro')) { mo.disconnect(); fallback(); } }).observe(root, { attributes: true, attributeFilter: ['class'] });
         else fallback();
         const LOOP_FROM = 6;
+        // One H.264 file for every browser (the VP9 copy was larger), with its index at the front so playback
+        // starts after the first few hundred KB.
         const load = () => {
-          phx.src = (phx.canPlayType('video/webm; codecs="vp9"') ? phx.dataset.webm : phx.dataset.mp4) || '';
+          phx.src = phx.dataset.mp4 || '';
           phx.preload = 'auto';
         };
         let begun = false, visible = true;
         const begin = () => {
-          if (begun || root.classList.contains('intro') || !visible) return;
+          // Waits for the logo intro, but only until it starts burning away to reveal the page.
+          if (begun || (root.classList.contains('intro') && !root.classList.contains('intro-out')) || !visible) return;
           begun = true;
-          phx.play().then(() => hero.classList.add('phx-on')).catch(() => {});
+          // A refused autoplay (iPhone Low Power Mode) shows the still logo right away instead of after the 8s fallback.
+          phx.play().then(() => hero.classList.add('phx-on')).catch((e) => { if (e?.name === 'NotAllowedError') phxOff(); });
         };
         phx.addEventListener('ended', () => { phx.currentTime = LOOP_FROM; phx.play().catch(() => {}); });
         new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (!begun) begin(); else if (visible) phx.play().catch(() => {}); else phx.pause(); }).observe(hero);
         new MutationObserver(begin).observe(root, { attributes: true, attributeFilter: ['class'] });
-        const idle = (window as any).requestIdleCallback || ((cb: () => void) => setTimeout(cb, 200));
-        if (document.readyState === 'complete') idle(load); else addEventListener('load', () => idle(load), { once: true });
+        // The clip is the hero, so it starts downloading straight away (during the logo intro on a first visit)
+        // instead of waiting for the whole page and an idle moment, which cost 1 to 3s on phones.
+        load();
         phx.addEventListener('canplay', begin);
         // Ignite: while the burn line climbs (or falls back), it throws off a few sparks from where it is.
         let sparkRun = 0;
@@ -428,7 +433,7 @@ const PHOENIX_VIDEO = true;
         const target = .55 + raw * .4 + (Math.random() - .5) * .08;
         k += (target - k) * .55;
         // The light comes up once the intro has cleared, like the match was just lit.
-        if (!root.classList.contains('intro')) ign = Math.min(1, ign + .035);
+        if (!root.classList.contains('intro') || root.classList.contains('intro-out')) ign = Math.min(1, ign + .035);
         // With the fire-phoenix clip, its warm light and the embers wait for it to start (or fall back), so no
         // glow hangs in the air before its match is lit.
         const clipReady = !hero.querySelector('[data-phx]') || hero.classList.contains('phx-on') || hero.classList.contains('phx-off');
