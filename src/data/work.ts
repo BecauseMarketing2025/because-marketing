@@ -34,6 +34,8 @@ export type CaseStudy = {
   services: string[];
   isNew?: boolean;
   featured?: boolean;
+  /** Only on its own case study page and on the service pages that showcase it: left out of the home page, menus, footer, portfolio grid and "next" links. */
+  unlisted?: boolean;
 };
 
 export const WORK: CaseStudy[] = [
@@ -378,6 +380,43 @@ export const WORK: CaseStudy[] = [
     features: ['Player, parent & coach logins', 'Weekly goal tracking', 'Coach team dashboard', 'Semester history & reports', 'Messages & team schedule', 'Private lesson balances'],
     services: ['Web app design', 'Application development', 'Data migration', 'Brand'],
   },
+  {
+    slug: 'isa-handicap-app',
+    categories: ['Application Development'],
+    unlisted: true,
+    image: shot('isa-handicap-app'),
+    mobileImage: shot('isa-handicap-app-mobile'),
+    video: true,
+    client: 'Integrated Sportsman’s Association',
+    short: 'ISA Handicap App',
+    title: 'ISA Sports Shooting Handicap App Prototype Case Study',
+    description:
+      'A handicapping app prototype for the Integrated Sportsman’s Association: verified scores, discipline-specific handicaps, a leaderboard, training paths and member profiles that help shooting sports track competency and connect shooters.',
+    industry: 'Sports shooting association',
+    year: '2026',
+    url: 'https://www.integratedsportsmansassociation.org/isa',
+    urlLabel: 'ISA Handicap System (prototype)',
+    palette: ['#24212b', '#c3a364', '#f6f3ee'],
+    mark: 'ISA',
+    headline: 'Every target counts.',
+    summary:
+      'The Integrated Sportsman’s Association wanted one fair standard for sporting clays, skeet, trap, 5-Stand and FITASC. We designed and built a working prototype of its handicap system: shooters log verified scores, earn a handicap for each discipline, train with purpose and meet the people they shoot with.',
+    challenge:
+      'In shooting sports, money and prizes ride on handicaps, yet most are self-reported, kept club by club and hard to trust. Newer shooters have little reason to enter against seasoned competitors, and there is no shared record of how a shooter is progressing. ISA needed a system that clubs and shooters could trust, and a prototype it could put in front of both to prove the idea.',
+    approach: [
+      'A shooter portal with one ISA member number and one record across every discipline, from score history to a handicap for each discipline and a Global Handicap for mixed events.',
+      'Score submission and verification: every round stays pending until ISA approves it, and the control center flags scores that fall well below a shooter’s own average before they can move a handicap.',
+      'A public leaderboard and a “How handicaps work” page with the formula and a calculator, so every competitor can see how the numbers are earned.',
+      'A learning center with structured courses on safety, technique, strategy and the mental game, plus trainer profiles to turn score history into focused practice.',
+      'Member profiles, events, meet-ups, messages and announcements to connect shooters, with a store, sponsor placements and Free and Premium memberships.',
+      'An admin control center for scores, shooters, events, sponsors, store orders and announcements, with a demo mode that lets ISA flip between shooter and admin views.',
+    ],
+    features: ['Verified score submission', 'Discipline-specific handicaps', 'Global Handicap', 'Leaderboard & handicap calculator', 'Training courses & trainers', 'Member profiles & meet-ups', 'Events calendar', 'Admin control center', 'Free & Premium memberships'],
+    services: ['Product strategy', 'Web app design', 'Application development', 'Prototype & demo mode'],
+  },
 ];
+
+/** Case studies for the home page, menus, footer and portfolio grid. */
+export const LISTED = WORK.filter((w) => !w.unlisted);
 
 export const workHref = (slug: string) => `/portfolio/${slug}`;
