@@ -7,8 +7,8 @@ export type GalleryItem = {
   caption: string;
   /** File in public/gallery/, played muted on loop once the tile is on screen. */
   video?: string;
-  /** Tile size on desktop's 6-column grid: std 2x2, wide 4x2, tall 2x3, big 4x3. */
-  size?: 'std' | 'wide' | 'tall' | 'big';
+  /** Tile size on desktop's 6-column grid: std 2x2, wide 4x2, tall 2x3, big 4x3. full: a wide screenshot shown whole above the grid, caption below. */
+  size?: 'std' | 'wide' | 'tall' | 'big' | 'full';
   /** contain: show the whole image (cut-out mockups). top: crop from the top (phones, emails, pages). */
   fit?: 'contain' | 'top';
   /** full: span both columns on phones (use on a last tile that would sit alone). */
@@ -19,6 +19,16 @@ export type Gallery = { title: string; lead?: string; credit?: string; items: Ga
 const BEDHEAD = 'Some of this work was made with our sister company, Bedhead Marketing.';
 
 export const GALLERIES: Record<string, Gallery> = {
+  'content-marketing': {
+    title: 'Search growth you can see',
+    lead: 'Estimated monthly value of organic Google traffic, from SpyFu, for brands whose content and SEO we run. Each line is what the same clicks would cost in Google Ads.',
+    credit: 'Made with our sister company, Bedhead Marketing.',
+    items: [
+      { img: 'seo-growth-sml.jpg', size: 'full', alt: 'SpyFu chart: shopmattresslab.com organic click value rising to about $21.9k a month', caption: 'Shop Mattress Lab: 1,093 organic keywords, about $21.9k a month in search value' },
+      { img: 'seo-growth-suave.jpg', size: 'full', alt: 'SpyFu chart: suavemattress.com organic click value rising from near zero to $4.25k a month since October 2026', caption: 'Suave: 677 keywords, from near zero to $4.25k a month since October' },
+      { img: 'seo-growth-bedhead.jpg', size: 'full', alt: 'SpyFu chart: bedheadmarketing.com organic click value rising to $3.17k a month', caption: 'Bedhead Marketing: search value up from about $200 to $3.17k a month in 2026' },
+    ],
+  },
   'video-production': {
     title: 'Films, 3D & motion',
     lead: 'Product films, social cuts, 3D renderings and animated explainers, made to stop the scroll and sell the detail.',
@@ -116,7 +126,7 @@ export const GALLERIES: Record<string, Gallery> = {
 export const HERO_IMAGES: Record<string, { img: string; caption?: string }> = {
   'video-production': { img: 'showroom-render.jpg', caption: 'Elvaé: 3D showroom render' },
   'sales-training': { img: 'retail-floor.jpg' },
-  'content-marketing': { img: 'seo-overview.jpg' },
+  'content-marketing': { img: 'seo-growth-stack.jpg', caption: 'Organic search value climbing for Shop Mattress Lab, Suave and Bedhead Marketing (SpyFu)' },
   'paid-advertising': { img: 'fb-ads.jpg' },
   'email-marketing': { img: 'email-confirmation.jpg' },
   'marketing-consulting': { img: 'guide-know-buyer.jpg' },
