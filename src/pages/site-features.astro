@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import CTA from '../components/CTA.astro';
 import Icon from '../components/Icon.astro';
 import { u } from '../data/url';
+import sitesImg from '../assets/services/websites.jpg';
 const features = [
   { icon: 'spark', t: 'Customized', d: 'Built from the ground up for your business. Every element is checked against your website goals, never dropped in from a template.' },
   { icon: 'bolt', t: 'Interactive', d: 'Interactive sites convert more visitors, rank better and simply feel better. Calculators, sliders and scroll storytelling come standard.' },
@@ -14,7 +15,7 @@ const features = [
 ];
 ---
 <Base title="What’s in Every Website" description="Learn about what goes into every website from Because Marketing: customized, interactive, fast loading, high ranking, beautiful and effective, at 30–40% less than competitors on average." path="/site-features" crumbs={[{ name: 'Websites', href: '/websites' }, { name: 'Site features', href: '/site-features' }]}>
-  <PageHero kicker="Website features" title="Standard on<br/><em>every build.</em>" lead="The things other agencies upsell are table stakes for us." crumbs={[{ name: 'Websites', href: '/websites' }, { name: 'Site features', href: '/site-features' }]} />
+  <PageHero kicker="Website features" title="Standard on<br/><em>every build.</em>" lead="The things other agencies upsell are table stakes for us." crumbs={[{ name: 'Websites', href: '/websites' }, { name: 'Site features', href: '/site-features' }]} image={sitesImg} imageAlt="Xtreme Living website on desktop, tablet and phone" imageCaption="Xtreme Living: one site, every screen" />
   <section class="section--tight">
     <div class="wrap feats">
       {features.map((f, i) => (
