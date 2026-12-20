@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import FAQ from '../../components/FAQ.astro';
+import Icon from '../../components/Icon.astro';
+import QuickAnswer from '../../components/rich/QuickAnswer.astro';
+import Steps from '../../components/rich/Steps.astro';
+import RelatedPosts from '../../components/rich/RelatedPosts.astro';
+import WorkCards from '../../components/rich/WorkCards.astro';
+import ChannelMix from '../../components/tools/ChannelMix.astro';
+import { INDUSTRIES, type Industry } from '../../data/industries';
+import { SERVICES, SITE } from '../../data/site';
+import { MORE_SERVICE_PAGES } from '../../data/services-more';
+import { u, canonical } from '../../data/url';
+const galImgs = import.meta.glob<{ default: ImageMetadata }>('../../assets/gallery/*.jpg', { eager: true });
+
+export function getStaticPaths() {
+  return INDUSTRIES.map((it) => ({ params: { slug: it.slug }, props: { it } }));
+}
+const { it } = Astro.props as { it: Industry };
+const path = `/industries/${it.slug}`;
+const crumbs = [{ name: 'Industries', href: '/industries' }, { name: it.name, href: path }];
+const img = galImgs[`../../assets/gallery/${it.img}`]?.default;
+const allSvc = [...SERVICES, ...MORE_SERVICE_PAGES.filter((m) => !SERVICES.some((s) => s.slug === m.slug)).map((m) => ({ href: `/services/${m.slug}`, name: m.name, icon: 'flame', blurb: m.description.split('.')[0] + '.' }))];
+const svcs = it.services.map((h) => allSvc.find((s) => s.href === h)).filter((s) => !!s);
+const others = INDUSTRIES.filter((x) => x.slug !== it.slug);
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Service', name: `Marketing for ${it.name}`, serviceType: 'Marketing agency services', audience: { '@type': 'BusinessAudience', name: it.name }, description: it.description, url: canonical(path), provider: { '@id': `${SITE.canonical}/#org` }, areaServed: SITE.areaServed.map((name) => ({ '@type': 'Place', name })) },
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: it.title, url: canonical(path), speakable: { '@type': 'SpeakableSpecification', cssSelector: ['[data-speakable]', 'h1'] } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ q: it.answer.q, a: it.answer.a }, ...it.faqs].map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title={it.title} description={it.description} path={path} crumbs={crumbs} jsonLd={ld}>
+  <PageHero kicker={`Industries · ${it.name}`} title={it.headline} lead={it.intro} crumbs={crumbs} image={img} imageAlt={it.name}>
+    <div class="btn-row" data-reveal style="--d:3">
+      <a class="btn btn--fire" href={u('/project-submit-form')}>Get a plan <Icon name="arrow" /></a>
+      <a class="btn btn--ghost" href={u('/spend-calculator')}>Find your budget</a>
+    </div>
+  </PageHero>
+
+  <QuickAnswer {...it.answer} />
+
+  <section class="section--tight">
+    <div class="wrap">
+      <h2 class="h2">What makes it hard</h2>
+      <div class="grid grid-3 ch">
+        {it.challenges.map((c, i) => (
+          <div class="card card--glow" data-reveal style={`--d:${i}`}>
+            <span class="ch__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h3">{c.name}</h3><p class="muted">{c.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ChannelMix items={[it]} />
+  <Steps kicker="The playbook" title={`The ${it.name.toLowerCase()} playbook`} lead="Five moves, in the order that usually pays off fastest." steps={it.playbook} />
+  <WorkCards slugs={it.work} />
+
+  <section class="section--tight">
+    <div class="wrap">
+      <h2 class="h2">Services that fit</h2>
+      <div class="grid grid-3">
+        {svcs.map((s) => <a class="card card--glow mini" href={u(s.href)}><span class="icon"><Icon name={s.icon} /></span><strong>{s.name}</strong><span class="muted">{s.blurb}</span></a>)}
+      </div>
+    </div>
+  </section>
+
+  <FAQ items={it.faqs} />
+  <RelatedPosts slugs={it.posts} />
+
+  <section class="section--tight">
+    <div class="wrap">
+      <h2 class="h3">Other industries we serve</h2>
+      <ul class="oth">{others.map((o) => <li><a class="pill" href={u(`/industries/${o.slug}`)}>{o.name}</a></li>)}</ul>
+    </div>
+  </section>
+  <CTA />
+</Base>
+<style>
+  .ch { margin-top: 24px; }
+  .ch__n { font: 900 15px/1 var(--display); color: var(--fire-3); display: block; margin-bottom: 18px; }
+  .ch .h3 { margin-bottom: 8px; } .ch p { margin: 0; }
+  .mini { display: grid; gap: 8px; text-decoration: none; align-content: start; }
+  .oth { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .oth a { text-decoration: none; padding: 10px 16px; font-size: 14px; }
+  .oth a:hover { border-color: var(--fire-2); color: var(--ink); }
+</style>

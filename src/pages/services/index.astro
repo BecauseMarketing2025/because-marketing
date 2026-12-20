@@ -9,7 +9,10 @@ import { u, canonical } from '../../data/url';
 import { Image } from 'astro:assets';
 import retailFloor from '../../assets/gallery/retail-floor.jpg';
 const svcImgs = import.meta.glob<{ default: ImageMetadata }>('../../assets/services/*.jpg', { eager: true });
-const svcImg = (slug: string) => svcImgs[`../../assets/services/${slug}.jpg`]?.default ?? (slug === 'sales-training' ? retailFloor : undefined);
+import { HERO_IMAGES } from '../../data/galleries';
+import { INDUSTRIES } from '../../data/industries';
+const galImgs = import.meta.glob<{ default: ImageMetadata }>('../../assets/gallery/*.jpg', { eager: true });
+const svcImg = (slug: string) => svcImgs[`../../assets/services/${slug}.jpg`]?.default ?? (HERO_IMAGES[slug] ? galImgs[`../../assets/gallery/${HERO_IMAGES[slug].img}`]?.default : undefined) ?? (slug === 'sales-training' ? retailFloor : undefined);
 
 const extras = [
   { name: 'Company Brochures', text: 'Presentations for investors or prospective clients.' },
@@ -26,7 +29,7 @@ const ld = [{
   itemListElement: SERVICES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: canonical(s.href), name: s.name })),
 }];
 ---
-<Base title="Marketing Services: Websites, Branding, SEO & Lead Generation" description="Because Marketing helps small business get big results: website design, brand and logo design, app development, lead generation and SEO, social media, marketing automation, pitch decks, sales training, video and 3D." path="/services" crumbs={[{ name: 'Services', href: '/services' }]} jsonLd={ld}>
+<Base title="Marketing Services: Websites, Branding, SEO & Lead Generation" description="Because Marketing helps small business get big results: website design, branding, SEO, content marketing, Google Ads, social media, email, marketing consulting, pitch decks, sales training, video and 3D." path="/services" crumbs={[{ name: 'Services', href: '/services' }]} jsonLd={ld}>
   <PageHero kicker="Our services" title="Small business.<br/><em>Big results.</em>" lead="One budget-conscious, results-driven, full-stack team for everything from your logo to your lead pipeline." crumbs={[{ name: 'Services', href: '/services' }]}>
     <div class="btn-row" data-reveal style="--d:3"><a class="btn btn--fire" href={u('/project-submit-form')}>Start a project <Icon name="arrow" /></a><a class="btn btn--ghost" href={u('/free-resources')}>Free tools</a></div>
   </PageHero>
@@ -52,6 +55,19 @@ const ld = [{
 
   <section class="section--tight">
     <div class="wrap">
+      <a class="card card--glow sbm" href={u('/services/small-business-marketing')} data-reveal>
+        <span class="kicker">Not sure where to start?</span>
+        <strong class="sbm__t">Small business marketing, done in the right order.</strong>
+        <span class="muted">Build your five-step plan in 10 seconds, then let one team run it.</span>
+        <span class="btn btn--fire btn--sm">Build my plan <Icon name="arrow" /></span>
+      </a>
+      <div class="grp-head" style="margin-top:56px"><h2 class="h2">By industry</h2><p class="muted">Every industry buys differently.</p></div>
+      <ul class="inds">{INDUSTRIES.map((it) => <li><a class="pill" href={u(`/industries/${it.slug}`)}><Icon name={it.icon} />{it.name}</a></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
       <div class="grp-head"><h2 class="h2">And more</h2><p class="muted">The rest of the toolkit.</p></div>
       <div class="grid grid-3">
         {extras.map((e) => <div class="card extra"><h3 class="h3">{e.name}</h3><p class="muted">{e.text}</p></div>)}
@@ -70,4 +86,11 @@ const ld = [{
   .svc-card__img :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease-out); }
   .svc-card:hover .svc-card__img :global(img) { transform: scale(1.05); }
   .extra .h3 { margin-bottom: 8px; } .extra p { margin: 0; }
+  .sbm { display: grid; gap: 12px; justify-items: start; text-decoration: none; padding: clamp(28px, 4vw, 56px); background: radial-gradient(70% 120% at 100% 0%, rgba(255,90,20,.25), transparent 60%), var(--bg-2); border-color: var(--line-2); }
+  .sbm .kicker { margin: 0; }
+  .sbm__t { font: 900 clamp(28px, 3.4vw, 48px)/1 var(--display); font-stretch: 108%; text-transform: uppercase; max-width: 22ch; }
+  .inds { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .inds a { text-decoration: none; padding: 10px 16px; font-size: 14px; }
+  .inds a:hover { border-color: var(--fire-2); color: var(--ink); }
+  .inds :global(svg) { width: 16px; height: 16px; color: var(--fire-3); }
 </style>

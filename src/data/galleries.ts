@@ -116,4 +116,9 @@ export const GALLERIES: Record<string, Gallery> = {
 export const HERO_IMAGES: Record<string, { img: string; caption?: string }> = {
   'video-production': { img: 'showroom-render.jpg', caption: 'Elvaé: 3D showroom render' },
   'sales-training': { img: 'retail-floor.jpg' },
+  'content-marketing': { img: 'seo-overview.jpg' },
+  'paid-advertising': { img: 'fb-ads.jpg' },
+  'email-marketing': { img: 'email-confirmation.jpg' },
+  'marketing-consulting': { img: 'guide-know-buyer.jpg' },
+  'small-business-marketing': { img: 'logos-wall.jpg' },
 };

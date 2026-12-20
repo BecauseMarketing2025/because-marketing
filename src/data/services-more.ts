@@ -1,0 +1,386 @@
+// Service pages added Dec 2026 from Search Console keyword gaps (content marketing, paid ads, email, consulting,
+// small business marketing). Same shape as SERVICE_PAGES in services.ts, with the richer optional fields.
+import type { ServicePage } from './services';
+
+export const MORE_SERVICE_PAGES: ServicePage[] = [
+  {
+    slug: 'content-marketing',
+    name: 'Content Marketing',
+    title: 'Content Marketing Agency | SEO Content Services in Houston & Katy',
+    description:
+      'Content marketing services that turn search into customers: SEO articles, service pages, video and email content planned around what your buyers ask Google and AI assistants. Houston and Katy content marketing agency.',
+    kicker: 'Content Marketing',
+    headline: 'Content that keeps <em>catching fire.</em>',
+    intro:
+      'Ads stop the day you stop paying. Good content keeps working. We plan, write, design and publish the articles, pages and videos your buyers are already searching for, then link it all to the pages that make you money.',
+    answer: {
+      q: 'What does a content marketing agency do?',
+      a: 'A content marketing agency researches what your customers search for, then plans, writes and publishes useful content (articles, service pages, videos, emails and social posts) that ranks in Google, gets quoted by AI assistants and moves readers toward a call or a sale. Because Marketing handles the whole loop: keyword research, writing, design, SEO, publishing, promotion and reporting.',
+      points: ['Answers real buyer questions, not filler', 'Built to rank in Google and AI search', 'Every piece links to a page that sells', 'Reported in leads, not just traffic'],
+    },
+    widget: 'content',
+    deliverables: [
+      { name: 'Keyword & question research', text: 'We pull the searches you already show up for, the questions buyers ask and the topics competitors own, then rank them by value.' },
+      { name: 'Content calendar', text: 'A 90-day plan: what we’ll publish, which keyword each piece targets and which service page it supports.' },
+      { name: 'SEO articles & guides', text: 'Plain-English articles that answer the question in the first paragraph, then go deeper than anyone else ranking for it.' },
+      { name: 'Service & location pages', text: 'Pages for every service and every city you serve, because one “Services” page can’t rank for twenty searches.' },
+      { name: 'Video & visuals', text: 'Custom graphics, short video and 3D visuals that make content easier to read and more likely to be shared.' },
+      { name: 'Promotion & repurposing', text: 'Each piece becomes social posts, an email and a sales-team handout, so one idea works five ways.' },
+    ],
+    outcomes: ['Traffic you don’t rent', 'Answers AI tools quote', 'Leads that arrive pre-sold'],
+    sections: [
+      {
+        h: 'Why content marketing works for small businesses',
+        html: `<p>People research before they buy. They search “how much does a new roof cost,” “best flooring for pets” or “do I need a therapist or a psychiatrist” long before they search for a company name. The business that answers those questions well gets found first and trusted first.</p>
+<p>Content marketing is how you show up for those early questions. A useful article can bring in visitors for years, which makes it one of the few marketing costs that gets cheaper over time. Paid ads work the opposite way: the moment you stop paying, the traffic stops.</p>
+<p class="callout"><strong>The simple rule:</strong> every piece of content should answer one real question and point to one page where the reader can take the next step.</p>`,
+      },
+      {
+        h: 'Content for AI search, not just Google',
+        html: `<p>More buyers now ask ChatGPT, Google’s AI Overviews, Perplexity and Copilot instead of scrolling ten blue links. Those tools quote pages that answer clearly, are well structured and come from a business they can verify.</p>
+<p>So every piece we write follows the same pattern:</p>
+<ul>
+<li><strong>Answer first.</strong> The direct answer sits in the first two sentences, so it can be quoted.</li>
+<li><strong>Structured.</strong> Clear headings, short lists, tables and FAQ sections with matching schema markup.</li>
+<li><strong>Specific.</strong> Real ranges, real steps and local details that generic AI-written content can’t fake.</li>
+<li><strong>Connected.</strong> Linked to your service pages, your Google Business Profile and your reviews, so the AI can tell who you are.</li>
+</ul>
+<p>Read more in <a href="/post/how-to-show-up-in-ai-overviews-and-chatgpt">how to show up in Google’s AI Overviews and ChatGPT</a> and <a href="/post/what-is-geo-generative-engine-optimization">what GEO means</a>.</p>`,
+      },
+      {
+        h: 'What we publish',
+        html: `<table><thead><tr><th>Content type</th><th>What it does</th><th>Typical pace</th></tr></thead><tbody>
+<tr><td>How-to and cost articles</td><td>Catch buyers early, while they’re researching</td><td>2 to 8 a month</td></tr>
+<tr><td>Service pages</td><td>Rank for “[service] near me” and “[service] company” searches</td><td>One per service</td></tr>
+<tr><td>Location pages</td><td>Rank in each city and zip code you serve</td><td>One per area</td></tr>
+<tr><td>Comparison pages</td><td>Win the “X vs. Y” searches buyers make right before deciding</td><td>As needed</td></tr>
+<tr><td>Short video</td><td>Builds trust and feeds social and YouTube</td><td>2 to 4 a month</td></tr>
+<tr><td>Email newsletter</td><td>Brings past customers and leads back</td><td>Monthly</td></tr>
+</tbody></table>`,
+      },
+      {
+        h: 'Content marketing in Houston, Katy and beyond',
+        html: `<p>We’re based in Houston and work with businesses across Katy, Cypress, Sugar Land, Fulshear and the rest of Fort Bend and Harris counties, plus clients across the country. Local content is where small businesses win fastest: a plumber in Katy doesn’t have to outrank the whole internet, only the other plumbers in 77494.</p>
+<p>For local clients we pair content with <a href="/services/lead-generation">local SEO and Google Business Profile work</a>, so articles, service pages and your map listing all point the same direction. See how that works for a <a href="/portfolio/know-your-worth-counseling">statewide telehealth counseling practice</a>.</p>`,
+      },
+    ],
+    process: {
+      title: 'From blank page to booked calls',
+      steps: [
+        { name: 'Research', text: 'Search Console data, competitor gaps and the questions your sales team hears every week.' },
+        { name: 'Plan', text: 'A 90-day calendar tied to the services you most want to sell.' },
+        { name: 'Create', text: 'Writing, design, video and SEO, reviewed by you before anything goes live.' },
+        { name: 'Publish & promote', text: 'Schema, internal links, social posts and email for every piece.' },
+        { name: 'Measure', text: 'Rankings, AI mentions, leads and revenue per piece, then more of what works.' },
+      ],
+    },
+    compare: {
+      title: 'Content marketing vs. paid ads',
+      lead: 'You usually want both. Here’s how they differ.',
+      cols: ['Content marketing', 'Paid ads'],
+      pick: 0,
+      rows: [
+        { label: 'Speed', cells: ['Builds over 3 to 12 months', 'Leads in the first week'] },
+        { label: 'Cost over time', cells: ['Falls per lead as content ages', 'Stays the same or rises'] },
+        { label: 'When you stop', cells: ['Traffic keeps coming', 'Traffic stops the same day'] },
+        { label: 'Trust', cells: ['High: you’re the expert who answered', 'Lower: people know it’s an ad'] },
+        { label: 'Best for', cells: ['Long-term growth and authority', 'Fast tests and seasonal pushes'] },
+      ],
+    },
+    faqs: [
+      { q: 'How much do content marketing services cost?', a: 'It depends mostly on how much you publish. A light plan of a few articles a month costs far less than a full program with video, location pages and email. Every Because Marketing plan is scoped to your goals and budget after a free 15-minute call, and you can estimate a total marketing budget with our free spend calculator.' },
+      { q: 'How long does content marketing take to work?', a: 'New articles usually take three to six months to rank well, faster for local and niche topics. Traffic compounds as more pieces go live, which is why most programs look slow for a quarter and then speed up.' },
+      { q: 'Do you write the content or use AI?', a: 'People write and edit everything. We use AI tools for research and outlines, but every piece is checked for accuracy, written in your voice and built around real experience, which is what Google and AI assistants reward.' },
+      { q: 'What is the difference between content marketing and SEO?', a: 'SEO is making your site easy for search engines to find, understand and trust. Content marketing is creating the pages and articles worth finding. They work best together, so we do both.' },
+      { q: 'Do you offer content marketing near me in Katy and Houston?', a: 'Yes. Because Marketing is based in Houston and serves Katy, Cypress, Sugar Land, Fulshear and the surrounding area in person, and clients anywhere in the United States remotely.' },
+    ],
+    tool: { href: '/spend-calculator', label: 'Find your budget' },
+    work: ['know-your-worth-counseling', 'truly-guided-plumbing', 'lakeside'],
+    posts: ['what-is-content-marketing', 'how-long-does-seo-take', 'how-to-show-up-in-ai-overviews-and-chatgpt'],
+  },
+  {
+    slug: 'paid-advertising',
+    name: 'Paid Advertising & PPC',
+    title: 'Google Ads & PPC Management Agency | Paid Advertising in Houston',
+    description:
+      'Paid advertising that pays for itself: Google Ads, Local Services Ads, Meta and retargeting campaigns managed by a Houston advertising agency that tracks every click to a call, lead and sale.',
+    kicker: 'Paid Advertising',
+    headline: 'Ads that <em>pay their own way.</em>',
+    intro:
+      'Most small-business ad accounts leak money: broad keywords, no negative keywords, traffic sent to the home page and no idea which clicks became customers. We build lean campaigns, send every click to a page built to convert and report cost per customer, not just clicks.',
+    answer: {
+      q: 'What does a PPC or advertising agency do?',
+      a: 'A pay-per-click (PPC) advertising agency plans, builds and manages paid campaigns on Google, Bing, Facebook, Instagram and other platforms. It picks keywords and audiences, writes the ads, builds landing pages, sets bids and budgets, tracks calls and forms, and cuts what doesn’t make money. Because Marketing manages Google Ads, Local Services Ads, Meta ads and retargeting for small and mid-sized businesses.',
+      points: ['Google Ads, Local Services Ads and Meta', 'Landing pages built for each campaign', 'Call and form tracking to the keyword', 'Small tests first, then scale the winners'],
+    },
+    widget: 'ads',
+    deliverables: [
+      { name: 'Google Search Ads', text: 'Tight keyword groups, negative-keyword lists and ad copy that matches what people typed.' },
+      { name: 'Local Services Ads', text: 'Google’s pay-per-lead ads with the “Google Guaranteed” badge, set up and managed for home service businesses.' },
+      { name: 'Meta & social ads', text: 'Facebook and Instagram campaigns for awareness, offers and retargeting, with creative made to stop the scroll.' },
+      { name: 'Landing pages', text: 'One page per offer, built to load fast and convert, because the home page is where ad budgets go to die.' },
+      { name: 'Retargeting', text: 'Bring back visitors who looked but didn’t call, at a fraction of the cost of a new click.' },
+      { name: 'Tracking & reporting', text: 'Calls, forms and sales tied to the campaign and keyword that produced them, reported in plain English.' },
+    ],
+    outcomes: ['Leads from week one', 'Known cost per customer', 'No wasted clicks'],
+    sections: [
+      {
+        h: 'Which ad platform should you use?',
+        html: `<p>Start where buyers already are. If people search for what you sell (“emergency plumber,” “family therapist near me,” “commercial flooring installer”), start with <strong>Google Search Ads</strong>. You pay to appear at the moment of intent.</p>
+<p>If people don’t search for it yet, because it’s new, visual or an impulse buy, start with <strong>Meta (Facebook and Instagram)</strong> to create demand. Home service businesses should also test <strong>Google Local Services Ads</strong>, which charge per lead instead of per click.</p>
+<table><thead><tr><th>Platform</th><th>Best for</th><th>You pay for</th></tr></thead><tbody>
+<tr><td>Google Search</td><td>People actively looking</td><td>Clicks</td></tr>
+<tr><td>Local Services Ads</td><td>Home services, legal, some health</td><td>Leads</td></tr>
+<tr><td>Google Performance Max & Shopping</td><td>Online stores</td><td>Clicks and conversions</td></tr>
+<tr><td>Facebook & Instagram</td><td>Visual products, local awareness, offers</td><td>Impressions or clicks</td></tr>
+<tr><td>LinkedIn</td><td>B2B and high-ticket services</td><td>Clicks or impressions</td></tr>
+</tbody></table>
+<p>More detail: <a href="/post/google-ads-vs-facebook-ads-for-small-business">Google Ads vs. Facebook Ads: where your first $1,000 should go</a>.</p>`,
+      },
+      {
+        h: 'The bake-off method',
+        html: `<p>We don’t guess. Every new account starts with a small, fixed test budget split across two or three approaches: different keywords, offers or audiences. After a few weeks, the data picks the winner and the budget follows it.</p>
+<p>This protects you from the most common small-business ad mistake: spending a big budget on the first idea and calling the whole channel a failure when that one idea didn’t work.</p>
+<p class="callout"><strong>The number that matters:</strong> cost per customer compared to what a customer is worth. Run yours in the <a href="/marketing-roi-calculator">marketing ROI calculator</a>.</p>`,
+      },
+      {
+        h: 'What PPC management costs',
+        html: `<p>Paid advertising has two costs: the <strong>ad spend</strong> you pay the platform, and the <strong>management</strong> you pay for strategy, setup, creative, landing pages and ongoing optimization. Small local campaigns often start with a few hundred to a few thousand dollars a month in ad spend; competitive industries need more to get enough data.</p>
+<p>We scope management to your goals after a free call, and our <a href="/happiness-guarantee">Happiness Guarantee</a> means you’re never locked into a contract that isn’t working. Read <a href="/post/google-ads-management-cost">how much Google Ads management costs</a> for typical pricing models.</p>`,
+      },
+    ],
+    process: {
+      steps: [
+        { name: 'Audit', text: 'We review any existing account, your offers and your numbers: margin, close rate and average sale.' },
+        { name: 'Build', text: 'Campaigns, keywords, negatives, ads, tracking and a landing page for each offer.' },
+        { name: 'Test', text: 'Small budgets across two or three approaches for the first few weeks.' },
+        { name: 'Scale', text: 'Move budget to the winners, cut the losers and add retargeting.' },
+        { name: 'Report', text: 'Monthly results in calls, leads, customers and return on ad spend.' },
+      ],
+    },
+    faqs: [
+      { q: 'How much should a small business spend on Google Ads?', a: 'Enough to get meaningful data, usually enough for at least 100 to 200 clicks a month in your market. Work backward from your cost per click and how many leads you need. Our ad budget calculator on this page and the marketing spend calculator can help you set a starting number.' },
+      { q: 'How fast do paid ads work?', a: 'Search ads can produce calls in the first week. It usually takes four to eight weeks of data to optimize a campaign properly and find a cost per lead you can scale.' },
+      { q: 'Do you manage Facebook and Instagram ads too?', a: 'Yes. We run Meta campaigns for awareness, offers and retargeting, and we make the creative, including video and graphics.' },
+      { q: 'Do I own my ad account?', a: 'Always. Your ad accounts, tracking and landing pages belong to you. If you ever leave, everything stays with you.' },
+      { q: 'Are you an advertising agency near me?', a: 'Because Marketing is a Houston-based advertising and marketing agency serving Katy, Cypress, Sugar Land and Fort Bend County in person, and businesses across the U.S. remotely.' },
+    ],
+    tool: { href: '/marketing-roi-calculator', label: 'Find your break-even' },
+    work: ['truly-guided-plumbing', 'lakeside', 'texas-pro-fleet'],
+    posts: ['google-ads-management-cost', 'google-ads-vs-facebook-ads-for-small-business', 'landing-pages-that-convert'],
+  },
+  {
+    slug: 'email-marketing',
+    name: 'Email Marketing',
+    title: 'Email Marketing Services for Small Business | Houston & Katy',
+    description:
+      'Email marketing services for small businesses: newsletters, automated follow-up, welcome series, review requests and win-back campaigns that turn the list you already have into repeat sales.',
+    kicker: 'Email Marketing',
+    headline: 'The list you have is <em>worth more</em> than you think.',
+    intro:
+      'Your past customers, quote requests and newsletter sign-ups already know you. Email is the cheapest way to bring them back. We design, write and automate the emails, so follow-up happens every time without anyone remembering to send it.',
+    answer: {
+      q: 'What do email marketing services include?',
+      a: 'Email marketing services cover strategy, list setup and cleanup, email design and writing, automated sequences (welcome, lead follow-up, review requests, win-back) and regular campaigns such as a monthly newsletter, plus reporting on opens, clicks and sales. Because Marketing sets up and runs all of it on platforms like Mailchimp, Klaviyo, HubSpot and your CRM.',
+      points: ['Newsletters people actually open', 'Automations that follow up for you', 'Review and referral requests', 'Reported in bookings and sales'],
+    },
+    widget: 'email',
+    deliverables: [
+      { name: 'Platform & list setup', text: 'We pick or clean up your email platform, import and tag your contacts and fix deliverability settings (SPF, DKIM, DMARC).' },
+      { name: 'Branded templates', text: 'Mobile-first templates in your brand that look good in Gmail, Outlook and Apple Mail.' },
+      { name: 'Welcome & nurture series', text: 'New leads get an instant reply and a short series that answers objections and books the call.' },
+      { name: 'Monthly newsletter', text: 'Useful, short and on schedule, written for you, so past customers remember who to call.' },
+      { name: 'Review & referral emails', text: 'Automatic asks after every finished job, which feed your Google reviews and referrals.' },
+      { name: 'Reporting', text: 'Opens, clicks, bookings and revenue by email, with a list-growth plan for next month.' },
+    ],
+    outcomes: ['Repeat customers on autopilot', 'Faster follow-up than competitors', 'More reviews and referrals'],
+    sections: [
+      {
+        h: 'The five emails every business should automate',
+        html: `<ol>
+<li><strong>Instant lead reply.</strong> Sent the second a form comes in, so the lead hears from you before your competitor.</li>
+<li><strong>Welcome series.</strong> Three to five emails that introduce you, answer common questions and invite the next step.</li>
+<li><strong>Appointment or quote follow-up.</strong> A nudge when a quote goes quiet.</li>
+<li><strong>Review request.</strong> Sent after the job is done, with a direct link to your Google review form.</li>
+<li><strong>Win-back.</strong> A friendly check-in for customers you haven’t seen in a year.</li>
+</ol>
+<p>The full playbook is in <a href="/post/email-automations-every-small-business-needs">the 5 emails every small business should automate</a>.</p>`,
+      },
+      {
+        h: 'Email marketing for local businesses',
+        html: `<p>For a local business, email is mostly about timing. Homeowners in Katy don’t need an HVAC tune-up every week, but they do need a reminder each spring and fall. Patients need a reminder to rebook. Showroom shoppers need to hear about the sale before it ends.</p>
+<p>We build send calendars around your seasons and service cycles, and segment lists by area and service so a customer in Cinco Ranch doesn’t get an offer meant for Sugar Land.</p>`,
+      },
+      {
+        h: 'Staying out of spam',
+        html: `<p>Since 2024, Gmail and Yahoo require bulk senders to authenticate their email and make unsubscribing easy. We set up SPF, DKIM and DMARC on your domain, keep lists clean and send only to people who asked to hear from you, so your emails land in the inbox, not the promotions graveyard or spam.</p>`,
+      },
+    ],
+    process: {
+      steps: [
+        { name: 'Audit', text: 'Where your contacts live today and what (if anything) they’re receiving.' },
+        { name: 'Set up', text: 'Platform, domain authentication, list import, tags and templates.' },
+        { name: 'Automate', text: 'Lead reply, welcome, follow-up, review and win-back sequences.' },
+        { name: 'Send', text: 'A steady campaign calendar written and designed for you.' },
+        { name: 'Grow', text: 'Sign-up forms, lead magnets and reporting on revenue per email.' },
+      ],
+    },
+    faqs: [
+      { q: 'Is email marketing still worth it for small businesses?', a: 'Yes. You own your email list, unlike social followers, and sending to it costs very little. For businesses with repeat customers or long sales cycles, it is often the highest-return channel.' },
+      { q: 'How often should a small business send marketing emails?', a: 'Most do well with one to four campaign emails a month, plus automated emails triggered by actions such as a quote request or a finished job. Consistency matters more than frequency.' },
+      { q: 'Which email platform should I use?', a: 'It depends on what you sell and the tools you already use. Online stores often fit Klaviyo; service businesses often fit Mailchimp, HubSpot or the email built into their CRM. We recommend one after looking at your setup.' },
+      { q: 'Can you write the emails for us?', a: 'Yes. We write, design and schedule every email in your voice, and you approve before anything sends.' },
+    ],
+    tool: { href: '/marketing-channel-finder', label: 'Find your best channels' },
+    work: ['lakeside', 'truly-guided-plumbing', 'school-safety-solutions'],
+    posts: ['email-marketing-for-small-business', 'email-automations-every-small-business-needs', 'speed-to-lead-lead-response-time'],
+  },
+  {
+    slug: 'marketing-consulting',
+    name: 'Marketing Consulting',
+    title: 'Marketing Consultant for Small Business | Strategy & Fractional CMO',
+    description:
+      'Marketing consulting for small and mid-sized businesses: audits, 90-day plans, budgets and fractional CMO leadership from a Houston marketing consultant who has built 200+ websites and sales systems.',
+    kicker: 'Marketing Consulting',
+    headline: 'A plan before <em>the spend.</em>',
+    intro:
+      'Most marketing problems aren’t effort problems. They’re direction problems: the wrong channel, the wrong message or no way to tell what’s working. We step in as your outside marketing department, build the plan, set the numbers and help your team (or ours) carry it out.',
+    answer: {
+      q: 'What does a marketing consultant do?',
+      a: 'A marketing consultant audits how a business gets customers today, finds what’s working and what’s wasted, then builds a plan: who to target, what to say, which channels to use, how much to spend and how to measure it. Some consultants stop at the plan; a fractional CMO stays on to lead it. Because Marketing offers both, and can carry out the plan with its own team.',
+      points: ['Marketing audit and 90-day plan', 'Budget and channel recommendations', 'Fractional CMO leadership', 'Coaching for your in-house team'],
+    },
+    widget: 'consult',
+    deliverables: [
+      { name: 'Marketing audit', text: 'Website, Google presence, ads, social, email, reviews and sales follow-up, scored with what to fix first.' },
+      { name: '90-day plan', text: 'A one-page plan with goals, channels, budget, owners and the numbers to watch each week.' },
+      { name: 'Brand & message', text: 'Who you’re for, why you’re different and how to say it in one line. Your BECAUSE.' },
+      { name: 'Budget & channel mix', text: 'Where each dollar should go, based on your margins, market and goals, not on what an agency wants to sell you.' },
+      { name: 'Fractional CMO', text: 'Ongoing leadership: monthly strategy sessions, vendor management and reporting to owners or investors.' },
+      { name: 'Team coaching', text: 'Training for the person or team running your marketing, so the plan survives after we step back.' },
+    ],
+    outcomes: ['Clarity on what to do next', 'Budget spent on what works', 'A team that knows the plan'],
+    sections: [
+      {
+        h: 'When to hire a marketing consultant',
+        html: `<ul>
+<li>You’re spending on marketing but can’t say what it returns.</li>
+<li>You’ve tried a few agencies or freelancers and nothing stuck.</li>
+<li>You have one in-house marketer who needs direction and backup.</li>
+<li>You’re about to launch, raise money or enter a new market.</li>
+<li>Growth has stalled and you can’t tell if it’s a marketing problem or a sales problem.</li>
+</ul>
+<p>If two or more of those sound familiar, a short engagement usually pays for itself by stopping waste alone.</p>`,
+      },
+      {
+        h: 'Consultant, agency or fractional CMO?',
+        html: `<p>A <strong>consultant</strong> diagnoses and plans. An <strong>agency</strong> executes. A <strong>fractional CMO</strong> leads, part-time, for a monthly fee instead of an executive salary. Many small businesses need a bit of all three, which is why we do all three under one roof.</p>
+<p>Not sure which you need? Use the picker above, or read <a href="/post/what-does-a-marketing-consultant-do">what a marketing consultant does</a> and <a href="/post/marketing-agency-vs-freelancer-vs-in-house">agency vs. freelancer vs. in-house</a>.</p>`,
+      },
+      {
+        h: 'Sales strategy, not just marketing',
+        html: `<p>Founder Brandon Bain is a sales strategist first. That matters, because a lot of “marketing problems” are really follow-up problems: leads that wait two days for a callback, quotes nobody chases, a website that never asks for the sale. Our consulting looks at the whole path from first click to signed contract, including <a href="/services/sales-training">sales process and training</a>.</p>`,
+      },
+    ],
+    process: {
+      steps: [
+        { name: 'Discovery call', text: 'Free, 15 minutes. Goals, numbers and what’s been tried.' },
+        { name: 'Audit', text: 'We review every channel and your sales follow-up.' },
+        { name: 'Plan', text: 'A one-page 90-day plan with budget and owners.' },
+        { name: 'Lead or hand off', text: 'We run it, your team runs it, or we split it.' },
+      ],
+    },
+    compare: {
+      title: 'Ways to get marketing help',
+      cols: ['Consultant', 'Agency', 'Fractional CMO', 'Full-time hire'],
+      pick: 2,
+      rows: [
+        { label: 'What you get', cells: ['A plan and advice', 'Execution by a team', 'Ongoing leadership, part-time', 'One person, full-time'] },
+        { label: 'Commitment', cells: ['A project', 'Monthly', 'Monthly', 'Salary and benefits'] },
+        { label: 'Best for', cells: ['A clear direction', 'Skilled hands', 'Strategy plus accountability', 'Large, steady workloads'] },
+        { label: 'Watch out for', cells: ['Plans that sit in a drawer', 'Doing the wrong things well', 'Needs someone to execute', 'One person can’t do everything'] },
+      ],
+    },
+    faqs: [
+      { q: 'How much does a marketing consultant cost?', a: 'Consultants typically charge by the project, by the hour or as a monthly retainer, and rates vary widely with experience. We scope every engagement after a free 15-minute call so you know the cost before any work starts.' },
+      { q: 'What is a fractional CMO?', a: 'A fractional chief marketing officer is an experienced marketing leader who works with your business part-time for a monthly fee. You get senior strategy, planning and team leadership without a full-time executive salary.' },
+      { q: 'Do you only consult, or also do the work?', a: 'Both. Some clients want a plan their team carries out; others want us to run it. Because Marketing has designers, developers, writers and ad specialists in-house, so the plan never has to change hands.' },
+      { q: 'Do you offer marketing consulting near me in Katy or Houston?', a: 'Yes. We meet in person across the Houston area, including Katy, Cypress and Sugar Land, and work remotely with clients across the country.' },
+    ],
+    tool: { href: '/marketing-channel-finder', label: 'Find your best channels' },
+    work: ['rohmtek', 'school-safety-solutions', 'texas-pro-fleet'],
+    posts: ['what-does-a-marketing-consultant-do', 'marketing-agency-vs-freelancer-vs-in-house', 'how-to-choose-a-marketing-agency'],
+  },
+  {
+    slug: 'small-business-marketing',
+    name: 'Small Business Marketing',
+    title: 'Small Business Marketing Services & Packages | Because Marketing',
+    description:
+      'Full-service small business marketing: website, brand, Google, SEO, ads, social and email, planned and run by one team. Houston-based small business marketing company serving the U.S.',
+    kicker: 'Small Business Marketing',
+    headline: 'Small business. <em>Big results.</em>',
+    intro:
+      'You don’t need ten vendors. You need one team that knows your numbers and gets the basics right in the right order: a brand people remember, a website that converts, a Google presence that gets calls and follow-up that never forgets.',
+    answer: {
+      q: 'What is the best marketing for a small business?',
+      a: 'The best marketing for most small businesses is a short list done well, in order: a clear brand and website that converts, a complete Google Business Profile with steady reviews, local SEO and useful content, targeted ads for people already searching, and automated follow-up by email and text. Because Marketing plans and runs all of it as one program, sized to your budget.',
+      points: ['One team, one plan, one report', 'Built in the order that pays fastest', 'Sized to your budget', 'No long-term lock-in'],
+    },
+    widget: 'plan',
+    deliverables: [
+      { name: 'Brand & website', text: 'A logo, look and website that make you look like the obvious choice. 200+ sites launched.' },
+      { name: 'Google & local SEO', text: 'Google Business Profile, reviews, service pages and local content that win the map.' },
+      { name: 'Paid ads', text: 'Google and Meta campaigns with small tests first and tracking on every lead.' },
+      { name: 'Social media', text: 'Consistent, on-brand posting on the one or two platforms your buyers use.' },
+      { name: 'Email & automation', text: 'Instant lead replies, review requests and a newsletter that brings customers back.' },
+      { name: 'Reporting', text: 'One monthly report on what you spent, what came in and what we’re doing next.' },
+    ],
+    outcomes: ['More calls', 'Less guesswork', 'One team accountable'],
+    sections: [
+      {
+        h: 'What a small business marketing package includes',
+        html: `<p>Packages are a starting point, not a cage. Most small businesses fit one of three shapes:</p>
+<table><thead><tr><th>Package shape</th><th>Usually includes</th><th>Good fit when</th></tr></thead><tbody>
+<tr><td><strong>Foundation</strong></td><td>Brand refresh, website, Google Business Profile, tracking</td><td>You’re new, or your site is holding you back</td></tr>
+<tr><td><strong>Growth</strong></td><td>Local SEO and content, Google Ads, review system, email follow-up</td><td>The basics are solid and you want more leads</td></tr>
+<tr><td><strong>Full stack</strong></td><td>Everything above plus social, video and a fractional CMO</td><td>You want one team to run all of marketing</td></tr>
+</tbody></table>
+<p>We price each plan after a free call, based on what you need. Read <a href="/post/small-business-marketing-packages">what’s in a small business marketing package and what it costs</a>.</p>`,
+      },
+      {
+        h: 'How much should a small business spend on marketing?',
+        html: `<p>A common guideline is a single-digit to low-double-digit percentage of revenue, higher when you’re new or growing fast and lower when most work comes from referrals. The right number depends on your margins, your market and your goals.</p>
+<p>Get a personal range in a minute with the <a href="/spend-calculator">marketing budget calculator</a>, then read <a href="/post/how-much-should-a-small-business-spend-on-marketing">how much a small business should spend on marketing in 2027</a>.</p>`,
+      },
+      {
+        h: 'Marketing ideas you can start this week',
+        html: `<p>Not ready for a full program? Start with the free stuff: finish your Google Business Profile, ask your last ten customers for a review, add a click-to-call button to every page of your site and answer the five questions you hear most in a short article.</p>
+<p>We keep a running list of more than 50 ideas, filterable by budget, time and goal: <a href="/post/marketing-ideas-for-small-business">marketing ideas for small businesses</a>.</p>`,
+      },
+      {
+        h: 'Who we work with',
+        html: `<p>Home service pros, therapists and clinics, builders, showrooms, product brands, B2B and industrial companies, nonprofits and authors, mostly in the Houston area and across the U.S. See <a href="/industries">industries we serve</a> or the <a href="/portfolio">case studies</a>.</p>`,
+      },
+    ],
+    compare: {
+      title: 'One team vs. a pile of vendors',
+      cols: ['Because Marketing', 'Separate vendors', 'Doing it yourself'],
+      pick: 0,
+      rows: [
+        { label: 'Who owns results', cells: ['One team, one report', 'Everyone points at someone else', 'You'] },
+        { label: 'Consistency', cells: ['Brand, site, ads and email match', 'Often mismatched', 'Depends on your week'] },
+        { label: 'Your time', cells: ['A monthly check-in', 'Managing several vendors', 'Nights and weekends'] },
+        { label: 'Cost', cells: ['Scoped to your budget', 'Several minimums add up', 'Cheapest in dollars, not in time'] },
+      ],
+    },
+    faqs: [
+      { q: 'What marketing services do small businesses need most?', a: 'Most need a website that converts, a complete Google Business Profile with reviews, local SEO, and a way to follow up with every lead quickly. Ads, social media and email are added as the budget allows.' },
+      { q: 'Do you offer small business marketing packages?', a: 'Yes. Plans are built from the services you need, usually starting with a foundation of brand, website and Google presence and adding growth services over time. Every plan is quoted after a free 15-minute call.' },
+      { q: 'Do I have to sign a long contract?', a: 'No. Our Happiness Guarantee lets you end a service contract early by paying half of what’s left, and that payment is held for 12 months as a credit toward another 12-month service.' },
+      { q: 'Are you a small business marketing company near me?', a: 'Because Marketing is based in Houston, Texas, and serves Katy, Cypress, Sugar Land and the rest of the area in person. We work with small businesses across the United States remotely.' },
+    ],
+    tool: { href: '/spend-calculator', label: 'Find your budget' },
+    work: ['truly-guided-plumbing', 'lakeside', 'know-your-worth-counseling'],
+    posts: ['marketing-ideas-for-small-business', 'small-business-marketing-packages', 'how-much-should-a-small-business-spend-on-marketing'],
+  },
+];

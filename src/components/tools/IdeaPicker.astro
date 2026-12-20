@@ -1,0 +1,73 @@
+---
+// Filterable list of marketing ideas for /post/marketing-ideas-for-small-business.
+// Every idea is in the HTML (crawlable and readable without JS); the chips only hide and show.
+import { IDEAS } from '../../data/ideas';
+import { u } from '../../data/url';
+const groups = [
+  { id: 'budget', label: 'Budget', opts: [['free', 'Free'], ['low', 'Under $500'], ['invest', 'Worth investing']] },
+  { id: 'time', label: 'Time', opts: [['quick', 'An afternoon'], ['project', 'A few weeks'], ['ongoing', 'Ongoing habit']] },
+  { id: 'goal', label: 'Goal', opts: [['leads', 'More leads'], ['aware', 'Be better known'], ['trust', 'Reviews & trust'], ['repeat', 'Repeat customers']] },
+] as const;
+const label = (g: string, v: string) => groups.find((x) => x.id === g)!.opts.find((o) => o[0] === v)![1];
+---
+<section class="ip" id="idea-finder" data-ip aria-labelledby="ip-title">
+  <h2 id="ip-title">Find ideas that fit your business</h2>
+  <p>Filter all {IDEAS.length} ideas by budget, time and goal. Tap a chip again to clear it.</p>
+  <div class="ip__filters">
+    {groups.map((g) => (
+      <div class="ip__g"><span class="ip__l">{g.label}</span><div class="ip__chips">{g.opts.map(([v, l]) => <button type="button" class="ip__chip" data-g={g.id} data-v={v} aria-pressed="false">{l}</button>)}</div></div>
+    ))}
+  </div>
+  <p class="ip__count" aria-live="polite"><strong data-count>{IDEAS.length}</strong> ideas match</p>
+  <ol class="ip__list">
+    {IDEAS.map((it, i) => (
+      <li class="ip__item" data-budget={it.budget} data-time={it.time} data-goal={it.goal}>
+        <span class="ip__n">{i + 1}</span>
+        <div>
+          <h3>{it.href ? <a href={u(it.href)}>{it.t}</a> : it.t}</h3>
+          <p>{it.d}</p>
+          <p class="ip__tags"><span>{label('budget', it.budget)}</span><span>{label('time', it.time)}</span><span>{label('goal', it.goal)}</span></p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ip]').forEach((root) => {
+    const sel: Record<string, string | null> = { budget: null, time: null, goal: null };
+    const items = root.querySelectorAll<HTMLElement>('.ip__item');
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    root.querySelectorAll<HTMLButtonElement>('.ip__chip').forEach((b) => b.addEventListener('click', () => {
+      const g = b.dataset.g!, v = b.dataset.v!;
+      sel[g] = sel[g] === v ? null : v;
+      root.querySelectorAll<HTMLButtonElement>(`.ip__chip[data-g="${g}"]`).forEach((c) => c.setAttribute('aria-pressed', String(sel[g] === c.dataset.v)));
+      let n = 0;
+      items.forEach((it) => { const ok = Object.entries(sel).every(([k, val]) => !val || it.dataset[k] === val); it.hidden = !ok; if (ok) n++; });
+      count.textContent = String(n);
+    }));
+  });
+</script>
+<style>
+  .ip { margin: 2.4em 0 1em; }
+  .ip__filters { display: grid; gap: 12px; margin: 1.2em 0; padding: 20px; border: 1px solid var(--line-2); border-radius: var(--radius); background: radial-gradient(80% 120% at 100% 0%, rgba(255,90,20,.14), transparent 60%), var(--bg-2); }
+  .ip__g { display: grid; grid-template-columns: 70px 1fr; gap: 10px; align-items: start; }
+  .ip__l { font: 700 12px/34px var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--fire-3); }
+  .ip__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ip__chip { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); font: 600 14px/1.2 var(--body); transition: all .2s; }
+  .ip__chip:hover { border-color: var(--fire-2); color: var(--ink); }
+  .ip__chip[aria-pressed='true'] { background: var(--fire); color: #140700; border-color: transparent; }
+  .ip__count { font-size: 15px; color: var(--muted); }
+  .ip__count strong { color: var(--fire-3); font: 900 22px/1 var(--display); }
+  .prose .ip__list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .ip__item { display: grid; grid-template-columns: 40px 1fr; gap: 14px; padding: 18px 18px 14px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.02); margin: 0 !important; transition: border-color .2s; }
+  .ip__item:hover { border-color: var(--line-2); }
+  .ip__item[hidden] { display: none; }
+  .ip__n { font: 900 18px/1.3 var(--display); color: var(--fire-3); }
+  .prose .ip__item h3 { margin: 0 0 4px; font-size: 19px; }
+  .prose .ip__item h3 a { color: var(--ink); text-decoration: none; }
+  .prose .ip__item h3 a:hover { color: var(--fire-3); }
+  .ip__item p { margin: 0; font-size: 16px; line-height: 1.55; }
+  .ip__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px !important; }
+  .ip__tags span { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.05); color: var(--muted); }
+  @media (max-width: 560px) { .ip__g { grid-template-columns: 1fr; gap: 4px; } .ip__l { line-height: 1.2; } }
+</style>

@@ -1,0 +1,28 @@
+---
+// "The short answer" box. Written answer-first so Google's AI Overviews, ChatGPT and other assistants can quote it,
+// and marked speakable for voice assistants.
+interface Props { q: string; a: string; points?: string[] }
+const { q, a, points = [] } = Astro.props;
+---
+<section class="qa-wrap" aria-label="The short answer">
+  <div class="wrap">
+    <div class="qa card" data-reveal data-speakable>
+      <p class="qa__k">The short answer</p>
+      <h2 class="qa__q">{q}</h2>
+      <p class="qa__a" set:html={a} />
+      {points.length > 0 && <ul class="qa__pts">{points.map((p) => <li set:html={p} />)}</ul>}
+    </div>
+  </div>
+</section>
+<style>
+  .qa-wrap { padding-top: clamp(8px, 2vw, 24px); }
+  .qa { position: relative; overflow: hidden; display: grid; gap: 12px; padding: clamp(24px, 3.4vw, 44px); background: radial-gradient(70% 120% at 0% 0%, rgba(255, 90, 20, .18), transparent 60%), var(--bg-2); border-color: var(--line-2); }
+  .qa::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--fire); }
+  .qa__k { margin: 0; font: 700 12px/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--fire-3); }
+  .qa__q { margin: 0; font: 800 clamp(22px, 2.2vw, 30px)/1.15 var(--display); text-transform: none; }
+  .qa__a { margin: 0; font-size: clamp(17px, .5vw + 15px, 20px); line-height: 1.6; color: var(--ink); max-width: 78ch; }
+  .qa__a :global(a) { color: var(--fire-3); }
+  .qa__pts { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px 24px; }
+  .qa__pts li { position: relative; padding-left: 26px; color: var(--ink-2); font-size: 15.5px; line-height: 1.5; }
+  .qa__pts li::before { content: ''; position: absolute; left: 0; top: .45em; width: 12px; height: 12px; border-radius: 50%; background: var(--fire); box-shadow: 0 0 12px rgba(255, 106, 19, .6); }
+</style>

@@ -4,9 +4,14 @@ import PageHero from '../components/PageHero.astro';
 import CTA from '../components/CTA.astro';
 import { u } from '../data/url';
 import happyImg from '../assets/gallery/celebrate.jpg';
+import QuickAnswer from '../components/rich/QuickAnswer.astro';
 ---
 <Base title="Happiness Guarantee | Yes, We Do That" description="Paid a 50% deposit on your website? Walk away after the concept and owe nothing more. End a service contract early by paying half the remaining term, held 12 months as credit toward a new service." path="/happiness-guarantee" crumbs={[{ name: 'Happiness Guarantee', href: '/happiness-guarantee' }]}>
   <PageHero kicker="Happiness Guarantee" title="Yes. We<br/><em>do that.</em>" lead="Needs change. Here’s exactly how we make it right, in plain English. No hostage contracts, no hard feelings." crumbs={[{ name: 'Happiness Guarantee', href: '/happiness-guarantee' }]} image={happyImg} imageAlt="Four happy people jumping for joy" />
+  <QuickAnswer
+    q="What is a happiness guarantee?"
+    a={`A happiness guarantee is a promise that you won’t be stuck paying for something you don’t love. Ours is specific: on websites and projects paid with a 50% deposit, you can walk away after the concept stage and owe nothing more. On service contracts, you can end early by paying half of what’s left, and that payment is held for 12 months as credit toward another 12-month service. <a href="/post/what-is-a-happiness-guarantee">More on how guarantees work</a>.`}
+  />
 
   <section class="section--tight">
     <div class="wrap">

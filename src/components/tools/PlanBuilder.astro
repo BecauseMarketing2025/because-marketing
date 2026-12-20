@@ -1,0 +1,81 @@
+---
+// Small business marketing plan builder: stage + goal + budget -> an ordered five-step plan with links.
+import { u } from '../../data/url';
+const S = {
+  brand: { t: 'Lock in your brand basics', d: 'A clear logo, colors and a one-line promise so every ad and post looks like the same company.', href: '/brand' },
+  site: { t: 'Build a website that converts', d: 'Fast, mobile-first, one clear call to action per page, with call and form tracking from day one.', href: '/websites' },
+  gbp: { t: 'Own your Google Business Profile', d: 'Complete every field, add real photos and ask every happy customer for a review.', href: '/post/google-business-profile-checklist' },
+  seo: { t: 'Start local SEO and content', d: 'One page per service and city, plus articles that answer the questions buyers type into Google and ChatGPT.', href: '/services/content-marketing' },
+  ads: { t: 'Run tightly targeted ads', d: 'Google Ads for people already searching; small test budgets first, then scale the winner.', href: '/services/paid-advertising' },
+  email: { t: 'Automate follow-up and email', d: 'Instant replies to new leads, a welcome series and a monthly email to past customers.', href: '/services/email-marketing' },
+  social: { t: 'Show up on one social channel', d: 'Pick the platform your buyers use and post consistently, rather than everywhere at once.', href: '/services/social-media-marketing' },
+  video: { t: 'Add video', d: 'Short clips that show your work and your people. Video builds trust faster than any paragraph.', href: '/services/video-production' },
+  sales: { t: 'Tighten your sales process', d: 'Speed to lead, a simple script and a follow-up schedule so more leads turn into customers.', href: '/services/sales-training' },
+  shop: { t: 'Tune your online store', d: 'Product pages, reviews, abandoned-cart emails and Shopping ads that pay for themselves.', href: '/industries/ecommerce-shopify' },
+  track: { t: 'Measure what makes money', d: 'Tie calls, forms and sales back to the channel that produced them, then move budget to the winners.', href: '/marketing-roi-calculator' },
+  consult: { t: 'Get an outside strategy check', d: 'A marketing audit and 90-day plan before you spend more.', href: '/services/marketing-consulting' },
+};
+const PLANS: Record<string, (keyof typeof S)[]> = {
+  'new-calls': ['brand', 'site', 'gbp', 'ads', 'track'],
+  'new-sales': ['brand', 'site', 'shop', 'ads', 'email'],
+  'new-aware': ['brand', 'site', 'gbp', 'social', 'video'],
+  'new-close': ['site', 'sales', 'email', 'gbp', 'track'],
+  'grow-calls': ['gbp', 'seo', 'ads', 'email', 'track'],
+  'grow-sales': ['shop', 'email', 'ads', 'seo', 'track'],
+  'grow-aware': ['seo', 'social', 'video', 'email', 'track'],
+  'grow-close': ['sales', 'email', 'track', 'seo', 'video'],
+  'est-calls': ['track', 'seo', 'ads', 'email', 'consult'],
+  'est-sales': ['track', 'shop', 'email', 'ads', 'video'],
+  'est-aware': ['brand', 'video', 'seo', 'social', 'track'],
+  'est-close': ['sales', 'track', 'email', 'consult', 'video'],
+};
+const data = Object.fromEntries(Object.entries(S).map(([k, s]) => [k, { ...s, href: u(s.href) }]));
+---
+<section class="section--tight" id="plan-builder" aria-labelledby="pb-title">
+  <div class="wrap">
+    <div class="tool-head"><p class="kicker">Interactive plan builder</p><h2 class="h2" id="pb-title">Build your marketing plan in 10 seconds.</h2><p class="muted">Tell us where you are and what you want. You’ll get the five moves to make, in the order that pays off fastest.</p></div>
+    <div class="calc" data-pb data-s={JSON.stringify(data)} data-plans={JSON.stringify(PLANS)}>
+      <form class="calc__form card" onsubmit="return false">
+        <fieldset><legend>How long have you been in business?</legend><div class="seg"><input type="radio" name="pb-st" id="pb-new" value="new" /><label for="pb-new">Under 2 years</label><input type="radio" name="pb-st" id="pb-grow" value="grow" checked /><label for="pb-grow">2 to 5 years</label><input type="radio" name="pb-st" id="pb-est" value="est" /><label for="pb-est">5+ years</label></div></fieldset>
+        <fieldset><legend>What do you want most this year?</legend><div class="seg"><input type="radio" name="pb-g" id="pb-calls" value="calls" checked /><label for="pb-calls">More calls and leads</label><input type="radio" name="pb-g" id="pb-sales" value="sales" /><label for="pb-sales">More online sales</label><input type="radio" name="pb-g" id="pb-aware" value="aware" /><label for="pb-aware">Be better known</label><input type="radio" name="pb-g" id="pb-close" value="close" /><label for="pb-close">Close more of my leads</label></div></fieldset>
+        <fieldset><legend>Budget style</legend><div class="seg"><input type="radio" name="pb-b" id="pb-lean" value="lean" /><label for="pb-lean">Lean</label><input type="radio" name="pb-b" id="pb-steady" value="steady" checked /><label for="pb-steady">Steady</label><input type="radio" name="pb-b" id="pb-go" value="go" /><label for="pb-go">Go for it</label></div></fieldset>
+        <p class="calc__hint">Not sure about budget? The <a href={u('/spend-calculator')}>marketing budget calculator</a> gives you a range in a minute.</p>
+      </form>
+      <div class="calc__res" aria-live="polite">
+        <p class="kicker">Your five moves</p>
+        <ol class="pb-list" data-o="list"></ol>
+        <p class="calc__note" data-o="note"></p>
+        <a class="btn btn--fire" href={u('/project-submit-form')}>Get this plan built</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-pb]');
+  if (root) {
+    const S = JSON.parse(root.dataset.s!) as Record<string, { t: string; d: string; href: string }>;
+    const P = JSON.parse(root.dataset.plans!) as Record<string, string[]>;
+    const v = (k: string) => root.querySelector<HTMLInputElement>(`input[name="pb-${k}"]:checked`)!.value;
+    const o = (k: string) => root.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+    const notes: Record<string, string> = {
+      lean: 'Lean: do the first three yourself or with light help, and add the rest as revenue grows.',
+      steady: 'Steady: work through all five over about six months, one new channel at a time.',
+      go: 'Go for it: run steps two to five in parallel, with tracking in place before the money goes out.',
+    };
+    const calc = () => {
+      const keys = P[`${v('st')}-${v('g')}`];
+      o('list').innerHTML = keys.map((k, n) => `<li style="--d:${n}"><span>${String(n + 1).padStart(2, '0')}</span><div><a href="${S[k].href}">${S[k].t}</a><p>${S[k].d}</p></div></li>`).join('');
+      o('note').textContent = notes[v('b')];
+    };
+    root.addEventListener('change', calc); calc();
+  }
+</script>
+<style>
+  .pb-list { list-style: none; margin: 4px 0 18px; padding: 0; display: grid; gap: 10px; }
+  .pb-list :global(li) { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.025); animation: pbIn .5s var(--ease-out) both; animation-delay: calc(var(--d) * 70ms); }
+  .pb-list :global(span) { font: 900 15px/1.4 var(--display); color: var(--fire-3); }
+  .pb-list :global(a) { font: 800 17px/1.25 var(--display); color: var(--ink); text-decoration: none; }
+  .pb-list :global(a:hover) { color: var(--fire-3); }
+  .pb-list :global(p) { margin: 4px 0 0; font-size: 14px; color: var(--muted); line-height: 1.45; }
+  @keyframes pbIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+</style>

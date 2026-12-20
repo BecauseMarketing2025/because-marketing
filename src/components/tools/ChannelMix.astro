@@ -1,0 +1,63 @@
+---
+// Channel mix per industry: animated bars, tap a bar to see why. With several industries it becomes a switcher.
+// Every industry's panel is rendered in the HTML (crawlable); JS only switches which one shows.
+import type { Industry } from '../../data/industries';
+import { u } from '../../data/url';
+interface Props { items: Industry[]; title?: string; lead?: string; link?: boolean }
+const { items, title = 'Where the budget usually goes', lead = 'A typical channel mix for this industry. Tap any channel to see why it earns its place.', link = false } = Astro.props;
+---
+<section class="section--tight" aria-labelledby="mix-title">
+  <div class="wrap">
+    <div class="tool-head"><p class="kicker">Interactive channel mix</p><h2 class="h2" id="mix-title">{title}</h2><p class="muted">{lead}</p></div>
+    <div class="mix card" data-mix>
+      {items.length > 1 && (
+        <div class="seg mix__tabs" role="tablist" aria-label="Choose an industry">
+          {items.map((it, i) => <><input type="radio" name="mix-ind" id={`mix-${it.slug}`} value={it.slug} checked={i === 0} /><label for={`mix-${it.slug}`}>{it.name}</label></>)}
+        </div>
+      )}
+      {items.map((it, i) => (
+        <div class="mix__panel" data-panel={it.slug} hidden={i !== 0}>
+          <ul class="mix__bars">
+            {it.channels.map((c, k) => (
+              <li>
+                <details open={k === 0}>
+                  <summary>
+                    <span class="mix__name">{c.name}</span>
+                    <span class="mix__track"><i style={`--w:${c.weight}%;--k:${k}`}></i></span>
+                  </summary>
+                  <p>{c.why}</p>
+                </details>
+              </li>
+            ))}
+          </ul>
+          {link && <a class="link-arrow" href={u(`/industries/${it.slug}`)}>The full {it.name.toLowerCase()} playbook →</a>}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-mix]').forEach((root) => {
+    const show = (slug: string) => root.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => {
+      const on = p.dataset.panel === slug;
+      p.hidden = !on;
+      if (on) p.querySelectorAll<HTMLElement>('.mix__track i').forEach((b) => { b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; });
+    });
+    root.querySelectorAll<HTMLInputElement>('input[name="mix-ind"]').forEach((r) => r.addEventListener('change', () => show(r.value)));
+  });
+</script>
+<style>
+  .mix { display: grid; gap: 24px; }
+  .mix__tabs { gap: 6px; }
+  .mix__bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .mix details { border-bottom: 1px solid var(--line); }
+  .mix summary { list-style: none; display: grid; grid-template-columns: minmax(0, 240px) 1fr; gap: 18px; align-items: center; padding: 14px 0; cursor: pointer; }
+  .mix summary::-webkit-details-marker { display: none; }
+  .mix__name { font-weight: 700; color: var(--ink); }
+  .mix__track { position: relative; height: 14px; border-radius: 8px; background: rgba(255,255,255,.07); overflow: hidden; }
+  .mix__track i { position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: inherit; background: var(--fire); box-shadow: 0 0 16px rgba(255,106,19,.5); animation: mixGrow 1.1s var(--ease-out) both; animation-delay: calc(var(--k) * 90ms); }
+  .mix details[open] .mix__track i { filter: brightness(1.15); }
+  .mix details p { margin: 0 0 16px; color: var(--ink-2); max-width: 70ch; }
+  @keyframes mixGrow { from { width: 0; } to { width: var(--w); } }
+  @media (max-width: 640px) { .mix summary { grid-template-columns: 1fr; gap: 8px; } }
+</style>

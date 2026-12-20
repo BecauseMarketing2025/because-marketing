@@ -7,7 +7,30 @@ const faqs = [
   { q: 'What is a good LTV to CAC ratio?', a: 'Lifetime value (in gross profit) divided by the cost to acquire a customer. 3:1 or better is healthy. Under 1:1 means each customer costs more than they’re worth.' },
   { q: 'What’s a good cost per lead?', a: 'It varies widely by industry. Local services often see $20–$150 per lead, while B2B and high-ticket services can run several hundred dollars. What matters is cost per customer compared to what a customer is worth.' },
 ];
+const answer = {
+  q: 'How do you calculate marketing ROI?',
+  a: 'Marketing ROI = (gross profit from marketing − marketing cost) ÷ marketing cost. Use gross profit (revenue × margin), not revenue, and include repeat purchases and referrals. Example: $2,000 in ads that brings $10,000 in sales at a 40% margin returns $4,000 in gross profit, so ROI = ($4,000 − $2,000) ÷ $2,000 = 100%.',
+  points: ['Use gross profit, not revenue', 'Count repeat buyers and referrals', 'ROAS = revenue ÷ ad spend', 'Break-even ROAS = 1 ÷ margin'],
+};
+const sections = [
+  { h: 'The marketing ROI formula', html: `<p><strong>Marketing ROI = (gross profit from marketing − marketing cost) ÷ marketing cost</strong></p>
+<p>Multiply by 100 for a percentage. A result of 1.0 (100%) means every dollar spent came back with a dollar of profit on top. Below zero, the marketing cost more than it earned.</p>
+<table><thead><tr><th>Term</th><th>What it means</th><th>Formula</th></tr></thead><tbody>
+<tr><td>ROI</td><td>Profit returned per dollar of marketing</td><td>(Gross profit − cost) ÷ cost</td></tr>
+<tr><td>ROAS</td><td>Revenue returned per dollar of ad spend</td><td>Revenue ÷ ad spend</td></tr>
+<tr><td>Break-even ROAS</td><td>The ROAS where you stop losing money</td><td>1 ÷ gross margin</td></tr>
+<tr><td>CAC</td><td>Cost to win one customer</td><td>Marketing cost ÷ new customers</td></tr>
+<tr><td>LTV</td><td>Gross profit from a customer over time</td><td>Profit per sale × purchases + referral value</td></tr>
+</tbody></table>` },
+  { h: 'How to use this calculator', html: `<ol>
+<li>Enter what you spend on marketing in a month, including management and tools, not just ads.</li>
+<li>Add your leads, close rate and average sale.</li>
+<li>Set your gross margin. If you don’t know it, start with 40% to 50% for services.</li>
+<li>Add repeat purchases and referrals to see the full lifetime return.</li>
+</ol>
+<p>For the full walkthrough, read <a href="/post/how-to-calculate-marketing-roi">how to calculate marketing ROI</a>. To see what an ad budget buys before you spend it, use the <a href="/services/paid-advertising#ad-calculator">ad budget calculator</a>.</p>` },
+];
 ---
-<CalcPage title="What’s your marketing <em>really</em> worth?" seoTitle="Marketing ROI Calculator" path="/marketing-roi-calculator" kicker="ROI calculator" lead="Most people judge marketing on the first sale. Add margin, repeat customers and referrals, and the real return comes into view." description="Free marketing ROI calculator: see true return on marketing spend using margin, average ticket, repeat customer rate and referrals. Get break-even, ROAS, customer lifetime value and LTV:CAC." faqs={faqs}>
+<CalcPage answer={answer} sections={sections} title="What’s your marketing <em>really</em> worth?" seoTitle="Marketing ROI Calculator" path="/marketing-roi-calculator" kicker="ROI calculator" lead="Most people judge marketing on the first sale. Add margin, repeat customers and referrals, and the real return comes into view." description="Free marketing ROI calculator: see true return on marketing spend using margin, average ticket, repeat customer rate and referrals. Get break-even, ROAS, customer lifetime value and LTV:CAC." faqs={faqs}>
   <RoiCalc />
 </CalcPage>
