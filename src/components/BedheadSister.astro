@@ -185,8 +185,11 @@ const offers = ['Product & brand', '3D & CGI', 'Websites & digital', 'Retail sal
   @media (max-width: 600px) {
     .bh__award { max-width: none; }
     .bh__award video { aspect-ratio: 4 / 5; object-position: 50% 75%; }
-    .bh__work { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); }
+    /* Sideways only: overflow-y hidden stops the strip itself scrolling up and down and cropping the cards. */
+    .bh__work { display: flex; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; scroll-snap-type: x mandatory; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); }
     .bh__work li { flex: 0 0 78%; scroll-snap-align: start; }
+    /* The scroll-in slide-up would push cards that start off to the side below the strip, so they just show. */
+    :global(.js) .bh__work li[data-reveal] { opacity: 1; transform: none; }
     .bh__track li { height: 52px; }
     .bh__track img { transform: scale(.82); }
   }
