@@ -15,4 +15,7 @@ export const TOOLS: Record<string, { name: string; blurb: string; cta: string }>
   '/marketing-channel-finder': { name: 'Marketing Channel Finder', blurb: 'Answer nine quick questions and get a ranked list of the channels that fit your business best.', cta: 'Find your channels' },
   '/site-design-estimator': { name: 'Website ROI Calculator', blurb: 'See how many leads and how much revenue a better website could add, from your traffic, conversion rate and average sale.', cta: 'See what your site could earn' },
   '/social-media-management-estimator': { name: 'Social Media Time Calculator', blurb: 'Add up the hours DIY social really takes each month and what that time is worth.', cta: 'Count your hours' },
+  '/seo-traffic-value-calculator': { name: 'SEO Traffic Value Calculator', blurb: 'See the visitors, leads and revenue a better Google ranking brings, adjusted for AI Overviews, and what that traffic would cost in ads.', cta: 'Value your rankings' },
+  '/aeo-readiness-score': { name: 'AEO Readiness Score', blurb: 'Answer 12 quick questions to see how likely ChatGPT, Google AI Overviews and Perplexity are to cite you, plus your top fixes.', cta: 'Get your score' },
+  '/local-map-pack-calculator': { name: 'Local Map Pack Calculator', blurb: 'See the calls and revenue a top 3 spot on Google Maps brings, and how many reviews it takes to get there.', cta: 'Size up the map pack' },
 };

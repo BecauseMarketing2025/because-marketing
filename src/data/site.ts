@@ -57,7 +57,9 @@ export const SERVICES: Service[] = [
   { slug: 'app-development', href: '/services/app-development', name: 'App Development', short: 'Apps', icon: 'code', group: 'Build',
     blurb: 'Custom web apps, member portals and dashboards, designed and built in-house.', more: { href: '/portfolio/bednet', label: 'See the BedNet case study' } },
   { slug: 'lead-generation', href: '/services/lead-generation', name: 'Lead Generation & SEO', short: 'Lead Gen', icon: 'magnet', group: 'Grow',
-    blurb: 'Get found, get clicked, get calls. Measurable, scalable online lead systems.', more: { href: '/marketing-roi-calculator', label: 'Find your break-even' } },
+    blurb: 'Get found, get clicked, get calls. Measurable, scalable online lead systems.', more: { href: '/seo-traffic-value-calculator', label: 'What ranking higher is worth' } },
+  { slug: 'seo', href: '/services/seo', name: 'SEO Services', short: 'SEO', icon: 'search', group: 'Grow',
+    blurb: 'Page one, the map pack and AI answers. Local and national SEO that brings calls.', more: { href: '/portfolio/know-your-worth-counseling', label: 'See an SEO case study' } },
   { slug: 'social-media-marketing', href: '/services/social-media-marketing', name: 'Social Media Marketing', short: 'Social', icon: 'chat', group: 'Grow',
     blurb: 'Consistent, on-brand content and community that actually pays off.', more: { href: '/social-media-management-estimator', label: 'What DIY social really costs' } },
   { slug: 'content-marketing', href: '/services/content-marketing', name: 'Content Marketing', short: 'Content', icon: 'book', group: 'Grow',
@@ -66,7 +68,7 @@ export const SERVICES: Service[] = [
     blurb: 'Google Ads, Local Services Ads and Meta campaigns tracked to the sale.', more: { href: '/services/paid-advertising#ad-calculator', label: 'What your ad budget buys' } },
   { slug: 'email-marketing', href: '/services/email-marketing', name: 'Email Marketing', short: 'Email', icon: 'mail', group: 'Grow',
     blurb: 'Newsletters and automated follow-up that turn your list into repeat sales.', more: { href: '/services/email-marketing#email-calculator', label: 'What your list is worth' } },
-  { slug: 'marketing-automation', href: '/services/marketing-automation', name: 'Marketing Automation', short: 'Automation', icon: 'bolt', group: 'Grow',
+  { slug: 'marketing-automation', href: '/services/marketing-automation', name: 'Marketing Automation', short: 'Automation', icon: 'bolt', group: 'Build',
     blurb: 'Follow-up that never forgets. Email drips, CRM flows and reporting on autopilot.', more: { href: '/marketing-channel-finder', label: 'Find your best channels' } },
   { slug: 'pitch-decks-sales-materials', href: '/services/pitch-decks-sales-materials', name: 'Pitch Decks & Sales Materials', short: 'Pitch Decks', icon: 'rocket', group: 'Sell',
     blurb: 'Investor decks, brochures and collateral behind $20MM+ raised and $10MM in closed contracts.', more: { href: '/strategy-guide', label: 'Get the free strategy guide' } },
@@ -84,6 +86,9 @@ export const TOOLS = [
   { href: '/marketing-channel-finder', name: 'Marketing Channel Finder', blurb: 'SEO, ads, social, mail or billboards? Find your best bet.', icon: 'magnet' },
   { href: '/site-design-estimator', name: 'Website ROI Calculator', blurb: 'See what your website is leaving on the table.', icon: 'browser' },
   { href: '/social-media-management-estimator', name: 'Social Media Time Calculator', short: 'Social Media Calculator', blurb: 'What DIY social really costs you.', icon: 'chat' },
+  { href: '/seo-traffic-value-calculator', name: 'SEO Traffic Value Calculator', short: 'SEO Calculator', blurb: 'What ranking higher on Google is worth.', icon: 'search' },
+  { href: '/aeo-readiness-score', name: 'AEO Readiness Score', blurb: 'Will ChatGPT and Google’s AI recommend you?', icon: 'ai' },
+  { href: '/local-map-pack-calculator', name: 'Local Map Pack Calculator', short: 'Map Pack Calculator', blurb: 'What a top 3 spot on Google Maps brings in.', icon: 'pin' },
 ];
 
 export const RESOURCES = [

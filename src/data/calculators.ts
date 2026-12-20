@@ -99,3 +99,77 @@ export const FINDER: Q[] = [
   ] },
 ];
 export const FINDER_BUDGETS = [700, 2000, 6000, 15000]; // midpoint of each budget answer, for dollar amounts
+
+// ---------- SEO traffic value ----------
+// Share of searchers who click each organic position (1–10), a conservative blend of 2025–26 CTR studies
+// (Advanced Web Ranking, First Page Sage, Visionary Marketing). Page 2 and beyond get a small tail.
+export const SEO = {
+  ctr: [27.6, 15.8, 11.0, 8.4, 6.3, 4.9, 3.9, 3.3, 2.7, 2.4],
+  page2: 0.9, // average CTR for positions 11–20
+  deep: 0.2, // positions 21–30
+  notRanking: 31, // slider value that means "not in the top 30"
+  // When Google shows an AI Overview, organic clicks drop (Ahrefs 2026: about 58% at #1; Seer saw a partial recovery).
+  aioCut: 0.45,
+};
+export const seoCtr = (pos: number) =>
+  pos >= SEO.notRanking ? 0 : pos <= 10 ? SEO.ctr[pos - 1] : pos <= 20 ? SEO.page2 : SEO.deep;
+
+// ---------- Local map pack ----------
+// Share of local searchers who click each Google Maps / local pack position. Top 3 from seoClarity and
+// BrightLocal data (about 44% of local-search clicks go to the 3-pack); 4+ are behind "More places".
+export const MAP = {
+  share: [17.6, 15.4, 15.1, 2.2, 1.6, 1.3, 1.1, 0.9, 0.8, 0.7],
+  tail: 0.3, // positions 11–20
+  clicked: 0.6, // share of local searches that end in a click on anything (the rest call from the listing, refine or leave)
+};
+export const mapShare = (pos: number) => (pos <= 10 ? MAP.share[pos - 1] : MAP.tail) * MAP.clicked;
+
+// ---------- AEO readiness ----------
+// How likely AI answer engines (ChatGPT, Google AI Overviews, Perplexity, Copilot) are to find, trust and cite you.
+// Each question's options score 2 (strong), 1 (partial) or 0 (missing); `w` is how much the question matters.
+export const AEO_GROUPS = ['Answers', 'Structure', 'Trust', 'Presence'] as const;
+type AeoQ = { id: string; group: (typeof AEO_GROUPS)[number]; q: string; w: number; options: string[]; fix: string };
+export const AEO: AeoQ[] = [
+  { id: 'direct', group: 'Answers', w: 3, q: 'Do your pages answer customer questions directly, in the first sentence or two?',
+    options: ['Yes, most pages', 'Some pages', 'Rarely'],
+    fix: 'Lead each page and section with a plain one or two sentence answer, then the detail. AI tools quote the answer, not the intro.' },
+  { id: 'faq', group: 'Answers', w: 2, q: 'Do you have FAQs built from real customer questions?',
+    options: ['On every key page', 'One FAQ page', 'No FAQs'],
+    fix: 'Add 4 to 6 real customer questions to each service page, worded the way people ask them out loud.' },
+  { id: 'depth', group: 'Answers', w: 2, q: 'Do you publish specifics: price ranges, comparisons, how-tos or your own data?',
+    options: ['Regularly', 'Now and then', 'Not really'],
+    fix: 'Publish the specifics people ask AI about: typical price ranges, “X vs Y” comparisons, timelines and step-by-step guides.' },
+  { id: 'schema', group: 'Structure', w: 3, q: 'Does your site use schema markup (Organization or LocalBusiness, FAQ, Service, Review)?',
+    options: ['Several types', 'Basic only', 'None or not sure'],
+    fix: 'Add structured data: LocalBusiness or Organization, Service, FAQPage and Review schema so machines can read who you are and what you do.' },
+  { id: 'crawl', group: 'Structure', w: 2, q: 'Is your site fast, crawlable and open to AI crawlers (not blocked in robots.txt)?',
+    options: ['Yes, checked', 'Not sure', 'Slow or blocking'],
+    fix: 'Check robots.txt allows GPTBot, OAI-SearchBot, PerplexityBot and Google-Extended, and make key pages fast and readable without scripts.' },
+  { id: 'fresh', group: 'Structure', w: 1, q: 'Has your main content been updated in the last 12 months?',
+    options: ['Yes', 'Some of it', 'No'],
+    fix: 'Refresh your top pages at least yearly and show an “updated” date. Answer engines favor current information.' },
+  { id: 'reviews', group: 'Trust', w: 3, q: 'How many reviews do you have, and are they recent?',
+    options: ['50+ with recent ones', '10 to 50', 'Under 10'],
+    fix: 'Ask every happy customer for a Google review and reply to each one. Review volume and recency are top trust signals for AI and maps.' },
+  { id: 'expert', group: 'Trust', w: 2, q: 'Do you show who’s behind the business: named experts, credentials, an About page?',
+    options: ['Yes, clearly', 'Partly', 'No'],
+    fix: 'Put real names, credentials, years of experience and photos on your About and service pages, and add author bios to articles.' },
+  { id: 'mentions', group: 'Trust', w: 3, q: 'Are you mentioned on other sites: directories, press, Reddit, YouTube, industry lists?',
+    options: ['Often', 'A few places', 'Rarely'],
+    fix: 'Earn mentions where AI tools read: industry directories, local press, “best of” lists, Reddit threads and YouTube. Citations follow mentions.' },
+  { id: 'gbp', group: 'Presence', w: 2, q: 'Is your Google Business Profile complete and active?',
+    options: ['Complete, posting monthly', 'Claimed but thin', 'Not claimed'],
+    fix: 'Complete every field of your Google Business Profile: categories, services, hours, photos, Q&A, and post at least monthly.' },
+  { id: 'bing', group: 'Presence', w: 2, q: 'Are you set up in Bing Webmaster Tools and Bing Places?',
+    options: ['Yes, both', 'One of them', 'No or not sure'],
+    fix: 'Set up Bing Webmaster Tools and Bing Places. ChatGPT search and Copilot lean on Bing’s index.' },
+  { id: 'nap', group: 'Presence', w: 1, q: 'Is your business name, address, phone and description the same everywhere online?',
+    options: ['Yes, everywhere', 'Mostly', 'It varies'],
+    fix: 'Make your name, address, phone and one-line description match on your site, Google, Bing, Yelp, Apple Maps and social profiles.' },
+];
+export const AEO_LEVELS = [
+  { min: 85, label: 'Answer-engine ready', note: 'You’re set up to be quoted. Keep content fresh and keep the reviews and mentions coming.' },
+  { min: 65, label: 'Likely to be cited', note: 'AI tools can find and trust you. Closing a few gaps could make you the default answer.' },
+  { min: 40, label: 'Mentioned sometimes', note: 'You show up now and then, but competitors with clearer answers and more proof get quoted first.' },
+  { min: 0, label: 'Mostly invisible', note: 'AI answers probably skip you today. The good news: the first fixes are the cheapest and fastest.' },
+];

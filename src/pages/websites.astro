@@ -44,16 +44,18 @@ const tiers = [
   { name: 'Premium', pages: 'Home page + 10 pages', edits: 'Priority edits', term: '12 months management', best: 'Built to dominate' },
 ];
 const faqs = [
+  { q: 'Do you build websites for Houston small businesses?', a: 'Yes. Because Marketing is a Houston, TX web design company, and most of our 200+ sites are for small and mid-sized businesses: home services, construction, industrial, professional services, restaurants and retail. We also build for businesses across the United States.' },
+  { q: 'How much does a website cost in Houston?', a: 'It depends on the number of pages, features like booking or e-commerce, and how much copy and photography you need. Our packages run from a launch-fast Basic site to a 10-page Premium build, and you get a clear quote and timeline before any work starts. Our guide to Houston website costs breaks down the ranges.' },
   { q: 'Why build on Wix?', a: 'Modern Wix and Wix Studio sites are fast, secure and easy for your team to update, with hosting, security and backups included. As a Wix Legend Partner we know the platform inside out, and we build on WordPress or Shopify when they fit better.' },
   { q: 'Will my new website rank on Google?', a: 'Every site ships with an on-page SEO checklist, structured data, fast load times and a Google Search Console connection, so you start with a head start instead of a handicap.' },
   { q: 'What if I don’t like the design?', a: 'Our Happiness Guarantee: pay 50% to start and 50% on delivery, and if you don’t love the design concept, you can walk away and owe nothing more. The walk-away applies to the 50% deposit option, not to 12-month installment plans.' },
   { q: 'Can I pay for my website over time?', a: 'Yes. You can pay over 12 months at 0% interest, so more of your cash stays in your pocket for advertising and campaigns that bring in customers. Installment payments are an obligation owed in full, so the walk-away option doesn’t apply to them.' },
 ];
-const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Website design', serviceType: 'Website design and development', url: canonical('/websites'), provider: { '@id': `${SITE.canonical}/#org` }, areaServed: SITE.areaServed.map((name) => ({ '@type': 'Place', name })) },
+const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houston web design', alternateName: 'Website design and development', serviceType: 'Web design', description: 'Custom small business websites and online stores on Wix, Wix Studio, WordPress and Shopify, built to rank on Google and convert visitors into calls.', url: canonical('/websites'), provider: { '@id': `${SITE.canonical}/#org` }, areaServed: SITE.areaServed.map((name) => ({ '@type': 'Place', name })) },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
 ---
 <Base title="Website Design Houston | Wix, WordPress & Shopify Websites" description="Your website is your marketing hub. Because Marketing designs and builds professional websites and e-commerce stores that rank, build prospect confidence and set up the sale. Wix Legend Partner, 200+ sites." path="/websites" crumbs={[{ name: 'Websites', href: '/websites' }]} jsonLd={ld}>
-  <PageHero kicker="Website design" title="Blazin’ &amp; amazin’<br/><em>websites.</em>" lead="Your website is the marketing hub of your business: it shapes your sales proposition and builds prospect confidence before you ever pick up the phone. We imagine, design and build sites that get results." crumbs={[{ name: 'Websites', href: '/websites' }]}>
+  <PageHero kicker="Houston web design" title="Blazin’ &amp; amazin’<br/><em>websites.</em>" lead="Your website is the marketing hub of your business: it shapes your sales proposition and builds prospect confidence before you ever pick up the phone. We imagine, design and build sites that get results." crumbs={[{ name: 'Websites', href: '/websites' }]}>
     <div class="btn-row" data-reveal style="--d:3"><a class="btn btn--fire" href={u('/site-design-estimator')}>What’s my site worth? <Icon name="arrow" /></a><a class="btn btn--ghost" href={u('/site-features')}>What’s in every site</a></div>
   </PageHero>
 
@@ -63,6 +65,28 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Websi
       <div class="card"><p class="big">30–40%</p><p class="muted">less than comparable agency builds, on average</p></div>
       <div class="card"><p class="big">Legend</p><p class="muted">Wix Legend Partner, Wix’s highest tier</p></div>
       <div class="card"><p class="big">3</p><p class="muted">platforms: Wix, WordPress, Shopify</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap local">
+      <div>
+        <p class="kicker">Web design in Houston, TX</p>
+        <h2 class="h2">A Houston web design company that builds sites to <span class="fire-text">bring in business.</span></h2>
+      </div>
+      <div class="local__copy">
+        <p>Houston is a crowded market. When someone searches for a plumber in Katy, an industrial supplier near the Ship Channel or a counselor in Sugar Land, they compare a handful of websites in a few seconds and call the one that looks the most trustworthy and makes the next step obvious.</p>
+        <p>That is what we build. Every Because Marketing site starts with your offer and your buyer, then gets a custom design, clear calls to action, fast load times on phones and the on-page SEO, schema and Google Business Profile connection that help you show up in local search and the Google Maps 3-pack.</p>
+        <p>We have built sites for Houston-area companies like <a href={u('/portfolio/rohmtek')}>RohmTek</a>, <a href={u('/portfolio/truly-guided-plumbing')}>Truly Guided Plumbing</a>, <a href={u('/portfolio/xtreme-living')}>Xtreme Luxury Living</a> and <a href={u('/portfolio/lakeside')}>Lakeside Floors To Go</a>, and we serve businesses across Houston, Katy, Sugar Land, Cypress, Fort Bend County and the rest of the US. Want to know what it costs? Read <a href={u('/post/how-much-does-a-website-cost-in-houston')}>how much a website costs in Houston</a>, or see <a href={u('/services/seo')}>our SEO services</a> for after launch.</p>
+        <ul class="local__list">
+          <li><Icon name="check" />Small business websites</li>
+          <li><Icon name="check" />E-commerce & Shopify stores</li>
+          <li><Icon name="check" />WordPress & Wix Studio builds</li>
+          <li><Icon name="check" />Website redesigns that keep your rankings</li>
+          <li><Icon name="check" />Landing pages for ads</li>
+          <li><Icon name="check" />Local SEO built in</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -129,6 +153,14 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Websi
 <style>
   .badges .big { font: 900 clamp(34px, 3.6vw, 52px)/1 var(--display); font-stretch: 112%; margin: 0 0 8px; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .badges p { margin: 0; }
+  .local { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: start; }
+  .local .h2 { margin: 0; }
+  .local__copy p { color: var(--ink-2); line-height: 1.7; margin: 0 0 16px; }
+  .local__copy a { color: var(--fire-3); }
+  .local__list { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+  .local__list li { display: flex; gap: 10px; font-weight: 600; }
+  .local__list li :global(svg) { width: 18px; flex: none; color: var(--fire-3); margin-top: 3px; }
+  @media (max-width: 860px) { .local { grid-template-columns: 1fr; gap: 20px; } .local__list { grid-template-columns: 1fr; } }
   .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
   .tier { display: grid; gap: 18px; align-content: start; }
   .tier .pill { justify-self: start; margin: 0; } .tier .h2 { margin: 0; }
