@@ -12,7 +12,10 @@ export const SITE = {
   region: 'TX',
   country: 'US',
   areaServed: ['Houston', 'Katy', 'Sugar Land', 'Cypress', 'Fort Bend County', 'Texas', 'United States'],
+  email: 'brandon@becausemarketing.net',
   calendly: 'https://calendly.com/because-marketing/15min',
+  // Google Analytics 4 (gtag.js). Loads only on the production domain.
+  ga4: 'G-P09F569B10',
   // Website forms backend (Google Apps Script web app, source in /forms/Code.gs).
   formEndpoint: 'https://script.google.com/macros/s/AKfycbzMBXNmfBXpiHGrgygEZfaaIUDGdD6QzT1gNIICfLbRBy6zYol6D9GZ_9gx-VZfhi2V/exec',
   founder: { name: 'Brandon Bain', title: 'Founder & CEO' },
@@ -20,7 +23,10 @@ export const SITE = {
   wixPartner: 'https://www.wix.com/marketplace',
   social: {
     facebook: 'https://www.facebook.com/because.marketing',
+    linkedin: 'https://www.linkedin.com/company/because.marketing',
   },
+  // Google Business Profile on Maps (the reviews live here).
+  google: 'https://maps.google.com/?cid=4331968590461886594',
   logo: '/logo.svg',
   ogImage: '/og/default.png',
 };

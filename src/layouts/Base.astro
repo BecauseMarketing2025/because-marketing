@@ -47,7 +47,8 @@ const org = {
   address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: SITE.country },
   areaServed: SITE.areaServed.map((name) => ({ '@type': 'Place', name })),
   founder: { '@type': 'Person', '@id': `${SITE.canonical}/about#brandon`, name: SITE.founder.name, jobTitle: SITE.founder.title },
-  sameAs: [SITE.social.facebook, SITE.sister.url],
+  sameAs: [SITE.social.facebook, SITE.social.linkedin, SITE.google, SITE.sister.url],
+  email: SITE.email,
   knowsAbout: ['Website design', 'Branding', 'Logo design', 'Search engine optimization', 'Lead generation', 'Social media marketing', 'Marketing automation', 'Pitch decks', 'Wix'],
   award: 'Wix Legend Partner',
 };
@@ -101,6 +102,29 @@ const ld = [org, ...(path === '/' ? [website] : []), ...(breadcrumb ? [breadcrum
 
   <script is:inline set:html={`document.documentElement.classList.add('js');/* Logo intro plays on every entry from outside the site and on reload, not on clicks between pages. */try{var r=document.referrer,s=false;try{s=!!r&&new URL(r).origin===location.origin}catch(e){}var n=performance.getEntriesByType('navigation')[0],t=n&&n.type;if((t==='reload'||(!s&&t!=='back_forward'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro')}}catch(e){}`} />
   {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+  {SITE.ga4 && (
+    <script is:inline define:vars={{ ga4: SITE.ga4 }}>
+      /* Google Analytics 4. Only the live domain reports, so previews and local builds never pollute the numbers. */
+      if (location.hostname === 'www.becausemarketing.net') {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', ga4);
+        var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4; document.head.appendChild(s);
+        /* Lead actions that never touch a form: calls, emails, booking clicks, and bookings made in the embedded calendar. */
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+          var h = a.getAttribute('href') || '', from = { link_url: h, page_location: location.href };
+          if (h.indexOf('tel:') === 0) gtag('event', 'phone_click', from);
+          else if (h.indexOf('mailto:') === 0 && h.indexOf('mailto:?') !== 0) gtag('event', 'email_click', from);
+          else if (h.indexOf('calendly.com/') > -1) gtag('event', 'book_call_click', from);
+        }, true);
+        window.addEventListener('message', function (e) {
+          try { if (/(^|\.)calendly\.com$/.test(new URL(e.origin).hostname) && e.data && e.data.event === 'calendly.event_scheduled') gtag('event', 'book_call', { method: 'calendly_embed' }); } catch (_) {}
+        });
+      }
+    </script>
+  )}
   <slot name="head" />
 </head>
 <body>
