@@ -57,4 +57,4 @@ faq:
 <li>Letting leads wait. The first business to respond usually wins. See <a href="/post/speed-to-lead-lead-response-time">speed to lead</a>.</li>
 <li>Quitting a channel after two weeks.</li>
 </ul>
-<p>Need more ideas once the basics are done? Browse <a href="/post/creative-marketing-ideas-for-small-business">25 creative marketing ideas for small businesses</a> or the original <a href="/post/6-easy-steps-for-marketing-your-small-business">6 easy steps for marketing your small business</a>. Or <a href="/contact">talk to us</a> and we'll build the plan with you.</p>
+<p>Need more ideas once the basics are done? Browse <a href="/post/marketing-ideas-for-small-business">52 marketing ideas for small businesses</a> or the original <a href="/post/6-easy-steps-for-marketing-your-small-business">6 easy steps for marketing your small business</a>. Or <a href="/contact">talk to us</a> and we'll build the plan with you.</p>

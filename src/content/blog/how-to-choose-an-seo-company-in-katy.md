@@ -37,6 +37,7 @@ faq:
 <li><strong>What's the contract length and exit?</strong> Long lock-ins are a warning sign. (We think you should be able to walk away. That's why we have a <a href="/happiness-guarantee">Happiness Guarantee</a>.)</li>
 <li><strong>How long until we see results?</strong> An honest answer is months, not weeks. See <a href="/post/how-long-does-seo-take">how long SEO takes</a>.</li>
 </ol>
+<p>Hiring a full-service firm instead? The same thinking applies, with a few extra questions, in <a href="/post/how-to-choose-a-marketing-agency">how to choose a marketing agency</a>.</p>
 <h2>Red flags</h2>
 <ul>
 <li>Guaranteed number-one rankings or "page one in 30 days."</li>
@@ -55,4 +56,4 @@ faq:
 </ul>
 <h2>Best SEO company, or best fit?</h2>
 <p>The "best SEO company in Katy" is the one whose plan you understand, whose reporting you trust and whose results you can verify. Price matters too. Our guide to <a href="/post/how-much-does-seo-cost">what SEO costs</a> gives realistic ranges so you can spot a quote that's too good, or too much.</p>
-<p>We're a Katy marketing agency, so yes, we'd love the call. But use these questions on us too. See our <a href="/services/lead-generation">Lead Generation and SEO service</a>, or start with <a href="/post/what-is-seo-small-business-guide">what SEO is</a> if you're new to it.</p>
+<p>We're a Katy marketing agency, so yes, we'd love the call. But use these questions on us too. See our <a href="/services/seo">SEO services</a> and <a href="/katy-marketing-agency">what we do for Katy businesses</a>, or start with <a href="/post/what-is-seo-small-business-guide">what SEO is</a> if you're new to it.</p>
