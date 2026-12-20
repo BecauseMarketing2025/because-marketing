@@ -20,7 +20,7 @@ const src = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
 // The timer (Dec 20) is the match itself: while the fire phoenix shows, the matchstick chars down toward the
 // fingers; when the char reaches them the flame flares and the logo burns in. While the logo shows, the char
 // draws back up the stick and the spent fuse grows back dark; at full length it relights and the fire returns (4s each).
-// The fuse under the kicker keeps phones (where the stick is cropped) in step. Pointing at the copy or the art pauses it.
+// The fuse under the kicker keeps phones (where the stick is cropped) in step. No hover pause (Brandon, Dec 20); keyboard focus in the hero still holds it.
 const PHOENIX_VIDEO = true;
 ---
 <div class="match" aria-hidden="true" data-match data-curve={CURVE.join(',')} data-fps={MATCH_FPS}>
@@ -167,7 +167,7 @@ const PHOENIX_VIDEO = true;
   :global(.hero__fuse i) { position: absolute; top: 50%; left: calc(var(--fuse, 0) * 100%); width: 6px; height: 6px; margin: -3px; border-radius: 50%;
     background: #ffe08a; box-shadow: 0 0 2px 1px #fff3, 0 0 8px 3px rgba(255, 106, 19, calc(.6 + var(--k) * .4)); transition: opacity .3s ease, transform .3s ease; }
   :global(.hero--match.phx-peek .hero__fuse i) { opacity: 0; transform: scale(.3); }
-  /* Paused (pointer on the copy or the art): the spark smoulders slowly instead of moving. */
+  /* Paused (keyboard focus in the hero): the spark smoulders slowly instead of moving. */
   :global(.hero--match.fuse-hold .hero__fuse i) { animation: fuseHold 1.6s ease-in-out infinite; }
   @keyframes fuseHold { 50% { transform: scale(.6); opacity: .6; } }
   @media (prefers-reduced-motion: reduce) { :global(.hero__fuse) { display: none; } }
@@ -434,7 +434,7 @@ const PHOENIX_VIDEO = true;
         // Auto ignite on the burning-match timer: the fire phoenix shows while the match chars down and the fuse burns (VIEW ms), then
         // the flame flares and burns into the official logo while the headline spells BRANDON BAIN FOUNDER; the
         // char draws back up and the fuse grows back dark for VIEW ms, then it relights and the fire returns. Repeats while the hero is on screen.
-        // The clock only runs while the hero is visible and the pointer isn't resting on the copy or the art.
+        // The clock only runs while the hero is visible. Hovering doesn't pause it (Brandon, Dec 20); keyboard focus in the hero does.
         const VIEW = 4000;
         let elapsed = 0, held = false;
         const flip = () => {
@@ -454,11 +454,7 @@ const PHOENIX_VIDEO = true;
           if (p >= 1) flip();
         };
         const hold = (on: boolean) => { held = on; hero.classList.toggle('fuse-hold', on); };
-        for (const el of hero.querySelectorAll<HTMLElement>('.hero__copy, [data-phoenix]')) {
-          el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold(true); });
-          el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hold(false); });
-        }
-        hero.addEventListener('focusin', () => hold(true));
+        hero.addEventListener('focusin', (e) => { if ((e.target as HTMLElement).matches(':focus-visible')) hold(true); });
         hero.addEventListener('focusout', (e) => { if (!hero.contains(e.relatedTarget as Node)) hold(false); });
         // Starts once the clip plays, or once the page falls back to the still logo (a phone in low-power mode, data
         // saver, a clip that can't load), where the headline still switches to BRANDON on the same beat.
