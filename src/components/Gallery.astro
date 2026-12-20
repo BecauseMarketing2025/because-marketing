@@ -6,7 +6,10 @@ import { u } from '../data/url';
 import type { GalleryItem } from '../data/galleries';
 
 interface Props { title: string; lead?: string; credit?: string; items: GalleryItem[]; kicker?: string; id?: string }
-const { title, lead, credit, items, kicker = 'The work', id = 'gallery' } = Astro.props;
+const { title, lead, credit, items: all, kicker = 'The work', id = 'gallery' } = Astro.props;
+// size 'full' items (wide screenshots) stack at their natural shape, caption below; the rest fill the bento grid.
+const full = all.filter((it) => it.size === 'full');
+const items = all.filter((it) => it.size !== 'full');
 const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/gallery/*.{jpg,png}', { eager: true });
 const img = (f: string) => {
   const m = imgs[`../assets/gallery/${f}`];
@@ -28,7 +31,17 @@ const img = (f: string) => {
         </div>
       )}
     </div>
-    <div class="gal__grid">
+    {full.length > 0 && (
+      <div class="gal__full">
+        {full.map((it, i) => (
+          <figure class="gal__shot" data-reveal="scale" style={`--d:${i % 3}`}>
+            <Image src={img(it.img)} alt={it.alt} widths={[480, 800, 1200, 1600]} sizes="(max-width: 1240px) 92vw, 1140px" loading="lazy" decoding="async" />
+            <figcaption>{it.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    )}
+    {items.length > 0 && <div class="gal__grid">
       {items.map((it, i) => (
         <figure class:list={['gal__item', `gal__item--${it.size ?? 'std'}`, { 'gal__item--contain': it.fit === 'contain', 'gal__item--top': it.fit === 'top', 'gal__item--mfull': it.mobile === 'full' }]} data-reveal="scale" style={`--d:${i % 3}`}>
           <Image src={img(it.img)} alt={it.alt} widths={[480, 800, 1200]} sizes={it.size === 'wide' || it.size === 'big' ? '(max-width: 760px) 92vw, 760px' : '(max-width: 760px) 46vw, 400px'} loading="lazy" decoding="async" />
@@ -39,7 +52,7 @@ const img = (f: string) => {
           <figcaption>{it.caption}</figcaption>
         </figure>
       ))}
-    </div>
+    </div>}
   </div>
 </section>
 <script>
@@ -68,6 +81,10 @@ const img = (f: string) => {
   .gal__item--wide { grid-column: span 4; }
   .gal__item--big { grid-column: span 4; grid-row: span 3; }
   .gal__item--tall { grid-row: span 3; }
+  .gal__full { display: grid; gap: clamp(18px, 2.4vw, 32px); }
+  .gal__shot { margin: 0; }
+  .gal__shot :global(img) { width: 100%; height: auto; display: block; border-radius: var(--radius-lg); border: 1px solid var(--line-2); box-shadow: var(--shadow); }
+  .gal__shot figcaption { margin-top: 12px; font: 600 14px/1.4 var(--body); color: var(--muted, #b9b2aa); }
   .gal__item :global(img), .gal__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease-out); }
   .gal__item--contain :global(img) { object-fit: contain; }
   .gal__item--top :global(img) { object-position: top; }
