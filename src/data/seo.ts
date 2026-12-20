@@ -58,7 +58,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
   '/spend-calculator': { description: 'How much should you spend on marketing? Estimate a budget from revenue, growth goals, competition and business age, with a suggested channel split.' },
   '/strategy-guide': { description: 'Get the free Because Marketing strategy guide: how we plan budgets, pick channels, build websites that sell and measure marketing ROI.' },
   '/websites': {
-    title: 'Website Design Houston | Wix & WordPress | Because Marketing',
-    description: 'Professional websites and online stores that rank, build trust and set up the sale. Wix Legend Partner with 200+ sites launched. Houston, TX.',
+    title: 'Houston Web Design Company | Small Business Websites | Because Marketing',
+    description: 'Houston web design for small businesses: custom Wix, WordPress and Shopify websites that rank on Google and turn visitors into calls. Wix Legend Partner, 200+ sites launched.',
   },
 };

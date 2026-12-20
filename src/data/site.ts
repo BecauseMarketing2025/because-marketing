@@ -68,6 +68,8 @@ export const SERVICES: Service[] = [
     blurb: 'Scripts, process and coaching that help your team turn more leads into closed deals.', more: { href: '/marketing-roi-calculator', label: 'What a better close rate is worth' } },
   { slug: 'video-production', href: '/services/video-production', name: 'Video, 3D & Graphic Design', short: 'Video & 3D', icon: 'play', group: 'Sell',
     blurb: 'Video production, 3D product renderings and graphics that stop the scroll.', more: { href: '/portfolio', label: 'See our work' } },
+  { slug: 'seo', href: '/services/seo', name: 'SEO Services', short: 'SEO', icon: 'target', group: 'Grow',
+    blurb: 'Page one, the map pack and AI answers. Local and national SEO that brings calls.', more: { href: '/portfolio/know-your-worth-counseling', label: 'See an SEO case study' } },
 ];
 
 export const TOOLS = [
