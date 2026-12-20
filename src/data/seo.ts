@@ -13,7 +13,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
     description: 'Logo design, logo refreshes and brand guidelines that define what makes you different, applied across every touchpoint. Houston brand design agency.',
   },
   '/free-resources': { description: 'Free marketing tools: ROI, spend, website ROI, social media, SEO and map pack calculators, an AEO score, a channel finder, a strategy guide and a free 15-minute consultation.' },
-  '/happiness-guarantee': { description: 'Walk away after the first draft and owe nothing more, or end a service contract early for half the remaining term, credited to future work.' },
+  '/happiness-guarantee': { description: 'Paid a 50% deposit? Walk away after the website concept and owe nothing more. End a service contract early for half the remaining term, held 12 months as credit toward a new service.' },
   '/marketing-channel-finder': { description: 'Answer nine quick questions and get a ranked plan across SEO, Google Ads, social, email, direct mail and billboards, with a suggested budget split.' },
   '/marketing-roi-calculator': { description: 'See your true marketing ROI with margin, average ticket, repeat customers and referrals. Get break-even, ROAS, lifetime value and LTV:CAC in seconds.' },
   '/portfolio': { description: 'Case studies from Because Marketing: websites, brands, apps and SEO for Lakeside Floors To Go, Texas Pro Fleet, RohmTek, Bedhead Marketing and more.' },

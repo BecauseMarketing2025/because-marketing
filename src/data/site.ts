@@ -85,7 +85,7 @@ export const RESOURCES = [
   { href: '/blog', name: 'Marketing Cheat Codes (Blog)', blurb: 'Plain-talk marketing strategy from the field.' },
   { href: '/strategy-guide', name: 'Free Marketing Strategy Guide', blurb: 'Our playbook. Free.' },
   { href: '/free-resources', name: 'Free Resources', blurb: 'Every free tool in one place.' },
-  { href: '/happiness-guarantee', name: 'Happiness Guarantee', blurb: 'Walk away anytime. Seriously.' },
+  { href: '/happiness-guarantee', name: 'Happiness Guarantee', blurb: 'Love the concept or walk away.' },
   { href: '/site-features', name: 'What’s in Every Website', blurb: 'Speed, SEO, interactivity: standard.' },
   { href: '/questionnaire', name: 'Website Questionnaire', blurb: 'Step one of your new site.' },
 ];
