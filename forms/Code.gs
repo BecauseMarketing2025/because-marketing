@@ -29,6 +29,8 @@ const FORMS = {
   project: { label: 'Start a project', subject: (f) => `We've got your project details, ${f}` },
   'website-questionnaire': { label: 'Website questionnaire', subject: (f) => `Your website questionnaire is in, ${f}` },
   contact: { label: 'Contact', subject: (f) => `Thanks for reaching out, ${f}` },
+  // Questions the chat assistant handed to a person.
+  chat: { label: 'Chat question', subject: (f) => `We got your question, ${f}` },
   // Strategy guide signups: no "we'll reply" promise, just the guide link.
   'strategy-guide': { label: 'Strategy guide signup', subject: (f) => `Your Because Marketing strategy guide, ${f}`, guide: true },
 };
@@ -39,7 +41,7 @@ const FIELDS = [
   ['services', 'Help with'], ['budget', 'Budget'], ['timeline', 'Timeline'], ['message', 'About the project'],
   ['business', 'Business & ideal customer'], ['primary_action', '#1 visitor action'], ['pages', 'Pages needed'],
   ['inspiration', 'Sites they love'], ['competitors', 'Competitors'], ['assets', 'Already has'],
-  ['features', 'Features needed'], ['timing_budget', 'Launch date & budget'],
+  ['features', 'Features needed'], ['timing_budget', 'Launch date & budget'], ['chat_history', 'Asked the chat'],
 ];
 const SKIP = { 'form-name': 1, company_url: 1, page: 1, spark: 1, t: 1 };
 
@@ -51,6 +53,7 @@ function doPost(e) {
   try {
     const p = (e && e.parameters) || {};
     const one = (k) => String((p[k] && p[k][0]) || '').trim();
+    if (one('action') === 'chat') return chat_(p); // AI chat assistant, see Chat.gs
     if (one('company_url')) return json_({ ok: true }); // honeypot: bots fill it, people never see it
     // Human check: the form asks visitors to finish "Your Brand On ____" (fire) and stamps how long the page was open.
     // Bots that post straight here, or fill the form in under 3 seconds, are dropped quietly.

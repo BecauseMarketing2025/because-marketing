@@ -49,12 +49,12 @@ const OPTIONS = [
 </div>
 
 <style>
-  .a11y { position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: calc(max(16px, env(safe-area-inset-bottom)) + var(--cc-h, 0px)); z-index: 950; transition: bottom .3s var(--ease-out); }
+  .a11y { position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: calc(max(16px, env(safe-area-inset-bottom)) + var(--cc-h, 0px)); z-index: 99; transition: bottom .3s var(--ease-out); }
   :global(html.intro) .a11y { visibility: hidden; }
   .a11y__btn { display: grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 50%; color: #140700; background: var(--fire); box-shadow: 0 10px 30px -8px rgba(255, 90, 20, .7), 0 0 0 2px rgba(11, 10, 12, .8); transition: transform .2s var(--ease-out); }
   .a11y__btn:hover { transform: scale(1.06); }
   .a11y__btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 50%; }
-  .a11y__panel { position: absolute; left: 0; bottom: 64px; width: min(340px, calc(100vw - 32px)); max-height: calc(100dvh - 110px - var(--cc-h, 0px)); overflow: auto; padding: 18px; border-radius: var(--radius); background: var(--bg-2); border: 1px solid var(--line-2); box-shadow: var(--shadow); color: var(--ink); font: 400 15px/1.4 var(--body); }
+  .a11y__panel { position: absolute; left: 0; bottom: 64px; width: min(340px, calc(100vw - 32px)); max-height: calc(100dvh - 170px - var(--cc-h, 0px)); overflow: auto; padding: 18px; border-radius: var(--radius); background: var(--bg-2); border: 1px solid var(--line-2); box-shadow: var(--shadow); color: var(--ink); font: 400 15px/1.4 var(--body); }
   .a11y__panel[hidden] { display: none; }
   .a11y__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
   .a11y__head h2 { font: 800 20px/1 var(--display); margin: 0; }
@@ -82,7 +82,6 @@ const OPTIONS = [
   :global(html.a11y-t2 body) { zoom: 1.25; }
   :global(html.a11y-t3 body) { zoom: 1.4; }
   :global(html.a11y-t-1 body) { zoom: .92; }
-  :global(html[class*='a11y-t'] .a11y) { zoom: 1; }
 
   /* High contrast: pure black and white, and the fire gradient (used for buttons and gradient headline words)
      becomes one solid bright yellow, so gradient text turns into solid, readable text. */
