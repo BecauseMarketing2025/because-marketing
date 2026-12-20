@@ -63,7 +63,7 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: 'lead-generation',
-    name: 'Lead Generation & SEO',
+    name: 'Lead Generation',
     title: 'Lead Generation Services in Houston | Ads, Landing Pages & Tracking',
     description:
       'Get found online and turn clicks into clients. Because Marketing builds measurable lead generation systems: local SEO, Google Business, paid ads, landing pages and tracking.',
