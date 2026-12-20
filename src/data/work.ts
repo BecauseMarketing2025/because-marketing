@@ -103,6 +103,7 @@ export const WORK: CaseStudy[] = [
     features: ['Episode hub', 'Merch shop', 'Rewards program', 'Partner / sponsor page', 'Accessibility toolbar'],
     services: ['Brand world', 'Website design', 'E-commerce', 'Loyalty program'],
     featured: true,
+    isNew: true,
   },
   {
     slug: 'texas-pro-fleet',
@@ -259,7 +260,6 @@ export const WORK: CaseStudy[] = [
     ],
     features: ['Emergency call bar', 'Room-by-room services explorer', 'Homeowner & commercial paths', 'Interactive service-area map', 'Online booking & request form'],
     services: ['Website design', 'Copywriting', 'Local SEO', 'Booking & lead capture'],
-    isNew: true,
   },
   {
     slug: 'know-your-worth-counseling',
