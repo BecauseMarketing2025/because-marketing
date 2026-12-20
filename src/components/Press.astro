@@ -1,0 +1,112 @@
+---
+// About page "As featured in": the newest episode as a big player beside the VoyageHouston quote, then
+// every other appearance as a card. YouTube episodes show their thumbnail until clicked; only then does
+// the player load (youtube-nocookie.com). Audio-only episodes link out to listen.
+import Icon from './Icon.astro';
+import { EPISODES, INTERVIEW, monthYear, thumb, type Episode } from '../data/press';
+const [lead, ...rest] = EPISODES;
+const label = (e: Episode) => `Play ${e.show}: ${e.title} (${e.minutes} min)`;
+---
+<section class="section--tight" id="press" aria-labelledby="press-title">
+  <div class="wrap">
+    <p class="kicker">As featured in</p>
+    <h2 class="h3 press__h" id="press-title">Press &amp; podcasts</h2>
+    <div class="press">
+      <figure class="press__pod card" data-reveal>
+        <button class="press__play" type="button" data-yt={lead.youtube} aria-label={label(lead)}>
+          <img src={thumb(lead.youtube!, 'max')} width="1280" height="720" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          <span class="press__btn" aria-hidden="true"><i></i></span>
+        </button>
+        <figcaption class="press__body">
+          <p class="press__outlet">{lead.show}</p>
+          <p class="press__ttl">{lead.title}</p>
+          <p class="muted press__meta"><time datetime={lead.date}>{monthYear(lead.date)}</time> · {lead.minutes} min</p>
+        </figcaption>
+      </figure>
+      <figure class="press__voy card card--glow" data-reveal style="--d:1">
+        <p class="press__outlet">Voyage<span class="fire-text">Houston</span></p>
+        <blockquote class="press__q" cite={INTERVIEW.url}><p>“{INTERVIEW.quote}”</p></blockquote>
+        <figcaption class="muted press__meta">{INTERVIEW.title} · <time datetime={INTERVIEW.date}>{INTERVIEW.dateLabel}</time></figcaption>
+        <a class="btn btn--ghost press__cta" href={INTERVIEW.url} target="_blank" rel="noopener">Read the interview <Icon name="arrow" /></a>
+      </figure>
+    </div>
+
+    <ul class="eps">
+      {rest.map((e, i) => (
+        <li class="ep card" data-reveal style={`--d:${i % 3}`}>
+          {e.youtube
+            ? <button class="press__play ep__media" type="button" data-yt={e.youtube} aria-label={label(e)}>
+                <img src={thumb(e.youtube)} width="480" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                <span class="press__btn press__btn--sm" aria-hidden="true"><i></i></span>
+              </button>
+            : <a class="ep__media ep__cover" href={e.url} target="_blank" rel="noopener" aria-label={`Listen to ${e.show}: ${e.title} (${e.minutes} min)`}>
+                <span class="ep__wave" aria-hidden="true">{Array.from({ length: 28 }, (_, k) => <i style={`--h:${20 + ((k * 37) % 70)}%`}></i>)}</span>
+                <span class="ep__cover-t">{e.show}</span>
+                <span class="ep__listen">Listen <Icon name="arrow" /></span>
+              </a>}
+          <div class="ep__body">
+            <p class="ep__show">{e.show}</p>
+            <p class="ep__ttl">{e.title}</p>
+            <p class="muted ep__meta">{e.host && <>{e.host} · </>}<time datetime={e.date}>{monthYear(e.date)}</time> · {e.minutes} min</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  // Swap a thumbnail for the YouTube player only when it's clicked.
+  document.querySelectorAll<HTMLButtonElement>('[data-yt]').forEach((b) => b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+    f.title = b.getAttribute('aria-label')!.replace(/^Play /, '');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    const box = document.createElement('div');
+    for (const a of Array.from(b.attributes)) if (!['type', 'data-yt', 'aria-label'].includes(a.name)) box.setAttribute(a.name, a.value);
+    box.appendChild(f); b.replaceWith(box);
+  }, { once: true }));
+</script>
+
+<style>
+  .press__h { margin: 0 0 24px; text-transform: uppercase; }
+  .press { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: stretch; }
+  .press .card, .eps .card { margin: 0; }
+  .press__pod { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .press__play { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; cursor: pointer; background: #000; overflow: hidden; }
+  .press__play img, .press__play :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+  .press__play img { transition: transform .8s var(--ease-out), opacity .3s; opacity: .9; }
+  .press__play:hover img { transform: scale(1.03); opacity: 1; }
+  .press__btn { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--fire); display: grid; place-items: center; box-shadow: 0 10px 40px rgba(255,90,20,.55); transition: transform .3s var(--ease-out); }
+  .press__btn i { width: 0; height: 0; margin-left: 5px; border-left: 20px solid #fff; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+  .press__btn--sm { width: 54px; height: 54px; margin: -27px 0 0 -27px; }
+  .press__btn--sm i { margin-left: 4px; border-left-width: 15px; border-top-width: 9px; border-bottom-width: 9px; }
+  .press__play:hover .press__btn { transform: scale(1.08); }
+  .press__body { padding: 20px 24px 24px; }
+  .press__outlet { font: 900 clamp(22px, 2vw, 28px)/1 var(--display); text-transform: uppercase; letter-spacing: -.01em; margin: 0 0 10px; }
+  .press__ttl { font-weight: 700; margin: 0 0 6px; }
+  .press__meta { margin: 0; font-size: 14px; line-height: 1.5; }
+  .press__voy { display: flex; flex-direction: column; justify-content: center; padding: clamp(24px, 3.4vw, 40px); }
+  .press__voy .press__meta { margin-bottom: 16px; }
+  .press__q { margin: 6px 0 16px; padding-left: 22px; border-left: 2px solid; border-image: var(--fire) 1; }
+  .press__q p { font: 800 clamp(22px, 2.2vw, 30px)/1.2 var(--display); text-transform: uppercase; margin: 0; }
+  .press__cta { align-self: flex-start; }
+
+  .eps { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .ep { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .ep__cover { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; text-decoration: none; color: #fff; overflow: hidden;
+    background: radial-gradient(120% 120% at 20% 0%, rgba(255,174,43,.35), transparent 55%), linear-gradient(135deg, #2a1208, #0b0a0c); }
+  .ep__wave { position: absolute; inset: auto 14px 18px; height: 40%; display: flex; align-items: flex-end; gap: 3px; opacity: .55; }
+  .ep__wave i { flex: 1; height: var(--h); border-radius: 2px; background: var(--fire); }
+  .ep__cover-t { position: relative; font: 900 22px/1 var(--display); text-transform: uppercase; margin-bottom: 28px; }
+  .ep__listen { position: absolute; right: 12px; top: 12px; display: inline-flex; gap: 6px; align-items: center; padding: 6px 11px; border-radius: 999px; font: 700 12.5px/1 var(--body); background: rgba(11,10,12,.7); }
+  .ep__cover:hover .ep__listen { background: var(--fire-2); }
+  .ep__body { padding: 16px 18px 18px; }
+  .ep__show { font: 800 13px/1.2 var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--fire-3); margin: 0 0 6px; }
+  .ep__ttl { font-weight: 700; font-size: 15px; line-height: 1.35; margin: 0 0 6px; }
+  .ep__meta { margin: 0; font-size: 13px; line-height: 1.45; }
+  @media (max-width: 1100px) { .eps { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 900px) { .press { grid-template-columns: 1fr; } }
+  /* Phones: the episodes become a swipeable rail instead of a long stack. */
+  @media (max-width: 560px) { .eps { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); } .ep { flex: 0 0 80%; scroll-snap-align: start; } }
+</style>
