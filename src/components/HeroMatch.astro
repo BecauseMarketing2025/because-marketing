@@ -347,7 +347,8 @@ const PHOENIX_VIDEO = true;
         };
         let begun = false, visible = true;
         const begin = () => {
-          if (begun || root.classList.contains('intro') || !visible) return;
+          // Waits for the logo intro, but only until it starts burning away to reveal the page.
+          if (begun || (root.classList.contains('intro') && !root.classList.contains('intro-out')) || !visible) return;
           begun = true;
           // A refused autoplay (iPhone Low Power Mode) shows the still logo right away instead of after the 8s fallback.
           phx.play().then(() => hero.classList.add('phx-on')).catch((e) => { if (e?.name === 'NotAllowedError') phxOff(); });
@@ -432,7 +433,7 @@ const PHOENIX_VIDEO = true;
         const target = .55 + raw * .4 + (Math.random() - .5) * .08;
         k += (target - k) * .55;
         // The light comes up once the intro has cleared, like the match was just lit.
-        if (!root.classList.contains('intro')) ign = Math.min(1, ign + .035);
+        if (!root.classList.contains('intro') || root.classList.contains('intro-out')) ign = Math.min(1, ign + .035);
         // With the fire-phoenix clip, its warm light and the embers wait for it to start (or fall back), so no
         // glow hangs in the air before its match is lit.
         const clipReady = !hero.querySelector('[data-phx]') || hero.classList.contains('phx-on') || hero.classList.contains('phx-off');
