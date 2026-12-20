@@ -98,7 +98,7 @@ const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social me
       e.preventDefault();
       const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
       if (!endpoint) {
-        status.innerHTML = 'Thanks! Online submissions aren’t switched on in this preview yet. Please <a href="https://calendly.com/because-marketing/15min" target="_blank" rel="noopener">book a 15-minute call</a> or call <a href="tel:+17138556022">713.855.6022</a>.';
+        status.innerHTML = 'Thanks! Online submissions aren’t switched on in this preview yet. Please <a href="https://calendly.com/because-marketing/15min" target="_blank" rel="noopener">book a 15-minute call</a> or call <a href="tel:+12819404104">281.940.4104</a>.';
         return;
       }
       btn.disabled = true; status.textContent = 'Sending…';
@@ -121,7 +121,7 @@ const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social me
           setTimeout(go, 1100);
         } else go();
       } catch {
-        status.innerHTML = 'Something went wrong. Please call <a href="tel:+17138556022">713.855.6022</a> or <a href="https://calendly.com/because-marketing/15min">book a call</a>.';
+        status.innerHTML = 'Something went wrong. Please call <a href="tel:+12819404104">281.940.4104</a> or <a href="https://calendly.com/because-marketing/15min">book a call</a>.';
       } finally { btn.disabled = false; }
     });
   });

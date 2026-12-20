@@ -6,8 +6,8 @@ export const SITE = {
   canonical: 'https://www.becausemarketing.net',
   description:
     'Because Marketing is a Houston-area marketing agency building high-converting websites, bold brands, lead generation and sales materials for small and mid-sized businesses. Wix Legend Partner with 200+ sites launched.',
-  phone: '713.855.6022',
-  phoneHref: 'tel:+17138556022',
+  phone: '281.940.4104',
+  phoneHref: 'tel:+12819404104',
   city: 'Houston',
   region: 'TX',
   country: 'US',
