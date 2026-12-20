@@ -57,7 +57,7 @@ export const SERVICES: Service[] = [
   { slug: 'app-development', href: '/services/app-development', name: 'App Development', short: 'Apps', icon: 'code', group: 'Build',
     blurb: 'Custom web apps, member portals and dashboards, designed and built in-house.', more: { href: '/portfolio/bednet', label: 'See the BedNet case study' } },
   { slug: 'lead-generation', href: '/services/lead-generation', name: 'Lead Generation & SEO', short: 'Lead Gen', icon: 'magnet', group: 'Grow',
-    blurb: 'Get found, get clicked, get calls. Measurable, scalable online lead systems.', more: { href: '/marketing-roi-calculator', label: 'Find your break-even' } },
+    blurb: 'Get found, get clicked, get calls. Measurable, scalable online lead systems.', more: { href: '/seo-traffic-value-calculator', label: 'What ranking higher is worth' } },
   { slug: 'social-media-marketing', href: '/services/social-media-marketing', name: 'Social Media Marketing', short: 'Social', icon: 'chat', group: 'Grow',
     blurb: 'Consistent, on-brand content and community that actually pays off.', more: { href: '/social-media-management-estimator', label: 'What DIY social really costs' } },
   { slug: 'marketing-automation', href: '/services/marketing-automation', name: 'Marketing Automation', short: 'Automation', icon: 'bolt', group: 'Grow',
@@ -76,6 +76,9 @@ export const TOOLS = [
   { href: '/marketing-channel-finder', name: 'Marketing Channel Finder', blurb: 'SEO, ads, social, mail or billboards? Find your best bet.', icon: 'magnet' },
   { href: '/site-design-estimator', name: 'Website ROI Calculator', blurb: 'See what your website is leaving on the table.', icon: 'browser' },
   { href: '/social-media-management-estimator', name: 'Social Media Time Calculator', short: 'Social Media Calculator', blurb: 'What DIY social really costs you.', icon: 'chat' },
+  { href: '/seo-traffic-value-calculator', name: 'SEO Traffic Value Calculator', short: 'SEO Calculator', blurb: 'What ranking higher on Google is worth.', icon: 'search' },
+  { href: '/aeo-readiness-score', name: 'AEO Readiness Score', blurb: 'Will ChatGPT and Google’s AI recommend you?', icon: 'ai' },
+  { href: '/local-map-pack-calculator', name: 'Local Map Pack Calculator', short: 'Map Pack Calculator', blurb: 'What a top 3 spot on Google Maps brings in.', icon: 'pin' },
 ];
 
 export const RESOURCES = [

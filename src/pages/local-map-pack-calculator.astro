@@ -1,0 +1,13 @@
+---
+import CalcPage from '../components/CalcPage.astro';
+import MapPackCalc from '../components/calc/MapPackCalc.astro';
+const faqs = [
+  { q: 'What is the Google map pack?', a: 'It’s the box of three businesses with a map that Google shows for local searches like “roofer near me”. Studies find it takes about 40% to 45% of the clicks on those searches. Everyone ranked fourth or lower is hidden behind “More places”.' },
+  { q: 'How do I get into the top 3 on Google Maps?', a: 'Google ranks local results on relevance, distance and prominence. In practice: pick the right primary category, complete every profile field, earn a steady flow of reviews and reply to them, keep your name, address and phone consistent across the web, and back it up with strong service pages on your website.' },
+  { q: 'How many reviews do I need to rank in the map pack?', a: 'There’s no magic number, but you generally need to be in range of the businesses already there, and to keep earning new ones. Recency matters as well as volume: a business adding reviews every month often outranks one with more, older reviews.' },
+  { q: 'Is the difference between #1 and #3 big?', a: 'Not very. The three spots split the clicks fairly evenly, about 15% to 18% each. The big drop is from #3 to #4, where you fall out of the box and below “More places”.' },
+];
+---
+<CalcPage title="What is the map pack <em>worth to you?</em>" seoTitle="Local Map Pack Calculator" path="/local-map-pack-calculator" kicker="Local SEO calculator" lead="Enter your local searches, where you show on Google Maps and your reviews. See the calls and revenue a top 3 spot brings, and how many reviews it takes to get there." description="Free local map pack calculator: estimate the calls, leads and revenue from moving into Google Maps’ top 3, and how many reviews you need to catch the businesses there now." faqs={faqs}>
+  <MapPackCalc />
+</CalcPage>

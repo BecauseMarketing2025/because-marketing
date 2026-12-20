@@ -1,0 +1,85 @@
+---
+import { AEO, AEO_GROUPS } from '../../data/calculators';
+import { u } from '../../data/url';
+// One kicker per group, so app.ts calcSteps() turns each group into a step.
+---
+<div class="calc" data-aeo>
+  <form class="calc__form card" onsubmit="return false">
+    {AEO_GROUPS.map((grp) => (
+      <>
+        <p class="kicker">{grp}</p>
+        {AEO.filter((q) => q.group === grp).map((q) => (
+          <fieldset>
+            <legend><span class="fq">{AEO.indexOf(q) + 1}</span>{q.q}</legend>
+            <div class="seg">{q.options.map((op, i) => <><input type="radio" name={`aeo-${q.id}`} id={`aeo-${q.id}-${i}`} value={i} checked={i === 1} /><label for={`aeo-${q.id}-${i}`}>{op}</label></>)}</div>
+          </fieldset>
+        ))}
+      </>
+    ))}
+  </form>
+  <div class="calc__res" aria-live="polite">
+    <p class="kicker">Your AEO readiness score</p>
+    <p class="calc__big"><span data-o="score"></span><small>/100</small></p>
+    <p class="aeo-level" data-o="level"></p>
+    <p class="calc__sub" data-o="note"></p>
+    <ul class="aeo-groups">
+      {AEO_GROUPS.map((grp) => (
+        <li><div class="aeo-groups__h"><span>{grp}</span><b data-o={`g-${grp}`}></b></div><i class="aeo-groups__bar fuse"><i data-o={`gb-${grp}`} data-spark></i></i></li>
+      ))}
+    </ul>
+    <p class="kicker">Your top fixes</p>
+    <ol class="aeo-fixes" data-o="fixes"></ol>
+    <a class="btn btn--fire" href={u('/project-submit-form')}>Make AI recommend us</a>
+    <p class="calc__note">A self-check based on what answer engines like ChatGPT, Google AI Overviews, Perplexity and Copilot are known to favor. No tool can guarantee a citation.</p>
+  </div>
+</div>
+<script>
+  import { AEO, AEO_GROUPS, AEO_LEVELS } from '../../data/calculators';
+  const root = document.querySelector<HTMLElement>('[data-aeo]')!;
+  const o = (s: string) => root.querySelector<HTMLElement>(`[data-o="${s}"]`)!;
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const total = AEO.reduce((a, q) => a + q.w * 2, 0);
+  const calc = () => {
+    const got = AEO.map((q) => 2 - Number(root.querySelector<HTMLInputElement>(`input[name="aeo-${q.id}"]:checked`)!.value));
+    const pts = AEO.reduce((a, q, i) => a + q.w * got[i], 0);
+    const score = Math.round((pts / total) * 100);
+    const lvl = AEO_LEVELS.find((l) => score >= l.min)!;
+    o('score').textContent = String(score);
+    o('level').textContent = lvl.label;
+    o('note').textContent = lvl.note;
+    for (const grp of AEO_GROUPS) {
+      const qs = AEO.map((q, i) => ({ q, v: got[i] })).filter((x) => x.q.group === grp);
+      const p = Math.round((qs.reduce((a, x) => a + x.q.w * x.v, 0) / qs.reduce((a, x) => a + x.q.w * 2, 0)) * 100);
+      o(`g-${grp}`).textContent = `${p}%`;
+      o(`gb-${grp}`).style.width = `${Math.max(p, 3)}%`;
+    }
+    const fixes = AEO.map((q, i) => ({ q, gain: Math.round((q.w * (2 - got[i]) / total) * 100) }))
+      .filter((x) => x.gain > 0).sort((a, b) => b.gain - a.gain).slice(0, 4);
+    o('fixes').innerHTML = fixes.length
+      ? fixes.map((x) => `<li><div class="aeo-fixes__h"><strong>${esc(x.q.group)}</strong><span>up to +${x.gain} pts</span></div><p>${esc(x.q.fix)}</p></li>`).join('')
+      : '<li><p>Nothing major to fix. Keep publishing fresh answers and earning reviews and mentions.</p></li>';
+    o('score').classList.remove('calc__pop'); void o('score').offsetWidth; o('score').classList.add('calc__pop');
+  };
+  root.addEventListener('change', calc);
+  calc();
+</script>
+<style>
+  legend { display: flex; align-items: flex-start; gap: 10px; line-height: 1.4; }
+  .fq { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(255,106,19,.16); color: var(--fire-3); font-size: 12px; font-weight: 800; flex: none; }
+  .calc__big small { font-size: .38em; margin-left: 4px; -webkit-text-fill-color: var(--muted); }
+  .calc__big span { display: inline-block; }
+  .aeo-level { font: 800 clamp(20px, 2vw, 26px)/1.15 var(--display); margin: 4px 0 8px; }
+  .aeo-groups { list-style: none; padding: 0; margin: 0 0 26px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; }
+  .aeo-groups__h { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+  .aeo-groups__h b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .aeo-groups__bar { display: block; height: 8px; border-radius: 6px; }
+  .aeo-groups__bar i { display: block; height: 100%; border-radius: 6px; background: var(--fire); transition: width .6s var(--ease-out); }
+  .aeo-fixes { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 14px; counter-reset: f; }
+  .aeo-fixes :global(li) { counter-increment: f; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.025); }
+  .aeo-fixes :global(.aeo-fixes__h) { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: 13px; margin-bottom: 6px; }
+  .aeo-fixes :global(.aeo-fixes__h strong)::before { content: counter(f) '. '; }
+  .aeo-fixes :global(.aeo-fixes__h strong) { color: var(--fire-3); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
+  .aeo-fixes :global(.aeo-fixes__h span) { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .aeo-fixes :global(p) { margin: 0; font-size: 14px; color: var(--ink-2); }
+  @media (max-width: 420px) { .aeo-groups { grid-template-columns: 1fr; } }
+</style>
