@@ -9,6 +9,10 @@ import { SERVICE_PAGES, type ServicePage } from '../../data/services';
 import { SERVICES, SITE } from '../../data/site';
 import { WORK, LISTED } from '../../data/work';
 import CaseMedia from '../../components/CaseMedia.astro';
+import Gallery from '../../components/Gallery.astro';
+import { GALLERIES, HERO_IMAGES } from '../../data/galleries';
+const galImgs = import.meta.glob<{ default: ImageMetadata }>('../../assets/gallery/*.jpg', { eager: true });
+const svcImgs = import.meta.glob<{ default: ImageMetadata }>('../../assets/services/*.jpg', { eager: true });
 import { u, canonical } from '../../data/url';
 
 export function getStaticPaths() {
@@ -20,6 +24,9 @@ const crumbs = [{ name: 'Services', href: '/services' }, { name: s.name, href: p
 const related = SERVICES.filter((x) => x.slug !== s.slug).slice(0, 3);
 const picked = (s.work ?? []).map((slug) => WORK.find((w) => w.slug === slug)).filter((w) => !!w);
 const work = [...picked, ...LISTED.filter((w) => !picked.includes(w))].slice(0, 3);
+const heroOverride = HERO_IMAGES[s.slug];
+const heroImg = heroOverride ? galImgs[`../../assets/gallery/${heroOverride.img}`]?.default : svcImgs[`../../assets/services/${s.slug}.jpg`]?.default;
+const gallery = GALLERIES[s.slug];
 const showcase = (s.showcase?.slugs ?? []).map((slug) => WORK.find((w) => w.slug === slug)).filter((w) => !!w);
 const ld = [
   {
@@ -34,7 +41,7 @@ const ld = [
 ];
 ---
 <Base title={s.title} description={s.description} path={path} crumbs={crumbs} jsonLd={ld}>
-  <PageHero kicker={s.kicker} title={s.headline} lead={s.intro} crumbs={crumbs}>
+  <PageHero kicker={s.kicker} title={s.headline} lead={s.intro} crumbs={crumbs} image={heroImg} imageAlt={s.name} imageCaption={heroOverride?.caption}>
     <div class="btn-row" data-reveal style="--d:3">
       <a class="btn btn--fire" href={u('/project-submit-form')}>Get a plan <Icon name="arrow" /></a>
       {s.tool && <a class="btn btn--ghost" href={u(s.tool.href)}>{s.tool.label}</a>}
@@ -74,6 +81,8 @@ const ld = [
       </div>
     </section>
   )}
+
+  {gallery && <Gallery {...gallery} />}
 
   <section class="section--tight">
     <div class="wrap">

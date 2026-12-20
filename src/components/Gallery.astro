@@ -1,0 +1,91 @@
+---
+// A bento grid of real work: images from src/assets/gallery/, optional muted loop videos from public/gallery/.
+// Videos have no src until the tile scrolls into view, then play muted; they pause off-screen.
+import { Image } from 'astro:assets';
+import { u } from '../data/url';
+import type { GalleryItem } from '../data/galleries';
+
+interface Props { title: string; lead?: string; credit?: string; items: GalleryItem[]; kicker?: string; id?: string }
+const { title, lead, credit, items, kicker = 'The work', id = 'gallery' } = Astro.props;
+const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/gallery/*.{jpg,png}', { eager: true });
+const img = (f: string) => {
+  const m = imgs[`../assets/gallery/${f}`];
+  if (!m) throw new Error(`Gallery image not found: src/assets/gallery/${f}`);
+  return m.default;
+};
+---
+<section class="section--tight gal" aria-labelledby={`${id}-title`}>
+  <div class="wrap">
+    <div class="gal__head">
+      <div>
+        <p class="kicker" data-reveal>{kicker}</p>
+        <h2 class="h2" id={`${id}-title`} data-reveal style="--d:1">{title}</h2>
+      </div>
+      {(lead || credit) && (
+        <div data-reveal style="--d:2">
+          {lead && <p class="muted">{lead}</p>}
+          {credit && <p class="gal__credit">{credit}</p>}
+        </div>
+      )}
+    </div>
+    <div class="gal__grid">
+      {items.map((it, i) => (
+        <figure class:list={['gal__item', `gal__item--${it.size ?? 'std'}`, { 'gal__item--contain': it.fit === 'contain', 'gal__item--top': it.fit === 'top', 'gal__item--mfull': it.mobile === 'full' }]} data-reveal="scale" style={`--d:${i % 3}`}>
+          <Image src={img(it.img)} alt={it.alt} widths={[480, 800, 1200]} sizes={it.size === 'wide' || it.size === 'big' ? '(max-width: 760px) 92vw, 760px' : '(max-width: 760px) 46vw, 400px'} loading="lazy" decoding="async" />
+          {it.video && (
+            <video class="gal__vid" data-gal-video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src={u(`/gallery/${it.video}`)}></video>
+          )}
+          {it.video && <span class="gal__play" aria-hidden="true"><i></i>Video</span>}
+          <figcaption>{it.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  const vids = document.querySelectorAll<HTMLVideoElement>('[data-gal-video]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (vids.length && !still && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) {
+          if (!v.src) v.src = v.dataset.src!;
+          v.play().then(() => v.classList.add('is-on')).catch(() => {});
+        } else if (v.src) v.pause();
+      }
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.35 });
+    vids.forEach((v) => io.observe(v));
+  }
+</script>
+<style>
+  .gal__head { display: grid; grid-template-columns: 1fr minmax(0, 460px); gap: 20px 48px; align-items: end; margin-bottom: clamp(28px, 4vw, 48px); }
+  .gal__head .h2, .gal__head p { margin: 0; }
+  .gal__head .kicker { margin-bottom: 12px; }
+  .gal__credit { margin-top: 12px !important; font-size: 13px; color: var(--fire-3); }
+  .gal__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: clamp(120px, 13vw, 190px); grid-auto-flow: dense; gap: clamp(10px, 1.4vw, 18px); }
+  .gal__item { position: relative; margin: 0; grid-column: span 2; grid-row: span 2; border-radius: var(--radius-lg); overflow: hidden; background: #17141a; border: 1px solid var(--line); isolation: isolate; }
+  .gal__item--wide { grid-column: span 4; }
+  .gal__item--big { grid-column: span 4; grid-row: span 3; }
+  .gal__item--tall { grid-row: span 3; }
+  .gal__item :global(img), .gal__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease-out); }
+  .gal__item--contain :global(img) { object-fit: contain; }
+  .gal__item--top :global(img) { object-position: top; }
+  .gal__item:hover :global(img), .gal__item:hover .gal__vid { transform: scale(1.035); }
+  .gal__vid { opacity: 0; transition: opacity .5s var(--ease-out), transform 1.2s var(--ease-out); z-index: 1; }
+  .gal__vid.is-on { opacity: 1; }
+  .gal__item figcaption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 40px 16px 14px; font: 600 13px/1.35 var(--body); color: #fff; background: linear-gradient(transparent, rgba(11, 10, 12, .88)); }
+  .gal__play { position: absolute; top: 12px; left: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 999px; font: 700 11px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; color: #fff; background: rgba(11, 10, 12, .6); backdrop-filter: blur(8px); }
+  .gal__play i { width: 0; height: 0; border-left: 7px solid #FFAE2B; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
+  @media (max-width: 960px) { .gal__head { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) {
+    .gal__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 42vw; }
+    .gal__item { grid-column: span 1; grid-row: span 1; }
+    .gal__item--wide, .gal__item--big { grid-column: span 2; grid-row: span 1; }
+    .gal__item--big { grid-row: span 2; }
+    .gal__item--tall { grid-row: span 2; }
+    .gal__item--mfull { grid-column: span 2; grid-row: span 1; }
+    .gal__item figcaption { padding: 28px 10px 9px; font-size: 11.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .gal__vid { display: none; } }
+</style>

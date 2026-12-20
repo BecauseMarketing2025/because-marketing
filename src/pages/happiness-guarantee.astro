@@ -3,9 +3,10 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CTA from '../components/CTA.astro';
 import { u } from '../data/url';
+import happyImg from '../assets/gallery/celebrate.jpg';
 ---
 <Base title="Happiness Guarantee | Yes, We Do That" description="Our Happiness Guarantee: walk away from a project after the first draft and owe nothing more, or end a service contract early by paying half the remaining term, credited toward future work." path="/happiness-guarantee" crumbs={[{ name: 'Happiness Guarantee', href: '/happiness-guarantee' }]}>
-  <PageHero kicker="Happiness Guarantee" title="Yes. We<br/><em>do that.</em>" lead="We understand needs change. You can end an engagement for any reason, at any time. No hostage contracts, no hard feelings." crumbs={[{ name: 'Happiness Guarantee', href: '/happiness-guarantee' }]} />
+  <PageHero kicker="Happiness Guarantee" title="Yes. We<br/><em>do that.</em>" lead="We understand needs change. You can end an engagement for any reason, at any time. No hostage contracts, no hard feelings." crumbs={[{ name: 'Happiness Guarantee', href: '/happiness-guarantee' }]} image={happyImg} imageAlt="Four happy people jumping for joy" />
   <section class="section--tight">
     <div class="wrap grid grid-2">
       <div class="card g" data-reveal>

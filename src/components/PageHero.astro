@@ -1,16 +1,29 @@
 ---
+import { Image } from 'astro:assets';
 import Breadcrumbs from './Breadcrumbs.astro';
-interface Props { kicker?: string; title: string; lead?: string; crumbs?: { name: string; href: string }[]; compact?: boolean }
-const { kicker, title, lead, crumbs = [], compact = false } = Astro.props;
+interface Props {
+  kicker?: string; title: string; lead?: string; crumbs?: { name: string; href: string }[]; compact?: boolean;
+  /** Optional visual shown beside the copy on desktop and under it on phones. */
+  image?: ImageMetadata; imageAlt?: string; imageCaption?: string;
+}
+const { kicker, title, lead, crumbs = [], compact = false, image, imageAlt = '', imageCaption } = Astro.props;
 ---
-<section class:list={['ph', { 'ph--compact': compact }]}>
+<section class:list={['ph', { 'ph--compact': compact, 'ph--media': !!image }]}>
   <div class="ph__bg" aria-hidden="true"></div>
   <div class="wrap ph__inner">
-    {crumbs.length > 0 && <Breadcrumbs items={crumbs} />}
-    {kicker && <p class="kicker" data-reveal>{kicker}</p>}
-    <h1 class="h1 ph__title" data-reveal style="--d:1" set:html={title} />
-    {lead && <p class="lead" data-reveal style="--d:2">{lead}</p>}
-    <slot />
+    <div class="ph__copy">
+      {crumbs.length > 0 && <Breadcrumbs items={crumbs} />}
+      {kicker && <p class="kicker" data-reveal>{kicker}</p>}
+      <h1 class="h1 ph__title" data-reveal style="--d:1" set:html={title} />
+      {lead && <p class="lead" data-reveal style="--d:2">{lead}</p>}
+      <slot />
+    </div>
+    {image && (
+      <figure class="ph__media" data-reveal="scale" style="--d:2">
+        <Image src={image} alt={imageAlt} widths={[480, 760, 1100]} sizes="(max-width: 960px) 92vw, 520px" loading="eager" fetchpriority="high" decoding="async" />
+        {imageCaption && <figcaption>{imageCaption}</figcaption>}
+      </figure>
+    )}
   </div>
 </section>
 <style>
@@ -20,4 +33,12 @@ const { kicker, title, lead, crumbs = [], compact = false } = Astro.props;
   .ph__inner { position: relative; }
   .ph__title { max-width: 16ch; }
   .ph__title :global(em) { font-style: normal; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ph--media .ph__inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .ph__media { position: relative; margin: 0; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line-2); aspect-ratio: 4 / 3; box-shadow: 0 60px 120px -50px rgba(255, 90, 20, .45), var(--shadow); transform: rotate(1.2deg); }
+  .ph__media :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ph__media figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 16px 12px; font: 600 12.5px/1.35 var(--body); color: #fff; background: linear-gradient(transparent, rgba(11, 10, 12, .85)); }
+  @media (max-width: 960px) {
+    .ph--media .ph__inner { grid-template-columns: 1fr; }
+    .ph__media { transform: none; aspect-ratio: 16 / 10; }
+  }
 </style>
