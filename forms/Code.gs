@@ -41,7 +41,7 @@ const FIELDS = [
   ['inspiration', 'Sites they love'], ['competitors', 'Competitors'], ['assets', 'Already has'],
   ['features', 'Features needed'], ['timing_budget', 'Launch date & budget'],
 ];
-const SKIP = { 'form-name': 1, company_url: 1, page: 1 };
+const SKIP = { 'form-name': 1, company_url: 1, page: 1, spark: 1, t: 1 };
 
 function doGet() {
   return json_({ ok: true, service: 'because-marketing-forms' });
@@ -52,6 +52,9 @@ function doPost(e) {
     const p = (e && e.parameters) || {};
     const one = (k) => String((p[k] && p[k][0]) || '').trim();
     if (one('company_url')) return json_({ ok: true }); // honeypot: bots fill it, people never see it
+    // Human check: the form asks visitors to finish "Your Brand On ____" (fire) and stamps how long the page was open.
+    // Bots that post straight here, or fill the form in under 3 seconds, are dropped quietly.
+    if (one('spark').toLowerCase() !== 'fire' || Number(one('t')) < 3000) return json_({ ok: true });
 
     const formName = FORMS[one('form-name')] ? one('form-name') : 'project';
     const data = {};
@@ -248,7 +251,7 @@ function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).se
 /** Run once from the editor: authorizes the script and sends you both emails as a preview. */
 function sendTestEmails() {
   const res = doPost({ parameters: {
-    'form-name': ['project'], name: ['Test Lead'], email: [CONFIG.NOTIFY_TO], phone: ['713-555-0100'], company: ['Test Co'],
+    'form-name': ['project'], spark: ['fire'], t: ['9000'], name: ['Test Lead'], email: [CONFIG.NOTIFY_TO], phone: ['713-555-0100'], company: ['Test Co'],
     services: ['Website', 'Lead generation & SEO'], budget: ['$5,000–$10,000'], timeline: ['Within a month'],
     website: ['https://example.com'], message: ['This is a test submission from sendTestEmails().'], page: [CONFIG.SITE + '/project-submit-form'],
   } });
