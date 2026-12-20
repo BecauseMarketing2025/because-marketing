@@ -13,9 +13,24 @@ const values = [
   { t: 'Measure everything', d: 'If it can’t be measured, it doesn’t matter. Every campaign is tracked from click to client so you know what’s working.' },
   { t: 'Done beats perfect', d: 'Launch, learn, iterate. You don’t know what you don’t know until real customers tell you.' },
 ];
+const PRESS = {
+  outlet: 'VoyageHouston', title: 'Meet Brandon Bain of Because Marketing', date: '2017-12-13', dateLabel: 'December 13, 2017',
+  url: 'https://voyagehouston.com/interview/meet-brandon-bain-marketing-west-houston/',
+  quote: 'I’m a business optimization strategist masquerading as a marketing guy.',
+};
+const PODCAST = {
+  show: 'Genuine Business Stories', network: 'Lone Star Community Radio', episode: 13,
+  title: 'Episode 13: Brandon Bain, Bedhead Marketing', date: '2025-11-26', dateLabel: 'November 2025', length: '72 min',
+  page: 'https://irlonestar.com/gbsep13/', youtubeId: 'twgPHRou8wk',
+};
 const ld = [{
   '@context': 'https://schema.org', '@type': 'Person', '@id': `${SITE.canonical}/about#brandon`, name: SITE.founder.name,
   jobTitle: SITE.founder.title, image: canonical('/about/brandon-bain-1280.webp'), worksFor: { '@id': `${SITE.canonical}/#org` }, url: canonical('/about'),
+  subjectOf: [
+    { '@type': 'Article', headline: PRESS.title, url: PRESS.url, datePublished: PRESS.date, publisher: { '@type': 'Organization', name: PRESS.outlet } },
+    { '@type': 'PodcastEpisode', name: PODCAST.title, url: PODCAST.page, datePublished: PODCAST.date, episodeNumber: PODCAST.episode,
+      partOfSeries: { '@type': 'PodcastSeries', name: `${PODCAST.show} on ${PODCAST.network}` }, associatedMedia: { '@type': 'VideoObject', name: PODCAST.title, embedUrl: `https://www.youtube-nocookie.com/embed/${PODCAST.youtubeId}`, thumbnailUrl: `https://i.ytimg.com/vi/${PODCAST.youtubeId}/maxresdefault.jpg`, uploadDate: PODCAST.date } },
+  ],
   knowsAbout: ['Marketing strategy', 'Sales optimization', 'Brand management', 'Cause marketing', 'Website design'],
 }, { '@context': 'https://schema.org', '@type': 'AboutPage', url: canonical('/about'), about: { '@id': `${SITE.canonical}/#org` } }];
 ---
@@ -49,6 +64,33 @@ const ld = [{
     </div>
   </section>
 
+  <section class="section--tight" id="press" aria-labelledby="press-title">
+    <div class="wrap">
+      <p class="kicker">As featured in</p>
+      <h2 class="h3 press__h" id="press-title">Press &amp; podcasts</h2>
+      <div class="press">
+        <figure class="press__pod card" data-reveal>
+          <button class="press__play" type="button" data-yt={PODCAST.youtubeId} aria-label={`Play ${PODCAST.title} (${PODCAST.length})`}>
+            <img src={`https://i.ytimg.com/vi/${PODCAST.youtubeId}/maxresdefault.jpg`} width="1280" height="720" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+            <span class="press__btn" aria-hidden="true"><i></i></span>
+          </button>
+          <figcaption class="press__body">
+            <p class="press__outlet">{PODCAST.show}</p>
+            <p class="press__ttl">{PODCAST.title}</p>
+            <p class="muted press__meta">{PODCAST.network} podcast · <time datetime={PODCAST.date}>{PODCAST.dateLabel}</time> · {PODCAST.length}</p>
+            <a class="link-arrow" href={PODCAST.page} target="_blank" rel="noopener">Episode page <Icon name="arrow" /></a>
+          </figcaption>
+        </figure>
+        <figure class="press__voy card card--glow" data-reveal style="--d:1">
+          <p class="press__outlet">Voyage<span class="fire-text">Houston</span></p>
+          <blockquote class="press__q" cite={PRESS.url}><p>“{PRESS.quote}”</p></blockquote>
+          <figcaption class="muted press__meta">{PRESS.title} · <time datetime={PRESS.date}>{PRESS.dateLabel}</time></figcaption>
+          <a class="btn btn--ghost press__cta" href={PRESS.url} target="_blank" rel="noopener">Read the interview <Icon name="arrow" /></a>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <section class="section--tight">
     <div class="wrap grid grid-4">
       {STATS.map((s) => <div class="card"><p class="st">{s.prefix}{s.text ?? s.value}{s.suffix}</p><p class="muted" style="margin:0">{s.label}</p></div>)}
@@ -75,6 +117,18 @@ const ld = [{
   </section>
   <CTA />
 </Base>
+<script>
+  // Podcast video: a thumbnail until clicked, then the YouTube player (privacy-enhanced domain) loads and plays.
+  document.querySelectorAll<HTMLButtonElement>('[data-yt]').forEach((b) => b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+    f.title = b.getAttribute('aria-label')!.replace(/^Play /, '');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    const box = document.createElement('div');
+    for (const a of Array.from(b.attributes)) if (!['type', 'data-yt', 'aria-label'].includes(a.name)) box.setAttribute(a.name, a.value);
+    box.appendChild(f); b.replaceWith(box);
+  }, { once: true }));
+</script>
 <style>
   .reveal-tg { padding: clamp(32px, 6vw, 80px); text-align: center; display: grid; place-items: center; overflow: hidden; }
   :global(.about__tg) { font-size: clamp(34px, 7.6vw, 112px); justify-content: center; cursor: pointer; }
@@ -89,6 +143,26 @@ const ld = [{
   .bio__mono { aspect-ratio: 1; border-radius: 20px; display: grid; place-items: center; font: 900 120px/1 var(--display); font-stretch: 120%; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; border: 1px solid var(--line); margin-bottom: 20px; }
   .bio__name { font: 850 28px/1 var(--display); text-transform: uppercase; margin: 0 0 6px; }
   .bio__text h2 { margin-top: 0; }
+  .press__h { margin: 0 0 24px; text-transform: uppercase; }
+  .press { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: stretch; }
+  .press .card { margin: 0; }
+  .press__pod { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .press__play { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; cursor: pointer; background: #000; overflow: hidden; }
+  .press__play img, .press__play :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+  .press__play img { transition: transform .8s var(--ease-out), opacity .3s; opacity: .9; }
+  .press__play:hover img { transform: scale(1.03); opacity: 1; }
+  .press__btn { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--fire); display: grid; place-items: center; box-shadow: 0 10px 40px rgba(255,90,20,.55); transition: transform .3s var(--ease-out); }
+  .press__btn i { width: 0; height: 0; margin-left: 5px; border-left: 20px solid #fff; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+  .press__play:hover .press__btn { transform: scale(1.08); }
+  .press__body { padding: 20px 24px 24px; }
+  .press__outlet { font: 900 clamp(22px, 2vw, 28px)/1 var(--display); text-transform: uppercase; letter-spacing: -.01em; margin: 0 0 10px; }
+  .press__ttl { font-weight: 700; margin: 0 0 6px; }
+  .press__meta { margin: 0 0 14px; font-size: 14px; line-height: 1.5; }
+  .press__voy { display: flex; flex-direction: column; justify-content: center; padding: clamp(24px, 3.4vw, 40px); }
+  .press__q { margin: 6px 0 16px; padding-left: 22px; border-left: 2px solid; border-image: var(--fire) 1; }
+  .press__q p { font: 800 clamp(22px, 2.2vw, 30px)/1.2 var(--display); text-transform: uppercase; margin: 0; }
+  .press__cta { align-self: flex-start; }
+  @media (max-width: 900px) { .press { grid-template-columns: 1fr; } }
   .st { font: 900 40px/1 var(--display); background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; margin: 0 0 8px; }
   .vals { margin-top: 32px; } .vals .h3 { text-transform: uppercase; }
   .where { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
