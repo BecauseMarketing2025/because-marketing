@@ -5,8 +5,9 @@ import CTA from '../components/CTA.astro';
 import FAQ from '../components/FAQ.astro';
 import Icon from '../components/Icon.astro';
 import { LISTED as WORK } from '../data/work';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import SiteWall from '../components/SiteWall.astro';
+import SiteZoom from '../components/SiteZoom.astro';
 import { galleryFor } from '../data/gallery';
 import { SITE } from '../data/site';
 import { u, canonical } from '../data/url';
@@ -32,6 +33,11 @@ const SITES = [
   ['Mad Software', 'Software', 'http://www.MadSoftware.net'],
   ['Diamondstar Roofing', 'Roofing', 'https://www.diamondstarroofing.com/'],
 ];
+// Each listed site opens its screenshot in the viewer instead of linking out; sites without one are plain rows.
+const siteRows = await Promise.all(SITES.map(async ([n, ind]) => {
+  const img = galleryFor(n);
+  return { n, ind, img, big: img ? (await getImage({ src: img, width: img.width, format: 'webp', quality: 85 })).src : null };
+}));
 const tiers = [
   { name: 'Basic', pages: 'Home page + 1', edits: '1 hr / mo live edits', term: '6 months management', best: 'Launch fast' },
   { name: 'Standard', pages: 'Home page + 5 pages', edits: '2 hrs / mo live edits', term: '12 months management', best: 'Most popular', hot: true },
@@ -96,10 +102,15 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Websi
       <h2 class="h2">A few more of the 200+.</h2>
     </div>
     <div class="wall-wrap"><SiteWall /></div>
+    <SiteZoom />
     <div class="wrap">
       <ul class="sites">
-        {SITES.map(([n, ind, url], i) => (
-          <li data-reveal style={`--d:${i % 4}`}><a href={url} target="_blank" rel="noopener nofollow">{galleryFor(n) ? <Image class="sites__img" src={galleryFor(n)!} alt="" width={96} height={60} densities={[1, 2]} loading="lazy" decoding="async" /> : <span class="sites__img sites__img--ph" aria-hidden="true">{n.slice(0, 1)}</span>}<span class="sites__n">{n}</span><span class="sites__i">{ind}</span><Icon name="arrow-up-right" /></a></li>
+        {siteRows.map(({ n, ind, img, big }, i) => (
+          <li data-reveal style={`--d:${i % 4}`}>
+            {img && big
+              ? <button type="button" class="sites__row" data-zoom={big} data-name={n} data-note={ind} aria-label={`Enlarge ${n} website screenshot`}><Image class="sites__img" src={img} alt="" width={96} height={60} densities={[1, 2]} loading="lazy" decoding="async" /><span class="sites__n">{n}</span><span class="sites__i">{ind}</span><svg class="sites__z" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></button>
+              : <div class="sites__row"><span class="sites__img sites__img--ph" aria-hidden="true">{n.slice(0, 1)}</span><span class="sites__n">{n}</span><span class="sites__i">{ind}</span><span></span></div>}
+          </li>
         ))}
       </ul>
     </div>
@@ -129,14 +140,17 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Websi
   .mini { display: grid; gap: 6px; text-decoration: none; align-content: start; } .mini .pill { justify-self: start; }
   .sites { list-style: none; padding: 0; margin: 36px 0 0; border-top: 1px solid var(--line); columns: 2; column-gap: 40px; }
   .sites li { break-inside: avoid; }
-  .sites a { display: grid; grid-template-columns: 64px 1fr auto 20px; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .3s var(--ease-out), color .2s; }
-  .sites a:hover { padding-left: 10px; color: var(--fire-3); }
+  .sites__row { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 64px 1fr auto 20px; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .3s var(--ease-out), color .2s; }
+  button.sites__row { cursor: zoom-in; }
+  button.sites__row:hover { padding-left: 10px; color: var(--fire-3); }
+  button.sites__row:focus-visible { outline: 2px solid var(--fire-3); outline-offset: 2px; border-radius: 6px; }
   .sites :global(.sites__img) { width: 64px; height: 40px; border-radius: 6px; object-fit: cover; object-position: top; border: 1px solid var(--line); display: block; }
   .sites__img--ph { display: grid !important; place-items: center; background: var(--bg-3); font: 900 16px/1 var(--display); color: var(--fire-3); }
   .mini :global(.mini__img) { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; border-radius: 10px; margin-bottom: 10px; }
   .wall-wrap { margin-top: 32px; }
   .sites__n { font-weight: 700; } .sites__i { color: var(--muted); font-size: 14px; }
-  .sites :global(svg) { width: 18px; color: var(--muted); }
+  .sites__z { width: 18px; color: var(--muted); }
+  button.sites__row:hover .sites__z { color: var(--fire-3); }
   @media (max-width: 760px) { .sites { columns: 1; } }
   .plat__row { display: flex; flex-wrap: wrap; gap: 14px 48px; font: 900 clamp(30px, 5vw, 64px)/1 var(--display); font-stretch: 115%; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px rgba(246,242,236,.35); }
 </style>
