@@ -63,7 +63,7 @@ const path = Astro.url.pathname;
                   <li>
                     <a class="mega__svc" href={u(s.href)} data-preview={s.slug} data-title={s.name} data-blurb={s.blurb} data-href={u(s.href)} data-short={s.short} data-more-href={u(s.more.href)} data-more-label={s.more.label}>
                       <span class="icon"><Icon name={s.icon} /></span>
-                      <span><strong>{s.name}</strong><small>{s.blurb}</small></span>
+                      <span><strong>{s.name}</strong><small>{s.tag}</small></span>
                     </a>
                   </li>
                 ))}
