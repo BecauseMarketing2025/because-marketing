@@ -14,7 +14,7 @@ const values = [
 ];
 const ld = [{
   '@context': 'https://schema.org', '@type': 'Person', '@id': `${SITE.canonical}/about#brandon`, name: SITE.founder.name,
-  jobTitle: SITE.founder.title, worksFor: { '@id': `${SITE.canonical}/#org` }, url: canonical('/about'),
+  jobTitle: SITE.founder.title, image: canonical('/about/brandon-bain-1280.webp'), worksFor: { '@id': `${SITE.canonical}/#org` }, url: canonical('/about'),
   knowsAbout: ['Marketing strategy', 'Sales optimization', 'Brand management', 'Cause marketing', 'Website design'],
 }, { '@context': 'https://schema.org', '@type': 'AboutPage', url: canonical('/about'), about: { '@id': `${SITE.canonical}/#org` } }];
 ---
@@ -29,9 +29,12 @@ const ld = [{
   </section>
 
   <section class="section" id="founder">
+    <figure class="wrap founder-photo" data-reveal>
+      <img src={u('/about/brandon-bain-1920.webp')} srcset={`${u('/about/brandon-bain-800.webp')} 800w, ${u('/about/brandon-bain-1280.webp')} 1280w, ${u('/about/brandon-bain-1920.webp')} 1920w`} sizes="(max-width: 1240px) 100vw, 1200px" width="1920" height="1078" alt="Brandon Bain, founder and CEO of Because Marketing, seated on a stool in front of the Because Marketing phoenix logo backdrop" loading="lazy" decoding="async" />
+    </figure>
     <div class="wrap bio">
       <div class="bio__card" data-reveal>
-        <div class="bio__mono" aria-hidden="true">BB</div>
+        <img class="bio__photo" src={u('/about/brandon-bain-square.webp')} width="680" height="680" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <p class="bio__name">Brandon Bain</p>
         <p class="muted">Founder & CEO</p>
       </div>
@@ -78,6 +81,9 @@ const ld = [{
   .reveal-tg:has(:global(.tg.is-brandon)) .about__tap { opacity: 0; }
   .bio { display: grid; grid-template-columns: 340px 1fr; gap: clamp(32px, 6vw, 88px); align-items: start; }
   .bio__card { position: sticky; top: calc(var(--header-h) + 24px); border-radius: var(--radius-lg); padding: 28px; background: radial-gradient(100% 80% at 50% 100%, rgba(255,90,20,.35), transparent 70%), var(--bg-2); border: 1px solid var(--line); }
+  .founder-photo { margin: 0 auto clamp(40px, 6vw, 72px); }
+  .founder-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--line); box-shadow: 0 30px 80px -30px rgba(0,0,0,.6); }
+  .bio__photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 20px; border: 1px solid var(--line); margin-bottom: 20px; }
   .bio__mono { aspect-ratio: 1; border-radius: 20px; display: grid; place-items: center; font: 900 120px/1 var(--display); font-stretch: 120%; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; border: 1px solid var(--line); margin-bottom: 20px; }
   .bio__name { font: 850 28px/1 var(--display); text-transform: uppercase; margin: 0 0 6px; }
   .bio__text h2 { margin-top: 0; }
@@ -87,5 +93,5 @@ const ld = [{
   .where .h3 { margin-bottom: 6px; } .where p { margin: 0; }
   @media (max-width: 860px) { .bio { grid-template-columns: 1fr; } .bio__card { position: static; max-width: 360px; } }
   /* Phones: the founder card is a compact name badge instead of a full-screen monogram. */
-  @media (max-width: 600px) { .bio__card { display: grid; grid-template-columns: 76px 1fr; column-gap: 16px; align-items: center; padding: 16px; max-width: none; } .bio__mono { grid-row: 1 / span 2; width: 76px; margin: 0; font-size: 34px; border-radius: 14px; } .bio__name { font-size: 22px; align-self: end; } .bio__card .muted { margin: 0; align-self: start; } }
+  @media (max-width: 600px) { .bio__card { display: grid; grid-template-columns: 76px 1fr; column-gap: 16px; align-items: center; padding: 16px; max-width: none; } .bio__mono, .bio__photo { grid-row: 1 / span 2; width: 76px; margin: 0; font-size: 34px; border-radius: 14px; } .bio__photo { object-position: 50% 15%; } .bio__name { font-size: 22px; align-self: end; } .bio__card .muted { margin: 0; align-self: start; } }
 </style>
