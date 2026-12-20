@@ -46,7 +46,8 @@ const tiers = [
 const faqs = [
   { q: 'Why build on Wix?', a: 'Modern Wix and Wix Studio sites are fast, secure and easy for your team to update, with hosting, security and backups included. As a Wix Legend Partner we know the platform inside out, and we build on WordPress or Shopify when they fit better.' },
   { q: 'Will my new website rank on Google?', a: 'Every site ships with an on-page SEO checklist, structured data, fast load times and a Google Search Console connection, so you start with a head start instead of a handicap.' },
-  { q: 'What if I don’t like the design?', a: 'Our Happiness Guarantee: projects are 50% to start and 50% on delivery, and you can walk away after the first rough draft and owe nothing more.' },
+  { q: 'What if I don’t like the design?', a: 'Our Happiness Guarantee: pay 50% to start and 50% on delivery, and if you don’t love the design concept, you can walk away and owe nothing more. The walk-away applies to the 50% deposit option, not to 12-month installment plans.' },
+  { q: 'Can I pay for my website over time?', a: 'Yes. You can pay over 12 months at 0% interest, so more of your cash stays in your pocket for advertising and campaigns that bring in customers. Installment payments are an obligation owed in full, so the walk-away option doesn’t apply to them.' },
 ];
 const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Website design', serviceType: 'Website design and development', url: canonical('/websites'), provider: { '@id': `${SITE.canonical}/#org` }, areaServed: SITE.areaServed.map((name) => ({ '@type': 'Place', name })) },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];

@@ -70,7 +70,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     outcomes: ['More qualified calls and forms', 'Known cost per lead', 'Rankings that compound month over month'],
     faqs: [
       { q: 'How long does SEO take to work?', a: 'Technical fixes and Google Business improvements can move local rankings in weeks. Competitive keywords usually take three to six months of consistent content and links. Paid ads produce leads from week one while SEO builds.' },
-      { q: 'Do you require long contracts?', a: 'No. Our Happiness Guarantee lets you end a service contract early by paying half of the remaining term, and that payment becomes a credit toward future work.' },
+      { q: 'Do you require long contracts?', a: 'No. Our Happiness Guarantee lets you end a service contract early by paying half of the remaining term, and that payment is held for 12 months as a credit toward another 12-month service contract.' },
       { q: 'How do I know it’s working?', a: 'We track calls, form fills and booked appointments back to their source and report cost per lead and return on ad spend in plain English.' },
     ],
     tool: { href: '/marketing-roi-calculator', label: 'Find your break-even' },
