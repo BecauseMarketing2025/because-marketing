@@ -63,4 +63,4 @@ faq:
 <h2>Step 8: Connect it to your website</h2>
 <p>Your profile and your website work as a team. A website with a page for each service, local proof and clear calls to action gives Google confidence to show your profile more often. If your site isn't pulling its weight, read <a href="/post/signs-your-website-is-costing-you-leads">7 signs your website is costing you leads</a>.</p>
 <h2>Want it done for you?</h2>
-<p>Google Business Profile setup and review systems are part of our <a href="/services/lead-generation">Lead Generation and SEO service</a>. Not sure local search is your best channel? Try the <a href="/marketing-channel-finder">Marketing Channel Finder</a> first.</p>
+<p>Google Business Profile setup and review systems are part of our <a href="/services/seo">SEO services</a>. Not sure local search is your best channel? Try the <a href="/marketing-channel-finder">Marketing Channel Finder</a> first.</p>

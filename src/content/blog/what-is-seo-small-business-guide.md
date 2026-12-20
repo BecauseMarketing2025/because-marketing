@@ -51,4 +51,4 @@ faq:
 <p>Google's AI Overviews and assistants like ChatGPT now answer many questions directly. They still lean heavily on pages that rank well and on trusted sources, so good SEO is the foundation for showing up there too. Read <a href="/post/how-to-show-up-in-ai-overviews-and-chatgpt">how to show up in AI Overviews and ChatGPT</a>.</p>
 <h2>How long it takes and what it costs</h2>
 <p>SEO is a long game that compounds. We cover both questions in detail in <a href="/post/how-long-does-seo-take">how long SEO takes to work</a> and <a href="/post/how-much-does-seo-cost">how much SEO costs for a small business</a>.</p>
-<p>Not sure search is your best channel? The <a href="/marketing-channel-finder">Marketing Channel Finder</a> ranks your options. When you're ready for help, see our <a href="/services/lead-generation">Lead Generation and SEO service</a>.</p>
+<p>Not sure search is your best channel? The <a href="/marketing-channel-finder">Marketing Channel Finder</a> ranks your options. When you're ready for help, see our <a href="/services/seo">SEO services</a>.</p>

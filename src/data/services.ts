@@ -52,7 +52,7 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: 'lead-generation',
     name: 'Lead Generation & SEO',
-    title: 'Lead Generation & SEO Services in Houston',
+    title: 'Lead Generation Services in Houston | Ads, Landing Pages & Tracking',
     description:
       'Get found online and turn clicks into clients. Because Marketing builds measurable lead generation systems: local SEO, Google Business, paid ads, landing pages and tracking.',
     kicker: 'Lead Generation',
@@ -74,6 +74,35 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: 'How do I know it’s working?', a: 'We track calls, form fills and booked appointments back to their source and report cost per lead and return on ad spend in plain English.' },
     ],
     tool: { href: '/marketing-roi-calculator', label: 'Find your break-even' },
+  },
+  {
+    slug: 'seo',
+    name: 'SEO Services',
+    title: 'SEO Company in Houston | Local SEO & AI Search | Because Marketing',
+    description:
+      'Houston SEO services that turn searches into calls: keyword strategy, on-page and technical SEO, local SEO and Google Business Profile, content, links and AI search visibility, with monthly reporting.',
+    kicker: 'Houston SEO services',
+    headline: 'Get found first. Then get the call.',
+    intro:
+      'Most people pick from the first page of Google, the map pack or an AI answer. We make sure your business is there: the right keywords, pages Google understands, a Google Business Profile that wins the map, and content that answers buyers’ questions before your competitors do.',
+    deliverables: [
+      { name: 'Keyword & competitor research', text: 'We map how your buyers actually search, by service, problem and place, and see what is working for the competitors who outrank you.' },
+      { name: 'On-page SEO', text: 'Titles, headings, descriptions, internal links and FAQ structure on every page, so each page targets one clear search.' },
+      { name: 'Technical SEO', text: 'Site speed, mobile, indexing, sitemaps, redirects and schema markup, set up right and watched in Google Search Console.' },
+      { name: 'Local SEO & Google Business Profile', text: 'Profile build-out, categories, services, photos, citations and a review system that helps you win the Google Maps 3-pack.' },
+      { name: 'Content & links', text: 'Service pages, location pages and blog posts that answer real questions, plus listings and links that build authority.' },
+      { name: 'AI search (AEO)', text: 'Structured, quotable answers and schema so ChatGPT, Google AI Overviews and Perplexity can find and cite you.' },
+    ],
+    outcomes: ['More page-one and map-pack rankings', 'More calls and form fills from search', 'Monthly reports in plain English'],
+    faqs: [
+      { q: 'How long does SEO take to work?', a: 'Technical fixes and Google Business Profile improvements can move local rankings in weeks. Competitive keywords usually take three to six months of consistent content and links, and results compound from there.' },
+      { q: 'Do you only do SEO for Houston businesses?', a: 'No. We are based in Houston, TX and do a lot of local SEO for Greater Houston, but we serve businesses across the United States, including statewide and national SEO.' },
+      { q: 'What is the difference between SEO, local SEO and AEO?', a: 'SEO gets your pages ranking in Google’s regular results. Local SEO gets you into the Google Maps 3-pack for searches near your customers. AEO, answer engine optimization, makes your business the source that AI tools like ChatGPT and Google AI Overviews quote and recommend.' },
+      { q: 'How do I know SEO is working?', a: 'We track rankings, search impressions and clicks in Google Search Console, and calls, forms and booked appointments back to their source, then report what moved and what we are doing next.' },
+      { q: 'Do you require long contracts?', a: 'No. Our Happiness Guarantee lets you end a service contract early by paying half of the remaining term, and that payment is held for 12 months as a credit toward another 12-month service contract.' },
+    ],
+    tool: { href: '/marketing-roi-calculator', label: 'What new leads are worth' },
+    work: ['know-your-worth-counseling', 'truly-guided-plumbing', 'rohmtek'],
   },
   {
     slug: 'social-media-marketing',
