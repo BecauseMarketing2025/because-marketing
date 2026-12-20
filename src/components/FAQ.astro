@@ -7,7 +7,7 @@ const { items, title = 'Questions, answered.' } = Astro.props;
     <div><p class="kicker">FAQ</p><h2 class="h2" id="faq-title">{title}</h2></div>
     <div>
       {items.map((f, i) => (
-        <details class="faq__item" open={i === 0}>
+        <details class="faq__item" name="faq" open={i === 0}>
           <summary><span>{f.q}</span><i aria-hidden="true"></i></summary>
           <p>{f.a}</p>
         </details>
@@ -15,6 +15,15 @@ const { items, title = 'Questions, answered.' } = Astro.props;
     </div>
   </div>
 </section>
+<script>
+  // Only one FAQ answer open at a time. The details `name` attribute does this
+  // natively in current browsers; this covers older ones that ignore it.
+  document.addEventListener('toggle', (e) => {
+    const d = e.target as HTMLDetailsElement;
+    if (!(d instanceof HTMLDetailsElement) || !d.open || !d.classList.contains('faq__item')) return;
+    document.querySelectorAll<HTMLDetailsElement>('details.faq__item[open]').forEach((o) => { if (o !== d) o.open = false; });
+  }, true);
+</script>
 <style>
   .faq__grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(28px, 5vw, 72px); }
   @media (max-width: 860px) { .faq__grid { grid-template-columns: 1fr; } }
