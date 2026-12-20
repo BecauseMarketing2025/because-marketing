@@ -19,8 +19,8 @@ const src = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
 // official logo + BRANDON BAIN FOUNDER on a timer. Set to false to switch it off.
 // The timer (Dec 20) is the match itself: while the fire phoenix shows, the matchstick chars down toward the
 // fingers; when the char reaches them the flame flares and the logo burns in. While the logo shows, the char
-// draws back up the stick (the match is reborn) and then the fire returns. A thin fuse under the kicker burns
-// in step, so phones (where the stick is cropped) still see the countdown. Pointing at the copy or the art pauses it.
+// draws back up the stick and the spent fuse grows back dark; at full length it relights and the fire returns (4s each).
+// The fuse under the kicker keeps phones (where the stick is cropped) in step. Pointing at the copy or the art pauses it.
 const PHOENIX_VIDEO = true;
 ---
 <div class="match" aria-hidden="true" data-match data-curve={CURVE.join(',')} data-fps={MATCH_FPS}>
@@ -161,9 +161,12 @@ const PHOENIX_VIDEO = true;
     background: rgba(246, 242, 236, .08); opacity: 0; transition: opacity .5s ease; }
   :global(.hero--match.fuse-on .hero__fuse) { opacity: 1; }
   :global(.hero__fuse)::before { content: ''; position: absolute; top: 0; bottom: 0; right: 0; left: calc(var(--fuse, 0) * 100%); border-radius: 2px;
-    background: linear-gradient(90deg, #FF3B1F, #FF6A13 40%, #FFAE2B); opacity: .7; }
+    background: linear-gradient(90deg, #FF3B1F, #FF6A13 40%, #FFAE2B); opacity: .7; transition: opacity .5s ease, filter .5s ease; }
+  /* While the logo shows, the spent fuse grows back dark and unlit; at full length it catches again and the fire returns. */
+  :global(.hero--match.phx-peek .hero__fuse)::before { opacity: .45; filter: saturate(.35) brightness(.38); }
   :global(.hero__fuse i) { position: absolute; top: 50%; left: calc(var(--fuse, 0) * 100%); width: 6px; height: 6px; margin: -3px; border-radius: 50%;
-    background: #ffe08a; box-shadow: 0 0 2px 1px #fff3, 0 0 8px 3px rgba(255, 106, 19, calc(.6 + var(--k) * .4)); }
+    background: #ffe08a; box-shadow: 0 0 2px 1px #fff3, 0 0 8px 3px rgba(255, 106, 19, calc(.6 + var(--k) * .4)); transition: opacity .3s ease, transform .3s ease; }
+  :global(.hero--match.phx-peek .hero__fuse i) { opacity: 0; transform: scale(.3); }
   /* Paused (pointer on the copy or the art): the spark smoulders slowly instead of moving. */
   :global(.hero--match.fuse-hold .hero__fuse i) { animation: fuseHold 1.6s ease-in-out infinite; }
   @keyframes fuseHold { 50% { transform: scale(.6); opacity: .6; } }
@@ -428,11 +431,11 @@ const PHOENIX_VIDEO = true;
           };
           drop();
         };
-        // Auto ignite on the burning-match timer: the fire phoenix shows while the match chars down (VIEW ms), then
+        // Auto ignite on the burning-match timer: the fire phoenix shows while the match chars down and the fuse burns (VIEW ms), then
         // the flame flares and burns into the official logo while the headline spells BRANDON BAIN FOUNDER; the
-        // char then draws back up for VIEW ms and the fire returns. Repeats while the hero is on screen.
+        // char draws back up and the fuse grows back dark for VIEW ms, then it relights and the fire returns. Repeats while the hero is on screen.
         // The clock only runs while the hero is visible and the pointer isn't resting on the copy or the art.
-        const VIEW = 9000;
+        const VIEW = 4000;
         let elapsed = 0, held = false;
         const flip = () => {
           const on = !hero.classList.contains('phx-peek');
