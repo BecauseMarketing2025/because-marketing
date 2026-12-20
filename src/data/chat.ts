@@ -166,13 +166,13 @@ export const CHAT_FAQ: ChatFaq[] = [
 
   // ---------- Working with us ----------
   { id: 'response-time', topic: 'work', q: 'How quickly will I hear back?',
-    a: 'We reply to every form within one business day. If it’s urgent, call us at 713.855.6022 or grab a time on the calendar.',
+    a: 'We reply to every form within one business day. If it’s urgent, call us at 281.940.4104 or grab a time on the calendar.',
     keys: 'reply respond response contact hear back quickly',
-    links: [{ label: 'Call 713.855.6022', href: 'tel' }, { label: 'Book a call', href: 'calendly' }], next: ['how-start', 'contact'] },
+    links: [{ label: 'Call 281.940.4104', href: 'tel' }, { label: 'Book a call', href: 'calendly' }], next: ['how-start', 'contact'] },
   { id: 'contact', topic: 'work', q: 'How can I reach a real person?',
-    a: 'Any time you like. Call 713.855.6022, email brandon@becausemarketing.net, or book a 15-minute call. You can also send a question right here and we’ll reply by email.',
+    a: 'Any time you like. Call 281.940.4104, email brandon@becausemarketing.net, or book a 15-minute call. You can also send a question right here and we’ll reply by email.',
     keys: 'human person talk call phone email speak representative agent contact',
-    links: [{ label: 'Call 713.855.6022', href: 'tel' }, { label: 'Email us', href: 'mailto' }, { label: 'Book a call', href: 'calendly' }], next: ['response-time'] },
+    links: [{ label: 'Call 281.940.4104', href: 'tel' }, { label: 'Email us', href: 'mailto' }, { label: 'Book a call', href: 'calendly' }], next: ['response-time'] },
   { id: 'who-founded', topic: 'work', q: 'Who is behind Because Marketing?',
     a: 'Because Marketing was founded by Brandon Bain, a sales optimization strategist who built a successful network security start-up before spending well over a decade developing marketing strategies for highly competitive industries. Bedhead Marketing, for the bedding industry, is our sister agency.',
     keys: 'founder owner brandon team about who',
