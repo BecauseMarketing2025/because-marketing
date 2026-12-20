@@ -36,7 +36,9 @@
 
 /* ============ Reset ============ */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 16px); }
+/* clip (not hidden) on both html and body: nothing wider than the screen can make phones scroll sideways, and
+   neither becomes a scroll container, so position: sticky keeps working. */
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 16px); overflow-x: clip; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;

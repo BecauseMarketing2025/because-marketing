@@ -43,5 +43,7 @@ const features = [
   .feat .h2 { margin: 0; } .feat .lead { margin: 0; font-size: 18px; }
   .feat__n { position: absolute; right: 0; top: 40px; font: 900 14px/1 var(--display); color: var(--muted); }
   .quote { padding: clamp(32px, 6vw, 80px); }
+  /* "COMPETITORS." is one long word: on phones it shrinks to fit the card instead of running off the screen. */
+  .quote .h1 { font-size: min(clamp(40px, 6.2vw, 88px), 8.4vw); }
   @media (max-width: 860px) { .feats { grid-template-columns: 1fr; } }
 </style>

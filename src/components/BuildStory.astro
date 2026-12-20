@@ -668,7 +668,9 @@ const SWATCH = [['#FF3B1F', 'Ember'], ['#FF6A13', 'Flame'], ['#FFAE2B', 'Blaze']
 
   /* ---------- Phones and small tablets: no pin, a swipeable carousel ---------- */
   @media (max-width: 900px) {
-    .bs { padding-block: clamp(56px, 12vw, 96px); }
+    /* The light sweep (.bs__wipe) reaches 30% past the canvas on each side; without the pinned stage's clip it
+       widened the page on phones and let it scroll sideways. */
+    .bs { padding-block: clamp(56px, 12vw, 96px); overflow-x: clip; }
     .bs__grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
     .bs__grid { grid-template-areas: none; grid-template-rows: none; }
     .bs__canvas-wrap, .bs__panels, .bs__bar { grid-area: auto; }
