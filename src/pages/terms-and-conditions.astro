@@ -1,19 +1,32 @@
 ---
 import Legal from '../layouts/Legal.astro';
+import { SITE } from '../data/site';
 import { u } from '../data/url';
 ---
 <Legal title="Terms and Conditions" description="Terms and conditions for using becausemarketing.net and its free tools." path="/terms-and-conditions" updated="December 2026">
-  <p>By using becausemarketing.net you agree to these terms.</p>
+  <p>By using becausemarketing.net you agree to these terms and to our <a href={u("/privacy")}>Privacy Policy</a>. If you don’t agree, please don’t use the site.</p>
   <h2>Use of the site</h2>
   <p>Content on this site is provided for general information. You may share links to our pages and articles; please don’t republish our content in full without permission.</p>
+  <h2>Acceptable use</h2>
+  <p>Please don’t use the site to break the law, send spam or harmful code through our forms, try to get into parts of the site or its systems you aren’t meant to reach, or copy the site in bulk with automated tools.</p>
+  <h2>What you send us</h2>
+  <p>When you submit a form, you confirm the information is accurate and yours to share. Sending a form doesn’t create a client relationship; that starts only with a signed agreement.</p>
   <h2>Calculators and estimates</h2>
   <p>Our calculators and estimators provide general guidelines and rough estimates only. They are not quotes, financial advice or guarantees of results. Official pricing is provided in a written proposal.</p>
   <h2>Services</h2>
   <p>Client engagements are governed by a separate written agreement, including the terms of our <a href={u("/happiness-guarantee")}>Happiness Guarantee</a>.</p>
   <h2>Intellectual property</h2>
   <p>The Because Marketing name, logo, “Your Brand On Fire” tagline and site content are our property. Client names and work samples are shown with permission and remain the property of their owners.</p>
+  <h2>Third-party links and services</h2>
+  <p>The site links to and embeds other services, such as Google, YouTube, Calendly and our sister company’s site. We aren’t responsible for their content or practices, and their own terms apply.</p>
+  <h2>Accessibility</h2>
+  <p>We want the site to work for everyone. See our <a href={u("/accessibility")}>Accessibility Statement</a> for the settings available and how to report a barrier.</p>
   <h2>Limitation of liability</h2>
   <p>The site is provided “as is”. To the fullest extent permitted by law, Because Marketing is not liable for any damages arising from use of the site or reliance on its content.</p>
+  <h2>Governing law</h2>
+  <p>These terms are governed by the laws of the State of Texas. Any dispute will be handled in the state or federal courts in Harris County, Texas.</p>
   <h2>Changes</h2>
   <p>We may update these terms from time to time. Continued use of the site means you accept the current version.</p>
+  <h2>Contact</h2>
+  <p>Questions about these terms? Call <a href={SITE.phoneHref}>{SITE.phone}</a> or email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
 </Legal>

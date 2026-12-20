@@ -43,7 +43,7 @@ const { title = 'Ready to catch fire?', text = 'Tell us where you want to go. We
   // Start the match clip only when the closing card is close to the screen; reduced motion keeps the still.
   const box = document.querySelector<HTMLElement>('[data-cta-match]');
   const v = box?.querySelector('video');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator as any).connection?.saveData;
+  const calm = (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-motion')) || (navigator as any).connection?.saveData;
   if (box && v && !calm) {
     new IntersectionObserver(([e]) => {
       if (e.isIntersecting) {

@@ -102,7 +102,7 @@ void main(){
     }).observe(c);
   }
 
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!(matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-motion'))) {
     document.querySelectorAll<HTMLCanvasElement>('canvas[data-ember-line]').forEach(start);
   }
 </script>

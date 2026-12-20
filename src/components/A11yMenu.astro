@@ -1,0 +1,156 @@
+---
+// Accessibility menu: a round button fixed to the bottom-left corner (the chat widget owns bottom-right).
+// It opens a panel of display settings. Each one is a class on <html> (html.a11y-<key>), saved in
+// localStorage under "bm-a11y" and re-applied by a tiny inline script in Base.astro's <head> before first
+// paint, so a choice carries across pages with no flash. These settings help visitors; they don't replace
+// the site's own accessible markup (alt text, labels, contrast, keyboard support).
+const OPTIONS = [
+  { key: 'contrast', label: 'High contrast', hint: 'Brighter text, solid colors' },
+  { key: 'links', label: 'Highlight links', hint: 'Underline every link' },
+  { key: 'font', label: 'Readable font', hint: 'Plain, wider-spaced type' },
+  { key: 'spacing', label: 'Text spacing', hint: 'More room between lines and words' },
+  { key: 'motion', label: 'Stop animations', hint: 'Pause motion and video' },
+  { key: 'cursor', label: 'Big cursor', hint: 'Larger mouse pointer' },
+];
+---
+<div class="a11y" data-a11y>
+  <button class="a11y__btn" type="button" aria-expanded="false" aria-controls="a11y-panel" data-a11y-toggle>
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><circle cx="12" cy="4.2" r="2.1" fill="currentColor"/><path d="M4.5 8.2c2.4.7 4.9 1 7.5 1s5.1-.3 7.5-1M12 9.2v4.6m0 0-3.2 7m3.2-7 3.2 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="sr-only">Accessibility settings</span>
+  </button>
+  <div class="a11y__panel" id="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-title" hidden>
+    <div class="a11y__head">
+      <h2 id="a11y-title">Accessibility</h2>
+      <button class="a11y__x" type="button" data-a11y-close><span aria-hidden="true">×</span><span class="sr-only">Close accessibility settings</span></button>
+    </div>
+    <div class="a11y__size" role="group" aria-labelledby="a11y-size-l">
+      <span id="a11y-size-l">Text size</span>
+      <div>
+        <button type="button" data-a11y-size="-1"><span aria-hidden="true">A−</span><span class="sr-only">Smaller text</span></button>
+        <output data-a11y-size-out aria-live="polite">100%</output>
+        <button type="button" data-a11y-size="1"><span aria-hidden="true">A+</span><span class="sr-only">Larger text</span></button>
+      </div>
+    </div>
+    <ul class="a11y__opts">
+      {OPTIONS.map((o) => (
+        <li>
+          <button type="button" role="switch" aria-checked="false" data-a11y-opt={o.key}>
+            <span class="a11y__lbl"><b>{o.label}</b><small>{o.hint}</small></span>
+            <span class="a11y__sw" aria-hidden="true"></span>
+          </button>
+        </li>
+      ))}
+    </ul>
+    <div class="a11y__foot">
+      <button type="button" class="a11y__reset" data-a11y-reset>Reset all</button>
+      <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/accessibility`}>Accessibility statement</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .a11y { position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: calc(max(16px, env(safe-area-inset-bottom)) + var(--cc-h, 0px)); z-index: 99; transition: bottom .3s var(--ease-out); }
+  :global(html.intro) .a11y { visibility: hidden; }
+  .a11y__btn { display: grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 50%; color: #140700; background: var(--fire); box-shadow: 0 10px 30px -8px rgba(255, 90, 20, .7), 0 0 0 2px rgba(11, 10, 12, .8); transition: transform .2s var(--ease-out); }
+  .a11y__btn:hover { transform: scale(1.06); }
+  .a11y__btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 50%; }
+  .a11y__panel { position: absolute; left: 0; bottom: 64px; width: min(340px, calc(100vw - 32px)); max-height: calc(100dvh - 170px - var(--cc-h, 0px)); overflow: auto; padding: 18px; border-radius: var(--radius); background: var(--bg-2); border: 1px solid var(--line-2); box-shadow: var(--shadow); color: var(--ink); font: 400 15px/1.4 var(--body); }
+  .a11y__panel[hidden] { display: none; }
+  .a11y__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .a11y__head h2 { font: 800 20px/1 var(--display); margin: 0; }
+  .a11y__x { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-2); background: transparent; font-size: 22px; line-height: 1; }
+  .a11y__size { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 12px; background: var(--bg-3); margin-bottom: 8px; font-weight: 600; }
+  .a11y__size > div { display: flex; align-items: center; gap: 8px; }
+  .a11y__size button { min-width: 44px; height: 40px; border-radius: 10px; border: 1px solid var(--line-2); background: transparent; font-weight: 700; }
+  .a11y__size output { min-width: 46px; text-align: center; font-variant-numeric: tabular-nums; }
+  .a11y__opts { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .a11y__opts button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 12px; border: 1px solid transparent; background: var(--bg-3); text-align: left; }
+  .a11y__opts button[aria-checked='true'] { border-color: var(--fire-3); }
+  .a11y__lbl { display: grid; gap: 2px; } .a11y__lbl small { color: var(--ink-2); font-size: 13px; }
+  .a11y__sw { flex: none; width: 40px; height: 24px; border-radius: 12px; background: var(--line-2); position: relative; transition: background .2s; }
+  .a11y__sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); transition: transform .2s var(--ease-out); }
+  [aria-checked='true'] .a11y__sw { background: var(--fire-2); }
+  [aria-checked='true'] .a11y__sw::after { transform: translateX(16px); }
+  .a11y__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; font-size: 14px; }
+  .a11y__reset { border: 1px solid var(--line-2); background: transparent; border-radius: 999px; padding: 8px 16px; font-weight: 600; }
+  .a11y__foot a { color: var(--ink-2); }
+  @media (max-width: 600px) { .a11y__btn { width: 46px; height: 46px; } .a11y__panel { bottom: 58px; } }
+
+  /* ---------- The settings themselves (classes on <html>) ---------- */
+  /* Text size: every font size on the site is in px, so scaling is done with zoom on the page body. */
+  :global(html.a11y-t1 body) { zoom: 1.12; }
+  :global(html.a11y-t2 body) { zoom: 1.25; }
+  :global(html.a11y-t3 body) { zoom: 1.4; }
+  :global(html.a11y-t-1 body) { zoom: .92; }
+
+  /* High contrast: pure black and white, and the fire gradient (used for buttons and gradient headline words)
+     becomes one solid bright yellow, so gradient text turns into solid, readable text. */
+  :global(html.a11y-contrast) { --bg: #000; --bg-2: #000; --bg-3: #141414; --ink: #fff; --ink-2: #fff; --muted: #e6e6e6; --line: rgba(255,255,255,.5); --line-2: rgba(255,255,255,.75); --fire: linear-gradient(#ffd23f, #ffd23f); --fire-1: #ffd23f; --fire-2: #ffd23f; --fire-3: #ffd23f; --cream: #fff; --cream-ink: #000; }
+  :global(html.a11y-contrast body) { background: #000; }
+  :global(html.a11y-contrast .section--cream) { --fire: linear-gradient(#000, #000); }
+  :global(html.a11y-contrast .section--cream :is(p, li, small, .muted, .pill)) { color: #000 !important; }
+  :global(html.a11y-contrast :not(.section--cream) :is(p, li, small, .muted)) { color: #fff; }
+  :global(html.a11y-contrast .btn--fire) { color: #000 !important; box-shadow: none; }
+
+  :global(html.a11y-links a:not(.btn):not(.a11y *)) { text-decoration: underline !important; text-decoration-thickness: 2px !important; text-underline-offset: 3px !important; }
+  :global(html.a11y-links a:not(.a11y *)) { outline: 1px dashed currentColor; outline-offset: 2px; }
+
+  :global(html.a11y-font) { --display: Verdana, Tahoma, 'Segoe UI', Arial, sans-serif; --body: Verdana, Tahoma, 'Segoe UI', Arial, sans-serif; }
+  :global(html.a11y-font :is(h1, h2, h3, h4)) { font-stretch: 100% !important; letter-spacing: 0 !important; }
+
+  :global(html.a11y-spacing body *:not(.a11y *)) { line-height: 1.8 !important; letter-spacing: .06em !important; word-spacing: .16em !important; }
+  :global(html.a11y-spacing p) { margin-bottom: 2em !important; }
+
+  :global(html.a11y-motion *), :global(html.a11y-motion *::before), :global(html.a11y-motion *::after) { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+
+  :global(html.a11y-cursor), :global(html.a11y-cursor *) { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'%3E%3Cpath d='M3 2l7.5 19 2.6-7.4L21 11z' fill='%23000' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto !important; }
+</style>
+
+<script>
+  const KEY = 'bm-a11y';
+  const root = document.documentElement;
+  const box = document.querySelector<HTMLElement>('[data-a11y]');
+  if (box) {
+    const btn = box.querySelector<HTMLButtonElement>('[data-a11y-toggle]')!;
+    const panel = box.querySelector<HTMLElement>('#a11y-panel')!;
+    const out = box.querySelector<HTMLOutputElement>('[data-a11y-size-out]')!;
+    const SIZES = [-1, 0, 1, 2, 3];
+    const PCT: Record<number, string> = { [-1]: '92%', 0: '100%', 1: '112%', 2: '125%', 3: '140%' };
+    type State = { size: number; on: string[] };
+    const read = (): State => {
+      try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); return { size: s.size || 0, on: Array.isArray(s.on) ? s.on : [] }; } catch { return { size: 0, on: [] }; }
+    };
+    let state = read();
+    const apply = () => {
+      Array.from(root.classList).filter((c) => c.startsWith('a11y-')).forEach((c) => root.classList.remove(c));
+      if (state.size) root.classList.add(`a11y-t${state.size}`);
+      state.on.forEach((k) => root.classList.add(`a11y-${k}`));
+      out.textContent = PCT[state.size];
+      box.querySelectorAll<HTMLButtonElement>('[data-a11y-opt]').forEach((b) => b.setAttribute('aria-checked', String(state.on.includes(b.dataset.a11yOpt!))));
+      // Stop animations also pauses autoplaying video.
+      if (state.on.includes('motion')) document.querySelectorAll('video').forEach((v) => { v.pause(); v.autoplay = false; });
+      try { if (state.size || state.on.length) localStorage.setItem(KEY, JSON.stringify(state)); else localStorage.removeItem(KEY); } catch {}
+    };
+    apply();
+    const open = (yes: boolean) => {
+      panel.hidden = !yes;
+      btn.setAttribute('aria-expanded', String(yes));
+      if (yes) panel.querySelector<HTMLElement>('[data-a11y-size="1"]')?.focus();
+    };
+    btn.addEventListener('click', () => open(panel.hidden));
+    box.querySelector('[data-a11y-close]')!.addEventListener('click', () => { open(false); btn.focus(); });
+    box.querySelectorAll<HTMLButtonElement>('[data-a11y-size]').forEach((b) => b.addEventListener('click', () => {
+      const i = SIZES.indexOf(state.size) + Number(b.dataset.a11ySize);
+      state.size = SIZES[Math.max(0, Math.min(SIZES.length - 1, i))];
+      apply();
+    }));
+    box.querySelectorAll<HTMLButtonElement>('[data-a11y-opt]').forEach((b) => b.addEventListener('click', () => {
+      const k = b.dataset.a11yOpt!;
+      state.on = state.on.includes(k) ? state.on.filter((x) => x !== k) : [...state.on, k];
+      apply();
+    }));
+    box.querySelector('[data-a11y-reset]')!.addEventListener('click', () => { state = { size: 0, on: [] }; apply(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { open(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (!panel.hidden && !box.contains(e.target as Node)) open(false); });
+  }
+</script>

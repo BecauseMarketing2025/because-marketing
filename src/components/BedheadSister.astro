@@ -119,7 +119,7 @@ const offers = ['Product & brand', '3D & CGI', 'Websites & digital', 'Retail sal
 <script>
   // The award clip loads and plays only while it's on screen (and never with reduced motion).
   const v = document.querySelector<HTMLVideoElement>('[data-bh-video]');
-  if (v && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  if (v && !(matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-motion')) && 'IntersectionObserver' in window) {
     let loaded = false;
     new IntersectionObserver(([e]) => {
       if (e.isIntersecting) {

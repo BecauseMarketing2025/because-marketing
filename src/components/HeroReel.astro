@@ -35,7 +35,7 @@ const ver = (file: string) => {
 
 <script>
   const v = document.querySelector<HTMLVideoElement>('[data-hero-reel]');
-  const ok = matchMedia('(min-width: 1001px) and (prefers-reduced-motion: no-preference)').matches && !(navigator as any).connection?.saveData;
+  const ok = matchMedia('(min-width: 1001px) and (prefers-reduced-motion: no-preference)').matches && !document.documentElement.classList.contains('a11y-motion') && !(navigator as any).connection?.saveData;
   if (v && ok) {
     const start = () => {
       v.src = (v.canPlayType('video/webm; codecs="vp9"') ? v.dataset.webm : v.dataset.mp4) || '';

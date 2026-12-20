@@ -205,7 +205,7 @@ const stats = STATS.filter((s) => !s.text);
 
 <script>
   const s = document.querySelector<HTMLElement>('[data-story]');
-  if (s && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (s && !(matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-motion'))) {
     const clamp = (x: number) => Math.max(0, Math.min(1, x));
     const ramp = (x: number, a: number, b: number) => clamp((x - a) / (b - a));
     const vid = s.querySelector<HTMLVideoElement>('[data-story-video]');
