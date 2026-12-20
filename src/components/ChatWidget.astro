@@ -1,0 +1,554 @@
+---
+// Bottom-right chat assistant: an animated phoenix that answers common questions instantly from src/data/chat.ts,
+// searches them when a visitor types, and hands anything it can't answer to a real person by email.
+// No third-party chat service: answers ship with the page, questions it can't answer post to the same
+// Google Apps Script as the site's other forms (form-name "chat").
+import mark from '../assets/phoenix-mark-96.png';
+import { CHAT_FAQ, CHAT_TOPICS, CHAT_STARTERS } from '../data/chat';
+import { SITE, SERVICES, TOOLS, RESOURCES } from '../data/site';
+import { WORK } from '../data/work';
+import { u } from '../data/url';
+
+const special: Record<string, string> = {
+  calendly: SITE.calendly,
+  tel: SITE.phoneHref,
+  mailto: `mailto:${SITE.email}`,
+  google: SITE.google,
+};
+const faq = CHAT_FAQ.map((f) => ({
+  ...f,
+  links: (f.links ?? []).map((l) => ({ label: l.label, href: special[l.href] ?? u(l.href), ext: !!special[l.href] && l.href !== 'tel' && l.href !== 'mailto' })),
+}));
+// Button labels for pages the AI may link to (it returns paths; the chat shows these names).
+const pages: Record<string, string> = {
+  '/': 'Home', '/services': 'All services', '/websites': 'Website design', '/brand': 'Brand & logo design', '/portfolio': 'Our work',
+  '/about': 'About us', '/contact': 'Contact us', '/project-submit-form': 'Start a project', '/questionnaire': 'Website questionnaire',
+  '/happiness-guarantee': 'Happiness Guarantee', '/site-features': 'What’s in every website', '/blog': 'Read the blog',
+  '/free-resources': 'Free resources', '/strategy-guide': 'Free strategy guide',
+};
+SERVICES.forEach((s) => (pages[s.href] = s.name));
+[...TOOLS, ...RESOURCES].forEach((t) => (pages[t.href] ??= t.name));
+WORK.forEach((w) => (pages[`/portfolio/${w.slug}`] = `${w.short ?? w.client} case study`));
+const data = {
+  faq,
+  pages: Object.fromEntries(Object.entries(pages).map(([p, label]) => [p, { label, href: u(p) }])),
+  topics: CHAT_TOPICS,
+  starters: CHAT_STARTERS,
+  endpoint: import.meta.env.PUBLIC_FORM_ENDPOINT || SITE.formEndpoint || '',
+  calendly: SITE.calendly,
+  phone: SITE.phone,
+  phoneHref: SITE.phoneHref,
+};
+---
+<div class="bmc" data-bmc>
+  <p class="bmc__tease" data-tease hidden>
+    <button type="button" class="bmc__tease-go" data-tease-go>Questions? I’ve got answers, instantly.</button>
+    <button type="button" class="bmc__tease-x" data-tease-x aria-label="Dismiss">×</button>
+  </p>
+
+  <button type="button" class="bmc__fab" data-fab aria-expanded="false" aria-controls="bmc-panel" aria-label="Open chat: questions about Because Marketing">
+    <span class="bmc__halo" aria-hidden="true"></span>
+    <span class="bmc__embers" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <img class="bmc__bird" src={mark.src} width="32" height="48" alt="" aria-hidden="true" decoding="async" />
+    <svg class="bmc__x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <span class="bmc__dot" data-dot aria-hidden="true"></span>
+  </button>
+
+  <section class="bmc__panel" id="bmc-panel" data-panel role="dialog" aria-modal="false" aria-labelledby="bmc-title" hidden>
+    <header class="bmc__head">
+      <span class="bmc__avatar" aria-hidden="true"><img src={mark.src} width="32" height="48" alt="" /></span>
+      <div class="bmc__who">
+        <h2 id="bmc-title">Because Marketing</h2>
+        <p><span class="bmc__live" aria-hidden="true"></span>Instant answers · real people too</p>
+      </div>
+      <button type="button" class="bmc__icon" data-restart aria-label="Start over" title="Start over">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button type="button" class="bmc__icon" data-close aria-label="Close chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+
+    <div class="bmc__log" data-log role="log" aria-live="polite" aria-relevant="additions"></div>
+
+    <form class="bmc__ask" data-ask autocomplete="off">
+      <label class="sr-only" for="bmc-q">Type your question</label>
+      <input id="bmc-q" class="bmc__input" data-q type="text" maxlength="300" placeholder="Type a question…" enterkeyhint="send" />
+      <button class="bmc__send" type="submit" aria-label="Send">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+    <p class="bmc__fine">Prefer to talk? <a href={SITE.calendly} target="_blank" rel="noopener">Book 15 min</a> · <a href={SITE.phoneHref}>{SITE.phone}</a></p>
+  </section>
+</div>
+<script type="application/json" id="bmc-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')}></script>
+
+<script>
+  type Link = { label: string; href: string; ext: boolean };
+  type Faq = { id: string; topic: string; q: string; a: string; keys?: string; links: Link[]; next?: string[] };
+  type Data = { pages: Record<string, { label: string; href: string }>; faq: Faq[]; topics: { id: string; label: string; icon: string }[]; starters: string[]; endpoint: string; calendly: string; phone: string; phoneHref: string };
+  // What the log holds, so the conversation survives moving between pages.
+  type Entry =
+    | { k: 'bot'; text: string; links?: Link[]; id?: string; ai?: boolean }
+    | { k: 'me'; text: string }
+    | { k: 'chips'; label?: string; items: { t: string; v: string }[] }
+    | { k: 'form'; q: string; done?: boolean };
+
+  const root = document.querySelector<HTMLElement>('[data-bmc]');
+  const raw = document.getElementById('bmc-data');
+  if (root && raw) {
+    const D: Data = JSON.parse(raw.textContent || '{}');
+    const byId = new Map(D.faq.map((f) => [f.id, f]));
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const fab = $<HTMLButtonElement>('[data-fab]');
+    const panel = $('[data-panel]');
+    const log = $('[data-log]');
+    const ask = $<HTMLFormElement>('[data-ask]');
+    const input = $<HTMLInputElement>('[data-q]');
+    const tease = $('[data-tease]');
+    const dot = $('[data-dot]');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const KEY = 'bmc:v1';
+    const store = {
+      get(): { log: Entry[]; seen?: boolean; teased?: boolean } { try { return JSON.parse(sessionStorage.getItem(KEY) || '') || { log: [] }; } catch { return { log: [] }; } },
+      set(v: ReturnType<typeof store.get>) { try { sessionStorage.setItem(KEY, JSON.stringify(v)); } catch { /* private mode */ } },
+    };
+    let state = store.get();
+    const save = () => store.set(state);
+    const track = (name: string, params: Record<string, unknown> = {}) => { const g = (window as any).gtag; if (g) g('event', name, params); };
+    let openedAt = 0;
+
+    // ---------- rendering ----------
+    const el = (tag: string, cls?: string, text?: string) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+    const scroll = () => { log.scrollTo({ top: log.scrollHeight, behavior: reduced ? 'auto' : 'smooth' }); };
+
+    function draw(e: Entry, animate = true) {
+      let node: HTMLElement;
+      if (e.k === 'me') node = el('p', 'bmc__msg bmc__msg--me', e.text);
+      else if (e.k === 'bot') {
+        node = el('div', 'bmc__msg bmc__msg--bot');
+        if (e.ai) node.appendChild(el('span', 'bmc__ai', '✦ AI answer'));
+        e.text.split('\n\n').forEach((para) => node.appendChild(el('p', '', para)));
+        if (e.links?.length) {
+          const row = el('div', 'bmc__links');
+          e.links.forEach((l) => {
+            const a = el('a', 'bmc__link', l.label) as HTMLAnchorElement;
+            a.href = l.href;
+            if (l.ext) { a.target = '_blank'; a.rel = 'noopener'; }
+            a.addEventListener('click', () => track('chat_link_click', { link_url: l.href, faq_id: e.id }));
+            row.appendChild(a);
+          });
+          node.appendChild(row);
+        }
+        if (e.id || e.ai) {
+          const fb = el('div', 'bmc__fb');
+          fb.appendChild(el('span', '', 'Helpful?'));
+          [['yes', '👍'], ['no', '👎']].forEach(([v, icon]) => {
+            const b = el('button', 'bmc__fb-b', icon) as HTMLButtonElement;
+            b.type = 'button'; b.setAttribute('aria-label', v === 'yes' ? 'Yes, this helped' : 'No, this didn’t help');
+            b.addEventListener('click', () => {
+              fb.replaceChildren(el('span', '', v === 'yes' ? 'Glad it helped!' : 'Thanks for telling us.'));
+              track('chat_feedback', { faq_id: e.id || 'ai', helpful: v });
+              if (v === 'no') say({ k: 'bot', text: 'Sorry that missed the mark. A real person can answer properly: leave your question below and we’ll email you back, or reach us directly.' }, () => push({ k: 'form', q: '' }));
+            });
+            fb.appendChild(b);
+          });
+          node.appendChild(fb);
+        }
+      } else if (e.k === 'chips') {
+        node = el('div', 'bmc__chips');
+        if (e.label) node.appendChild(el('p', 'bmc__chips-l', e.label));
+        e.items.forEach((it) => {
+          const b = el('button', 'bmc__chip', it.t) as HTMLButtonElement;
+          b.type = 'button';
+          b.addEventListener('click', () => act(it.v, it.t));
+          node.appendChild(b);
+        });
+      } else node = leadForm(e);
+      if (animate && !reduced) node.classList.add('is-new');
+      log.appendChild(node);
+      return node;
+    }
+
+    function push(e: Entry, animate = true) { state.log.push(e); save(); draw(e, animate); scroll(); }
+
+    // Bot replies come after a short "typing" beat, so a wall of text never lands instantly.
+    let busy = false;
+    function say(e: Entry & { k: 'bot' }, then?: () => void) {
+      busy = true;
+      const typing = el('div', 'bmc__typing');
+      typing.setAttribute('aria-label', 'Typing');
+      typing.append(el('i'), el('i'), el('i'));
+      log.appendChild(typing); scroll();
+      const wait = reduced ? 0 : Math.min(1100, 450 + e.text.length * 2);
+      setTimeout(() => { typing.remove(); push(e); busy = false; then?.(); }, wait);
+    }
+
+    const menu = (label = 'Anything else I can help with?'): Entry => ({
+      k: 'chips', label,
+      items: [...D.topics.map((t) => ({ t: `${t.icon} ${t.label}`, v: `topic:${t.id}` })), { t: '🙋 Talk to a person', v: 'human' }],
+    });
+
+    function answer(f: Faq) {
+      track('chat_question', { faq_id: f.id, topic: f.topic });
+      say({ k: 'bot', text: f.a, links: f.links, id: f.id }, () => {
+        const next = (f.next ?? []).map((id) => byId.get(id)).filter(Boolean) as Faq[];
+        push({ k: 'chips', label: 'People also ask', items: [...next.map((n) => ({ t: n.q, v: `q:${n.id}` })), { t: 'Browse topics', v: 'menu' }, { t: '🙋 Talk to a person', v: 'human' }] });
+      });
+    }
+
+    function act(v: string, text: string) {
+      if (busy) return;
+      if (v.startsWith('q:')) { const f = byId.get(v.slice(2)); if (f) { push({ k: 'me', text: f.q }); answer(f); } }
+      else if (v.startsWith('topic:')) {
+        const t = D.topics.find((x) => x.id === v.slice(6));
+        if (!t) return;
+        push({ k: 'me', text: t.label });
+        track('chat_topic', { topic: t.id });
+        say({ k: 'bot', text: `Here’s what people usually ask about ${t.label.toLowerCase()}.` }, () =>
+          push({ k: 'chips', items: [...D.faq.filter((f) => f.topic === t.id).map((f) => ({ t: f.q, v: `q:${f.id}` })), { t: '← All topics', v: 'menu' }] }));
+      } else if (v === 'menu') { push({ k: 'me', text }); say({ k: 'bot', text: 'Sure. Pick a topic:' }, () => push(menu(''))); }
+      else if (v === 'human') {
+        push({ k: 'me', text: 'I’d like to talk to a person' });
+        track('chat_human');
+        say({ k: 'bot', text: `Happy to connect you. Call ${D.phone}, book a free 15-minute call, or leave your question below and we’ll email you back within one business day.`,
+          links: [{ label: 'Book a 15-minute call', href: D.calendly, ext: true }, { label: `Call ${D.phone}`, href: D.phoneHref, ext: false }] }, () => push({ k: 'form', q: '' }));
+      }
+    }
+
+    // ---------- free-text search ----------
+    const STOP = new Set('a an and are as at be can do does for from how i if in is it its me my of on or our so that the this to we what when where which who why will with you your yours im id ive about there any get much'.split(' '));
+    const norm = (s: string) => s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9$% ]+/g, ' ');
+    const stem = (w: string) => w.replace(/(ing|ed|es|s)$/, '');
+    const words = (s: string) => norm(s).split(/\s+/).filter((w) => w.length > 1 && !STOP.has(w)).map(stem);
+    const index = D.faq.map((f) => ({ f, q: new Set(words(f.q)), k: new Set(words(f.keys ?? '')), a: new Set(words(f.a)) }));
+    function search(text: string) {
+      const qs = words(text);
+      if (!qs.length) return [];
+      return index.map(({ f, q, k, a }) => {
+        let s = 0;
+        qs.forEach((w) => {
+          if (q.has(w)) s += 3; else if (k.has(w)) s += 2.5; else if (a.has(w)) s += 0.6;
+          else if (w.length > 3 && [...q, ...k].some((x) => x.startsWith(w) || w.startsWith(x))) s += 1.2;
+        });
+        return { f, s: s / Math.sqrt(qs.length) };
+      }).filter((r) => r.s >= 1.5).sort((x, y) => y.s - x.s);
+    }
+
+    // ---------- AI answers (forms/Chat.gs) ----------
+    // A clear FAQ match is answered instantly from the list above (free and vetted). Anything else goes to the AI,
+    // which has per-visitor, daily and monthly limits on the server. If the AI is off, over a limit, slow or
+    // erroring, the chat quietly answers from the FAQ instead, so visitors never see a difference.
+    const uid = (() => {
+      try {
+        let id = localStorage.getItem('bmc:uid');
+        if (!id) { id = Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join(''); localStorage.setItem('bmc:uid', id); }
+        return id;
+      } catch { return 'anon' + Math.random().toString(36).slice(2, 12); }
+    })();
+    const today = () => new Date().toDateString();
+    const aiCapped = () => { try { return localStorage.getItem('bmc:aicap') === today(); } catch { return false; } };
+    const capAI = () => { try { localStorage.setItem('bmc:aicap', today()); } catch { /* private mode */ } };
+    let aiDown = false; // this page view: the server said the AI is off, busy or over the site's limit
+
+    async function askAI(text: string): Promise<{ reply: string; links: Link[]; handoff: boolean } | null> {
+      if (!D.endpoint || aiDown || aiCapped()) return null;
+      const history = state.log
+        .filter((x) => x.k === 'me' || x.k === 'bot')
+        .slice(0, -1) // the question just asked is sent on its own
+        .slice(-8)
+        .map((x) => ({ r: x.k === 'me' ? 'user' : 'assistant', t: (x as { text: string }).text }));
+      const body = new FormData();
+      body.set('action', 'chat'); body.set('uid', uid); body.set('q', text);
+      body.set('history', JSON.stringify(history)); body.set('page', location.href.split('#')[0]);
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 20000);
+      try {
+        const res = await fetch(D.endpoint, { method: 'POST', body, signal: ctl.signal, headers: { Accept: 'application/json' } });
+        const out = await res.json();
+        if (!out.ok) {
+          if (out.reason === 'user') capAI();
+          else if (out.reason !== 'bad') aiDown = true;
+          return null;
+        }
+        if (out.left === 0) capAI();
+        const links: Link[] = (out.links || []).map((l: string) =>
+          l === 'calendly' ? { label: 'Book a 15-minute call', href: D.calendly, ext: true } : D.pages[l] ? { label: D.pages[l].label, href: D.pages[l].href, ext: false } : null).filter(Boolean);
+        return { reply: String(out.reply || ''), links, handoff: !!out.handoff };
+      } catch { return null; }
+      finally { clearTimeout(timer); }
+    }
+
+    function typing() {
+      const t = el('div', 'bmc__typing');
+      t.setAttribute('aria-label', 'Typing');
+      t.append(el('i'), el('i'), el('i'));
+      log.appendChild(t); scroll();
+      return () => t.remove();
+    }
+
+    function answerFromFaq(text: string, hits: ReturnType<typeof search>) {
+      if (hits.length && (hits.length === 1 || hits[0].s >= 3 || hits[0].s > hits[1].s * 1.4)) {
+        const f = hits[0].f;
+        track('chat_question', { faq_id: f.id, topic: f.topic, via: 'search' });
+        say({ k: 'bot', text: f.a, links: f.links, id: f.id }, () => {
+          const more = hits.slice(1, 3).map((h) => h.f);
+          const next = (more.length ? more : (f.next ?? []).map((id) => byId.get(id)!).filter(Boolean));
+          push({ k: 'chips', label: 'Related questions', items: [...next.map((n) => ({ t: n.q, v: `q:${n.id}` })), { t: 'Not what I asked', v: 'human' }] });
+        });
+      } else if (hits.length) {
+        say({ k: 'bot', text: 'Good question. Is it one of these?' }, () =>
+          push({ k: 'chips', items: [...hits.slice(0, 4).map((h) => ({ t: h.f.q, v: `q:${h.f.id}` })), { t: 'None of these, ask a person', v: 'human' }] }));
+      } else {
+        track('chat_no_match', { search_term: text.slice(0, 100) });
+        say({ k: 'bot', text: 'That one deserves a real answer from our team. Leave your name and email and we’ll reply within one business day.' }, () => push({ k: 'form', q: text }));
+      }
+    }
+
+    ask.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const text = input.value.trim();
+      if (!text || busy) return;
+      input.value = '';
+      push({ k: 'me', text });
+      const hits = search(text);
+      track('chat_search', { search_term: text.slice(0, 100), matched: hits.length ? hits[0].f.id : 'none' });
+      const clear = hits.length && hits[0].s >= 3.5 && (hits.length === 1 || hits[0].s > hits[1].s * 1.6);
+      if (clear) return answerFromFaq(text, hits);
+
+      busy = true;
+      const stop = typing();
+      const ai = await askAI(text);
+      stop(); busy = false;
+      if (!ai || !ai.reply) return answerFromFaq(text, hits);
+      track('chat_ai_answer', { handoff: ai.handoff });
+      push({ k: 'bot', text: ai.reply, links: ai.links, ai: true });
+      if (ai.handoff) push({ k: 'form', q: text });
+      else {
+        const related = hits.slice(0, 2).map((h) => ({ t: h.f.q, v: `q:${h.f.id}` }));
+        push({ k: 'chips', label: related.length ? 'Related questions' : '', items: [...related, { t: 'Browse topics', v: 'menu' }, { t: '🙋 Talk to a person', v: 'human' }] });
+      }
+    });
+
+    // ---------- hand-off form ----------
+    function leadForm(e: Entry & { k: 'form' }) {
+      const box = el('form', 'bmc__lead') as HTMLFormElement;
+      if (e.done) { box.appendChild(el('p', 'bmc__lead-ok', 'Sent. We’ll be in touch within one business day.')); return box; }
+      const uid = Math.random().toString(36).slice(2, 7);
+      box.innerHTML = `
+        <p class="sr-only"><label>Leave this empty <input name="company_url" tabindex="-1" autocomplete="off" /></label></p>
+        <label class="bmc__lab" for="n${uid}">Name</label><input class="bmc__in" id="n${uid}" name="name" autocomplete="name" required />
+        <label class="bmc__lab" for="e${uid}">Email</label><input class="bmc__in" id="e${uid}" name="email" type="email" autocomplete="email" required />
+        <label class="bmc__lab" for="m${uid}">Your question</label><textarea class="bmc__in" id="m${uid}" name="message" rows="3" required></textarea>
+        <button class="bmc__go" type="submit">Send to the team</button>
+        <p class="bmc__st" role="status"></p>`;
+      (box.querySelector('textarea') as HTMLTextAreaElement).value = e.q;
+      box.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const st = box.querySelector<HTMLElement>('.bmc__st')!;
+        const btn = box.querySelector<HTMLButtonElement>('button')!;
+        if (!D.endpoint) { st.textContent = `Online messages aren’t switched on here yet. Please call ${D.phone}.`; return; }
+        const body = new FormData(box);
+        body.set('form-name', 'chat');
+        body.set('spark', 'fire');
+        body.set('t', String(Date.now() - openedAt));
+        body.set('page', location.href.split('#')[0]);
+        const convo = state.log.filter((x) => x.k === 'me').map((x) => (x as { text: string }).text).slice(-8).join(' | ');
+        if (convo) body.set('chat_history', convo);
+        btn.disabled = true; st.textContent = 'Sending…';
+        try {
+          const res = await fetch(D.endpoint, { method: 'POST', body, headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error(String(res.status));
+          const out = await res.json().catch(() => ({ ok: true }));
+          if (out.ok === false) { st.textContent = out.error || 'Please check the form and try again.'; btn.disabled = false; return; }
+          e.done = true; save();
+          box.replaceChildren(el('p', 'bmc__lead-ok', 'Sent. We’ll be in touch within one business day.'));
+          track('generate_lead', { form_name: 'chat' });
+          say({ k: 'bot', text: 'Thank you! Your question is with our team. Anything else while you’re here?' }, () => push(menu('')));
+        } catch {
+          st.textContent = `Something went wrong. Please call ${D.phone}.`;
+          btn.disabled = false;
+        }
+      });
+      return box;
+    }
+
+    // ---------- open / close ----------
+    const greet = () => {
+      const h = new Date().getHours();
+      const hi = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+      return `${hi}, and welcome to Because Marketing! I can answer most questions about our services, pricing and process right away. What can I help you with?`;
+    };
+    function start() {
+      log.replaceChildren();
+      state.log = [];
+      say({ k: 'bot', text: greet() }, () => {
+        push({ k: 'chips', label: 'Popular questions', items: D.starters.map((id) => byId.get(id)!).filter(Boolean).map((f) => ({ t: f.q, v: `q:${f.id}` })) });
+        push(menu('Or browse by topic'));
+      });
+    }
+
+    function open() {
+      if (!panel.hidden) return;
+      openedAt = Date.now();
+      hideTease(true);
+      dot.hidden = true;
+      panel.hidden = false;
+      root.classList.add('is-open');
+      fab.setAttribute('aria-expanded', 'true');
+      fab.setAttribute('aria-label', 'Close chat');
+      if (!log.childElementCount) { if (state.log.length) { state.log.forEach((e) => draw(e, false)); log.scrollTop = log.scrollHeight; } else start(); }
+      state.seen = true; save();
+      track('chat_open', { page_location: location.href });
+      // Phones: don't pop the keyboard over the answers. Desktop: ready to type.
+      if (matchMedia('(min-width: 600px)').matches) setTimeout(() => input.focus({ preventScroll: true }), 50);
+    }
+    function close() {
+      panel.hidden = true;
+      root.classList.remove('is-open');
+      fab.setAttribute('aria-expanded', 'false');
+      fab.setAttribute('aria-label', 'Open chat: questions about Because Marketing');
+      fab.focus({ preventScroll: true });
+    }
+    fab.addEventListener('click', () => (panel.hidden ? open() : close()));
+    $('[data-close]').addEventListener('click', close);
+    $('[data-restart]').addEventListener('click', () => { if (!busy) start(); });
+    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !panel.hidden) close(); });
+
+    // ---------- teaser bubble: once per visit, after the visitor has had time to look around ----------
+    function hideTease(forGood = false) { tease.hidden = true; if (forGood) { state.teased = true; save(); } }
+    $('[data-tease-x]').addEventListener('click', () => hideTease(true));
+    $('[data-tease-go]').addEventListener('click', open);
+    if (!state.teased && !state.seen) {
+      const t = window.setTimeout(() => {
+        if (!panel.hidden || document.documentElement.classList.contains('intro')) return;
+        tease.hidden = false; dot.hidden = false;
+        state.teased = true; save();
+        window.setTimeout(() => hideTease(), 12000);
+      }, 14000);
+      addEventListener('pagehide', () => clearTimeout(t));
+    }
+    dot.hidden = true;
+  }
+</script>
+
+<style>
+  .bmc { --bmc-r: 20px; position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 95; font-family: var(--body); }
+  :global(html.intro) .bmc, :global(html.menu-open) .bmc { opacity: 0; pointer-events: none; }
+
+  /* ---------- launcher: the phoenix, alive ---------- */
+  .bmc__fab { position: relative; display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border-radius: 50%; cursor: pointer; color: var(--ink);
+    background: radial-gradient(70% 70% at 50% 70%, #2a1208 0%, #120c0e 70%); border: 1px solid rgba(255, 120, 40, .45);
+    box-shadow: 0 14px 40px -10px rgba(0, 0, 0, .8), 0 0 0 0 rgba(255, 90, 20, .5); transition: transform .35s var(--ease-out), border-color .3s; animation: bmcPulse 3.2s ease-in-out infinite; }
+  .bmc__fab:hover { transform: translateY(-3px) scale(1.04); border-color: var(--fire-3); }
+  .bmc__fab:focus-visible { outline: 2px solid var(--fire-3); outline-offset: 4px; }
+  .bmc__halo { position: absolute; inset: 6px; border-radius: 50%; background: radial-gradient(circle at 50% 65%, rgba(255, 140, 40, .55), transparent 65%); filter: blur(6px); animation: bmcHalo 2.4s ease-in-out infinite; }
+  .bmc__bird { position: relative; width: 26px; height: 39px; object-fit: contain; transform-origin: 50% 90%; filter: drop-shadow(0 0 6px rgba(255, 110, 30, .8)); animation: bmcFlicker 2.8s ease-in-out infinite; }
+  .bmc__fab:hover .bmc__bird { animation: bmcFlap .7s ease-in-out infinite; }
+  .bmc__x { position: absolute; width: 22px; height: 22px; opacity: 0; transform: rotate(-90deg) scale(.6); transition: opacity .25s, transform .35s var(--ease-out); }
+  .is-open .bmc__bird, .is-open .bmc__embers { opacity: 0; transform: scale(.6); transition: opacity .2s, transform .3s; }
+  .is-open .bmc__x { opacity: 1; transform: none; }
+  .is-open .bmc__fab { animation: none; }
+  .bmc__embers { position: absolute; inset: 0; pointer-events: none; transition: opacity .2s; }
+  .bmc__embers i { position: absolute; bottom: 18px; left: 50%; width: 3px; height: 3px; border-radius: 50%; background: var(--fire-3); box-shadow: 0 0 6px var(--fire-2); opacity: 0; animation: bmcEmber 2.6s ease-out infinite; }
+  .bmc__embers i:nth-child(2) { left: 38%; animation-delay: .7s; animation-duration: 3s; }
+  .bmc__embers i:nth-child(3) { left: 62%; animation-delay: 1.4s; animation-duration: 2.3s; }
+  .bmc__embers i:nth-child(4) { left: 46%; animation-delay: 2s; animation-duration: 3.4s; }
+  .bmc__dot { position: absolute; top: 2px; right: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--fire-1); border: 2px solid var(--bg); }
+  .bmc__dot[hidden] { display: none; }
+
+  @keyframes bmcPulse { 0%, 100% { box-shadow: 0 14px 40px -10px rgba(0,0,0,.8), 0 0 0 0 rgba(255,90,20,.45); } 50% { box-shadow: 0 14px 40px -10px rgba(0,0,0,.8), 0 0 0 10px rgba(255,90,20,0); } }
+  @keyframes bmcHalo { 0%, 100% { opacity: .65; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.08); } }
+  @keyframes bmcFlicker { 0%, 100% { transform: translateY(0) scale(1) skewX(0); } 20% { transform: translateY(-1px) scale(1.03, .98) skewX(-1.5deg); } 45% { transform: translateY(-2px) scale(.98, 1.03) skewX(1deg); } 70% { transform: translateY(-1px) scale(1.02) skewX(-.5deg); } }
+  @keyframes bmcFlap { 0%, 100% { transform: translateY(-2px) scale(1.08, 1); } 50% { transform: translateY(-5px) scale(.94, 1.06); } }
+  @keyframes bmcEmber { 0% { opacity: 0; transform: translate(0, 0) scale(1); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx, 4px), -38px) scale(.3); } }
+  .bmc__embers i:nth-child(odd) { --dx: -5px; }
+
+  /* ---------- teaser ---------- */
+  .bmc__tease { position: absolute; right: 0; bottom: 78px; display: flex; align-items: flex-start; gap: 4px; margin: 0; width: max-content; max-width: min(260px, calc(100vw - 40px));
+    padding: 12px 8px 12px 16px; border-radius: 16px 16px 4px 16px; background: var(--cream); color: var(--cream-ink); box-shadow: var(--shadow); animation: bmcIn .45s var(--ease-out); }
+  .bmc__tease[hidden] { display: none; }
+  .bmc__tease-go { all: unset; cursor: pointer; font: 600 14px/1.35 var(--body); }
+  .bmc__tease-x { all: unset; cursor: pointer; width: 22px; text-align: center; font-size: 18px; line-height: 18px; opacity: .55; }
+  .bmc__tease-x:hover { opacity: 1; }
+
+  /* ---------- panel ---------- */
+  .bmc__panel { position: absolute; right: 0; bottom: 80px; display: flex; flex-direction: column; width: min(390px, calc(100vw - 36px)); height: min(620px, calc(100dvh - 120px));
+    background: var(--bg-2); border: 1px solid var(--line-2); border-radius: var(--bmc-r); box-shadow: 0 40px 100px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(255,90,20,.08);
+    overflow: hidden; transform-origin: 100% 100%; animation: bmcPop .4s var(--ease-out); }
+  .bmc__panel[hidden] { display: none; }
+  @keyframes bmcPop { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+  @keyframes bmcIn { from { opacity: 0; transform: translateY(8px); } }
+
+  .bmc__head { display: flex; align-items: center; gap: 12px; padding: 14px 12px 14px 16px; border-bottom: 1px solid var(--line);
+    background: radial-gradient(120% 140% at 0% 0%, rgba(255, 90, 20, .2), transparent 55%), var(--bg-3); }
+  .bmc__avatar { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: #1d0f0a; border: 1px solid rgba(255,120,40,.4); }
+  .bmc__avatar img { width: 18px; height: 27px; object-fit: contain; filter: drop-shadow(0 0 5px rgba(255,110,30,.7)); animation: bmcFlicker 2.8s ease-in-out infinite; transform-origin: 50% 90%; }
+  .bmc__who { flex: 1; min-width: 0; }
+  .bmc__who h2 { margin: 0; font: 800 16px/1.2 var(--display); letter-spacing: .01em; }
+  .bmc__who p { margin: 2px 0 0; font-size: 12px; color: var(--ink-2); display: flex; align-items: center; gap: 6px; }
+  .bmc__live { width: 7px; height: 7px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 3px rgba(61, 220, 132, .18); flex: none; }
+  .bmc__icon { all: unset; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; color: var(--ink-2); flex: none; }
+  .bmc__icon:hover { background: rgba(255,255,255,.06); color: var(--ink); }
+  .bmc__icon:focus-visible { outline: 2px solid var(--fire-3); }
+  .bmc__icon svg { width: 18px; height: 18px; }
+
+  .bmc__log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 18px 14px 8px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; }
+  .bmc__log > :global(.is-new) { animation: bmcIn .35s var(--ease-out); }
+  .bmc__log :global(.bmc__msg) { max-width: 88%; margin: 0; padding: 11px 14px; border-radius: 16px; font-size: 14.5px; line-height: 1.5; }
+  .bmc__log :global(.bmc__msg p) { margin: 0; }
+  .bmc__log :global(.bmc__msg p + p) { margin-top: 8px; }
+  .bmc__log :global(.bmc__msg--bot) { align-self: flex-start; background: var(--bg-3); border: 1px solid var(--line); border-bottom-left-radius: 4px; color: var(--ink); }
+  .bmc__log :global(.bmc__msg--me) { align-self: flex-end; background: var(--fire); color: #140700; font-weight: 600; border-bottom-right-radius: 4px; }
+  .bmc__log :global(.bmc__ai) { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fire-3); }
+  .bmc__log :global(.bmc__links) { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .bmc__log :global(.bmc__link) { display: inline-flex; align-items: center; padding: 6px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--fire-3); text-decoration: none; border: 1px solid rgba(255, 174, 43, .35); }
+  .bmc__log :global(.bmc__link:hover) { background: rgba(255, 140, 40, .12); color: var(--fire-4); }
+  .bmc__log :global(.bmc__link::after) { content: '→'; margin-left: 6px; }
+  .bmc__log :global(.bmc__fb) { display: flex; align-items: center; gap: 4px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .bmc__log :global(.bmc__fb-b) { all: unset; cursor: pointer; padding: 2px 6px; border-radius: 8px; font-size: 14px; filter: grayscale(1); opacity: .7; }
+  .bmc__log :global(.bmc__fb-b:hover), .bmc__log :global(.bmc__fb-b:focus-visible) { filter: none; opacity: 1; background: rgba(255,255,255,.06); }
+
+  .bmc__log :global(.bmc__chips) { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; padding-left: 10%; }
+  .bmc__log :global(.bmc__chips-l) { flex-basis: 100%; margin: 4px 0 0; text-align: right; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .bmc__log :global(.bmc__chip) { all: unset; cursor: pointer; padding: 8px 12px; border-radius: 14px; font-size: 13.5px; line-height: 1.3; color: var(--ink); background: transparent; border: 1px solid var(--line-2); transition: border-color .2s, background .2s; text-align: left; }
+  .bmc__log :global(.bmc__chip:hover), .bmc__log :global(.bmc__chip:focus-visible) { border-color: var(--fire-2); background: rgba(255, 106, 19, .1); }
+
+  .bmc__log :global(.bmc__typing) { align-self: flex-start; display: flex; gap: 4px; padding: 13px 14px; border-radius: 16px; border-bottom-left-radius: 4px; background: var(--bg-3); border: 1px solid var(--line); }
+  .bmc__log :global(.bmc__typing i) { width: 6px; height: 6px; border-radius: 50%; background: var(--fire-3); animation: bmcDot 1s ease-in-out infinite; }
+  .bmc__log :global(.bmc__typing i:nth-child(2)) { animation-delay: .15s; }
+  .bmc__log :global(.bmc__typing i:nth-child(3)) { animation-delay: .3s; }
+  @keyframes bmcDot { 0%, 100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+
+  .bmc__log :global(.bmc__lead) { align-self: stretch; display: grid; gap: 6px; padding: 14px; border-radius: 16px; background: var(--bg-3); border: 1px solid rgba(255, 120, 40, .3); }
+  .bmc__log :global(.bmc__lab) { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .bmc__log :global(.bmc__in) { width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--bg); color: var(--ink); font: 400 16px/1.4 var(--body); resize: vertical; margin-bottom: 4px; }
+  .bmc__log :global(.bmc__in:focus) { outline: none; border-color: var(--fire-2); }
+  .bmc__log :global(.bmc__go) { all: unset; cursor: pointer; text-align: center; padding: 10px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; color: #140700; background: var(--fire); margin-top: 4px; }
+  .bmc__log :global(.bmc__go:disabled) { opacity: .6; cursor: default; }
+  .bmc__log :global(.bmc__st) { margin: 0; font-size: 13px; color: var(--fire-3); min-height: 1em; }
+  .bmc__log :global(.bmc__lead-ok) { margin: 0; font-weight: 600; color: var(--fire-3); }
+
+  .bmc__ask { display: flex; gap: 8px; padding: 10px 12px 6px; border-top: 1px solid var(--line); }
+  .bmc__input { flex: 1; min-width: 0; padding: 11px 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg); color: var(--ink); font: 400 16px/1.3 var(--body); }
+  .bmc__input:focus { outline: none; border-color: var(--fire-2); }
+  .bmc__send { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer; color: #140700; background: var(--fire); }
+  .bmc__send svg { width: 20px; height: 20px; }
+  .bmc__fine { margin: 0; padding: 2px 12px 10px; text-align: center; font-size: 12px; color: var(--muted); }
+  .bmc__fine a { color: var(--ink-2); }
+
+  /* Phones: the chat becomes a full-height sheet. */
+  @media (max-width: 599px) {
+    .bmc__fab { width: 58px; height: 58px; }
+    .bmc.is-open { z-index: 110; } /* above the fixed site header */
+    .bmc.is-open .bmc__fab { display: none; }
+    .bmc__panel { position: fixed; inset: auto 0 0 0; width: 100%; height: 100dvh; border-radius: 0; border: 0; padding-bottom: env(safe-area-inset-bottom); }
+    .bmc__head { padding-top: max(14px, env(safe-area-inset-top)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bmc__fab, .bmc__halo, .bmc__bird, .bmc__avatar img, .bmc__embers i, .bmc__panel, .bmc__tease { animation: none !important; }
+    .bmc__embers { display: none; }
+  }
+  @media print { .bmc { display: none; } }
+</style>
