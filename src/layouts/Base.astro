@@ -3,6 +3,8 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Intro from '../components/Intro.astro';
+import CookieConsent from '../components/CookieConsent.astro';
+import A11yMenu from '../components/A11yMenu.astro';
 import { SITE } from '../data/site';
 import { u, canonical } from '../data/url';
 import { SEO } from '../data/seo';
@@ -100,7 +102,8 @@ const ld = [org, ...(path === '/' ? [website] : []), ...(breadcrumb ? [breadcrum
   <meta name="twitter:image" content={ogImage} />
   <meta property="fb:admins" content="because.marketing" />
 
-  <script is:inline set:html={`document.documentElement.classList.add('js');/* Logo intro plays on every entry from outside the site and on reload, not on clicks between pages. */try{var r=document.referrer,s=false;try{s=!!r&&new URL(r).origin===location.origin}catch(e){}var n=performance.getEntriesByType('navigation')[0],t=n&&n.type;if((t==='reload'||(!s&&t!=='back_forward'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro')}}catch(e){}`} />
+  <script is:inline set:html={`/* Accessibility menu settings (A11yMenu.astro), applied before first paint. */try{var a=JSON.parse(localStorage.getItem('bm-a11y')||'{}'),h=document.documentElement;if(a.size)h.classList.add('a11y-t'+a.size);(a.on||[]).forEach(function(k){h.classList.add('a11y-'+k)})}catch(e){}`} />
+  <script is:inline set:html={`document.documentElement.classList.add('js');/* Logo intro plays on every entry from outside the site and on reload, not on clicks between pages. */try{var r=document.referrer,s=false;try{s=!!r&&new URL(r).origin===location.origin}catch(e){}var n=performance.getEntriesByType('navigation')[0],t=n&&n.type;if((t==='reload'||(!s&&t!=='back_forward'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.documentElement.classList.contains('a11y-motion')){document.documentElement.classList.add('intro')}}catch(e){}`} />
   {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
   {SITE.ga4 && (
     <script is:inline define:vars={{ ga4: SITE.ga4 }}>
@@ -108,6 +111,9 @@ const ld = [org, ...(path === '/' ? [website] : []), ...(breadcrumb ? [breadcrum
       if (location.hostname === 'www.becausemarketing.net') {
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () { dataLayer.push(arguments); };
+        /* Consent Mode: no analytics cookies until the visitor accepts the cookie banner (CookieConsent.astro). */
+        var consent = null; try { consent = localStorage.getItem('bm-consent'); } catch (e) {}
+        gtag('consent', 'default', { analytics_storage: consent === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
         gtag('js', new Date());
         gtag('config', ga4);
         var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4; document.head.appendChild(s);
@@ -133,6 +139,8 @@ const ld = [org, ...(path === '/' ? [website] : []), ...(breadcrumb ? [breadcrum
   <Header />
   <main id="main"><slot /></main>
   <Footer />
+  <CookieConsent />
+  <A11yMenu />
   <script>
     import '../scripts/app.ts';
   </script>

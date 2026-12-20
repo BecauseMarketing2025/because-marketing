@@ -1,0 +1,61 @@
+---
+// Cookie consent banner. Google Analytics starts in Consent Mode with analytics cookies denied (see Base.astro),
+// so no analytics cookie is set until the visitor presses Accept. The choice is saved in localStorage under
+// "bm-consent" ("granted" or "denied") and the banner stays away once answered. Any element with
+// [data-cookie-settings] (the footer's "Cookie settings" link) opens the banner again.
+import { u } from '../data/url';
+---
+<div class="cc" data-cc role="region" aria-label="Cookie consent" hidden>
+  <p class="cc__txt">
+    <strong>We use cookies.</strong> With your OK, Google Analytics cookies help us see which pages are useful.
+    The site works either way. <a href={u('/privacy#cookies')}>Learn more</a>
+  </p>
+  <div class="cc__btns">
+    <button type="button" class="btn btn--ghost btn--sm" data-cc-choice="denied">Decline</button>
+    <button type="button" class="btn btn--fire btn--sm" data-cc-choice="granted">Accept</button>
+  </div>
+</div>
+
+<style>
+  .cc { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 960; width: min(760px, calc(100vw - 32px)); display: flex; align-items: center; gap: 16px 22px; padding: 16px 18px 16px 22px; border-radius: var(--radius); background: rgba(18, 16, 20, .97); border: 1px solid var(--line-2); box-shadow: var(--shadow); font-size: 15px; line-height: 1.5; }
+  .cc[hidden] { display: none; }
+  :global(html.intro) .cc { visibility: hidden; }
+  .cc__txt { margin: 0; color: var(--ink-2); } .cc__txt strong { color: var(--ink); } .cc__txt a { color: var(--fire-3); }
+  .cc__btns { display: flex; gap: 10px; flex: none; }
+  @media (max-width: 640px) {
+    .cc { flex-direction: column; align-items: stretch; padding: 16px; }
+    .cc__btns > * { flex: 1; justify-content: center; }
+  }
+</style>
+
+<script>
+  const KEY = 'bm-consent';
+  const cc = document.querySelector<HTMLElement>('[data-cc]');
+  if (cc) {
+    const root = document.documentElement;
+    // Other fixed corner buttons (the accessibility menu) sit above the banner while it shows.
+    const lift = () => root.style.setProperty('--cc-h', cc.hidden ? '0px' : `${cc.offsetHeight + 12}px`);
+    const show = (yes: boolean) => { cc.hidden = !yes; lift(); };
+    let saved: string | null = null;
+    try { saved = localStorage.getItem(KEY); } catch {}
+    show(!saved);
+    addEventListener('resize', lift, { passive: true });
+    cc.querySelectorAll<HTMLButtonElement>('[data-cc-choice]').forEach((b) => b.addEventListener('click', () => {
+      const v = b.dataset.ccChoice as 'granted' | 'denied';
+      try { localStorage.setItem(KEY, v); } catch {}
+      const gtag = (window as any).gtag;
+      if (gtag) gtag('consent', 'update', { analytics_storage: v });
+      // Declining after an earlier Accept also clears the Google Analytics cookies already set.
+      if (v === 'denied') document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => n.startsWith('_ga'))
+        .forEach((n) => { [location.hostname, location.hostname.replace(/^www\./, '.')].forEach((d) => { document.cookie = `${n}=; Max-Age=0; path=/; domain=${d}`; }); document.cookie = `${n}=; Max-Age=0; path=/`; });
+      show(false);
+    }));
+    document.addEventListener('click', (e) => {
+      const t = (e.target as Element).closest?.('[data-cookie-settings]');
+      if (!t) return;
+      e.preventDefault();
+      show(true);
+      cc.querySelector<HTMLElement>('[data-cc-choice="granted"]')?.focus();
+    });
+  }
+</script>

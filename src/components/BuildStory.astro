@@ -748,7 +748,7 @@ const SWATCH = [['#FF3B1F', 'Ember'], ['#FF6A13', 'Flame'], ['#FFAE2B', 'Blaze']
   const N = 9;
 
   const s = document.querySelector<HTMLElement>('[data-bs]');
-  if (s && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (s && !(matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-motion'))) {
     const canvas = s.querySelector<HTMLElement>('[data-bs-canvas]')!;
     const pieces = Array.from(s.querySelectorAll<HTMLElement>('[data-pc]'));
     const panels = Array.from(s.querySelectorAll<HTMLElement>('[data-panel]'));

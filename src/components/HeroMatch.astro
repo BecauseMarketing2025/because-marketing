@@ -188,7 +188,7 @@ const PHOENIX_VIDEO = true;
     const v = box.querySelector('video')!;
     const curve = (box.dataset.curve || '').split(',').map(Number), fps = Number(box.dataset.fps) || 30;
     const root = document.documentElement;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-motion'));
     const lit = Array.from(hero.querySelectorAll<HTMLElement>('.hero__tg, .hero__tilt, .btn-row .btn'));
 
     const bird = hero.querySelector<HTMLElement>('[data-phoenix]');
