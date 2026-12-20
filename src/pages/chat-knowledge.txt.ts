@@ -20,7 +20,10 @@ export function GET() {
     `Proof points: ${STATS.map((s) => s.text ? `${s.label} (${s.note})` : `${s.prefix ?? ''}${s.value}${s.suffix} ${s.label} (${s.note})`).join('; ')}.`,
     `Selected clients: ${CLIENT_NAMES.join(', ')}.`,
     'Pricing: every project is scoped to the business and budget; there is no public price list. An official quote follows a free 15-minute call.',
-    'Happiness Guarantee: projects (websites, videos, marketing assets) are paid 50% at kickoff and 50% on delivery; if the client does not love the first rough draft they can walk away and owe nothing more. Service contracts can end early by paying half of the remaining term, credited for 24 months toward future work of equal or greater term and value. Contracts can be paused 1-2 months case by case; paused months move to the end of the term.',
+    'Payment options for websites: (1) 50% deposit at kickoff and 50% on delivery, or (2) 12 monthly installments at 0% interest. Installments keep more cash in the client\'s pocket for advertising and marketing campaigns instead of tying it up in a website. Installment payments are an obligation owed in full.',
+    'Happiness Guarantee for projects (websites, videos, marketing assets): only for clients who paid the 50% deposit. If they do not love the concept, they can walk away after the concept stage and owe nothing more. It does NOT apply to 12-month installment plans; for those, the benefit is 0% interest and cash kept free for marketing.',
+    'Happiness Guarantee for service contracts (social media, SEO, lead generation and other monthly services): the client can cancel early by paying 50% of what is left on the contract. That payment is held for 12 months as a credit toward another 12-month service contract, spread evenly as a monthly discount. Example: social media at $1,000/mo for 12 months, cancelled after 4 months, leaves $8,000 on the contract, so $4,000 (50%) is owed to end it. If the client then starts SEO at $1,000/mo for 12 months, the $4,000 credit is $333.33/mo off, so SEO costs $666.67/mo. These numbers only illustrate the math, not our prices, and may be shared as an example.',
+    'Contracts can be paused 1-2 months case by case; paused months move to the end of the term.',
     'Forms get a reply within one business day.',
   );
 

@@ -45,7 +45,7 @@ faq:
 </ol>
 <p>If you're planning your own move, our <a href="/post/wix-vs-squarespace-vs-custom-website">platform comparison</a> covers when a switch makes sense.</p>
 <h2>What we kept</h2>
-<p>The fire. Our tagline is still "Your Brand On Fire," and there's still a name hidden in it. (Look closely at the capital letters.) And the <a href="/happiness-guarantee">Happiness Guarantee</a> still stands: if you don't love the first draft, walk away.</p>
+<p>The fire. Our tagline is still "Your Brand On Fire," and there's still a name hidden in it. (Look closely at the capital letters.) And the <a href="/happiness-guarantee">Happiness Guarantee</a> still stands: pay the 50% deposit, and if you don't love the design concept, walk away.</p>
 <h2>What we learned</h2>
 <ul>
 <li>Writing for your own business is the hardest copywriting job there is. Get an outside eye.</li>
