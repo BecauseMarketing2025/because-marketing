@@ -15,8 +15,12 @@ const ver = (file: string) => {
 };
 const src = (f: string) => `${u(`/match/${f}`)}?v=${ver(f)}`;
 // Trial (Dec 17): the flame grows into a fire phoenix. The 12s clip plays once after the logo intro, then its
-// second half (6s to 12s, which is the loop) repeats. Hovering it (or tapping on phones) brings back the
-// official logo and the real match; moving away returns to the fire phoenix. Set to false to switch it off.
+// second half (6s to 12s, which is the loop) repeats, and the hero switches between the fire phoenix and the
+// official logo + BRANDON BAIN FOUNDER on a timer. Set to false to switch it off.
+// The timer (Dec 20) is the match itself: while the fire phoenix shows, the matchstick chars down toward the
+// fingers; when the char reaches them the flame flares and the logo burns in. While the logo shows, the char
+// draws back up the stick (the match is reborn) and then the fire returns. A thin fuse under the kicker burns
+// in step, so phones (where the stick is cropped) still see the countdown. Pointing at the copy or the art pauses it.
 const PHOENIX_VIDEO = true;
 ---
 <div class="match" aria-hidden="true" data-match data-curve={CURVE.join(',')} data-fps={MATCH_FPS}>
@@ -29,6 +33,9 @@ const PHOENIX_VIDEO = true;
     <video class="phx__vid" muted playsinline preload="none" tabindex="-1" data-phx poster={src('phoenix-rise-poster.webp')}
       data-mp4={src('phoenix-rise.mp4')}></video>
   </div>
+)}
+{PHOENIX_VIDEO && (
+  <div class="phx-char" aria-hidden="true"><span class="phx-char__stick"><i></i></span></div>
 )}
 {PHOENIX_VIDEO && (
   <style is:inline set:html={`.hero--match{--burn-in:url(${src('burn-in.webp')});--burn-out:url(${src('burn-out.webp')});--burn-edge:url(${src('burn-edge.webp')})}`}></style>
@@ -129,6 +136,39 @@ const PHOENIX_VIDEO = true;
   /* While the fire clip is on, the logo is moved and scaled into the fire phoenix's space above the flame. */
   :global(.hero--match.phx-on .hero__phoenix) { translate: var(--lgx, 0) var(--lgy, 0); scale: var(--lgs, 1); }
 
+  /* ---- Burning-match timer ----
+     --fuse runs 0 to 1 (set in the light loop). The char is drawn over the fire clip's own matchstick, which in
+     the clip runs from just under the match head (558 of 814 px down) to the top of the fingers (604 px), 9 px wide
+     at 257 px across. The clip's hand never moves, so the overlay stays locked to it. Same box as .phx. */
+  .phx-char { position: absolute; left: var(--pl); top: var(--pt); height: var(--ph); aspect-ratio: 600 / 814; z-index: -1;
+    pointer-events: none; opacity: 0; transition: opacity .4s ease; }
+  :global(.hero--match.phx-on:not(.phx-off).fuse-on) .phx-char { opacity: 1; }
+  .phx-char__stick { position: absolute; left: 42.8%; width: 1.55%; top: 68.5%; height: 5.75%; }
+  /* Charred wood: near-black with a little brown and a rounded edge, its lower end still glowing hot. */
+  .phx-char__stick i { position: absolute; left: 4%; right: 4%; top: 0; height: calc(var(--fuse, 0) * 100%); border-radius: 0 0 45% 45% / 0 0 3px 3px;
+    background: linear-gradient(180deg, transparent calc(100% - 5px), rgba(160, 50, 10, .85) calc(100% - 2px), #ffb04a),
+      linear-gradient(90deg, #0d0605, #2a120a 45%, #120806); box-shadow: 0 0 2px rgba(0, 0, 0, .6); }
+  /* Scorched wood just ahead of the char, browning before it burns. */
+  .phx-char__stick i::before { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 6px;
+    background: linear-gradient(180deg, rgba(70, 25, 8, .55), transparent); }
+  /* The ember's glow where the char meets fresh wood; it breathes with the flame. */
+  .phx-char__stick i::after { content: ''; position: absolute; left: -70%; right: -70%; bottom: -4px; height: 8px; mix-blend-mode: screen;
+    background: radial-gradient(closest-side, rgba(255, 190, 90, .95), rgba(255, 106, 19, .45) 55%, transparent);
+    opacity: calc(clamp(0, var(--fuse, 0) * 12, 1) * (.6 + var(--k) * .4)); }
+  /* The fuse under the kicker: ash behind the spark, live fire line ahead of it. */
+  :global(.hero--match .hero__kicker) { position: relative; }
+  :global(.hero__fuse) { position: absolute; left: 0; right: 0; bottom: -9px; height: 2px; border-radius: 2px; pointer-events: none;
+    background: rgba(246, 242, 236, .08); opacity: 0; transition: opacity .5s ease; }
+  :global(.hero--match.fuse-on .hero__fuse) { opacity: 1; }
+  :global(.hero__fuse)::before { content: ''; position: absolute; top: 0; bottom: 0; right: 0; left: calc(var(--fuse, 0) * 100%); border-radius: 2px;
+    background: linear-gradient(90deg, #FF3B1F, #FF6A13 40%, #FFAE2B); opacity: .7; }
+  :global(.hero__fuse i) { position: absolute; top: 50%; left: calc(var(--fuse, 0) * 100%); width: 6px; height: 6px; margin: -3px; border-radius: 50%;
+    background: #ffe08a; box-shadow: 0 0 2px 1px #fff3, 0 0 8px 3px rgba(255, 106, 19, calc(.6 + var(--k) * .4)); }
+  /* Paused (pointer on the copy or the art): the spark smoulders slowly instead of moving. */
+  :global(.hero--match.fuse-hold .hero__fuse i) { animation: fuseHold 1.6s ease-in-out infinite; }
+  @keyframes fuseHold { 50% { transform: scale(.6); opacity: .6; } }
+  @media (prefers-reduced-motion: reduce) { :global(.hero__fuse) { display: none; } }
+
   /* ---- Ignite (hover / tap) ----
      --burn runs 0 to 1. A ragged, glowing burn line climbs from the match head to the top: below it the official
      logo has caught, above it the fire phoenix is still burning. Hover off runs it back down.
@@ -175,6 +215,8 @@ const PHOENIX_VIDEO = true;
     .phx { -webkit-mask: radial-gradient(58% 50% at 50% 40%, #000 60%, transparent 100%), linear-gradient(180deg, #000 0 69%, transparent 77%);
       mask: radial-gradient(58% 50% at 50% 40%, #000 60%, transparent 100%), linear-gradient(180deg, #000 0 69%, transparent 77%);
       -webkit-mask-composite: source-in; mask-composite: intersect; }
+    /* The char fades out with the hand it sits on. */
+    .phx-char { -webkit-mask: linear-gradient(180deg, #000 0 69%, transparent 77%); mask: linear-gradient(180deg, #000 0 69%, transparent 77%); }
   }
   @media (prefers-reduced-motion: reduce) {
     :global(.hero--match) { transition: none; }
@@ -328,6 +370,8 @@ const PHOENIX_VIDEO = true;
         if (document.readyState === 'complete') idle(loadEmb); else addEventListener('load', () => idle(loadEmb), { once: true });
       }
 
+      // Burning-match timer hooks, filled in by the fire-phoenix block and driven by the light loop below.
+      let fuseStep: ((dt: number) => void) | null = null, flare = 0;
       // Fire-phoenix trial: rise once after the logo intro, then loop the second half; hover/tap peeks at the logo.
       const phx = hero.querySelector<HTMLVideoElement>('[data-phx]');
       // No clip (data saver, error, or nothing after 8s): fall back to the real match and the logo.
@@ -384,23 +428,40 @@ const PHOENIX_VIDEO = true;
           };
           drop();
         };
-        // Auto ignite: once the fire phoenix is lit it holds ~4s, burns into the official logo while the headline
-        // spells BRANDON, holds ~4s, then the fire returns; repeats while the hero is on screen.
-        const HOLD = 4000;
-        let cycleT = 0;
+        // Auto ignite on the burning-match timer: the fire phoenix shows while the match chars down (VIEW ms), then
+        // the flame flares and burns into the official logo while the headline spells BRANDON BAIN FOUNDER; the
+        // char then draws back up for VIEW ms and the fire returns. Repeats while the hero is on screen.
+        // The clock only runs while the hero is visible and the pointer isn't resting on the copy or the art.
+        const VIEW = 9000;
+        let elapsed = 0, held = false;
         const flip = () => {
-          if (!visible) { cycleT = window.setTimeout(flip, 1000); return; }
           const on = !hero.classList.contains('phx-peek');
           hero.classList.toggle('phx-peek', on);
           tgEl?.classList.toggle('is-brandon', on);
           sparks();
-          cycleT = window.setTimeout(flip, HOLD);
+          if (on) flare = .45;
+          elapsed = 0;
         };
+        fuseStep = (dt: number) => {
+          if (held || !visible || document.hidden) return;
+          elapsed += dt;
+          const p = Math.min(1, elapsed / VIEW);
+          // Fire view: 0 -> 1 (char creeps down). Logo view: 1 -> 0 (char draws back up).
+          hero.style.setProperty('--fuse', (hero.classList.contains('phx-peek') ? 1 - p : p).toFixed(4));
+          if (p >= 1) flip();
+        };
+        const hold = (on: boolean) => { held = on; hero.classList.toggle('fuse-hold', on); };
+        for (const el of hero.querySelectorAll<HTMLElement>('.hero__copy, [data-phoenix]')) {
+          el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold(true); });
+          el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hold(false); });
+        }
+        hero.addEventListener('focusin', () => hold(true));
+        hero.addEventListener('focusout', (e) => { if (!hero.contains(e.relatedTarget as Node)) hold(false); });
         // Starts once the clip plays, or once the page falls back to the still logo (a phone in low-power mode, data
         // saver, a clip that can't load), where the headline still switches to BRANDON on the same beat.
         const startCycle = () => {
           if (!hero.classList.contains('phx-on') && !hero.classList.contains('phx-off')) return false;
-          clearTimeout(cycleT); cycleT = window.setTimeout(flip, HOLD); return true;
+          elapsed = 0; hero.style.setProperty('--fuse', '0'); hero.classList.add('fuse-on'); return true;
         };
         if (!startCycle()) new MutationObserver((_, mo) => { if (startCycle()) mo.disconnect(); }).observe(hero, { attributes: true, attributeFilter: ['class'] });
       }
@@ -417,20 +478,25 @@ const PHOENIX_VIDEO = true;
       }
 
       // ~30fps light loop: follows the video's frame when it plays, otherwise runs the same curve on a clock.
-      let ign = 0, lit = 0, k = .7, last = 0, onScreen = true;
+      let ign = 0, lit = 0, k = .7, last = 0, onScreen = true, lastFuse = 0;
       const t0 = performance.now();
-      new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen) requestAnimationFrame(tick); }).observe(hero);
+      new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen) { lastFuse = 0; requestAnimationFrame(tick); } }).observe(hero);
       function tick(now: number) {
         if (!onScreen) return;
         requestAnimationFrame(tick);
         if (now - last < 32) return;
         last = now;
+        // Timer: a long gap (tab in the background, hero off screen) doesn't count as burn time.
+        if (fuseStep) fuseStep(lastFuse ? Math.min(100, now - lastFuse) : 0);
+        lastFuse = now;
         const playing = v.classList.contains('is-on') && !v.paused;
         const f = Math.max(0, (playing ? v.currentTime : (now - t0) / 1000) * fps);
         const i = Math.floor(f) % curve.length, j = (i + 1) % curve.length, w = f - Math.floor(f);
         const raw = curve[i] * (1 - w) + curve[j] * w;
         // The measured curve plus a little fast shimmer, eased so it never strobes.
-        const target = .55 + raw * .4 + (Math.random() - .5) * .08;
+        // When the char reaches the fingers the flame flares up as it turns into the logo.
+        const target = .55 + raw * .4 + (Math.random() - .5) * .08 + flare;
+        flare *= .9;
         k += (target - k) * .55;
         // The light comes up once the intro has cleared, like the match was just lit.
         if (!root.classList.contains('intro') || root.classList.contains('intro-out')) ign = Math.min(1, ign + .035);
