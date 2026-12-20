@@ -348,6 +348,36 @@ export const WORK: CaseStudy[] = [
     features: ['Members-only access', 'LinkedIn sign-in & sharing', 'Application & approval flow', 'Member profiles', 'Daily editorial note'],
     services: ['Web app design', 'Application development', 'Authentication & onboarding', 'Brand'],
   },
+  {
+    slug: 'coach-laurie-golf',
+    categories: ['Application Development'],
+    image: shot('coach-laurie-golf'),
+    mobileImage: shot('coach-laurie-golf-mobile'),
+    client: 'Coach Laurie Golf',
+    short: 'Coach Laurie Golf',
+    title: 'Coach Laurie Golf Hours Portal App Case Study',
+    description:
+      'A private hours portal for Coach Laurie Golf, a PGA Associate-led junior golf program. Players and parents log practice, the coach sees who is behind on weekly goals, and every season is tracked in one place.',
+    industry: 'Junior golf coaching',
+    year: '2026',
+    urlLabel: 'Laurie Golf Hours Portal',
+    palette: ['#14110f', '#ff6a13', '#f6f2ec'],
+    mark: 'LG',
+    headline: 'Own every hour. See every gain.',
+    summary:
+      'Coach Laurie runs a junior golf program where players have to log the hours behind their game. We built a private portal where players and parents record practice in seconds and the coach sees the whole team at a glance.',
+    challenge:
+      'Hours lived in website forms and a database only the coach could read. Families couldn’t easily see where a player stood against the weekly goal, and each new semester meant starting the records over. The portal also holds information about minors, so it had to be private by default.',
+    approach: [
+      'Separate player, parent and coach sign-ins, so each family sees only its own player and the coach sees everyone.',
+      'A log form built for phones: quick picks for activity and minutes, plus “repeat last” for the session a player does every week.',
+      'A coach dashboard that flags who is behind the weekly goal, with team totals, hours by activity and a feed of recent activity.',
+      'Semester tools: start a new season, carry players over, look back at past semesters and print a semester report.',
+      'Messages, a team schedule, private lesson balances and email alerts, with a guided tour the first time anyone signs in.',
+    ],
+    features: ['Player, parent & coach logins', 'Weekly goal tracking', 'Coach team dashboard', 'Semester history & reports', 'Messages & team schedule', 'Private lesson balances'],
+    services: ['Web app design', 'Application development', 'Data migration', 'Brand'],
+  },
 ];
 
 export const workHref = (slug: string) => `/portfolio/${slug}`;

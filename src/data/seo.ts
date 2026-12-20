@@ -22,6 +22,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
     title: 'BedNet Industry Network App Case Study | Because Marketing',
     description: 'BedNet is a members-only network for mattress and furniture pros. We built the web app: verified applications, LinkedIn sign-in and member approvals.',
   },
+  '/portfolio/coach-laurie-golf': { description: 'A private hours portal for a junior golf program: players and parents log practice, the coach tracks weekly goals, and every semester stays on record.' },
   '/portfolio/cowboy-jack': { description: 'A kid-friendly, parent-approved website for Cowboy Jack: episodes, a merch shop, a rewards program and partner pages in one bright, playful brand.' },
   '/portfolio/know-your-worth-counseling': { description: 'How Because Marketing runs SEO for Know Your Worth Counseling: statewide telehealth visibility across Texas, service-page structure and local signals.' },
   '/portfolio/lakeside': { description: 'How we rebuilt the homepage for Lakeside Floors To Go, a family-owned Huffman, TX flooring showroom, with a cinematic hero and live sale countdown.' },
