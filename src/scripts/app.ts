@@ -15,13 +15,20 @@ function intro() {
   const timers: number[] = [];
   const done = () => {
     timers.forEach(clearTimeout);
-    root.classList.remove('intro');
+    root.classList.remove('intro', 'intro-out');
     el.remove();
     heroBrandonPeek();
   };
-  timers.push(window.setTimeout(() => tg?.classList.add('is-brandon'), 900));
-  timers.push(window.setTimeout(() => tg?.classList.remove('is-brandon'), 2000));
-  timers.push(window.setTimeout(done, 4650));
+  // Timing comes from the CSS (--intro-out: the burn-away starts; --intro-burn: how long it takes), which is
+  // shorter on phones. BRANDON shows from 0.9s (0.7s on phones) until just before the burn.
+  const cs = getComputedStyle(root);
+  const out = (parseFloat(cs.getPropertyValue('--intro-out')) || 2.4) * 1000;
+  const burn = (parseFloat(cs.getPropertyValue('--intro-burn')) || 2.2) * 1000;
+  timers.push(window.setTimeout(() => tg?.classList.add('is-brandon'), out < 2400 ? 700 : 900));
+  timers.push(window.setTimeout(() => tg?.classList.remove('is-brandon'), out - 400));
+  // The page is revealed from the moment the burn starts, so the hero can start its fire phoenix then.
+  timers.push(window.setTimeout(() => root.classList.add('intro-out'), out));
+  timers.push(window.setTimeout(done, out + burn + 50));
   addEventListener('wheel', done, { once: true, passive: true });
   addEventListener('touchmove', done, { once: true, passive: true });
   $('[data-intro-skip]', el)?.addEventListener('click', done);
