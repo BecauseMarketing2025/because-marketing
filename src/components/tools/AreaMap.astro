@@ -1,0 +1,73 @@
+---
+// Stylized (not to scale) map of the Katy area: tap an area to see its zip codes and what we do there.
+// All area details are in the HTML, so search engines and AI tools can read them without JS.
+export type Area = { id: string; name: string; zips: string[]; x: number; y: number; note: string };
+interface Props { areas: Area[] }
+const { areas } = Astro.props;
+---
+<div class="am" data-am>
+  <div class="am__map card" aria-hidden="true">
+    <svg viewBox="0 0 600 380" role="img">
+      <defs>
+        <radialGradient id="amGlow"><stop offset="0" stop-color="#ff6a13" stop-opacity=".55" /><stop offset="1" stop-color="#ff6a13" stop-opacity="0" /></radialGradient>
+        <linearGradient id="amRoad" x1="0" x2="1"><stop offset="0" stop-color="#ff3b1f" /><stop offset=".5" stop-color="#ffae2b" /><stop offset="1" stop-color="#ff6a13" /></linearGradient>
+      </defs>
+      <circle cx="250" cy="170" r="150" fill="url(#amGlow)" />
+      <path d="M10 160 H590" stroke="url(#amRoad)" stroke-width="5" stroke-linecap="round" opacity=".85" />
+      <text x="565" y="150" class="am__rd">I-10</text>
+      <path d="M300 20 C 290 120, 290 220, 310 370" stroke="rgba(246,242,236,.35)" stroke-width="3" stroke-dasharray="8 7" fill="none" />
+      <text x="312" y="36" class="am__rd">99</text>
+      <path d="M170 250 C 300 240, 420 230, 590 215" stroke="rgba(246,242,236,.25)" stroke-width="2.5" fill="none" />
+      <text x="520" y="208" class="am__rd">Westpark</text>
+      <path d="M40 40 L 590 60" stroke="rgba(246,242,236,.18)" stroke-width="2" fill="none" />
+      <text x="44" y="30" class="am__rd">290</text>
+    </svg>
+  </div>
+  <div class="am__pins" role="tablist" aria-label="Areas we serve around Katy">
+    {areas.map((a, i) => (
+      <button class:list={['am__pin', { 'is-on': i === 0 }]} style={`left:${a.x}%;top:${a.y}%`} data-area={a.id} role="tab" aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`am-${a.id}`} type="button"><i></i><span>{a.name}</span></button>
+    ))}
+  </div>
+  <div class="am__info">
+    {areas.map((a, i) => (
+      <article class="am__card" id={`am-${a.id}`} data-card={a.id} hidden={i !== 0} role="tabpanel">
+        <p class="kicker">Service area</p>
+        <h3 class="am__t">{a.name}</h3>
+        <p class="am__zips">{a.zips.map((z) => <span class="pill">{z}</span>)}</p>
+        <p class="muted">{a.note}</p>
+      </article>
+    ))}
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-am]').forEach((root) => {
+    const pins = root.querySelectorAll<HTMLButtonElement>('[data-area]');
+    pins.forEach((p) => p.addEventListener('click', () => {
+      pins.forEach((q) => { const on = q === p; q.classList.toggle('is-on', on); q.setAttribute('aria-selected', String(on)); });
+      root.querySelectorAll<HTMLElement>('[data-card]').forEach((c) => { c.hidden = c.dataset.card !== p.dataset.area; });
+    }));
+  });
+</script>
+<style>
+  .am { position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); align-items: center; }
+  .am__map { grid-column: 1; grid-row: 1; padding: 0; overflow: hidden; background: radial-gradient(80% 80% at 40% 45%, rgba(255,90,20,.12), transparent 70%), var(--bg-2); }
+  .am__map svg { width: 100%; height: auto; }
+  .am__rd { fill: var(--muted); font: 700 13px/1 var(--body); letter-spacing: .06em; }
+  .am__pins { grid-column: 1; grid-row: 1; position: relative; align-self: stretch; }
+  .am__pin { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(14,12,16,.85); color: var(--ink); font: 700 13px/1 var(--body); white-space: nowrap; transition: background .2s, border-color .2s, transform .3s var(--ease-out); }
+  .am__pin i { width: 12px; height: 12px; border-radius: 50%; background: var(--fire-3); box-shadow: 0 0 0 4px rgba(255,174,43,.2); }
+  .am__pin:hover { transform: translate(-50%, -50%) scale(1.06); border-color: var(--fire-2); }
+  .am__pin.is-on { background: var(--fire); color: #140700; border-color: transparent; }
+  .am__pin.is-on i { background: #fff6d6; box-shadow: 0 0 0 4px rgba(255,255,255,.35), 0 0 18px #fff; animation: amPulse 1.6s ease-in-out infinite; }
+  @keyframes amPulse { 50% { box-shadow: 0 0 0 8px rgba(255,255,255,.15), 0 0 24px #fff; } }
+  .am__card { padding: clamp(22px, 2.4vw, 32px); border-radius: var(--radius-lg); border: 1px solid var(--line-2); background: radial-gradient(90% 70% at 100% 0%, rgba(255,90,20,.22), transparent 60%), var(--bg-2); }
+  .am__t { font: 900 clamp(28px, 3vw, 42px)/1 var(--display); text-transform: uppercase; margin: 0 0 14px; }
+  .am__zips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .am__card p:last-child { margin: 0; }
+  @media (max-width: 860px) {
+    .am { grid-template-columns: 1fr; }
+    .am__pin span { font-size: 11px; }
+    .am__pin { padding: 5px 9px 5px 6px; }
+    .am__info { grid-row: 2; }
+  }
+</style>

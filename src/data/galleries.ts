@@ -1,0 +1,124 @@
+// Real work shown as image/video grids on inner pages (Gallery.astro).
+// Images live in src/assets/gallery/, videos (short, silent loops) in public/gallery/.
+// Only real work: never invent clients or results. Work made with our sister company is credited to Bedhead Marketing.
+export type GalleryItem = {
+  img: string;
+  alt: string;
+  caption: string;
+  /** File in public/gallery/, played muted on loop once the tile is on screen. */
+  video?: string;
+  /** Tile size on desktop's 6-column grid: std 2x2, wide 4x2, tall 2x3, big 4x3. */
+  size?: 'std' | 'wide' | 'tall' | 'big';
+  /** contain: show the whole image (cut-out mockups). top: crop from the top (phones, emails, pages). */
+  fit?: 'contain' | 'top';
+  /** full: span both columns on phones (use on a last tile that would sit alone). */
+  mobile?: 'full';
+};
+export type Gallery = { title: string; lead?: string; credit?: string; items: GalleryItem[] };
+
+const BEDHEAD = 'Some of this work was made with our sister company, Bedhead Marketing.';
+
+export const GALLERIES: Record<string, Gallery> = {
+  'video-production': {
+    title: 'Films, 3D & motion',
+    lead: 'Product films, social cuts, 3D renderings and animated explainers, made to stop the scroll and sell the detail.',
+    credit: BEDHEAD,
+    items: [
+      { img: 'suave-up-close.jpg', video: 'suave-up-close.mp4', size: 'big', alt: '3D film of a Suave mattress being built layer by layer', caption: 'Suave: 3D film, art direction and brand design' },
+      { img: 'reel-suave.jpg', video: 'suave-see-it-everywhere.mp4', size: 'tall', alt: 'Vertical social video for Suave', caption: 'Suave: vertical social campaign' },
+      { img: 'reel-skechers.jpg', video: 'skechers-comfort-tech.mp4', alt: 'Skechers comfort technology film', caption: 'Skechers: comfort technology film' },
+      { img: 'reel-springair-copper.jpg', video: 'springair-why-copper.mp4', alt: 'Spring Air Copper product film', caption: 'Spring Air Copper: why copper' },
+      { img: 'reel-inteligrid.jpg', video: 'inteligrid-layers.mp4', alt: '3D animation of IntelliGrid mattress layers', caption: 'IntelliGrid: 3D features animation' },
+      { img: 'showroom-3d.jpg', video: 'interactive-showroom.mp4', alt: 'Interactive 3D showroom', caption: 'Interactive 3D showroom' },
+      { img: 'layers-3d.jpg', fit: 'contain', alt: '3D rendering of a mattress with its layers pulled apart', caption: '3D rendering: layer-by-layer cutaway' },
+      { img: 'dharma-3d.jpg', fit: 'contain', alt: '3D rendering of the PranaSleep Dharma mattress', caption: 'PranaSleep Dharma: 3D product render' },
+      { img: 'reel-tumble-pillow.jpg', video: 'tumble-pillow.mp4', size: 'wide', alt: 'Animated explainer for the Tumble adjustable pillow', caption: 'Tumble: pillow explainer' },
+      { img: 'qube-cooling-3d.jpg', mobile: 'full', alt: 'Illustration of cooling airflow through a mattress', caption: 'Qube: cooling technology graphic' },
+    ],
+  },
+  'social-media-marketing': {
+    title: 'Made for the feed',
+    lead: 'Short video, paid social creative and branded pages that look like one brand everywhere they show up.',
+    credit: BEDHEAD,
+    items: [
+      { img: 'reel-tumble-topper.jpg', video: 'tumble-topper.mp4', size: 'big', alt: 'Tumble mattress topper video ad', caption: 'Tumble: topper video ad' },
+      { img: 'reel-suave.jpg', video: 'suave-see-it-everywhere.mp4', size: 'tall', alt: 'Vertical social video for Suave', caption: 'Suave: vertical social campaign' },
+      { img: 'fb-ads.jpg', fit: 'contain', alt: 'Facebook ad on a phone', caption: 'Paid social: one idea, one image, one next step' },
+      { img: 'feels-ad.jpg', alt: 'Social graphic showing a mattress feel scale', caption: 'Product graphic: the feel scale, made shareable' },
+      { img: 'fb-page-imac.jpg', mobile: 'full', fit: 'contain', alt: 'A branded Facebook page on a desktop screen', caption: 'A Facebook page built out in brand' },
+    ],
+  },
+  'lead-generation': {
+    title: 'Found first',
+    lead: 'Search results, Google Business Profiles and SEO reporting from real campaigns, including our own.',
+    items: [
+      { img: 'seo-overview.jpg', size: 'wide', fit: 'contain', alt: 'SEO overview report showing organic keywords rising', caption: 'SEO reporting for a client site' },
+      { img: 'gbp-phone.jpg', fit: 'top', alt: 'A complete Google Business Profile on a phone', caption: 'A complete Google Business Profile: call, directions, reviews' },
+      { img: 'google-search.jpg', fit: 'contain', alt: 'Google search results with a knowledge panel', caption: 'Owning the search page: site, profile and reviews' },
+      { img: 'search-phone.jpg', fit: 'top', alt: 'Mobile search results for a marketing agency', caption: 'Mobile search, where most local leads start' },
+      { img: 'seo-chart.jpg', alt: 'Chart of organic search traffic rising', caption: 'Search growth, tracked and reported monthly' },
+    ],
+  },
+  'marketing-automation': {
+    title: 'Running while you sleep',
+    lead: 'The emails, alerts and dashboards behind a lead system. The first two are the ones our own website sends.',
+    items: [
+      { img: 'email-confirmation.jpg', size: 'tall', fit: 'top', alt: 'Branded confirmation email sent to a new lead', caption: 'Instant, on-brand confirmation for every new lead' },
+      { img: 'email-lead-alert.jpg', size: 'tall', fit: 'top', alt: 'New lead alert email with the lead details', caption: 'New-lead alert with a one-tap call button' },
+      { img: 'reputation-dashboard.jpg', mobile: 'full', size: 'tall', fit: 'contain', alt: 'Online reputation reporting dashboard', caption: 'Review and reputation reporting' },
+    ],
+  },
+  'pitch-decks-sales-materials': {
+    title: 'Materials that close',
+    lead: 'Lookbooks, decks, brochures, booths and point-of-purchase pieces, designed to match the brand and printed right.',
+    credit: BEDHEAD,
+    items: [
+      { img: 'lookbook-art-of-rest.jpg', size: 'wide', alt: 'Elvaé lookbook spread titled The Art of Rest', caption: 'Elvaé: The Art of Rest lookbook' },
+      { img: 'deck-mad.jpg', fit: 'contain', alt: 'Pitch deck mockup', caption: 'Pitch deck' },
+      { img: 'brochure-pool.jpg', fit: 'contain', alt: 'Brochure with process and testimonials', caption: 'Leave-behind with process and reviews' },
+      { img: 'retail-toolkit.jpg', size: 'wide', alt: 'Elvaé retail toolkit with displays, lookbook and spec cards', caption: 'Elvaé: complete retail toolkit' },
+      { img: 'booth-streamline.jpg', fit: 'contain', alt: 'Streamline Energy trade-show booth', caption: 'Streamline Energy: trade-show booth' },
+      { img: 'brochure-kmr.jpg', alt: 'Brochure spread for KMR Home Innovations', caption: 'KMR Home Innovations: brochure spread' },
+      { img: 'table-tents.jpg', fit: 'contain', alt: 'Printed table tents', caption: 'Table tents that point to free enrollment' },
+      { img: 'lookbook-innerflex.jpg', size: 'wide', alt: 'Elvaé InnerFlex Core 3D lookbook spread', caption: 'Elvaé: InnerFlex Core 3D lookbook spread' },
+      { img: 'guide-cover.jpg', fit: 'top', alt: 'Cover of The Marketing Strategy Guide', caption: 'Our own 45-page strategy guide' },
+    ],
+  },
+  'sales-training': {
+    title: 'Training that shows up on the floor',
+    lead: 'Floor guides, certification and playbooks that give a sales team clear words and a simple process.',
+    credit: 'Retail training shown here was built with our sister company, Bedhead Marketing.',
+    items: [
+      { img: 'on-the-floor.jpg', size: 'wide', alt: 'Retail training page titled Why this matters on the floor', caption: 'Elvaé: why this matters on the floor' },
+      { img: 'education-seal.jpg', fit: 'contain', alt: 'Certified Bedhead Education seal', caption: 'Bedhead Education: certification for retail staff' },
+      { img: 'guide-sales-tools.jpg', fit: 'top', alt: 'Strategy guide page about raising the close rate', caption: 'Playbook: raise the close rate before you buy more leads' },
+      { img: 'guide-know-buyer.jpg', fit: 'top', alt: 'Strategy guide page about knowing the buyer', caption: 'Playbook: know the buyer better than they do' },
+      { img: 'guide-offers.jpg', fit: 'top', alt: 'Strategy guide page about making an offer', caption: 'Playbook: make an offer they’d feel silly refusing' },
+    ],
+  },
+  brand: {
+    title: 'Brands we’ve built',
+    lead: 'Logos, marks, patterns and product lines, carried onto signs, merch, booths and every screen.',
+    credit: BEDHEAD,
+    items: [
+      { img: 'logos-wall.jpg', size: 'big', fit: 'contain', alt: 'Grid of logos designed by Because Marketing', caption: 'Logo work from the portfolio' },
+      { img: 'brick.jpg', size: 'tall', fit: 'contain', alt: 'Because Marketing logo engraved in a brick', caption: 'A brand built to last' },
+      { img: 'nuwave.jpg', alt: 'Nu Wave logo with a splash of liquid', caption: 'Nu Wave: brand mark' },
+      { img: 'suave-pattern.jpg', alt: 'Suave brand pattern on a mattress', caption: 'Suave: brand pattern' },
+      { img: 'elvae-lineup.jpg', alt: 'Elvaé collection lineup', caption: 'Elvaé: collection lineup and naming' },
+      { img: 'woodlake.jpg', size: 'wide', fit: 'contain', alt: 'A client brand shown on desktop, tablet and phone', caption: 'One brand on every screen' },
+      { img: 'crude-sign.jpg', alt: 'Crude Oilfield Solutions logo as a 3D wall sign', caption: 'Crude Oilfield Solutions: logo and signage' },
+    ],
+  },
+};
+
+/** Hero visual for a service page when it should differ from its card image in src/assets/services/. */
+export const HERO_IMAGES: Record<string, { img: string; caption?: string }> = {
+  'video-production': { img: 'showroom-render.jpg', caption: 'Elvaé: 3D showroom render' },
+  'sales-training': { img: 'retail-floor.jpg' },
+  'content-marketing': { img: 'seo-overview.jpg' },
+  'paid-advertising': { img: 'fb-ads.jpg' },
+  'email-marketing': { img: 'email-confirmation.jpg' },
+  'marketing-consulting': { img: 'guide-know-buyer.jpg' },
+  'small-business-marketing': { img: 'logos-wall.jpg' },
+};

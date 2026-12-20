@@ -47,6 +47,7 @@ const data = {
   </p>
 
   <button type="button" class="bmc__fab" data-fab aria-expanded="false" aria-controls="bmc-panel" aria-label="Open chat: questions about Because Marketing">
+    <span class="bmc__fire" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <span class="bmc__halo" aria-hidden="true"></span>
     <span class="bmc__embers" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <img class="bmc__bird" src={mark.src} width="32" height="48" alt="" aria-hidden="true" decoding="async" />
@@ -440,11 +441,34 @@ const data = {
   .bmc__fab { position: relative; display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border-radius: 50%; cursor: pointer; color: var(--ink);
     background: radial-gradient(70% 70% at 50% 70%, #2a1208 0%, #120c0e 70%); border: 1px solid rgba(255, 120, 40, .45);
     box-shadow: 0 14px 40px -10px rgba(0, 0, 0, .8), 0 0 0 0 rgba(255, 90, 20, .5); transition: transform .35s var(--ease-out), border-color .3s; animation: bmcPulse 3.2s ease-in-out infinite; }
-  .bmc__fab:hover { transform: translateY(-3px) scale(1.04); border-color: var(--fire-3); }
+  .bmc__fab:hover { border-color: var(--fire-3); border-top-color: var(--fire-4); }
   .bmc__fab:focus-visible { outline: 2px solid var(--fire-3); outline-offset: 4px; }
   .bmc__halo { position: absolute; inset: 6px; border-radius: 50%; background: radial-gradient(circle at 50% 65%, rgba(255, 140, 40, .55), transparent 65%); filter: blur(6px); animation: bmcHalo 2.4s ease-in-out infinite; }
   .bmc__bird { position: relative; width: 26px; height: 39px; object-fit: contain; transform-origin: 50% 90%; filter: drop-shadow(0 0 6px rgba(255, 110, 30, .8)); animation: bmcFlicker 2.8s ease-in-out infinite; }
-  .bmc__fab:hover .bmc__bird { animation: bmcFlap .7s ease-in-out infinite; }
+  .bmc__fab:hover .bmc__bird { filter: drop-shadow(0 0 9px rgba(255, 140, 40, 1)); }
+
+  /* Hover: the circle catches fire from the top. Flames sit behind the button face (z-index -1;
+     the fab has no transform, so no stacking context), so only the tongues above the rim show. */
+  .bmc__fire { position: absolute; left: 50%; top: -24px; width: 76px; height: 50px; margin-left: -38px; z-index: -1; pointer-events: none;
+    opacity: 0; transform: scaleY(.2); transform-origin: 50% 100%; transition: opacity .25s, transform .4s var(--ease-out); filter: blur(.4px) saturate(1.15); }
+  /* Each tongue is a square with one sharp corner, turned so the point faces up, then stretched tall. */
+  .bmc__fire i { position: absolute; bottom: var(--b, 2px); left: calc(50% + var(--x, 0px)); width: var(--s, 16px); height: var(--s, 16px); margin-left: calc(var(--s, 16px) / -2);
+    border-radius: 50% 0 50% 50%; transform-origin: 50% 100%; transform: rotate(var(--r, 0deg)) scale(1, var(--k, 1.8)) rotate(-45deg);
+    background: radial-gradient(circle at 32% 68%, #FFF1C2 0%, #FFE08A 14%, #FFAE2B 34%, #FF6A13 58%, rgba(255, 59, 31, .85) 78%, rgba(255, 59, 31, 0) 100%);
+    filter: blur(.5px); mix-blend-mode: screen; animation: bmcLick var(--d, .8s) ease-in-out infinite alternate; animation-delay: var(--del, 0s); animation-play-state: paused; }
+  .bmc__fire i:nth-child(1) { --s: 20px; --k: 2.1; --d: .62s; }
+  .bmc__fire i:nth-child(2) { --s: 16px; --k: 1.8; --x: -13px; --r: -16deg; --d: .74s; --del: -.3s; --b: -2px; }
+  .bmc__fire i:nth-child(3) { --s: 16px; --k: 1.9; --x: 13px;  --r: 16deg;  --d: .7s;  --del: -.5s; --b: -2px; }
+  .bmc__fire i:nth-child(4) { --s: 12px; --k: 1.6; --x: -22px; --r: -34deg; --d: .58s; --del: -.2s; --b: -9px; }
+  .bmc__fire i:nth-child(5) { --s: 12px; --k: 1.7; --x: 22px;  --r: 34deg;  --d: .66s; --del: -.6s; --b: -9px; }
+  .bmc__fire i:nth-child(6) { --s: 9px;  --k: 2.4; --x: -6px;  --r: -8deg;  --d: .5s;  --del: -.15s; --b: 14px; }
+  .bmc__fire i:nth-child(7) { --s: 8px;  --k: 2.2; --x: 7px;   --r: 10deg;  --d: .55s; --del: -.4s; --b: 12px; }
+  @media (hover: hover) {
+    .bmc__fab:hover .bmc__fire, .bmc__fab:focus-visible .bmc__fire { opacity: 1; transform: none; }
+    .bmc__fab:hover .bmc__fire i, .bmc__fab:focus-visible .bmc__fire i { animation-play-state: running; }
+    .bmc__fab:hover { box-shadow: 0 14px 40px -10px rgba(0, 0, 0, .8), inset 0 10px 14px -6px rgba(255, 150, 50, .65), 0 -6px 22px -4px rgba(255, 106, 19, .6); animation: none; }
+  }
+  .is-open .bmc__fire { display: none; }
   .bmc__x { position: absolute; width: 22px; height: 22px; opacity: 0; transform: rotate(-90deg) scale(.6); transition: opacity .25s, transform .35s var(--ease-out); }
   .is-open .bmc__bird, .is-open .bmc__embers { opacity: 0; transform: scale(.6); transition: opacity .2s, transform .3s; }
   .is-open .bmc__x { opacity: 1; transform: none; }
@@ -460,7 +484,7 @@ const data = {
   @keyframes bmcPulse { 0%, 100% { box-shadow: 0 14px 40px -10px rgba(0,0,0,.8), 0 0 0 0 rgba(255,90,20,.45); } 50% { box-shadow: 0 14px 40px -10px rgba(0,0,0,.8), 0 0 0 10px rgba(255,90,20,0); } }
   @keyframes bmcHalo { 0%, 100% { opacity: .65; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.08); } }
   @keyframes bmcFlicker { 0%, 100% { transform: translateY(0) scale(1) skewX(0); } 20% { transform: translateY(-1px) scale(1.03, .98) skewX(-1.5deg); } 45% { transform: translateY(-2px) scale(.98, 1.03) skewX(1deg); } 70% { transform: translateY(-1px) scale(1.02) skewX(-.5deg); } }
-  @keyframes bmcFlap { 0%, 100% { transform: translateY(-2px) scale(1.08, 1); } 50% { transform: translateY(-5px) scale(.94, 1.06); } }
+  @keyframes bmcLick { 0% { transform: rotate(var(--r, 0deg)) scale(1, var(--k, 1.8)) rotate(-45deg); } 40% { transform: rotate(calc(var(--r, 0deg) + 5deg)) scale(.9, calc(var(--k, 1.8) * 1.15)) rotate(-45deg); } 75% { transform: rotate(calc(var(--r, 0deg) - 4deg)) scale(1.05, calc(var(--k, 1.8) * .85)) rotate(-45deg); } 100% { transform: rotate(calc(var(--r, 0deg) + 2deg)) scale(.95, calc(var(--k, 1.8) * 1.05)) rotate(-45deg); } }
   @keyframes bmcEmber { 0% { opacity: 0; transform: translate(0, 0) scale(1); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx, 4px), -38px) scale(.3); } }
   .bmc__embers i:nth-child(odd) { --dx: -5px; }
 
@@ -547,7 +571,7 @@ const data = {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bmc__fab, .bmc__halo, .bmc__bird, .bmc__avatar img, .bmc__embers i, .bmc__panel, .bmc__tease { animation: none !important; }
+    .bmc__fab, .bmc__halo, .bmc__bird, .bmc__avatar img, .bmc__embers i, .bmc__fire i, .bmc__panel, .bmc__tease { animation: none !important; }
     .bmc__embers { display: none; }
   }
   @media print { .bmc { display: none; } }

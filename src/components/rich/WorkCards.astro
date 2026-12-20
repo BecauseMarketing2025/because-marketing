@@ -1,0 +1,38 @@
+---
+// Case study cards for industry and location pages.
+import { Image } from 'astro:assets';
+import { WORK } from '../../data/work';
+import { u } from '../../data/url';
+import Icon from '../Icon.astro';
+interface Props { slugs: string[]; title?: string }
+const { slugs, title = 'Proof, not promises' } = Astro.props;
+const work = slugs.map((s) => WORK.find((w) => w.slug === s)).filter((w) => !!w);
+---
+{work.length > 0 && (
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="wk__head"><h2 class="h2">{title}</h2><a class="link-arrow" href={u('/portfolio')}>All case studies <Icon name="arrow" /></a></div>
+      <div class="grid wk__grid">
+        {work.map((w, i) => (
+          <a class="card card--glow wk" href={u(`/portfolio/${w.slug}`)} data-reveal style={`--d:${i}`}>
+            {w.image && <span class="wk__img"><Image src={w.image} alt="" widths={[420, 720]} sizes="(max-width: 960px) 92vw, 380px" loading="lazy" decoding="async" /></span>}
+            <span class="kicker">{w.industry}</span>
+            <strong class="wk__t">{w.client}</strong>
+            <span class="muted">{w.headline}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+<style>
+  .wk__head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 24px; }
+  .wk__head .h2 { margin: 0; }
+  .wk__grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .wk { display: grid; gap: 8px; align-content: start; text-decoration: none; }
+  .wk .kicker { margin: 6px 0 0; font-size: 11px; }
+  .wk__img { display: block; aspect-ratio: 16/10; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 8px; }
+  .wk__img :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1s var(--ease-out); }
+  .wk:hover .wk__img :global(img) { transform: scale(1.04); }
+  .wk__t { font: 850 22px/1.1 var(--display); text-transform: uppercase; }
+</style>

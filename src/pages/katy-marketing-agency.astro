@@ -1,0 +1,146 @@
+---
+// Katy, TX service-area page. Search Console showed ~1,400 impressions for Katy marketing and SEO searches
+// (and zip-code searches such as "content marketing 77450"), with no page that targets them.
+// Because Marketing's location stays "Houston, TX" site-wide; this page is a service-area page, not a new address.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+import FAQ from '../components/FAQ.astro';
+import Icon from '../components/Icon.astro';
+import QuickAnswer from '../components/rich/QuickAnswer.astro';
+import Sections from '../components/rich/Sections.astro';
+import Steps from '../components/rich/Steps.astro';
+import WorkCards from '../components/rich/WorkCards.astro';
+import RelatedPosts from '../components/rich/RelatedPosts.astro';
+import AreaMap, { type Area } from '../components/tools/AreaMap.astro';
+import { SITE, SERVICES } from '../data/site';
+import { u, canonical } from '../data/url';
+import heroImg from '../assets/gallery/gbp-phone.jpg';
+
+const path = '/katy-marketing-agency';
+const crumbs = [{ name: 'Katy, TX', href: path }];
+const areas: Area[] = [
+  { id: 'katy', name: 'Katy', zips: ['77493', '77494', '77491', '77492'], x: 33, y: 36, note: 'Old Town Katy, the I-10 corridor and the neighborhoods around it. Local SEO, websites and Google Business work for shops, restaurants, trades and professional offices.' },
+  { id: 'cinco', name: 'Cinco Ranch', zips: ['77450', '77494'], x: 47, y: 60, note: 'Master-planned neighborhoods full of families comparing providers on their phones. Reviews, map rankings and fast mobile sites win here.' },
+  { id: 'north', name: 'North Katy', zips: ['77449', '77493'], x: 60, y: 24, note: 'Fast-growing neighborhoods north of I-10. New residents search for everything, which makes this a strong area for “near me” SEO and ads.' },
+  { id: 'fulshear', name: 'Fulshear', zips: ['77441', '77423'], x: 20, y: 76, note: 'One of the fastest-growing parts of Fort Bend County. New communities, new businesses and plenty of first-time searches for local services.' },
+  { id: 'brookshire', name: 'Brookshire', zips: ['77423'], x: 9, y: 22, note: 'Industrial and logistics businesses along I-10 west, plus local services for surrounding communities.' },
+  { id: 'richmond', name: 'Richmond & Rosenberg', zips: ['77406', '77407', '77469', '77471'], x: 42, y: 90, note: 'Fort Bend County seat and its neighbors. Content and local pages that compete for searches across the county.' },
+  { id: 'energy', name: 'Energy Corridor', zips: ['77077', '77079', '77084', '77094'], x: 84, y: 46, note: 'West Houston offices and B2B companies along I-10. Websites, pitch decks and sales materials for industrial and professional firms.' },
+  { id: 'cypress', name: 'Cypress', zips: ['77429', '77433'], x: 80, y: 12, note: 'Northwest neighbors with the same suburban buyers. Content marketing and SEO that cover both Katy and Cypress searches.' },
+  { id: 'sugar', name: 'Sugar Land', zips: ['77478', '77479', '77498'], x: 86, y: 82, note: 'Fort Bend’s business hub. Healthcare, professional services and retail with competitive local search.' },
+];
+const katyServices = [
+  { href: '/services/lead-generation', name: 'Katy SEO & local search', text: 'Google Business Profile, reviews, service-and-city pages and technical SEO so you show up in Katy map and search results.' },
+  { href: '/websites', name: 'Website design in Katy', text: 'Fast, mobile-first websites built to rank and to convert. 200+ sites launched, from Katy to across the country.' },
+  { href: '/services/content-marketing', name: 'Content marketing', text: 'Articles, local pages and video that answer what Katy buyers search, and get quoted by AI assistants.' },
+  { href: '/services/paid-advertising', name: 'Google Ads & paid social', text: 'Tightly targeted campaigns around Katy zip codes, tracked to the call.' },
+  { href: '/services/social-media-marketing', name: 'Social media marketing', text: 'Consistent, on-brand posting for the platforms Katy families and business owners actually use.' },
+  { href: '/services/email-marketing', name: 'Email marketing', text: 'Newsletters and automated follow-up that bring Katy customers back.' },
+  { href: '/services/video-production', name: 'Video marketing', text: 'Short video, brand films and 3D that make local businesses look like the obvious choice.' },
+  { href: '/services/marketing-consulting', name: 'Marketing consulting', text: 'A 90-day plan and budget before you spend another dollar.' },
+];
+const faqs = [
+  { q: 'Is Because Marketing located in Katy?', a: 'Because Marketing is based in Houston, Texas, and serves Katy, Cinco Ranch, Fulshear, Brookshire, Richmond, Cypress and Sugar Land in person. We meet clients across the Katy area and work with businesses nationwide remotely.' },
+  { q: 'How much does SEO cost for a Katy business?', a: 'It depends on how competitive your service is and how many areas you want to rank in. A single-location shop needs far less than a contractor covering all of west Houston. We quote after a free 15-minute call, and our guide to SEO pricing explains the common models.' },
+  { q: 'How long does it take to rank in Katy?', a: 'Google Business Profile and on-page fixes can move map rankings within weeks. Competitive searches such as “Katy SEO” or “roofer Katy TX” usually take three to six months of steady work.' },
+  { q: 'Do you build websites for Katy businesses?', a: 'Yes. We design and build websites on Wix, WordPress and Shopify for Katy businesses, with local SEO, tracking and fast mobile performance included.' },
+  { q: 'Which Katy zip codes do you serve?', a: 'All of them, including 77449, 77450, 77491, 77492, 77493 and 77494, plus Fulshear (77441), Brookshire (77423) and Richmond (77406, 77407).' },
+];
+const ld = [
+  {
+    '@context': 'https://schema.org', '@type': 'Service', name: 'Marketing agency services in Katy, TX', serviceType: 'Marketing agency', url: canonical(path),
+    provider: { '@id': `${SITE.canonical}/#org` },
+    areaServed: [
+      { '@type': 'City', name: 'Katy', containedInPlace: { '@type': 'State', name: 'Texas' } },
+      ...areas.filter((a) => a.id !== 'katy').map((a) => ({ '@type': 'Place', name: `${a.name}, TX` })),
+      ...[...new Set(areas.flatMap((a) => a.zips))].map((z) => ({ '@type': 'PostalCodeSpecification', postalCodeBegin: z, postalCodeEnd: z, addressCountry: 'US' })),
+    ],
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Marketing services in Katy', itemListElement: katyServices.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, description: s.text } })) },
+  },
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Katy Marketing Agency', url: canonical(path), speakable: { '@type': 'SpeakableSpecification', cssSelector: ['[data-speakable]', 'h1'] } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+const sections = [
+  {
+    h: 'Why Katy businesses need local marketing',
+    html: `<p>Katy has grown from a small rice-farming town into one of the busiest suburbs in Texas, and it keeps growing west toward Fulshear and Brookshire. Every new neighborhood brings families who don’t know any local businesses yet. They search: “dentist near me,” “Katy plumber,” “best HVAC in Cinco Ranch.”</p>
+<p>Whoever shows up first, with good reviews and a site that works on a phone, gets the call. That’s local marketing in one sentence, and it’s where small businesses can beat national chains.</p>`,
+  },
+  {
+    h: 'Katy SEO: winning the map',
+    html: `<p>For most Katy service businesses, the three map results at the top of Google are worth more than everything below them. Google ranks them on relevance, distance and prominence, which in practice means:</p>
+<ul>
+<li>A complete, accurate <a href="/post/google-business-profile-checklist">Google Business Profile</a> with the right categories and service areas.</li>
+<li>A steady flow of genuine reviews that mention your services and neighborhoods.</li>
+<li>Service pages on your website for each thing you do and each area you serve (Katy, Cinco Ranch, Fulshear and so on).</li>
+<li>Consistent name, address and phone number across directories.</li>
+</ul>
+<p>We handle all four, then add <a href="/services/content-marketing">content</a> that answers the questions Katy buyers ask, so you show up in Google and in AI assistants like ChatGPT.</p>`,
+  },
+  {
+    h: 'Zip-code targeting that doesn’t waste money',
+    html: `<p>Katy spans two counties (Harris and Fort Bend, with a corner in Waller) and many zip codes. Ads and SEO work better when they match how people actually search, so we build campaigns and pages around the areas you really serve, not a 50-mile radius.</p>
+<table><thead><tr><th>Area</th><th>Zip codes</th></tr></thead><tbody>
+${areas.map((a) => `<tr><td>${a.name}</td><td>${a.zips.join(', ')}</td></tr>`).join('')}
+</tbody></table>`,
+  },
+  {
+    h: 'Houston agency, Katy focus',
+    html: `<p>Because Marketing is a Houston marketing agency that works with businesses all over the west side. We’ve built more than 200 websites, and our clients have raised over $20 million with the materials we made. For Katy businesses that means big-agency skills without big-agency overhead, and a team that knows the difference between Cinco Ranch and Old Town.</p>
+<p>Prefer to start small? Try the free <a href="/marketing-channel-finder">marketing channel finder</a> or the <a href="/spend-calculator">marketing budget calculator</a>.</p>`,
+  },
+];
+---
+<Base title="Katy Marketing Agency | SEO, Websites & Digital Marketing in Katy, TX" description="Marketing agency serving Katy, TX: local SEO, website design, Google Ads, content and social media for Katy, Cinco Ranch, Fulshear and Fort Bend businesses. Free 15-minute call." path={path} crumbs={crumbs} jsonLd={ld}>
+  <PageHero kicker="Katy, TX" title="Katy’s marketing agency. <em>Your brand on fire.</em>" lead="SEO, websites, ads and content for Katy, Cinco Ranch, Fulshear and the rest of west Houston, from a Houston team that’s built 200+ sites and knows west Houston." crumbs={crumbs} image={heroImg} imageAlt="Google Business Profile on a phone">
+    <div class="btn-row" data-reveal style="--d:3">
+      <a class="btn btn--fire" href={u('/contact')}>Book a free 15-minute call <Icon name="arrow" /></a>
+      <a class="btn btn--ghost" href={SITE.phoneHref}><Icon name="phone" /> {SITE.phone}</a>
+    </div>
+  </PageHero>
+
+  <QuickAnswer
+    q="Who is the best marketing agency in Katy, TX?"
+    a="The best Katy marketing agency is the one that can show local results and track every lead. Because Marketing is a Houston-based agency serving Katy businesses with local SEO, Google Business Profile management, website design, Google Ads, content marketing, social media and email, all measured in calls, forms and sales. Book a free 15-minute call to see if we’re a fit."
+    points={['Local SEO and Google Maps', 'Websites that convert on phones', 'Ads targeted by Katy zip code', 'One team, one monthly report']}
+  />
+
+  <section class="section--tight" aria-labelledby="area-title">
+    <div class="wrap">
+      <div class="tool-head"><p class="kicker">Interactive map</p><h2 class="h2" id="area-title">Where we work around Katy</h2><p class="muted">Tap an area to see its zip codes and how we help businesses there. Stylized, not to scale.</p></div>
+      <AreaMap areas={areas} />
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <h2 class="h2">Marketing services in Katy</h2>
+      <div class="grid grid-4 ks">
+        {katyServices.map((s, i) => (
+          <a class="card card--glow ks__c" href={u(s.href)} data-reveal style={`--d:${i % 4}`}>
+            <strong>{s.name}</strong><span class="muted">{s.text}</span><span class="link-arrow">Learn more <Icon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Sections sections={sections} />
+  <Steps title="How we start with Katy businesses" steps={[
+    { name: 'Free call', text: '15 minutes on your goals, your area and what you’ve tried.' },
+    { name: 'Local audit', text: 'Your Google profile, reviews, website and competitors in your zip codes.' },
+    { name: 'Plan', text: 'A short list of fixes and a 90-day plan with a budget.' },
+    { name: 'Launch & report', text: 'We do the work and report leads every month.' },
+  ]} />
+  <WorkCards slugs={['truly-guided-plumbing', 'rohmtek', 'xtreme-living']} title="Houston-area work" />
+  <FAQ items={faqs} />
+  <RelatedPosts slugs={['google-business-profile-checklist', 'do-you-need-a-local-marketing-agency', 'local-seo-for-plumbers-and-home-service-businesses']} />
+  <CTA />
+</Base>
+<style>
+  .ks { margin-top: 24px; }
+  .ks__c { display: grid; gap: 10px; align-content: start; text-decoration: none; }
+  .ks__c strong { font: 800 19px/1.2 var(--display); }
+  .ks__c .link-arrow { margin-top: 4px; font-size: 14px; }
+</style>

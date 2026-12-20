@@ -67,4 +67,4 @@ faq:
 <li>Repeat monthly and track AI referrals in analytics. Here's <a href="/post/how-to-track-traffic-from-ai-search">how to track traffic from AI search</a>.</li>
 </ol>
 <p>GEO has a close cousin, AEO. Read <a href="/post/what-is-aeo-answer-engine-optimization">What Is AEO? AEO vs. SEO vs. GEO</a> to see how the terms fit together, or the big picture in <a href="/post/how-ai-is-changing-seo">How AI Is Changing SEO</a>.</p>
-<p>Want us to run it for you? GEO is built into our <a href="/services/lead-generation">Lead Generation and SEO service</a>.</p>
+<p>Want us to run it for you? GEO is built into our <a href="/services/seo">SEO services</a>.</p>

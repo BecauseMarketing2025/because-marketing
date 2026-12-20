@@ -54,7 +54,7 @@ const path = Astro.url.pathname;
   <div class="mega" data-mega-root hidden>
     <div class="mega__inner wrap">
       <section class="mega__panel mega__panel--services" id="mega-services" data-panel="services" aria-label="Services">
-        <div class="mega__cols">
+        <div class="mega__cols" style={`--rows:${Math.max(...groups.map((g) => SERVICES.filter((s) => s.group === g).length)) + 1}`}>
           {groups.map((g) => (
             <div class="mega__col">
               <p class="mega__label">{g}</p>
@@ -131,7 +131,7 @@ const path = Astro.url.pathname;
           <a class="mega__guarantee" href={u('/happiness-guarantee')}>
             <span class="icon"><Icon name="shield" /></span>
             <strong>The Happiness Guarantee</strong>
-            <small>Walk away after the first draft and owe nothing more. No hostage contracts.</small>
+            <small>Paid the 50% deposit? Walk away after the concept and owe nothing more. No hostage contracts.</small>
           </a>
         </div>
       </section>
@@ -145,15 +145,17 @@ const path = Astro.url.pathname;
               <li><a class="mega__res" href={u('/about#founder')}><strong>Meet the founder</strong><small>Brandon Bain, a sales strategist masquerading as a marketer.</small></a></li>
               <li><a class="mega__res" href={u('/about#values')}><strong>What we believe</strong><small>The fine print we live by.</small></a></li>
               <li><a class="mega__res" href={u('/about#where')}><strong>Where we are</strong><small>Houston, Texas. Serving clients nationwide.</small></a></li>
+              <li><a class="mega__res" href={u('/industries')}><strong>Industries we serve</strong><small>Trades, healthcare, builders, brands, B2B and more.</small></a></li>
             </ul>
           </div>
           <div class="mega__col">
             <p class="mega__label">Why clients stay</p>
             <ul>
-              <li><a class="mega__res" href={u('/happiness-guarantee')}><strong>The Happiness Guarantee</strong><small>Walk away after the first draft and owe nothing more.</small></a></li>
+              <li><a class="mega__res" href={u('/happiness-guarantee')}><strong>The Happiness Guarantee</strong><small>Walk away after the concept and owe nothing more.</small></a></li>
               <li><a class="mega__res" href={u('/#reviews')}><strong>Client reviews</strong><small>In their words, not ours.</small></a></li>
               <li><a class="mega__res" href={u('/portfolio')}><strong>Case studies</strong><small>Real builds, real results.</small></a></li>
               <li><a class="mega__res" href={u('/websites')}><strong>200+ sites we’ve built</strong><small>Every industry. Every budget.</small></a></li>
+              <li><a class="mega__res" href={u('/katy-marketing-agency')}><strong>Katy & west Houston</strong><small>Local SEO, websites and ads for Katy businesses.</small></a></li>
             </ul>
           </div>
           <aside class="mega__founder">
@@ -191,6 +193,7 @@ const path = Astro.url.pathname;
         <summary>Learn</summary>
         <ul>{RESOURCES.map((r) => <li><a href={u(r.href)}>{r.name}</a></li>)}</ul>
       </details>
+      <a class="mm__link" href={u('/industries')}>Industries</a>
       <a class="mm__link" href={u('/about')}>About</a>
       <div class="mm__cta">
         <a class="btn btn--fire" href={u('/project-submit-form')}>Start a project</a>
@@ -242,8 +245,8 @@ const path = Astro.url.pathname;
   .mega__label { font: 700 11px/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
   /* Build, Grow and Sell share one row grid (subgrid), so the items in each row line up at the top. */
   .mega__cols { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: auto; column-gap: 20px; }
-  .mega__cols > .mega__col { display: grid; grid-row: span 4; grid-template-rows: subgrid; align-content: start; }
-  .mega__cols > .mega__col ul { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-items: start; list-style: none; margin: 0; padding: 0; }
+  .mega__cols > .mega__col { display: grid; grid-row: span var(--rows, 4); grid-template-rows: subgrid; align-content: start; }
+  .mega__cols > .mega__col ul { display: grid; grid-row: span calc(var(--rows, 4) - 1); grid-template-rows: subgrid; align-items: start; list-style: none; margin: 0; padding: 0; }
   .mega ul { list-style: none; margin: 0; padding: 0; }
   .mega__svc { display: flex; gap: 14px; padding: 12px; margin: 0 -12px; border-radius: 14px; text-decoration: none; transition: background .2s; }
   .mega__svc:hover, .mega__svc:focus-visible { background: rgba(255,255,255,.05); }
@@ -270,7 +273,7 @@ const path = Astro.url.pathname;
   .mega__more:hover { background: rgba(255,255,255,.05); border-color: var(--line-2); }
   .mega__more :global(svg) { width: 18px; color: var(--fire-3); }
   #mega-tools.is-active, #mega-learn.is-active { grid-template-columns: 1fr; }
-  .mega__tools { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  .mega__tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
   .mega__tool { display: grid; gap: 10px; align-content: start; padding: 20px; border-radius: var(--radius); border: 1px solid var(--line); text-decoration: none; background: var(--bg-2); transition: transform .4s var(--ease-out), border-color .3s; animation: megaIn .5s var(--ease-out) both; animation-delay: calc(var(--i) * 50ms); }
   .mega__tool:hover { transform: translateY(-4px); border-color: rgba(255,106,19,.5); }
   .mega__tool strong { font: 800 18px/1.15 var(--display); }

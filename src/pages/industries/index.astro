@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import FAQ from '../../components/FAQ.astro';
+import Icon from '../../components/Icon.astro';
+import QuickAnswer from '../../components/rich/QuickAnswer.astro';
+import ChannelMix from '../../components/tools/ChannelMix.astro';
+import { INDUSTRIES } from '../../data/industries';
+import { SITE } from '../../data/site';
+import { u, canonical } from '../../data/url';
+const galImgs = import.meta.glob<{ default: ImageMetadata }>('../../assets/gallery/*.jpg', { eager: true });
+const path = '/industries';
+const crumbs = [{ name: 'Industries', href: path }];
+const faqs = [
+  { q: 'Do you specialize in one industry?', a: 'No. Because Marketing works across home services, healthcare, real estate, retail, ecommerce, consumer brands, B2B and nonprofits. What carries across is the method: know the buyer, show up where they search and follow up fast. Our sister company, Bedhead Marketing, focuses on bedding brands.' },
+  { q: 'My industry isn’t listed. Can you still help?', a: 'Very likely. These are the industries we see most, not the only ones. Book a free 15-minute call and we’ll tell you honestly whether we’re a fit.' },
+  { q: 'Do you work with businesses outside Houston?', a: 'Yes. We serve the Houston area, including Katy, Cypress and Sugar Land, in person, and businesses across the United States remotely.' },
+];
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Industries Because Marketing serves', itemListElement: INDUSTRIES.map((it, i) => ({ '@type': 'ListItem', position: i + 1, url: canonical(`/industries/${it.slug}`), name: it.name })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title="Industries We Serve | Marketing by Industry" description="Marketing playbooks for home services, therapists, builders, real estate, retail, ecommerce, consumer brands, B2B, authors and nonprofits from a Houston marketing agency." path={path} crumbs={crumbs} jsonLd={ld}>
+  <PageHero kicker="Industries" title="Your industry. <em>Your buyers.</em>" lead="Every industry buys differently. A plumber’s customer decides in minutes; a builder’s takes months. Pick yours to see what works, what it usually costs in attention and where we’d start." crumbs={crumbs}>
+    <div class="btn-row" data-reveal style="--d:3"><a class="btn btn--fire" href="#industries">Find your industry <Icon name="arrow" /></a><a class="btn btn--ghost" href={u('/services/small-business-marketing')}>Small business marketing</a></div>
+  </PageHero>
+
+  <QuickAnswer q="Does marketing change by industry?" a="Yes. The basics are the same everywhere (a clear brand, a website that converts, a strong Google presence and fast follow-up), but the channel mix changes a lot. Emergency trades win on Google Maps and pay-per-lead ads, healthcare on careful SEO, builders and brands on visuals, B2B on sales materials and nonprofits on stories and email." />
+
+  <section class="section--tight" id="industries">
+    <div class="wrap grid grid-3">
+      {INDUSTRIES.map((it, i) => {
+        const img = galImgs[`../../assets/gallery/${it.img}`]?.default;
+        return (
+          <a class="card card--glow ind" href={u(`/industries/${it.slug}`)} data-reveal style={`--d:${i % 3}`}>
+            {img && <span class="ind__img"><Image src={img} alt="" widths={[420, 720]} sizes="(max-width: 960px) 92vw, 380px" loading="lazy" decoding="async" /></span>}
+            <span class="icon"><Icon name={it.icon} /></span>
+            <strong class="ind__t">{it.name}</strong>
+            <span class="muted">{it.answer.points?.slice(0, 2).join(' · ')}</span>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <ChannelMix items={INDUSTRIES} title="Compare channel mixes" lead="Pick an industry to see where the budget usually goes. Tap any channel to see why." link />
+  <FAQ items={faqs} />
+  <CTA />
+</Base>
+<style>
+  .ind { position: relative; display: grid; gap: 10px; align-content: start; text-decoration: none; padding-top: 0; overflow: hidden; }
+  .ind__img { display: block; aspect-ratio: 16/9; margin: 0 calc(-1 * clamp(22px, 2.4vw, 34px)) 6px; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .ind__img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .ind:hover .ind__img :global(img) { transform: scale(1.05); }
+  .ind .icon { margin-top: -38px; position: relative; background: var(--bg-3); border: 1px solid var(--line-2); }
+  .ind__t { font: 850 24px/1.05 var(--display); text-transform: uppercase; }
+</style>

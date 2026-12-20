@@ -1,0 +1,13 @@
+---
+import CalcPage from '../components/CalcPage.astro';
+import SeoCalc from '../components/calc/SeoCalc.astro';
+const faqs = [
+  { q: 'How much traffic does ranking #1 on Google get?', a: 'Recent studies put the top organic result at roughly 25% to 40% of clicks, falling to about 15% at #2, 10% at #3 and 2% to 3% by #10. Page two gets under 1%. The exact number depends on the search and on what else Google shows, like ads, maps and AI Overviews.' },
+  { q: 'Do AI Overviews reduce SEO traffic?', a: 'Yes, on the searches where they appear. Studies in 2025 and 2026 found organic clicks drop by roughly 35% to 60% when an AI Overview answers above the results, most on how-to questions and least on local and buying searches. Being cited inside the AI Overview wins some of those clicks back.' },
+  { q: 'How do I find my keywords’ search volume and ranking?', a: 'Google Keyword Planner (free with a Google Ads account) shows monthly searches and typical cost per click. Google Search Console shows the queries you already appear for and your average position.' },
+  { q: 'Is SEO cheaper than Google Ads?', a: 'Over time, usually. Ads charge for every click and stop the day you stop paying. SEO takes months to build, but the traffic keeps coming. The “same traffic in Google Ads” number shows what you’d pay each month to buy the visitors a top ranking brings in.' },
+];
+---
+<CalcPage title="What is ranking higher <em>worth to you?</em>" seoTitle="SEO Traffic Value Calculator" path="/seo-traffic-value-calculator" kicker="SEO calculator" lead="Enter your keywords’ searches and where you rank. See the visitors, leads and revenue a better ranking brings, and what that traffic would cost in Google Ads." description="Free SEO traffic value calculator: estimate the visitors, leads and revenue you’d gain by moving up Google’s rankings, adjusted for AI Overviews, and what the same traffic would cost in Google Ads." faqs={faqs}>
+  <SeoCalc />
+</CalcPage>

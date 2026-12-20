@@ -48,4 +48,4 @@ faq:
 <p>Many professional codes discourage soliciting testimonials from current clients, so be careful with review requests and check your licensing board's guidance. Protect privacy in everything you publish, and never use tracking that could expose sensitive health information. Ethical marketing and effective marketing aren't in conflict here. Clarity and trust win both.</p>
 <h2>Measure what matters</h2>
 <p>Rankings are nice. Booked consultations are the point. Track calls, form submissions and scheduled sessions by source each month so effort goes where it brings people in the door. See <a href="/post/how-to-track-marketing-results">Click-2-Client tracking</a> for how.</p>
-<p>Not sure whether search, directories or social is your best channel? The <a href="/marketing-channel-finder">Marketing Channel Finder</a> ranks them for your practice. Or read how we approach <a href="/services/lead-generation">lead generation and SEO</a>.</p>
+<p>Not sure whether search, directories or social is your best channel? The <a href="/marketing-channel-finder">Marketing Channel Finder</a> ranks them for your practice. Or see our <a href="/services/seo">SEO services</a>.</p>

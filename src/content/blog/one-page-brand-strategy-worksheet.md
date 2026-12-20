@@ -26,7 +26,7 @@ faq:
 <h2>3. What do you promise?</h2>
 <p>One sentence describing the outcome you deliver. Not the service, the result. "A home that's comfortable in every room, every season."</p>
 <h2>4. Why should they believe you?</h2>
-<p>List your proof: years in business, reviews, results, certifications, notable clients, guarantees. Our own includes the <a href="/happiness-guarantee">Happiness Guarantee</a>: if you don't love the first draft, walk away.</p>
+<p>List your proof: years in business, reviews, results, certifications, notable clients, guarantees. Our own includes the <a href="/happiness-guarantee">Happiness Guarantee</a>: pay the 50% deposit, and if you don't love the design concept, walk away.</p>
 <h2>5. How are you different?</h2>
 <p>What do you do that competitors don't, or won't? Maybe you inspect before you quote, answer the phone on weekends or specialize in one kind of customer. If you can't name a difference, your customers can't either, and they'll default to price.</p>
 <h2>6. What's your BECAUSE?</h2>

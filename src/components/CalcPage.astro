@@ -7,8 +7,16 @@ import FAQ from './FAQ.astro';
 import Icon from './Icon.astro';
 import { TOOLS, SITE } from '../data/site';
 import { u, canonical } from '../data/url';
-interface Props { title: string; seoTitle: string; description: string; path: string; kicker: string; lead: string; faqs: { q: string; a: string }[] }
-const { title, seoTitle, description, path, kicker, lead, faqs } = Astro.props;
+import QuickAnswer from './rich/QuickAnswer.astro';
+import Sections from './rich/Sections.astro';
+interface Props {
+  title: string; seoTitle: string; description: string; path: string; kicker: string; lead: string; faqs: { q: string; a: string }[];
+  /** Answer-first box under the calculator (for Google AI Overviews and AI assistants). */
+  answer?: { q: string; a: string; points?: string[] };
+  /** How-to / formula sections under the calculator. */
+  sections?: { h: string; html: string }[];
+}
+const { title, seoTitle, description, path, kicker, lead, faqs, answer, sections } = Astro.props;
 const crumbs = [{ name: 'Free tools', href: '/free-resources' }, { name: seoTitle, href: path }];
 const others = TOOLS.filter((t) => t.href !== path);
 const ld = [
@@ -19,6 +27,8 @@ const ld = [
 <Base title={seoTitle} description={description} path={path} crumbs={crumbs} jsonLd={ld}>
   <PageHero kicker={kicker} title={title} lead={lead} crumbs={crumbs} compact />
   <section class="section--tight"><div class="wrap"><slot /></div></section>
+  {answer && <QuickAnswer {...answer} />}
+  {sections && <Sections sections={sections} />}
   <FAQ items={faqs} />
   <section class="section--tight">
     <div class="wrap">

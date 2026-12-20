@@ -1,0 +1,104 @@
+---
+// Tap-to-enlarge viewer for website screenshots. Any element with data-zoom="<image url>" opens it;
+// data-name / data-note set the caption, and data-video="<mp4 url>" plays a recording instead when one exists.
+// Arrows (buttons, keys or a swipe) step through every [data-zoom] on the page that isn't a hidden copy.
+---
+<dialog class="zoom" data-zoom-dialog aria-label="Website screenshot">
+  <figure class="zoom__fig">
+    <div class="zoom__stage">
+      <img class="zoom__img" data-zoom-img alt="" decoding="async" />
+      <video class="zoom__vid" data-zoom-vid muted loop playsinline hidden></video>
+    </div>
+    <figcaption class="zoom__cap"><strong data-zoom-name></strong><span data-zoom-note></span></figcaption>
+  </figure>
+  <button type="button" class="zoom__btn zoom__x" data-zoom-close aria-label="Close">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <button type="button" class="zoom__btn zoom__prev" data-zoom-step="-1" aria-label="Previous site">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+  </button>
+  <button type="button" class="zoom__btn zoom__next" data-zoom-step="1" aria-label="Next site">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+</dialog>
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('[data-zoom-dialog]');
+  if (dlg) {
+    const img = dlg.querySelector<HTMLImageElement>('[data-zoom-img]')!;
+    const vid = dlg.querySelector<HTMLVideoElement>('[data-zoom-vid]')!;
+    const name = dlg.querySelector<HTMLElement>('[data-zoom-name]')!;
+    const note = dlg.querySelector<HTMLElement>('[data-zoom-note]')!;
+    // One entry per site, in page order: hidden duplicates (the wall's looping copies) and repeats are skipped.
+    const items = () => {
+      const seen = new Set<string>();
+      return [...document.querySelectorAll<HTMLElement>('[data-zoom]')].filter((el) => {
+        if (el.closest('[aria-hidden="true"]') || seen.has(el.dataset.zoom!)) return false;
+        seen.add(el.dataset.zoom!); return true;
+      });
+    };
+    let list: HTMLElement[] = [];
+    let i = 0;
+    let opener: HTMLElement | null = null;
+    const show = (n: number) => {
+      i = (n + list.length) % list.length;
+      const el = list[i];
+      name.textContent = el.dataset.name || 'Client website';
+      note.textContent = el.dataset.note || '';
+      img.alt = `${el.dataset.name || 'Client'} website by Because Marketing`;
+      if (el.dataset.video) {
+        img.hidden = true; vid.hidden = false;
+        vid.poster = el.dataset.zoom!; vid.src = el.dataset.video; vid.play().catch(() => {});
+      } else {
+        vid.pause(); vid.removeAttribute('src'); vid.hidden = true; img.hidden = false;
+        img.src = el.dataset.zoom!;
+      }
+      const many = list.length > 1;
+      dlg.querySelectorAll<HTMLElement>('[data-zoom-step]').forEach((b) => (b.hidden = !many));
+    };
+    document.addEventListener('click', (e) => {
+      const el = (e.target as HTMLElement).closest<HTMLElement>('[data-zoom]');
+      if (!el) return;
+      e.preventDefault();
+      list = items();
+      const at = list.findIndex((x) => x.dataset.zoom === el.dataset.zoom);
+      opener = el;
+      show(at < 0 ? 0 : at);
+      dlg.showModal();
+      document.documentElement.classList.add('zoom-open');
+    });
+    dlg.addEventListener('close', () => { vid.pause(); document.documentElement.classList.remove('zoom-open'); opener?.focus({ preventScroll: true }); });
+    dlg.querySelector('[data-zoom-close]')!.addEventListener('click', () => dlg.close());
+    dlg.querySelectorAll<HTMLElement>('[data-zoom-step]').forEach((b) => b.addEventListener('click', () => show(i + Number(b.dataset.zoomStep))));
+    // Tap outside the picture closes it.
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(i + 1); else if (e.key === 'ArrowLeft') show(i - 1); });
+    let x0 = 0;
+    dlg.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    dlg.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50 && list.length > 1) show(i + (dx < 0 ? 1 : -1)); });
+  }
+</script>
+<style>
+  .zoom { width: min(1100px, 100vw - 32px); max-width: none; max-height: calc(100dvh - 32px); padding: 0; border: 0; background: transparent; color: var(--ink); overflow: visible; }
+  .zoom::backdrop { background: rgba(6, 5, 7, .88); backdrop-filter: blur(6px); }
+  .zoom[open] { animation: zoomIn .35s var(--ease-out); }
+  @keyframes zoomIn { from { opacity: 0; transform: scale(.96); } }
+  .zoom__fig { margin: 0; display: grid; gap: 14px; justify-items: center; }
+  .zoom__stage { width: 100%; display: grid; place-items: center; }
+  .zoom__img, .zoom__vid { display: block; width: auto; max-width: 100%; max-height: calc(100dvh - 140px); border-radius: 14px; border: 1px solid var(--line-2); box-shadow: 0 40px 120px -30px rgba(0,0,0,.9); background: var(--bg-3); }
+  .zoom__img { width: 100%; height: auto; object-fit: contain; }
+  .zoom__img[hidden], .zoom__vid[hidden], .zoom__btn[hidden] { display: none; }
+  .zoom__cap { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: center; text-align: center; padding: 0 56px; }
+  .zoom__cap strong { font: 800 18px/1.2 var(--display); }
+  .zoom__cap span { color: var(--muted); font-size: 14px; }
+  .zoom__btn { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(18,16,20,.85); color: var(--ink); cursor: pointer; backdrop-filter: blur(8px); }
+  .zoom__btn:hover { border-color: var(--fire-2); }
+  .zoom__btn:focus-visible { outline: 2px solid var(--fire-3); outline-offset: 3px; }
+  .zoom__btn svg { width: 20px; height: 20px; }
+  .zoom__x { top: -14px; right: -14px; }
+  .zoom__prev, .zoom__next { bottom: -6px; }
+  .zoom__prev { left: 0; } .zoom__next { right: 0; }
+  @media (min-width: 900px) { .zoom__prev, .zoom__next { top: calc(50% - 40px); bottom: auto; } .zoom__prev { left: -64px; } .zoom__next { right: -64px; } .zoom { width: min(1000px, 100vw - 180px); } }
+  @media (max-width: 600px) { .zoom__x { top: -54px; right: 0; } }
+  @media (prefers-reduced-motion: reduce) { .zoom[open] { animation: none; } }
+  :global(html.zoom-open) { overflow: hidden; }
+</style>

@@ -3,33 +3,60 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CTA from '../components/CTA.astro';
 import { u } from '../data/url';
+import happyImg from '../assets/gallery/celebrate.jpg';
+import QuickAnswer from '../components/rich/QuickAnswer.astro';
 ---
-<Base title="Happiness Guarantee | Yes, We Do That" description="Our Happiness Guarantee: walk away from a project after the first draft and owe nothing more, or end a service contract early by paying half the remaining term, credited toward future work." path="/happiness-guarantee" crumbs={[{ name: 'Happiness Guarantee', href: '/happiness-guarantee' }]}>
-  <PageHero kicker="Happiness Guarantee" title="Yes. We<br/><em>do that.</em>" lead="We understand needs change. You can end an engagement for any reason, at any time. No hostage contracts, no hard feelings." crumbs={[{ name: 'Happiness Guarantee', href: '/happiness-guarantee' }]} />
+<Base title="Happiness Guarantee | Yes, We Do That" description="Paid a 50% deposit on your website? Walk away after the concept and owe nothing more. End a service contract early by paying half the remaining term, held 12 months as credit toward a new service." path="/happiness-guarantee" crumbs={[{ name: 'Happiness Guarantee', href: '/happiness-guarantee' }]}>
+  <PageHero kicker="Happiness Guarantee" title="Yes. We<br/><em>do that.</em>" lead="Needs change. Here’s exactly how we make it right, in plain English. No hostage contracts, no hard feelings." crumbs={[{ name: 'Happiness Guarantee', href: '/happiness-guarantee' }]} image={happyImg} imageAlt="Four happy people jumping for joy" />
+  <QuickAnswer
+    q="What is a happiness guarantee?"
+    a={`A happiness guarantee is a promise that you won’t be stuck paying for something you don’t love. Ours is specific: on websites and projects paid with a 50% deposit, you can walk away after the concept stage and owe nothing more. On service contracts, you can end early by paying half of what’s left, and that payment is held for 12 months as credit toward another 12-month service. <a href="/post/what-is-a-happiness-guarantee">More on how guarantees work</a>.`}
+  />
+
   <section class="section--tight">
-    <div class="wrap grid grid-2">
-      <div class="card g" data-reveal>
-        <p class="kicker">Project work</p>
-        <h2 class="h3">Websites, videos & marketing assets</h2>
-        <p>Projects are paid 50% at kickoff and 50% on delivery. If you don’t love the first rough draft, you can walk away and <strong>owe nothing more</strong>.</p>
+    <div class="wrap">
+      <div class="sub" data-reveal>
+        <p class="kicker">Websites & projects</p>
+        <h2 class="h2">Two ways to pay. Two kinds of happy.</h2>
       </div>
-      <div class="card g" data-reveal style="--d:1">
-        <p class="kicker">Service contracts</p>
-        <h2 class="h3">Monthly management & campaigns</h2>
-        <p>End early by paying half of the remaining term. That payment becomes a <strong>credit good for 24 months</strong> toward a future engagement of equal or greater term and value.</p>
+      <div class="grid grid-2">
+        <div class="card g g--hot" data-reveal>
+          <p class="kicker">Option 1 · 50% deposit</p>
+          <h3 class="h3">Love the concept or walk away</h3>
+          <p>Pay 50% at kickoff and 50% on delivery. If you don’t love the concept, you can walk away after the concept stage and <strong>owe nothing more</strong>.</p>
+          <p class="g__note">The walk-away guarantee is for projects started with the 50% deposit.</p>
+        </div>
+        <div class="card g" data-reveal style="--d:1">
+          <p class="kicker">Option 2 · 12 monthly payments</p>
+          <h3 class="h3">0% interest, more cash in your pocket</h3>
+          <p>Spread your website over 12 months at <strong>0% interest</strong>. Your cash stays free for advertising and marketing campaigns, so you can grow faster than businesses that went cash-poor paying for an expensive website up front.</p>
+          <p class="g__note">Installment payments are an obligation owed in full, so the walk-away option doesn’t apply.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="section--tight">
     <div class="wrap">
+      <div class="sub" data-reveal>
+        <p class="kicker">Service contracts</p>
+        <h2 class="h2">End early for half. Keep it as credit.</h2>
+        <p class="lead">Social media, SEO, lead generation and other monthly services. If you want out early, pay <strong>50% of what’s left</strong> on the contract. We hold that payment for <strong>12 months as a credit</strong> toward another 12-month service contract, taken off as a monthly discount.</p>
+      </div>
       <div class="card exit" data-exit>
         <p class="kicker">Early-exit calculator</p>
         <div class="exit__grid">
-          <div class="field"><label for="x-fee">Monthly service fee (excluding ad spend) <output data-o="fee"></output></label><input class="range" id="x-fee" type="range" min="250" max="10000" step="50" value="1500" data-i="fee" /></div>
-          <div class="field"><label for="x-mo">Months remaining <output data-o="mo"></output></label><input class="range" id="x-mo" type="range" min="1" max="24" step="1" value="6" data-i="mo" /></div>
+          <div class="field"><label for="x-fee">Current monthly fee (excluding ad spend) <output data-o="fee"></output></label><input class="range" id="x-fee" type="range" min="250" max="10000" step="50" value="1000" data-i="fee" /></div>
+          <div class="field"><label for="x-mo">Months left on the contract <output data-o="mo"></output></label><input class="range" id="x-mo" type="range" min="1" max="24" step="1" value="8" data-i="mo" /></div>
+          <div class="field"><label for="x-new">New 12-month service, monthly fee <output data-o="new"></output></label><input class="range" id="x-new" type="range" min="250" max="10000" step="50" value="1000" data-i="new" /></div>
         </div>
-        <p class="exit__f">Monthly fee × months remaining ÷ 2 = <strong class="fire-text" data-o="total"></strong> <span class="muted">(fully credited toward future work)</span></p>
+        <ol class="exit__steps">
+          <li><span>Left on the contract</span><strong data-o="left"></strong></li>
+          <li><span>You pay to end it (50%)</span><strong class="fire-text" data-o="owed"></strong></li>
+          <li><span>Credit off your new service</span><strong data-o="off"></strong></li>
+          <li><span>New service, your monthly cost</span><strong class="fire-text" data-o="net"></strong></li>
+        </ol>
+        <p class="exit__ex muted">Example: social media at $1,000/mo for 12 months, cancelled after 4 months, leaves $8,000. You pay $4,000 (50%) to end it. Start SEO at $1,000/mo for 12 months and the $4,000 credit takes $333.33 off each month, so SEO costs $666.67/mo. The credit is good for 12 months.</p>
       </div>
     </div>
   </section>
@@ -68,15 +95,29 @@ import { u } from '../data/url';
   if (r) {
     const g = (k: string) => Number(r.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value);
     const o = (k: string) => r.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
-    const c = () => { o('fee').textContent = '$' + g('fee').toLocaleString(); o('mo').textContent = String(g('mo')); o('total').textContent = '$' + Math.round((g('fee') * g('mo')) / 2).toLocaleString(); };
+    const $ = (n: number, cents = false) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 });
+    const c = () => {
+      const fee = g('fee'), mo = g('mo'), nf = g('new');
+      const left = fee * mo, owed = left / 2, off = Math.min(owed / 12, nf);
+      const cents = off % 1 !== 0;
+      o('fee').textContent = $(fee); o('mo').textContent = String(mo); o('new').textContent = $(nf);
+      o('left').textContent = $(left); o('owed').textContent = $(owed, owed % 1 !== 0);
+      o('off').textContent = $(off, cents) + '/mo'; o('net').textContent = $(nf - off, cents) + '/mo';
+    };
     r.addEventListener('input', c); c();
   }
 </script>
 <style>
-  .g p:last-child { margin: 0; color: var(--ink-2); } .g .h3 { margin-bottom: 12px; }
-  .exit__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 20px; }
+  .g .h3 { margin-bottom: 12px; }
+  .sub { max-width: 760px; margin-bottom: 24px; } .sub .h2 { margin-bottom: 12px; } .sub .lead { color: var(--ink-2); margin: 0; }
+  .g--hot { border-color: rgba(255, 174, 43, .45); }
+  .g p:not(.kicker) { color: var(--ink-2); } .g .g__note { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+  .exit__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-bottom: 24px; }
+  .exit__steps { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .exit__steps li { min-width: 0; display: grid; gap: 8px; padding: 16px; border-radius: 12px; background: rgba(255, 255, 255, .05); border: 1px solid var(--line-2); }
+  .exit__steps span { font-size: 13px; color: var(--muted); } .exit__steps strong { font: 900 clamp(22px, 2.4vw, 30px)/1 var(--display); }
+  .exit__ex { font-size: 14px; margin: 0; }
   .exit label { display: flex; justify-content: space-between; } .exit output { color: var(--fire-3); font-weight: 800; }
-  .exit__f { font-size: 20px; margin: 0; } .exit__f strong { font: 900 36px/1 var(--display); }
   .pause { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
   .pause__copy .h3 { margin-bottom: 12px; }
   .pause__copy p:not(.kicker) { color: var(--ink-2); margin: 0 0 22px; }
@@ -90,6 +131,7 @@ import { u } from '../data/url';
   .pause__legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: var(--muted); }
   .pause__legend span { display: inline-flex; align-items: center; gap: 8px; }
   .pause__legend i { width: 14px; height: 14px; border-radius: 4px; }
-  @media (max-width: 700px) { .exit__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .exit__grid { grid-template-columns: 1fr; } .exit__steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .exit__steps { grid-template-columns: 1fr; } .exit__steps li { grid-template-columns: 1fr auto; align-items: center; } }
   @media (max-width: 860px) { .pause { grid-template-columns: 1fr; } .pause__bar { gap: 4px; } .pause__bar .m { height: 40px; border-radius: 6px; } .pause__bar span { display: none; } }
 </style>

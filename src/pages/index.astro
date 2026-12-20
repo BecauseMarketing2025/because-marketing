@@ -20,6 +20,9 @@ import SpendCalc from '../components/calc/SpendCalc.astro';
 import ChannelCalc from '../components/calc/ChannelCalc.astro';
 import WebsiteCalc from '../components/calc/WebsiteCalc.astro';
 import SocialCalc from '../components/calc/SocialCalc.astro';
+import SeoCalc from '../components/calc/SeoCalc.astro';
+import AeoCalc from '../components/calc/AeoCalc.astro';
+import MapPackCalc from '../components/calc/MapPackCalc.astro';
 import { SITE, STATS, SERVICES, TOOLS } from '../data/site';
 import { LISTED as WORK } from '../data/work';
 import { u } from '../data/url';
@@ -50,14 +53,17 @@ const CALC_TABS = [
   { id: 'channels', label: 'Channel Finder', icon: 'magnet', href: '/marketing-channel-finder', full: 'Open the channel finder page' },
   { id: 'website', label: 'Website ROI', icon: 'browser', href: '/site-design-estimator', full: 'Open the website ROI page' },
   { id: 'social', label: 'Social Media Time', icon: 'chat', href: '/social-media-management-estimator', full: 'Open the social media time page' },
+  { id: 'seo', label: 'SEO Value', icon: 'search', href: '/seo-traffic-value-calculator', full: 'Open the SEO traffic value page' },
+  { id: 'aeo', label: 'AEO Score', icon: 'ai', href: '/aeo-readiness-score', full: 'Open the AEO readiness page' },
+  { id: 'map', label: 'Map Pack', icon: 'pin', href: '/local-map-pack-calculator', full: 'Open the map pack page' },
 ];
 const process = [
   { n: '01', icon: 'chat', t: 'Consult', d: 'A free 15-minute call. We learn your goals, your budget and what “winning” looks like for you.', when: '15 minutes · free',
     more: ['Where your leads come from today and where they leak', 'Your numbers: average sale, margin, close rate', 'Honest answer on whether we’re the right fit'] },
   { n: '02', icon: 'target', t: 'Strategize', d: 'A plan sized to your budget: what to build, where to show up and how we’ll measure it.', when: 'About 1 week',
     more: ['Competitor and keyword research', 'Channel plan and budget split', 'Clear deliverables, timeline and price in writing'] },
-  { n: '03', icon: 'flame', t: 'Ignite', d: 'We design, write and build. You see drafts early and often. Walk away after the first draft if it’s not right.', when: '2–6 weeks',
-    more: ['Brand, website, ads and content built in-house', 'Tracking on every call, form and click', 'Happiness Guarantee: walk away after draft one'] },
+  { n: '03', icon: 'flame', t: 'Ignite', d: 'We design, write and build. You see drafts early and often. On a 50% deposit, walk away after the concept if it’s not right.', when: '2–6 weeks',
+    more: ['Brand, website, ads and content built in-house', 'Tracking on every call, form and click', 'Happiness Guarantee: walk away after the concept'] },
   { n: '04', icon: 'chart', t: 'Scale', d: 'We track every lead back to its source, double down on what works and cut what doesn’t.', when: 'Ongoing, month to month',
     more: ['Monthly report in plain English', 'Budget moves toward what’s producing', 'New tests every month: offers, pages, audiences'] },
 ];
@@ -89,7 +95,7 @@ const process = [
       </div>
       <div class="hero__copy">
         <span class="hero__copylight" aria-hidden="true"></span>
-        <p class="kicker hero__kicker">Expert brand &amp; growth agency</p>
+        <p class="kicker hero__kicker">Expert brand &amp; growth agency{variant === 'match' && <span class="hero__fuse" aria-hidden="true"><i></i></span>}</p>
         <h1 id="hero-title" class="sr-only">Because Marketing: Your Brand On Fire. Websites, branding and lead generation for growing businesses.</h1>
         <Tagline as="p" class="hero__tg" hover={variant !== 'match'} />
         <div class="hero__foot">
@@ -343,6 +349,9 @@ const process = [
           <div class="ctabs__panel" role="tabpanel" id="cpanel-channels" aria-labelledby="ctab-channels" hidden><ChannelCalc /></div>
           <div class="ctabs__panel" role="tabpanel" id="cpanel-website" aria-labelledby="ctab-website" hidden><WebsiteCalc /></div>
           <div class="ctabs__panel" role="tabpanel" id="cpanel-social" aria-labelledby="ctab-social" hidden><SocialCalc /></div>
+          <div class="ctabs__panel" role="tabpanel" id="cpanel-seo" aria-labelledby="ctab-seo" hidden><SeoCalc /></div>
+          <div class="ctabs__panel" role="tabpanel" id="cpanel-aeo" aria-labelledby="ctab-aeo" hidden><AeoCalc /></div>
+          <div class="ctabs__panel" role="tabpanel" id="cpanel-map" aria-labelledby="ctab-map" hidden><MapPackCalc /></div>
         </div>
         <a class="link-arrow ctabs__full" href={u('/marketing-roi-calculator')} data-ctab-full><span data-ctab-full-label>Open the full ROI calculator</span> <Icon name="arrow" /></a>
       </div>

@@ -1,0 +1,50 @@
+---
+// Email marketing revenue estimator: list size and send pace -> opens, clicks, orders and revenue.
+import { u } from '../../data/url';
+---
+<section class="section--tight" id="email-calculator" aria-labelledby="er-title">
+  <div class="wrap">
+    <div class="tool-head"><p class="kicker">Interactive calculator</p><h2 class="h2" id="er-title">What is your email list worth?</h2><p class="muted">Most small businesses sit on a list they never email. Plug in yours to see what a steady sending rhythm could bring in.</p></div>
+    <div class="calc" data-er>
+      <form class="calc__form card" onsubmit="return false">
+        <div class="field"><label for="er-list">Contacts on your list <output data-o="list">2,000</output></label><input class="range" id="er-list" type="range" min="100" max="50000" step="100" value="2000" data-i="list" /><p class="calc__hint">Past customers, quote requests and newsletter sign-ups all count.</p></div>
+        <div class="field"><label for="er-f">Emails per month <output data-o="f">4</output></label><input class="range" id="er-f" type="range" min="1" max="12" step="1" value="4" data-i="f" /></div>
+        <div class="field"><label for="er-open">Open rate <output data-o="open">35%</output></label><input class="range" id="er-open" type="range" min="10" max="60" step="1" value="35" data-i="open" /></div>
+        <div class="field"><label for="er-click">Openers who click <output data-o="click">8%</output></label><input class="range" id="er-click" type="range" min="1" max="30" step="1" value="8" data-i="click" /></div>
+        <div class="field"><label for="er-conv">Clickers who buy or book <output data-o="conv">5%</output></label><input class="range" id="er-conv" type="range" min="1" max="30" step="1" value="5" data-i="conv" /></div>
+        <div class="field"><label for="er-aov">Average sale <output data-o="aov">$250</output></label><input class="range" id="er-aov" type="range" min="10" max="10000" step="10" value="250" data-i="aov" /></div>
+      </form>
+      <div class="calc__res" aria-live="polite">
+        <p class="kicker">Revenue from email each year</p>
+        <p class="calc__big" data-o="yr"></p>
+        <p class="calc__sub">About <strong data-o="mo"></strong> a month, or <strong data-o="sub"></strong> per contact per year.</p>
+        <ul class="calc__rows">
+          <li><span>Opens per month</span><span data-o="opens"></span></li>
+          <li><span>Clicks per month</span><span data-o="clicks"></span></li>
+          <li><span>Sales or bookings per month</span><span data-o="orders"></span></li>
+        </ul>
+        <a class="btn btn--fire" href={u('/project-submit-form')}>Set up my email program</a>
+        <p class="calc__note">An estimate for planning. Your numbers depend on list quality, offer and timing. Automated emails (welcome, follow-up, review requests) come on top of these sends.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-er]');
+  if (root) {
+    const i = (k: string) => +root.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+    const o = (k: string) => root.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+    const $ = (x: number) => '$' + Math.round(x).toLocaleString();
+    const n = (x: number) => (x < 10 ? x.toFixed(1) : Math.round(x).toLocaleString());
+    const calc = () => {
+      const list = i('list'), f = i('f'), open = i('open') / 100, click = i('click') / 100, conv = i('conv') / 100, aov = i('aov');
+      const opens = list * f * open, clicks = opens * click, orders = clicks * conv, mo = orders * aov;
+      o('list').textContent = list.toLocaleString(); o('f').textContent = String(f); o('open').textContent = `${i('open')}%`; o('click').textContent = `${i('click')}%`; o('conv').textContent = `${i('conv')}%`; o('aov').textContent = $(aov);
+      o('yr').textContent = $(mo * 12); o('mo').textContent = $(mo); o('sub').textContent = '$' + ((mo * 12) / list).toFixed(2);
+      o('opens').textContent = n(opens); o('clicks').textContent = n(clicks); o('orders').textContent = n(orders);
+      root.querySelectorAll<HTMLInputElement>('.range').forEach((r) => r.style.setProperty('--p', `${((+r.value - +r.min) / (+r.max - +r.min)) * 100}%`));
+      o('yr').classList.remove('calc__pop'); void o('yr').offsetWidth; o('yr').classList.add('calc__pop');
+    };
+    root.addEventListener('input', calc); calc();
+  }
+</script>

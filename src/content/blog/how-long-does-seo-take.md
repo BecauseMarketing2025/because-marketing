@@ -54,4 +54,4 @@ faq:
 </ul>
 <h2>A warning about guarantees</h2>
 <p>No one controls Google's rankings. Be wary of anyone who guarantees a number-one spot or instant results, and of tactics like buying links or stuffing keywords. They can get a site penalized, which sets you back much further than patience would.</p>
-<p>What would steady organic leads be worth over a year? Run it through the <a href="/marketing-roi-calculator">Marketing ROI Calculator</a>. Then read <a href="/post/what-is-seo-small-business-guide">what SEO is</a> and <a href="/post/how-much-does-seo-cost">what it costs</a>, or see our <a href="/services/lead-generation">Lead Generation and SEO service</a>.</p>
+<p>What would steady organic leads be worth over a year? Run it through the <a href="/marketing-roi-calculator">Marketing ROI Calculator</a>. Then read <a href="/post/what-is-seo-small-business-guide">what SEO is</a> and <a href="/post/how-much-does-seo-cost">what it costs</a>, or see our <a href="/services/seo">SEO services</a>.</p>

@@ -1,0 +1,13 @@
+---
+import CalcPage from '../components/CalcPage.astro';
+import AeoCalc from '../components/calc/AeoCalc.astro';
+const faqs = [
+  { q: 'What is AEO (answer engine optimization)?', a: 'AEO is making your business the answer that AI tools give. When someone asks ChatGPT, Google’s AI Overviews, Perplexity or Copilot who to hire or how something works, those tools quote and link a handful of sources. AEO is the work of being one of them.' },
+  { q: 'How is AEO different from SEO?', a: 'SEO earns a spot in a list of links. AEO earns a mention inside the answer itself. They share a foundation, like a crawlable site and helpful content, but AEO leans harder on direct answers, structured data, reviews and being mentioned on other trusted sites.' },
+  { q: 'How do ChatGPT and Perplexity decide who to recommend?', a: 'They search the web (ChatGPT and Copilot lean on Bing, Google’s AI uses Google’s index), then favor pages that answer the question clearly and sources that other sites, reviews and directories back up. Consistent business details across the web help them trust that you are who you say you are.' },
+  { q: 'How long does AEO take?', a: 'Technical fixes like schema, robots.txt and Bing setup can be done in days and picked up within weeks. Reviews, mentions and content depth build over months, the same as SEO.' },
+];
+---
+<CalcPage title="Will AI <em>recommend you?</em>" seoTitle="AEO Readiness Score" path="/aeo-readiness-score" kicker="AEO checker" lead="Answer 12 quick questions to see how likely ChatGPT, Google AI Overviews and Perplexity are to cite your business, and the fixes that would move your score most." description="Free AEO readiness score: check how likely ChatGPT, Google AI Overviews, Perplexity and Copilot are to cite your business, with your top answer engine optimization fixes." faqs={faqs}>
+  <AeoCalc />
+</CalcPage>
