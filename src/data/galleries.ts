@@ -14,19 +14,23 @@ export type GalleryItem = {
   /** full: span both columns on phones (use on a last tile that would sit alone). */
   mobile?: 'full';
 };
-export type Gallery = { title: string; lead?: string; credit?: string; items: GalleryItem[] };
+export type Gallery = { title: string; lead?: string; credit?: string; items: GalleryItem[]; /** Optional definition box above the work. */ note?: { title: string; text: string } };
 
 const BEDHEAD = 'Some of this work was made with our sister company, Bedhead Marketing.';
 
 export const GALLERIES: Record<string, Gallery> = {
   'content-marketing': {
     title: 'Search growth you can see',
-    lead: 'Estimated monthly value of organic Google traffic, from SpyFu, for brands whose content and SEO we run. Each line is what the same clicks would cost in Google Ads.',
+    lead: 'SpyFu estimates of the free Google traffic earned by brands whose content and SEO we run, shown as monthly click value.',
     credit: 'Made with our sister company, Bedhead Marketing.',
+    note: {
+      title: 'What is click value?',
+      text: 'It’s what you would have to spend on Google Ads each month to buy the same clicks these sites now get from organic search for free. SpyFu multiplies each keyword’s estimated clicks by what advertisers pay per click for it. So $21.9k in click value means about $21.9k a month in traffic you don’t have to pay Google for, and it keeps coming after the content is published.',
+    },
     items: [
-      { img: 'seo-growth-sml.jpg', size: 'full', alt: 'SpyFu chart: shopmattresslab.com organic click value rising to about $21.9k a month', caption: 'Shop Mattress Lab: 1,093 organic keywords, about $21.9k a month in search value' },
-      { img: 'seo-growth-suave.jpg', size: 'full', alt: 'SpyFu chart: suavemattress.com organic click value rising from near zero to $4.25k a month since October 2026', caption: 'Suave: 677 keywords, from near zero to $4.25k a month since October' },
-      { img: 'seo-growth-bedhead.jpg', size: 'full', alt: 'SpyFu chart: bedheadmarketing.com organic click value rising to $3.17k a month', caption: 'Bedhead Marketing: search value up from about $200 to $3.17k a month in 2026' },
+      { img: 'seo-growth-sml.jpg', size: 'full', alt: 'SpyFu chart: shopmattresslab.com organic click value rising to about $21.9k a month', caption: 'Shop Mattress Lab: 1,093 organic keywords, about $21.9k a month in click value' },
+      { img: 'seo-growth-suave.jpg', size: 'full', alt: 'SpyFu chart: suavemattress.com organic click value rising click value click value from near zero to $4.25k a month since October 2026', caption: 'Suave: 677 keywords, click value from near zero to $4.25k a month since October' },
+      { img: 'seo-growth-bedhead.jpg', size: 'full', alt: 'SpyFu chart: bedheadmarketing.com organic click value rising to $3.17k a month', caption: 'Bedhead Marketing: click value up from about $200 to $3.17k a month in 2026' },
     ],
   },
   'video-production': {
@@ -126,7 +130,7 @@ export const GALLERIES: Record<string, Gallery> = {
 export const HERO_IMAGES: Record<string, { img: string; caption?: string }> = {
   'video-production': { img: 'showroom-render.jpg', caption: 'Elvaé: 3D showroom render' },
   'sales-training': { img: 'retail-floor.jpg' },
-  'content-marketing': { img: 'seo-growth-stack.jpg', caption: 'Organic search value climbing for Shop Mattress Lab, Suave and Bedhead Marketing (SpyFu)' },
+  'content-marketing': { img: 'seo-growth-stack.jpg', caption: 'Click value (what the same Google traffic would cost in ads) climbing for Shop Mattress Lab, Suave and Bedhead Marketing (SpyFu)' },
   'paid-advertising': { img: 'fb-ads.jpg' },
   'email-marketing': { img: 'email-confirmation.jpg' },
   'marketing-consulting': { img: 'guide-know-buyer.jpg' },
