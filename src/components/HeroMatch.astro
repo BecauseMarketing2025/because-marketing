@@ -103,9 +103,13 @@ const PHOENIX_VIDEO = true;
   @media (max-width: 1000px) {
     :global(.hero--match) { --fx: 80%; --fy: 34%; --vw: min(52vw, 260px); }
     /* On phones only the flame and the match tip show: the hand fades out before it reaches the copy. */
-    .match { -webkit-mask: radial-gradient(40% 46% at 50.5% 40%, #000 45%, transparent 100%); mask: radial-gradient(40% 46% at 50.5% 40%, #000 45%, transparent 100%); }
+    .match { -webkit-mask: radial-gradient(40% 46% at 50.5% 40%, #000 45%, transparent 100%), linear-gradient(180deg, #000 0 46%, transparent 58%);
+      mask: radial-gradient(40% 46% at 50.5% 40%, #000 45%, transparent 100%), linear-gradient(180deg, #000 0 46%, transparent 58%);
+      -webkit-mask-composite: source-in; mask-composite: intersect; }
+    /* Phones stack the art above the copy. The logo is centred and a little smaller, and the space under it
+       (0.4x its height) is where the match flame burns, so the flame and the hand never sit behind the headline. */
     /* (.hero.hero--match beats the page's own .hero__phoenix rule) */
-  :global(.hero.hero--match .hero__phoenix) { height: min(34svh, 340px); justify-self: start; margin: 0 0 16px 4vw; }
+    :global(.hero.hero--match .hero__phoenix) { --lh: min(26svh, 260px); height: var(--lh); justify-self: center; margin: 0 0 calc(var(--lh) * .4); }
   }
   @media (prefers-reduced-motion: reduce) {
     :global(.hero--match) { --ign: 1; }
@@ -166,7 +170,11 @@ const PHOENIX_VIDEO = true;
     background: #ffd27a; box-shadow: 0 0 6px 2px rgba(255, 120, 30, .9); animation: heroSpark var(--t, .9s) ease-out forwards; }
   @keyframes heroSpark { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(var(--sx, 0px), var(--syy, -60px)) scale(.3); } }
   @media (max-width: 1000px) {
-    .phx { -webkit-mask: radial-gradient(58% 50% at 50% 40%, #000 60%, transparent 100%); mask: radial-gradient(58% 50% at 50% 40%, #000 60%, transparent 100%); }
+    /* The fire clip ends just under the match head (67% down the clip), so the hand holding it fades out above the
+       copy instead of running down behind the headline. */
+    .phx { -webkit-mask: radial-gradient(58% 50% at 50% 40%, #000 60%, transparent 100%), linear-gradient(180deg, #000 0 69%, transparent 77%);
+      mask: radial-gradient(58% 50% at 50% 40%, #000 60%, transparent 100%), linear-gradient(180deg, #000 0 69%, transparent 77%);
+      -webkit-mask-composite: source-in; mask-composite: intersect; }
   }
   @media (prefers-reduced-motion: reduce) {
     :global(.hero--match) { transition: none; }
