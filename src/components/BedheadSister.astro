@@ -1,0 +1,193 @@
+---
+// About page: our sister company, Bedhead Marketing. The award clip (2025 Best Marketing Partner, Mattress
+// Industry Network) plays only while it's on screen, a strip of Bedhead's own bedding work, and two
+// marquee rows of the category brands it has worked with. Logos are white-on-transparent cut from
+// BedheadMarketing.com's black tiles, sized to the same visual area so wordmarks and badges match.
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+import { SITE } from '../data/site';
+import { u } from '../data/url';
+import showroom from '../assets/bedhead/showroom.jpg';
+import cgi from '../assets/bedhead/cgi-bedroom.jpg';
+import lookbook from '../assets/bedhead/lookbook.jpg';
+import toolkit from '../assets/bedhead/retail-toolkit.jpg';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/bedhead/logos/*.png', { eager: true });
+const MAKERS: [string, string][] = [
+  ['tempur-pedic', 'Tempur-Pedic'], ['serta', 'Serta'], ['purple', 'Purple'], ['stearns-and-foster', 'Stearns & Foster'],
+  ['kingsdown', 'Kingsdown'], ['nectar', 'Nectar'], ['spring-air', 'Spring Air'], ['king-koil', 'King Koil'],
+  ['corsicana', 'Corsicana'], ['englander', 'Englander'], ['airweave', 'Airweave'], ['carpenter', 'Carpenter'],
+  ['fxi', 'FXI'], ['hickory-springs', 'Hickory Springs'],
+];
+const RETAIL: [string, string][] = [
+  ['mattress-firm', 'Mattress Firm'], ['costco', 'Costco'], ['sams-club', 'Sam’s Club'], ['ashley', 'Ashley'],
+  ['bloomingdales', 'Bloomingdale’s'], ['nebraska-furniture-mart', 'Nebraska Furniture Mart'], ['havertys', 'Havertys'],
+  ['city-furniture', 'City Furniture'], ['sleepys', 'Sleepy’s'], ['mattress-warehouse', 'Mattress Warehouse'],
+  ['jeromes', 'Jerome’s'], ['sleep-city', 'Sleep City'], ['bedzzz-express', 'Bedzzz Express'], ['mathis-home', 'Mathis Home'],
+  ['badcock-furniture', 'Badcock Furniture'], ['diamond-mattress', 'Diamond Mattress'],
+];
+const AREA = 3400; // px² per logo at desktop size
+const load = (list: [string, string][]) => Promise.all(list.map(async ([k, alt]) => {
+  const img = files[`../assets/bedhead/logos/${k}.png`].default;
+  const ar = img.width / img.height;
+  let w = Math.sqrt(AREA * ar), h = Math.sqrt(AREA / ar);
+  if (w > 150) { w = 150; h = w / ar; }
+  if (h > 58) { h = 58; w = h * ar; }
+  const opt = await getImage({ src: img, width: Math.min(img.width, Math.round(w * 2)), format: 'webp' });
+  return { src: opt.src, alt, w: Math.round(w), h: Math.round(h) };
+}));
+const rows = [
+  { label: 'Manufacturers & suppliers', logos: await load(MAKERS) },
+  { label: 'Retailers', logos: await load(RETAIL), reverse: true },
+];
+const work = [
+  { img: showroom, t: '3D showrooms', alt: 'A 3D-rendered Elvaé mattress showroom designed by Bedhead Marketing' },
+  { img: cgi, t: 'CGI product scenes', alt: 'CGI bedroom scene with a Purple mattress on an adjustable base' },
+  { img: lookbook, t: 'Brands & lookbooks', alt: 'Elvaé InnerFlex Core lookbook spread showing the mattress layers' },
+  { img: toolkit, t: 'Retail sales tools', alt: 'Elvaé retail toolkit: POP displays, lookbook and spec cards for the sales floor' },
+];
+const offers = ['Product & brand', '3D & CGI', 'Websites & digital', 'Retail sales tools', 'Sales training'];
+---
+<section class="section bh" id="bedhead" aria-labelledby="bh-title">
+  <div class="wrap">
+    <div class="bh__top">
+      <figure class="bh__award" data-reveal>
+        <video data-bh-video muted loop playsinline preload="none" poster={u('/about/bedhead-award-poster.webp')} width="540" height="960"
+          aria-label="The 2025 Best Marketing Partner award plaque presented to Bedhead by the Mattress Industry Network">
+          <source data-src={u('/about/bedhead-award.webm')} type="video/webm" />
+          <source data-src={u('/about/bedhead-award.mp4')} type="video/mp4" />
+        </video>
+        <figcaption class="bh__badge">
+          <span class="bh__year">2025</span>
+          <span><b>Best Marketing Partner</b><small>Mattress Industry Network</small></span>
+        </figcaption>
+      </figure>
+
+      <div class="bh__copy">
+        <p class="kicker">Our sister company</p>
+        <h2 class="h2" id="bh-title">Meet Bedhead<br/><span class="fire-text">Marketing.</span></h2>
+        <p class="bh__lead">Bedhead Marketing is Because Marketing’s sister company, focused on building bedding brands.</p>
+        <p class="muted">It works only with mattress and bedding companies: manufacturers, retailers and suppliers. From the product and the brand to 3D, digital and the sales floor, Bedhead builds everything a sleep brand needs to stand apart in a category where everyone sounds the same.</p>
+
+        <div class="bh__win card card--glow">
+          <svg class="bh__trophy" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0V4Zm10 1h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3m5 3v4m-4 3h8m-6-3h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <p class="bh__win-t">Voted 2025 Best Marketing Partner</p>
+            <p class="muted">By the 3,300+ members of the Mattress Industry Network, “in recognition of your exceptional contributions as an outstanding vendor.”</p>
+          </div>
+        </div>
+
+        <ul class="bh__offers" aria-label="What Bedhead Marketing does">
+          {offers.map((o) => <li>{o}</li>)}
+        </ul>
+
+        <div class="btn-row">
+          <a class="btn btn--fire" href={SITE.sister.url} target="_blank" rel="noopener">Visit BedheadMarketing.com <Icon name="arrow" /></a>
+          <a class="link-arrow" href={u('/portfolio/bedhead-marketing')}>See the site we built <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+
+    <ul class="bh__work" aria-label="Bedhead Marketing work">
+      {work.map((w, i) => (
+        <li data-reveal style={`--d:${i}`}>
+          <Image src={w.img} alt={w.alt} widths={[360, 560, 800]} sizes="(max-width: 700px) 80vw, (max-width: 1100px) 45vw, 300px" loading="lazy" decoding="async" />
+          <span>{w.t}</span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="bh__brands">
+      <p class="bh__brands-t"><span class="fire-text">Trusted across the category.</span> Some of the biggest names in sleep have worked with Bedhead.</p>
+      {rows.map((r) => (
+        <div class:list={['bh__row', { 'bh__row--rev': r.reverse }]}>
+          <p class="bh__row-l">{r.label}</p>
+          <div class="bh__mq">
+            {[0, 1].map((copy) => (
+              <ul class="bh__track" aria-hidden={copy ? 'true' : undefined}>
+                {r.logos.map((l) => <li><img src={l.src} alt={copy ? '' : l.alt} width={l.w} height={l.h} loading="lazy" decoding="async" /></li>)}
+              </ul>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  // The award clip loads and plays only while it's on screen (and never with reduced motion).
+  const v = document.querySelector<HTMLVideoElement>('[data-bh-video]');
+  if (v && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    let loaded = false;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (!loaded) { v.querySelectorAll('source').forEach((s) => { s.src = s.dataset.src!; }); v.load(); loaded = true; }
+        v.play().catch(() => {});
+      } else v.pause();
+    }, { rootMargin: '200px 0px' }).observe(v);
+  }
+</script>
+
+<style>
+  .bh { position: relative; overflow: hidden; }
+  .bh::before { content: ''; position: absolute; inset: 10% -20% auto; height: 70%; pointer-events: none; z-index: -1;
+    background: radial-gradient(50% 60% at 25% 40%, rgba(255,106,19,.14), transparent 70%); }
+  .bh__top { display: grid; grid-template-columns: minmax(260px, 400px) 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+  .bh__award { position: relative; margin: 0; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--bg-2); }
+  .bh__award video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
+  .bh__badge { position: absolute; left: 14px; right: 14px; top: 14px; display: flex; gap: 14px; align-items: center; padding: 12px 16px;
+    border-radius: 16px; background: rgba(11,10,12,.72); backdrop-filter: blur(10px); border: 1px solid var(--line-2); }
+  .bh__year { font: 900 30px/1 var(--display); background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .bh__badge b { display: block; font: 800 15px/1.15 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+  .bh__badge small { display: block; color: var(--ink-2); font-size: 12.5px; margin-top: 3px; }
+  .bh__lead { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.4; color: var(--ink); margin: 22px 0 12px; }
+  .bh__win { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; margin: 26px 0 22px; padding: 20px 22px; }
+  .bh__trophy { width: 44px; height: 44px; padding: 9px; border-radius: 12px; color: #fff; background: var(--fire); }
+  .bh__win-t { font: 800 18px/1.2 var(--display); text-transform: uppercase; margin: 2px 0 6px; }
+  .bh__win .muted { margin: 0; font-size: 15px; }
+  .bh__offers { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 28px; }
+  .bh__offers li { padding: 7px 13px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); border: 1px solid var(--line-2); background: rgba(255,255,255,.03); }
+  .bh .btn-row { align-items: center; gap: 22px; }
+
+  .bh__work { list-style: none; padding: 0; margin: clamp(48px, 7vw, 88px) 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .bh__work li { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4 / 3; background: var(--bg-2); }
+  .bh__work :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease-out); }
+  .bh__work li:hover :global(img) { transform: scale(1.05); }
+  .bh__work span { position: absolute; left: 12px; bottom: 12px; padding: 6px 11px; border-radius: 999px; font: 700 12.5px/1 var(--body); letter-spacing: .02em; color: #fff; background: rgba(11,10,12,.7); backdrop-filter: blur(8px); }
+
+  .bh__brands { margin-top: clamp(48px, 7vw, 88px); }
+  .bh__brands-t { font: 800 clamp(20px, 2.2vw, 28px)/1.2 var(--display); text-transform: uppercase; max-width: 760px; margin: 0 0 28px; }
+  .bh__row { display: grid; grid-template-columns: 170px 1fr; gap: 24px; align-items: center; padding: 18px 0; border-top: 1px solid var(--line); }
+  .bh__row:last-child { border-bottom: 1px solid var(--line); }
+  .bh__row-l { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .bh__mq { display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .bh__track { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: clamp(36px, 4vw, 60px); padding-right: clamp(36px, 4vw, 60px); flex: none; animation: bh-mq 48s linear infinite; }
+  .bh__row--rev .bh__track { animation-direction: reverse; animation-duration: 54s; }
+  .bh__mq:hover .bh__track { animation-play-state: paused; }
+  .bh__track li { flex: none; display: grid; place-items: center; height: 64px; }
+  .bh__track img { display: block; opacity: .72; transition: opacity .3s, filter .3s; }
+  .bh__track img:hover { opacity: 1; filter: drop-shadow(0 0 10px rgba(255,106,19,.55)); }
+  @keyframes bh-mq { to { transform: translateX(-100%); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bh__track { animation: none; flex-wrap: wrap; row-gap: 18px; }
+    .bh__track[aria-hidden] { display: none; }
+    .bh__mq { -webkit-mask-image: none; mask-image: none; }
+  }
+  @media (max-width: 1100px) { .bh__work { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 860px) {
+    .bh__top { grid-template-columns: 1fr; }
+    .bh__award { max-width: 360px; }
+    .bh__row { grid-template-columns: 1fr; gap: 10px; }
+  }
+  @media (max-width: 600px) {
+    .bh__award { max-width: none; }
+    .bh__award video { aspect-ratio: 4 / 5; object-position: 50% 75%; }
+    .bh__work { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); }
+    .bh__work li { flex: 0 0 78%; scroll-snap-align: start; }
+    .bh__track li { height: 52px; }
+    .bh__track img { transform: scale(.82); }
+  }
+</style>

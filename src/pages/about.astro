@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import Tagline from '../components/Tagline.astro';
 import CTA from '../components/CTA.astro';
 import Icon from '../components/Icon.astro';
+import BedheadSister from '../components/BedheadSister.astro';
 import { SITE, STATS } from '../data/site';
 import { u, canonical } from '../data/url';
 const values = [
@@ -64,12 +65,13 @@ const ld = [{
     </div>
   </section>
 
+  <BedheadSister />
+
   <section class="section--tight">
     <div class="wrap where card" id="where">
       <div><p class="kicker">Where we are</p><h2 class="h3">Houston, Texas. Serving clients nationwide.</h2><p class="muted">Most of our work happens on Zoom, so distance has never been a problem.</p></div>
       <div class="btn-row"><a class="btn btn--ghost" href={SITE.phoneHref}><Icon name="phone" /> {SITE.phone}</a><a class="btn btn--fire" href={SITE.calendly} target="_blank" rel="noopener">Book 15 minutes</a></div>
     </div>
-    <div class="wrap" style="margin-top:20px"><p class="muted">Sister company: <a href={SITE.sister.url} target="_blank" rel="noopener">{SITE.sister.name}</a>.</p></div>
   </section>
   <CTA />
 </Base>
