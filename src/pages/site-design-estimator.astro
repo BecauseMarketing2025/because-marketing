@@ -6,7 +6,24 @@ const faqs = [
   { q: 'How much can a website redesign improve conversions?', a: 'It depends on where you start. Fixing speed, mobile layout, trust signals and calls to action commonly lifts lead conversion by 50% to 200% on dated sites. Use conservative numbers here if you’re unsure.' },
   { q: 'What does a new website cost?', a: 'Every site is scoped to the business and budget. Book a free 15-minute call and we’ll give you an official quote, then you can compare it to the revenue gap this calculator shows.' },
 ];
+const answer = {
+  q: 'How much does a website cost?',
+  a: 'Small business websites fall into three market ranges: a do-it-yourself builder for a monthly subscription, a freelancer build usually in the low thousands, and an agency build that generally starts in the mid thousands and rises with pages and custom features. The better question is what the site earns: use the calculator above to estimate the revenue a better site could add.',
+  points: ['DIY builder: a monthly subscription plus your time', 'Freelancer: usually low thousands', 'Agency: usually mid thousands and up', 'Compare cost to the revenue gap'],
+};
+const sections = [
+  { h: 'Website cost estimator: what moves the price', html: `<table><thead><tr><th>Factor</th><th>Why it changes the cost</th></tr></thead><tbody>
+<tr><td>Number of pages</td><td>Each service and city page needs its own copy and SEO</td></tr>
+<tr><td>Copywriting</td><td>Written for you, or you supply the words</td></tr>
+<tr><td>Custom features</td><td>Calculators, booking, portals and integrations take development time</td></tr>
+<tr><td>Ecommerce</td><td>Products, payments, shipping and inventory</td></tr>
+<tr><td>Photography and video</td><td>Original visuals instead of stock</td></tr>
+<tr><td>SEO and tracking</td><td>Set up from day one or bolted on later</td></tr>
+</tbody></table>
+<p>These are market ranges, not our price list. Every Because Marketing site is quoted after a free 15-minute call, and websites can be paid in 12 monthly installments at 0% interest. Read <a href="/post/how-much-does-a-website-cost-in-houston">how much a website costs in Houston</a> for the full breakdown.</p>` },
+  { h: 'Why estimate ROI instead of just cost', html: `<p>A cheap website that doesn’t turn visitors into calls is the most expensive one you can buy. This estimator works backward from your traffic, conversion rate and average sale to show what your site earns now and what a better one could add. If the yearly gap is bigger than the price of a rebuild, the decision makes itself. See <a href="/post/signs-your-website-is-costing-you-leads">7 signs your website is quietly costing you leads</a>.</p>` },
+];
 ---
-<CalcPage title="What is your website <em>leaving on the table?</em>" seoTitle="Website ROI Calculator" path="/site-design-estimator" kicker="Website calculator" lead="Your website is either your best salesperson or a leaky bucket. Plug in your numbers to see what it earns now, and what a rebuild could be worth each year." description="Free website ROI calculator: estimate how much revenue your website generates today and how much a redesign could add from better conversion rates and SEO traffic. See the revenue gap before you budget a new site." faqs={faqs}>
+<CalcPage answer={answer} sections={sections} title="What is your website <em>leaving on the table?</em>" seoTitle="Website Estimator & ROI Calculator" path="/site-design-estimator" kicker="Website calculator" lead="Your website is either your best salesperson or a leaky bucket. Plug in your numbers to see what it earns now, and what a rebuild could be worth each year." description="Free website ROI calculator: estimate how much revenue your website generates today and how much a redesign could add from better conversion rates and SEO traffic. See the revenue gap before you budget a new site." faqs={faqs}>
   <WebsiteCalc />
 </CalcPage>

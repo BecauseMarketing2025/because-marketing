@@ -1,0 +1,67 @@
+---
+// "What kind of marketing help do I need?" A four-question picker that recommends consultant, agency,
+// hybrid (fractional) or DIY, with the reasoning shown.
+import { u } from '../../data/url';
+const qs = [
+  { id: 'need', q: 'What do you need most right now?', opts: [['plan', 'A plan and direction'], ['do', 'Someone to do the work'], ['both', 'Both']] },
+  { id: 'team', q: 'Who would carry out the plan?', opts: [['none', 'Nobody yet'], ['one', 'One person in-house'], ['team', 'A small marketing team']] },
+  { id: 'budget', q: 'Monthly marketing budget, not counting ad spend', opts: [['lt1', 'Under $1,000'], ['1to5', '$1,000 to $5,000'], ['5plus', '$5,000+']] },
+  { id: 'speed', q: 'How soon do you need results?', opts: [['now', 'This quarter'], ['year', 'This year'], ['long', 'Building for the long run']] },
+];
+---
+<section class="section--tight" id="help-picker" aria-labelledby="hp-title">
+  <div class="wrap">
+    <div class="tool-head"><p class="kicker">Interactive picker</p><h2 class="h2" id="hp-title">Consultant, agency or both?</h2><p class="muted">Four questions. You’ll get an honest answer about what kind of help fits, even when the answer isn’t us.</p></div>
+    <div class="calc" data-hp>
+      <form class="calc__form card" onsubmit="return false">
+        {qs.map((q, k) => (
+          <fieldset><legend>{q.q}</legend><div class="seg">{q.opts.map(([v, l], j) => <><input type="radio" name={`hp-${q.id}`} id={`hp-${q.id}-${v}`} value={v} checked={j === (k === 0 ? 2 : 1)} /><label for={`hp-${q.id}-${v}`}>{l}</label></>)}</div></fieldset>
+        ))}
+      </form>
+      <div class="calc__res" aria-live="polite">
+        <p class="kicker">Our honest pick for you</p>
+        <p class="calc__big hp-big" data-o="pick"></p>
+        <p class="calc__sub" data-o="why"></p>
+        <ul class="hp-list" data-o="list"></ul>
+        <a class="btn btn--fire" data-o="cta" href={u('/contact')}>Book a free 15-minute call</a>
+        <p class="calc__note">A starting point, not a verdict. A short call usually settles it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-hp]');
+  if (root) {
+    const v = (k: string) => root.querySelector<HTMLInputElement>(`input[name="hp-${k}"]:checked`)!.value;
+    const o = (k: string) => root.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+    const R = {
+      consultant: { t: 'A consultant', why: 'You need direction more than hands. A consultant builds the plan, sets the numbers to watch and coaches whoever does the work.', list: ['Marketing audit and 90-day plan', 'Monthly strategy sessions', 'Your team (or you) carries it out'] },
+      hybrid: { t: 'Strategy + done-for-you', why: 'You need a plan and the people to run it. One partner that sets strategy and executes keeps everything pointed at the same number.', list: ['Strategy and reporting in one place', 'Specialists for web, SEO, ads and content', 'Your in-house person stays the hub'] },
+      agency: { t: 'An agency', why: 'The plan is clear enough; you need skilled hands and steady output. An agency gives you a full team for less than one senior hire.', list: ['Defined monthly deliverables', 'Designers, writers and ad specialists on call', 'Monthly reporting on leads and cost'] },
+      diy: { t: 'DIY, with a plan', why: 'With a tight budget, the best move is a clear one-page plan and a few free tools, then bring in help as revenue grows.', list: ['Start with the free strategy guide', 'Set up your Google Business Profile', 'Use our free calculators to set a budget'] },
+    } as const;
+    const calc = () => {
+      const need = v('need'), team = v('team'), budget = v('budget'), speed = v('speed');
+      let pick: keyof typeof R = 'hybrid';
+      if (budget === 'lt1') pick = need === 'plan' || team !== 'none' ? 'consultant' : 'diy';
+      else if (need === 'plan' && team !== 'none') pick = 'consultant';
+      else if (need === 'do' && (budget === '5plus' || speed === 'now')) pick = 'agency';
+      else if (need === 'do') pick = team === 'team' ? 'agency' : 'hybrid';
+      else if (need === 'both') pick = team === 'team' && budget !== '5plus' ? 'consultant' : 'hybrid';
+      const r = R[pick];
+      o('pick').textContent = r.t; o('why').textContent = r.why;
+      o('list').innerHTML = r.list.map((x) => `<li>${x}</li>`).join('');
+      const cta = o('cta') as HTMLAnchorElement;
+      if (pick === 'diy') { cta.textContent = 'Get the free strategy guide'; cta.href = cta.href.replace(/\/[^/]*$/, '/strategy-guide'); }
+      else { cta.textContent = 'Book a free 15-minute call'; cta.href = cta.href.replace(/\/[^/]*$/, '/contact'); }
+      o('pick').classList.remove('calc__pop'); void o('pick').offsetWidth; o('pick').classList.add('calc__pop');
+    };
+    root.addEventListener('change', calc); calc();
+  }
+</script>
+<style>
+  .hp-big { font-size: clamp(34px, 3.6vw, 56px) !important; line-height: 1.02 !important; }
+  .hp-list { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 10px; }
+  .hp-list :global(li) { position: relative; padding: 12px 14px 12px 40px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.025); }
+  .hp-list :global(li)::before { content: ''; position: absolute; left: 14px; top: 50%; width: 14px; height: 8px; margin-top: -6px; border: solid var(--fire-2); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
+</style>

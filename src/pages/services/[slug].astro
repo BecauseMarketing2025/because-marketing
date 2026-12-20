@@ -14,6 +14,16 @@ import { GALLERIES, HERO_IMAGES } from '../../data/galleries';
 const galImgs = import.meta.glob<{ default: ImageMetadata }>('../../assets/gallery/*.jpg', { eager: true });
 const svcImgs = import.meta.glob<{ default: ImageMetadata }>('../../assets/services/*.jpg', { eager: true });
 import { u, canonical } from '../../data/url';
+import QuickAnswer from '../../components/rich/QuickAnswer.astro';
+import Sections from '../../components/rich/Sections.astro';
+import Steps from '../../components/rich/Steps.astro';
+import CompareTable from '../../components/rich/CompareTable.astro';
+import RelatedPosts from '../../components/rich/RelatedPosts.astro';
+import ContentPlanner from '../../components/tools/ContentPlanner.astro';
+import AdsBudget from '../../components/tools/AdsBudget.astro';
+import EmailRevenue from '../../components/tools/EmailRevenue.astro';
+import HelpPicker from '../../components/tools/HelpPicker.astro';
+import PlanBuilder from '../../components/tools/PlanBuilder.astro';
 
 export function getStaticPaths() {
   return SERVICE_PAGES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -21,7 +31,9 @@ export function getStaticPaths() {
 const { s } = Astro.props as { s: ServicePage };
 const path = `/services/${s.slug}`;
 const crumbs = [{ name: 'Services', href: '/services' }, { name: s.name, href: path }];
-const related = SERVICES.filter((x) => x.slug !== s.slug).slice(0, 3);
+const myGroup = SERVICES.find((y) => y.slug === s.slug)?.group ?? 'Grow';
+const others = SERVICES.filter((x) => x.slug !== s.slug);
+const related = [...others.filter((x) => x.group === myGroup), ...others.filter((x) => x.group !== myGroup)].slice(0, 3);
 const picked = (s.work ?? []).map((slug) => WORK.find((w) => w.slug === slug)).filter((w) => !!w);
 const work = [...picked, ...LISTED.filter((w) => !picked.includes(w))].slice(0, 3);
 const heroOverride = HERO_IMAGES[s.slug];
@@ -33,6 +45,11 @@ const ld = [
     '@context': 'https://schema.org', '@type': 'Service', name: s.name, serviceType: s.name, description: s.description,
     url: canonical(path), provider: { '@id': `${SITE.canonical}/#org` },
     areaServed: SITE.areaServed.map((name) => ({ '@type': 'Place', name })),
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: s.name, itemListElement: s.deliverables.map((d) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: d.name, description: d.text } })) },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'WebPage', name: s.title, url: canonical(path), description: s.description,
+    speakable: { '@type': 'SpeakableSpecification', cssSelector: ['[data-speakable]', 'h1'] },
   },
   {
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -47,6 +64,14 @@ const ld = [
       {s.tool && <a class="btn btn--ghost" href={u(s.tool.href)}>{s.tool.label}</a>}
     </div>
   </PageHero>
+
+  {s.answer && <QuickAnswer {...s.answer} />}
+
+  {s.widget === 'content' && <ContentPlanner />}
+  {s.widget === 'ads' && <AdsBudget />}
+  {s.widget === 'email' && <EmailRevenue />}
+  {s.widget === 'consult' && <HelpPicker />}
+  {s.widget === 'plan' && <PlanBuilder />}
 
   {s.showcase && showcase.length > 0 && (
     <section class="section--tight apps" aria-labelledby="apps-title">
@@ -99,6 +124,10 @@ const ld = [
     </div>
   </section>
 
+  {s.sections && <Sections sections={s.sections} />}
+  {s.process && <Steps {...s.process} />}
+  {s.compare && <CompareTable {...s.compare} />}
+
   <section class="section">
     <div class="wrap outcomes">
       <p class="kicker">The point of it all</p>
@@ -107,6 +136,7 @@ const ld = [
   </section>
 
   <FAQ items={s.faqs} />
+  {s.posts && <RelatedPosts slugs={s.posts} />}
 
   <section class="section">
     <div class="wrap">

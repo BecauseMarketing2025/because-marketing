@@ -5,6 +5,7 @@ import { SITE, STATS, SERVICES, TOOLS, RESOURCES, CLIENT_NAMES } from '../data/s
 import { SERVICE_PAGES } from '../data/services';
 import { WORK } from '../data/work';
 import { CHAT_FAQ } from '../data/chat';
+import { INDUSTRIES } from '../data/industries';
 
 export function GET() {
   const lines: string[] = [];
@@ -37,6 +38,15 @@ export function GET() {
     p.faqs.forEach((f) => lines.push(`Q: ${f.q} A: ${f.a}`));
   });
 
+  h('Industries we serve (/industries/<slug>)');
+  INDUSTRIES.forEach((i) => {
+    lines.push(`- ${i.name} (/industries/${i.slug}): ${i.answer.a}`);
+    i.faqs.forEach((f) => lines.push(`  Q: ${f.q} A: ${f.a}`));
+  });
+
+  h('Katy, TX (/katy-marketing-agency)');
+  lines.push('Because Marketing is based in Houston (not Katy) and serves Katy, Cinco Ranch, North Katy, Fulshear, Brookshire, Richmond and Rosenberg, the Energy Corridor, Cypress and Sugar Land in person. Katy zip codes served include 77449, 77450, 77491, 77492, 77493 and 77494, plus 77441 (Fulshear), 77423 (Brookshire) and 77406/77407 (Richmond).');
+
   h('Case studies (/portfolio/<slug>)');
   WORK.forEach((w) => lines.push(`- ${w.client} (/portfolio/${w.slug}), ${w.industry}${w.location ? ', ' + w.location : ''}: ${w.summary} Services: ${w.services.join(', ')}.`));
 
@@ -47,7 +57,9 @@ export function GET() {
   CHAT_FAQ.forEach((f) => lines.push(`Q: ${f.q}`, `A: ${f.a}`));
 
   h('Pages you may link to');
-  const paths = new Set<string>(['/', '/services', '/websites', '/brand', '/portfolio', '/about', '/contact', '/project-submit-form', '/questionnaire', '/happiness-guarantee', '/site-features', '/blog', '/free-resources', '/strategy-guide']);
+  const paths = new Set<string>(['/', '/services', '/websites', '/brand', '/portfolio', '/about', '/contact', '/project-submit-form', '/questionnaire', '/happiness-guarantee', '/site-features', '/blog', '/free-resources', '/strategy-guide', '/industries', '/katy-marketing-agency']);
+  SERVICE_PAGES.forEach((p) => paths.add(`/services/${p.slug}`));
+  INDUSTRIES.forEach((i) => paths.add(`/industries/${i.slug}`));
   SERVICES.forEach((s) => paths.add(s.href));
   TOOLS.forEach((t) => paths.add(t.href));
   RESOURCES.forEach((t) => paths.add(t.href));

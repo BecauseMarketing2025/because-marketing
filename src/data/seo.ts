@@ -9,8 +9,8 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
   '/about': { description: 'Meet founder Brandon Bain and the Houston, TX team behind 200+ websites, $20MM+ raised by clients and the only Happiness Guarantee in marketing.' },
   '/blog': { description: 'Marketing Cheat Codes: plain-talk strategy, sales psychology, reviews and social media advice for small business owners from founder Brandon Bain.' },
   '/brand': {
-    title: 'Brand & Logo Design Agency in Houston | Because Marketing',
-    description: 'Logo design, logo refreshes and brand guidelines that define what makes you different, applied across every touchpoint. Houston brand design agency.',
+    title: 'Branding Agency in Houston | Brand & Logo Design | Because Marketing',
+    description: 'Houston branding agency: brand strategy, logo design, visual identity and brand guidelines that define what makes you different, applied everywhere.',
   },
   '/free-resources': { description: 'Free marketing tools: ROI, spend, website ROI, social media, SEO and map pack calculators, an AEO score, a channel finder, a strategy guide and a free 15-minute consultation.' },
   '/happiness-guarantee': { description: 'Paid a 50% deposit? Walk away after the website concept and owe nothing more. End a service contract early for half the remaining term, held 12 months as credit toward a new service.' },
@@ -48,8 +48,8 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
     description: 'Turn more leads into customers with proven scripts, a clear sales process, objection handling, CRM habits and ongoing coaching for your team.',
   },
   '/services/social-media-marketing': { description: 'Social media that pays off: on-brand content, community management and ads across Facebook, Instagram, LinkedIn, TikTok and YouTube.' },
-  '/services/video-production': { title: 'Video Production & 3D Renderings | Because Marketing' },
-  '/site-design-estimator': { description: 'Free website ROI calculator: estimate what your site earns today and what a redesign could add from better conversion rates and SEO traffic.' },
+  '/services/video-production': { title: 'Video Marketing & Production, 3D Renderings | Because Marketing', description: 'Video marketing and production for small businesses: brand films, testimonials, short social video and 3D product renderings, planned to win calls and sales.' },
+  '/site-design-estimator': { title: 'Website Estimator: Cost Ranges & Website ROI Calculator', description: 'Free website estimator: see typical website cost ranges, then estimate what your site earns today and what a redesign could add in leads and revenue.' },
   '/site-features': { description: 'What goes into every Because Marketing website: custom, interactive, fast, built to rank and built to sell, at 30–40% less than comparable agencies.' },
   '/social-media-management-estimator': {
     title: 'Social Media Time & Cost Calculator | Because Marketing',
@@ -58,7 +58,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
   '/seo-traffic-value-calculator': { description: 'Free SEO calculator: see the visitors, leads and revenue a higher Google ranking brings, adjusted for AI Overviews, and what that traffic would cost in Google Ads.' },
   '/aeo-readiness-score': { description: 'Free AEO readiness score: see how likely ChatGPT, Google AI Overviews and Perplexity are to cite your business, with your top fixes.' },
   '/local-map-pack-calculator': { description: 'Free local map pack calculator: the calls and revenue a top 3 Google Maps spot brings, and the reviews it takes to get there.' },
-  '/spend-calculator': { description: 'How much should you spend on marketing? Estimate a budget from revenue, growth goals, competition and business age, with a suggested channel split.' },
+  '/spend-calculator': { title: 'Marketing Budget Calculator: How Much to Spend on Marketing', description: 'How much should you spend on marketing? Estimate a budget from revenue, growth goals, competition and business age, with a suggested channel split.' },
   '/strategy-guide': { description: 'Get the free Because Marketing strategy guide: how we plan budgets, pick channels, build websites that sell and measure marketing ROI.' },
   '/websites': {
     title: 'Houston Web Design Company | Small Business Websites | Because Marketing',

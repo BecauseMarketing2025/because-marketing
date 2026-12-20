@@ -1,0 +1,33 @@
+---
+// Numbered process with a fuse line that burns down the steps as they scroll into view.
+interface Props { title?: string; lead?: string; kicker?: string; steps: { name: string; text: string }[] }
+const { title = 'How it works', lead, kicker = 'The process', steps } = Astro.props;
+---
+<section class="section--tight steps">
+  <div class="wrap">
+    <div class="steps__head">
+      <div><p class="kicker">{kicker}</p><h2 class="h2">{title}</h2></div>
+      {lead && <p class="muted">{lead}</p>}
+    </div>
+    <ol class="steps__list">
+      {steps.map((s, i) => (
+        <li class="steps__item" data-reveal style={`--d:${i % 4}`}>
+          <span class="steps__n">{String(i + 1).padStart(2, '0')}</span>
+          <div><h3 class="h3">{s.name}</h3><p class="muted">{s.text}</p></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .steps__head { display: grid; grid-template-columns: 1fr minmax(0, 440px); gap: 16px 48px; align-items: end; margin-bottom: clamp(28px, 4vw, 48px); }
+  .steps__head .h2, .steps__head p { margin: 0; }
+  .steps__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0; counter-reset: s; }
+  .steps__item { position: relative; padding: 34px 24px 8px 0; border-top: 2px solid var(--line); }
+  .steps__item::before { content: ''; position: absolute; left: 0; top: -2px; height: 2px; width: 0; background: var(--fire); box-shadow: 0 0 12px rgba(255, 106, 19, .7); transition: width 1.1s var(--ease-out); transition-delay: calc(var(--d, 0) * 160ms + 200ms); }
+  .steps__item.is-in::before, html:not(.js) .steps__item::before { width: 100%; }
+  .steps__n { position: absolute; top: -15px; left: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--bg); border: 2px solid var(--fire-2); font: 900 12px/1 var(--display); color: var(--fire-3); }
+  .steps__item .h3 { margin-bottom: 8px; }
+  .steps__item p { margin: 0; font-size: 15.5px; }
+  @media (max-width: 860px) { .steps__head { grid-template-columns: 1fr; } .steps__item { padding-right: 0; } }
+</style>

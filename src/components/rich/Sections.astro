@@ -1,0 +1,32 @@
+---
+// Long-form, answer-first content blocks: sticky heading on the left, readable prose on the right.
+interface Props { kicker?: string; title?: string; sections: { h: string; html: string }[] }
+const { kicker, title, sections } = Astro.props;
+const id = (h: string) => h.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+<section class="section--tight secs">
+  <div class="wrap">
+    {title && <div class="secs__top">{kicker && <p class="kicker">{kicker}</p>}<h2 class="h2">{title}</h2></div>}
+    {sections.map((s) => (
+      <article class="sec" id={id(s.h)}>
+        <h2 class="sec__h" data-reveal>{s.h}</h2>
+        <div class="sec__body prose" data-reveal style="--d:1" set:html={s.html} />
+      </article>
+    ))}
+  </div>
+</section>
+<style>
+  .secs__top { margin-bottom: clamp(20px, 3vw, 36px); }
+  .secs__top .h2 { margin: 0; }
+  .sec { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 20px clamp(28px, 5vw, 72px); padding: clamp(28px, 4vw, 48px) 0; border-top: 1px solid var(--line); }
+  .sec__h { position: sticky; top: calc(var(--header-h) + 24px); align-self: start; margin: 0; font: 850 clamp(24px, 2.4vw, 36px)/1.08 var(--display); font-stretch: 104%; text-transform: none; }
+  .sec__body { margin: 0; max-width: none; }
+  .sec__body :global(> :first-child) { margin-top: 0; }
+  .sec__body :global(> :last-child) { margin-bottom: 0; }
+  .sec__body :global(h3) { font-size: 20px; }
+  .sec__body :global(table) { width: 100%; border-collapse: collapse; font-size: 15px; margin: 1.2em 0; }
+  .sec__body :global(th), .sec__body :global(td) { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .sec__body :global(th) { color: var(--ink); font-weight: 700; background: rgba(255,255,255,.03); }
+  .sec__body :global(.callout) { margin: 1.4em 0; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,106,19,.35); background: rgba(255,106,19,.07); color: var(--ink); }
+  @media (max-width: 860px) { .sec { grid-template-columns: 1fr; } .sec__h { position: static; } }
+</style>

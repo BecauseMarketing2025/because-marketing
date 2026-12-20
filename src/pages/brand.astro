@@ -9,6 +9,8 @@ import { u, canonical } from '../data/url';
 import Gallery from '../components/Gallery.astro';
 import { GALLERIES } from '../data/galleries';
 import brandImg from '../assets/services/brand.jpg';
+import QuickAnswer from '../components/rich/QuickAnswer.astro';
+import RelatedPosts from '../components/rich/RelatedPosts.astro';
 const offers = [
   { t: 'Logo design', d: 'A new mark built to work everywhere, from a favicon to a billboard.' },
   { t: 'Logo refresh', d: 'Keep the equity, lose the dated. A modern take on the logo people already know.' },
@@ -32,6 +34,11 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Brand
   <PageHero kicker="Brand & logo" title="Get<br/><em>brand(ed).</em>" lead="Design a brand or re-design one. Your logo, tone, colors, tagline and iconography should make a first impression people can’t un-see, and stay consistent everywhere they meet you." crumbs={[{ name: 'Brand', href: '/brand' }]} image={brandImg} imageAlt="Hackler Knives logo on a cap and badge" imageCaption="Hackler Knives: logo and merch">
     <div class="btn-row" data-reveal style="--d:3"><a class="btn btn--fire" href={u('/project-submit-form')}>Start my brand <Icon name="arrow" /></a></div>
   </PageHero>
+  <QuickAnswer
+    q="What does a branding agency do?"
+    a="A branding agency defines who your business is for and why it’s different, then designs the name, logo, colors, type, voice and guidelines that carry that message everywhere customers meet you. Because Marketing is a Houston branding agency that handles brand strategy, logo design and refreshes, brand guidelines and the rollout to your website, signage and sales materials."
+    points={['Brand strategy and positioning', 'Logo design and refreshes', 'Brand guidelines', 'Rollout to every touchpoint']}
+  />
 
   <section class="section--tight">
     <div class="wrap play card" data-play>
@@ -80,6 +87,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Brand
     </div>
   </section>
   <FAQ items={faqs} />
+  <RelatedPosts slugs={['what-does-a-branding-agency-do', 'brand-identity-more-than-a-logo', 'how-much-does-a-logo-cost']} />
   <CTA />
 </Base>
 <script>

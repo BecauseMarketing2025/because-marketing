@@ -1,0 +1,62 @@
+---
+// Content marketing growth planner: how publishing pace compounds into monthly search traffic and leads.
+import { u } from '../../data/url';
+---
+<section class="section--tight" id="planner" aria-labelledby="cp-title">
+  <div class="wrap">
+    <div class="tool-head"><p class="kicker">Interactive planner</p><h2 class="h2" id="cp-title">Watch content compound.</h2><p class="muted">Every useful article keeps bringing in visitors long after it’s published. Move the sliders to see how publishing pace stacks up month after month.</p></div>
+    <div class="calc" data-cp>
+      <form class="calc__form card" onsubmit="return false">
+        <div class="field"><label for="cp-ppm">Articles published per month <output data-o="ppm">4</output></label><input class="range" id="cp-ppm" type="range" min="1" max="12" step="1" value="4" data-i="ppm" /></div>
+        <div class="field"><label for="cp-vpp">Monthly visitors per article, once it ranks <output data-o="vpp">60</output></label><input class="range" id="cp-vpp" type="range" min="10" max="400" step="10" value="60" data-i="vpp" /><p class="calc__hint">Local and niche topics often bring 20 to 100 a month each. Broad topics can bring far more.</p></div>
+        <div class="field"><label for="cp-ramp">Months for a new article to rank <output data-o="ramp">6</output></label><input class="range" id="cp-ramp" type="range" min="2" max="12" step="1" value="6" data-i="ramp" /></div>
+        <div class="field"><label for="cp-cr">Visitors who become leads <output data-o="cr">1.5%</output></label><input class="range" id="cp-cr" type="range" min="0.5" max="5" step="0.5" value="1.5" data-i="cr" /></div>
+        <fieldset><legend>Plan length</legend><div class="seg"><input type="radio" name="cp-m" id="cp-m12" value="12" checked /><label for="cp-m12">12 months</label><input type="radio" name="cp-m" id="cp-m24" value="24" /><label for="cp-m24">24 months</label></div></fieldset>
+      </form>
+      <div class="calc__res" aria-live="polite">
+        <p class="kicker">Monthly visitors by the end</p>
+        <p class="calc__big" data-o="end"></p>
+        <p class="calc__sub">From <strong data-o="posts"></strong> articles, bringing about <strong data-o="leads"></strong> leads a month.</p>
+        <div class="cp-chart" data-o="chart" aria-hidden="true"></div>
+        <ul class="calc__rows">
+          <li><span>Total visitors over the plan</span><span data-o="total"></span></li>
+          <li><span>Total leads over the plan</span><span data-o="tleads"></span></li>
+        </ul>
+        <a class="btn btn--fire" href={u('/project-submit-form')}>Build my content plan</a>
+        <p class="calc__note">An illustration, not a promise. Real results depend on topics, competition and how well each piece is written and linked.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-cp]');
+  if (root) {
+    const i = (k: string) => root.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+    const o = (k: string) => root.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+    const n = (x: number) => Math.round(x).toLocaleString();
+    const calc = () => {
+      const ppm = +i('ppm').value, vpp = +i('vpp').value, ramp = +i('ramp').value, cr = +i('cr').value / 100;
+      const months = +root.querySelector<HTMLInputElement>('input[name="cp-m"]:checked')!.value;
+      const series: number[] = [];
+      for (let m = 1; m <= months; m++) {
+        let v = 0;
+        for (let p = 1; p <= m; p++) v += ppm * vpp * Math.min(1, (m - p) / ramp);
+        series.push(v);
+      }
+      const end = series[series.length - 1], max = Math.max(...series, 1), total = series.reduce((a, b) => a + b, 0);
+      o('ppm').textContent = String(ppm); o('vpp').textContent = String(vpp); o('ramp').textContent = String(ramp); o('cr').textContent = `${i('cr').value}%`;
+      o('end').textContent = n(end); o('posts').textContent = n(ppm * months); o('leads').textContent = n(end * cr);
+      o('total').textContent = n(total); o('tleads').textContent = n(total * cr);
+      o('chart').innerHTML = series.map((v, k) => `<i style="height:${Math.max(2, (v / max) * 100)}%" title="Month ${k + 1}"><b>${k + 1}</b></i>`).join('');
+      root.querySelectorAll<HTMLInputElement>('.range').forEach((r) => r.style.setProperty('--p', `${((+r.value - +r.min) / (+r.max - +r.min)) * 100}%`));
+      o('end').classList.remove('calc__pop'); void o('end').offsetWidth; o('end').classList.add('calc__pop');
+    };
+    root.addEventListener('input', calc); root.addEventListener('change', calc); calc();
+  }
+</script>
+<style>
+  .cp-chart { display: flex; align-items: flex-end; gap: 3px; height: 150px; margin: 8px 0 24px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .cp-chart :global(i) { position: relative; flex: 1; border-radius: 4px 4px 0 0; background: var(--fire); background-size: 100% 150px; background-position: bottom; transition: height .6s var(--ease-out); min-width: 3px; }
+  .cp-chart :global(b) { position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%); font: 600 9px/1 var(--body); color: var(--muted); }
+  .cp-chart :global(i:nth-child(even) b) { display: none; }
+</style>

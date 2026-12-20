@@ -1,0 +1,34 @@
+---
+// Side-by-side comparison. `pick` highlights the recommended column.
+interface Props { title: string; lead?: string; cols: string[]; rows: { label: string; cells: string[] }[]; pick?: number }
+const { title, lead, cols, rows, pick } = Astro.props;
+---
+<section class="section--tight cmp">
+  <div class="wrap">
+    <h2 class="h2">{title}</h2>
+    {lead && <p class="lead">{lead}</p>}
+    <div class="cmp__scroll" data-reveal>
+      <table class="cmp__t">
+        <thead><tr><th scope="col"><span class="sr-only">Compare</span></th>{cols.map((c, i) => <th scope="col" class:list={{ 'is-pick': i === pick }}>{c}{i === pick && <span class="pill pill--fire">Best fit for most</span>}</th>)}</tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr><th scope="row">{r.label}</th>{r.cells.map((c, i) => <td class:list={{ 'is-pick': i === pick }} set:html={c} />)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<style>
+  .cmp .lead { margin-bottom: 28px; }
+  .cmp__scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); -webkit-overflow-scrolling: touch; }
+  .cmp__t { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15px; }
+  .cmp__t th, .cmp__t td { padding: 16px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .cmp__t tr:last-child th, .cmp__t tr:last-child td { border-bottom: 0; }
+  .cmp__t thead th { font: 800 14px/1.2 var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); background: rgba(255,255,255,.03); }
+  .cmp__t thead .pill { display: table; margin-top: 8px; text-transform: none; letter-spacing: 0; }
+  .cmp__t tbody th { font-weight: 700; color: var(--ink); width: 22%; }
+  .cmp__t td { color: var(--ink-2); }
+  .cmp__t .is-pick { background: rgba(255, 106, 19, .07); }
+  .cmp__t thead .is-pick { box-shadow: inset 0 3px 0 var(--fire-2); }
+</style>

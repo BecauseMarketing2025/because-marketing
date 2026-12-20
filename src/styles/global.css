@@ -289,3 +289,7 @@ lite-yt iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: var(
 .spark.is-out { opacity: 0; }
 .spark { transition: opacity .3s; }
 @media (prefers-reduced-motion: reduce) { .spark, .spark i { animation: none; } .spark i { display: none; } }
+
+/* Interactive tool sections on service, industry and location pages */
+.tool-head { max-width: 760px; margin-bottom: clamp(24px, 3vw, 40px); }
+.tool-head .h2 { margin-bottom: 12px; }

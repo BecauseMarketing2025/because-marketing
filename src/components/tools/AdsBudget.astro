@@ -1,0 +1,69 @@
+---
+// Paid ads budget calculator: budget -> clicks -> leads -> customers -> revenue and return on ad spend.
+import { u } from '../../data/url';
+const presets = [
+  { id: 'home', label: 'Home services', cpc: 6, conv: 8, close: 35, sale: 1200 },
+  { id: 'pro', label: 'Professional services', cpc: 5, conv: 5, close: 25, sale: 2500 },
+  { id: 'shop', label: 'Online store', cpc: 1.2, conv: 2.5, close: 100, sale: 85 },
+  { id: 'b2b', label: 'B2B', cpc: 7, conv: 3, close: 15, sale: 12000 },
+];
+---
+<section class="section--tight" id="ad-calculator" aria-labelledby="ab-title">
+  <div class="wrap">
+    <div class="tool-head"><p class="kicker">Interactive calculator</p><h2 class="h2" id="ab-title">What would your ad budget buy?</h2><p class="muted">Pick a starting point, then change any number to match your business. You’ll see clicks, leads, customers and the return on every ad dollar.</p></div>
+    <div class="calc" data-ab data-presets={JSON.stringify(presets)}>
+      <form class="calc__form card" onsubmit="return false">
+        <fieldset><legend>Start from</legend><div class="seg">{presets.map((p, i) => <><input type="radio" name="ab-p" id={`ab-${p.id}`} value={p.id} checked={i === 0} /><label for={`ab-${p.id}`}>{p.label}</label></>)}</div></fieldset>
+        <div class="field"><label for="ab-b">Monthly ad budget <output data-o="b">$2,500</output></label><input class="range" id="ab-b" type="range" min="500" max="25000" step="250" value="2500" data-i="b" /></div>
+        <div class="field"><label for="ab-cpc">Average cost per click <output data-o="cpc">$6.00</output></label><input class="range" id="ab-cpc" type="range" min="0.5" max="25" step="0.1" value="6" data-i="cpc" /></div>
+        <div class="field"><label for="ab-conv">Clicks that become leads <output data-o="conv">8%</output></label><input class="range" id="ab-conv" type="range" min="1" max="20" step="0.5" value="8" data-i="conv" /><p class="calc__hint">This is mostly your landing page. A focused page can double it.</p></div>
+        <div class="field"><label for="ab-close">Leads you close <output data-o="close">35%</output></label><input class="range" id="ab-close" type="range" min="5" max="100" step="1" value="35" data-i="close" /></div>
+        <div class="field"><label for="ab-sale">Average sale <output data-o="sale">$1,200</output></label><input class="range" id="ab-sale" type="range" min="20" max="25000" step="5" value="1200" data-i="sale" /></div>
+      </form>
+      <div class="calc__res" aria-live="polite">
+        <p class="kicker">Return on ad spend</p>
+        <p class="calc__big" data-o="roas"></p>
+        <p class="calc__sub"><strong data-o="rev"></strong> in sales from <strong data-o="bud"></strong> in ads each month.</p>
+        <div class="ab-funnel" data-o="funnel"></div>
+        <ul class="calc__rows">
+          <li><span>Cost per lead</span><span data-o="cpl"></span></li>
+          <li><span>Cost per customer</span><span data-o="cpa"></span></li>
+        </ul>
+        <a class="btn btn--fire" href={u('/project-submit-form')}>Plan my campaign</a>
+        <p class="calc__note">Starting numbers are rough averages for illustration. Your real cost per click depends on your keywords, market and ad quality.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-ab]');
+  if (root) {
+    const presets = JSON.parse(root.dataset.presets!) as { id: string; cpc: number; conv: number; close: number; sale: number }[];
+    const i = (k: string) => root.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+    const o = (k: string) => root.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+    const $ = (x: number, d = 0) => '$' + x.toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
+    const n = (x: number) => Math.round(x).toLocaleString();
+    const calc = () => {
+      const b = +i('b').value, cpc = +i('cpc').value, conv = +i('conv').value / 100, close = +i('close').value / 100, sale = +i('sale').value;
+      const clicks = b / cpc, leads = clicks * conv, cust = leads * close, rev = cust * sale;
+      o('b').textContent = $(b); o('cpc').textContent = $(cpc, 2); o('conv').textContent = `${i('conv').value}%`; o('close').textContent = `${i('close').value}%`; o('sale').textContent = $(sale);
+      o('roas').textContent = `${(rev / b).toFixed(1)}x`; o('rev').textContent = $(rev); o('bud').textContent = $(b);
+      o('cpl').textContent = leads ? $(b / leads) : '—'; o('cpa').textContent = cust ? $(b / cust) : '—';
+      const steps = [['Clicks', clicks], ['Leads', leads], ['Customers', cust]] as const;
+      o('funnel').innerHTML = steps.map(([l, v], k) => `<div style="--w:${[100, 66, 38][k]}%"><span>${l}</span><strong>${n(v)}</strong></div>`).join('');
+      root.querySelectorAll<HTMLInputElement>('.range').forEach((r) => r.style.setProperty('--p', `${((+r.value - +r.min) / (+r.max - +r.min)) * 100}%`));
+      o('roas').classList.remove('calc__pop'); void o('roas').offsetWidth; o('roas').classList.add('calc__pop');
+    };
+    root.querySelectorAll<HTMLInputElement>('input[name="ab-p"]').forEach((r) => r.addEventListener('change', () => {
+      const p = presets.find((x) => x.id === r.value)!;
+      i('cpc').value = String(p.cpc); i('conv').value = String(p.conv); i('close').value = String(p.close); i('sale').value = String(p.sale); calc();
+    }));
+    root.addEventListener('input', calc); calc();
+  }
+</script>
+<style>
+  .ab-funnel { display: grid; gap: 8px; margin: 4px 0 22px; }
+  .ab-funnel :global(div) { width: var(--w); min-width: 150px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; background: linear-gradient(90deg, rgba(255,59,31,.35), rgba(255,174,43,.18)); border: 1px solid rgba(255,106,19,.35); transition: width .6s var(--ease-out); }
+  .ab-funnel :global(span) { font-size: 13px; color: var(--ink-2); }
+  .ab-funnel :global(strong) { font: 800 20px/1 var(--display); font-variant-numeric: tabular-nums; }
+</style>
