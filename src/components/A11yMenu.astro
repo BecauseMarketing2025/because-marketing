@@ -1,5 +1,5 @@
 ---
-// Accessibility menu: a round button fixed to the bottom-left corner (the chat widget owns bottom-right).
+// Accessibility menu (icon: the International Symbol of Access, the wheelchair user): a round button fixed to the bottom-left corner (the chat widget owns bottom-right).
 // It opens a panel of display settings. Each one is a class on <html> (html.a11y-<key>), saved in
 // localStorage under "bm-a11y" and re-applied by a tiny inline script in Base.astro's <head> before first
 // paint, so a choice carries across pages with no flash. These settings help visitors; they don't replace
@@ -15,14 +15,14 @@ const OPTIONS = [
 ---
 <div class="a11y" data-a11y>
   <button class="a11y__btn" type="button" aria-expanded="false" aria-controls="a11y-panel" data-a11y-toggle>
-    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><circle cx="12" cy="4.2" r="2.1" fill="currentColor"/><path d="M4.5 8.2c2.4.7 4.9 1 7.5 1s5.1-.3 7.5-1M12 9.2v4.6m0 0-3.2 7m3.2-7 3.2 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="9" cy="3.6" r="2.1" fill="currentColor"/><path d="M9 7.6v5.6h5.6l2.7 6.3h2.2M9 10h4.6M5.4 11.6a5.7 5.7 0 1 0 8.1 7.6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span class="sr-only">Accessibility settings</span>
   </button>
   <button class="a11y__min" type="button" data-a11y-min aria-label="Shrink the accessibility button" title="Shrink">
     <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 2.5l7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
   </button>
   <button class="a11y__pill" type="button" data-a11y-restore aria-label="Show the accessibility button" title="Accessibility">
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="4.2" r="2.1" fill="currentColor"/><path d="M4.5 8.2c2.4.7 4.9 1 7.5 1s5.1-.3 7.5-1M12 9.2v4.6m0 0-3.2 7m3.2-7 3.2 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="9" cy="3.6" r="2.1" fill="currentColor"/><path d="M9 7.6v5.6h5.6l2.7 6.3h2.2M9 10h4.6M5.4 11.6a5.7 5.7 0 1 0 8.1 7.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
   <div class="a11y__panel" id="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-title" hidden>
     <div class="a11y__head">
