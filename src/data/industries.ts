@@ -28,7 +28,7 @@ export const INDUSTRIES: Industry[] = [
     slug: 'home-services',
     name: 'Home Services & Trades',
     icon: 'bolt',
-    img: 'google-search.jpg',
+    img: 'truly-guided-plumbing-home.jpg',
     title: 'Marketing for Home Service Businesses | Plumbers, HVAC, Roofers',
     description: 'Marketing for plumbers, HVAC, electricians, roofers and remodelers: Google Business Profile, Local Services Ads, local SEO and fast follow-up that books more jobs.',
     headline: 'Book more jobs. <em>Answer faster.</em>',
