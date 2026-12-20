@@ -12,6 +12,8 @@ export type ServicePage = {
   faqs: { q: string; a: string }[];
   tool?: { href: string; label: string };
   work?: string[]; // case study slugs to show under "Recent work"
+  /** Case studies shown as large cards right under the hero (replaces "Recent work"). Can include unlisted case studies. */
+  showcase?: { title: string; lead: string; slugs: string[] };
 };
 
 export const SERVICE_PAGES: ServicePage[] = [
@@ -41,6 +43,11 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     tool: { href: '/marketing-roi-calculator', label: 'Run your ROI' },
     work: ['bednet', 'coach-laurie-golf', 'texas-pro-fleet'],
+    showcase: {
+      title: 'Apps we’ve built',
+      lead: 'A private industry network, a coaching portal and a sports handicap system. Three very different problems, each solved with a custom web app.',
+      slugs: ['bednet', 'coach-laurie-golf', 'isa-handicap-app'],
+    },
   },
   {
     slug: 'lead-generation',

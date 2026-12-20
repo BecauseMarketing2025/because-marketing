@@ -5,12 +5,18 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CTA from '../../components/CTA.astro';
 import CaseMedia from '../../components/CaseMedia.astro';
 import Icon from '../../components/Icon.astro';
-import { WORK, type CaseStudy } from '../../data/work';
+import { WORK, LISTED, type CaseStudy } from '../../data/work';
 import { SITE } from '../../data/site';
 import { u, canonical } from '../../data/url';
 
 export function getStaticPaths() {
-  return WORK.map((w, i) => ({ params: { slug: w.slug }, props: { w, next: WORK[(i + 1) % WORK.length] } }));
+  // "Next case study" only walks listed work. An unlisted case study points to the next app in the portfolio.
+  const nextOf = (w: CaseStudy) => {
+    const i = LISTED.indexOf(w);
+    if (i >= 0) return LISTED[(i + 1) % LISTED.length];
+    return LISTED.find((x) => x.categories.every((c) => w.categories.includes(c))) ?? LISTED[0];
+  };
+  return WORK.map((w) => ({ params: { slug: w.slug }, props: { w, next: nextOf(w) } }));
 }
 const { w, next } = Astro.props as { w: CaseStudy; next: CaseStudy };
 const path = `/portfolio/${w.slug}`;
