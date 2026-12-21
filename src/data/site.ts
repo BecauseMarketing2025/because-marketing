@@ -133,6 +133,8 @@ export const TESTIMONIALS: Testimonial[] = [
     quote: 'They take their time to learn about your business and your goals, and then make high-impact recommendations that help you see results fast…' },
   { name: 'Kristen Cowan', role: '', company: '', source: 'google',
     quote: 'Brandon was eager to help us out, quick in every manner, easily available and just hands down amazing!' },
+  { name: 'Mikel O’Leary', role: '', company: '', source: 'facebook',
+    quote: 'I didn’t have a big project… Brandon took my general thoughts and ideas and ran with them! … He cares about his customer’s satisfaction. Brandon will be the first person I contact when I need something else done. Kudos, Brandon!' },
   { name: 'Rick Beale', role: '', company: 'East Texas Truck & Tire Services', source: 'google',
     quote: 'Brandon did an awesome job creating our website. He is a pleasure to deal with and will make sure you are 100% satisfied.' },
   { name: 'Devin Greer', role: 'Wealth Management Advisor', company: 'Northwestern Mutual', source: 'linkedin',

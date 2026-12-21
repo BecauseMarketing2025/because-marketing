@@ -5,6 +5,7 @@ import CTA from '../components/CTA.astro';
 import { u } from '../data/url';
 import happyImg from '../assets/gallery/celebrate.jpg';
 import QuickAnswer from '../components/rich/QuickAnswer.astro';
+import { SITE } from '../data/site';
 ---
 <Base title="Happiness Guarantee | Yes, We Do That" description="Paid a 50% deposit on your website? Walk away after the concept and owe nothing more. End a service contract early by paying half the remaining term, held 12 months as credit toward a new service." path="/happiness-guarantee" crumbs={[{ name: 'Happiness Guarantee', href: '/happiness-guarantee' }]}>
   <PageHero kicker="Happiness Guarantee" title="Yes. We<br/><em>do that.</em>" lead="Needs change. Here’s exactly how we make it right, in plain English. No hostage contracts, no hard feelings." crumbs={[{ name: 'Happiness Guarantee', href: '/happiness-guarantee' }]} image={happyImg} imageAlt="Four happy people jumping for joy" />
@@ -88,6 +89,21 @@ import QuickAnswer from '../components/rich/QuickAnswer.astro';
       </div>
     </div>
   </section>
+  <section class="section--tight">
+    <div class="wrap">
+      <figure class="card kudos" data-reveal>
+        <p class="kicker">What happy looks like</p>
+        <blockquote class="kudos__q">
+          <p>“I didn’t have a big project. Just some things I was needing help with. Brandon took my general thoughts and ideas and ran with them! Didn’t take him any time at all to figure out what I wanted and then to implement them.</p>
+          <p><mark>He cares about his customer’s satisfaction.</mark> Brandon will be the first person I contact when I need something else done. Kudos, Brandon!”</p>
+        </blockquote>
+        <figcaption class="kudos__by">
+          <span class="kudos__ph" aria-hidden="true">MO</span>
+          <span><strong>Mikel O’Leary</strong><a href={SITE.facebook} target="_blank" rel="noopener">Facebook recommendation · July 2020</a></span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
   <CTA />
 </Base>
 <script>
@@ -134,4 +150,12 @@ import QuickAnswer from '../components/rich/QuickAnswer.astro';
   @media (max-width: 860px) { .exit__grid { grid-template-columns: 1fr; } .exit__steps { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .exit__steps { grid-template-columns: 1fr; } .exit__steps li { grid-template-columns: 1fr auto; align-items: center; } }
   @media (max-width: 860px) { .pause { grid-template-columns: 1fr; } .pause__bar { gap: 4px; } .pause__bar .m { height: 40px; border-radius: 6px; } .pause__bar span { display: none; } }
+  .kudos { margin: 0; max-width: 880px; margin-inline: auto; }
+  .kudos__q { margin: 8px 0 24px; font: 600 clamp(18px, 2.1vw, 25px)/1.45 var(--display); color: var(--ink); }
+  .kudos__q p { margin: 0 0 14px; } .kudos__q p:last-child { margin: 0; }
+  .kudos__q mark { background: none; color: inherit; background-image: var(--fire); background-size: 100% 3px; background-repeat: no-repeat; background-position: 0 100%; padding-bottom: 2px; }
+  .kudos__by { display: flex; align-items: center; gap: 14px; }
+  .kudos__by > span:last-child { display: grid; gap: 2px; }
+  .kudos__by a { font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+  .kudos__ph { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(100deg, #FF3B1F, #FF6A13, #FFAE2B); color: #fff; font: 700 17px/1 var(--display); flex: none; }
 </style>
