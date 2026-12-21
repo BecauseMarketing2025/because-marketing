@@ -294,7 +294,6 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
     compare: {
       title: 'Ways to get marketing help',
       cols: ['Consultant', 'Agency', 'Fractional CMO', 'Full-time hire'],
-      pick: 2,
       rows: [
         { label: 'What you get', cells: ['A plan and advice', 'Execution by a team', 'Ongoing leadership, part-time', 'One person, full-time'] },
         { label: 'Commitment', cells: ['A project', 'Monthly', 'Monthly', 'Salary and benefits'] },
@@ -311,6 +310,69 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
     tool: { href: '/marketing-channel-finder', label: 'Find your best channels' },
     work: ['rohmtek', 'school-safety-solutions', 'texas-pro-fleet'],
     posts: ['what-does-a-marketing-consultant-do', 'marketing-agency-vs-freelancer-vs-in-house', 'how-to-choose-a-marketing-agency'],
+  },
+  {
+    slug: 'ai-search-optimization',
+    name: 'AI Search Optimization',
+    title: 'AI Search Optimization (AEO & GEO) Agency | Because Marketing',
+    description:
+      'AI search optimization services: AEO and GEO that help ChatGPT, Google AI Overviews, Gemini, Copilot and Perplexity find, quote and recommend your business. Houston, TX, serving the US.',
+    kicker: 'AI search optimization',
+    headline: 'Be the answer <em>AI gives.</em>',
+    intro:
+      'More buyers now ask ChatGPT, Google’s AI Overviews or Perplexity who to hire before they ever click a link. We make your business the one those tools understand, trust and recommend, with answer-first pages, schema, listings and mentions that AI pulls from.',
+    answer: {
+      q: 'What is AI search optimization?',
+      a: 'AI search optimization is making your business easy for AI tools like ChatGPT, Google AI Overviews, Gemini, Copilot and Perplexity to find, understand, quote and recommend. It combines AEO (answer engine optimization: clear, quotable answers on your pages) and GEO (generative engine optimization: being cited across the sources AI tools trust) on top of solid SEO. Because Marketing is a Houston, TX agency that does all three as one program.',
+      points: ['AEO: answer-first pages and FAQs', 'GEO: citations, listings and mentions', 'Schema AI can read', 'Tracking of AI traffic and leads'],
+    },
+    deliverables: [
+      { name: 'AI visibility audit', text: 'We ask ChatGPT, Google AI Overviews, Gemini, Copilot and Perplexity the questions your buyers ask and record who gets recommended, who gets cited and where you are missing.' },
+      { name: 'Answer-first pages (AEO)', text: 'Service, location and FAQ pages rewritten so each opens with a clear, quotable answer that an AI tool can lift and credit to you.' },
+      { name: 'Schema & technical setup', text: 'Organization, service, FAQ, review and local business structured data, plus crawl access, sitemaps and fast pages, so machines read your site correctly.' },
+      { name: 'Citations & mentions (GEO)', text: 'Consistent listings, Google Business Profile, directories, reviews and articles on the sites AI tools pull from, so you show up as a trusted source.' },
+      { name: 'Content AI quotes', text: 'Guides, comparisons and answers to the real questions buyers ask, written by people, in the formats AI tools like to cite.' },
+      { name: 'AI traffic tracking', text: 'Analytics set up to separate visits and leads from ChatGPT, Perplexity, Copilot and Gemini, with a monthly report in plain English.' },
+    ],
+    outcomes: ['Recommended in AI answers', 'Cited as a source, with a link', 'Leads tracked back to AI search'],
+    sections: [
+      {
+        h: 'Why AI search matters for leads',
+        html: `<p>AI answers sit above the regular results, and they usually name only a few businesses. If your competitors are the ones being quoted, they get the call before a buyer ever scrolls to your site. AI tools build those answers from pages they can understand, structured data, reviews and what other trusted sites say about you.</p>
+<p>The good news: most of that work also helps your regular Google rankings, so AI search optimization and <a href="/services/seo">SEO</a> pay off together. Start with the free <a href="/aeo-readiness-score">AEO Readiness Score</a> to see where you stand, then read <a href="/post/how-to-show-up-in-ai-overviews-and-chatgpt">how to show up in AI Overviews and ChatGPT</a>.</p>`,
+      },
+    ],
+    process: {
+      title: 'How we get you into AI answers',
+      steps: [
+        { name: 'Audit', text: 'Test the questions your buyers ask across the major AI tools and score your site with our AEO checklist.' },
+        { name: 'Fix the foundation', text: 'Schema, crawl access, Google Business Profile and listings cleaned up and made consistent.' },
+        { name: 'Answer the questions', text: 'Rewrite key pages answer-first and publish the guides and FAQs AI tools are looking for.' },
+        { name: 'Earn citations', text: 'Reviews, directories, articles and mentions on sites AI tools trust.' },
+        { name: 'Measure & repeat', text: 'Track AI referrals, mentions and leads monthly, and keep improving what moves.' },
+      ],
+    },
+    compare: {
+      title: 'SEO vs. AEO vs. GEO',
+      lead: 'Three names for overlapping work. We run them as one program.',
+      cols: ['SEO', 'AEO', 'GEO'],
+      rows: [
+        { label: 'Goal', cells: ['Rank and get the click', 'Be the direct answer', 'Be cited and recommended by AI'] },
+        { label: 'Where it shows', cells: ['Google results and Maps', 'Featured snippets, voice, AI Overviews', 'ChatGPT, Perplexity, Gemini, Copilot'] },
+        { label: 'Main levers', cells: ['Keywords, pages, links', 'Answer-first copy, FAQs, schema', 'Mentions, reviews, listings, trusted sources'] },
+      ],
+    },
+    faqs: [
+      { q: 'What is the difference between AEO and GEO?', a: 'AEO, answer engine optimization, focuses on being the direct answer to a specific question in featured snippets, voice search and AI Overviews. GEO, generative engine optimization, is broader: being cited and recommended in AI-written answers from tools like ChatGPT, Perplexity and Gemini. They overlap heavily, so we run them together.' },
+      { q: 'Can you guarantee ChatGPT will recommend my business?', a: 'No one can guarantee what an AI tool will say, and anyone who promises it is guessing. What we can do is fix the things AI tools rely on (clear answers, structured data, reviews and trusted mentions) and track how often you appear and how many leads come from AI search.' },
+      { q: 'Does AI search optimization replace SEO?', a: 'No. AI tools lean heavily on pages that already rank and on sites they trust, so strong SEO is the foundation. AI search optimization adds the answer formatting, schema and citations that make you the source those tools quote.' },
+      { q: 'How long does it take to show up in AI answers?', a: 'Technical and schema fixes are picked up as pages are recrawled, often within weeks. Earning citations and becoming a recommended source takes longer, usually a few months of consistent content, reviews and mentions.' },
+      { q: 'Do you work with businesses outside Houston?', a: 'Yes. We are based in Houston, TX and serve businesses across the United States. AI search is national by default, and we also optimize for local questions like “best plumber near me”.' },
+      { q: 'How do I know if AI is sending me traffic?', a: 'Visits from ChatGPT, Perplexity, Copilot and Gemini show up as referrals in Google Analytics. We set up reports that separate them and tie them to calls and form fills. Our guide to tracking traffic from AI search shows how.' },
+    ],
+    tool: { href: '/aeo-readiness-score', label: 'Get your AEO score' },
+    work: ['know-your-worth-counseling', 'rohmtek', 'truly-guided-plumbing'],
+    posts: ['what-is-aeo-answer-engine-optimization', 'what-is-geo-generative-engine-optimization', 'how-to-show-up-in-ai-overviews-and-chatgpt', 'schema-markup-for-ai-search', 'how-to-track-traffic-from-ai-search', 'how-ai-is-changing-seo'],
   },
   {
     slug: 'small-business-marketing',

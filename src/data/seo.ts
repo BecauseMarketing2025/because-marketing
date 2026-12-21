@@ -48,7 +48,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
     description: 'Turn more leads into customers with proven scripts, a clear sales process, objection handling, CRM habits and ongoing coaching for your team.',
   },
   '/services/social-media-marketing': { description: 'Social media that pays off: on-brand content, community management and ads across Facebook, Instagram, LinkedIn, TikTok and YouTube.' },
-  '/services/video-production': { title: 'Video Marketing & Production, 3D Renderings | Because Marketing', description: 'Video marketing and production for small businesses: brand films, testimonials, short social video and 3D product renderings, planned to win calls and sales.' },
+  '/services/video-production': { title: 'Houston Video Production Company | Because Marketing', description: 'Houston video production for websites, ads and social: brand films, testimonials, product films, short-form video and 3D product renderings that win calls and sales.' },
   '/site-design-estimator': { title: 'Website Estimator: Cost Ranges & Website ROI Calculator', description: 'Free website estimator: see typical website cost ranges, then estimate what your site earns today and what a redesign could add in leads and revenue.' },
   '/site-features': { description: 'What goes into every Because Marketing website: custom, interactive, fast, built to rank and built to sell, at 30–40% less than comparable agencies.' },
   '/social-media-management-estimator': {

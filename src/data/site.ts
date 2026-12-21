@@ -62,6 +62,8 @@ export const SERVICES: Service[] = [
     blurb: 'Get found, get clicked, get calls. Measurable, scalable online lead systems.', more: { href: '/seo-traffic-value-calculator', label: 'What ranking higher is worth' } },
   { slug: 'seo', tag: 'Rank in Google, Maps and AI', href: '/services/seo', name: 'SEO Services', short: 'SEO', icon: 'search', group: 'Grow',
     blurb: 'Page one, the map pack and AI answers. Local and national SEO that brings calls.', more: { href: '/portfolio/know-your-worth-counseling', label: 'See an SEO case study' } },
+  { slug: 'ai-search-optimization', tag: 'Get recommended by ChatGPT', href: '/services/ai-search-optimization', name: 'AI Search Optimization', short: 'AI Search', icon: 'ai', group: 'Grow',
+    blurb: 'AEO and GEO so ChatGPT, Google AI Overviews and Perplexity quote and recommend you.', more: { href: '/aeo-readiness-score', label: 'Get your AEO score' } },
   { slug: 'social-media-marketing', tag: 'Content and community that pays', href: '/services/social-media-marketing', name: 'Social Media Marketing', short: 'Social', icon: 'chat', group: 'Grow',
     blurb: 'Consistent, on-brand content and community that actually pays off.', more: { href: '/social-media-management-estimator', label: 'What DIY social really costs' } },
   { slug: 'content-marketing', tag: 'Articles and video that rank', href: '/services/content-marketing', name: 'Content Marketing', short: 'Content', icon: 'book', group: 'Grow',

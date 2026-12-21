@@ -10,7 +10,7 @@ takeaways:
   - "AI answers pull from pages that already rank and from sources they trust, so classic SEO is still the foundation."
   - "Answer one clear question per page, in the first two sentences, in plain language."
   - "Your brand needs to be mentioned consistently across the web, not just on your own site."
-tool: "/marketing-channel-finder"
+tool: "/aeo-readiness-score"
 faq:
   - q: "What is AI search optimization?"
     a: "AI search optimization, sometimes called generative engine optimization or GEO, is the work of making your business easy for AI tools like Google AI Overviews and ChatGPT to find, understand, trust and cite when they answer a question."
@@ -61,5 +61,5 @@ faq:
 <li>Clean up your listings and keep reviews coming.</li>
 <li>Ask the AI tools those ten questions monthly and note who they mention.</li>
 </ol>
-<p>Want a partner for it? This is part of our <a href="/services/seo">SEO services</a>. Or use the <a href="/marketing-channel-finder">Marketing Channel Finder</a> to see how search fits with your other channels.</p>
+<p>Want a partner for it? This is part of our <a href="/services/ai-search-optimization">AI search optimization services</a>. Or use the <a href="/marketing-channel-finder">Marketing Channel Finder</a> to see how search fits with your other channels.</p>
 <p>Go deeper with our AI search series: <a href="/post/how-ai-is-changing-seo">How AI is changing SEO</a>, <a href="/post/what-is-geo-generative-engine-optimization">What is GEO?</a>, <a href="/post/what-is-aeo-answer-engine-optimization">What is AEO?</a>, <a href="/post/schema-markup-for-ai-search">schema markup for AI search</a>, <a href="/post/should-you-use-ai-to-write-website-content">using AI to write content</a> and <a href="/post/how-to-track-traffic-from-ai-search">tracking AI traffic</a>.</p>

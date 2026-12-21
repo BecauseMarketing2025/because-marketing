@@ -138,7 +138,7 @@ export const CHAT_FAQ: ChatFaq[] = [
   { id: 'aeo', topic: 'grow', q: 'Can you help ChatGPT and Google’s AI recommend my business?',
     a: 'Yes. That’s answer engine optimization (AEO): clear, direct answers on your pages, schema markup, reviews, consistent listings and mentions on sites AI tools trust. Our free AEO Readiness Score shows where you stand and what to fix first.',
     keys: 'aeo ai chatgpt perplexity ai overviews answer engine geo llm copilot gemini cited recommend',
-    links: [{ label: 'AEO Readiness Score', href: '/aeo-readiness-score' }, { label: 'SEO Services', href: '/services/seo' }], next: ['seo-time', 'map-pack'] },
+    links: [{ label: 'AEO Readiness Score', href: '/aeo-readiness-score' }, { label: 'AI Search Optimization', href: '/services/ai-search-optimization' }], next: ['seo-time', 'map-pack'] },
   { id: 'map-pack', topic: 'grow', q: 'How do I show up in the Google Maps top 3?',
     a: 'Google ranks local results on relevance, distance and prominence. A complete Google Business Profile, the right categories, a steady stream of reviews you reply to, and consistent listings across the web are what move you up. Our Local Map Pack Calculator shows what a top 3 spot is worth and how many reviews it takes.',
     keys: 'google maps map pack local 3 pack near me google business profile gbp local seo ranking',

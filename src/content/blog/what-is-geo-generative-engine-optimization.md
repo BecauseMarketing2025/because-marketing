@@ -10,7 +10,7 @@ takeaways:
   - "GEO is optimizing to be cited or recommended inside AI-generated answers, not just ranked in a list of links."
   - "It builds on SEO. AI tools lean on search indexes and trusted sources, so strong SEO is the starting point."
   - "The GEO-specific levers are clear, quotable answers, original facts, consistent brand mentions and fresh content."
-tool: "/marketing-channel-finder"
+tool: "/aeo-readiness-score"
 faq:
   - q: "What does GEO stand for in marketing?"
     a: "GEO stands for generative engine optimization. It means improving your content and online presence so that generative AI tools like ChatGPT, Gemini, Perplexity and Google AI Overviews use, cite and recommend your business when they answer questions."
@@ -67,4 +67,4 @@ faq:
 <li>Repeat monthly and track AI referrals in analytics. Here's <a href="/post/how-to-track-traffic-from-ai-search">how to track traffic from AI search</a>.</li>
 </ol>
 <p>GEO has a close cousin, AEO. Read <a href="/post/what-is-aeo-answer-engine-optimization">What Is AEO? AEO vs. SEO vs. GEO</a> to see how the terms fit together, or the big picture in <a href="/post/how-ai-is-changing-seo">How AI Is Changing SEO</a>.</p>
-<p>Want us to run it for you? GEO is built into our <a href="/services/seo">SEO services</a>.</p>
+<p>Want us to run it for you? GEO is built into our <a href="/services/ai-search-optimization">AI search optimization services</a>.</p>
