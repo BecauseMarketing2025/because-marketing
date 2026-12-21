@@ -47,7 +47,7 @@ const year = new Date().getFullYear();
     </div>
   </div>
   <div class="ftr__base wrap">
-    <p>© {year} Because Marketing. Your Brand On Fire.</p>
+    <p>© {year} Because Marketing. Your Brand On Fire. <a class="ftr__lock" href="https://claude.ai/artifact/D6fpSgR3CGwCDqMS4bgmyA" target="_blank" rel="nofollow noopener noreferrer" aria-label="Admin sign in" title="Admin"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a></p>
     <p><a href={u('/privacy')}>Privacy</a> · <a href={u('/terms-and-conditions')}>Terms</a> · <a href={u('/accessibility')}>Accessibility</a> · <a href={u('/privacy#cookies')} data-cookie-settings>Cookie settings</a> · <a href={u('/sitemap-index.xml')}>Sitemap</a></p>
   </div>
 </footer>
@@ -69,6 +69,7 @@ const year = new Date().getFullYear();
   .ftr ul a:hover { color: var(--fire-3); }
   .ftr__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 24px 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
   .ftr__base p { margin: 0; } .ftr__base a { color: inherit; }
+  .ftr__lock { display: inline-flex; vertical-align: -2px; padding: 4px; margin: -4px 0 -4px 4px; opacity: .7; } .ftr__lock:hover, .ftr__lock:focus-visible { opacity: 1; color: var(--fire-3); }
   @media (max-width: 1000px) { .ftr__grid { grid-template-columns: 1fr 1fr; } .ftr__brand { grid-column: 1 / -1; } }
   @media (max-width: 520px) { .ftr__grid { gap: 28px 18px; } .ftr ul a { font-size: 14px; } }
   /* Phones: the three long link lists fold into tap-to-open rows, so the footer is one screen instead of three.
