@@ -6,7 +6,7 @@
 // Used by the daily posting run, because those sites block loading outside files directly.
 {
   const f = new URLSearchParams(location.search).get('f') || '';
-  const ok = /^(\d{4}-\d{2}-\d{2}(-still)?|brand-[a-z0-9-]+)\.(mp4|jpg)$/.test(f);
+  const ok = /^(\d{4}-\d{2}-\d{2}(-still|-clip)?|brand-[a-z0-9-]+)\.(mp4|jpg)$/.test(f);
   const targets = ['https://www.linkedin.com', 'https://business.facebook.com', 'https://www.facebook.com'];
   if (!ok || !window.opener) document.body.textContent = 'Nothing to do.';
   else fetch('https://raw.githubusercontent.com/becausemarketing2025/because-marketing/main/marketing/social/' + f)
