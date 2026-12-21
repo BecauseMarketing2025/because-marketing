@@ -214,10 +214,10 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: 'video-production',
     name: 'Video, 3D & Graphic Design',
-    title: 'Video Marketing & Production, 3D Renderings & Graphic Design',
+    title: 'Houston Video Production Company | Video, 3D & Graphics | Because Marketing',
     description:
-      'Video production, 3D product renderings and graphic design for websites, ads and social. Pre- and post-production handled by the Because Marketing team.',
-    kicker: 'Video & 3D',
+      'Houston video production for websites, ads and social: brand films, testimonials, product films, short-form social video, 3D product renderings and graphic design. Houston, TX, serving the US.',
+    kicker: 'Houston video production',
     headline: 'Stop the scroll.',
     intro:
       'A genuine video testimonial is one of the most powerful forces in marketing. We handle pre- and post-production video, 3D renderings for product makers and the everyday graphic design that keeps your brand sharp.',
@@ -230,10 +230,16 @@ export const SERVICE_PAGES: ServicePage[] = [
     outcomes: ['Higher engagement', 'More trust on your site', 'Assets you can reuse everywhere'],
     answer: {
       q: 'What is video marketing, and does a small business need it?',
-      a: 'Video marketing is using video (brand films, testimonials, how-tos, product demos and short social clips) to attract and convince customers. For small businesses it is the fastest way to build trust online, because people can see your work and your team before they call. Because Marketing plans, produces and edits video for websites, ads and social, and makes 3D product renderings for brands.',
+      a: 'Video marketing is using video (brand films, testimonials, how-tos, product demos and short social clips) to attract and convince customers. For small businesses it is the fastest way to build trust online, because people can see your work and your team before they call. Because Marketing is a Houston video production company that plans, produces and edits video for websites, ads and social, and makes 3D product renderings for brands.',
       points: ['Brand films and website video', 'Testimonials and short social clips', '3D product renderings', 'Cut for every platform'],
     },
     sections: [
+      {
+        h: 'Video production in Houston, TX',
+        html: `<p>We are a Houston video production team built for marketing, not just filming. Every project starts with where the video will run and what it needs to do (get the call, sell the product or build trust), then we plan the shoot, direct it, edit it and cut versions for your website, YouTube, Meta, TikTok, connected TV and your Google Business Profile.</p>
+<p>Our product films, social campaigns and 3D animations have been made for brands like Suave, Skechers and Spring Air, many of them with our sister company, Bedhead Marketing. You can see that work in the gallery on this page.</p>
+<p>We shoot across Greater Houston, including Katy, Sugar Land, Cypress and Fort Bend County, and direct remote shoots for clients across the US. Pair video with <a href="/services/content-marketing">content marketing</a> so every clip keeps working after launch, or put it in front of buyers with <a href="/services/paid-advertising">paid ads</a>.</p>`,
+      },
       {
         h: 'Video marketing that earns its keep',
         html: `<p>We plan every video around one job: get the call, sell the product or build trust. Then we cut it for every place it will run, from your website hero to a 15-second social clip, a Google Business Profile post and a personal follow-up email from your sales team.</p>
@@ -251,8 +257,11 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
     ],
     faqs: [
-      { q: 'Do you shoot on location in Houston?', a: 'Yes. We coordinate shoots across the Houston area and can direct remote shoots elsewhere.' },
+      { q: 'Are you a video production company in Houston?', a: 'Yes. Because Marketing is based in Houston, TX. We plan, shoot and edit marketing video for businesses across Greater Houston, and direct remote shoots for clients across the United States.' },
+      { q: 'Do you shoot on location in Houston?', a: 'Yes. We coordinate shoots across the Houston area, including Katy, Sugar Land, Cypress and Fort Bend County, and can direct remote shoots elsewhere.' },
+      { q: 'How much does video production cost in Houston?', a: 'It depends on the length, the number of shoot days, locations, talent and how much editing, motion graphics or 3D the video needs. Batching several videos into one shoot day lowers the cost of each. You get a clear quote before anything is scheduled.' },
       { q: 'How long should a marketing video be?', a: 'Social clips work best at 15 to 60 seconds. Website and brand videos usually run one to two minutes. Tutorials can be longer because viewers chose to watch.' },
+      { q: 'What kinds of video do you make?', a: 'Brand and website films, customer testimonials, product films, explainer and how-to videos, short-form social clips, ads for Meta, YouTube and connected TV, and 3D product animations.' },
       { q: 'Can you make video for social media regularly?', a: 'Yes. We batch-shoot and edit a month or more of short video at a time, so you always have on-brand content ready to post.' },
     ],
     posts: ['video-marketing-for-small-business', 'short-form-video-for-small-business', 'how-to-plan-a-brand-video-on-a-budget'],

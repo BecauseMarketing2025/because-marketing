@@ -130,6 +130,7 @@ export const GALLERIES: Record<string, Gallery> = {
 export const HERO_IMAGES: Record<string, { img: string; caption?: string }> = {
   'video-production': { img: 'showroom-render.jpg', caption: 'Elvaé: 3D showroom render' },
   'sales-training': { img: 'retail-floor.jpg' },
+  'ai-search-optimization': { img: 'seo-overview.jpg', caption: 'Search reporting for a client site' },
   'content-marketing': { img: 'seo-growth-stack.jpg', caption: 'Click value (what the same Google traffic would cost in ads) climbing for Shop Mattress Lab, Suave and Bedhead Marketing (SpyFu)' },
   'paid-advertising': { img: 'fb-ads.jpg' },
   'email-marketing': { img: 'email-confirmation.jpg' },

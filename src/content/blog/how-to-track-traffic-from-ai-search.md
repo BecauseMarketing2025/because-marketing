@@ -75,4 +75,4 @@ faq:
 <tr><td>Monthly visibility check</td><td>Whether AI tools mention and recommend you</td></tr>
 </tbody>
 </table>
-<p>Want to know what those leads are worth? Run the numbers in the <a href="/marketing-roi-calculator">Marketing ROI Calculator</a>. To get mentioned more often, read <a href="/post/how-to-show-up-in-ai-overviews-and-chatgpt">how to show up in AI Overviews and ChatGPT</a> and <a href="/post/what-is-geo-generative-engine-optimization">What Is GEO?</a>, or let us handle it through our <a href="/services/lead-generation">Lead Generation and SEO service</a>.</p>
+<p>Want to know what those leads are worth? Run the numbers in the <a href="/marketing-roi-calculator">Marketing ROI Calculator</a>. To get mentioned more often, read <a href="/post/how-to-show-up-in-ai-overviews-and-chatgpt">how to show up in AI Overviews and ChatGPT</a> and <a href="/post/what-is-geo-generative-engine-optimization">What Is GEO?</a>, or let us handle it through our <a href="/services/ai-search-optimization">AI search optimization service</a>.</p>

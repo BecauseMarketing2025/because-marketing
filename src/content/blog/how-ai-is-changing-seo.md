@@ -10,7 +10,7 @@ takeaways:
   - "AI answers sit on top of search, not instead of it. Google says its AI features are rooted in its core ranking systems."
   - "Fewer clicks per search is real, so visibility, brand mentions and conversion rate matter more than raw traffic."
   - "The winners write specific, first-hand answers, keep their technical basics clean and get talked about off their own site."
-tool: "/marketing-channel-finder"
+tool: "/aeo-readiness-score"
 faq:
   - q: "Is SEO dead because of AI?"
     a: "No. Google says its AI Overviews and AI Mode draw on its core ranking systems, and AI assistants like ChatGPT also lean on search results. Pages that are easy to find, trust and understand are still the ones that get shown and cited."
@@ -58,4 +58,4 @@ faq:
 </ul>
 <h2>The bottom line</h2>
 <p>AI hasn't replaced search. It has raised the bar. Businesses that are clear, specific, trusted and easy to find get quoted. Businesses with thin pages and no reputation get summarized away. That's a fight a focused small business can win.</p>
-<p>Want help? This is the work inside our <a href="/services/seo">SEO services</a>. Not sure where search fits in your mix? Try the <a href="/marketing-channel-finder">Marketing Channel Finder</a>, and read <a href="/post/how-to-show-up-in-ai-overviews-and-chatgpt">how to show up in AI Overviews and ChatGPT</a> for a quarter-by-quarter action list.</p>
+<p>Want help? This is the work inside our <a href="/services/ai-search-optimization">AI search optimization services</a>. Not sure where search fits in your mix? Try the <a href="/marketing-channel-finder">Marketing Channel Finder</a>, and read <a href="/post/how-to-show-up-in-ai-overviews-and-chatgpt">how to show up in AI Overviews and ChatGPT</a> for a quarter-by-quarter action list.</p>

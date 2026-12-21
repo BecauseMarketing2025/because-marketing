@@ -10,7 +10,7 @@ takeaways:
   - "Google says there's no special schema required for AI Overviews or AI Mode. Structured data helps machines understand you; it isn't a ranking switch."
   - "Most small businesses need Organization or LocalBusiness, Service or Product, Article, Breadcrumb and Review markup where it applies."
   - "Markup must match what's visible on the page. Test it with Google's Rich Results Test and watch Search Console for errors."
-tool: "/site-design-estimator"
+tool: "/aeo-readiness-score"
 faq:
   - q: "Does schema markup help with AI search?"
     a: "It can help indirectly. Structured data makes it easier for search engines to understand your business, services and content, and Google uses it for rich results. Google says there is no special schema required to appear in AI Overviews or AI Mode, so treat it as clarity, not a shortcut."
@@ -74,4 +74,4 @@ faq:
 </ol>
 <h2>What about llms.txt?</h2>
 <p><code>llms.txt</code> is a proposed text file that summarizes a site for AI tools. It's cheap to add, but Google has said its AI features don't need any new machine-readable files, and support across other AI tools is uneven. Get your schema, content and listings right first.</p>
-<p>Many site builders add basic schema automatically, but it's often incomplete. If you're planning a new site, make structured data part of the brief. See our <a href="/websites">website design</a> work, estimate your project with the <a href="/site-design-estimator">Website ROI estimator</a>, or read the big picture in <a href="/post/how-ai-is-changing-seo">How AI Is Changing SEO</a>.</p>
+<p>Many site builders add basic schema automatically, but it's often incomplete. If you're planning a new site, make structured data part of the brief. See our <a href="/websites">website design</a> work, estimate your project with the <a href="/site-design-estimator">Website ROI estimator</a>, or read the big picture in <a href="/post/how-ai-is-changing-seo">How AI Is Changing SEO</a>. Want it done for you? Schema is part of our <a href="/services/ai-search-optimization">AI search optimization services</a>.</p>

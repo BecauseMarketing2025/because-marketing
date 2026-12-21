@@ -25,13 +25,19 @@ const steps = [
   { t: 'Brand guidelines', d: 'Standards that keep it consistent inside and outside the company.' },
 ];
 const faqs = [
+  { q: 'Are you a branding agency in Houston?', a: 'Yes. Because Marketing is a branding and logo design agency based in Houston, TX. We work with businesses across Greater Houston, including Katy, Sugar Land, Cypress and Fort Bend County, and with brands across the United States.' },
+  { q: 'How much does logo design cost in Houston?', a: 'It depends on what you need. A logo refresh costs less than a new mark, and a full brand identity with guidelines and rollout costs more than a logo alone. You get a clear quote and timeline before work starts, and our guide to logo design cost explains what drives the price.' },
+  { q: 'How long does a new brand take?', a: 'It depends on scope. A logo refresh is the quickest; a full brand identity with messaging, guidelines and rollout to your website and signage takes longer, because more touchpoints need the new look. You get a timeline with your quote before work starts.' },
   { q: 'What’s included in a brand identity?', a: 'Logo, color palette, typography, tagline, iconography and tone of voice, documented in a brand standards guide so your website, packaging, social media and advertising stay consistent.' },
   { q: 'Should I refresh my logo or start over?', a: 'If customers already recognize your logo, a refresh usually keeps that equity while modernizing it. A full redesign makes sense when you’re repositioning, merging or the current mark is holding you back.' },
+  { q: 'What if I don’t love the concept?', a: 'Our Happiness Guarantee covers it: on projects paid with a 50% deposit, if you don’t love the design concept, you can walk away after the concept stage and owe nothing more.' },
 ];
-const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Brand and logo design', serviceType: 'Branding', url: canonical('/brand'), provider: { '@id': `${SITE.canonical}/#org` } }];
+const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houston branding and logo design', alternateName: 'Brand identity design', serviceType: 'Branding', description: 'Brand strategy, logo design, logo refreshes, brand guidelines and rollout for businesses in Houston, TX and across the United States.', url: canonical('/brand'), provider: { '@id': `${SITE.canonical}/#org` }, areaServed: SITE.areaServed.map((name) => ({ '@type': 'Place', name })),
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Branding services', itemListElement: offers.map((o) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: o.t, description: o.d } })) } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
 ---
-<Base title="Brand & Logo Design Agency | Logo Refresh, Brand Guidelines" description="Because Marketing helps companies build a brand that defines their unique sales proposition: new logo design, logo refreshes, brand guidelines and brand standards across every touchpoint." path="/brand" crumbs={[{ name: 'Brand', href: '/brand' }]} jsonLd={ld}>
-  <PageHero kicker="Brand & logo" title="Get<br/><em>brand(ed).</em>" lead="Design a brand or re-design one. Your logo, tone, colors, tagline and iconography should make a first impression people can’t un-see, and stay consistent everywhere they meet you." crumbs={[{ name: 'Brand', href: '/brand' }]} image={brandImg} imageAlt="Hackler Knives logo on a cap and badge" imageCaption="Hackler Knives: logo and merch">
+<Base title="Houston Branding Agency & Logo Design | Because Marketing" description="Because Marketing is a Houston branding agency: brand strategy, logo design and logo refreshes, brand guidelines and rollout to your website, signage and sales materials. Houston, TX, serving the US." path="/brand" crumbs={[{ name: 'Brand', href: '/brand' }]} jsonLd={ld}>
+  <PageHero kicker="Houston branding agency" title="Get<br/><em>brand(ed).</em>" lead="Design a brand or re-design one. Your logo, tone, colors, tagline and iconography should make a first impression people can’t un-see, and stay consistent everywhere they meet you." crumbs={[{ name: 'Brand', href: '/brand' }]} image={brandImg} imageAlt="Hackler Knives logo on a cap and badge" imageCaption="Hackler Knives: logo and merch">
     <div class="btn-row" data-reveal style="--d:3"><a class="btn btn--fire" href={u('/project-submit-form')}>Start my brand <Icon name="arrow" /></a></div>
   </PageHero>
   <QuickAnswer
@@ -62,6 +68,26 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Brand
   <Gallery {...GALLERIES.brand} id="brands" />
 
   <section class="section">
+    <div class="wrap local">
+      <div>
+        <p class="kicker">Branding &amp; logo design in Houston, TX</p>
+        <h2 class="h2">A Houston branding agency for businesses that want to <span class="fire-text">look like the leader.</span></h2>
+      </div>
+      <div class="local__copy">
+        <p>In a market as big as Houston, buyers compare you with a dozen competitors before they call. A clear brand does the first part of the selling for you: it tells people who you serve, why you are different and that you will still be here next year.</p>
+        <p>We start with strategy (your customers, your competitors and the one thing you want to be known for), then design the logo, colors, type and voice to match. Finally we roll it out everywhere people meet you: your website, Google Business Profile, trucks, signage, uniforms, social media and sales materials, with a brand guide that keeps your team and vendors consistent.</p>
+        <p>We have built brand worlds for clients like <a href={u('/portfolio/cowboy-jack')}>Cowboy Jack</a> and brand messaging for <a href={u('/portfolio/school-safety-solutions')}>School Safety Solutions</a>, and we serve businesses across Houston, Katy, Sugar Land, Cypress, Fort Bend County and the rest of the US. Wondering about budget? Read <a href={u('/post/how-much-does-a-logo-cost')}>how much a logo costs</a> or <a href={u('/post/what-does-a-branding-agency-do')}>what a branding agency does</a>, then see how we bring a new brand to life on <a href={u('/websites')}>your website</a>.</p>
+        <ul class="local__list">
+          <li><Icon name="check" />Logo design &amp; logo refreshes</li>
+          <li><Icon name="check" />Brand strategy &amp; positioning</li>
+          <li><Icon name="check" />Brand guidelines your team can follow</li>
+          <li><Icon name="check" />Rollout to web, signage &amp; print</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap">
       <p class="kicker">What we do</p>
       <h2 class="h2">Design a brand.<br/><span class="fire-text">Re-design a brand.</span></h2>
@@ -87,7 +113,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Brand
     </div>
   </section>
   <FAQ items={faqs} />
-  <RelatedPosts slugs={['what-does-a-branding-agency-do', 'brand-identity-more-than-a-logo', 'how-much-does-a-logo-cost']} />
+  <RelatedPosts slugs={['what-does-a-branding-agency-do', 'brand-identity-more-than-a-logo', 'how-much-does-a-logo-cost', 'one-page-brand-strategy-worksheet']} />
   <CTA />
 </Base>
 <script>
@@ -143,4 +169,12 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Brand
   .proc li { position: relative; }
   .proc li > span { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: var(--bg); border: 2px solid var(--fire-2); font: 900 20px/1 var(--display); margin-bottom: 20px; position: relative; }
   @media (max-width: 860px) { .proc { grid-template-columns: 1fr 1fr; } .proc::before { display: none; } }
+  .local { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: start; }
+  .local .h2 { margin: 0; }
+  .local__copy p { color: var(--ink-2); line-height: 1.7; margin: 0 0 16px; }
+  .local__copy a { color: var(--fire-3); }
+  .local__list { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+  .local__list li { display: flex; gap: 10px; font-weight: 600; }
+  .local__list li :global(svg) { width: 18px; flex: none; color: var(--fire-3); margin-top: 3px; }
+  @media (max-width: 860px) { .local { grid-template-columns: 1fr; gap: 20px; } .local__list { grid-template-columns: 1fr; } }
 </style>

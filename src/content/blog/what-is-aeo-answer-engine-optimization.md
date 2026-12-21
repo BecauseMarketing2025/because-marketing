@@ -10,7 +10,7 @@ takeaways:
   - "AEO is formatting content so a search engine, voice assistant or AI tool can lift a direct answer from it."
   - "SEO gets you found, AEO makes you the answer, and GEO gets you cited in AI-written responses. They overlap heavily."
   - "Question headings, a two-sentence answer up top, FAQs and clean structure do most of the AEO work."
-tool: "/marketing-channel-finder"
+tool: "/aeo-readiness-score"
 faq:
   - q: "What does AEO stand for?"
     a: "AEO stands for answer engine optimization. It is the practice of structuring content so that search engines, voice assistants and AI tools can extract it as a direct answer to a question."
@@ -60,4 +60,4 @@ faq:
 <p>The second version can be quoted. The first can't. For real ranges, see <a href="/post/how-much-does-a-website-cost-in-houston">how much a website costs</a>.</p>
 <h2>Does AEO cost me clicks?</h2>
 <p>Sometimes, for simple facts. But being the answer builds recognition, and the searches that matter most to a small business ("who should I hire?") still send people to websites and phones. Track leads by source to see the real effect, using our <a href="/post/how-to-track-marketing-results">Click-2-Client tracking guide</a>.</p>
-<p>AEO is one part of the shift covered in <a href="/post/how-ai-is-changing-seo">How AI Is Changing SEO</a>. If you'd rather hand it off, it's included in our <a href="/services/seo">SEO services</a>.</p>
+<p>AEO is one part of the shift covered in <a href="/post/how-ai-is-changing-seo">How AI Is Changing SEO</a>. If you'd rather hand it off, it's included in our <a href="/services/ai-search-optimization">AI search optimization services</a>.</p>
