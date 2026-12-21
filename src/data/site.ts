@@ -125,6 +125,8 @@ export const TESTIMONIALS: Testimonial[] = [
     quote: 'We couldn’t be more thrilled with the quality of ideas and value we continuously receive from Because Marketing and their team…' },
   { name: 'Nancy G Baker', role: 'Independent Agent', company: 'Sandler Partners', source: 'google',
     quote: 'Because Marketing is my go-to resource when helping my contacts leverage their marketing dollars…' },
+  { name: 'Nancy Baker', role: '', company: '', source: 'facebook',
+    quote: 'I have been a fan of Brandon Bain and his marketing strategies for years. I am so excited about this new venture. He has already become my go-to-guy for marketing and business strategies!' },
   { name: 'Jessica Carollo', role: 'Marketing', company: 'Moore Control Systems Inc.', source: 'google',
     quote: 'Brandon has been incredible to work with from the start… He is prompt and thorough and is a joy to work with. I highly recommend him!' },
   { name: 'Mark Kinsley', role: '', company: '', source: 'google',
