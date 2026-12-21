@@ -25,7 +25,7 @@ export async function GET() {
   TOOLS.forEach((t) => L.push(`- [${t.name}](${canonical(t.href)}): ${t.blurb}`));
   L.push(`- [Free marketing strategy guide](${canonical('/strategy-guide')})`);
   L.push('', '## Case studies');
-  LISTED.forEach((w) => L.push(`- [${w.client}](${canonical(`/portfolio/${w.slug}`)}): ${w.industry}. ${w.summary}`));
+  LISTED.forEach((w) => L.push(`- [${w.client}](${canonical(`/portfolio/${w.slug}`)}): ${w.industry}${w.prototype ? ' (prototype build)' : ''}. ${w.summary}`));
   L.push('', '## Articles');
   posts.forEach((p) => L.push(`- [${p.data.title}](${canonical(`/post/${p.id}`)}): ${p.data.description}`));
   L.push('', '## Contact', `- [Contact and booking](${canonical('/contact')})`, `- [Start a project](${canonical('/project-submit-form')})`, '');

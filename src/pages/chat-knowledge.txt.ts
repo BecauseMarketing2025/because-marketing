@@ -48,7 +48,7 @@ export function GET() {
   lines.push('Because Marketing is based in Houston (not Katy) and serves Katy, Cinco Ranch, North Katy, Fulshear, Brookshire, Richmond and Rosenberg, the Energy Corridor, Cypress and Sugar Land in person. Katy zip codes served include 77449, 77450, 77491, 77492, 77493 and 77494, plus 77441 (Fulshear), 77423 (Brookshire) and 77406/77407 (Richmond).');
 
   h('Case studies (/portfolio/<slug>)');
-  WORK.forEach((w) => lines.push(`- ${w.client} (/portfolio/${w.slug}), ${w.industry}${w.location ? ', ' + w.location : ''}: ${w.summary} Services: ${w.services.join(', ')}.`));
+  WORK.forEach((w) => lines.push(`- ${w.client}${w.prototype ? ' [prototype build, not a live client site]' : ''} (/portfolio/${w.slug}), ${w.industry}${w.location ? ', ' + w.location : ''}: ${w.summary} Services: ${w.services.join(', ')}.`));
 
   h('Free tools and resources');
   [...TOOLS, ...RESOURCES].forEach((t) => lines.push(`- ${t.name} (${t.href}): ${t.blurb}`));
