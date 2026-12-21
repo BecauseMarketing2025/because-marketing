@@ -28,6 +28,7 @@ export type CaseStudy = {
   mark: string; // big letterform for the typographic cover
   headline: string;
   summary: string;
+  stat?: { value: string; label: string }; // big proof number in the case study hero
   challenge: string;
   approach: string[];
   features: string[];
@@ -82,7 +83,7 @@ export const WORK: CaseStudy[] = [
     client: 'Cowboy Jack',
     title: 'Cowboy Jack Website Case Study',
     description:
-      'A kid-friendly, parent-approved website concept for Cowboy Jack (YouTube @CowboyJackShow): episodes, a merch shop, a rewards program and partner pages in one bright, playful brand world.',
+      'A kid-friendly, parent-approved website concept for Cowboy Jack (YouTube @CowboyJackShow, 360M+ views): episodes, a merch shop, a rewards program and partner pages in one bright, playful brand world.',
     industry: 'Kids’ entertainment & creator brand',
     year: '2026',
     url: 'https://becausemarketing2025.github.io/cowboy-jack/',
@@ -90,6 +91,7 @@ export const WORK: CaseStudy[] = [
     palette: ['#1d3b8f', '#f5a623', '#fff8ec'],
     mark: 'CJ',
     headline: 'Yee-haw meets e-commerce.',
+    stat: { value: '360M+', label: 'YouTube views' },
     summary:
       'Cowboy Jack is a YouTube creator for little explorers. We built a brand world that kids love and parents trust, with a path from every episode to the shop, the app and the rewards club.',
     challenge:
