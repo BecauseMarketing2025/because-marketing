@@ -38,6 +38,11 @@
       "permanent": true
     },
     {
+      "source": "/strategyguide",
+      "destination": "/strategy-guide",
+      "permanent": true
+    },
+    {
       "source": "/recon",
       "destination": "https://pages.becausemarketing.net/recon",
       "permanent": true

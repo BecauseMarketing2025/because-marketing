@@ -17,6 +17,7 @@ export const legacyRedirects = {
   '/brandon-bain-music': '/about',
   '/online-reputation': '/services/lead-generation',
   '/home': '/',
+  '/strategyguide': '/strategy-guide',
   ...Object.fromEntries(wixPaths.map((p) => [p, WIX_HOST + p])),
 };
 
