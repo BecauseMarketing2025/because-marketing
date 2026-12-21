@@ -117,7 +117,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houst
   <section class="section section--line">
     <div class="wrap">
       <div class="row"><div><p class="kicker">Featured builds</p><h2 class="h2">Case studies</h2></div><a class="link-arrow" href={u('/portfolio')}>All case studies <Icon name="arrow" /></a></div>
-      <div class="grid grid-3">{WORK.filter((w) => w.categories.includes('Website Design')).map((w) => <a class="card card--glow mini" href={u(`/portfolio/${w.slug}`)}>{w.image && <Image class="mini__img" src={w.image} alt={`${w.client} website by Because Marketing`} widths={[400, 640]} sizes="(max-width: 860px) 90vw, 380px" loading="lazy" decoding="async" />}{w.isNew && <span class="pill pill--fire">New</span>}{w.prototype && <span class="pill pill--proto" title="Prototype build">Prototype</span>}<strong>{w.client}</strong><span class="muted">{w.industry}</span></a>)}</div>
+      <div class="grid grid-3">{WORK.filter((w) => w.categories.includes('Website Design')).map((w) => <a class="card card--glow mini" href={u(`/portfolio/${w.slug}`)}>{w.image && <span class="mini__media"><Image class="mini__img" src={w.image} alt={`${w.client} website by Because Marketing`} widths={[400, 640]} sizes="(max-width: 860px) 90vw, 380px" loading="lazy" decoding="async" />{w.isNew && <span class="pill pill--fire pill--corner">New</span>}</span>}{!w.image && w.isNew && <span class="pill pill--fire">New</span>}{w.prototype && <span class="pill pill--proto" title="Prototype build">Prototype</span>}<strong>{w.client}</strong><span class="muted">{w.industry}</span></a>)}</div>
     </div>
   </section>
 
@@ -179,6 +179,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houst
   button.sites__row:focus-visible { outline: 2px solid var(--fire-3); outline-offset: 2px; border-radius: 6px; }
   .sites :global(.sites__img) { width: 64px; height: 40px; border-radius: 6px; object-fit: cover; object-position: top; border: 1px solid var(--line); display: block; }
   .sites__img--ph { display: grid !important; place-items: center; background: var(--bg-3); font: 900 16px/1 var(--display); color: var(--fire-3); }
+  .mini__media { position: relative; display: block; }
   .mini :global(.mini__img) { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; border-radius: 10px; margin-bottom: 10px; }
   .wall-wrap { margin-top: 32px; }
   .sites__n { font-weight: 700; } .sites__i { color: var(--muted); font-size: 14px; }

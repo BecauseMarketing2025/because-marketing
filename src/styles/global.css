@@ -146,6 +146,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .pill--proto::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--fire); box-shadow: 0 0 8px rgba(255, 106, 19, .9); }
 .pill--sm { margin-left: 8px; padding: 4px 8px 4px 7px; font-size: 9px; gap: 5px; vertical-align: 1px; } .pill--sm::before { width: 5px; height: 5px; }
 .pill-stack { position: absolute; top: 16px; left: 16px; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; pointer-events: none; }
+.pill--corner { position: absolute; top: 14px; right: 14px; z-index: 2; pointer-events: none; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); background: linear-gradient(rgba(255, 106, 19, .22), rgba(255, 106, 19, .22)), rgba(20, 10, 6, .8); }
 .pill--float { position: absolute; top: 14px; left: 14px; z-index: 2; pointer-events: none; }
 .section--cream .pill--proto { background: rgba(11, 10, 12, .82); color: var(--fire-4); border-color: rgba(255, 174, 43, .65); }
 .section--cream .pill { background: rgba(0,0,0,.05); color: #4a423b; border-color: rgba(0,0,0,.08); }
