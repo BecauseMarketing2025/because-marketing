@@ -43,6 +43,7 @@ const ld = [{
         <p class="kicker" data-reveal style="--d:1">{w.client}</p>
         <h1 class="h1 cs-hero__title" data-reveal style="--d:2">{w.headline}</h1>
         <p class="lead" data-reveal style="--d:3">{w.summary}</p>
+        {w.stat && <p class="cs-stat" data-reveal style="--d:3"><strong class="fire-text">{w.stat.value}</strong><span>{w.stat.label}</span></p>}
         {w.url && <a class="btn btn--ghost" href={w.url} target="_blank" rel="noopener" data-reveal style="--d:4">{w.urlLabel ?? 'Visit site'} <Icon name="arrow-up-right" /></a>}
       </div>
     </header>
@@ -103,6 +104,9 @@ const ld = [{
   .cs-hero__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
   .cs-hero__tags :global(svg) { width: 13px; height: 13px; }
   .cs-hero__title { max-width: 18ch; }
+  .cs-stat { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; margin: 4px 0 30px; }
+  .cs-stat strong { font-family: var(--display); font-weight: 900; font-size: clamp(3.2rem, 9vw, 5.6rem); line-height: .9; letter-spacing: -.02em; }
+  .cs-stat span { font-weight: 700; text-transform: uppercase; letter-spacing: .18em; font-size: clamp(.85rem, 1.6vw, 1rem); color: var(--ink); }
   .cs-shot__frame { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line-2); box-shadow: 0 60px 120px -50px rgba(255, 90, 20, .35), var(--shadow); background: var(--bg-3); }
   .cs-shot__bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #1c191e; border-bottom: 1px solid var(--line); }
   .cs-shot__bar i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.15); }
