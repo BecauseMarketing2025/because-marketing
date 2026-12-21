@@ -40,10 +40,13 @@ const crumbs = [{ name: 'Contact', href: '/contact' }];
 
   <section class="section--tight">
     <div class="wrap ct__online">
-      <p class="muted">Based in Houston, TX, serving clients nationwide. Find us on
-        <a href={SITE.google} target="_blank" rel="noopener">Google</a>,
-        <a href={SITE.social.linkedin} target="_blank" rel="noopener">LinkedIn</a> and
-        <a href={SITE.social.facebook} target="_blank" rel="noopener">Facebook</a>.</p>
+      <h2 class="h3">Follow along</h2>
+      <p class="muted ct__sub">New work, free tools and marketing tips. Based in Houston, TX, serving clients nationwide.</p>
+      <div class="ct__ways">
+        <a class="card card--glow ct__way" href={SITE.social.facebook} target="_blank" rel="noopener"><span class="icon"><Icon name="facebook" /></span><strong>Facebook</strong><span class="muted">facebook.com/because.marketing</span></a>
+        <a class="card card--glow ct__way" href={SITE.social.linkedin} target="_blank" rel="noopener"><span class="icon"><Icon name="linkedin" /></span><strong>LinkedIn</strong><span class="muted">linkedin.com/company/because.marketing</span></a>
+        <a class="card card--glow ct__way" href={SITE.google} target="_blank" rel="noopener"><span class="icon"><Icon name="google" /></span><strong>Google reviews</strong><span class="muted">See what clients say.</span></a>
+      </div>
     </div>
   </section>
 </Base>
