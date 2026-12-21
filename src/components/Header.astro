@@ -89,6 +89,7 @@ const path = Astro.url.pathname;
             <a class="mega__case" href={u(`/portfolio/${w.slug}`)}>
               <span class="mega__thumb">
                 {w.image && <Image src={w.image} alt="" width={420} height={262} loading="lazy" decoding="async" />}
+                {w.prototype && <span class="pill pill--proto pill--float" title="Prototype build">Prototype</span>}
               </span>
               <strong>{w.client}</strong>
               <small>{w.industry}</small>
@@ -98,7 +99,7 @@ const path = Astro.url.pathname;
         <aside class="mega__side">
           {newClient && (
             <a class="mega__new" href={u(`/portfolio/${newClient.slug}`)}>
-              <span class="pill pill--fire">New client</span>
+              <span class="mega__pills"><span class="pill pill--fire">New client</span>{newClient.prototype && <span class="pill pill--proto" title="Prototype build">Prototype</span>}</span>
               <strong>{newClient.client}</strong>
               <small>{newClient.industry}</small>
             </a>
@@ -183,7 +184,7 @@ const path = Astro.url.pathname;
       </details>
       <details class="mm__group">
         <summary>Work</summary>
-        <ul>{WORK.map((w) => <li><a href={u(`/portfolio/${w.slug}`)}>{w.client}{w.isNew && <span class="pill pill--fire">New</span>}</a></li>)}<li><a href={u('/websites')}>200+ sites we’ve built →</a></li></ul>
+        <ul>{WORK.map((w) => <li><a href={u(`/portfolio/${w.slug}`)}>{w.client}{w.isNew && <span class="pill pill--fire">New</span>}{w.prototype && <span class="pill pill--proto pill--sm" title="Prototype build">Prototype</span>}</a></li>)}<li><a href={u('/websites')}>200+ sites we’ve built →</a></li></ul>
       </details>
       <details class="mm__group">
         <summary>Free tools</summary>
@@ -261,8 +262,9 @@ const path = Astro.url.pathname;
   .mega__embers span:nth-child(1) { right: 20%; animation-delay: 0s; } .mega__embers span:nth-child(2) { right: 40%; animation-delay: 1.2s; } .mega__embers span:nth-child(3) { right: 12%; animation-delay: 2.1s; } .mega__embers span:nth-child(4) { right: 30%; animation-delay: 2.9s; } .mega__embers span:nth-child(5) { right: 55%; animation-delay: 3.4s; }
   @keyframes ember { 0% { transform: translate(0,0) scale(1); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(-30px,-220px) scale(.2); opacity: 0; } }
   .mega__work { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .mega__pills { display: flex; flex-wrap: wrap; gap: 8px; justify-self: start; }
   .mega__case { text-decoration: none; display: grid; gap: 4px; }
-  .mega__thumb { display: block; aspect-ratio: 16/10; border-radius: 14px; overflow: hidden; margin-bottom: 8px; background: var(--bg-3); border: 1px solid var(--line); }
+  .mega__thumb { position: relative; display: block; aspect-ratio: 16/10; border-radius: 14px; overflow: hidden; margin-bottom: 8px; background: var(--bg-3); border: 1px solid var(--line); }
   .mega__thumb :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .8s var(--ease-out); }
   .mega__case:hover .mega__thumb :global(img) { transform: scale(1.06); }
   .mega__case strong { font-size: 15px; } .mega__case small { color: var(--muted); font-size: 13px; }

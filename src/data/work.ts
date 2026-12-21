@@ -34,6 +34,8 @@ export type CaseStudy = {
   features: string[];
   services: string[];
   isNew?: boolean;
+  /** A concept/prototype build rather than a live client site. Shows a small "Prototype" bubble wherever the case study appears. */
+  prototype?: boolean;
   featured?: boolean;
   /** Left out of the home page, menus, footer and "next" links. It still shows on its own page, on service pages that showcase it and, with `inPortfolio`, in the /portfolio grid. */
   unlisted?: boolean;
@@ -44,6 +46,7 @@ export type CaseStudy = {
 export const WORK: CaseStudy[] = [
   {
     slug: 'lakeside',
+    prototype: true,
     categories: ['Website Design'],
     image: shot('lakeside'),
     mobileImage: shot('lakeside-mobile'),
@@ -76,6 +79,7 @@ export const WORK: CaseStudy[] = [
   },
   {
     slug: 'cowboy-jack',
+    prototype: true,
     categories: ['Website Design'],
     image: shot('cowboy-jack'),
     mobileImage: shot('cowboy-jack-mobile'),

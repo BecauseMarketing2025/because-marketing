@@ -36,6 +36,7 @@ const ld = [{
         <Breadcrumbs items={crumbs} />
         <div class="cs-hero__tags" data-reveal>
           {w.isNew && <span class="pill pill--fire">New client</span>}
+          {w.prototype && <span class="pill pill--proto" title="Prototype build">Prototype</span>}
           {w.categories.map((c) => <span class="pill pill--cat">{c}</span>)}
           <span class="pill">{w.industry}</span>
           {w.location && <span class="pill"><Icon name="pin" /> {w.location}</span>}

@@ -143,7 +143,7 @@ const ld = [
       {!showcase.length && <>
         <div class="row-head"><h2 class="h2">Recent work</h2><a class="link-arrow" href={u('/portfolio')}>All case studies <Icon name="arrow" /></a></div>
         <div class="grid grid-3">
-          {work.map((w) => <a class="card mini" href={u(`/portfolio/${w.slug}`)}><strong>{w.client}</strong><span class="muted">{w.industry}</span></a>)}
+          {work.map((w) => <a class="card mini" href={u(`/portfolio/${w.slug}`)}>{w.prototype && <span class="pill pill--proto" title="Prototype build">Prototype</span>}<strong>{w.client}</strong><span class="muted">{w.industry}</span></a>)}
         </div>
       </>}
       <div class="row-head" style={showcase.length ? undefined : 'margin-top:56px'}><h2 class="h2">Related services</h2></div>
@@ -195,5 +195,5 @@ const ld = [
     .app--flip .app__shot { order: 0; padding-left: 0; padding-right: clamp(28px, 5vw, 72px); }
     .app--flip .app__phone { left: auto; right: 0; }
   }
-  .mini { display: grid; gap: 8px; text-decoration: none; align-content: start; }
+  .mini { display: grid; gap: 8px; text-decoration: none; align-content: start; } .mini .pill { justify-self: start; }
 </style>
