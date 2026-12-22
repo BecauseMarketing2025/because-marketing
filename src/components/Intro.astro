@@ -59,10 +59,11 @@ import Embers from './Embers.astro';
   @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
   @keyframes glowUp { to { opacity: 1; transform: translateY(-10vh); } }
   @keyframes spark { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(calc((var(--i) - 7) * 6px), -70vh) scale(.3); } }
-  /* The smoldering ember line rides the burn edge up the screen (edge 150% -> -50%; line is 75% down a 24vh canvas). */
-  :global(.intro__embers) { position: fixed !important; z-index: 1001; top: 132vh; height: 24vh; display: none !important; }
+  /* The smoldering ember line rides the burn edge up the screen (edge 150% -> -50%; line is 75% down a 24vh canvas).
+     Moved with transform, not top: Google counts every frame of a moving top as layout shift. */
+  :global(.intro__embers) { position: fixed !important; z-index: 1001; top: 0; height: 24vh; transform: translateY(132vh); display: none !important; }
   :global(html.intro .intro__embers) { display: block !important; animation: embersUp var(--intro-burn) var(--intro-out) linear forwards; }
-  @keyframes embersUp { from { top: 132vh; } to { top: -68vh; } }
+  @keyframes embersUp { from { transform: translateY(132vh); } to { transform: translateY(-68vh); } }
   /* Soft shadow under the jagged burn edge, so the intro reads as a sheet lying on top of the page.
      Same mask, nudged down, blurred by the wrapper (a filter on the masked element itself would be clipped). */
   .intro-shade { display: none; }
