@@ -36,7 +36,7 @@ faq:
 <li><strong>Divide by your close rate.</strong> If you close 1 in 4 leads, you need four times as many leads as customers.</li>
 <li><strong>Multiply by cost per lead.</strong> Use your history, or an industry estimate to start.</li>
 </ol>
-<p>Example: you want $240,000 in new revenue, an average customer is worth $4,000, you close 25% of leads and a lead costs about $80. You need 60 customers, 240 leads and roughly $19,200 in lead costs, plus the website, tools and creative that make those leads possible.</p>
+<p>Example: you want $240,000 in new revenue, an average customer is worth $4,000, you close 25% of leads and a lead costs about $80. You need 60 customers, 240 leads and roughly $19,200 in lead costs, plus the website, tools and creative that make those leads possible. Check whether a plan like that pays off with the <a href="/marketing-roi-calculator">marketing ROI calculator</a>.</p>
 <p>The <a href="/spend-calculator">Marketing Spend Calculator</a> runs this for you and suggests a channel split.</p>
 <h2>What counts as marketing spend</h2>
 <p>Owners often undercount. Include:</p>

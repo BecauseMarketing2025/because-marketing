@@ -21,7 +21,7 @@ const blog = defineCollection({
     // Questions answered at the end of the post, also published as FAQPage structured data.
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     // Interactive block rendered after the article body (see src/components/tools).
-    widget: z.enum(['ideas']).optional(),
+    widget: z.enum(['ideas', 'redesign-checklist']).optional(),
   }),
 });
 

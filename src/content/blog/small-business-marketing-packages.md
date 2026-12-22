@@ -42,7 +42,7 @@ faq:
 <li><strong>Start with your goal.</strong> More calls, more online sales, more awareness or a better close rate.</li>
 <li><strong>Check the foundation.</strong> If your website or Google profile is weak, fix those before buying traffic.</li>
 <li><strong>Cut what you won't use.</strong> If your buyers aren't on TikTok, don't pay for TikTok.</li>
-<li><strong>Insist on tracking.</strong> Every package should show leads and cost per lead.</li>
+<li><strong>Insist on tracking.</strong> Every package should show leads and cost per lead, so you can work out your <a href="/marketing-roi-calculator">marketing ROI</a>.</li>
 <li><strong>Read the exit terms.</strong> Flexible terms, like our <a href="/happiness-guarantee">Happiness Guarantee</a>, mean the agency has to keep earning your business.</li>
 </ol>
 <h2>Red flags in marketing packages</h2>

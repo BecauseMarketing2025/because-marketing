@@ -1,0 +1,95 @@
+---
+// Tick-off, printable checklist for /post/website-redesign-seo-checklist.
+// Every item is in the HTML; JS adds saved progress (on this device only) and printing.
+import { u } from '../../data/url';
+const groups = [
+  { id: 'before', name: 'Before launch', items: [
+    'Export every URL from the sitemap, Search Console and analytics',
+    'List the pages and searches that bring the most traffic',
+    'Save a copy of the current titles, descriptions and page copy',
+    'Keep the same URL wherever you can',
+    'Map each changed URL to its closest new page',
+    'Set up and test a 301 redirect for every changed URL',
+    'Carry over titles, headings and copy that already rank',
+    'Update internal links so they skip the redirects',
+    'Test speed and layout on a real phone',
+    'Add structured data for the business, services, articles and FAQs',
+  ] },
+  { id: 'launch', name: 'Launch day', items: [
+    'Remove any “noindex” or robots.txt block left from staging',
+    'Confirm HTTPS works with and without www',
+    'Open a sample of old URLs and check where they land',
+    'Submit the new sitemap in Search Console',
+    'Send a test form and make a test call, then check they’re tracked',
+  ] },
+  { id: 'after', name: 'The first month', items: [
+    'Check the page indexing report for errors and “not found” pages',
+    'Compare traffic to your top pages with the weeks before launch',
+    'Fix missed redirects as they show up',
+    'Update your Google Business Profile and main listings',
+  ] },
+];
+const total = groups.reduce((n, g) => n + g.items.length, 0);
+---
+<section class="rc" data-rc aria-labelledby="checklist">
+  <h2 id="checklist">Your redesign SEO checklist</h2>
+  <p class="rc__lead">Tick items off as you go. Your progress is saved on this device.</p>
+  <div class="rc__bar">
+    <p aria-live="polite"><strong data-rc-n>0</strong> of {total} done</p>
+    <div class="rc__track" aria-hidden="true"><i data-rc-fill></i></div>
+    <div class="rc__btns"><button type="button" class="btn btn--ghost btn--sm" data-rc-print>Print</button><button type="button" class="btn btn--ghost btn--sm" data-rc-reset>Start over</button></div>
+  </div>
+  {groups.map((g) => (
+    <fieldset class="rc__g">
+      <legend>{g.name}</legend>
+      {g.items.map((t, i) => <label class="rc__i"><input type="checkbox" data-rc-i={`${g.id}-${i}`} /><span>{t}</span></label>)}
+    </fieldset>
+  ))}
+  <p class="rc__cta">Rather hand this off? <a href={u('/websites')}>See how we build websites</a> or <a href={u('/project-submit-form')}>tell us about your redesign</a>.</p>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rc]').forEach((root) => {
+    const KEY = 'bm-redesign-checklist';
+    const boxes = [...root.querySelectorAll<HTMLInputElement>('[data-rc-i]')];
+    const n = root.querySelector<HTMLElement>('[data-rc-n]')!, fill = root.querySelector<HTMLElement>('[data-rc-fill]')!;
+    const show = () => {
+      const on = boxes.filter((b) => b.checked);
+      n.textContent = String(on.length);
+      fill.style.width = `${(on.length / boxes.length) * 100}%`;
+      return on.map((b) => b.dataset.rcI);
+    };
+    const save = () => { const on = show(); try { localStorage.setItem(KEY, JSON.stringify(on)); } catch {} };
+    try { const on = JSON.parse(localStorage.getItem(KEY) || '[]'); boxes.forEach((b) => { b.checked = on.includes(b.dataset.rcI); }); } catch {}
+    show();
+    root.addEventListener('change', save);
+    root.querySelector('[data-rc-reset]')!.addEventListener('click', () => { boxes.forEach((b) => { b.checked = false; }); save(); });
+    // Print only the checklist, not the whole article.
+    const html = document.documentElement;
+    addEventListener('afterprint', () => html.classList.remove('print-rc'));
+    root.querySelector('[data-rc-print]')!.addEventListener('click', () => { html.classList.add('print-rc'); print(); });
+  });
+</script>
+<style>
+  .rc { margin: 2.4em 0 1em; }
+  .rc__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 1.2em 0; padding: 18px 20px; border: 1px solid var(--line-2); border-radius: var(--radius); background: radial-gradient(80% 120% at 100% 0%, rgba(255,90,20,.14), transparent 60%), var(--bg-2); }
+  .rc__bar p { margin: 0; font-size: 15px; color: var(--muted); }
+  .rc__bar strong { color: var(--fire-3); font: 900 22px/1 var(--display); }
+  .rc__track { flex: 1 1 140px; height: 10px; border-radius: 8px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .rc__track i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--fire); transition: width .4s var(--ease-out); }
+  .rc__btns { display: flex; gap: 8px; }
+  .rc__g { border: 0; padding: 0; margin: 0 0 26px; min-width: 0; }
+  .rc__g legend { padding: 0; margin-bottom: 10px; font: 850 20px/1.2 var(--display); color: var(--ink); }
+  .rc__i { display: grid; grid-template-columns: 24px 1fr; gap: 14px; align-items: start; padding: 13px 0; border-top: 1px solid var(--line); cursor: pointer; font-size: 17px; line-height: 1.45; color: var(--ink-2); }
+  .rc__i input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: #ff6a13; cursor: pointer; }
+  .rc__i:has(input:checked) span { color: var(--muted); text-decoration: line-through; }
+  @media print {
+    :global(html.print-rc body *:not(:has([data-rc])):not([data-rc]):not([data-rc] *)) { display: none !important; }
+    :global(html.print-rc), :global(html.print-rc body), :global(html.print-rc body *) { background: #fff !important; color: #000 !important; }
+    :global(html.print-rc body *:has([data-rc])) { display: block !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+    :global(html.print-rc) .rc { margin: 0; }
+    :global(html.print-rc) :is(.rc__bar, .rc__lead) { display: none !important; }
+    :global(html.print-rc) .rc__g { break-inside: avoid; margin-bottom: 14px; }
+    :global(html.print-rc) .rc__i input { color-scheme: light; }
+    :global(html.print-rc) .rc__i { padding: 6px 0; font-size: 13px; border-color: #ccc; }
+  }
+</style>

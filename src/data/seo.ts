@@ -15,7 +15,10 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
   '/free-resources': { description: 'Free marketing tools: ROI, spend, website ROI, social media, SEO and map pack calculators, an AEO score, a channel finder, a strategy guide and a free 15-minute consultation.' },
   '/happiness-guarantee': { description: 'Paid a 50% deposit? Walk away after the website concept and owe nothing more. End a service contract early for half the remaining term, held 12 months as credit toward a new service.' },
   '/marketing-channel-finder': { description: 'Answer nine quick questions and get a ranked plan across SEO, Google Ads, social, email, direct mail and billboards, with a suggested budget split.' },
-  '/marketing-roi-calculator': { description: 'See your true marketing ROI with margin, average ticket, repeat customers and referrals. Get break-even, ROAS, lifetime value and LTV:CAC in seconds.' },
+  '/marketing-roi-calculator': {
+    title: 'Marketing ROI Calculator (Free): ROI, ROAS & Break-Even',
+    description: 'Free marketing ROI calculator. Enter spend, leads, close rate and margin to see ROI, ROAS, break-even and customer lifetime value, with formulas and worked examples.',
+  },
   '/portfolio': { description: 'Case studies from Because Marketing: websites, brands, apps and SEO for Lakeside Floors To Go, Texas Pro Fleet, RohmTek, Bedhead Marketing and more.' },
   '/portfolio/bedhead-marketing': { description: 'Bedhead Marketing is our sister company, focused on building bedding brands. We designed and built its scroll-driven site for mattress industry buyers.' },
   '/portfolio/bednet': {
@@ -59,6 +62,10 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
   '/aeo-readiness-score': { description: 'Free AEO readiness score: see how likely ChatGPT, Google AI Overviews and Perplexity are to cite your business, with your top fixes.' },
   '/local-map-pack-calculator': { description: 'Free local map pack calculator: the calls and revenue a top 3 Google Maps spot brings, and the reviews it takes to get there.' },
   '/spend-calculator': { title: 'Marketing Budget Calculator: How Much to Spend on Marketing', description: 'How much should you spend on marketing? Estimate a budget from revenue, growth goals, competition and business age, with a suggested channel split.' },
+  '/post/website-redesign-seo-checklist': {
+    title: 'Website Redesign SEO Checklist (Free & Printable)',
+    description: 'Free website redesign SEO checklist you can tick off and print: URL mapping, 301 redirects, content, launch day and the first month, so you keep your Google rankings.',
+  },
   '/strategy-guide': { description: 'Get the free Because Marketing strategy guide: how we plan budgets, pick channels, build websites that sell and measure marketing ROI.' },
   '/websites': {
     title: 'Houston Web Design Company | Small Business Websites | Because Marketing',

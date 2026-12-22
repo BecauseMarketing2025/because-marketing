@@ -83,6 +83,12 @@ const sliders = [
     o('legend').innerHTML = parts.map(([l, v], i) => `<li><b style="background:${colors[i]}"></b><span>${l}</span><span>${$(v)}</span></li>`).join('');
     o('gauge').style.width = `${Math.max(2, Math.min(100, 50 + roi * 12.5))}%`;
   };
+  // A results link (/marketing-roi-calculator?spend=2000&...) reopens the calculator with those numbers.
+  const q = new URLSearchParams(location.search);
+  root.querySelectorAll<HTMLInputElement>('[data-i]').forEach((el) => {
+    const v = q.get(el.dataset.i!);
+    if (v !== null && v !== '' && Number.isFinite(Number(v))) { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }
+  });
   root.addEventListener('input', calc);
   calc();
 </script>

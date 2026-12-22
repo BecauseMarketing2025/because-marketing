@@ -6,6 +6,7 @@ import FAQ from '../../components/FAQ.astro';
 import Icon from '../../components/Icon.astro';
 import QuickAnswer from '../../components/rich/QuickAnswer.astro';
 import Steps from '../../components/rich/Steps.astro';
+import Sections from '../../components/rich/Sections.astro';
 import RelatedPosts from '../../components/rich/RelatedPosts.astro';
 import WorkCards from '../../components/rich/WorkCards.astro';
 import ChannelMix from '../../components/tools/ChannelMix.astro';
@@ -35,7 +36,7 @@ const ld = [
   <PageHero kicker={`Industries · ${it.name}`} title={it.headline} lead={it.intro} crumbs={crumbs} image={img} imageAlt={it.name}>
     <div class="btn-row" data-reveal style="--d:3">
       <a class="btn btn--fire" href={u('/project-submit-form')}>Get a plan <Icon name="arrow" /></a>
-      <a class="btn btn--ghost" href={u('/spend-calculator')}>Find your budget</a>
+      <a class="btn btn--ghost" href={u(it.tool?.href ?? '/spend-calculator')}>{it.tool?.label ?? 'Find your budget'}</a>
     </div>
   </PageHero>
 
@@ -57,6 +58,7 @@ const ld = [
 
   <ChannelMix items={[it]} />
   <Steps kicker="The playbook" title={`The ${it.name.toLowerCase()} playbook`} lead="Five moves, in the order that usually pays off fastest." steps={it.playbook} />
+  {it.sections && <Sections sections={it.sections} />}
   <WorkCards slugs={it.work} />
 
   <section class="section--tight">

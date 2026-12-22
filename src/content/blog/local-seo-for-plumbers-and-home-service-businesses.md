@@ -1,6 +1,7 @@
 ---
 title: "Local SEO for Plumbers and Home Service Pros: The Playbook"
 date: 2026-12-19T14:35:00.000Z
+updated: 2026-12-22T15:00:00.000Z
 excerpt: "Plumbers, roofers, HVAC techs and electricians all fight for the same few spots on the map. Here is the local SEO playbook we use for home service businesses in Greater Houston."
 description: "Local SEO for plumbers, HVAC, roofers and home service businesses: service pages, service-area pages, Google Business Profile, reviews and tracking calls."
 categories: ["marketing-strategy", "marketing-cheat-codes"]
@@ -10,7 +11,7 @@ takeaways:
   - "Home service searches are urgent and local. Make the phone number and service area impossible to miss."
   - "Build one page per service and one page per core area you serve, each with real local detail."
   - "Track calls back to their source so you know which searches book jobs."
-tool: "/marketing-roi-calculator"
+tool: "/local-map-pack-calculator"
 faq:
   - q: "How can a plumber get more customers from Google?"
     a: "Fully optimize your Google Business Profile, build a separate website page for each service, create service-area pages with real local detail, earn reviews after every job and make your phone number one tap away on every page."
@@ -54,4 +55,4 @@ faq:
 <h2>Step 7: Track calls back to the source</h2>
 <p>For home service businesses, the phone call is the conversion. Use call tracking numbers on your website, profile and ads so you can see which searches and pages actually book jobs. Then put your budget behind what works. Our <a href="/post/how-to-track-marketing-results">Click-2-Client tracking guide</a> explains the setup.</p>
 <h2>What's a new customer worth?</h2>
-<p>A single water heater replacement or repipe can pay for months of SEO, and a customer who calls you for the next ten years is worth far more. Plug your average ticket and repeat rate into the <a href="/marketing-roi-calculator">Marketing ROI Calculator</a> to see what a few extra calls a week are worth. When you're ready, our <a href="/services/seo">local SEO team</a> can build the whole system.</p>
+<p>A single water heater replacement or repipe can pay for months of SEO, and a customer who calls you for the next ten years is worth far more. Plug your average ticket and repeat rate into the <a href="/marketing-roi-calculator">Marketing ROI Calculator</a> to see what a few extra calls a week are worth. When you're ready, our <a href="/industries/plumbers">SEO and marketing for plumbers</a> covers the whole system.</p>

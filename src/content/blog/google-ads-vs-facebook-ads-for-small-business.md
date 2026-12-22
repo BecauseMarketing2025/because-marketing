@@ -43,7 +43,7 @@ faq:
 <li><strong>Split a test budget.</strong> Divide your first budget between a focused Google Search campaign and a Meta campaign with two or three ad creatives.</li>
 <li><strong>Send each to a matching landing page.</strong> Not your home page. A page built for that offer. Here's <a href="/post/landing-pages-that-convert">what makes a landing page convert</a>.</li>
 <li><strong>Run it long enough.</strong> Two to four weeks, without changing everything every day.</li>
-<li><strong>Compare cost per lead and lead quality.</strong> Cheap leads that never buy aren't a bargain.</li>
+<li><strong>Compare cost per lead and lead quality.</strong> Cheap leads that never buy aren't a bargain. The <a href="/marketing-roi-calculator">marketing ROI calculator</a> shows what each channel returns.</li>
 <li><strong>Scale the winner.</strong> Move budget to what works, and keep testing new ads on a small slice.</li>
 </ol>
 <h2>Common first-timer mistakes</h2>
