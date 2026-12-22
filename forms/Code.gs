@@ -33,6 +33,8 @@ const FORMS = {
   chat: { label: 'Chat question', subject: (f) => `We got your question, ${f}` },
   // Strategy guide signups: no "we'll reply" promise, just the guide link.
   'strategy-guide': { label: 'Strategy guide signup', subject: (f) => `Your Because Marketing strategy guide, ${f}`, guide: true },
+  // ROI calculator results: the page posts the slider values, roi_() works out the result here.
+  'roi-results': { label: 'ROI calculator results', subject: (f) => `Your marketing ROI results, ${f}`, roi: true },
 };
 
 // Field order and labels for the emails and the sheet. Anything else posted is appended after these.
@@ -42,7 +44,10 @@ const FIELDS = [
   ['business', 'Business & ideal customer'], ['primary_action', '#1 visitor action'], ['pages', 'Pages needed'],
   ['inspiration', 'Sites they love'], ['competitors', 'Competitors'], ['assets', 'Already has'],
   ['features', 'Features needed'], ['timing_budget', 'Launch date & budget'], ['chat_history', 'Asked the chat'],
+  ['roi_summary', 'ROI calculator'],
 ];
+// ROI calculator sliders: [min, max], same as src/components/calc/RoiCalc.astro.
+const ROI_RANGES = { spend: [250, 50000], ticket: [25, 50000], margin: [5, 95], cpl: [5, 1000], close: [1, 80], repeat: [0, 90], times: [1, 30], refer: [0, 50] };
 const SKIP = { 'form-name': 1, company_url: 1, page: 1, spark: 1, t: 1 };
 
 function doGet() {
@@ -71,10 +76,19 @@ function doPost(e) {
       return json_({ ok: false, error: 'Please add your name and a valid email.' });
     }
     const source = one('page') || CONFIG.SITE;
+    let roi = null;
+    if (FORMS[formName].roi) {
+      roi = roi_(data);
+      if (!roi) return json_({ ok: false, error: 'Please set the calculator above and try again.' });
+      // Keep only what we worked out ourselves; nothing else typed into the request reaches an email.
+      Object.keys(data).forEach((k) => { if (k !== 'name' && k !== 'email') delete data[k]; });
+      data.name = data.name.slice(0, 60);
+      data.roi_summary = roi.rows.map((r) => `${r[0]}: ${r[1]}`).join('\n');
+    }
 
     log_(formName, data, source);
     notify_(formName, data, source);
-    if (allowConfirmation_(email)) confirm_(formName, data);
+    if (allowConfirmation_(email)) confirm_(formName, data, roi);
     return json_({ ok: true });
   } catch (err) {
     console.error(err);
@@ -109,10 +123,11 @@ function notify_(formName, data, source) {
   });
 }
 
-function confirm_(formName, data) {
+function confirm_(formName, data, roi) {
   const form = FORMS[formName];
   const first = firstName_(data.name);
   if (form.guide) return confirmGuide_(form, data, first);
+  if (form.roi) return confirmRoi_(form, data, first, roi);
   const recap = orderedRows_(data).filter((r) => ['Help with', 'Budget', 'Timeline', 'About the project', 'Business & ideal customer', 'Pages needed', 'Features needed', 'Launch date & budget'].indexOf(r[0]) > -1);
   const html = shell_({
     preheader: 'Thanks for reaching out. Here is what happens next.',
@@ -163,6 +178,67 @@ function confirmGuide_(form, data, first) {
     htmlBody: html,
     body: `Hi ${first},\n\nHere's your copy of the Because Marketing strategy guide:\n${CONFIG.GUIDE}\n\nWhen you're ready to put it to work, book 15 minutes: ${CONFIG.CALENDLY}\n\nThe Because Marketing team\n${CONFIG.SITE}`,
   });
+}
+
+function confirmRoi_(form, data, first, roi) {
+  const html = shell_({
+    preheader: `You get back $${roi.per} in gross profit for every $1 spent.`,
+    kicker: 'Your marketing ROI',
+    title: `$${roi.per}<br><span style="color:#FF6A13">per $1 spent.</span>`,
+    body:
+      `<p style="margin:0 0 16px">Hi ${esc_(first)},</p>` +
+      `<p style="margin:0 0 18px">Here are the numbers from your ROI calculator, counting repeat sales and referrals.</p>` + table_(roi.rows),
+    cta: { href: roi.link, label: 'Reopen my numbers' },
+    after:
+      `<p style="margin:26px 0 0">This is an estimate for planning. Want a second pair of eyes on it? <a href="${CONFIG.CALENDLY}" style="color:#FFAE2B">Book a free 15-minute call</a>.</p>` +
+      `<p style="margin:18px 0 0">Talk soon,<br><strong style="color:#F6F2EC">The Because Marketing team</strong></p>`,
+    footer: true,
+  });
+  MailApp.sendEmail({
+    to: data.email,
+    replyTo: CONFIG.NOTIFY_TO,
+    name: CONFIG.FROM_NAME,
+    subject: form.subject(first),
+    htmlBody: html,
+    body: `Hi ${first},\n\nHere are your ROI calculator results:\n\n${data.roi_summary}\n\nReopen your numbers: ${roi.link}\n\nThis is an estimate for planning. Book a free 15-minute call: ${CONFIG.CALENDLY}\n\nThe Because Marketing team\n${CONFIG.SITE}`,
+  });
+}
+
+/** Same math as src/components/calc/RoiCalc.astro. Returns null unless every slider value is a number. */
+function roi_(data) {
+  const v = {};
+  const keys = Object.keys(ROI_RANGES);
+  for (let i = 0; i < keys.length; i++) {
+    const raw = data['roi_' + keys[i]];
+    const n = Number(raw);
+    if (raw === undefined || raw === '' || !isFinite(n)) return null;
+    v[keys[i]] = Math.min(ROI_RANGES[keys[i]][1], Math.max(ROI_RANGES[keys[i]][0], n));
+  }
+  const margin = v.margin / 100, repeat = v.repeat / 100;
+  const direct = (v.spend / v.cpl) * (v.close / 100);
+  const total = direct / (1 - v.refer / 100);
+  const perCustRev = v.ticket * (1 + repeat * v.times);
+  const rev = total * perCustRev, profit = rev * margin;
+  const roi = (profit - v.spend) / v.spend, ltv = perCustRev * margin, cac = v.spend / total;
+  const money = (n) => '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const n1 = (n) => (n < 10 ? n.toFixed(1).replace(/\.0$/, '') : String(Math.round(n)));
+  return {
+    per: (profit / v.spend).toFixed(2),
+    link: `${CONFIG.SITE}/marketing-roi-calculator?` + keys.map((k) => `${k}=${v[k]}`).join('&'),
+    rows: [
+      ['Marketing ROI', `${roi >= 0 ? '+' : ''}${Math.round(roi * 100)}%`],
+      ['Monthly spend', money(v.spend)],
+      ['Average sale', `${money(v.ticket)} at a ${v.margin}% margin`],
+      ['Leads', `${money(v.cpl)} each, ${v.close}% become customers`],
+      ['Repeat & referrals', `${v.repeat}% buy again (${v.times} more times), ${v.refer}% refer`],
+      ['New customers a month', `${n1(direct)}, plus ${n1(total - direct)} referred`],
+      ['Lifetime revenue', money(rev)],
+      ['ROAS', `${(rev / v.spend).toFixed(1)}x`],
+      ['Customer lifetime value', `${money(ltv)} profit`],
+      ['Cost per customer', money(cac)],
+      ['Break-even', `${n1(v.spend / ltv)} customers a month`],
+    ],
+  };
 }
 
 /** Shared dark, fire-accented layout. Table-based with inline styles so Gmail, Outlook and Apple Mail agree. */
@@ -240,6 +316,7 @@ function log_(formName, data, source) {
     const sh = ss.getSheets()[0];
     const header = ['Received', 'Form', 'Page'].concat(FIELDS.map((f) => f[1]));
     if (sh.getLastRow() === 0) { sh.appendRow(header); sh.setFrozenRows(1); }
+    else if (sh.getLastColumn() < header.length) sh.getRange(1, 1, 1, header.length).setValues([header]); // new fields go on the end
     sh.appendRow([new Date(), FORMS[formName].label, source].concat(FIELDS.map((f) => data[f[0]] || '')));
   } catch (err) {
     console.error('Sheet log failed', err); // never block the emails on the backup log

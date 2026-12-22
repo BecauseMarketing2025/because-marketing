@@ -28,5 +28,5 @@ const id = (h: string) => h.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
   .sec__body :global(th), .sec__body :global(td) { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
   .sec__body :global(th) { color: var(--ink); font-weight: 700; background: rgba(255,255,255,.03); }
   .sec__body :global(.callout) { margin: 1.4em 0; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,106,19,.35); background: rgba(255,106,19,.07); color: var(--ink); }
-  @media (max-width: 860px) { .sec { grid-template-columns: 1fr; } .sec__h { position: static; } }
+  @media (max-width: 860px) { .sec { grid-template-columns: minmax(0, 1fr); } .sec__h { position: static; } .sec__body :global(table) { display: block; overflow-x: auto; } }
 </style>

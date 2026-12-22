@@ -6,6 +6,7 @@ import PostCard from '../../components/PostCard.astro';
 import CTA from '../../components/CTA.astro';
 import { CATEGORIES, TOOLS } from '../../data/blog';
 import IdeaPicker from '../../components/tools/IdeaPicker.astro';
+import RedesignChecklist from '../../components/tools/RedesignChecklist.astro';
 import { SITE } from '../../data/site';
 import { u, canonical, wixImg } from '../../data/url';
 
@@ -35,6 +36,7 @@ const html = (p.body ?? '').replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_m, d: strin
 // FAQ from front matter: rendered after the post and published as FAQPage data.
 const faq = p.data.faq;
 if (p.data.widget === 'ideas') headings.push({ depth: 2, slug: 'idea-finder', text: 'Find ideas that fit your business' });
+if (p.data.widget === 'redesign-checklist') headings.push({ depth: 2, slug: 'checklist', text: 'Your redesign SEO checklist' });
 if (faq.length) headings.push({ depth: 2, slug: 'faq', text: 'Frequently asked questions' });
 const path = `/post/${p.id}`;
 const url = canonical(path);
@@ -113,6 +115,7 @@ const ld = [{
         <div class="prose" data-prose>
           <Fragment set:html={html} />
           {p.data.widget === 'ideas' && <IdeaPicker />}
+          {p.data.widget === 'redesign-checklist' && <RedesignChecklist />}
           {faq.length > 0 && <h2 id="faq">Frequently asked questions</h2>}
           {faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}
         </div>

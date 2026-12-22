@@ -50,4 +50,4 @@ faq:
 <h2>Local or remote?</h2>
 <p>For local SEO and community marketing, an agency that knows your area is a real advantage. For everything else, communication and fit matter more than distance. More on this in <a href="/post/do-you-need-a-local-marketing-agency">do you need a local marketing agency?</a> If you're in the Houston area, see our <a href="/katy-marketing-agency">Katy marketing agency</a> page.</p>
 <h2>What a good first 90 days looks like</h2>
-<p>An audit and plan in the first few weeks, tracking set up before money is spent, quick fixes to your website and Google presence, then one or two growth channels launched and measured. By day 90 you should know your cost per lead and what to do next.</p>
+<p>An audit and plan in the first few weeks, tracking set up before money is spent, quick fixes to your website and Google presence, then one or two growth channels launched and measured. By day 90 you should know your cost per lead, your <a href="/marketing-roi-calculator">marketing ROI</a> and what to do next.</p>

@@ -1,10 +1,13 @@
 ---
 import CalcPage from '../components/CalcPage.astro';
 import RoiCalc from '../components/calc/RoiCalc.astro';
+import EmailResults from '../components/calc/EmailResults.astro';
 const faqs = [
   { q: 'How do you calculate marketing ROI?', a: 'Marketing ROI = (gross profit from marketing − marketing cost) ÷ marketing cost. Gross profit counts the first sale, repeat purchases and the customers your new customers refer, multiplied by your gross margin.' },
   { q: 'Why include repeat customers and referrals?', a: 'Because that’s where most of the profit hides. A campaign that only breaks even on the first sale can be hugely profitable once repeat purchases and referrals are counted. Judging marketing on the first sale alone undervalues it.' },
   { q: 'What is a good LTV to CAC ratio?', a: 'Lifetime value (in gross profit) divided by the cost to acquire a customer. 3:1 or better is healthy. Under 1:1 means each customer costs more than they’re worth.' },
+  { q: 'What is a good marketing ROI?', a: 'Anything above 0% means marketing returned more gross profit than it cost. The right target depends on your margin, cash flow and growth goals. A new-customer campaign can be worth running near break-even if those customers buy again.' },
+  { q: 'What is the difference between ROI and ROAS?', a: 'ROAS is revenue divided by ad spend. ROI uses profit and counts every marketing cost. At a 40% margin, a campaign needs a ROAS of 2.5 just to break even.' },
   { q: 'What’s a good cost per lead?', a: 'It varies widely by industry. Local services often see $20–$150 per lead, while B2B and high-ticket services can run several hundred dollars. What matters is cost per customer compared to what a customer is worth.' },
 ];
 const answer = {
@@ -22,6 +25,14 @@ const sections = [
 <tr><td>CAC</td><td>Cost to win one customer</td><td>Marketing cost ÷ new customers</td></tr>
 <tr><td>LTV</td><td>Gross profit from a customer over time</td><td>Profit per sale × purchases + referral value</td></tr>
 </tbody></table>` },
+  { h: 'Marketing ROI examples by channel', html: `<p>Four made-up months, all at a 45% gross margin and counting the first sale only. Swap in your own numbers above.</p>
+<table><thead><tr><th>Channel</th><th>Cost</th><th>Leads × close rate = customers</th><th>Average sale</th><th>Gross profit</th><th>ROI</th></tr></thead><tbody>
+<tr><td>Google Ads</td><td>$2,000</td><td>25 × 20% = 5</td><td>$1,200</td><td>$2,700</td><td><strong>35%</strong></td></tr>
+<tr><td>SEO</td><td>$1,500</td><td>20 × 25% = 5</td><td>$1,200</td><td>$2,700</td><td><strong>80%</strong></td></tr>
+<tr><td>Email to past customers</td><td>$300</td><td>20 × 50% = 10</td><td>$250</td><td>$1,125</td><td><strong>275%</strong></td></tr>
+<tr><td>Direct mail</td><td>$2,500</td><td>12 × 25% = 3</td><td>$2,400</td><td>$3,240</td><td><strong>30%</strong></td></tr>
+</tbody></table>
+<p>These are examples to show the math, not benchmarks. Notice that email looks best because it sells to people you already paid to win, while ads and SEO bring in new customers who can buy again. Judge each channel on cost per customer and lifetime value, not on ROI alone.</p>` },
   { h: 'How to use this calculator', html: `<ol>
 <li>Enter what you spend on marketing in a month, including management and tools, not just ads.</li>
 <li>Add your leads, close rate and average sale.</li>
@@ -33,4 +44,5 @@ const sections = [
 ---
 <CalcPage answer={answer} sections={sections} title="What’s your marketing <em>really</em> worth?" seoTitle="Marketing ROI Calculator" path="/marketing-roi-calculator" kicker="ROI calculator" lead="Most people judge marketing on the first sale. Add margin, repeat customers and referrals, and the real return comes into view." description="Free marketing ROI calculator: see true return on marketing spend using margin, average ticket, repeat customer rate and referrals. Get break-even, ROAS, customer lifetime value and LTV:CAC." faqs={faqs}>
   <RoiCalc />
+  <EmailResults />
 </CalcPage>

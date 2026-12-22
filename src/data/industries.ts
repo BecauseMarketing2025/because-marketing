@@ -19,6 +19,10 @@ export type Industry = {
   playbook: { name: string; text: string }[];
   work: string[];
   services: string[]; // hrefs
+  /** Second hero button. Defaults to the budget calculator. */
+  tool?: { href: string; label: string };
+  /** Long-form sections under the playbook. */
+  sections?: { h: string; html: string }[];
   posts: string[];
   faqs: { q: string; a: string }[];
 };
@@ -59,11 +63,85 @@ export const INDUSTRIES: Industry[] = [
     ],
     work: ['truly-guided-plumbing'],
     services: ['/services/lead-generation', '/services/paid-advertising', '/websites'],
+    sections: [
+      { h: 'Run a plumbing company?', html: `<p>Plumbing has its own searches, its own urgency and its own best channels. We put the details on one page: <a href="/industries/plumbers">SEO and marketing for plumbers</a>.</p>` },
+    ],
     posts: ['local-seo-for-plumbers-and-home-service-businesses', 'speed-to-lead-lead-response-time', 'google-business-profile-checklist'],
     faqs: [
       { q: 'Are Local Services Ads worth it for plumbers and HVAC companies?', a: 'Often, yes. You pay per lead rather than per click, and the Google Guaranteed or Google Screened badge builds trust. Results depend on your reviews, response time and budget, so we test them alongside regular Google Ads.' },
       { q: 'How do I get more Google reviews for my service business?', a: 'Ask every customer, right after the job, with a direct link to your review form. An automated text or email makes it consistent. Never buy reviews or offer rewards for them, which breaks Google’s rules.' },
       { q: 'Do I need a separate page for every city I serve?', a: 'If you want to rank in each city, yes. A page per service and area, with real local details and photos, helps Google match you to searches such as “plumber in Fulshear.”' },
+    ],
+  },
+  {
+    slug: 'plumbers',
+    name: 'Plumbing',
+    icon: 'pin',
+    img: 'truly-guided-plumbing-home.jpg',
+    title: 'SEO for Plumbers | Plumber Marketing Agency in Houston',
+    description: 'SEO and marketing for plumbers: Google Maps, service and city pages, Local Services Ads, reviews and a website that turns emergencies into calls. Houston-based, serving the US.',
+    headline: 'More calls. <em>Better jobs.</em>',
+    intro: 'We help plumbing companies show up when a homeowner searches, look like the safe choice and get the call. SEO, Google Maps, ads and websites, from a Houston agency that serves businesses across the US.',
+    answer: {
+      q: 'What is SEO for plumbers?',
+      a: 'SEO for plumbers is the work that gets a plumbing company found on Google when someone nearby needs a plumber. It covers the Google Business Profile that appears on the map, a website page for each service and main service area, steady customer reviews, consistent listings and a fast mobile site with tap-to-call. The goal is booked jobs, not just traffic.',
+      points: ['Show up on Google Maps', 'One page per service', 'Reviews after every job', 'Every call tracked to its source'],
+    },
+    challenges: [
+      { name: 'The call goes to the first good answer', text: 'With water on the floor, people call a plumber they can see, trust and reach. If the phone rings out, they call the next one.' },
+      { name: 'Expensive clicks', text: 'Plumbing ads are competitive. Sending paid clicks to a slow or vague page burns money fast.' },
+      { name: 'The wrong jobs', text: 'A full calendar of small drain calls isn’t the goal. Your marketing should pull in the work you want more of.' },
+    ],
+    channels: [
+      { name: 'Google Business Profile & reviews', weight: 95, why: 'The map is where most urgent local searches start. A complete profile and recent reviews earn the call.' },
+      { name: 'SEO & service pages', weight: 85, why: 'Separate pages for water heaters, drains, leaks and repiping let you show up for each one, without paying per click.' },
+      { name: 'Local Services & Google Ads', weight: 80, why: 'Calls while SEO builds. Local Services Ads charge per lead, and search ads can focus on your best jobs.' },
+      { name: 'Website & click-to-call', weight: 75, why: 'Every other channel sends people here. It has to load fast and make calling easy.' },
+      { name: 'Follow-up & past customers', weight: 55, why: 'Missed-call text-back, estimate follow-up and reminders bring in jobs you already paid to find.' },
+    ],
+    playbook: [
+      { name: 'Fix the foundation', text: 'Google Business Profile, listings, tap-to-call and call tracking, so nothing leaks.' },
+      { name: 'Pick the jobs you want', text: 'Rank your services by profit and demand, then build pages and ads around the top ones.' },
+      { name: 'Build service and area pages', text: 'Real problems, real photos, what affects the price and how to book.' },
+      { name: 'Make reviews automatic', text: 'A text with your review link before the truck leaves the driveway.' },
+      { name: 'Measure booked jobs', text: 'See which searches and ads turn into work, then put more behind them.' },
+    ],
+    sections: [
+      { h: 'What’s included in our plumber SEO', html: `<ul>
+<li><strong>Google Business Profile:</strong> the right categories, every service, service areas, photos and regular posts.</li>
+<li><strong>Service pages:</strong> water heaters, drain cleaning, leak detection, repiping, sewer lines and whatever else you want more of.</li>
+<li><strong>Service-area pages:</strong> only for places you really work, with local detail on each one.</li>
+<li><strong>Technical SEO:</strong> speed, mobile layout, site structure and schema markup, so Google understands what you do and where.</li>
+<li><strong>Reviews and listings:</strong> a simple way to ask every customer, and matching details everywhere you’re listed.</li>
+<li><strong>Tracking:</strong> calls and forms tied back to the page, search or ad that produced them.</li>
+</ul>
+<p>Want to see the steps in detail? Read our <a href="/post/local-seo-for-plumbers-and-home-service-businesses">local SEO playbook for plumbers</a>.</p>` },
+      { h: 'SEO or ads: where should a plumber start?', html: `<table><thead><tr><th>Channel</th><th>Best for</th><th>Speed</th><th>What you pay for</th></tr></thead><tbody>
+<tr><td>Google Maps &amp; reviews</td><td>Urgent, nearby jobs</td><td>Weeks to months</td><td>Time and upkeep</td></tr>
+<tr><td>SEO &amp; service pages</td><td>Steady calls for specific services</td><td>Months, and it builds</td><td>Pages and ongoing work</td></tr>
+<tr><td>Local Services Ads</td><td>Calls now</td><td>Fast once approved</td><td>Each lead</td></tr>
+<tr><td>Google Search Ads</td><td>Higher-value jobs such as repipes</td><td>Fast</td><td>Each click</td></tr>
+</tbody></table>
+<p>Most plumbers do best with ads for calls now and SEO for calls later. See what a map spot could be worth with the <a href="/local-map-pack-calculator">map pack calculator</a>, or check whether your ads pay off with the <a href="/marketing-roi-calculator">marketing ROI calculator</a>.</p>` },
+      { h: 'A plumbing website we built', html: `<p><a href="/portfolio/truly-guided-plumbing">Truly Guided Plumbing</a> is a family-owned plumber serving Greater Houston. We designed and built their site around how people look for a plumber:</p>
+<ul>
+<li>An emergency phone number and license in a bar on every page.</li>
+<li>Call Now and Book Online always in reach.</li>
+<li>A room-by-room explorer, so homeowners find their exact problem.</li>
+<li>Separate paths for homeowners and commercial customers.</li>
+<li>An interactive service-area map and city list built for local search.</li>
+</ul>` },
+    ],
+    work: ['truly-guided-plumbing'],
+    services: ['/services/seo', '/services/paid-advertising', '/websites'],
+    tool: { href: '/local-map-pack-calculator', label: 'What’s a map spot worth?' },
+    posts: ['local-seo-for-plumbers-and-home-service-businesses', 'google-business-profile-checklist', 'speed-to-lead-lead-response-time'],
+    faqs: [
+      { q: 'How much does SEO for plumbers cost?', a: 'It depends on your market, how many services and areas you want to rank for and the shape your website is in today. We quote after a free 15-minute call, so you pay for the work you need. As a check, compare the monthly cost to the profit on the extra jobs you’d need to cover it.' },
+      { q: 'How long does SEO take for a plumbing company?', a: 'Profile and website fixes can show movement within weeks. Steady rankings usually build over several months of pages, reviews and consistent listings. Ads can bring in calls while that happens.' },
+      { q: 'Is SEO or Google Ads better for plumbers?', a: 'They do different jobs. Ads bring calls quickly but stop when you stop paying. SEO takes longer and keeps working. Many plumbers start with both, then shift budget as organic calls grow.' },
+      { q: 'Do you only work with plumbers in Houston?', a: 'No. We’re based in Houston, TX, and work with businesses across the United States remotely.' },
+      { q: 'Can you guarantee the top spot on Google?', a: 'No, and be careful with anyone who does. Nobody controls Google’s results. We can control the quality of your profile, pages, reviews and tracking, and show you what changed each month.' },
     ],
   },
   {
