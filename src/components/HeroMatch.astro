@@ -66,16 +66,20 @@ const PHOENIX_VIDEO = true;
 
   /* Darkness: a huge vignette centred on the flame. Only transform and opacity change, so the
      flicker stays on the compositor. --k (0 to 1) is the flame's brightness right now. */
-  .match-dark, .match-warm { position: absolute; left: calc(var(--fx) + var(--lx, 0px)); top: calc(var(--fy) + var(--ly, 0px)); pointer-events: none; will-change: transform, opacity; }
+  /* The outer box is the size of the hero and is moved with translate (its % then match the hero's, and Google's
+     layout shift score ignores transforms, unlike left/top). The gradient itself is the ::before, centred on that point. */
+  .match-dark, .match-warm { position: absolute; inset: 0; z-index: 3; translate: calc(var(--fx) + var(--lx, 0px)) calc(var(--fy) + var(--ly, 0px)); pointer-events: none; will-change: translate, opacity; }
+  .match-dark::before, .match-warm::before { content: ''; position: absolute; left: 0; top: 0; will-change: transform; }
   /* Boxes are sized so their scale stays near 1: a much bigger box shrunk down made the browser draw only part
      of it for a moment after the intro, which showed as a hard line through the glow above the flame. */
-  .match-dark { z-index: 3; width: 170vmax; height: 170vmax; margin: -85vmax 0 0 -85vmax;
+  .match-dark { opacity: calc(1 - var(--sy, 0) * 1.4); }
+  .match-dark::before { width: 170vmax; height: 170vmax; margin: -85vmax 0 0 -85vmax;
     background: radial-gradient(circle, rgba(5, 4, 5, 0) 0, rgba(5, 4, 5, .06) 8%, rgba(5, 4, 5, .3) 18%, rgba(5, 4, 5, .45) 30%, rgba(5, 4, 5, .62) 45%, rgba(5, 4, 5, .8) 62%);
-    transform: scale(calc(.9487 + var(--k) * .1828));
-    opacity: calc(1 - var(--sy, 0) * 1.4); }
-  .match-warm { z-index: 3; width: 140vmax; height: 140vmax; margin: -70vmax 0 0 -70vmax; mix-blend-mode: soft-light;
+    transform: scale(calc(.9487 + var(--k) * .1828)); }
+  .match-warm { mix-blend-mode: soft-light; opacity: calc((.5 + var(--k) * .5) * var(--lit, var(--ign)) * (1 - var(--sy, 0) * 1.4)); }
+  .match-warm::before { width: 140vmax; height: 140vmax; margin: -70vmax 0 0 -70vmax;
     background: radial-gradient(circle, rgba(255, 174, 43, .9) 0, rgba(255, 106, 19, .55) 6%, rgba(255, 59, 31, .18) 16%, transparent 30%);
-    transform: scale(calc(.93 + var(--k) * .186)); opacity: calc((.5 + var(--k) * .5) * var(--lit, var(--ign)) * (1 - var(--sy, 0) * 1.4)); }
+    transform: scale(calc(.93 + var(--k) * .186)); }
 
   /* Before the match catches, all but the flame is black; this veil fades as it does (opacity only). */
   .match-veil { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(circle at var(--fx) var(--fy), rgba(5, 4, 5, .15) 0, #050405 16vmax); opacity: calc(1 - var(--ign)); will-change: opacity; }
