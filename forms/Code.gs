@@ -58,7 +58,8 @@ function doPost(e) {
   try {
     const p = (e && e.parameters) || {};
     const one = (k) => String((p[k] && p[k][0]) || '').trim();
-    if (one('action') === 'chat') return chat_(p); // AI chat assistant, see Chat.gs
+    // AI chat assistant, see Chat.gs. Until that file is added to the live project, the chat keeps its built-in answers.
+    if (one('action') === 'chat') return typeof chat_ === 'function' ? chat_(p) : json_({ ok: false, fallback: true });
     if (one('company_url')) return json_({ ok: true }); // honeypot: bots fill it, people never see it
     // Human check: the form asks visitors to finish "Your Brand On ____" (fire) and stamps how long the page was open.
     // Bots that post straight here, or fill the form in under 3 seconds, are dropped quietly.
