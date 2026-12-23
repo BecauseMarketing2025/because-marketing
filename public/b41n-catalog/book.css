@@ -139,12 +139,12 @@ background:linear-gradient(105deg,#ffb23e 0,#ffe9b0 18%,#ff9a2a 34%,#ffd98a 48%,
 /* copyfitting steps, added by render() */
 #gauge{position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;visibility:hidden}
 .fit1 .story{font-size:14.5px}.fit1 .style{font-size:13px;margin-top:5px}.fit1 .song blockquote{font-size:20px;padding-top:8px}.fit2.songs{gap:14px;padding-top:40px}.fit2 .song+.song{padding-top:14px}.fit2 .art{width:150px;height:150px}.fit2 .song{grid-template-columns:150px 1fr}.fit2 .song h3{font-size:25px}.fit3 .song blockquote{font-size:18px}
-.single .fit1 .art{aspect-ratio:2;margin-bottom:14px}.single .fit1 .story{font-size:14.5px}.single .fit1 .song blockquote{font-size:19px;padding:10px 0}.single .fit2 .art{width:auto;height:auto;aspect-ratio:2.9;min-height:0}.single .fit2.songs{padding-top:22px}.single .fit3 .story{font-size:14px}.single .fit3 .song h3{font-size:24px}.single .fit3 .song blockquote{font-size:17px;padding:7px 0}.single .fit3 .art{aspect-ratio:3.8}.single .fit4 .style{display:none}
-.single .fit1 .banner{height:120px}.single .fit1.about .lead{font-size:17px}.single .fit2.about p{font-size:13.5px;margin-bottom:8px}.single .fit3 .banner{height:70px}.single .fit4.about .sign{display:none}
+.single .fit1 .art{aspect-ratio:2;margin-bottom:14px}.single .fit1 .story{font-size:14.5px}.single .fit1 .song blockquote{font-size:19px;padding:10px 0}.single .fit2 .art{width:auto;height:auto;aspect-ratio:2.9;min-height:0}.single .fit2.songs{padding-top:22px}.single .fit3 .story{font-size:14px}.single .fit3 .song h3{font-size:24px}.single .fit3 .song blockquote{font-size:17px;padding:7px 0}.single .fit3 .art{aspect-ratio:3.8}
+.single .fit1 .banner{height:120px}.single .fit1.about .lead{font-size:17px}.single .fit2.about p{font-size:13.5px;margin-bottom:8px}.single .fit3 .banner{height:70px}
 .single .fit1 .how{font-size:13px;gap:4px}.single .fit1.title h1{font-size:38px}.single .fit2.title .logo{width:130px}
 .single .fit1.contents{padding-top:18px}.single .fit1 .thumb{width:38px!important;height:38px!important}
 .single .fit1.brief li button{min-height:44px;font-size:16.5px}.single .fit1.brief h2{margin-top:0;font-size:34px}.single .fit1.brief ul{margin:14px 0 10px}
-.single .fit1.opener.list .tracks.tight li{min-height:33px}.single .fit2.opener.list .tracks.tight li{min-height:29px}.single .fit2 .tracks .name{padding:1px 0;font-size:14px;line-height:1.25}.single .fit3.list .tracks{margin-top:8px}.single .fit3.opener.list .tracks.tight li{min-height:27px}.single .fit2 .tracks .play{height:28px}.single .fit1.legal p{font-size:13.5px}.single .fit1.legal h3{margin-top:9px}.single .fit2.legal p{font-size:12.5px}
+.single .fit1.opener.list .tracks.tight li{min-height:33px}.single .fit2.opener.list .tracks.tight li{min-height:29px}.single .fit2 .tracks .name{padding:1px 0;font-size:14px;line-height:1.25}.single .fit3.list .tracks{margin-top:8px}.single .fit3.opener.list .tracks.tight li{min-height:27px}.single .fit2 .tracks .play{height:28px}.single .fit1.legal p{font-size:13.5px}.single .fit1.legal h3{margin-top:9px}
 .single .fit1 .record{width:180px;height:180px;margin-bottom:16px}.single .fit1 .disc{width:166px;height:166px}
 
 /* quote pages, back matter */
@@ -184,3 +184,12 @@ dialog{inset:auto 0 0 0;width:100%;height:calc(100dvh - 60px);border-radius:20px
 .glow:before,.gloom:before{content:"";position:absolute;top:0;bottom:0;right:0;width:calc(var(--W)*.42)}
 .glow:before{background:linear-gradient(90deg,#1a0a0000,#1a0a021f 45%,#1a0a0208 72%,#fff6 84%,#1a0a0247)}
 .gloom:before{background:linear-gradient(90deg,#1a0a0000,#1a0a0259)}
+/* A page with more on it than fits scrolls inside its own edges. */
+#probe{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;white-space:nowrap;font:40px/1 var(--body)}#probe b{font-family:var(--display)}
+.page.long{padding:0}.page .scroll{position:absolute!important;inset:0 0 46px;z-index:2!important;display:flex;flex-direction:column;align-items:inherit;gap:inherit;padding:50px 52px 24px;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;outline-offset:-4px}
+.scroll::-webkit-scrollbar{display:none}.scroll>*{flex-shrink:0!important;position:relative}.single .scroll{padding:28px 26px 30px}.fit1.contents .scroll,.fit2.songs .scroll{padding-top:20px}
+.rest .scroll{-webkit-mask:linear-gradient(#000 calc(100% - 54px),#0000);mask:linear-gradient(#000 calc(100% - 54px),#0000)}
+.page .more{position:absolute!important;z-index:9!important;left:50%;bottom:6px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;height:38px;padding:0 10px 0 16px;border-radius:19px;background:#1d1510;color:#ffe3b0;font-weight:650;font-size:13px;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.dark .more{background:#ffe3b0;color:#1d1510}.rest .more{opacity:1;visibility:visible}.more svg{width:16px;height:16px;stroke-width:2.4}
+.single .record{flex:none}.long .how{margin-top:20px}
+.single .page footer span{transition:opacity .25s}.single .rest footer span{opacity:0}

@@ -159,14 +159,40 @@ function render(p, side) {
   $$('[data-shortlist]', el).forEach(fillShortlist);
   sync(el);
   // Copy varies a lot in length: step the type down until this page fits, and remember the step.
+  // If the smallest comfortable size is still too long, go back up a little and let the page scroll.
+  const steps = single ? 3 : 4, fit = (n) => { for (let i = 1; i <= 4; i++) el.classList.toggle(`fit${i}`, i <= n); };
   if (p.fit === undefined) {
     gauge.replaceChildren(el);
-    for (p.fit = 0; p.fit < 4 && el.scrollHeight - el.clientHeight > 1; p.fit++) el.classList.add(`fit${p.fit + 1}`);
+    for (p.fit = 0; p.fit < steps && spills(el); p.fit++) fit(p.fit + 1);
+    p.long = spills(el); if (p.long && single) p.fit = 1;
     el.remove();
   }
-  for (let i = 1; i <= p.fit; i++) el.classList.add(`fit${i}`);
+  fit(p.fit);
+  if (p.long) scroller(el, p);
   return el;
 }
+/** True when anything on a page runs past its edge, into its footer or, on a song, into its player. */
+function spills(el) {
+  const box = el.getBoundingClientRect(), foot = $(':scope>footer', el), end = foot ? foot.getBoundingClientRect().top : box.bottom - 8;
+  if (el.scrollHeight - el.clientHeight > 1) return true;
+  for (const c of el.children) {
+    if (c === foot || c.matches('.full,.sheen')) continue;
+    for (const x of [c, ...$$('h1,h2,h3,p,li,blockquote,cite,.pill,.deck,.links', c)]) { const b = x.getBoundingClientRect(); if (b.height && (b.bottom > end + 1 || b.top < box.top - 1)) return true; }
+  }
+  return $$('.song', el).some((s) => { const d = $('.deck', s).getBoundingClientRect().top, b = $('blockquote', s) || $('.body', s); return b.getBoundingClientRect().bottom > d + 1; });
+}
+function scroller(el, p) {
+  const box = document.createElement('div'), more = document.createElement('button');
+  box.className = 'scroll'; box.tabIndex = 0; box.setAttribute('role', 'region'); box.setAttribute('aria-label', p.name || 'Page'); box.dataset.i = p.i;
+  box.append(...[...el.children].filter((c) => !c.matches('.full,.sheen,footer')));
+  more.className = 'more'; more.innerHTML = 'Scroll for more<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+  more.onclick = () => box.scrollBy({ top: box.clientHeight * 0.8, behavior: calm.matches ? 'auto' : 'smooth' });
+  const mark = () => el.classList.toggle('rest', box.scrollHeight - box.clientHeight - box.scrollTop > 12);
+  box.addEventListener('scroll', () => { p.top = box.scrollTop; mark(); }, { passive: true });
+  el.classList.add('long', 'rest'); el.append(box, more);
+}
+/** A page keeps its scroll position while it turns. Call once it is in the document. */
+const keepPlace = (root) => $$('.scroll', root).forEach((b) => { b.scrollTop = pages[b.dataset.i].top || 0; b.dispatchEvent(new Event('scroll')); });
 
 /* ---------- BOOK ---------- */
 const stage = $('#stage'), book = $('#book');
@@ -180,7 +206,7 @@ let flat = false;
 function measure() {
   const r = stage.getBoundingClientRect(), was = single;
   single = r.width < 1000 && r.height > r.width * 0.95;
-  if (single) { W = 390; z = (r.width - 20) / W; H = clamp((r.height - 14) / z, 590, 760); z = Math.min(z, (r.height - 14) / H); }
+  if (single) { W = 390; z = (r.width - 20) / W; H = clamp((r.height - 14) / z, r.width > 600 ? 590 : 470, 760); z = Math.min(z, (r.height - 14) / H); }
   else { W = 640; H = 800; z = Math.min((r.width - (r.width > 1000 ? 170 : 24)) / (2 * W), (r.height - 34) / H); }
   flat = single || WEBKIT;
   document.documentElement.classList.toggle('single', single); document.documentElement.classList.toggle('flat', flat);
@@ -199,11 +225,12 @@ function layout(keepKey) {
   $('#rail').max = last;
   $('.ticks').innerHTML = cols.map((c) => `<i style="left:${(spreadOf(at[c.id]) / last) * 100}%"></i>`).join('');
 }
-const put = (slot, p, side) => { slot.replaceChildren(render(p, side)); slot.classList.toggle('empty', !p); };
+const put = (slot, p, side) => { slot.replaceChildren(render(p, side)); keepPlace(slot); slot.classList.toggle('empty', !p); };
 
 /** Everything that follows the current spread: shift, page stack, address, labels, neighbours. */
 function settle() {
-  const f = cur / last;
+  const f = cur / last, open = [leftOf(cur), rightOf(cur)];
+  pages.forEach((p) => { if (!open.includes(p)) p.top = 0; });
   book.classList.toggle('at-front', cur === 0); book.classList.toggle('at-back', cur === last);
   book.style.setProperty('--shift', single ? '0px' : cur === 0 ? `${(-W * z) / 2}px` : cur === last ? `${(W * z) / 2}px` : '0px');
   stackL.style.width = `${cur === 0 ? 0 : 2 + f * 11}px`; stackR.style.width = `${cur === last ? 0 : 2 + (1 - f) * 11}px`;
@@ -238,7 +265,7 @@ function makeLeaf(from, to) {
     host.append(s); host = s; strips.push({ s, a, b });
   }
   const cast = [document.createElement('div'), document.createElement('div')];
-  cast[0].className = 'cast l'; cast[1].className = 'cast r'; if (!Math.min(from, to)) cast[0].hidden = true; if (Math.max(from, to) === last) cast[1].hidden = true; book.append(...cast, el);
+  cast[0].className = 'cast l'; cast[1].className = 'cast r'; if (!Math.min(from, to)) cast[0].hidden = true; if (Math.max(from, to) === last) cast[1].hidden = true; book.append(...cast, el); keepPlace(el);
   return { from, to, fwd, el, cast, strips, hard, t: 0, raf: 0 };
 }
 /** t runs 0 to 1 as the page goes from right to left. The free edge leads, then trails, like paper in the air. */
@@ -267,7 +294,7 @@ function makeFold(from, to, fwd, front, back, hard) {
   const el = div('fold'); el.inert = true; el.setAttribute('aria-hidden', 'true');
   const glow = div('glow'), gloom = div('gloom'), trail = div('trail');
   const F = div('sheet', render(front, 'r'), gloom), B = div('sheet', back ? render(back, 'l') : div('page paper blank l'), glow), under = div('under');
-  el.append(under, F, trail, B); book.append(el);
+  el.append(under, F, trail, B); book.append(el); keepPlace(el);
   return { from, to, fwd, el, cast: [], hard, t: 0, raf: 0, front: F, back: B, under, trail, glow, gloom, lead: 1 };
 }
 function fold(leaf) {
@@ -442,16 +469,18 @@ if ('mediaSession' in navigator) for (const [k, f] of [['nexttrack', () => step(
 const short = new Set(store.get('b41n-shortlist') || []);
 function star(id) {
   if (short.has(id)) short.delete(id); else { short.add(id); toast(`${byId[id].title} is on your shortlist`); }
-  store.set('b41n-shortlist', [...short]); count(); sync(document); $$('[data-shortlist]').forEach(fillShortlist);
+  store.set('b41n-shortlist', [...short]); count(); sync(document);
+  const p = pages[at.shortlist]; delete p.fit; // its length changed, so fit it again
+  if (leftOf(cur) === p) put(L, p, 'l'); else if (rightOf(cur) === p) put(R, p, 'r');
 }
 const count = () => { const c = $('.count'); c.textContent = short.size; c.hidden = !short.size; };
 const picked = () => [...short].map((id) => byId[id]).filter(Boolean);
 const listText = () => picked().map((s, i) => `${i + 1}. ${s.title} (${s.col.name}${s.sec ? `, ${mmss(s.sec)}` : ''})`).join('\n');
 function fillShortlist(el) {
-  const p = picked(), max = single ? 8 : 12;
+  const p = picked();
   if (!p.length) { el.innerHTML = '<p class="lead">Nothing here yet.</p><p>Tap the bookmark on any song and it lands on this page, ready to send. Your list stays on this device.</p><button class="pill" data-go="contents"><span>Browse the collections</span></button>'; return; }
   const body = `Hi Brandon,\n\nI went through the B41N catalog and would like to talk about:\n\n${listText()}\n\n`;
-  el.innerHTML = `<ol class="tracks">${p.slice(0, max).map((s, i) => `<li data-song="${s.id}"><button class="play" data-play="${s.id}" ${s.audio ? '' : 'disabled'} aria-label="Play ${esc(s.title)}"><em>${i + 1}</em>${I.play}</button><button class="name" data-go="${s.id}">${esc(s.title)}<small>${esc(s.col.name)}</small></button><button class="mark on" data-star="${s.id}" aria-label="Remove ${esc(s.title)}">${I.mark}</button></li>`).join('')}</ol>${p.length > max ? `<p>And ${p.length - max} more in your email.</p>` : ''}
+  el.innerHTML = `<ol class="tracks">${p.map((s, i) => `<li data-song="${s.id}"><button class="play" data-play="${s.id}" ${s.audio ? '' : 'disabled'} aria-label="Play ${esc(s.title)}"><em>${i + 1}</em>${I.play}</button><button class="name" data-go="${s.id}">${esc(s.title)}<small>${esc(s.col.name)}</small></button><button class="mark on" data-star="${s.id}" aria-label="Remove ${esc(s.title)}">${I.mark}</button></li>`).join('')}</ol>
     <div class="acts"><a class="pill" href="mailto:${EMAIL}?subject=${encodeURIComponent('B41N shortlist')}&body=${encodeURIComponent(body)}"><span>Email this list</span></a><button class="txt" data-copy>Copy it instead</button></div>`;
   sync(el);
 }
@@ -529,6 +558,10 @@ function refit() {
   pages.forEach((p) => { delete p.fit; }); put(L, leftOf(cur), 'l'); put(R, rightOf(cur), 'r'); settle();
 }
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(refit, 120); });
+/** Phones can enlarge all text after the page has loaded, and web fonts arrive late. Either one means fitting again. */
+const probe = Object.assign(document.createElement('span'), { id: 'probe', inert: true, innerHTML: 'Songs by B41N<br><b>Songs by B41N</b>' }); document.body.append(probe);
+let probed = 0; new ResizeObserver(() => { const w = probe.offsetWidth; if (probed && w !== probed) { clearTimeout(rz); rz = setTimeout(refit, 60); } probed = w; }).observe(probe);
+
 /** On wide screens an open panel sits beside the book instead of on top of it. */
 let beside = false;
 function panel() {
