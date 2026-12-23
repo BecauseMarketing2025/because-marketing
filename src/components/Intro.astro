@@ -6,31 +6,42 @@ import Embers from './Embers.astro';
 // A tiny inline script in <head> adds html.intro before first paint only when it should play
 // (not on clicks between pages, not with reduced motion), so no-JS visitors never see a flash.
 ---
-<div class="intro" data-intro aria-hidden="true" style={`--burn-mask:url(${u('/brand/burn-mask-intro.svg')});--burn-edge:url(${u('/brand/burn-edge.svg')})`}>
-  <div class="intro__glow"></div>
-  <img class="intro__bgbird" src={u('/brand/phoenix-hero.webp')} width="741" height="1100" alt="" />
-  <div class="intro__stage">
-    <img class="intro__bird" src={u('/brand/phoenix-hero.webp')} width="741" height="1100" alt="" />
-    <Tagline class="intro__tg" stacked={false} />
+<div class="intro" data-intro aria-hidden="true" style={`--burn-mask:url(${u('/brand/burn-mask-intro.svg')})`}>
+  <div class="intro__rider">
+    <div class="intro__shade"><i></i></div>
+    <div class="intro__sheet">
+      <div class="intro__hold">
+        <div class="intro__glow"></div>
+        <img class="intro__bgbird" src={u('/brand/phoenix-hero.webp')} width="741" height="1100" alt="" />
+        <div class="intro__stage">
+          <img class="intro__bird" src={u('/brand/phoenix-hero.webp')} width="741" height="1100" alt="" />
+          <Tagline class="intro__tg" stacked={false} />
+        </div>
+        <div class="intro__sparks">{Array.from({ length: 14 }).map((_, i) => <i style={`--i:${i}`}></i>)}</div>
+        <button class="intro__skip" type="button" data-intro-skip tabindex="-1">Skip intro</button>
+      </div>
+    </div>
+    <Embers id="intro-embers" class="intro__embers" />
   </div>
-  <div class="intro__sparks">{Array.from({ length: 14 }).map((_, i) => <i style={`--i:${i}`}></i>)}</div>
-  <button class="intro__skip" type="button" data-intro-skip tabindex="-1">Skip intro</button>
 </div>
-<div class="intro-shade" aria-hidden="true" style={`--burn-mask:url(${u('/brand/burn-mask-intro.svg')})`}><i></i></div>
-<Embers id="intro-embers" class="intro__embers" />
 <style>
   /* When the screen starts burning away, and how long the burn takes. app.ts reads these to time BRANDON and
      the end of the intro. Phones get a shorter intro so the hero (and its fire phoenix) shows sooner. */
   :global(html) { --intro-out: 2.4s; --intro-burn: 2.2s; }
   @media (max-width: 1000px) { :global(html) { --intro-out: 1.9s; --intro-burn: 1.5s; } }
   .intro { display: none; }
-  :global(html.intro) .intro {
-    display: grid; place-items: center; position: fixed; inset: 0; z-index: 1000; background: var(--bg); overflow: hidden;
-    /* Exit: the screen burns away from the bottom up, revealing the site. The mask is a tall image:
-       opaque on top, transparent below, with a ragged (turbulence-displaced) edge between them. */
-    -webkit-mask: var(--burn-mask) 50% 0% / 100% 300% no-repeat; mask: var(--burn-mask) 50% 0% / 100% 300% no-repeat;
-    animation: burnAway var(--intro-burn) var(--intro-out) linear forwards;
-  }
+  :global(html.intro) .intro { display: block; position: fixed; inset: 0; z-index: 1000; overflow: hidden; }
+  /* Exit: the screen burns away from the bottom up, revealing the site. The rider is three screens tall and holds the
+     burn edge halfway down it (so half a screen below the fold at rest). It carries the sheet, the shadow and the ember
+     line up together, while the logo inside it (hold) moves down by the same amount and so stays still.
+     Only transforms animate. Animating mask-position instead redraws the whole screen every frame on the main thread:
+     when the hero woke up at the same moment, the burn froze and first showed well above the bottom of the screen. */
+  .intro__rider { position: absolute; inset: 0 0 auto; height: 300%; will-change: transform; animation: burnUp var(--intro-burn) var(--intro-out) linear forwards; }
+  .intro__hold { position: absolute; inset: 0 0 auto; height: calc(100% / 3); overflow: hidden; display: grid; place-items: center; will-change: transform; animation: holdStill var(--intro-burn) var(--intro-out) linear forwards; }
+  @keyframes burnUp { to { transform: translateY(calc(-200% / 3)); } }
+  @keyframes holdStill { to { transform: translateY(200%); } }
+  /* The mask is a tall image: opaque on top, transparent below, with a ragged (turbulence-displaced) edge between them. */
+  .intro__sheet { position: absolute; inset: 0; background: var(--bg); -webkit-mask: var(--burn-mask) 0 0 / 100% 100% no-repeat; mask: var(--burn-mask) 0 0 / 100% 100% no-repeat; }
   :global(html.intro) body { overflow: hidden; }
   /* The phoenix logo again, big and faint behind everything, dead centre of the screen. */
   .intro__bgbird { position: absolute; top: 50%; left: 50%; height: min(92vh, 128vw); width: auto; max-width: none; transform: translate(-50%, -50%) scale(.92); opacity: 0; pointer-events: none; animation: bgBirdIn 1.6s .2s var(--ease-out) forwards; }
@@ -59,16 +70,11 @@ import Embers from './Embers.astro';
   @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
   @keyframes glowUp { to { opacity: 1; transform: translateY(-10vh); } }
   @keyframes spark { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(calc((var(--i) - 7) * 6px), -70vh) scale(.3); } }
-  /* The smoldering ember line rides the burn edge up the screen (edge 150% -> -50%; line is 75% down a 24vh canvas).
-     Moved with transform, not top: Google counts every frame of a moving top as layout shift. */
-  :global(.intro__embers) { position: fixed !important; z-index: 1001; top: 0; height: 24vh; transform: translateY(132vh); display: none !important; }
-  :global(html.intro .intro__embers) { display: block !important; animation: embersUp var(--intro-burn) var(--intro-out) linear forwards; }
-  @keyframes embersUp { from { transform: translateY(132vh); } to { transform: translateY(-68vh); } }
+  /* The smoldering ember line sits on the burn edge (the line is 75% down its canvas: 44% + .75 * 8% = 50%). */
+  :global(.intro__embers) { top: 44%; height: 8%; }
   /* Soft shadow under the jagged burn edge, so the intro reads as a sheet lying on top of the page.
-     Same mask, nudged down, blurred by the wrapper (a filter on the masked element itself would be clipped). */
-  .intro-shade { display: none; }
-  :global(html.intro) .intro-shade { display: block; position: fixed; inset: 0; z-index: 999; pointer-events: none; filter: blur(16px); opacity: .85; animation: shadeOut var(--intro-burn) var(--intro-out) linear forwards; }
-  .intro-shade i { position: absolute; inset: 0; transform: translateY(22px); background: #000; -webkit-mask: var(--burn-mask) 50% 0% / 100% 300% no-repeat; mask: var(--burn-mask) 50% 0% / 100% 300% no-repeat; animation: burnAway var(--intro-burn) var(--intro-out) linear forwards; }
-  @keyframes shadeOut { to { visibility: hidden; } }
-  @keyframes burnAway { from { -webkit-mask-position: 50% 0%; mask-position: 50% 0%; } to { -webkit-mask-position: 50% 100%; mask-position: 50% 100%; visibility: hidden; } }
+     Same mask (just the band around the edge), nudged down, blurred by the wrapper (a filter on the masked element
+     itself would be clipped). */
+  .intro__shade { position: absolute; inset: 40% 0; filter: blur(16px); opacity: .85; }
+  .intro__shade i { position: absolute; inset: 0; transform: translateY(22px); background: #000; -webkit-mask: var(--burn-mask) 50% 50% / 100% 500% no-repeat; mask: var(--burn-mask) 50% 50% / 100% 500% no-repeat; }
 </style>
