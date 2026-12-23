@@ -136,4 +136,5 @@ export const HERO_IMAGES: Record<string, { img: string; caption?: string }> = {
   'email-marketing': { img: 'email-confirmation.jpg' },
   'marketing-consulting': { img: 'guide-know-buyer.jpg' },
   'small-business-marketing': { img: 'logos-wall.jpg' },
+  'social-media-packages': { img: 'fb-page-imac.jpg' },
 };

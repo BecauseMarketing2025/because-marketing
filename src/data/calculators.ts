@@ -173,3 +173,18 @@ export const AEO_LEVELS = [
   { min: 40, label: 'Mentioned sometimes', note: 'You show up now and then, but competitors with clearer answers and more proof get quoted first.' },
   { min: 0, label: 'Mostly invisible', note: 'AI answers probably skip you today. The good news: the first fixes are the cheapest and fastest.' },
 ];
+
+// ---------- SEO cost ----------
+// Market prices for the calculator in /post/how-much-does-seo-cost. Never Because Marketing's own prices.
+// Base: average local retainer in Ahrefs' poll of 439 SEO providers (ahrefs.com/blog/seo-pricing): freelancers about
+// $1,150, agencies $1,819. `national` is the same poll's worldwide average over its local average ($3,474 / $1,557).
+// Every other multiplier is our own planning assumption, and the calculator says so.
+// forms/Code.gs (seoCost_) repeats this math for the emailed estimate: change both together.
+export const SEO_COST = {
+  who: { freelancer: 1150, agency: 1819 },
+  area: { city: 1, metro: 1.4, national: 2.2 },
+  comp: { low: 0.75, mid: 1, high: 1.4 },
+  content: { none: 0.8, some: 1, lots: 1.35 },
+  site: { good: 1, work: 1.1 },
+  spread: 0.25,
+};

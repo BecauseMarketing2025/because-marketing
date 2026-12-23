@@ -34,7 +34,11 @@ const FORMS = {
   // Strategy guide signups: no "we'll reply" promise, just the guide link.
   'strategy-guide': { label: 'Strategy guide signup', subject: (f) => `Your Because Marketing strategy guide, ${f}`, guide: true },
   // ROI calculator results: the page posts the slider values, roi_() works out the result here.
-  'roi-results': { label: 'ROI calculator results', subject: (f) => `Your marketing ROI results, ${f}`, roi: true },
+  'roi-results': { label: 'ROI calculator results', subject: (f) => `Your marketing ROI results, ${f}`, calc: roi_, field: 'roi_summary', email: confirmRoi_ },
+  // SEO cost calculator: same idea, seoCost_() works out the range here.
+  'seo-estimate': { label: 'SEO cost calculator', subject: (f) => `Your SEO cost estimate, ${f}`, calc: seoCost_, field: 'seo_summary', email: confirmSeo_ },
+  // "Build my package" (social media packages page and the marketing packages post).
+  'package-request': { label: 'Package request', subject: (f) => `We've got your package, ${f}` },
 };
 
 // Field order and labels for the emails and the sheet. Anything else posted is appended after these.
@@ -44,7 +48,7 @@ const FIELDS = [
   ['business', 'Business & ideal customer'], ['primary_action', '#1 visitor action'], ['pages', 'Pages needed'],
   ['inspiration', 'Sites they love'], ['competitors', 'Competitors'], ['assets', 'Already has'],
   ['features', 'Features needed'], ['timing_budget', 'Launch date & budget'], ['chat_history', 'Asked the chat'],
-  ['roi_summary', 'ROI calculator'],
+  ['roi_summary', 'ROI calculator'], ['seo_summary', 'SEO cost calculator'], ['package', 'Package'],
 ];
 // ROI calculator sliders: [min, max], same as src/components/calc/RoiCalc.astro.
 const ROI_RANGES = { spend: [250, 50000], ticket: [25, 50000], margin: [5, 95], cpl: [5, 1000], close: [1, 80], repeat: [0, 90], times: [1, 30], refer: [0, 50] };
@@ -77,19 +81,19 @@ function doPost(e) {
       return json_({ ok: false, error: 'Please add your name and a valid email.' });
     }
     const source = one('page') || CONFIG.SITE;
-    let roi = null;
-    if (FORMS[formName].roi) {
-      roi = roi_(data);
-      if (!roi) return json_({ ok: false, error: 'Please set the calculator above and try again.' });
+    let result = null;
+    if (FORMS[formName].calc) {
+      result = FORMS[formName].calc(data);
+      if (!result) return json_({ ok: false, error: 'Please set the calculator above and try again.' });
       // Keep only what we worked out ourselves; nothing else typed into the request reaches an email.
       Object.keys(data).forEach((k) => { if (k !== 'name' && k !== 'email') delete data[k]; });
       data.name = data.name.slice(0, 60);
-      data.roi_summary = roi.rows.map((r) => `${r[0]}: ${r[1]}`).join('\n');
+      data[FORMS[formName].field] = result.rows.map((r) => `${r[0]}: ${r[1]}`).join('\n');
     }
 
     log_(formName, data, source);
     notify_(formName, data, source);
-    if (allowConfirmation_(email)) confirm_(formName, data, roi);
+    if (allowConfirmation_(email)) confirm_(formName, data, result);
     return json_({ ok: true });
   } catch (err) {
     console.error(err);
@@ -124,12 +128,12 @@ function notify_(formName, data, source) {
   });
 }
 
-function confirm_(formName, data, roi) {
+function confirm_(formName, data, result) {
   const form = FORMS[formName];
   const first = firstName_(data.name);
   if (form.guide) return confirmGuide_(form, data, first);
-  if (form.roi) return confirmRoi_(form, data, first, roi);
-  const recap = orderedRows_(data).filter((r) => ['Help with', 'Budget', 'Timeline', 'About the project', 'Business & ideal customer', 'Pages needed', 'Features needed', 'Launch date & budget'].indexOf(r[0]) > -1);
+  if (form.calc) return form.email(form, data, first, result);
+  const recap = orderedRows_(data).filter((r) => ['Package', 'Help with', 'Budget', 'Timeline', 'About the project', 'Business & ideal customer', 'Pages needed', 'Features needed', 'Launch date & budget'].indexOf(r[0]) > -1);
   const html = shell_({
     preheader: 'Thanks for reaching out. Here is what happens next.',
     kicker: 'Got it',
@@ -203,6 +207,71 @@ function confirmRoi_(form, data, first, roi) {
     htmlBody: html,
     body: `Hi ${first},\n\nHere are your ROI calculator results:\n\n${data.roi_summary}\n\nReopen your numbers: ${roi.link}\n\nThis is an estimate for planning. Book a free 15-minute call: ${CONFIG.CALENDLY}\n\nThe Because Marketing team\n${CONFIG.SITE}`,
   });
+}
+
+function confirmSeo_(form, data, first, est) {
+  const html = shell_({
+    preheader: `SEO like this typically costs ${est.range} a month.`,
+    kicker: 'Your SEO cost estimate',
+    title: `${est.range}<br><span style="color:#FF6A13">a month.</span>`,
+    body:
+      `<p style="margin:0 0 16px">Hi ${esc_(first)},</p>` +
+      `<p style="margin:0 0 18px">Here’s what SEO typically costs for a business like the one you described.</p>` + table_(est.rows),
+    cta: { href: CONFIG.CALENDLY, label: 'Get a real quote' },
+    after:
+      `<p style="margin:26px 0 0">This is a planning range based on average market prices, not a quote from us. Read <a href="${est.link}" style="color:#FFAE2B">how SEO is priced</a>.</p>` +
+      `<p style="margin:18px 0 0">Talk soon,<br><strong style="color:#F6F2EC">The Because Marketing team</strong></p>`,
+    footer: true,
+  });
+  MailApp.sendEmail({
+    to: data.email,
+    replyTo: CONFIG.NOTIFY_TO,
+    name: CONFIG.FROM_NAME,
+    subject: form.subject(first),
+    htmlBody: html,
+    body: `Hi ${first},\n\nHere's your SEO cost estimate:\n\n${data.seo_summary}\n\nThis is a planning range based on average market prices, not a quote from us. How SEO is priced: ${est.link}\n\nWant a real quote? Book a free 15-minute call: ${CONFIG.CALENDLY}\n\nThe Because Marketing team\n${CONFIG.SITE}`,
+  });
+}
+
+/** Same math as SEO_COST in src/data/calculators.ts. Each choice is [multiplier, label]; returns null for anything else. */
+function seoCost_(data) {
+  const M = {
+    who: { freelancer: [1150, 'A freelancer'], agency: [1819, 'An agency'] },
+    area: { city: [1, 'One city or town'], metro: [1.4, 'A big metro or state'], national: [2.2, 'Nationwide'] },
+    comp: { low: [0.75, 'Few rivals'], mid: [1, 'Average'], high: [1.4, 'Very crowded'] },
+    content: { none: [0.8, 'None'], some: [1, '1 to 3 a month'], lots: [1.35, '4 or more a month'] },
+    site: { good: [1, 'Good'], work: [1.1, 'Needs work'] },
+  };
+  const pick = {};
+  const keys = Object.keys(M);
+  let mid = 1;
+  for (let i = 0; i < keys.length; i++) {
+    const v = String(data['seo_' + keys[i]] || '');
+    if (!Object.prototype.hasOwnProperty.call(M[keys[i]], v)) return null;
+    pick[keys[i]] = M[keys[i]][v][1];
+    mid *= M[keys[i]][v][0];
+  }
+  const raw = Number(data.seo_value);
+  if (!raw || !isFinite(raw)) return null;
+  const value = Math.min(10000, Math.max(50, raw));
+  const money = (n) => '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const lo = Math.round(mid * 0.75 / 50) * 50, hi = Math.round(mid * 1.25 / 50) * 50;
+  const a = Math.ceil(lo / value), b = Math.ceil(hi / value);
+  const range = `${money(lo)}–${money(hi)}`;
+  return {
+    range,
+    link: `${CONFIG.SITE}/post/how-much-does-seo-cost`,
+    rows: [
+      ['Typical monthly cost', range],
+      ['First year', `${money(lo * 12)}–${money(hi * 12)}`],
+      ['Customers a month to cover it', `${a === b ? a : `${a} to ${b}`} at ${money(value)} profit each`],
+      ['Who does the work', pick.who],
+      ['Customers are in', pick.area],
+      ['Market', pick.comp],
+      ['New pages or articles', pick.content],
+      ['Website', pick.site],
+    ],
+  };
 }
 
 /** Same math as src/components/calc/RoiCalc.astro. Returns null unless every slider value is a number. */

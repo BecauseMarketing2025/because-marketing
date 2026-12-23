@@ -20,8 +20,8 @@ const blog = defineCollection({
     tool: z.string().optional(),
     // Questions answered at the end of the post, also published as FAQPage structured data.
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
-    // Interactive block rendered after the article body (see src/components/tools).
-    widget: z.enum(['ideas', 'redesign-checklist']).optional(),
+    // Interactive block (see src/components/tools). Shown where the post has <!--widget-->, otherwise after the body.
+    widget: z.enum(['ideas', 'redesign-checklist', 'seo-cost', 'package-builder']).optional(),
   }),
 });
 

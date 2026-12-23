@@ -59,4 +59,4 @@ faq:
 <li>You want to add paid social and need someone who knows the ad tools.</li>
 <li>Comments and messages are going unanswered.</li>
 </ul>
-<p>Our <a href="/services/social-media-marketing">social media marketing service</a> covers the calendar, graphics, reels, community management, paid social and reporting. Before you decide, see where social ranks among your options with the <a href="/marketing-channel-finder">Marketing Channel Finder</a>, and how it fits your budget with the <a href="/spend-calculator">Marketing Spend Calculator</a>.</p>
+<p>Our <a href="/services/social-media-marketing">social media marketing service</a> covers the calendar, graphics, reels, community management, paid social and reporting. Know what you need already? <a href="/services/social-media-packages">Build your social media package</a>. Before you decide, see where social ranks among your options with the <a href="/marketing-channel-finder">Marketing Channel Finder</a>, and how it fits your budget with the <a href="/spend-calculator">Marketing Spend Calculator</a>.</p>

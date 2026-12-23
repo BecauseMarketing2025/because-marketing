@@ -24,6 +24,7 @@ import AdsBudget from '../../components/tools/AdsBudget.astro';
 import EmailRevenue from '../../components/tools/EmailRevenue.astro';
 import HelpPicker from '../../components/tools/HelpPicker.astro';
 import PlanBuilder from '../../components/tools/PlanBuilder.astro';
+import PackageBuilder from '../../components/tools/PackageBuilder.astro';
 
 export function getStaticPaths() {
   return SERVICE_PAGES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -72,6 +73,7 @@ const ld = [
   {s.widget === 'email' && <EmailRevenue />}
   {s.widget === 'consult' && <HelpPicker />}
   {s.widget === 'plan' && <PlanBuilder />}
+  {s.widget === 'social-packages' && <PackageBuilder mode="social" />}
 
   {s.showcase && showcase.length > 0 && (
     <section class="section--tight apps" aria-labelledby="apps-title">

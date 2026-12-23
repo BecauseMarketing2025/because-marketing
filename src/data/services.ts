@@ -17,7 +17,7 @@ export type ServicePage = {
   /** Answer-first summary under the hero, written to be quoted by Google AI Overviews and AI assistants. */
   answer?: { q: string; a: string; points?: string[] };
   /** Interactive tool shown under the short answer. */
-  widget?: 'content' | 'ads' | 'email' | 'consult' | 'plan';
+  widget?: 'content' | 'ads' | 'email' | 'consult' | 'plan' | 'social-packages';
   /** Long-form, answer-first sections (HTML). */
   sections?: { h: string; html: string }[];
   process?: { title?: string; lead?: string; steps: { name: string; text: string }[] };
@@ -137,8 +137,15 @@ export const SERVICE_PAGES: ServicePage[] = [
     faqs: [
       { q: 'Which platforms should my business be on?', a: 'Wherever your buyers already spend time. Most local service businesses win on Facebook, Instagram and Google Business; B2B usually belongs on LinkedIn and YouTube.' },
       { q: 'How much does social media management cost?', a: 'It depends on platforms, posting frequency and whether video and ads are included. Use our social media calculator to see what doing it yourself costs, then compare.' },
+      { q: 'Do you offer social media packages for small businesses?', a: 'Yes. Pick your platforms, posting pace and extras on our social media packages page and we’ll send a price built around your choices.' },
     ],
-    tool: { href: '/social-media-management-estimator', label: 'What DIY social costs you' },
+    sections: [
+      {
+        h: 'Social media packages',
+        html: `<p>Know roughly what you need? Choose your platforms, how often to post and extras like video or ads, and we’ll price it for you. <a href="/services/social-media-packages">Build your social media package</a>.</p>`,
+      },
+    ],
+    tool: { href: '/services/social-media-packages', label: 'Build a social package' },
   },
   {
     slug: 'marketing-automation',
