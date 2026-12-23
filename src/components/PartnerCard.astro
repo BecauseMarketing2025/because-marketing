@@ -1,0 +1,55 @@
+---
+// About page: Because Marketing partner Stephen Ferguson, directly under Brandon's bio.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { SITE } from '../data/site';
+import stephen from '../assets/bedhead/stephen-ferguson.png';
+const creds = [
+  { n: '7', t: 'businesses owned' },
+  { n: '21+', t: 'years in business' },
+  { n: '$1B+', t: 'in annual buying managed' },
+  { n: '40K+', t: 'salespeople trained' },
+];
+---
+<section class="section--tight partner-sec">
+  <div class="wrap">
+    <article class="partner card" id="stephen-ferguson" aria-labelledby="sf-name">
+      <div class="partner-pic">
+        <Image src={stephen} alt="Stephen Ferguson, co-founder and president of Bedhead Marketing" width={516} height={526} loading="lazy" decoding="async" />
+      </div>
+      <div class="partner-copy">
+        <p class="kicker">Because Marketing Partner</p>
+        <h3 class="partner-name" id="sf-name">{SITE.partner.name}</h3>
+        <p class="partner-role">{SITE.partner.title}, Bedhead Marketing</p>
+        <p>Stephen is an entrepreneur, investor and patent holder who owns seven businesses. He and Brandon go back to 2004, when they co-managed Mattress Firm’s number-one store in the nation.</p>
+        <p>He spent two decades in retail leadership, working his way from the sales floor to Director of Merchandising. In 2022 he and Brandon reunited to start Bedhead Marketing, where Stephen leads operations and business development.</p>
+        <dl class="partner-stats">
+          {creds.map((c) => <div><dt>{c.t}</dt><dd>{c.n}</dd></div>)}
+        </dl>
+        <a class="link-arrow" href={SITE.partner.linkedin} target="_blank" rel="noopener">Connect with Stephen on LinkedIn <Icon name="arrow" /></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .partner-sec { padding-top: 0; } /* the bio above already has a full section's space under it */
+  .partner { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; padding: 0; overflow: hidden; scroll-margin-top: calc(var(--header-h) + 24px); }
+  .partner-pic { position: relative; display: flex; align-items: center; justify-content: center; padding: 40px 24px;
+    background: radial-gradient(75% 60% at 50% 45%, rgba(255,120,30,.6), rgba(255,59,31,.2) 60%, transparent), linear-gradient(180deg, #1a0f0c, #2a120a); }
+  /* The portrait from BedheadMarketing.com only exists at 258px wide, so it's never shown much bigger than that. */
+  .partner-pic :global(img) { display: block; width: min(100%, 290px); height: auto; }
+  .partner-copy { padding: clamp(24px, 4vw, 52px); align-self: center; }
+  .partner-copy > p:not(.kicker, .partner-role) { color: var(--ink-2); line-height: 1.6; margin: 0 0 14px; }
+  .partner-name { font: 850 clamp(28px, 3.4vw, 46px)/1 var(--display); text-transform: uppercase; margin: 0 0 10px; }
+  .partner-role { font-weight: 700; margin: 0 0 20px; }
+  .partner-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 26px 0; padding-top: 24px; border-top: 1px solid var(--line); }
+  .partner-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; }
+  .partner-stats dt { font-size: 13.5px; line-height: 1.35; color: var(--ink-2); }
+  .partner-stats dd { margin: 0; justify-self: start; width: fit-content; font: 900 clamp(26px, 2.4vw, 34px)/1 var(--display); background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  @media (max-width: 1100px) { .partner-stats { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 860px) {
+    .partner { grid-template-columns: 1fr; }
+    .partner-pic :global(img) { width: 230px; }
+  }
+</style>
