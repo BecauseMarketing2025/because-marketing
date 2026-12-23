@@ -1,5 +1,5 @@
 ---
-// About page: our sister company, Bedhead Marketing. The award clip (2025 Best Marketing Partner, Mattress
+// About page: our sister company, Bedhead Marketing, and Because Marketing partner Stephen Ferguson, who runs it with Brandon. The award clip (2025 Best Marketing Partner, Mattress
 // Industry Network) plays only while it's on screen, a strip of Bedhead's own bedding work, and two
 // marquee rows of the category brands it has worked with. Logos are white-on-transparent cut from
 // BedheadMarketing.com's black tiles, sized to the same visual area so wordmarks and badges match.
@@ -11,6 +11,7 @@ import { u } from '../data/url';
 import showroom from '../assets/bedhead/showroom.jpg';
 import cgi from '../assets/bedhead/cgi-bedroom.jpg';
 import lookbook from '../assets/bedhead/lookbook.jpg';
+import stephen from '../assets/bedhead/stephen-ferguson.png';
 import toolkit from '../assets/bedhead/retail-toolkit.jpg';
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/bedhead/logos/*.png', { eager: true });
@@ -46,6 +47,12 @@ const work = [
   { img: cgi, t: 'CGI product scenes', alt: 'CGI bedroom scene with a Purple mattress on an adjustable base' },
   { img: lookbook, t: 'Brands & lookbooks', alt: 'Elvaé InnerFlex Core lookbook spread showing the mattress layers' },
   { img: toolkit, t: 'Retail sales tools', alt: 'Elvaé retail toolkit: POP displays, lookbook and spec cards for the sales floor' },
+];
+const creds = [
+  { n: '7', t: 'businesses owned' },
+  { n: '21+', t: 'years in business' },
+  { n: '$1B+', t: 'in annual buying managed' },
+  { n: '40K+', t: 'salespeople trained' },
 ];
 const offers = ['Product & brand', '3D & CGI', 'Websites & digital', 'Retail sales tools', 'Sales training'];
 ---
@@ -88,6 +95,23 @@ const offers = ['Product & brand', '3D & CGI', 'Websites & digital', 'Retail sal
         </div>
       </div>
     </div>
+
+    <article class="bh__sf card" id="stephen-ferguson" aria-labelledby="sf-name">
+      <div class="bh__sf-pic">
+        <Image src={stephen} alt="Stephen Ferguson, co-founder and president of Bedhead Marketing" width={516} height={526} loading="lazy" decoding="async" />
+      </div>
+      <div class="bh__sf-copy">
+        <p class="kicker">Because Marketing Partner</p>
+        <h3 class="bh__sf-name" id="sf-name">{SITE.partner.name}</h3>
+        <p class="bh__sf-role">{SITE.partner.title}, Bedhead Marketing</p>
+        <p>Stephen is an entrepreneur, investor and patent holder who owns seven businesses. He and Brandon go back to 2004, when they co-managed Mattress Firm’s number-one store in the nation.</p>
+        <p>He spent two decades in retail leadership, working his way from the sales floor to Director of Merchandising. In 2022 he and Brandon reunited to start Bedhead Marketing, where Stephen leads operations and business development.</p>
+        <dl class="bh__sf-stats">
+          {creds.map((c) => <div><dt>{c.t}</dt><dd>{c.n}</dd></div>)}
+        </dl>
+        <a class="link-arrow" href={SITE.partner.linkedin} target="_blank" rel="noopener">Connect with Stephen on LinkedIn <Icon name="arrow" /></a>
+      </div>
+    </article>
 
     <ul class="bh__work" aria-label="Bedhead Marketing work">
       {work.map((w, i) => (
@@ -151,6 +175,20 @@ const offers = ['Product & brand', '3D & CGI', 'Websites & digital', 'Retail sal
   .bh__offers li { padding: 7px 13px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); border: 1px solid var(--line-2); background: rgba(255,255,255,.03); }
   .bh .btn-row { align-items: center; gap: 22px; }
 
+  .bh__sf { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; padding: 0; overflow: hidden; margin-top: clamp(48px, 7vw, 88px); scroll-margin-top: calc(var(--header-h) + 24px); }
+  .bh__sf-pic { position: relative; display: flex; align-items: center; justify-content: center; padding: 40px 24px;
+    background: radial-gradient(75% 60% at 50% 45%, rgba(255,120,30,.6), rgba(255,59,31,.2) 60%, transparent), linear-gradient(180deg, #1a0f0c, #2a120a); }
+  /* The portrait from BedheadMarketing.com only exists at 258px wide, so it's never shown much bigger than that. */
+  .bh__sf-pic :global(img) { display: block; width: min(100%, 290px); height: auto; }
+  .bh__sf-copy { padding: clamp(24px, 4vw, 52px); align-self: center; }
+  .bh__sf-copy > p:not(.kicker, .bh__sf-role) { color: var(--ink-2); line-height: 1.6; margin: 0 0 14px; }
+  .bh__sf-name { font: 850 clamp(28px, 3.4vw, 46px)/1 var(--display); text-transform: uppercase; margin: 0 0 10px; }
+  .bh__sf-role { font-weight: 700; margin: 0 0 20px; }
+  .bh__sf-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 26px 0; padding-top: 24px; border-top: 1px solid var(--line); }
+  .bh__sf-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; }
+  .bh__sf-stats dt { font-size: 13.5px; line-height: 1.35; color: var(--ink-2); }
+  .bh__sf-stats dd { margin: 0; justify-self: start; width: fit-content; font: 900 clamp(26px, 2.4vw, 34px)/1 var(--display); background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
   .bh__work { list-style: none; padding: 0; margin: clamp(48px, 7vw, 88px) 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .bh__work li { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4 / 3; background: var(--bg-2); }
   .bh__work :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease-out); }
@@ -176,10 +214,12 @@ const offers = ['Product & brand', '3D & CGI', 'Websites & digital', 'Retail sal
     .bh__track[aria-hidden] { display: none; }
     .bh__mq { -webkit-mask-image: none; mask-image: none; }
   }
-  @media (max-width: 1100px) { .bh__work { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 1100px) { .bh__sf-stats { grid-template-columns: repeat(2, 1fr); } .bh__work { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 860px) {
     .bh__top { grid-template-columns: 1fr; }
     .bh__award { max-width: 360px; }
+    .bh__sf { grid-template-columns: 1fr; }
+    .bh__sf-pic :global(img) { width: 230px; }
     .bh__row { grid-template-columns: 1fr; gap: 10px; }
   }
   @media (max-width: 600px) {

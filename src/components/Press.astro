@@ -47,7 +47,7 @@ const label = (e: Episode) => `Play ${e.show}: ${e.title} (${e.minutes} min)`;
           <div class="ep__body">
             <p class="ep__show">{e.show}</p>
             <p class="ep__ttl">{e.title}</p>
-            <p class="muted ep__meta">{e.host && <>{e.host} · </>}<time datetime={e.date}>{monthYear(e.date)}</time> · {e.minutes} min</p>
+            <p class="muted ep__meta">{e.host && <>{e.host} · </>}{e.note && <>{e.note} · </>}<time datetime={e.date}>{monthYear(e.date)}</time> · {e.minutes} min</p>
           </div>
         </li>
       ))}
