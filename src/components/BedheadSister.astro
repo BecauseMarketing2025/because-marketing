@@ -98,7 +98,7 @@ const offers = ['Product & brand', '3D & CGI', 'Websites & digital', 'Retail sal
 
     <article class="bh__sf card" id="stephen-ferguson" aria-labelledby="sf-name">
       <div class="bh__sf-pic">
-        <Image src={stephen} alt="Stephen Ferguson, co-founder and president of Bedhead Marketing" widths={[400, 640, 900]} sizes="(max-width: 860px) 90vw, 420px" loading="lazy" decoding="async" />
+        <Image src={stephen} alt="Stephen Ferguson, co-founder and president of Bedhead Marketing" width={516} height={526} loading="lazy" decoding="async" />
       </div>
       <div class="bh__sf-copy">
         <p class="kicker">Brandon’s partner at Bedhead</p>
@@ -175,10 +175,11 @@ const offers = ['Product & brand', '3D & CGI', 'Websites & digital', 'Retail sal
   .bh__offers li { padding: 7px 13px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); border: 1px solid var(--line-2); background: rgba(255,255,255,.03); }
   .bh .btn-row { align-items: center; gap: 22px; }
 
-  .bh__sf { display: grid; grid-template-columns: minmax(280px, 420px) 1fr; padding: 0; overflow: hidden; margin-top: clamp(48px, 7vw, 88px); scroll-margin-top: calc(var(--header-h) + 24px); }
-  .bh__sf-pic { position: relative; display: flex; align-items: flex-end; justify-content: center; padding-top: 28px; overflow: hidden;
+  .bh__sf { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; padding: 0; overflow: hidden; margin-top: clamp(48px, 7vw, 88px); scroll-margin-top: calc(var(--header-h) + 24px); }
+  .bh__sf-pic { position: relative; display: flex; align-items: center; justify-content: center; padding: 40px 24px;
     background: radial-gradient(75% 60% at 50% 45%, rgba(255,120,30,.6), rgba(255,59,31,.2) 60%, transparent), linear-gradient(180deg, #1a0f0c, #2a120a); }
-  .bh__sf-pic :global(img) { display: block; flex: none; width: 118%; max-width: none; height: auto; }
+  /* The portrait from BedheadMarketing.com only exists at 258px wide, so it's never shown much bigger than that. */
+  .bh__sf-pic :global(img) { display: block; width: min(100%, 290px); height: auto; }
   .bh__sf-copy { padding: clamp(24px, 4vw, 52px); align-self: center; }
   .bh__sf-copy > p:not(.kicker, .bh__sf-role) { color: var(--ink-2); line-height: 1.6; margin: 0 0 14px; }
   .bh__sf-name { font: 850 clamp(28px, 3.4vw, 46px)/1 var(--display); text-transform: uppercase; margin: 0 0 10px; }
@@ -218,7 +219,7 @@ const offers = ['Product & brand', '3D & CGI', 'Websites & digital', 'Retail sal
     .bh__top { grid-template-columns: 1fr; }
     .bh__award { max-width: 360px; }
     .bh__sf { grid-template-columns: 1fr; }
-    .bh__sf-pic :global(img) { width: 100%; max-width: 360px; }
+    .bh__sf-pic :global(img) { width: 230px; }
     .bh__row { grid-template-columns: 1fr; gap: 10px; }
   }
   @media (max-width: 600px) {
