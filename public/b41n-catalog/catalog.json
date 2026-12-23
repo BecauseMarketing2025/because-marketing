@@ -177,7 +177,8 @@
     "audio": "d12b1c_34874474a84743508ba1ceb1208a055a.mp3",
     "yt": "qhGHt5-I1Qo",
     "cover": "7c7fb385",
-    "lyrics": true
+    "lyrics": true,
+    "acoustic": "d12b1c_c97158a5e808426eb20f58289054bd8d.mp3"
    },
    {
     "id": "wrong-answers-only",
@@ -573,7 +574,11 @@
     "story": "A man who feels like a fraud keeps up the act for the person who believes in him, then starts to believe it himself.",
     "lyric": "Oh I’m starting to believe that there’s a better me underneath",
     "yt": "J-UHbiF4o14",
-    "lyrics": true
+    "lyrics": true,
+    "sec": 222,
+    "wave": "347cc8aejghkiikkjplloopqjnlklljknnkloolopmpnnprltsadgrtvocbwvzxvzzttt540",
+    "audio": "audio/feel-better.mp3",
+    "cover": "own"
    },
    {
     "id": "force-of-nature",
