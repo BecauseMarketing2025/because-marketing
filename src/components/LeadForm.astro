@@ -6,7 +6,7 @@
 import Icon from './Icon.astro';
 import { SITE } from '../data/site';
 import { u } from '../data/url';
-interface Props { name: string; variant?: 'project' | 'questionnaire' | 'guide' | 'contact' | 'results' }
+interface Props { name: string; variant?: 'project' | 'questionnaire' | 'guide' | 'contact' | 'results' | 'package' }
 const { name, variant = 'project' } = Astro.props;
 // Short forms: name and email only, stay on the page after sending.
 const short = variant === 'guide' || variant === 'results';
@@ -42,6 +42,10 @@ const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social me
     <div class="field"><label for={`${name}-site`}>Current website (if any)</label><input class="input" id={`${name}-site`} name="website" type="url" inputmode="url" placeholder="https://" /></div>
     <div class="field"><label for={`${name}-msg`}>Tell us about the project *</label><textarea class="textarea" id={`${name}-msg`} name="message" required placeholder="Goals, challenges, what winning looks like…"></textarea></div>
   </>}
+  {variant === 'package' && <>
+    <input type="hidden" name="package" value="" />
+    <div class="field"><label for={`${name}-msg`}>Anything else we should know?</label><textarea class="textarea" id={`${name}-msg`} name="message" rows="3" placeholder="Your business, your website, a budget to stay under…"></textarea></div>
+  </>}
   {variant === 'contact' && <>
     <div class="field"><label for={`${name}-msg`}>How can we help? *</label><textarea class="textarea" id={`${name}-msg`} name="message" required placeholder="A quick question, a project idea, anything."></textarea></div>
   </>}
@@ -69,7 +73,7 @@ const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social me
       ? <p class="muted lf__fine">We’ll email you these results. No spam, and we never share your details.</p>
       : null}
   <div class="lf__foot">
-    <button class="btn btn--fire" type="submit">{variant === 'guide' ? 'Email me the guide' : variant === 'results' ? 'Email my results' : 'Send it'} <Icon name="arrow" /></button>
+    <button class="btn btn--fire" type="submit">{variant === 'guide' ? 'Email me the guide' : variant === 'results' ? 'Email my results' : variant === 'package' ? 'Get my price' : 'Send it'} <Icon name="arrow" /></button>
     <p class="muted lf__alt">Prefer to talk? <a href={SITE.calendly} target="_blank" rel="noopener">Book 15 minutes</a> or call <a href={SITE.phoneHref}>{SITE.phone}</a>.</p>
   </div>
   <p class="lf__status" role="status" aria-live="polite" data-status></p>
