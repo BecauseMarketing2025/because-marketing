@@ -5,6 +5,8 @@
 {
 const EMAIL = 'brandon@becausemarketing.net';
 const AUDIO = window.B41N_AUDIO || 'https://static.wixstatic.com/mp3/';
+/** Songs that are not in the Wix media library ship with the book, in audio/. */
+const src = (file) => (file.startsWith('audio/') ? file : AUDIO + file);
 const LINKS = [
   ['Spotify', 'https://open.spotify.com/artist/33MRGkT8FYfpb4xpUBDYyz'],
   ['Apple Music', 'https://music.apple.com/us/artist/b41n/1895133879'],
@@ -62,6 +64,8 @@ function songBlock(s) {
       <p class="facts">${facts ? `<span>${esc(facts)}</span>` : ''}${status}</p>
       ${s.story ? `<p class="story">${esc(s.story)}</p>` : ''}
       ${s.style ? `<p class="style">${esc(s.style)}.</p>` : ''}
+      ${s.writers ? `<p class="style">Written by ${esc(s.writers)}.</p>` : ''}
+      ${s.notice ? `<p class="style notice">${esc(s.notice)} <button data-go="notes">See notice</button></p>` : ''}
     </div>
     ${s.lyric ? `<blockquote>“${esc(s.lyric)}”</blockquote>` : ''}
     <div class="deck">
@@ -124,7 +128,13 @@ function buildPages() {
     <h3>What’s possible</h3><p>Artist cuts, co-writing, publishing partnerships, and synchronization licensing for film, television, advertising, digital media, and other commercial uses.</p>
     <h3>Who owns it</h3><p>All songs, lyrics, melodies, compositions, and related intellectual property remain the property of Brandon J. Bain and their respective rights holders unless otherwise agreed to in writing. No song may be recorded, reproduced, distributed, altered, licensed, or commercially used without prior written authorization and an executed agreement.</p>
     <h3>Next step</h3><p>Shortlist the songs you want to talk about and send the list. For availability, publishing information, or permission requests, write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`, 'Licensing'));
+  P.push(page('notes', 'paper legal', `<h2>Good to know</h2>
+    <h3>Releases and stems</h3><p>Every song in this catalog has been released. Stems can be created for any song on request.</p>
+    <h3>How the demos were made</h3><p>The music and vocals on these recordings were created with AI tools. Any resemblance to existing artists or recordings is coincidental.</p>
+    <h3>Co-writers</h3><p>${songs.filter((s) => s.writers).map((s) => `“${esc(s.title)}” was written by ${esc(s.writers)}.`).join(' ')}</p>
+    <h3>Artists named in this catalog</h3><p>Morgan Wallen is named only to identify the artist a song is intended to be offered to. Brandon J. Bain and B41N are not affiliated with, sponsored by, or endorsed by Morgan Wallen, his label, or his publishers, and claim no rights in his work. His name, likeness, trademarks, recordings, and compositions belong to him and their respective owners.</p>`, 'Good to know'));
   P.push(page('shortlist', 'dark short', `<div class="full dim" style="background-image:url(img/retro-bg.webp)"></div><h2>Your shortlist</h2><div data-shortlist></div>`, 'Shortlist'));
+  if (!single) P.push({ ...poster(cols[0], songs.find((s) => s.id === 'fix-me')), key: 'p-shortlist', name: 'Shortlist' });
   P.push(page('contact', 'dark contact', `<div class="full" style="background-image:url(img/singles-bg.webp)"></div><div class="mid">${foilLogo}<h2>Let’s get a song cut</h2><a class="pill" href="mailto:${EMAIL}?subject=B41N%20song%20catalog"><span>Email Brandon</span></a><p class="mail">${EMAIL}</p></div><div class="links">${LINKS.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div><p class="fine">© ${new Date().getFullYear()} B41N. All rights reserved.</p>`, 'Contact'));
   if (!single) P.push(page('end2', 'dark hard end', '<div class="full" style="background-image:url(img/embers.webp);transform:scaleX(-1)"></div>'));
   P.push(page('back', 'cover hard back', `<div class="full" style="background-image:url(img/cover-back.webp)"></div>${foilLogo}<p class="by">becausemarketing.net</p>`, 'Back cover'));
@@ -338,7 +348,7 @@ let now = null, ac = false;
 function play(id, acoustic = false) {
   const s = byId[id]; if (!s || !s.audio) return;
   if (now === s && ac === acoustic) { if (audio.paused) start(); else audio.pause(); return; }
-  now = s; ac = acoustic; audio.src = AUDIO + (acoustic ? s.acoustic : s.audio); start();
+  now = s; ac = acoustic; audio.src = src(acoustic ? s.acoustic : s.audio); start();
   $('#player').hidden = false; $('#hint').classList.add('gone');
   $('#pcover').innerHTML = art(s); $('#ptitle').textContent = s.title; $('#pcol').textContent = acoustic ? `${s.col.name}, acoustic version` : s.col.name;
   $('#pwave').innerHTML = $(':scope > *', Object.assign(document.createElement('div'), { innerHTML: wave(s) })).innerHTML;
@@ -462,6 +472,7 @@ $('#full').onclick = () => (document.fullscreenElement ? document.exitFullscreen
 if (!document.fullscreenEnabled) $('#full').hidden = true;
 const keyNow = () => (leftOf(cur)?.name ? leftOf(cur) : rightOf(cur) || leftOf(cur)).key;
 function refit() {
+  if (!pages.length) return; // the catalog is still loading
   const k = keyNow();
   if (measure()) { layout(k); return; }
   leaves.slice().forEach((l) => { cancelAnimationFrame(l.raf); drop(l); }); peek = null;

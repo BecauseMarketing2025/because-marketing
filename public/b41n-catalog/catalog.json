@@ -51,7 +51,7 @@
      "Country"
     ],
     "story": "A vulnerable confession from a man who wants love but knows another person cannot do all the work of repairing him.",
-    "style": "Emotional modern country with trap influence",
+    "style": "Emotional modern country with trap influence, written to pitch to Morgan Wallen",
     "lyric": "Seven summers of fun don’t add up, to wakin’ every morning lying next to you",
     "status": "available",
     "sec": 202,
@@ -60,7 +60,8 @@
     "acoustic": "d12b1c_d2a96ba5576c466fa9faac55d53bcea2.mp3",
     "yt": "qHyHiuSEIhY",
     "cover": "169ad10e",
-    "lyrics": true
+    "lyrics": true,
+    "notice": "Not affiliated with or endorsed by Morgan Wallen."
    },
    {
     "id": "haunted-house",
@@ -302,7 +303,10 @@
     "style": "Playful classic country with honky-tonk and Tex-Mex influence, lively percussion, subtle mariachi color, and a barroom singalong chorus",
     "lyric": "Jose Cuervo was a friend of mine. His amigos lil salt and lime",
     "status": "available",
-    "sec": 213
+    "sec": 213,
+    "wave": "4445dcbfcmkljbtuwwzwuspqsruuvvrtuutssrwmnnpsomlnijlkiklnolgvtxyzxwwurt96",
+    "audio": "audio/jose-cuervo-was-a-friend-of-mine.mp3",
+    "cover": "own"
    },
    {
     "id": "whatever-it-takes-part-1",
@@ -1017,7 +1021,8 @@
     "yt": "J9wZ2rJQ2nM",
     "cover": "554af774",
     "explicit": true,
-    "lyrics": true
+    "lyrics": true,
+    "writers": "Brandon J. Bain and Jesse Peyton"
    },
    {
     "id": "montgomery",

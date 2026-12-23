@@ -149,7 +149,7 @@ background:linear-gradient(105deg,#ffb23e 0,#ffe9b0 18%,#ff9a2a 34%,#ffd98a 48%,
 
 /* quote pages, back matter */
 .poster{justify-content:flex-end}.poster .full{filter:brightness(1.7)}.poster::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(#0d070540,#0d0705d9)}.poster blockquote p{font:850 56px/.96 var(--display);font-stretch:88%;letter-spacing:-.02em;color:#ffe3b0;text-wrap:balance}.poster cite{display:block;font-style:normal;font-weight:600;margin:20px 0;color:var(--soft)}.poster .pill{margin-bottom:20px}
-.legal h2{margin:14px 0 auto}.legal h3{font:800 20px/1.2 var(--display);margin:24px 0 6px;color:#b03a06}.legal p{font-size:15.5px;color:#40332a}.legal p:last-of-type{margin-bottom:26px}
+.legal h2{margin:14px 0 40px}.legal h3{font:800 20px/1.2 var(--display);margin:24px 0 6px;color:#b03a06}.legal p{font-size:15.5px;color:#40332a}.legal p:last-of-type{margin-bottom:26px}
 .single .legal h2{margin:0 0 6px;font-size:36px}.single .legal h3{font-size:17px;margin:14px 0 3px}.single .legal p{font-size:14px;line-height:1.45}
 .short::before{content:'';position:absolute;inset:0;z-index:1;background:#120804b0}.short [data-shortlist]{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:22px}.short .tracks{width:100%;margin:0;flex:none!important}.short .tracks li{min-height:47px}.short .lead{font:700 25px/1.2 var(--display)}.acts{display:flex;align-items:center;gap:18px;margin-top:4px}
 .contact{align-items:center;text-align:center}.contact .mid{margin:auto;display:grid;justify-items:center;gap:20px}.contact .logo{width:230px}.contact .pill{align-self:auto}.contact .mail{font-weight:600;user-select:text}
@@ -173,3 +173,4 @@ dialog header{position:sticky;top:0;z-index:2;background:inherit;display:flex;ju
 dialog{inset:auto 0 0 0;width:100%;height:calc(100dvh - 60px);border-radius:20px 20px 0 0;border-width:1px 0 0}@keyframes in{from{transform:translateY(60px);opacity:0}}}
 @media(max-height:560px){.dock{height:64px;padding-bottom:4px}.player{height:58px}.top{height:46px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.notice button{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
