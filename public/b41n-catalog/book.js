@@ -171,14 +171,19 @@ function render(p, side) {
 /* ---------- BOOK ---------- */
 const stage = $('#stage'), book = $('#book');
 let W = 640, H = 800, z = 1, cur = 0, leaves = [], queued = null, L, R, stackL, stackR, peek = null;
-const N = () => (single ? 9 : 12);                       // strips a page is cut into so it can bend
+const N = 12;                                            // strips a page is cut into so it can bend
+/** Safari's engine (every iPhone browser included) draws the bending strips in the wrong order, so there, and on
+    any one-page screen, the page folds over in 2D instead. Only Safari's engine has GestureEvent. */
+const WEBKIT = 'GestureEvent' in window || /[?&]fold\b/.test(location.search);
+let flat = false;
 
 function measure() {
   const r = stage.getBoundingClientRect(), was = single;
   single = r.width < 1000 && r.height > r.width * 0.95;
   if (single) { W = 390; z = (r.width - 20) / W; H = clamp((r.height - 14) / z, 590, 760); z = Math.min(z, (r.height - 14) / H); }
   else { W = 640; H = 800; z = Math.min((r.width - (r.width > 1000 ? 170 : 24)) / (2 * W), (r.height - 34) / H); }
-  document.documentElement.classList.toggle('single', single);
+  flat = single || WEBKIT;
+  document.documentElement.classList.toggle('single', single); document.documentElement.classList.toggle('flat', flat);
   $('#hint').textContent = innerHeight < 480 ? 'Turn your phone upright for bigger pages.' : matchMedia('(pointer: coarse)').matches ? 'Swipe to turn the page. Tap play on any song.' : 'Drag a page or use the arrow keys. Press play on any song.';
   const s = document.documentElement.style;
   s.setProperty('--z', z); s.setProperty('--W', `${W * z}px`); s.setProperty('--H', `${H * z}px`); s.setProperty('--h', `${H}px`);
@@ -217,7 +222,8 @@ function settle() {
 function makeLeaf(from, to) {
   const fwd = to > from, front = fwd ? rightOf(from) : rightOf(to), back = fwd ? leftOf(to) : leftOf(from);
   const hard = !!((front && /hard/.test(front.cls)) || (back && /hard/.test(back.cls)));
-  const n = hard ? 1 : N(), w = (W * z) / n, el = document.createElement('div');
+  if (flat) return makeFold(from, to, fwd, front, back, hard);
+  const n = hard ? 1 : N, w = (W * z) / n, el = document.createElement('div');
   el.className = `leaf${hard ? ' board-leaf' : ''}`; el.inert = true; el.setAttribute('aria-hidden', 'true');
   const F = render(front, 'r'), B = back ? render(back, 'l') : Object.assign(document.createElement('div'), { className: 'page paper blank l' });
   const strips = []; let host = el;
@@ -237,6 +243,7 @@ function makeLeaf(from, to) {
 }
 /** t runs 0 to 1 as the page goes from right to left. The free edge leads, then trails, like paper in the air. */
 function pose(leaf) {
+  if (leaf.front) { fold(leaf); return; }
   const t = leaf.fwd ? leaf.t : 1 - leaf.t, A = -180 * t, n = leaf.strips.length;
   const bend = leaf.hard ? 0 : 82 * Math.sin(2 * Math.PI * t) + 10 * Math.sin(Math.PI * t);
   // Pages in the air stack in order: first one up is on top where it left, underneath where it lands.
@@ -254,6 +261,49 @@ function pose(leaf) {
   const up = Math.sin(Math.PI * t);
   leaf.cast[1].style.opacity = t < 0.5 ? up * 0.75 : up * 0.35; leaf.cast[0].style.opacity = t > 0.5 ? up * 0.75 : up * 0.25;
 }
+/** The flat page turn: the page is cut along a moving crease, and the part past it is laid back over itself. */
+function makeFold(from, to, fwd, front, back, hard) {
+  const div = (cls, ...kids) => { const d = document.createElement('div'); d.className = cls; d.append(...kids); return d; };
+  const el = div('fold'); el.inert = true; el.setAttribute('aria-hidden', 'true');
+  const glow = div('glow'), gloom = div('gloom'), trail = div('trail');
+  const F = div('sheet', render(front, 'r'), gloom), B = div('sheet', back ? render(back, 'l') : div('page paper blank l'), glow), under = div('under');
+  el.append(under, F, trail, B); book.append(el);
+  return { from, to, fwd, el, cast: [], hard, t: 0, raf: 0, front: F, back: B, under, trail, glow, gloom, lead: 1 };
+}
+function fold(leaf) {
+  const t = leaf.fwd ? leaf.t : 1 - leaf.t, w = W * z, h = H * z, up = Math.sin(Math.PI * t), { front: F, back: B, under, trail, glow, gloom } = leaf;
+  // The later page starts underneath and lands on top.
+  const i = leaves.indexOf(leaf) * (leaf.fwd ? 1 : -1);
+  under.style.zIndex = F.style.zIndex = 20 - i; trail.style.zIndex = B.style.zIndex = 40 + i;
+  if (leaf.hard) {
+    // A cover is stiff: one board swinging on the spine, showing whichever side faces the reader.
+    const a = -180 * t, first = t < 0.5; F.style.visibility = first ? '' : 'hidden'; B.style.visibility = first ? 'hidden' : '';
+    F.style.transformOrigin = '0 50%'; F.style.transform = `perspective(2600px) rotateY(${a}deg)`;
+    B.style.transformOrigin = '100% 50%'; B.style.transform = `translateX(${-w}px) perspective(2600px) rotateY(${a + 180}deg)`;
+    trail.style.display = 'none'; glow.style.opacity = 0; gloom.style.opacity = 0; under.style.transform = 'none'; under.style.opacity = first ? up * 0.8 : 0;
+    return;
+  }
+  // The crease crosses the middle of the page at x = c and leans by k, so one corner leads.
+  const c = w * (1 - t), k = -0.12 * up * leaf.lead, at = (y) => c + k * (y - h / 2);
+  const keep = [], over = [], box = [[0, 0], [w, 0], [w, h], [0, h]], d = ([x, y]) => x - at(y);
+  box.forEach((p, n) => {
+    const q = box[(n + 1) % 4], a = d(p), b = d(q);
+    (a <= 0 ? keep : over).push(p);
+    if (a * b < 0) { const s = a / (a - b), m = [p[0] + (q[0] - p[0]) * s, p[1] + (q[1] - p[1]) * s]; keep.push(m); over.push(m); }
+  });
+  const poly = (pts) => (pts.length > 2 ? `polygon(${pts.map(([x, y]) => `${x.toFixed(2)}px ${y.toFixed(2)}px`).join(',')})` : 'polygon(0 0,0 0,0 0)');
+  F.style.clipPath = poly(keep); B.style.clipPath = poly(over.map(([x, y]) => [w - x, y]));
+  // Mirror across the crease. The back is already printed mirrored, so this is a plain slide and turn.
+  const n = 1 + k * k, m00 = (2 * k * k) / n - 1, m01 = (2 * k) / n, m11 = 2 / n - 1, px = w - c, py = -h / 2;
+  B.style.transform = trail.style.transform = `matrix(${-m00},${-m01},${m01},${m11},${c + m00 * px + m01 * py},${h / 2 + m01 * px + m11 * py})`;
+  const lean = (Math.atan(k) * 180) / Math.PI;
+  glow.style.transform = `translateX(${w - c}px) skewX(${-lean}deg)`; glow.style.opacity = Math.min(1, up * 2.5);
+  gloom.style.transform = `translateX(${c}px) skewX(${lean}deg)`; gloom.style.opacity = up * 0.5;
+  under.style.transform = `translateX(${c}px) skewX(${lean}deg)`; under.style.opacity = up;
+  // Shadow of the free edge, only along the part of it that has left the page.
+  const ys = over.filter(([x]) => x > w - 0.01).map((p) => p[1]), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  trail.style.opacity = ys.length > 1 ? up : 0; if (ys.length > 1) trail.style.setProperty('--from', `${y0}px`), trail.style.setProperty('--to', `${h - y1}px`);
+}
 function run(leaf, target, ms, done) {
   cancelAnimationFrame(leaf.raf);
   const a = leaf.t, t0 = performance.now(), ease = leaf.dragged ? (x) => 1 - (1 - x) ** 3 : (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
@@ -269,7 +319,7 @@ function lift(from, to) {
   pose(leaf); return leaf;
 }
 function drop(leaf) { leaf.el.remove(); leaf.cast.forEach((c) => c.remove()); leaves = leaves.filter((x) => x !== leaf); }
-function land(leaf, ms = 1000) {
+function land(leaf, ms = single ? 780 : 1000) {
   leaf.landing = true; cur = leaf.to; settle();
   run(leaf, 1, ms, () => {
     if (leaf.fwd) put(L, leftOf(leaf.to), 'l'); else put(R, rightOf(leaf.to), 'r');
@@ -310,7 +360,7 @@ addEventListener('pointermove', (e) => {
       const to = cur + (dx < 0 ? 1 : -1);
       if (to < 0 || to > last || leaves.some((l) => l !== peek)) { drag = null; return; }
       if (peek && peek.to === to) { drag.leaf = peek; peek = null; cancelAnimationFrame(drag.leaf.raf); }
-      else { if (peek) { fallBack(peek, 1); peek = null; } drag.leaf = lift(cur, to); }
+      else { if (peek) { fallBack(peek, 1); peek = null; } drag.leaf = lift(cur, to); const b = book.getBoundingClientRect(); drag.leaf.lead = drag.y < b.top + b.height * 0.4 ? -1 : 1; }
       drag.t0 = drag.leaf.t; drag.leaf.dragged = true; document.documentElement.classList.add('grabbing');
     }
     const range = W * z * (single ? 1.05 : 1.7);

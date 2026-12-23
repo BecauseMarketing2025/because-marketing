@@ -174,3 +174,13 @@ dialog{inset:auto 0 0 0;width:100%;height:calc(100dvh - 60px);border-radius:20px
 @media(max-height:560px){.dock{height:64px;padding-bottom:4px}.player{height:58px}.top{height:46px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .notice button{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+/* The 2D page turn: no 3D space anywhere, so no browser has to sort layers by depth. */
+.flat #stage{perspective:none}.flat #book{transform-style:flat}.flat .slot{transform:none}
+.fold{display:contents}.fold>*{position:absolute;top:0;left:var(--W);width:var(--W);height:var(--H);pointer-events:none}.single .fold>*{left:0}
+.sheet{overflow:hidden;transform-origin:0 0;will-change:transform,clip-path}.sheet .page.blank{height:100%}
+.trail{transform-origin:0 0}.under{transform-origin:0 50%;background:linear-gradient(90deg,#1a0a02b3,#1a0a0240 9%,#1a0a0000 26%)}
+.trail:before{content:"";position:absolute;inset:var(--from,0) auto var(--to,0) -26px;width:26px;background:linear-gradient(270deg,#1a0a0273,#1a0a0000)}
+.glow,.gloom{position:absolute;top:0;left:0;height:100%;transform-origin:0 50%}
+.glow:before,.gloom:before{content:"";position:absolute;top:0;bottom:0;right:0;width:calc(var(--W)*.42)}
+.glow:before{background:linear-gradient(90deg,#1a0a0000,#1a0a021f 45%,#1a0a0208 72%,#fff6 84%,#1a0a0247)}
+.gloom:before{background:linear-gradient(90deg,#1a0a0000,#1a0a0259)}
