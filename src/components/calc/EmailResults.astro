@@ -1,26 +1,34 @@
 ---
-// "Email me my results" under the ROI calculator. Sends the eight slider values (never free text);
+// "Email me my results" under a calculator. Sends the calculator's own values (its [data-i] fields, never free text);
 // forms/Code.gs works out the result again and emails it, so the form can't be used to send other messages.
 import LeadForm from '../LeadForm.astro';
+interface Props {
+  name?: string; // form name, matches FORMS in forms/Code.gs
+  from?: string; // selector of the calculator the values come from
+  prefix?: string; // added to each field name, so slider "spend" posts as "roi_spend"
+  title?: string; note?: string;
+}
+const { name = 'roi-results', from = '[data-roi]', prefix = 'roi_', title = 'Email me my results', note = 'Get these numbers and a link to reopen them. Optional.' } = Astro.props;
 ---
-<details class="er card" data-er>
-  <summary><span><strong>Email me my results</strong><small>Get these numbers and a link to reopen them. Optional.</small></span><i class="er__chev" aria-hidden="true"></i></summary>
-  <LeadForm name="roi-results" variant="results" />
+<details class="er card" data-er data-from={from} data-prefix={prefix}>
+  <summary><span><strong>{title}</strong><small>{note}</small></span><i class="er__chev" aria-hidden="true"></i></summary>
+  <LeadForm name={name} variant="results" />
 </details>
 <script>
-  const box = document.querySelector<HTMLElement>('[data-er]');
-  const calc = document.querySelector<HTMLElement>('[data-roi]');
-  const form = box?.querySelector<HTMLFormElement>('form');
-  if (box && calc && form) {
+  document.querySelectorAll<HTMLElement>('[data-er]').forEach((box) => {
+    const calc = document.querySelector<HTMLElement>(box.dataset.from!);
+    const form = box.querySelector<HTMLFormElement>('form');
+    if (!calc || !form) return;
     const fill = () => calc.querySelectorAll<HTMLInputElement>('[data-i]').forEach((el) => {
-      const name = `roi_${el.dataset.i}`;
+      if (el.type === 'radio' && !el.checked) return;
+      const name = `${box.dataset.prefix}${el.dataset.i}`;
       let f = form.querySelector<HTMLInputElement>(`input[name="${name}"]`);
       if (!f) { f = document.createElement('input'); f.type = 'hidden'; f.name = name; form.append(f); }
       f.value = el.value;
     });
     // Capture phase: runs before LeadForm reads the form.
     form.addEventListener('submit', fill, { capture: true });
-  }
+  });
 </script>
 <style>
   .er { margin-top: 22px; padding: 0; }

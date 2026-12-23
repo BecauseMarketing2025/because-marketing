@@ -51,4 +51,4 @@ faq:
 </ul>
 <h2>Measure what matters</h2>
 <p>Followers and likes are nice. Leads, booked calls and sales are the point. Tag your social links and track where customers come from, as we explain in <a href="/post/how-to-track-marketing-results">Click-2-Client tracking</a>. Then put your time where it pays.</p>
-<p>Want a team to run it? Our <a href="/services/social-media-marketing">social media marketing service</a> covers the calendar, content, community management, ads and reporting. Read <a href="/post/how-much-time-does-social-media-take">how much time social media really takes</a> before you decide.</p>
+<p>Want a team to run it? Our <a href="/services/social-media-marketing">social media marketing service</a> covers the calendar, content, community management, ads and reporting, or you can <a href="/services/social-media-packages">build a social media package</a> around the platforms you picked. Read <a href="/post/how-much-time-does-social-media-take">how much time social media really takes</a> before you decide.</p>

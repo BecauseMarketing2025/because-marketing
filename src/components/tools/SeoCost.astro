@@ -1,0 +1,70 @@
+---
+// SEO cost calculator for /post/how-much-does-seo-cost: five choices -> a typical market price range.
+// Prices are market averages (SEO_COST in data/calculators.ts), never our own.
+import { u } from '../../data/url';
+import { SEO_COST } from '../../data/calculators';
+import EmailResults from '../calc/EmailResults.astro';
+const qs = [
+  { k: 'who', q: 'Who would do the work?', o: [['freelancer', 'A freelancer'], ['agency', 'An agency']], on: 'agency' },
+  { k: 'area', q: 'Where are your customers?', o: [['city', 'One city or town'], ['metro', 'A big metro or state'], ['national', 'Nationwide']], on: 'city' },
+  { k: 'comp', q: 'How crowded is your market?', o: [['low', 'Few rivals'], ['mid', 'Average'], ['high', 'Very crowded']], on: 'mid' },
+  { k: 'content', q: 'New pages or articles each month?', o: [['none', 'None'], ['some', '1 to 3'], ['lots', '4 or more']], on: 'some' },
+  { k: 'site', q: 'What shape is your website in?', o: [['good', 'Good'], ['work', 'Needs work']], on: 'good' },
+];
+---
+<section class="sc" aria-labelledby="seo-cost-calculator">
+  <h2 id="seo-cost-calculator">SEO cost calculator</h2>
+  <p>Answer five quick questions to see what SEO typically costs for a business like yours.</p>
+  <div class="calc sc__calc" data-sc data-m={JSON.stringify(SEO_COST)}>
+    <form class="calc__form card" onsubmit="return false">
+      {qs.map((f) => (
+        <fieldset><legend>{f.q}</legend><div class="seg">
+          {f.o.map(([v, l]) => <><input type="radio" name={`sc-${f.k}`} id={`sc-${f.k}-${v}`} value={v} data-i={f.k} checked={v === f.on} /><label for={`sc-${f.k}-${v}`}>{l}</label></>)}
+        </div></fieldset>
+      ))}
+      <div class="field"><label for="sc-value">Profit from one new customer <output data-o="value">$500</output></label><input class="range" id="sc-value" type="range" min="50" max="10000" step="50" value="500" data-i="value" /></div>
+    </form>
+    <div class="calc__res" aria-live="polite">
+      <p class="kicker">Typical monthly cost</p>
+      <p class="calc__big sc__big" data-o="range"></p>
+      <ul class="calc__rows">
+        <li><span>First year</span><span data-o="year"></span></li>
+        <li><span>New customers a month to cover it</span><span data-o="even"></span></li>
+      </ul>
+      <a class="btn btn--fire" href={u('/services/seo')}>See our SEO service</a>
+      <p class="calc__note">A planning range, not a quote and not our price list. It starts from average local SEO prices in an <a href="https://ahrefs.com/blog/seo-pricing/" target="_blank" rel="noopener">Ahrefs poll of 439 providers</a>. The adjustments for market, content and website are our own estimates.</p>
+    </div>
+  </div>
+  <EmailResults name="seo-estimate" from="[data-sc]" prefix="seo_" title="Email me my estimate" note="Get this range and what it’s based on. Optional." />
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-sc]');
+  if (root) {
+    const M = JSON.parse(root.dataset.m!) as Record<string, Record<string, number>> & { spread: number };
+    const pick = (k: string) => M[k][root.querySelector<HTMLInputElement>(`[data-i="${k}"]:checked`)!.value];
+    const o = (k: string) => root.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+    const value = root.querySelector<HTMLInputElement>('[data-i="value"]')!;
+    const $ = (x: number) => '$' + x.toLocaleString('en-US');
+    const to50 = (x: number) => Math.round(x / 50) * 50;
+    const calc = () => {
+      const mid = pick('who') * pick('area') * pick('comp') * pick('content') * pick('site');
+      const lo = to50(mid * (1 - M.spread)), hi = to50(mid * (1 + M.spread)), v = +value.value;
+      const a = Math.ceil(lo / v), b = Math.ceil(hi / v);
+      o('range').textContent = `${$(lo)}–${$(hi)}`;
+      o('year').textContent = `${$(lo * 12)}–${$(hi * 12)}`;
+      o('even').textContent = a === b ? String(a) : `${a} to ${b}`;
+      o('value').textContent = $(v);
+      value.style.setProperty('--p', `${((v - +value.min) / (+value.max - +value.min)) * 100}%`);
+    };
+    root.addEventListener('input', calc); calc();
+  }
+</script>
+<style>
+  .sc { margin: 2.4em 0; }
+  .sc__calc { grid-template-columns: minmax(0, 1fr); }
+  .sc__calc .calc__res { position: relative; top: 0; }
+  .sc__big { font-size: clamp(32px, 7vw, 60px); white-space: nowrap; }
+  .sc .calc__res .btn { color: #140700; text-decoration: none; }
+  .sc__calc ul { list-style: none; padding: 0; }
+  .sc__calc li { margin: 0; }
+</style>
