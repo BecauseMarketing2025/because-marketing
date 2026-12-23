@@ -96,6 +96,8 @@ void main(){
       gl!.uniform1f(uL, h * .25);
       gl!.drawArrays(gl!.TRIANGLES, 0, 3);
     };
+    // The intro's line gets its first frame drawn early: compiling the shader as the burn starts would stall it.
+    if (c.closest('[data-intro]') && document.documentElement.classList.contains('intro')) raf = requestAnimationFrame(frame);
     new IntersectionObserver(([e]) => {
       on = e.isIntersecting;
       if (on && !raf) raf = requestAnimationFrame(frame);
