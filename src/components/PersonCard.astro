@@ -1,0 +1,46 @@
+---
+// About page: one person in the leadership pair (Brandon, then Stephen). Fire-lit portrait, story (slot),
+// a row of number key points (numbers only, so the row lines up) and a LinkedIn link.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+interface Props { id: string; label: string; name: string; role: string; photo: ImageMetadata; alt: string; stats: { n: string; t: string }[]; linkedin: string }
+const { id, label, name, role, photo, alt, stats, linkedin } = Astro.props;
+---
+<article class="person card" id={id} aria-labelledby={`${id}-name`}>
+  <div class="person-pic">
+    <Image src={photo} alt={alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+  </div>
+  <div class="person-copy">
+    <p class="kicker">{label}</p>
+    <h2 class="person-name" id={`${id}-name`}>{name}</h2>
+    <p class="person-role">{role}</p>
+    <div class="person-story"><slot /></div>
+    <dl class="person-stats">
+      {stats.map((c) => <div><dt>{c.t}</dt><dd>{c.n}</dd></div>)}
+    </dl>
+    <a class="link-arrow" href={linkedin} target="_blank" rel="noopener">Connect with {name.split(' ')[0]} on LinkedIn <Icon name="arrow" /></a>
+  </div>
+</article>
+
+<style>
+  .person { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; padding: 0; overflow: hidden; scroll-margin-top: calc(var(--header-h) + 24px); }
+  .person-pic { position: relative; display: flex; align-items: center; justify-content: center; padding: 40px 24px;
+    background: radial-gradient(75% 60% at 50% 45%, rgba(255,120,30,.6), rgba(255,59,31,.2) 60%, transparent), linear-gradient(180deg, #1a0f0c, #2a120a); }
+  /* Stephen's portrait only exists at 258px wide, so neither photo is shown much bigger than that. */
+  .person-pic :global(img) { display: block; width: min(100%, 290px); height: auto; }
+  .person-copy { padding: clamp(24px, 4vw, 52px); align-self: center; }
+  .person-story :global(p) { color: var(--ink-2); line-height: 1.6; margin: 0 0 14px; }
+  .person-name { font: 850 clamp(28px, 3.4vw, 46px)/1 var(--display); text-transform: uppercase; margin: 0 0 10px; }
+  .person-role { font-weight: 700; margin: 0 0 20px; }
+  .person-story :global(a) { color: var(--fire-3); text-decoration: underline; text-underline-offset: 3px; }
+  .person-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 26px 0; padding-top: 24px; border-top: 1px solid var(--line); }
+  .person-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; }
+  .person-stats dt { font-size: 13.5px; line-height: 1.35; color: var(--ink-2); }
+  .person-stats dd { margin: 0; justify-self: start; width: fit-content; font: 900 clamp(26px, 2.4vw, 34px)/1 var(--display); background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  @media (max-width: 1100px) { .person-stats { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 860px) {
+    .person { grid-template-columns: 1fr; }
+    .person-pic :global(img) { width: 230px; }
+  }
+</style>
