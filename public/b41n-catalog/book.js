@@ -1,0 +1,496 @@
+/* B41N song catalog: a flip book.
+   catalog.json holds the songs (edit it to change a title, story or status), lyrics.json the lyrics.
+   Sections: DATA · PAGES · BOOK (page turning) · PLAYER · SHORTLIST · FIND · LYRICS · BOOT */
+'use strict';
+{
+const EMAIL = 'brandon@becausemarketing.net';
+const AUDIO = window.B41N_AUDIO || 'https://static.wixstatic.com/mp3/';
+const LINKS = [
+  ['Spotify', 'https://open.spotify.com/artist/33MRGkT8FYfpb4xpUBDYyz'],
+  ['Apple Music', 'https://music.apple.com/us/artist/b41n/1895133879'],
+  ['YouTube Music', 'https://music.youtube.com/channel/UC8YmzUWmkRSKebI9ilE49jg'],
+  ['Tidal', 'https://tidal.com/artist/78416168'],
+  ['Deezer', 'https://www.deezer.com/us/artist/386951611'],
+  ['TikTok', 'https://www.tiktok.com/@brandonjbain'],
+  ['All platforms', 'https://distrokid.com/hyperfollow/b41n'],
+];
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const I = {
+  play: '<svg viewBox="0 0 24 24" class="solid i-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="solid i-pause"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>',
+  mark: '<svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg>',
+};
+
+/* ---------- DATA ---------- */
+let cols = [], songs = [], byId = {}, lyricsP = null;
+const COUNTRY = ['hard-way-home', 'porch-light-gospels', 'blood-and-bones', 'lipstick-letters'];
+const NIGHT = new Set(['neon-vibes', 'retrospective']);           // collections printed on black paper
+const SLEEVED = new Set(['hard-way-home', 'porch-light-gospels', 'blood-and-bones', 'lipstick-letters', 'neon-vibes']); // covers that already carry their title
+const SLEEVE_ART = { retrospective: 'retro', 'wabi-sabi': 'wabi', singles: 'singles' };
+const SPARE = { 'neon-vibes': ['neon-vibes-bg'], all: ['cover', 'embers', 'singles', 'retro-bg', 'cover-back'], 'hard-way-home': ['cover', 'singles', 'cover-back'], 'porch-light-gospels': ['singles', 'cover'], 'blood-and-bones': ['cover-back', 'cover', 'singles'], 'lipstick-letters': ['cover', 'singles-bg'] };
+const bg = (c) => `img/${(SLEEVE_ART[c.id] || c.id)}-bg.webp`;
+const loadLyrics = () => (lyricsP ||= fetch('lyrics.json').then((r) => r.json()));
+
+function wave(s, cls = '') {
+  const bars = (s.wave || '').split('').map((ch) => `<i style="height:${10 + (parseInt(ch, 36) / 35) * 90}%"></i>`).join('');
+  return `<div class="wave ${cls}" data-wave="${s.id}">${bars}</div>`;
+}
+/** Song artwork: its own cover, or a B41N sleeve cut from the catalog's art when the song has none. */
+function art(s, cls = '') {
+  if (s.cover) return `<div class="art ${cls}"><img src="img/songs/${s.id}.webp" alt="" draggable="false"></div>`;
+  const n = s.n * 37 % 100, pool = SPARE[s.col.id] || SPARE.all;
+  return `<div class="art set ${cls}" style="background-image:url(img/${pool[s.n % pool.length]}.webp);background-position:${n}% ${15 + (n * 3) % 70}%"><i class="foil"></i></div>`;
+}
+
+/* ---------- PAGES ---------- */
+let single = false, pages = [], at = {}, last = 0;
+const page = (key, cls, html, name = '') => ({ key, cls, html, name });
+const foilLogo = '<i class="foil logo" role="img" aria-label="B41N"></i>';
+
+function songBlock(s) {
+  const facts = [s.voice && (s.voice === 'Duet' ? 'Male and female duet' : `${s.voice} voice`), COUNTRY.includes(s.col.id) ? s.col.genre : s.tags.join(', ') || (s.col.id === 'singles' ? '' : s.col.genre)].filter(Boolean).join(' · ');
+  const status = s.status === 'unavailable' ? '<span class="tag off">Unavailable</span>' : s.status === 'available' ? '<span class="tag">Available</span>' : '';
+  return `<article class="song ${s.style || s.lyric ? '' : 'bare'}" data-song="${s.id}">
+    ${art(s)}
+    <div class="body">
+      <h3>${esc(s.title)}${s.explicit ? ' <abbr title="Explicit lyrics">E</abbr>' : ''}</h3>
+      <p class="facts">${facts ? `<span>${esc(facts)}</span>` : ''}${status}</p>
+      ${s.story ? `<p class="story">${esc(s.story)}</p>` : ''}
+      ${s.style ? `<p class="style">${esc(s.style)}.</p>` : ''}
+    </div>
+    ${s.lyric ? `<blockquote>“${esc(s.lyric)}”</blockquote>` : ''}
+    <div class="deck">
+      ${s.audio ? `<button class="play" data-play="${s.id}" aria-label="Play ${esc(s.title)}">${I.play}</button>${wave(s)}<time>${mmss(s.sec)}</time>`
+      : `<p class="soon">${s.yt ? `<a href="https://www.youtube.com/watch?v=${s.yt}" target="_blank" rel="noopener">Listen on YouTube</a>` : 'Demo on request'}</p>`}
+      ${s.acoustic ? `<button class="txt" data-play="${s.id}" data-ac="1">Acoustic</button>` : ''}
+      ${s.lyrics ? `<button class="txt" data-lyrics="${s.id}">Lyrics</button>` : ''}
+      <button class="mark" data-star="${s.id}" aria-label="Shortlist ${esc(s.title)}" aria-pressed="false">${I.mark}</button>
+    </div>
+  </article>`;
+}
+const poster = (c, s) => page(`p-${c.id}`, 'dark poster', `<div class="full" style="background-image:url(${bg(c)})"></div>
+  <blockquote><p>${esc(s.lyric)}</p><cite>${esc(s.title)}</cite></blockquote>${s.audio ? `<button class="pill" data-play="${s.id}">${I.play}<span>Play the song</span></button>` : ''}`, c.name);
+const sleeve = (c) => `<div class="record" data-col="${c.id}"><div class="disc"><i></i></div><div class="sleeve"><img src="img/${SLEEVE_ART[c.id] || c.id}.webp" alt="${esc(c.name)} cover" draggable="false">${SLEEVED.has(c.id) ? '' : `<div class="slt"><b>${esc(c.name)}</b><i class="foil"></i></div>`}</div></div>`;
+const trackRow = (s, i) => `<li data-song="${s.id}"><button class="play" data-play="${s.id}" ${s.audio ? '' : 'disabled'} aria-label="Play ${esc(s.title)}"><em>${i + 1}</em>${I.play}</button><button class="name" data-go="${s.id}">${esc(s.title)}</button><time>${s.sec ? mmss(s.sec) : ''}</time></li>`;
+
+function buildPages() {
+  const P = [], ready = songs.filter((s) => s.audio).length, coll = cols.filter((c) => c.id !== 'singles').length;
+  const aboutText = `<p class="lead">B41N is the songwriting identity of Brandon J. Bain, a Texas-based songwriter creating honest, emotionally driven music for today’s artists.</p>
+    <p>His catalog moves through modern country, Americana, folk, pop, and cinematic influences, pairing memorable hooks with vivid storytelling and conversational lyrics. The songs explore love, regret, ambition, family, faith, heartbreak, and the quiet moments that shape who we become.</p>
+    <p>Every song begins with an emotion, an idea, or a line that feels true. From stripped-down acoustic confessionals to bold, radio-ready anthems, the goal remains the same: write songs that connect quickly, linger after the final note, and give an artist something meaningful to make their own.</p>
+    <p class="sign">Piano, songwriting, guitar</p>`;
+  P.push(page('cover', 'cover hard', `<div class="full" style="background-image:url(img/cover.webp)"></div>${foilLogo}<p class="sub">The song catalog</p><p class="by">Songs by Brandon J. Bain</p><button class="pill open" data-turn="1"><span>Open the book</span></button><i class="sheen"></i>`, 'Cover'));
+  if (!single) P.push(page('end1', 'dark hard end', '<div class="full" style="background-image:url(img/embers.webp)"></div>'));
+  P.push(page('title', 'paper title', `<div class="mid">${foilLogo}<h1>${songs.length} songs looking for the right voice</h1><p>${coll} collections and ${cols.at(-1).songs.length} singles by Texas songwriter Brandon J. Bain, open to artists, managers, publishers, labels, and music supervisors.</p></div>
+    <ul class="how"><li><b>Listen</b>Press play on any song. It keeps playing while you turn pages.</li><li><b>Read</b>Open the lyrics beside the demo.</li><li><b>Shortlist</b>Tap the bookmark, then send your list from the back of the book.</li></ul>`, 'Title page'));
+  if (!single) P.push(page('portrait', 'dark', '<div class="full" style="background-image:url(img/portrait.webp)"></div>'));
+  P.push(page('about', 'paper about', `${single ? '<div class="banner" style="background-image:url(img/portrait.webp)"></div>' : ''}<h2>About</h2>${aboutText}`, 'About'));
+  P.push(page('contents', 'paper contents', `<h2>Contents</h2><ol>${cols.map((c) => `<li><button data-go="${c.id}"><span class="thumb"><img src="img/${SLEEVE_ART[c.id] || c.id}.webp" alt="" draggable="false"></span><span class="n"><b>${esc(c.name)}</b><small>${esc(c.genre)}. ${esc(c.voice)}</small></span><span class="q">${c.songs.length}<small>songs</small></span><span class="pg" data-pg="${c.id}"></span></button></li>`).join('')}</ol>
+    <p class="also"><button data-go="licensing">Licensing</button><button data-go="shortlist">Your shortlist</button><button data-go="contact">Contact</button></p>`, 'Contents'));
+  const n = (f) => songs.filter(f).length;
+  const briefs = [['A female lead', 'female', FILTERS.female], ['A male lead', 'male', FILTERS.male], ['Country', 'country', FILTERS.country], ['Pop, rock and indie', 'pop', FILTERS.pop], ['An acoustic version', 'acoustic', FILTERS.acoustic], ['Under three and a half minutes', 'short', FILTERS.short], ['Singles and new releases', 'new', FILTERS.new]];
+  P.push(page('brief', 'dark brief', `<div class="full" style="background-image:url(img/embers.webp)"></div><h2>What are you looking&nbsp;for?</h2><ul>${briefs.map(([t, k, f]) => `<li><button data-brief="${k}"><span>${t}</span><b>${n(f)}</b></button></li>`).join('')}</ul><p>${ready} demos are ready to play.</p>`, 'Find by brief'));
+
+  for (const c of cols) {
+    const night = NIGHT.has(c.id) ? 'dark night' : 'paper';
+    const head = `<p class="genre">${esc(c.genre)}. ${esc(c.voice)}</p><h2 class="${c.name.length > 14 ? 'lg' : ''}">${esc(c.name)}</h2><p class="desc">${esc(c.about)}</p>`;
+    const list = `<ol class="tracks ${c.songs.length > 9 ? 'tight' : ''}">${c.songs.map(trackRow).join('')}</ol>`;
+    const back = `<div class="full dim" style="background-image:url(${bg(c)})"></div>`;
+    if (single) {
+      P.push(page(c.id, 'dark opener', `${back}${sleeve(c)}${head}`, c.name));
+      P.push(page(`t-${c.id}`, 'dark opener list', `${back}<h2 class="sm">${esc(c.name)}</h2>${list}`, c.name));
+      for (const s of c.songs) { P.push(page(s.id, `${night} songs one`, songBlock(s), c.name)); }
+    } else {
+      P.push(page(c.id, 'dark opener left', `${back}${sleeve(c)}`, c.name));
+      P.push(page(`t-${c.id}`, 'dark opener right', `${back}${head}${list}`, c.name));
+      const start = P.length;
+      // Songs with nothing written about them yet sit three to a page, the rest two.
+      let i = 0;
+      while (i < c.songs.length) {
+        const three = c.songs.slice(i, i + 3), take = three.length === 3 && three.every((s) => !s.story) ? 3 : 2;
+        const set = c.songs.slice(i, i + take); i += take;
+        P.push({ ...page(set[0].id, `${night} songs n${set.length}`, set.map(songBlock).join(''), c.name), ids: set.map((s) => s.id) });
+      }
+      if ((P.length - start) % 2) P.push(poster(c, c.songs.slice(0, -2).filter((s) => s.lyric && s.lyric.length < 80).sort((a, b) => b.lyric.length - a.lyric.length)[0]));
+    }
+  }
+  P.push(page('licensing', 'paper legal', `<h2>Licensing</h2>
+    <h3>Who it’s for</h3><p>Recording artists, producers, publishers, music supervisors, filmmakers, advertisers, and other approved creative partners.</p>
+    <h3>What’s possible</h3><p>Artist cuts, co-writing, publishing partnerships, and synchronization licensing for film, television, advertising, digital media, and other commercial uses.</p>
+    <h3>Who owns it</h3><p>All songs, lyrics, melodies, compositions, and related intellectual property remain the property of Brandon J. Bain and their respective rights holders unless otherwise agreed to in writing. No song may be recorded, reproduced, distributed, altered, licensed, or commercially used without prior written authorization and an executed agreement.</p>
+    <h3>Next step</h3><p>Shortlist the songs you want to talk about and send the list. For availability, publishing information, or permission requests, write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`, 'Licensing'));
+  P.push(page('shortlist', 'dark short', `<div class="full dim" style="background-image:url(img/retro-bg.webp)"></div><h2>Your shortlist</h2><div data-shortlist></div>`, 'Shortlist'));
+  P.push(page('contact', 'dark contact', `<div class="full" style="background-image:url(img/singles-bg.webp)"></div><div class="mid">${foilLogo}<h2>Let’s get a song cut</h2><a class="pill" href="mailto:${EMAIL}?subject=B41N%20song%20catalog"><span>Email Brandon</span></a><p class="mail">${EMAIL}</p></div><div class="links">${LINKS.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div><p class="fine">© ${new Date().getFullYear()} B41N. All rights reserved.</p>`, 'Contact'));
+  if (!single) P.push(page('end2', 'dark hard end', '<div class="full" style="background-image:url(img/embers.webp);transform:scaleX(-1)"></div>'));
+  P.push(page('back', 'cover hard back', `<div class="full" style="background-image:url(img/cover-back.webp)"></div>${foilLogo}<p class="by">becausemarketing.net</p>`, 'Back cover'));
+
+  pages = P; at = {};
+  P.forEach((p, i) => { p.i = i; at[p.key] = i; (p.ids || []).forEach((id) => { at[id] = i; }); });
+  last = single ? P.length - 1 : P.length / 2;
+  if (!single && P.length % 2) console.error('The book needs an even number of pages, got', P.length);
+}
+const gauge = Object.assign(document.createElement('div'), { id: 'gauge', inert: true }); document.body.append(gauge);
+const spreadOf = (i) => (single ? i : Math.ceil(i / 2));
+const leftOf = (s) => (single ? null : pages[2 * s - 1]);
+const rightOf = (s) => (single ? pages[s] : pages[2 * s]);
+
+function render(p, side) {
+  const el = document.createElement('div');
+  if (!p) { el.className = 'page none'; return el; }
+  el.className = `page ${p.cls} ${side}`;
+  const plain = /cover|end|poster/.test(p.cls) || p.key === 'portrait' || p.key === 'cover';
+  el.innerHTML = `${p.html}${plain ? '' : `<footer><span>${esc(p.name)}</span><b>${p.i}</b></footer>`}`;
+  $$('[data-pg]', el).forEach((x) => { x.textContent = at[x.dataset.pg]; });
+  $$('[data-shortlist]', el).forEach(fillShortlist);
+  sync(el);
+  // Copy varies a lot in length: step the type down until this page fits, and remember the step.
+  if (p.fit === undefined) {
+    gauge.replaceChildren(el);
+    for (p.fit = 0; p.fit < 4 && el.scrollHeight - el.clientHeight > 1; p.fit++) el.classList.add(`fit${p.fit + 1}`);
+    el.remove();
+  }
+  for (let i = 1; i <= p.fit; i++) el.classList.add(`fit${i}`);
+  return el;
+}
+
+/* ---------- BOOK ---------- */
+const stage = $('#stage'), book = $('#book');
+let W = 640, H = 800, z = 1, cur = 0, leaves = [], queued = null, L, R, stackL, stackR, peek = null;
+const N = () => (single ? 9 : 12);                       // strips a page is cut into so it can bend
+
+function measure() {
+  const r = stage.getBoundingClientRect(), was = single;
+  single = r.width < 1000 && r.height > r.width * 0.95;
+  if (single) { W = 390; z = (r.width - 20) / W; H = clamp((r.height - 14) / z, 590, 760); z = Math.min(z, (r.height - 14) / H); }
+  else { W = 640; H = 800; z = Math.min((r.width - (r.width > 1000 ? 170 : 24)) / (2 * W), (r.height - 34) / H); }
+  document.documentElement.classList.toggle('single', single);
+  $('#hint').textContent = innerHeight < 480 ? 'Turn your phone upright for bigger pages.' : matchMedia('(pointer: coarse)').matches ? 'Swipe to turn the page. Tap play on any song.' : 'Drag a page or use the arrow keys. Press play on any song.';
+  const s = document.documentElement.style;
+  s.setProperty('--z', z); s.setProperty('--W', `${W * z}px`); s.setProperty('--H', `${H * z}px`); s.setProperty('--h', `${H}px`);
+  return was !== single;
+}
+function layout(keepKey) {
+  buildPages();
+  book.innerHTML = '<div class="board l"></div><div class="board r"></div><div class="edge l"></div><div class="edge r"></div><div class="slot l"></div><div class="slot r"></div>';
+  [L, R, stackL, stackR] = [$('.slot.l', book), $('.slot.r', book), $('.edge.l', book), $('.edge.r', book)];
+  leaves = []; peek = null; queued = null;
+  cur = clamp(spreadOf(at[keepKey] ?? 0), 0, last);
+  put(L, leftOf(cur), 'l'); put(R, rightOf(cur), 'r'); settle();
+  $('#rail').max = last;
+  $('.ticks').innerHTML = cols.map((c) => `<i style="left:${(spreadOf(at[c.id]) / last) * 100}%"></i>`).join('');
+}
+const put = (slot, p, side) => { slot.replaceChildren(render(p, side)); slot.classList.toggle('empty', !p); };
+
+/** Everything that follows the current spread: shift, page stack, address, labels, neighbours. */
+function settle() {
+  const f = cur / last;
+  book.classList.toggle('at-front', cur === 0); book.classList.toggle('at-back', cur === last);
+  book.style.setProperty('--shift', single ? '0px' : cur === 0 ? `${(-W * z) / 2}px` : cur === last ? `${(W * z) / 2}px` : '0px');
+  stackL.style.width = `${cur === 0 ? 0 : 2 + f * 11}px`; stackR.style.width = `${cur === last ? 0 : 2 + (1 - f) * 11}px`;
+  $('#prev').disabled = cur === 0; $('#next').disabled = cur === last;
+  const rail = $('#rail'); rail.value = cur; rail.style.setProperty('--f', `${f * 100}%`);
+  const l = leftOf(cur), r = rightOf(cur), main = [r, l].find((p) => p && p.name) || r || l;
+  const nums = [l, r].filter(Boolean).map((p) => p.i);
+  $('#where').textContent = main.key === 'cover' || main.key === 'back' ? main.name : single ? `${main.name} · ${nums[0]}` : `${main.name} · ${nums.join('–')} of ${pages.length - 1}`;
+  $('#live').textContent = `${main.name}, page ${nums.join(' and ')}`;
+  const key = (l && l.name ? l : main).key;
+  try { history.replaceState(null, '', key === 'cover' ? location.pathname + location.search : `#${key}`); } catch {}
+  for (const s of [cur - 1, cur + 1]) if (s >= 0 && s <= last) for (const p of [leftOf(s), rightOf(s)]) if (p) for (const m of p.html.matchAll(/img\/[\w/-]+\.webp/g)) new Image().src = m[0];
+}
+
+/** A turning page: vertical strips, each hinged on the one before, front and back printed on both faces. */
+function makeLeaf(from, to) {
+  const fwd = to > from, front = fwd ? rightOf(from) : rightOf(to), back = fwd ? leftOf(to) : leftOf(from);
+  const hard = !!((front && /hard/.test(front.cls)) || (back && /hard/.test(back.cls)));
+  const n = hard ? 1 : N(), w = (W * z) / n, el = document.createElement('div');
+  el.className = `leaf${hard ? ' board-leaf' : ''}`; el.inert = true; el.setAttribute('aria-hidden', 'true');
+  const F = render(front, 'r'), B = back ? render(back, 'l') : Object.assign(document.createElement('div'), { className: 'page paper blank l' });
+  const strips = []; let host = el;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('div'); s.className = 'strip'; s.style.width = `${w}px`; s.style.left = i ? `${w}px` : 0;
+    const face = (cls, src, off) => {
+      const f = document.createElement('div'); f.className = `face ${cls}`; f.style.width = `${w + (hard || i === n - 1 ? 0 : 1.5)}px`;
+      const c = src.cloneNode(true); c.style.marginLeft = `${-off / z}px`; f.append(c);
+      const sh = document.createElement('i'); sh.className = 'shade'; f.append(sh); s.append(f); return sh;
+    };
+    const a = face('f', F, i * w), b = face('b', B, (n - 1 - i) * w - (hard || i === n - 1 ? 0 : 1.5));
+    host.append(s); host = s; strips.push({ s, a, b });
+  }
+  const cast = [document.createElement('div'), document.createElement('div')];
+  cast[0].className = 'cast l'; cast[1].className = 'cast r'; if (!Math.min(from, to)) cast[0].hidden = true; if (Math.max(from, to) === last) cast[1].hidden = true; book.append(...cast, el);
+  return { from, to, fwd, el, cast, strips, hard, t: 0, raf: 0 };
+}
+/** t runs 0 to 1 as the page goes from right to left. The free edge leads, then trails, like paper in the air. */
+function pose(leaf) {
+  const t = leaf.fwd ? leaf.t : 1 - leaf.t, A = -180 * t, n = leaf.strips.length;
+  const bend = leaf.hard ? 0 : 82 * Math.sin(2 * Math.PI * t) + 10 * Math.sin(Math.PI * t);
+  // Pages in the air stack in order: first one up is on top where it left, underneath where it lands.
+  const rank = leaves.length - leaves.indexOf(leaf), up1 = (t < 0.5) === leaf.fwd;
+  leaf.el.style.transform = `translateZ(${7 + (up1 ? rank : -rank) * 0.7}px)`;
+  const angle = (i) => clamp(A + bend * (0.5 - (n > 1 ? i / (n - 1) : 0.5)), -180, 0);
+  const dark = (i) => Math.sin((angle(clamp(i, 0, n - 1)) * Math.PI) / -180), rgba = (v) => `rgba(26,10,2,${v.toFixed(3)})`;
+  leaf.strips.forEach(({ s, a, b }, i) => {
+    s.style.transform = `rotateY(${angle(i) - (i ? angle(i - 1) : 0)}deg)`;
+    // Shade runs smoothly from strip to strip, so the bend reads as one curve.
+    const near = (dark(i - 1) + dark(i)) / 2, far = (dark(i) + dark(i + 1)) / 2;
+    a.style.background = `linear-gradient(90deg,${rgba(0.52 * near)},${rgba(0.52 * far)})`;
+    b.style.background = `linear-gradient(270deg,${rgba(0.36 * near)},${rgba(0.36 * far)})`;
+  });
+  const up = Math.sin(Math.PI * t);
+  leaf.cast[1].style.opacity = t < 0.5 ? up * 0.75 : up * 0.35; leaf.cast[0].style.opacity = t > 0.5 ? up * 0.75 : up * 0.25;
+}
+function run(leaf, target, ms, done) {
+  cancelAnimationFrame(leaf.raf);
+  const a = leaf.t, t0 = performance.now(), ease = leaf.dragged ? (x) => 1 - (1 - x) ** 3 : (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
+  const step = (now) => {
+    const x = clamp((now - t0) / ms, 0, 1); leaf.t = a + (target - a) * ease(x); pose(leaf);
+    if (x < 1) leaf.raf = requestAnimationFrame(step); else done();
+  };
+  leaf.raf = requestAnimationFrame(step);
+}
+function lift(from, to) {
+  const leaf = makeLeaf(from, to); leaves.push(leaf);
+  if (leaf.fwd) put(R, rightOf(to), 'r'); else put(L, leftOf(to), 'l');
+  pose(leaf); return leaf;
+}
+function drop(leaf) { leaf.el.remove(); leaf.cast.forEach((c) => c.remove()); leaves = leaves.filter((x) => x !== leaf); }
+function land(leaf, ms = 1000) {
+  leaf.landing = true; cur = leaf.to; settle();
+  run(leaf, 1, ms, () => {
+    if (leaf.fwd) put(L, leftOf(leaf.to), 'l'); else put(R, rightOf(leaf.to), 'r');
+    drop(leaf);
+    if (!leaves.length && queued !== null) { const q = queued; queued = null; go(q); }
+  });
+}
+function fallBack(leaf, ms = 420) {
+  leaf.dragged = true;
+  run(leaf, 0, ms, () => { if (leaf.fwd) put(R, rightOf(leaf.from), 'r'); else put(L, leftOf(leaf.from), 'l'); drop(leaf); });
+}
+/** Turn to a spread. Quick presses overlap; a far jump riffles a few pages on the way. */
+function go(to) {
+  to = clamp(to, 0, last);
+  if (peek) { const p = peek; peek = null; if (p.to === to) { land(p, 850); return; } p.el.style.display = 'none'; cancelAnimationFrame(p.raf); if (p.fwd) put(R, rightOf(p.from), 'r'); else put(L, leftOf(p.from), 'l'); drop(p); }
+  if (to === cur) return;
+  if (calm.matches) { cur = to; put(L, leftOf(cur), 'l'); put(R, rightOf(cur), 'r'); book.animate([{ opacity: 0.2 }, { opacity: 1 }], 220); settle(); return; }
+  const fwd = to > cur;
+  if (leaves.some((l) => l.fwd !== fwd || !l.landing) || leaves.length > 3) { queued = to; return; }
+  const span = Math.abs(to - cur), hops = span > 6 ? 4 : span > 2 ? 3 : 1, from = cur;
+  if (hops === 1) { land(lift(cur, to)); return; }
+  const stops = Array.from({ length: hops }, (_, i) => (i === hops - 1 ? to : from + (fwd ? 1 : -1) * (i + 1)));
+  stops.forEach((s, i) => setTimeout(() => { if (cur !== (i ? stops[i - 1] : from)) return; land(lift(cur, s), 820 + i * 60); }, i * 130));
+}
+const goKey = (k) => { if (k in at) go(spreadOf(at[k])); };
+
+/* dragging and edge peeling */
+let drag = null;
+book.addEventListener('pointerdown', (e) => {
+  if (e.button || calm.matches || e.target.closest('button,a,input,.wave')) return;
+  drag = { x: e.clientX, y: e.clientY, id: e.pointerId, leaf: null, time: e.timeStamp };
+});
+addEventListener('pointermove', (e) => {
+  if (drag && e.pointerId === drag.id) {
+    const dx = e.clientX - drag.x;
+    if (!drag.leaf) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - drag.y)) return;
+      const to = cur + (dx < 0 ? 1 : -1);
+      if (to < 0 || to > last || leaves.some((l) => l !== peek)) { drag = null; return; }
+      if (peek && peek.to === to) { drag.leaf = peek; peek = null; cancelAnimationFrame(drag.leaf.raf); }
+      else { if (peek) { fallBack(peek, 1); peek = null; } drag.leaf = lift(cur, to); }
+      drag.t0 = drag.leaf.t; drag.leaf.dragged = true; document.documentElement.classList.add('grabbing');
+    }
+    const range = W * z * (single ? 1.05 : 1.7);
+    drag.leaf.t = clamp(drag.t0 + (drag.leaf.fwd ? -dx : dx) / range, 0, 1); drag.v = (e.clientX - (drag.px ?? e.clientX)) / Math.max(1, e.timeStamp - (drag.pt ?? e.timeStamp)); drag.px = e.clientX; drag.pt = e.timeStamp;
+    pose(drag.leaf); return;
+  }
+  if (e.pointerType !== 'mouse' || single || calm.matches || e.buttons) return;
+  const r = book.getBoundingClientRect(), y = e.clientY > r.top && e.clientY < r.bottom, m = 40 * z, over = !e.target.closest?.('button,a,dialog,.player,.rail,.top');
+  const side = y && over && cur !== last && R.firstChild && inEdge(R, e.clientX, 1, m) ? 1 : y && over && cur !== 0 && inEdge(L, e.clientX, -1, m) ? -1 : 0;
+  book.classList.toggle('edge-hot', !!side);
+  if (side && !peek && !leaves.length) { peek = lift(cur, cur + side); peek.dragged = true; run(peek, 0.055, 320, () => {}); }
+  else if (!side && peek) { const p = peek; peek = null; fallBack(p, 260); }
+});
+const inEdge = (slot, x, dir, m) => { const b = slot.getBoundingClientRect(); return dir > 0 ? x > b.right - m && x < b.right + 6 : x < b.left + m && x > b.left - 6; };
+const release = (e) => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag; drag = null; document.documentElement.classList.remove('grabbing');
+  if (!d.leaf) {
+    if (peek && e.type === 'pointerup') go(peek.to);
+    else if (single && e.type === 'pointerup' && !e.target.closest('button,a') && Math.abs(e.clientX - d.x) < 6) { const f = e.clientX / innerWidth; if (f > 0.86) go(cur + 1); else if (f < 0.14) go(cur - 1); }
+    return;
+  }
+  const flick = d.leaf.fwd ? d.v < -0.35 : d.v > 0.35;
+  if (flick || d.leaf.t > 0.36) land(d.leaf, 300 + 520 * (1 - d.leaf.t)); else fallBack(d.leaf);
+};
+addEventListener('pointerup', release); addEventListener('pointercancel', release);
+$('#prev').onclick = () => go((queued ?? cur) - 1);
+$('#next').onclick = () => go((queued ?? cur) + 1);
+$('#rail').oninput = (e) => { const s = +e.target.value, p = [leftOf(s), rightOf(s)].find((x) => x && x.name); e.target.style.setProperty('--f', `${(s / last) * 100}%`); $('#where').textContent = p ? p.name : ''; };
+$('#rail').onchange = (e) => go(+e.target.value);
+
+/* ---------- PLAYER ---------- */
+const audio = new Audio(); audio.preload = 'none';
+let now = null, ac = false;
+function play(id, acoustic = false) {
+  const s = byId[id]; if (!s || !s.audio) return;
+  if (now === s && ac === acoustic) { if (audio.paused) start(); else audio.pause(); return; }
+  now = s; ac = acoustic; audio.src = AUDIO + (acoustic ? s.acoustic : s.audio); start();
+  $('#player').hidden = false; $('#hint').classList.add('gone');
+  $('#pcover').innerHTML = art(s); $('#ptitle').textContent = s.title; $('#pcol').textContent = acoustic ? `${s.col.name}, acoustic version` : s.col.name;
+  $('#pwave').innerHTML = $(':scope > *', Object.assign(document.createElement('div'), { innerHTML: wave(s) })).innerHTML;
+  $('#pdur').textContent = mmss(s.sec); $('#plyr').hidden = !s.lyrics;
+  if ('mediaSession' in navigator) { try { navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: 'B41N', album: s.col.name }); } catch {} }
+  sync(document); tick();
+}
+const start = () => audio.play().catch((e) => { if (e.name !== 'AbortError') toast('That demo would not load. Check your connection and try again.'); });
+function step(d) { const list = songs.filter((s) => s.audio), i = list.indexOf(now); play(list[(i + d + list.length) % list.length].id); }
+function tick() {
+  const d = audio.duration || (now ? now.sec : 0), f = d ? audio.currentTime / d : 0;
+  $('#pnow').textContent = mmss(audio.currentTime || 0); if (audio.duration) $('#pdur').textContent = mmss(audio.duration);
+  $('#pwave').setAttribute('aria-valuenow', Math.round(f * 100));
+  const paint = (w, f) => { const b = w.children, k = Math.round(f * b.length); for (let i = 0; i < b.length; i++) b[i].classList.toggle('on', i < k); };
+  paint($('#pwave'), f);
+  if (now) $$(`[data-wave="${now.id}"]`).forEach((w) => paint(w, f));
+}
+function sync(root) {
+  const on = !audio.paused;
+  $$('[data-play]', root).forEach((b) => { const me = now && b.dataset.play === now.id && !!b.dataset.ac === ac; b.classList.toggle('on', !!(me && on)); });
+  $$('[data-song]', root).forEach((b) => b.classList.toggle('live', !!now && b.dataset.song === now.id));
+  $$('.record', root).forEach((b) => b.classList.toggle('spin', !!now && on && b.dataset.col === now.col.id));
+  $$('[data-star]', root).forEach((b) => { const y = short.has(b.dataset.star); b.classList.toggle('on', y); b.setAttribute('aria-pressed', y); });
+  $('#pplay').classList.toggle('on', on); $('#pplay').setAttribute('aria-label', on ? 'Pause' : 'Play');
+  if (now) $('#pstar').classList.toggle('on', short.has(now.id));
+}
+for (const ev of ['play', 'pause']) audio.addEventListener(ev, () => sync(document));
+audio.addEventListener('timeupdate', tick);
+audio.addEventListener('ended', () => step(1));
+$('#pplay').onclick = () => now && (audio.paused ? start() : audio.pause());
+$('#pnext').onclick = () => step(1); $('#pprev').onclick = () => (audio.currentTime > 4 ? (audio.currentTime = 0) : step(-1));
+$('#pcover').onclick = () => now && goKey(now.id);
+$('#plyr').onclick = () => now && showLyrics(now.id);
+$('#pstar').onclick = () => now && star(now.id);
+const seek = (w, x) => { const b = w.getBoundingClientRect(); if (audio.duration) { audio.currentTime = clamp((x - b.left) / b.width, 0, 0.999) * audio.duration; tick(); } };
+$('#pwave').addEventListener('pointerdown', (e) => { const w = e.currentTarget; seek(w, e.clientX); w.setPointerCapture(e.pointerId); w.onpointermove = (m) => seek(w, m.clientX); w.onpointerup = w.onpointercancel = () => { w.onpointermove = null; }; });
+$('#pwave').addEventListener('keydown', (e) => { const d = { ArrowRight: 5, ArrowLeft: -5 }[e.key]; if (d && audio.duration) { e.stopPropagation(); audio.currentTime = clamp(audio.currentTime + d, 0, audio.duration - 1); } });
+if ('mediaSession' in navigator) for (const [k, f] of [['nexttrack', () => step(1)], ['previoustrack', () => step(-1)], ['play', start], ['pause', () => audio.pause()]]) try { navigator.mediaSession.setActionHandler(k, f); } catch {}
+
+/* ---------- SHORTLIST ---------- */
+const short = new Set(store.get('b41n-shortlist') || []);
+function star(id) {
+  if (short.has(id)) short.delete(id); else { short.add(id); toast(`${byId[id].title} is on your shortlist`); }
+  store.set('b41n-shortlist', [...short]); count(); sync(document); $$('[data-shortlist]').forEach(fillShortlist);
+}
+const count = () => { const c = $('.count'); c.textContent = short.size; c.hidden = !short.size; };
+const picked = () => [...short].map((id) => byId[id]).filter(Boolean);
+const listText = () => picked().map((s, i) => `${i + 1}. ${s.title} (${s.col.name}${s.sec ? `, ${mmss(s.sec)}` : ''})`).join('\n');
+function fillShortlist(el) {
+  const p = picked(), max = single ? 8 : 12;
+  if (!p.length) { el.innerHTML = '<p class="lead">Nothing here yet.</p><p>Tap the bookmark on any song and it lands on this page, ready to send. Your list stays on this device.</p><button class="pill" data-go="contents"><span>Browse the collections</span></button>'; return; }
+  const body = `Hi Brandon,\n\nI went through the B41N catalog and would like to talk about:\n\n${listText()}\n\n`;
+  el.innerHTML = `<ol class="tracks">${p.slice(0, max).map((s, i) => `<li data-song="${s.id}"><button class="play" data-play="${s.id}" ${s.audio ? '' : 'disabled'} aria-label="Play ${esc(s.title)}"><em>${i + 1}</em>${I.play}</button><button class="name" data-go="${s.id}">${esc(s.title)}<small>${esc(s.col.name)}</small></button><button class="mark on" data-star="${s.id}" aria-label="Remove ${esc(s.title)}">${I.mark}</button></li>`).join('')}</ol>${p.length > max ? `<p>And ${p.length - max} more in your email.</p>` : ''}
+    <div class="acts"><a class="pill" href="mailto:${EMAIL}?subject=${encodeURIComponent('B41N shortlist')}&body=${encodeURIComponent(body)}"><span>Email this list</span></a><button class="txt" data-copy>Copy it instead</button></div>`;
+  sync(el);
+}
+
+/* ---------- FIND ---------- */
+const FILTERS = {
+  female: (s) => /Female|Duet/.test(s.voice) || s.col.voice === 'Female voice', male: (s) => /^Male|Duet/.test(s.voice) || (!s.voice && s.col.voice === 'Male voice'),
+  duet: (s) => s.voice === 'Duet', country: (s) => COUNTRY.includes(s.col.id) || s.tags.includes('Country'),
+  pop: (s) => !COUNTRY.includes(s.col.id) && (s.col.id !== 'singles' || s.tags.some((t) => /Pop|Rock|Indie|EDM|R&B/.test(t))),
+  acoustic: (s) => !!s.acoustic, short: (s) => s.audio && s.sec < 210, new: (s) => s.col.id === 'singles',
+};
+const CHIP = { female: 'Female voice', male: 'Male voice', duet: 'Duet', country: 'Country', pop: 'Pop, rock, indie', acoustic: 'Acoustic version', short: 'Under 3:30', new: 'Singles' };
+let active = new Set();
+function search() {
+  const q = $('#q').value.trim().toLowerCase().replace(/’/g, "'"), hay = (s) => `${s.title} ${s.story || ''} ${s.style || ''} ${s.lyric || ''} ${s.col.name} ${s.col.genre} ${s.tags.join(' ')} ${s.words || ''}`.toLowerCase().replace(/’/g, "'");
+  const hits = songs.filter((s) => [...active].every((k) => FILTERS[k](s)) && (!q || hay(s).includes(q)));
+  if (q) hits.sort((a, b) => b.title.toLowerCase().includes(q) - a.title.toLowerCase().includes(q));
+  $('#found').textContent = hits.length === 1 ? '1 song' : `${hits.length} songs`;
+  $('#results').innerHTML = hits.map((s) => `<li data-song="${s.id}"><button class="play" data-play="${s.id}" ${s.audio ? '' : 'disabled'} aria-label="Play ${esc(s.title)}">${I.play}</button><button class="name" data-go="${s.id}"><b>${esc(s.title)}</b><small>${esc(s.col.name)}</small></button><time>${s.sec ? mmss(s.sec) : ''}</time><button class="mark" data-star="${s.id}" aria-label="Shortlist ${esc(s.title)}">${I.mark}</button></li>`).join('');
+  $$('#chips button').forEach((b) => b.setAttribute('aria-pressed', active.has(b.dataset.chip)));
+  sync($('#find'));
+}
+function openFind(keys = []) {
+  active = new Set(keys); $('#q').value = ''; search(); if (!$('#find').open) $('#find').show(); $('#lyrics').close(); panel();
+  loadLyrics().then((l) => songs.forEach((s) => { s.words = (l[s.id] || '').replace(/\s+/g, ' '); })).catch(() => {});
+  if (!keys.length && !single) $('#q').focus();
+}
+$('#chips').innerHTML = Object.entries(CHIP).map(([k, t]) => `<button data-chip="${k}" aria-pressed="false">${t}</button>`).join('');
+$('#q').oninput = search;
+$('#openFind').onclick = () => ($('#find').open ? $('#find').close() : openFind());
+
+/* ---------- LYRICS ---------- */
+async function showLyrics(id) {
+  const s = byId[id]; $('#find').close(); $('#ltitle').textContent = s.title; $('#ltext').textContent = 'Loading…'; if (!$('#lyrics').open) $('#lyrics').show(); panel();
+  try {
+    const l = (await loadLyrics())[id] || '';
+    const head = /^\[?\s*((final|pre|post)?[\s-]*(verse|chorus|bridge|intro|outro|hook|pre-?chorus|tag|refrain|instrumental)[^a-z]*(\d+)?[\w\s()[\]-]{0,14})\]?$/i;
+    $('#ltext').innerHTML = l.split('\n').map((x) => (!x ? '<br>' : head.test(x) ? `<h3>${esc(x.replace(/[[\]]/g, '').trim().toLowerCase().replace(/^./, (c) => c.toUpperCase()))}</h3>` : `<p>${esc(x)}</p>`)).join('');
+  } catch { lyricsP = null; $('#ltext').textContent = 'The lyrics would not load. Try again in a moment.'; }
+  $('#lyrics').scrollTop = 0;
+}
+
+/* ---------- BOOT ---------- */
+let toastT; const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); };
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button,a'); if (!b) return; const d = b.dataset;
+  if (b.closest('.leaf')) return;
+  if (d.play) play(d.play, !!d.ac);
+  else if (d.star) star(d.star);
+  else if (d.lyrics) showLyrics(d.lyrics);
+  else if (d.go) { if (innerWidth < 1240) $('#find').close(); goKey(d.go); }
+  else if (d.turn) go(cur + +d.turn);
+  else if (d.brief) openFind([d.brief]);
+  else if (d.chip) { if (active.has(d.chip)) active.delete(d.chip); else active.add(d.chip); search(); }
+  else if ('copy' in d) navigator.clipboard.writeText(listText()).then(() => toast('Shortlist copied'), () => toast('Copying is blocked in this browser'));
+  else if (b.classList.contains('x')) b.closest('dialog').close();
+});
+addEventListener('keydown', (e) => {
+  if (e.target.matches('input[type=search]') && e.key !== 'Escape') return;
+  if (e.key === 'Escape') { $('#find').close(); $('#lyrics').close(); }
+  if (e.target.id === 'rail' || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); $('#next').click(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); $('#prev').click(); }
+  else if (e.key === 'Home') go(0); else if (e.key === 'End') go(last);
+  else if (e.key === ' ' && now && !e.target.closest('button,a')) { e.preventDefault(); $('#pplay').click(); }
+});
+$('#full').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {}));
+if (!document.fullscreenEnabled) $('#full').hidden = true;
+const keyNow = () => (leftOf(cur)?.name ? leftOf(cur) : rightOf(cur) || leftOf(cur)).key;
+function refit() {
+  const k = keyNow();
+  if (measure()) { layout(k); return; }
+  leaves.slice().forEach((l) => { cancelAnimationFrame(l.raf); drop(l); }); peek = null;
+  pages.forEach((p) => { delete p.fit; }); put(L, leftOf(cur), 'l'); put(R, rightOf(cur), 'r'); settle();
+}
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(refit, 120); });
+/** On wide screens an open panel sits beside the book instead of on top of it. */
+let beside = false;
+function panel() {
+  const want = innerWidth >= 1240 && !!$('dialog[open]');
+  if (want !== beside) { beside = want; document.documentElement.classList.toggle('panel', want); refit(); }
+}
+$$('dialog').forEach((d) => d.addEventListener('close', panel));
+addEventListener('hashchange', () => goKey(location.hash.slice(1)));
+addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { const s = document.documentElement.style; s.setProperty('--mx', (e.clientX / innerWidth).toFixed(3)); s.setProperty('--my', (e.clientY / innerHeight).toFixed(3)); } }, { passive: true });
+
+/* embers drifting up behind the book */
+function embers() {
+  const c = $('#embers'), g = c.getContext('2d'); let w, h, P = [];
+  const size = () => { w = c.width = innerWidth; h = c.height = innerHeight; P = Array.from({ length: Math.min(46, w / 26) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 0.6 + Math.random() * 1.7, v: 0.12 + Math.random() * 0.4, p: Math.random() * 6 })); };
+  size(); addEventListener('resize', size);
+  const f = (t) => { if (!document.hidden) { g.clearRect(0, 0, w, h); for (const e of P) { e.y -= e.v; e.x += Math.sin(t / 2400 + e.p) * 0.22; if (e.y < -5) { e.y = h + 5; e.x = Math.random() * w; } g.globalAlpha = 0.25 + 0.4 * Math.abs(Math.sin(t / 1300 + e.p)); g.fillStyle = e.r > 1.5 ? '#ffae2b' : '#ff6a13'; g.beginPath(); g.arc(e.x, e.y, e.r, 0, 7); g.fill(); } } requestAnimationFrame(f); };
+  if (!calm.matches) requestAnimationFrame(f);
+}
+
+fetch('catalog.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((data) => {
+  cols = data; let n = 0;
+  songs = cols.flatMap((c) => c.songs.map((s) => Object.assign(s, { col: c, n: ++n }))); byId = Object.fromEntries(songs.map((s) => [s.id, s]));
+  measure(); count(); layout(location.hash.slice(1) || 'cover'); embers();
+  document.documentElement.classList.add('ready');
+}).catch((e) => { console.error(e); stage.innerHTML = `<p class="fail">The catalog would not load. Refresh the page, or write to ${EMAIL}.</p>`; });
+}
