@@ -34,7 +34,7 @@ for (const url of OLD) {
   if (legacyRedirects[url]) {
     if (!existsSync(file) || !readFileSync(file, 'utf8').includes('http-equiv="refresh"')) missing.push(`${url} (redirect page missing)`);
     else redirected++;
-  } else if (existsSync(file)) kept++;
+  } else if (existsSync(file) || existsSync(`dist${url}/index.html`)) kept++;
   else missing.push(url);
 }
 console.log(`Old URLs: ${OLD.length} · kept at same path: ${kept} · 301 redirected: ${redirected} · forwarded to Wix by 404: ${wix}`);

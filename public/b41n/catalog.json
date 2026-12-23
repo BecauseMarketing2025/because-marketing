@@ -1,0 +1,1158 @@
+[
+ {
+  "id": "hard-way-home",
+  "name": "Hard Way Home",
+  "genre": "Modern country",
+  "voice": "Male voice",
+  "about": "Hard Way Home is a contemporary country collection built around conversational storytelling, emotionally direct hooks, and modern Nashville production. The songs blend acoustic country foundations with pop, rock, rhythmic phrasing, and occasional spoken-sung delivery, moving between swagger, humor, heartbreak, self-awareness, and redemption. It is designed for male performers who want current, commercially accessible songs that still feel grounded in honest country writing.",
+  "songs": [
+   {
+    "id": "all-the-things-i-cant-change",
+    "title": "All the Things I Can’t Change",
+    "voice": "Male",
+    "tags": [
+     "Country"
+    ],
+    "story": "A reflective song about accepting regret, limitations, and the parts of life that cannot be repaired or rewritten.",
+    "style": "Acoustic-forward modern country with Americana grit, understated verses, and a gradual emotional build",
+    "lyric": "Can you accept me accepting all the things I can’t change",
+    "status": "available",
+    "sec": 215,
+    "wave": "2454cdegfsrnpryzxwyyywpbecgmrroosspnvwwvyywyxdbharstttjkljwxzyvbbg6klmma",
+    "audio": "d12b1c_94206857d79d49998ae6be3ea6bff0d3.mp3",
+    "yt": "mibLbGnOSWA",
+    "cover": "11900429",
+    "lyrics": true
+   },
+   {
+    "id": "dont-say-i-didnt-warn-you",
+    "title": "Don’t Say I Didn’t Warn You",
+    "voice": "Male",
+    "tags": [
+     "Country"
+    ],
+    "story": "A darkly playful warning about a dangerously captivating woman and the man foolish enough to believe he can handle her.",
+    "style": "Modern country-rock with swagger, driving percussion, dark pop energy, and a sharp title hook",
+    "lyric": "She’s a huntress, with a line of sight. She gets what she wants when it’s in her mind",
+    "status": "available",
+    "sec": 221,
+    "wave": "3367ddcekrsplemustwtuswuvtmponlqhquuuzuwtxvvzxcabeccdcrutyyxxpowywksuvy6",
+    "audio": "d12b1c_87bf17223d8c4ceda9ce397dad0bfef3.mp3",
+    "acoustic": "d12b1c_c1d6e640553042209df5b27297f4badc.mp3",
+    "yt": "nDkIodLMPok",
+    "cover": "30a813e0",
+    "lyrics": true
+   },
+   {
+    "id": "fix-me",
+    "title": "Fix Me",
+    "voice": "Male",
+    "tags": [
+     "Country"
+    ],
+    "story": "A vulnerable confession from a man who wants love but knows another person cannot do all the work of repairing him.",
+    "style": "Emotional modern country with trap influence, written to pitch to Morgan Wallen",
+    "lyric": "Seven summers of fun don’t add up, to wakin’ every morning lying next to you",
+    "status": "available",
+    "notice": "Not affiliated with or endorsed by Morgan Wallen.",
+    "sec": 202,
+    "wave": "7689gjojollkoolphmssuvvttx5amqorqorlswvxxyvwytxuuiqfmfhemklkpozyyzfged51",
+    "audio": "d12b1c_236773333e0d442189686748360e3eb3.mp3",
+    "acoustic": "d12b1c_d2a96ba5576c466fa9faac55d53bcea2.mp3",
+    "yt": "qHyHiuSEIhY",
+    "cover": "169ad10e",
+    "lyrics": true
+   },
+   {
+    "id": "haunted-house",
+    "title": "Haunted House",
+    "voice": "Male",
+    "tags": [
+     "Indie"
+    ],
+    "story": "A man tries to destroy every physical reminder of a lost relationship, only to discover he is the haunted house.",
+    "style": "Dark acoustic country-folk ballad with fingerpicked guitar, raw vocals, atmospheric electric swells, and cinematic tension",
+    "lyric": "Packed up some things, threw ’em into my truck. Poured out the gas, struck a match and lit it up",
+    "status": "available",
+    "sec": 275,
+    "wave": "8bdegghglllmklmnmoonolhkoomnpnonmmlmqppprorkhdnnopusuieerttqvihqwuuwzxq2",
+    "audio": "d12b1c_25936dcb853c4e76914ab2fa2f1df47a.mp3",
+    "yt": "h6ASd1Ur0Dc",
+    "lyrics": true
+   },
+   {
+    "id": "how-do-you-do",
+    "title": "How Do You Do",
+    "voice": "Male",
+    "tags": [],
+    "story": "A playful attraction song about meeting a woman who instantly becomes the only person in the room and wrecks the narrator’s carefully ordered life.",
+    "style": "Rhythmic modern country-pop with conversational verses, flirtatious energy, and a large melodic chorus",
+    "lyric": "How do you do it so easily? How do you do what you’re doin’ to me?",
+    "status": "available",
+    "sec": 222,
+    "wave": "27779eesopdedbfkmilijkkolmnmkjmnlmnoooljrqrqtrttnprssnbbnokltuyswsqqtzwf",
+    "audio": "d12b1c_fff39ae756c7425784b6cd54ada1d6c3.mp3",
+    "yt": "AgGqTuWynmc",
+    "lyrics": true
+   },
+   {
+    "id": "ima-need-a-minute",
+    "title": "I’ma Need a Minute",
+    "voice": "Male",
+    "tags": [
+     "Country"
+    ],
+    "story": "A blindsided man struggles to process a breakup that his partner has clearly been considering far longer than he realized.",
+    "style": "Texas spoken-country fused with ghostly harmonies and a modern rock pulse",
+    "lyric": "You’re surprisingly calm to be droppin’ this bomb",
+    "status": "available",
+    "sec": 235,
+    "wave": "5686dbfcedfgffjnlmopmqqnjrjllmpnmslpoqrqqqqrnqllkrrrglrquhamvrvpzsupvqzk",
+    "audio": "d12b1c_6f743c08c9094f8da76569662458588c.mp3",
+    "yt": "b183BHPDClU",
+    "lyrics": true
+   },
+   {
+    "id": "lovin-me-the-hard-way",
+    "title": "Lovin’ Me the Hard Way",
+    "voice": "Male",
+    "tags": [],
+    "story": "A self-aware man recognizes the patience, forgiveness, and emotional labor required to keep loving him through his worst habits.",
+    "style": "Modern rap-country with R&B and gospel influence, spoken-rhythmic verses, a halftime trap-country sway, and melodic hooks",
+    "lyric": "Let’s just get through this day and I pray you keep lovin’ me the hard way",
+    "status": "available",
+    "sec": 214,
+    "wave": "248566c8f9ehgjfhgjhcjikfggejfcggieehhgeklljgeijfdfdcdgkkmhnnoombdb5mwzv7",
+    "audio": "d12b1c_a0a5328e50144f2a87a90aa1775e8d85.mp3",
+    "yt": "ZqL4Pzm__wk",
+    "lyrics": true
+   },
+   {
+    "id": "miss-you-missing-me",
+    "title": "Miss You Missing Me",
+    "voice": "Male",
+    "tags": [
+     "Country"
+    ],
+    "story": "A layered heartbreak song about missing not only a former partner, but also the feeling of being deeply wanted and missed by them.",
+    "style": "Contemporary country heartbreak with intimate verses, atmospheric production, and an emotionally expansive chorus",
+    "lyric": "I hate it that you’re sad, but to me it’s bittersweet",
+    "status": "available",
+    "sec": 243,
+    "wave": "aemgbghfiimefmfkdmnmoolmdptqonnljkimlksnoqttuysrpnqrstzprgfhedjrockoqth4",
+    "audio": "d12b1c_4c60996e172e4ee2b0d9ae615c7aba63.mp3",
+    "yt": "XVml7UxatuE",
+    "lyrics": true
+   },
+   {
+    "id": "thank-god-for-exs",
+    "title": "Thank God for Ex’s",
+    "voice": "Male",
+    "tags": [
+     "Country"
+    ],
+    "story": "A lighthearted love song that thanks the former partners whose mistakes and departures ultimately led the narrator to the right person.",
+    "style": "Upbeat modern country-pop with bright acoustic rhythm and playful storytelling",
+    "lyric": "If I see him on the street, I might punch him in his face, but I may just shake his hand",
+    "status": "available",
+    "sec": 238,
+    "wave": "78aafeeechkpprmprneiiqptrnprjhhpustruskghhihghmstxwwvwjeeeaijttzoekkssub",
+    "audio": "d12b1c_bd4ba1f540424ca7a2ab16c91a0a13c2.mp3",
+    "yt": "kAg469_CU1I",
+    "lyrics": true
+   },
+   {
+    "id": "this-ones-gonna-hurt",
+    "title": "This One’s Gonna Hurt",
+    "voice": "Male",
+    "tags": [
+     "Country"
+    ],
+    "story": "A man sees the heartbreak coming but remains too emotionally invested to step out of its path.",
+    "style": "Modern country breakup anthem with vulnerable verses, rising tension, and a powerful chorus payoff",
+    "lyric": "This one’s gonna hurt like a mother, who’s had it up to here",
+    "status": "available",
+    "sec": 210,
+    "wave": "9878efddegcijrrpsrqqqlejkprqqroprrrrvstsrtihrpstwsuuxzuxyqecekutwvgmjklh",
+    "audio": "d12b1c_34874474a84743508ba1ceb1208a055a.mp3",
+    "yt": "qhGHt5-I1Qo",
+    "cover": "7c7fb385",
+    "lyrics": true,
+    "acoustic": "d12b1c_c97158a5e808426eb20f58289054bd8d.mp3"
+   },
+   {
+    "id": "wrong-answers-only",
+    "title": "Wrong Answers Only",
+    "voice": "Male",
+    "tags": [
+     "Country"
+    ],
+    "story": "A playful romantic song in which a man uses ridiculous comparisons and deliberately terrible answers to express how much he loves someone.",
+    "style": "Modern country-pop with conversational phrasing, humor, romantic charm, and a sticky hook",
+    "lyric": "When you ask, ‘How much you love me?’ I’m giving you wrong answers only",
+    "status": "available",
+    "sec": 190,
+    "wave": "4464798aafjoljmnqnoqlrmq6belohmfa7acnmpnploomj9amhnlib898inqztwqvsw8c874",
+    "audio": "d12b1c_ef62ea89446b406abe93ebd9c2165eb6.mp3",
+    "acoustic": "d12b1c_edb1ca1f9b774436958e150b923e440a.mp3",
+    "yt": "YeeXQEV04ys",
+    "cover": "bc27a9c0",
+    "lyrics": true
+   }
+  ]
+ },
+ {
+  "id": "porch-light-gospels",
+  "name": "Porch Light Gospels",
+  "genre": "Classic country",
+  "voice": "Male voice and duet",
+  "about": "Porch Light Gospels is a timeless country collection rooted in clear storytelling, traditional melodies, organic instrumentation, and emotionally straightforward lyrics. The songs explore faith, family, parenthood, commitment, sacrifice, heartbreak, and the life lessons passed down through generations. It is designed for performers who favor warm, classic country arrangements and songs that feel familiar, sincere, and built to endure.",
+  "songs": [
+   {
+    "id": "cold-shoulder",
+    "title": "Cold Shoulder",
+    "voice": "Duet",
+    "tags": [
+     "Country"
+    ],
+    "story": "A couple caught between pride and reconciliation discovers that even after a bitter disagreement, the warmth between them may not be gone for good.",
+    "style": "Clean, traditional country duet with call-and-response vocals, acoustic guitar, restrained electric fills, and a warm midtempo arrangement",
+    "lyric": "And you’ll never get the cold shoulder from this warm heart",
+    "status": "available",
+    "sec": 165,
+    "wave": "54564ieighmlniekqsvsssstuijoosqrptsvtrrzvqqszvsnmxuvsurrlkhlptsuutb68740",
+    "audio": "d12b1c_c943d99e14a54510ba84e1633bdc9c72.mp3",
+    "yt": "Ya2XFs8fb-8",
+    "lyrics": true
+   },
+   {
+    "id": "gods-plan",
+    "title": "God’s Plan",
+    "voice": "Male",
+    "tags": [
+     "Country"
+    ],
+    "story": "A skeptical man begins to recognize that the signs, grace, and unlikely turns in his life may be evidence of something greater than chance.",
+    "style": "Traditional faith-country with an acoustic foundation, warm piano, and an uplifting chorus built for a sincere, grounded vocal",
+    "lyric": "There’s too many signs for it all to be chance",
+    "status": "available",
+    "sec": 225,
+    "wave": "1479bfadbliigqlpnqmpjwtuwsvwpefqjqnrrqnwutwvvwzwrvqfgefdetlmoumokxsutla6",
+    "audio": "d12b1c_08bff85769ea4a788da6d235f641428e.mp3",
+    "yt": "yNccn_SAKrA",
+    "cover": "46b0d9e2",
+    "lyrics": true
+   },
+   {
+    "id": "grew-my-heart-in-two",
+    "title": "Grew My Heart in Two",
+    "voice": "Male",
+    "tags": [
+     "Country"
+    ],
+    "story": "A father reflects on how raising his two daughters transformed his understanding of love, purpose, and the fleeting years of parenthood.",
+    "style": "Warm, family-centered country with acoustic guitar, bright electric lift, steady drums, light steel accents, and an upbeat country-rock edge",
+    "lyric": "’Til two little girls grew my heart in two",
+    "status": "unavailable",
+    "sec": 220,
+    "wave": "8babihljlhmiqrsqqrvvyyyxyxnuttuvvuswxwxxwxyyuvxolotpqqpqqrxyyvxuwwxyyzs0",
+    "audio": "d12b1c_7325f5a3dbe74a9f9c85dcea6870772c.mp3",
+    "yt": "oCX6DNqo3Zg",
+    "cover": "8de7e312",
+    "lyrics": true
+   },
+   {
+    "id": "lifes-a-dash",
+    "title": "Life’s a Dash",
+    "voice": "Male",
+    "tags": [
+     "Country"
+    ],
+    "story": "A father-to-son anthem about protecting the brief stretch of life between birth and death by choosing purpose, faith, family, and personal conviction.",
+    "style": "Anthemic country-rock with acoustic foundations, driving drums, bold electric-guitar lift, and a forceful, conviction-heavy male vocal",
+    "lyric": "The dates on your headstone don’t matter now. It’s the dash between, so make that damn dash count",
+    "status": "available",
+    "sec": 223,
+    "wave": "676cdfffjkihqpouooorh8flmmqlkmlkklkppqsqprqc6gioqrttsrkctwwyzvwxvedihlie",
+    "audio": "d12b1c_803a2d49a64f44f5b4bdd5358c3cb8f9.mp3",
+    "acoustic": "d12b1c_a0e50251eeed4ae7b6a0c33e29639985.mp3",
+    "yt": "sWCRMVkDVnA",
+    "cover": "45244f70",
+    "lyrics": true
+   },
+   {
+    "id": "lifes-not-fair-but-its-still-good",
+    "title": "Life’s Not Fair (But It’s Still Good)",
+    "voice": "Male",
+    "tags": [
+     "Country"
+    ],
+    "story": "A hard-living country narrator confronts frustration, close calls, and disappointment while choosing gratitude for the imperfect life he still gets to call his own.",
+    "style": "Driving modern country with a gritty vocal, acoustic verses, punchy electric guitars, and full-band chorus energy",
+    "lyric": "When I’m on top of the world or beaten and bruised, I remember life’s not fair, but it’s still good",
+    "status": "available",
+    "sec": 235,
+    "wave": "cahaklkhmkjokkklpqqsspsqrgmmpnlnozqttusssqkijlkjrissuxtstzrqvqrrrdgemmob",
+    "audio": "d12b1c_cf11aef95b3448d5a07aadfdb98e3408.mp3",
+    "yt": "NPgXlVbRnnQ",
+    "cover": "c182c2f9",
+    "lyrics": true
+   },
+   {
+    "id": "jose-cuervo-was-a-friend-of-mine",
+    "title": "Jose Cuervo Was a Friend of Mine",
+    "voice": "Male",
+    "tags": [],
+    "story": "A newly sober man looks back on his tequila-soaked years with humor and affection before saying goodbye to the drinking buddy who stayed far too long.",
+    "style": "Playful classic country with honky-tonk and Tex-Mex influence, lively percussion, subtle mariachi color, and a barroom singalong chorus",
+    "lyric": "Jose Cuervo was a friend of mine. His amigos, little salt and lime",
+    "status": "available",
+    "sec": 213,
+    "wave": "4445dcbfcmkljbtuwwzwuspqsruuvvrtuutssrwmnnpsomlnijlkiklnolgvtxyzxwwurt96",
+    "audio": "audio/jose-cuervo-was-a-friend-of-mine.mp3",
+    "cover": "own",
+    "lyrics": true
+   },
+   {
+    "id": "whatever-it-takes-part-1",
+    "title": "Whatever It Takes (Part 1)",
+    "voice": "Male",
+    "tags": [
+     "Country"
+    ],
+    "story": "The first chapter of a sweeping relationship story follows two people promising to endure the mistakes, heartbreaks, and sacrifices required to build a life together.",
+    "style": "Classic country story-song with warm acoustic guitar, traditional melodic phrasing, organic instrumentation, and a gradually expanding chorus",
+    "lyric": "I’ll do whatever it takes, heartbreaks and mistakes, ’cause I’m willing to bend, and I’m willing to break",
+    "status": "available",
+    "sec": 252,
+    "wave": "49aadccbdccgegllmnkllijkjljlmlnmpppnokbbbghje6ddhiihfhxvwzvyzxwxvxxqdec1",
+    "audio": "d12b1c_a08e21471af249d5be45d01a33343022.mp3",
+    "yt": "mJetSccxn_U",
+    "cover": "4221a134",
+    "lyrics": true
+   },
+   {
+    "id": "whatever-it-took-part-2",
+    "title": "Whatever It Took (Part 2)",
+    "voice": "Male",
+    "tags": [
+     "Country"
+    ],
+    "story": "Years later, a man looks back on life, healing, family, devastating loss, and the faithful woman who helped carry them through every chapter of their life together.",
+    "style": "Cinematic traditional-country ballad with weathered male vocals, acoustic guitar, restrained steel and fiddle colors, and a slow emotional build",
+    "lyric": "Whatever it took, to get through it all. That’s what we did when we stumble and fall",
+    "status": "available",
+    "sec": 193,
+    "wave": "37687hkgkklkkjfsrqtutuvxlbposusvwtrttwttwxuptrtwwuwvhfkipvuwzysqurussra2",
+    "audio": "d12b1c_7ebef829df8f4aebbe004e320ab8e0eb.mp3",
+    "yt": "xhuM5OC8EB8",
+    "cover": "fc2cff23",
+    "lyrics": true
+   }
+  ]
+ },
+ {
+  "id": "blood-and-bones",
+  "name": "Blood & Bones",
+  "genre": "Modern folk country",
+  "voice": "Male voice",
+  "about": "Blood & Bones is a folk-country collection rooted in acoustic storytelling, raw emotion, and the quiet weight of the things that shape a life. These songs explore ambition, family, legacy, inner conflict, lingering love, and the unexpected ways purpose reveals itself. With weathered Americana sound, the album favors honesty over polish and reflection over spectacle. It is music for artists who want songs that feel lived-in.",
+  "songs": [
+   {
+    "id": "die-your-hero",
+    "title": "Die Your Hero",
+    "voice": "Male",
+    "tags": [
+     "Country"
+    ],
+    "story": "A man wrestles with ambition, self-doubt, and the fear of disappointing his family before realizing that being remembered as their hero matters more than recognition from the world.",
+    "style": "Raw acoustic folk-country with close-mic vocals, fingerpicked guitar, restrained Americana instrumentation, and a vulnerable chorus confessional",
+    "lyric": "Tryin’ to be the man that my kids think I am, will I ever get it right",
+    "status": "available",
+    "sec": 230,
+    "wave": "9ace8gbbb7ddbhhg8gajjkjjdbfjgjihgglmnqoqpootxzxzyxba8da94666jnooohhrqg51",
+    "audio": "d12b1c_99fd5db53246481998bbb0d456bf7208.mp3",
+    "yt": "XqkOaVNoMrg",
+    "lyrics": true
+   },
+   {
+    "id": "everything-i-never-knew-i-always-wanted",
+    "title": "Everything I Never Knew I Always Wanted",
+    "voice": "Male",
+    "tags": [
+     "Country"
+    ],
+    "story": "A man discovers that the love, family, and ordinary life he never planned for have become the very things that make his life complete.",
+    "style": "Warm, reflective folk-country with organic acoustic guitar, intimate storytelling, understated percussion, and a gradually widening chorus",
+    "lyric": "You’re everything I never knew I always wanted",
+    "status": "available",
+    "sec": 213,
+    "wave": "885fehgjfdgmmmklkpondlnmlnnmnmbkmlqpoookbcntuqusvrvprtvwrlkkhntxvvuzsrn1",
+    "audio": "d12b1c_63876189d92845ec8e371deaa13b4a28.mp3",
+    "yt": "-vj6LEs9SXY",
+    "lyrics": true
+   },
+   {
+    "id": "i-never-think-about-you",
+    "title": "I Never Think About You",
+    "voice": "Male",
+    "tags": [],
+    "story": "A man repeatedly insists that he never thinks about a former love while every detail of his confession proves that she is still constantly on his mind.",
+    "style": "Soulful indie folk-country with acoustic-string grit, conversational phrasing, and subtle mandolin or fiddle textures that let humor and heartbreak share the same breath",
+    "lyric": "Do you never think of me this much too?",
+    "status": "available",
+    "sec": 205,
+    "wave": "5896dce9bgfeciljjijiiilnlllorqsrqsrkljlwyzwhdeemkjqvtrtrqg7eddessunmlaaf",
+    "audio": "d12b1c_675ba47b9c254c54bf9320691014eed4.mp3",
+    "yt": "ghd0wVQInSE",
+    "lyrics": true
+   },
+   {
+    "id": "the-one-you-feed-two-wolves",
+    "title": "The One You Feed (Two Wolves)",
+    "voice": "Male",
+    "tags": [
+     "Country"
+    ],
+    "story": "A man confronts the opposing forces inside himself and recognizes that his choices determine whether fear and anger or courage and hope become stronger.",
+    "style": "Dark, driving folk-country with rhythmic acoustic guitar, earthy percussion, and an anthemic chorus that turns an old parable into a personal reckoning",
+    "lyric": "There’s a war inside us all, two wolves fighting for your heart",
+    "status": "available",
+    "sec": 242,
+    "wave": "cdgiiff8c8aegfdcgkmllmooiljkkkkjjljgotttustujhkokmppnkoqorrsvzpvxumjssub",
+    "audio": "d12b1c_166a82037238459f9a88b364f325f555.mp3",
+    "yt": "6d3avgnKArU",
+    "lyrics": true
+   }
+  ]
+ },
+ {
+  "id": "lipstick-letters",
+  "name": "Lipstick Letters",
+  "genre": "Modern country",
+  "voice": "Female voice",
+  "about": "Lipstick Letters is a bold modern-country collection written for female performers with unmistakable personality. The songs blend sharp humor, resilience, vulnerability, faith, and strength with contemporary Nashville production, direct storytelling, and memorable hooks. Built for artists who can deliver both fire and tenderness without losing authenticity.",
+  "songs": [
+   {
+    "id": "dont-let-the-door-hit-ya",
+    "title": "Don’t Let the Door Hit Ya",
+    "voice": "Female",
+    "tags": [
+     "Country"
+    ],
+    "story": "A woman finally runs out of patience with a lying, excuse-making man and sends him packing with one last unforgettable Southern farewell.",
+    "style": "Bold modern country-rock with clipped talk-sung verses, acoustic drive, punchy electric guitars, sharp humor, and a rowdy singalong chorus",
+    "lyric": "Daddy’s on his way and there ain’t no witnesses",
+    "status": "available",
+    "sec": 195,
+    "wave": "36465eddgcgahcmkmkhllpqpoqqjegminmnnpproprrqoqttpqthqptwtjjnssprtmzqmsxn",
+    "audio": "d12b1c_8c280b7b3664478983eb92b9af2e3858.mp3",
+    "yt": "YgFJmhyAhFc",
+    "cover": "65676495",
+    "lyrics": true
+   },
+   {
+    "id": "dreams-come-true",
+    "title": "Dreams Come True",
+    "voice": "Female",
+    "tags": [
+     "Country"
+    ],
+    "story": "A woman rises from a painful past and broken home to create the independent, beautiful life she once believed only existed in fairytales.",
+    "style": "Resilient modern country with roots-rock energy, vivid storytelling, driving acoustic guitars, full-band lift, and a triumphant chorus",
+    "lyric": "Turned a life in the mud into flowers that grew, her own fairytale, all of her dreams come true",
+    "status": "available",
+    "sec": 195,
+    "wave": "134ccfifffhjhijmmmoqmnqlopqkeljklolloqtspvrqwvuwxzyyxxvggge8trmnwwvxtqca",
+    "audio": "d12b1c_8813919daf4d4a789ec30199143e2e99.mp3",
+    "acoustic": "d12b1c_801fb9938cd946e594a84df6d464593a.mp3",
+    "yt": "pc_bJSyi3II",
+    "cover": "d6f18e63",
+    "lyrics": true
+   },
+   {
+    "id": "her-problem",
+    "title": "Her Problem",
+    "voice": "Female",
+    "tags": [
+     "Indie"
+    ],
+    "story": "A woman refuses to carry responsibility for the damage someone else caused, while recognizing that healing from it has now become her own fight.",
+    "style": "Empowered modern country-folk-rock with acoustic-driven verses, a forceful female vocal, rhythmic percussion, and a hard, anthemic chorus",
+    "lyric": "It’s not her fault. But it is her problem",
+    "status": "available",
+    "sec": 246,
+    "wave": "477adcdhplimnpompnnnlkvrrvssvzsrpplonopponuqtvsstuprqrqfefgjttvxuutqcae2",
+    "audio": "d12b1c_4db0355317354365a6a44f09d63e1a1f.mp3",
+    "yt": "SDdKUAVNjFw",
+    "cover": "caa49870",
+    "lyrics": true
+   },
+   {
+    "id": "leave-room-for-jesus",
+    "title": "Leave Room for Jesus",
+    "voice": "Female",
+    "tags": [
+     "Country"
+    ],
+    "story": "A woman facing strain in her marriage and family learns to leave space for faith, forgiveness, and healing when love alone no longer feels strong enough.",
+    "style": "Faith-centered modern country ballad with intimate acoustic guitar, warm piano, restrained drums, and a steadily rising inspirational chorus",
+    "lyric": "Leave room for Jesus when it gets way too hard, trust me I’ve been there, alone and in the dark",
+    "status": "available",
+    "sec": 320,
+    "wave": "468jhgijmktwututstsutuutvvvteghhghdsrpjtmfjvwwfbwzwyzvfgfhlmchrtuutulhh9",
+    "audio": "d12b1c_d4c29aef67a8494880b0126941a35d37.mp3",
+    "yt": "QKFoEoR5vFM",
+    "cover": "dd65ec17",
+    "lyrics": true
+   },
+   {
+    "id": "she-makes-miracles",
+    "title": "She Makes Miracles",
+    "voice": "Female",
+    "tags": [
+     "Country"
+    ],
+    "story": "A heartfelt tribute to a woman whose love, sacrifice, and quiet strength transform ordinary moments into something extraordinary.",
+    "style": "Uplifting modern country with warm acoustic instrumentation, gentle piano, subtle steel guitar, and an emotional chorus that grows from tenderness into celebration",
+    "lyric": "She makes miracles, from everyday moments",
+    "status": "available",
+    "sec": 232,
+    "wave": "569cefjdiljjlmotttortrqialqpoprqrrtvuwyutstyxwwyxxvxypaffozwxyvgjtvvxgc4",
+    "audio": "d12b1c_9f7ccdc3eb9a47a3acf31dc0347d1320.mp3",
+    "yt": "CBo_AddDBo4",
+    "cover": "cba60dd2",
+    "lyrics": true
+   },
+   {
+    "id": "the-air-i-breathe",
+    "title": "The Air I Breathe",
+    "voice": "Female",
+    "tags": [
+     "Country"
+    ],
+    "story": "A woman expresses a love so essential and all-consuming that the person beside her has become inseparable from her sense of life, safety, and home.",
+    "style": "Sweeping modern-country ballad with piano and acoustic guitar, intimate verses, cinematic swells, and a powerful, emotionally expansive chorus",
+    "lyric": "I don’t expect you to understand. After all, I know you’re just a man",
+    "status": "available",
+    "sec": 234,
+    "wave": "47a9c8baefedejjjllkjmbljmjnjomipmkknjnloi4ecmmrjgpknkplqkjhbeanqunotzpmk",
+    "audio": "d12b1c_cd57cc0a96a246bb903f92bcc9da6222.mp3",
+    "acoustic": "d12b1c_eb74771d0e7c40139c518a8a68be17c7.mp3",
+    "yt": "taf3NZ7ODZI",
+    "lyrics": true
+   }
+  ]
+ },
+ {
+  "id": "neon-vibes",
+  "name": "Neon Vibes",
+  "genre": "Pop & rock",
+  "voice": "Male voice",
+  "about": "Neon Vibes is a male pop collection built around big melodies, memorable choruses and modern emotional storytelling. Moving from intimate piano-led ballads and romantic pop to rhythmic concepts and cinematic anthems, the album balances vulnerability, energy and polished contemporary production. Each song delivers a clear emotional hook with broad commercial appeal for today’s male pop artists.",
+  "songs": [
+   {
+    "id": "f-e-a-r",
+    "title": "F.E.A.R.",
+    "voice": "Male",
+    "tags": [
+     "Pop"
+    ],
+    "story": "A self-made anthem about betting on yourself, taking the first hard step, and seeing fear for what it is: false evidence appearing real.",
+    "lyric": "You don’t gotta be great, you just gotta begin",
+    "sec": 220,
+    "wave": "nmlnpmnlkmpnsgrrqqqrsrfmpoplmovtsstssknrpsnedgsqpyzyxxwztbfhgmnvwvtwwxwg",
+    "audio": "d12b1c_72004018bc3d4ab6bbe81b11dfd71148.mp3",
+    "yt": "r_zzl6efpNA",
+    "lyrics": true
+   },
+   {
+    "id": "feel-better",
+    "title": "Feel Better",
+    "voice": "Male",
+    "tags": [],
+    "story": "A man who feels like a fraud keeps up the act for the person who believes in him, then starts to believe it himself.",
+    "lyric": "Oh I’m starting to believe that there’s a better me underneath",
+    "yt": "J-UHbiF4o14",
+    "lyrics": true,
+    "sec": 222,
+    "wave": "347cc8aejghkiikkjplloopqjnlklljknnkloolopmpnnprltsadgrtvocbwvzxvzzttt540",
+    "audio": "audio/feel-better.mp3",
+    "cover": "own"
+   },
+   {
+    "id": "force-of-nature",
+    "title": "Force of Nature",
+    "voice": "Male",
+    "tags": [
+     "EDM"
+    ],
+    "story": "A man is pulled into the orbit of someone magnetic and stops fighting the gravity.",
+    "lyric": "Your gravity is inescapable, your magnetic waves",
+    "sec": 225,
+    "wave": "bbhdhedgjknumkfffhelouxrsghllyoknkhntpuyrqmswvxlomjjiistzrsqwvzvsddzwwl9",
+    "audio": "d12b1c_0f395144d88142c399b2534eb1237593.mp3",
+    "acoustic": "d12b1c_52cb8e583c304205828c598f9c442e5c.mp3",
+    "yt": "1a44ckCfoRE",
+    "cover": "58042fb2",
+    "lyrics": true
+   },
+   {
+    "id": "i-c-u",
+    "title": "I.C.U.",
+    "voice": "Male",
+    "tags": [
+     "R&B"
+    ],
+    "story": "One phrase carries a couple from first glance to marriage, children, a hospital room, and a reunion in heaven.",
+    "lyric": "In a cold hospital room you’re still holding my hand",
+    "sec": 230,
+    "wave": "aa5cc7jlelmkrmnpkssrtqpkknkkpppqlmmvwryshljfolzwttunvyrqrsoefeeuturyuoc2",
+    "audio": "d12b1c_5f2dc9f9f47042249cdf4b68b6266ab0.mp3",
+    "yt": "iwQGmM-Ms6k",
+    "lyrics": true
+   },
+   {
+    "id": "interlocking-hearts",
+    "title": "Interlocking Hearts",
+    "voice": "Male",
+    "tags": [
+     "Indie"
+    ],
+    "story": "A cosmic love ballad inspired by quantum physics and the idea of particles that stay linked across any distance.",
+    "lyric": "We were made from stars, shadows and dust",
+    "sec": 235,
+    "wave": "2337a8c9e87fbcioonotmmpechichnnhmmokrettwvuuyvvvviahollnpooe6txtyzwxz891",
+    "audio": "d12b1c_8fa6036725d44509be5513bc135442a6.mp3",
+    "acoustic": "d12b1c_e50c03de04924c9da6f805d64bbf37f1.mp3",
+    "yt": "kk8bDQ5TKPs",
+    "cover": "c6be14f6",
+    "lyrics": true
+   },
+   {
+    "id": "let-go-on-bad-behavior",
+    "title": "Let Go on Bad Behavior",
+    "voice": "Male",
+    "tags": [],
+    "story": "A man who traded his family for one night serves his sentence in a hotel room, told entirely in the language of prison.",
+    "lyric": "Traded one night for my whole damn life",
+    "sec": 226,
+    "wave": "9eaiacdeheedbhjhlkjgnhhhggjejikinjolphilskzzhe6iggghujhimkjkooxwq8hnspl7",
+    "audio": "d12b1c_9338999c2c164f82a8c4208e5254ed3b.mp3",
+    "yt": "n2hO08wPlog",
+    "lyrics": true
+   },
+   {
+    "id": "my-own-worst-enemy",
+    "title": "My Own Worst Enemy",
+    "voice": "Male",
+    "tags": [
+     "EDM"
+    ],
+    "story": "A man caught in a loop of highs and relapses realizes the person he keeps fighting is himself.",
+    "lyric": "I’m stuck inside this loop, like a glitch I can’t undo",
+    "sec": 238,
+    "wave": "chgihjkhjbinnnmnnlmibhnnonnondiedecjnrqsprqqrkc6865rrryfmzwywxywxtra8863",
+    "audio": "d12b1c_d5a8518f634c46d7b34411f137b8a5ee.mp3",
+    "acoustic": "d12b1c_c3a3bad613e9481e8b429c6aed6279b9.mp3",
+    "yt": "rI2Cg99LzGg",
+    "cover": "4ec19f7c",
+    "lyrics": true
+   },
+   {
+    "id": "steal-this-song",
+    "title": "Steal This Song",
+    "voice": "Male",
+    "tags": [],
+    "story": "A tongue-in-cheek song about songwriting that argues with its own critics, timestamps its own hook, and invites you to steal it.",
+    "lyric": "I don’t care if you steal this song. Just promise me you’ll be singing along",
+    "sec": 213,
+    "wave": "gkhadfejejhgemgimojqnqrhmlommomnmtqrquuuyuysnrvrseefpqrgfdkzwwvttujuxfhf",
+    "audio": "d12b1c_3dbccbac9617452398b16486e8fc5645.mp3",
+    "yt": "0lP497utIJc",
+    "lyrics": true
+   },
+   {
+    "id": "valentines-day",
+    "title": "Valentine’s Day",
+    "voice": "Male",
+    "tags": [
+     "Pop"
+    ],
+    "story": "A husband argues that real love shouldn’t wait for a date on the calendar. Written on Valentine’s Day for the songwriter’s wife.",
+    "lyric": "The words on the card can’t express what I mean",
+    "sec": 220,
+    "wave": "4466dlihmkmijmkgettqrtntst55kmlfsmnjsmjjrrsrsmsrux77777trsrostnyuzstr700",
+    "audio": "d12b1c_14e6b14adf824f419ae63b2a163754d8.mp3",
+    "yt": "1rT1PLZs_zw",
+    "lyrics": true
+   },
+   {
+    "id": "you-are-my-person",
+    "title": "You Are My Person",
+    "voice": "Male",
+    "tags": [
+     "Pop"
+    ],
+    "story": "After years of doubting that the love of his life existed, a man finds her when he stops looking.",
+    "lyric": "When I stopped looking, you appeared",
+    "sec": 265,
+    "wave": "445bddceffdhfgilnompommncgnmlllmnrpvspoqrrtrsuyxuuwvsp8mpovwvtuvzwtqe542",
+    "audio": "d12b1c_773c29de646243a3a8ae689140e916ce.mp3",
+    "yt": "V-2QVdVPiyA",
+    "cover": "d0878b10",
+    "lyrics": true
+   },
+   {
+    "id": "youll-never-see-you-like-i-do",
+    "title": "You’ll Never See You (Like I Do)",
+    "voice": "Male",
+    "tags": [
+     "Pop"
+    ],
+    "story": "A man tries to convince the woman he loves that she is anything but ordinary.",
+    "lyric": "You think you’re ordinary, it’s the farthest thing from truth",
+    "sec": 211,
+    "wave": "122328a7b6c7c5cb97kiihghed8joqonslplroi6ltryrtqsuzutss6asrsvsstwv8975320",
+    "audio": "d12b1c_76acb48eb20747e4b98f3123f6dc7eb8.mp3",
+    "yt": "SKJXEKkFOvc",
+    "cover": "061648b2",
+    "lyrics": true
+   }
+  ]
+ },
+ {
+  "id": "retrospective",
+  "name": "Retrospective",
+  "genre": "Indie",
+  "voice": "Male voice",
+  "about": "Retrospective is an indie and rock collection about looking back. Regret, apathy, chance, and surrender share the record with the anthems that come after them. It is written for male voices who can carry both the confession and the comeback.",
+  "songs": [
+   {
+    "id": "a-love-that-never-was",
+    "title": "A Love That Never Was",
+    "voice": "Male",
+    "tags": [
+     "Indie",
+     "Pop",
+     "Rock"
+    ],
+    "story": "A man counts all the small moments that had to line up and wonders if it was fate or just chance.",
+    "lyric": "What if I never took the call, the one that changed it all",
+    "sec": 281,
+    "wave": "55b77a8acdfgjgikhdijkkmkkjnnqpnpmhssrszxmnmmj86afgfnppqrqpui9bfossrggkjb",
+    "audio": "d12b1c_72437180d79d4a8b8dcbea765633db2d.mp3",
+    "yt": "-UDTjb-OyRI",
+    "lyrics": true
+   },
+   {
+    "id": "addicted-to-the-hurt",
+    "title": "Addicted to the Hurt",
+    "voice": "Male",
+    "tags": [
+     "Rock"
+    ],
+    "story": "A man who has gone numb holds on to pain because it is the one thing he can still feel. Inspired by Plato’s allegory of the cave.",
+    "lyric": "I’ve been bargaining with silence, finding comfort in the dark",
+    "sec": 197,
+    "wave": "43243c985adc89aiponqnnkpoefghhjjjkjkklkjopuptvvuqsuoc3ecqwstvztstuv94751",
+    "audio": "d12b1c_e9343789c4e144988067ccaa01da58f8.mp3",
+    "cover": "508be67f",
+    "lyrics": true
+   },
+   {
+    "id": "apathetic",
+    "title": "Apathetic",
+    "voice": "Male",
+    "tags": [
+     "Rock"
+    ],
+    "story": "Two people share a house and nothing else, and a husband would give anything for her to feel something again.",
+    "lyric": "The opposite of love isn’t hate, it’s apathy",
+    "sec": 225,
+    "wave": "5bbddddfigd9onnormmoirpptg8elnmnloomonuwwvuoiokspqzmmvrjknipnuqnwtwvdeec",
+    "audio": "d12b1c_9ac6565ad88a44e6b332cdfe2955cb5a.mp3",
+    "acoustic": "d12b1c_8a75a196baa542b6a85970a17d7d437c.mp3",
+    "yt": "fYkk2j8wxuI",
+    "cover": "89af56a5",
+    "lyrics": true
+   },
+   {
+    "id": "breaking-through",
+    "title": "Breaking Through",
+    "voice": "Male",
+    "tags": [
+     "Indie",
+     "Rock"
+    ],
+    "story": "An anthem about the potential buried inside a person and what it takes to let it out.",
+    "lyric": "The first one through the wall has the deepest scars",
+    "sec": 186,
+    "wave": "84a87977abbb9ikjorkljbfllkkpnppomkqshjiiiomnjrmnpqrqqnkkktoji92xyxyyzyvb",
+    "audio": "d12b1c_8696c78d525948668451e0b7156be9a0.mp3",
+    "yt": "1Dok876AI-E",
+    "cover": "aac97cd5",
+    "lyrics": true
+   },
+   {
+    "id": "dead-to-rights",
+    "title": "Dead to Rights",
+    "voice": "Male",
+    "tags": [
+     "Rock"
+    ],
+    "story": "Love as a battlefield, told by a man who is outgunned and ready to surrender.",
+    "lyric": "I don’t stand a chance, me against your battle plans",
+    "sec": 263,
+    "wave": "1595cad8da9aa7hjiijkjljdjkhjhjjiiicjmlmmmppjkqrptruszyzyxkmlguusuqjuvvxa",
+    "audio": "d12b1c_29954faae7914f82aa7f19b460c15761.mp3",
+    "yt": "HK849e8YEn8",
+    "lyrics": true
+   },
+   {
+    "id": "good",
+    "title": "Good",
+    "voice": "Male",
+    "tags": [
+     "Rock"
+    ],
+    "story": "Inspired by Jocko Willink’s “Good” philosophy: failure isn’t the enemy, it’s the beginning of transformation.",
+    "lyric": "Hard times don’t last, hard people do",
+    "sec": 267,
+    "wave": "5adeejmnnpgddbalpoporrrqrpssfhqqqtrsutuutvuvwvvtsegcfpsuxxxyuyzzyxyyy993",
+    "audio": "d12b1c_631620f430c141399ffe59deedc57eb6.mp3",
+    "acoustic": "d12b1c_ed4822b69edc43288e4de4ab2321b38d.mp3",
+    "yt": "X_yBT6dclR4",
+    "cover": "bc8c7f6f",
+    "lyrics": true
+   },
+   {
+    "id": "i-dont-deserve-you",
+    "title": "I Don’t Deserve You",
+    "voice": "Male",
+    "tags": [
+     "Alternative",
+     "Christian"
+    ],
+    "story": "A restless man who spent his life searching for answers finally recognizes the grace and unwavering love that had been beside him all along.",
+    "style": "Reflective country with Christian crossover potential, beginning with intimate acoustic and piano textures before building into a full, emotionally grateful chorus",
+    "lyric": "You’ve been beside me all along, and I don’t deserve You",
+    "status": "available",
+    "sec": 228,
+    "wave": "03245edeeceeeeidkcollppmqqrmcfsrsrtutwtrprurtuwputwuzoecebpstuwttspbgfe0",
+    "audio": "d12b1c_28f2e921bd64469495c9923190918347.mp3",
+    "yt": "CP1la4JJ3ZY",
+    "cover": "4206246e",
+    "lyrics": true
+   },
+   {
+    "id": "permanent-reminder",
+    "title": "Permanent Reminder",
+    "voice": "Male",
+    "tags": [
+     "Rock"
+    ],
+    "story": "A night out to get over an ex leaves a woman with more than a hangover.",
+    "lyric": "A permanent reminder of a temporary feeling",
+    "sec": 232,
+    "wave": "abbbjspjfjoqttshepqollmpkdlnsustcduvnhjnpb9biqvtujdqvtglhd81covtwjiszw44",
+    "audio": "d12b1c_b7385e8c4dbe42efa2e11707f9253a8f.mp3",
+    "acoustic": "d12b1c_1a72e9492d98412cad2543be8dc6cf76.mp3",
+    "yt": "YOThHj-5tyI",
+    "cover": "f847eab7",
+    "lyrics": true
+   },
+   {
+    "id": "retrospective-song",
+    "title": "Retrospective",
+    "voice": "Male",
+    "tags": [
+     "Rock"
+    ],
+    "story": "Alone in a quiet room, a man replays his life and the love he let go.",
+    "lyric": "What we built, I burned it down. I’m the mayor of this ghost town",
+    "sec": 230,
+    "wave": "2222758887888789innoqsoptuiklmlllnkc6mtrvyutxztswuf585lnmmlf57abahvvwzd2",
+    "audio": "d12b1c_5e199d69c7204dbe88cc76cfe2395b6a.mp3",
+    "acoustic": "d12b1c_ab78aa66bd3241819235a70b93c90517.mp3",
+    "yt": "kaEpm0znb_s",
+    "cover": "fd162e98",
+    "lyrics": true
+   }
+  ]
+ },
+ {
+  "id": "wabi-sabi",
+  "name": "Wabi-Sabi",
+  "genre": "Pop",
+  "voice": "Female voice",
+  "about": "Wabi-Sabi is the Japanese idea that beauty lives in the imperfect. These four songs for female voices hold on to the scars: being half loved, walking out, starting over, and staying with someone through the dark.",
+  "songs": [
+   {
+    "id": "half-of-me",
+    "title": "Half of Me",
+    "voice": "Female",
+    "tags": [
+     "Indie"
+    ],
+    "story": "A woman realizes he only ever loved the sunlit parts of her, never the scars.",
+    "lyric": "All the beauty’s in my scars, and you’d never understand",
+    "sec": 240,
+    "wave": "24449988a8a99d597jiqmjlnqpooohjonjjlqib9cfgzmskhkrntnqkijjaefedjlmllqmrg",
+    "audio": "d12b1c_cea4be6034fe4f63b3476a5806740883.mp3",
+    "yt": "-ZZlXMph7sY",
+    "cover": "07846aa9",
+    "lyrics": true
+   },
+   {
+    "id": "kiss-me-goodbye",
+    "title": "Kiss Me Goodbye",
+    "voice": "Female",
+    "tags": [
+     "Pop"
+    ],
+    "story": "A sarcastic pop-rock anthem about a swipe that should have stayed a swipe.",
+    "lyric": "Your kind turned to mean, standing over my chalk line, and now it’s a crime scene",
+    "sec": 223,
+    "wave": "989efiijikg55ikdljjinmnnmifliklllkmlnhgorqoosotrrsqqigijjonichjgqtxyzxob",
+    "audio": "d12b1c_a6a9059cd0d24913af26a0438bb7080a.mp3",
+    "yt": "r3Kfft2LZrA",
+    "cover": "0c8bb161",
+    "lyrics": true
+   },
+   {
+    "id": "no-one-makes-it-out-alive",
+    "title": "No One Makes It Out Alive",
+    "voice": "Female",
+    "tags": [
+     "Indie"
+    ],
+    "story": "A phoenix song about carrying everything you’ve learned into a brand new life.",
+    "lyric": "Waking up takes more than opening your eyes",
+    "sec": 198,
+    "wave": "24449dfcfbf6gjilllnkjhkfb9hmnmkonmtuwwwutvuwvuvzvuvwp6abbc79aevwvvwxrla1",
+    "audio": "d12b1c_e6b97f2be88b4c2a8d88c22d47defa28.mp3",
+    "yt": "wKEwu515yE8",
+    "cover": "8a256360",
+    "lyrics": true
+   },
+   {
+    "id": "this-too-shall-pass",
+    "title": "This Too Shall Pass",
+    "voice": "Female",
+    "tags": [
+     "Indie"
+    ],
+    "story": "A woman stays beside a friend through depression and promises to hold on for both of them.",
+    "lyric": "Take a breath, I’m holding on for you",
+    "sec": 265,
+    "wave": "2757596bcb6febfbdvrpvrorokjcenllmpqmpnnornssqntpqvpvqsuqrppsooqmfdvutzwg",
+    "audio": "d12b1c_bd43ca7980fe434f901b00ae14dea6a7.mp3",
+    "yt": "GKs-uUTVrG0",
+    "cover": "2a8e34a0",
+    "lyrics": true
+   }
+  ]
+ },
+ {
+  "id": "singles",
+  "name": "Singles",
+  "genre": "New and uncollected",
+  "voice": "Various",
+  "about": "The newest writing in the catalog, along with songs that stand on their own outside the seven collections.",
+  "songs": [
+   {
+    "id": "hard-times",
+    "title": "Hard Times",
+    "voice": "Male",
+    "tags": [],
+    "story": "Raised in a broken home, a man carries the weight and keeps getting back up.",
+    "lyric": "We’re born, then die, interrupted by life",
+    "sec": 263,
+    "wave": "4455a797b698hilkfffhghgfghifhgifjijilnlhkmikjmmormfgi858ojmpom7ptuzg8f91",
+    "audio": "d12b1c_d03ef9d80f1c458292819be5db546896.mp3",
+    "cover": "ed3d2a2d",
+    "lyrics": true
+   },
+   {
+    "id": "hero-out-of-me",
+    "title": "Hero Out of Me",
+    "voice": "Male",
+    "tags": [],
+    "story": "A reckless man finds out what he can be when one woman believes in him.",
+    "lyric": "I was the villain of the story, but you made a hero outa me",
+    "sec": 201,
+    "wave": "99cdfjnplnmmmnmlfgfhllqlormmqnpoooakioioqvolrpqsnmpqwfgjifmcfhjzsptstgdd",
+    "audio": "d12b1c_d89251cf61254370b18d7cdc190b62c1.mp3",
+    "cover": "a9b0704e",
+    "lyrics": true
+   },
+   {
+    "id": "someone-else-on-the-beach",
+    "title": "Someone Else on the Beach",
+    "voice": "Male",
+    "tags": [
+     "Country"
+    ],
+    "story": "A man falls for the woman his partner becomes every time their feet hit the sand.",
+    "lyric": "You’re not the same when you’re here. You’re someone else on the beach",
+    "sec": 209,
+    "wave": "bdeeegfelhmjhjesoqoosmqopknpoipiinprnoohuqosqupoqqxuswdahgkltwsvrqnszsxl",
+    "audio": "d12b1c_d0a85e9c664e450fb45975c2026b6b21.mp3",
+    "cover": "e0725be3",
+    "lyrics": true
+   },
+   {
+    "id": "fracture",
+    "title": "Fracture",
+    "voice": "Male",
+    "tags": [],
+    "story": "A man faces the anger he inherited and asks whether he can break the cycle.",
+    "lyric": "Is it possible we fill the cracks with gold",
+    "sec": 262,
+    "wave": "ca8ad7baaa7fed4chhefghddca9gihjihigghiqrpnqppoeorrsrqqxzxwzb88gtwvkbb962",
+    "audio": "d12b1c_730589e8d3d64f2b891c2bef2b9a8d00.mp3",
+    "yt": "n3Q5gMVNAuw",
+    "cover": "ffcd6515",
+    "lyrics": true
+   },
+   {
+    "id": "one-act-of-kindness-inspires-another",
+    "title": "One Act of Kindness (Inspires Another)",
+    "voice": "Male",
+    "tags": [
+     "Country"
+    ],
+    "story": "An old man offers his father’s Browning Sweet Sixteen for hunting clothes so his grandson can make some memories.",
+    "lyric": "Some things in life are just more important to me than the things that you get, like love of family",
+    "sec": 262,
+    "wave": "5668dedcceeljmmllqljksxuutttgenppqpqjswvwwzxxvyxwp5killtwxwminlxywyvzwl9",
+    "audio": "d12b1c_9af7c21947574b82bf78b98470b9bf50.mp3",
+    "cover": "0652871b",
+    "lyrics": true
+   },
+   {
+    "id": "unapologetic",
+    "title": "Unapologetic",
+    "voice": "Male",
+    "tags": [
+     "R&B"
+    ],
+    "story": "A brash, no-apologies anthem written as the podcast intro for comedian Jesse Peyton.",
+    "lyric": "I’ll turn your meltdown into merch",
+    "writers": "Brandon J. Bain and Jesse Peyton",
+    "sec": 166,
+    "wave": "c1646a7guwxvtwtjqqrsszmgpxvwutvnssvuuzsgkvszurznswxvxwrrprnmwvxvtyr79qku",
+    "audio": "d12b1c_a932f45beace46d3a392389981cc4d38.mp3",
+    "yt": "J9wZ2rJQ2nM",
+    "cover": "554af774",
+    "explicit": true,
+    "lyrics": true
+   },
+   {
+    "id": "montgomery",
+    "title": "Montgomery",
+    "voice": "Male",
+    "tags": [],
+    "story": "A couple packs up their lives and trades the grind for a country farmhouse, finding peace and roots in Montgomery.",
+    "lyric": "We ain’t from these parts, but got here as fast as we could",
+    "sec": 209,
+    "wave": "8678abbc8bcdebbaehfgihjcihiefifhfgihghkhhijiljijilpgcaacaccabbah9mptyzm1",
+    "audio": "d12b1c_bd05d307c93d4583ac0e9c57eb2ea149.mp3",
+    "lyrics": true
+   },
+   {
+    "id": "no-ifs-left-to-give",
+    "title": "No If’s Left to Give",
+    "voice": "Male",
+    "tags": [],
+    "story": "After a lifetime of playing it safe, a man runs out of what-ifs and decides to live a story worth telling.",
+    "lyric": "I might have failed but hey, I woulda felt more alive",
+    "sec": 168,
+    "wave": "a9chadegeciejhmjkoeajmnsnnropjjtqmlmnnlbckttpvrrwyyzzocckilysrzvxwsnsvvl",
+    "audio": "d12b1c_ad33972b62e0441e8b6e1588106fb7e0.mp3",
+    "yt": "MW2Qxx0UecU",
+    "cover": "e6342bb5",
+    "lyrics": true
+   },
+   {
+    "id": "you-first",
+    "title": "You First",
+    "voice": "Male",
+    "tags": [],
+    "story": "Estranged and stubborn, someone who misses what they had is ready to love again but won’t be the one to go first.",
+    "lyric": "I think I’m ready to love you again, but you first",
+    "sec": 270,
+    "wave": "77aff9fbekhlbrpnklhinfcdnqopponpnqcvwvvtrqsrffotsxwzvp9aidcdmurqvtaguc20",
+    "audio": "d12b1c_8b07022219194738a8b9092a1e12d1cf.mp3",
+    "yt": "Zf9gQstZVOo",
+    "lyrics": true
+   },
+   {
+    "id": "you-just-might-miss-it",
+    "title": "You Just Might Miss It",
+    "voice": "Male",
+    "tags": [],
+    "story": "A drive through a small East Texas hometown brings back everything she left behind, watched by the one who loves her.",
+    "lyric": "Don’t blink or you just might miss it",
+    "sec": 247,
+    "wave": "654fejcmgjglijrqqststpobmrrnrrrqgeotvtwvvurvroqjdd9ojiaswvwyxxzvyuynab81",
+    "audio": "d12b1c_17e6e8a0a92f4905b2398627eed53b1e.mp3",
+    "yt": "9ac9vDuY4Bo",
+    "lyrics": true
+   },
+   {
+    "id": "make-love-last-forever",
+    "title": "Make Love, Last Forever",
+    "voice": "Male",
+    "tags": [],
+    "story": "A playful, steamy love song about an unlikely couple who fit together perfectly and plan to keep it that way.",
+    "lyric": "I’m wood, you’re fire, we ignite. We’ll burn this whole place down tonight",
+    "sec": 217,
+    "wave": "a8aaglnom98a9ddfeebddenqtpoprupkmllkk8bmgmoutrpttpaadckpuslcpypnszrnpvsh",
+    "audio": "d12b1c_8bd181e2d7f2454482bbe44484c54c01.mp3",
+    "yt": "134VT1F1F44",
+    "lyrics": true
+   },
+   {
+    "id": "my-love",
+    "title": "My Love",
+    "voice": "Male",
+    "tags": [],
+    "story": "A couple grieves someone who was here and then gone, asking how much more loss they can take.",
+    "lyric": "Life is love and loss and pain, but how much more can we take",
+    "sec": 308,
+    "wave": "343ab6bh9bc6jvtxxufdwvtvsthdifjidfcxwwyyuxzvslefllh9utvxwvyytvyuvwvsea93",
+    "audio": "d12b1c_d9ad65fe5cfe4e138893a1e44c990010.mp3",
+    "yt": "IsbrFEVIqe4",
+    "lyrics": true
+   },
+   {
+    "id": "lie-with-me",
+    "title": "Lie With Me",
+    "voice": "Duet",
+    "tags": [],
+    "story": "Two people who know they are wrong for each other agree to one more night of pretending.",
+    "lyric": "There’s a pain in truth, and a joy in lies",
+    "sec": 226,
+    "wave": "4aeochnhkphkijojnplnrpnqptpmwkpnoumuttsxvwvwvstulfjjswvwuinkqxwyvzzmmuyn",
+    "audio": "d12b1c_650c15361451460ab0036022c6d6938b.mp3",
+    "yt": "B6e2JHosYu8",
+    "lyrics": true
+   },
+   {
+    "id": "stop-the-bleeding",
+    "title": "Stop the Bleeding",
+    "voice": "Male",
+    "tags": [],
+    "story": "A man at war with himself is loved by someone who refuses to let him bleed, and he is terrified it won’t last.",
+    "lyric": "You stop the war I’ve been waging on me",
+    "sec": 240,
+    "wave": "4355a9987b7c9nqqprrpqojcicqrrostvr9rrqottvpnyvvpfgfcnvwvqddzwvxxwqoxwx69",
+    "audio": "d12b1c_39ffd10bb9934e648db2ac511e1d8359.mp3",
+    "yt": "f7zKuniKRqQ",
+    "lyrics": true
+   }
+  ]
+ }
+]

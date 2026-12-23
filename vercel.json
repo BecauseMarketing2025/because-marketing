@@ -58,11 +58,6 @@
       "permanent": true
     },
     {
-      "source": "/b41n",
-      "destination": "https://pages.becausemarketing.net/b41n",
-      "permanent": true
-    },
-    {
       "source": "/single-post/:path*",
       "destination": "/blog",
       "permanent": true
