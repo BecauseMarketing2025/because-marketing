@@ -17,7 +17,7 @@ export const EPISODES: Episode[] = [
     url: 'https://www.buzzsprout.com/2236567/episodes/18702427-from-sales-floor-to-ceo-brandon-bain-bedhead-on-personal-brand-what-s-next' },
   { show: 'Genuine Business Stories', host: 'Lone Star Community Radio', title: 'Episode 13: Brandon Bain, Bedhead Marketing', date: '2025-11-26', minutes: 72,
     youtube: 'twgPHRou8wk', url: 'https://irlonestar.com/gbsep13/' },
-  { show: 'The FAM with Mark Kinsley', title: 'The Hidden Mattress Mistake Costing Retailers Millions (And How to Fix It)', date: '2025-10-30', minutes: 59,
+  { show: 'The FAM with Mark Kinsley', title: 'The Hidden Mattress Mistake Costing Retailers Millions (And How to Fix It)', date: '2025-10-30', minutes: 59, note: 'With Stephen Ferguson',
     youtube: 'CJKZbNbBU7Y', url: 'https://www.youtube.com/watch?v=CJKZbNbBU7Y' },
   { show: 'Bedding News Now', title: 'Bedhead Marketing’s Brandon Bain on strategic marketing', date: '2024-07-08', minutes: 12,
     youtube: 'T3BAfFNCLZg', url: 'https://www.youtube.com/watch?v=T3BAfFNCLZg' },

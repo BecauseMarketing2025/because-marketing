@@ -18,7 +18,7 @@ export function GET() {
     `Based in ${SITE.city}, ${SITE.region}. Serves in person: ${SITE.areaServed.slice(0, 5).join(', ')}; works remotely anywhere in the United States.`,
     `Phone: ${SITE.phone}. Email: ${SITE.email}. Free 15-minute call: ${SITE.calendly}.`,
     `Follow us: Facebook ${SITE.social.facebook}, LinkedIn ${SITE.social.linkedin}.`,
-    `Founder: ${SITE.founder.name}, ${SITE.founder.title}. Sister agency for the bedding industry: ${SITE.sister.name} (${SITE.sister.url}).`,
+    `Founder: ${SITE.founder.name}, ${SITE.founder.title}. Sister agency for the bedding industry: ${SITE.sister.name} (${SITE.sister.url}), co-founded in 2022 by ${SITE.founder.name} and ${SITE.partner.name}. ${SITE.partner.name} is ${SITE.partner.title} of ${SITE.sister.name}, not a Because Marketing employee.`,
     `Proof points: ${STATS.map((s) => s.text ? `${s.label} (${s.note})` : `${s.prefix ?? ''}${s.value}${s.suffix} ${s.label} (${s.note})`).join('; ')}.`,
     `Selected clients: ${CLIENT_NAMES.join(', ')}.`,
     'Pricing: every project is scoped to the business and budget; there is no public price list. An official quote follows a free 15-minute call.',
