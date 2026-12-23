@@ -54,14 +54,14 @@
     "style": "Emotional modern country with trap influence, written to pitch to Morgan Wallen",
     "lyric": "Seven summers of fun don’t add up, to wakin’ every morning lying next to you",
     "status": "available",
+    "notice": "Not affiliated with or endorsed by Morgan Wallen.",
     "sec": 202,
     "wave": "7689gjojollkoolphmssuvvttx5amqorqorlswvxxyvwytxuuiqfmfhemklkpozyyzfged51",
     "audio": "d12b1c_236773333e0d442189686748360e3eb3.mp3",
     "acoustic": "d12b1c_d2a96ba5576c466fa9faac55d53bcea2.mp3",
     "yt": "qHyHiuSEIhY",
     "cover": "169ad10e",
-    "lyrics": true,
-    "notice": "Not affiliated with or endorsed by Morgan Wallen."
+    "lyrics": true
    },
    {
     "id": "haunted-house",
@@ -77,7 +77,8 @@
     "sec": 275,
     "wave": "8bdegghglllmklmnmoonolhkoomnpnonmmlmqppprorkhdnnopusuieerttqvihqwuuwzxq2",
     "audio": "d12b1c_25936dcb853c4e76914ab2fa2f1df47a.mp3",
-    "yt": "h6ASd1Ur0Dc"
+    "yt": "h6ASd1Ur0Dc",
+    "lyrics": true
    },
    {
     "id": "how-do-you-do",
@@ -91,7 +92,8 @@
     "sec": 222,
     "wave": "27779eesopdedbfkmilijkkolmnmkjmnlmnoooljrqrqtrttnprssnbbnokltuyswsqqtzwf",
     "audio": "d12b1c_fff39ae756c7425784b6cd54ada1d6c3.mp3",
-    "yt": "AgGqTuWynmc"
+    "yt": "AgGqTuWynmc",
+    "lyrics": true
    },
    {
     "id": "ima-need-a-minute",
@@ -122,7 +124,8 @@
     "sec": 214,
     "wave": "248566c8f9ehgjfhgjhcjikfggejfcggieehhgeklljgeijfdfdcdgkkmhnnoombdb5mwzv7",
     "audio": "d12b1c_a0a5328e50144f2a87a90aa1775e8d85.mp3",
-    "yt": "ZqL4Pzm__wk"
+    "yt": "ZqL4Pzm__wk",
+    "lyrics": true
    },
    {
     "id": "miss-you-missing-me",
@@ -301,12 +304,13 @@
     "tags": [],
     "story": "A newly sober man looks back on his tequila-soaked years with humor and affection before saying goodbye to the drinking buddy who stayed far too long.",
     "style": "Playful classic country with honky-tonk and Tex-Mex influence, lively percussion, subtle mariachi color, and a barroom singalong chorus",
-    "lyric": "Jose Cuervo was a friend of mine. His amigos lil salt and lime",
+    "lyric": "Jose Cuervo was a friend of mine. His amigos, little salt and lime",
     "status": "available",
     "sec": 213,
     "wave": "4445dcbfcmkljbtuwwzwuspqsruuvvrtuutssrwmnnpsomlnijlkiklnolgvtxyzxwwurt96",
     "audio": "audio/jose-cuervo-was-a-friend-of-mine.mp3",
-    "cover": "own"
+    "cover": "own",
+    "lyrics": true
    },
    {
     "id": "whatever-it-takes-part-1",
@@ -399,7 +403,8 @@
     "sec": 205,
     "wave": "5896dce9bgfeciljjijiiilnlllorqsrqsrkljlwyzwhdeemkjqvtrtrqg7eddessunmlaaf",
     "audio": "d12b1c_675ba47b9c254c54bf9320691014eed4.mp3",
-    "yt": "ghd0wVQInSE"
+    "yt": "ghd0wVQInSE",
+    "lyrics": true
    },
    {
     "id": "the-one-you-feed-two-wolves",
@@ -552,17 +557,23 @@
     "tags": [
      "Pop"
     ],
+    "story": "A self-made anthem about betting on yourself, taking the first hard step, and seeing fear for what it is: false evidence appearing real.",
+    "lyric": "You don’t gotta be great, you just gotta begin",
     "sec": 220,
     "wave": "nmlnpmnlkmpnsgrrqqqrsrfmpoplmovtsstssknrpsnedgsqpyzyxxwztbfhgmnvwvtwwxwg",
     "audio": "d12b1c_72004018bc3d4ab6bbe81b11dfd71148.mp3",
-    "yt": "r_zzl6efpNA"
+    "yt": "r_zzl6efpNA",
+    "lyrics": true
    },
    {
     "id": "feel-better",
     "title": "Feel Better",
     "voice": "",
     "tags": [],
-    "yt": "J-UHbiF4o14"
+    "story": "A man who feels like a fraud keeps up the act for the person who believes in him, then starts to believe it himself.",
+    "lyric": "Oh I’m starting to believe that there’s a better me underneath",
+    "yt": "J-UHbiF4o14",
+    "lyrics": true
    },
    {
     "id": "force-of-nature",
@@ -588,10 +599,13 @@
     "tags": [
      "R&B"
     ],
+    "story": "One phrase carries a couple from first glance to marriage, children, a hospital room, and a reunion in heaven.",
+    "lyric": "In a cold hospital room you’re still holding my hand",
     "sec": 230,
     "wave": "aa5cc7jlelmkrmnpkssrtqpkknkkpppqlmmvwryshljfolzwttunvyrqrsoefeeuturyuoc2",
     "audio": "d12b1c_5f2dc9f9f47042249cdf4b68b6266ab0.mp3",
-    "yt": "iwQGmM-Ms6k"
+    "yt": "iwQGmM-Ms6k",
+    "lyrics": true
    },
    {
     "id": "interlocking-hearts",
@@ -615,10 +629,13 @@
     "title": "Let Go on Bad Behavior",
     "voice": "",
     "tags": [],
+    "story": "A man who traded his family for one night serves his sentence in a hotel room, told entirely in the language of prison.",
+    "lyric": "Traded one night for my whole damn life",
     "sec": 226,
     "wave": "9eaiacdeheedbhjhlkjgnhhhggjejikinjolphilskzzhe6iggghujhimkjkooxwq8hnspl7",
     "audio": "d12b1c_9338999c2c164f82a8c4208e5254ed3b.mp3",
-    "yt": "n2hO08wPlog"
+    "yt": "n2hO08wPlog",
+    "lyrics": true
    },
    {
     "id": "my-own-worst-enemy",
@@ -642,10 +659,13 @@
     "title": "Steal This Song",
     "voice": "",
     "tags": [],
+    "story": "A tongue-in-cheek song about songwriting that argues with its own critics, timestamps its own hook, and invites you to steal it.",
+    "lyric": "I don’t care if you steal this song. Just promise me you’ll be singing along",
     "sec": 213,
     "wave": "gkhadfejejhgemgimojqnqrhmlommomnmtqrquuuyuysnrvrseefpqrgfdkzwwvttujuxfhf",
     "audio": "d12b1c_3dbccbac9617452398b16486e8fc5645.mp3",
-    "yt": "0lP497utIJc"
+    "yt": "0lP497utIJc",
+    "lyrics": true
    },
    {
     "id": "valentines-day",
@@ -1015,94 +1035,118 @@
     ],
     "story": "A brash, no-apologies anthem written as the podcast intro for comedian Jesse Peyton.",
     "lyric": "I’ll turn your meltdown into merch",
+    "writers": "Brandon J. Bain and Jesse Peyton",
     "sec": 166,
     "wave": "c1646a7guwxvtwtjqqrsszmgpxvwutvnssvuuzsgkvszurznswxvxwrrprnmwvxvtyr79qku",
     "audio": "d12b1c_a932f45beace46d3a392389981cc4d38.mp3",
     "yt": "J9wZ2rJQ2nM",
     "cover": "554af774",
     "explicit": true,
-    "lyrics": true,
-    "writers": "Brandon J. Bain and Jesse Peyton"
+    "lyrics": true
    },
    {
     "id": "montgomery",
     "title": "Montgomery",
     "voice": "",
     "tags": [],
+    "story": "A couple packs up their lives and trades the grind for a country farmhouse, finding peace and roots in Montgomery.",
+    "lyric": "We ain’t from these parts, but got here as fast as we could",
     "sec": 209,
     "wave": "8678abbc8bcdebbaehfgihjcihiefifhfgihghkhhijiljijilpgcaacaccabbah9mptyzm1",
-    "audio": "d12b1c_bd05d307c93d4583ac0e9c57eb2ea149.mp3"
+    "audio": "d12b1c_bd05d307c93d4583ac0e9c57eb2ea149.mp3",
+    "lyrics": true
    },
    {
     "id": "no-ifs-left-to-give",
     "title": "No If’s Left to Give",
     "voice": "",
     "tags": [],
+    "story": "After a lifetime of playing it safe, a man runs out of what-ifs and decides to live a story worth telling.",
+    "lyric": "I might have failed but hey, I woulda felt more alive",
     "sec": 168,
     "wave": "a9chadegeciejhmjkoeajmnsnnropjjtqmlmnnlbckttpvrrwyyzzocckilysrzvxwsnsvvl",
     "audio": "d12b1c_ad33972b62e0441e8b6e1588106fb7e0.mp3",
     "yt": "MW2Qxx0UecU",
-    "cover": "e6342bb5"
+    "cover": "e6342bb5",
+    "lyrics": true
    },
    {
     "id": "you-first",
     "title": "You First",
     "voice": "",
     "tags": [],
+    "story": "Estranged and stubborn, someone who misses what they had is ready to love again but won’t be the one to go first.",
+    "lyric": "I think I’m ready to love you again, but you first",
     "sec": 270,
     "wave": "77aff9fbekhlbrpnklhinfcdnqopponpnqcvwvvtrqsrffotsxwzvp9aidcdmurqvtaguc20",
     "audio": "d12b1c_8b07022219194738a8b9092a1e12d1cf.mp3",
-    "yt": "Zf9gQstZVOo"
+    "yt": "Zf9gQstZVOo",
+    "lyrics": true
    },
    {
     "id": "you-just-might-miss-it",
     "title": "You Just Might Miss It",
     "voice": "",
     "tags": [],
+    "story": "A drive through a small East Texas hometown brings back everything she left behind, watched by the one who loves her.",
+    "lyric": "Don’t blink or you just might miss it",
     "sec": 247,
     "wave": "654fejcmgjglijrqqststpobmrrnrrrqgeotvtwvvurvroqjdd9ojiaswvwyxxzvyuynab81",
     "audio": "d12b1c_17e6e8a0a92f4905b2398627eed53b1e.mp3",
-    "yt": "9ac9vDuY4Bo"
+    "yt": "9ac9vDuY4Bo",
+    "lyrics": true
    },
    {
     "id": "make-love-last-forever",
     "title": "Make Love, Last Forever",
     "voice": "",
     "tags": [],
+    "story": "A playful, steamy love song about an unlikely couple who fit together perfectly and plan to keep it that way.",
+    "lyric": "I’m wood, you’re fire, we ignite. We’ll burn this whole place down tonight",
     "sec": 217,
     "wave": "a8aaglnom98a9ddfeebddenqtpoprupkmllkk8bmgmoutrpttpaadckpuslcpypnszrnpvsh",
     "audio": "d12b1c_8bd181e2d7f2454482bbe44484c54c01.mp3",
-    "yt": "134VT1F1F44"
+    "yt": "134VT1F1F44",
+    "lyrics": true
    },
    {
     "id": "my-love",
     "title": "My Love",
     "voice": "",
     "tags": [],
+    "story": "A couple grieves someone who was here and then gone, asking how much more loss they can take.",
+    "lyric": "Life is love and loss and pain, but how much more can we take",
     "sec": 308,
     "wave": "343ab6bh9bc6jvtxxufdwvtvsthdifjidfcxwwyyuxzvslefllh9utvxwvyytvyuvwvsea93",
     "audio": "d12b1c_d9ad65fe5cfe4e138893a1e44c990010.mp3",
-    "yt": "IsbrFEVIqe4"
+    "yt": "IsbrFEVIqe4",
+    "lyrics": true
    },
    {
     "id": "lie-with-me",
     "title": "Lie With Me",
-    "voice": "",
+    "voice": "Duet",
     "tags": [],
+    "story": "Two people who know they are wrong for each other agree to one more night of pretending.",
+    "lyric": "There’s a pain in truth, and a joy in lies",
     "sec": 226,
     "wave": "4aeochnhkphkijojnplnrpnqptpmwkpnoumuttsxvwvwvstulfjjswvwuinkqxwyvzzmmuyn",
     "audio": "d12b1c_650c15361451460ab0036022c6d6938b.mp3",
-    "yt": "B6e2JHosYu8"
+    "yt": "B6e2JHosYu8",
+    "lyrics": true
    },
    {
     "id": "stop-the-bleeding",
     "title": "Stop the Bleeding",
     "voice": "",
     "tags": [],
+    "story": "A man at war with himself is loved by someone who refuses to let him bleed, and he is terrified it won’t last.",
+    "lyric": "You stop the war I’ve been waging on me",
     "sec": 240,
     "wave": "4355a9987b7c9nqqprrpqojcicqrrostvr9rrqottvpnyvvpfgfcnvwvqddzwvxxwqoxwx69",
     "audio": "d12b1c_39ffd10bb9934e648db2ac511e1d8359.mp3",
-    "yt": "f7zKuniKRqQ"
+    "yt": "f7zKuniKRqQ",
+    "lyrics": true
    }
   ]
  }

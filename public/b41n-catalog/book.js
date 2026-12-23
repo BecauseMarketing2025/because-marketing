@@ -438,7 +438,7 @@ async function showLyrics(id) {
   const s = byId[id]; $('#find').close(); $('#ltitle').textContent = s.title; $('#ltext').textContent = 'Loading…'; if (!$('#lyrics').open) $('#lyrics').show(); panel();
   try {
     const l = (await loadLyrics())[id] || '';
-    const head = /^\[?\s*((final|pre|post)?[\s-]*(verse|chorus|bridge|intro|outro|hook|pre-?chorus|tag|refrain|instrumental)[^a-z]*(\d+)?[\w\s()[\]-]{0,14})\]?$/i;
+    const head = /^\[?\s*((final|pre|post|power|sung|spoken)?[\s-]*(verse|chorus|bridge|intro|outro|hook|pre-?chorus|tag|refrain|instrumental)[^a-z]*(\d+)?[\w\s(),[\]-]{0,18}|spoken( quickly)?)\]?$/i;
     $('#ltext').innerHTML = l.split('\n').map((x) => (!x ? '<br>' : head.test(x) ? `<h3>${esc(x.replace(/[[\]]/g, '').trim().toLowerCase().replace(/^./, (c) => c.toUpperCase()))}</h3>` : `<p>${esc(x)}</p>`)).join('');
   } catch { lyricsP = null; $('#ltext').textContent = 'The lyrics would not load. Try again in a moment.'; }
   $('#lyrics').scrollTop = 0;
