@@ -102,7 +102,7 @@ background:linear-gradient(105deg,#ffb23e 0,#ffe9b0 18%,#ff9a2a 34%,#ffd98a 48%,
 .contents ol{margin-top:22px;display:grid;flex:1;align-content:space-between}.contents li button{display:grid;grid-template-columns:58px 1fr 54px 40px;gap:16px;align-items:center;width:100%;padding:5px 0;border-top:1px solid #1d151026}
 .contents .thumb{width:58px;height:58px;overflow:hidden;border-radius:4px;background:#000}.contents img{width:100%;height:100%;object-fit:cover;filter:brightness(1.4);transition:transform .4s}.contents button:hover img{transform:scale(1.1)}
 .contents .n b{display:block;font:800 22px/1.15 var(--display);letter-spacing:-.01em}.contents small{font-size:13px;color:var(--pmute);display:block}.contents .q{font:750 19px/1 var(--display)}.contents .q small{font:12px/1.4 var(--body)}.contents .pg{font:850 22px/1 var(--display);color:#c23f05;text-align:right}
-.contents button:hover .n b{color:#c23f05}.contents .also{display:flex;gap:24px;margin:16px 0 8px;font-weight:650}.also button{min-height:36px;text-decoration:underline;text-underline-offset:4px}
+.contents button:hover .n b{color:#c23f05}.contents .also{display:flex;gap:24px;margin:16px 0 8px;font-weight:650}.also button,.also a{min-height:36px;line-height:36px;text-decoration:underline;text-underline-offset:4px}
 .single .contents h2{font-size:36px}.single .contents ol{margin-top:12px}.single .contents li button{grid-template-columns:44px 1fr 30px 28px;gap:12px;padding:4px 0}.single .contents .thumb{width:44px;height:44px}.single .contents .n b{font-size:17px}.single .contents .n small{font-size:12px}.single .contents .q small{display:none}.single .contents .q,.single .contents .pg{font-size:16px}.single .contents .also{margin:8px 0 0;gap:18px;font-size:14px}
 .brief::before,.contact::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(#120804d9,#120804bf)}.brief h2{margin:20px 0 auto}.brief ul{margin:30px 0 24px}
 .brief li button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:62px;border-top:1px solid #ffffff38;font:700 21px/1.15 var(--display);transition:padding .25s,color .25s}.brief li button:hover{padding-left:10px;color:var(--f4)}.brief li b{color:var(--f3);font-size:24px}.brief>p{margin-bottom:22px;color:var(--soft)}
@@ -193,3 +193,4 @@ dialog{inset:auto 0 0 0;width:100%;height:calc(100dvh - 60px);border-radius:20px
 .dark .more{background:#ffe3b0;color:#1d1510}.rest .more{opacity:1;visibility:visible}.more svg{width:16px;height:16px;stroke-width:2.4}
 .single .record{flex:none}.long .how{margin-top:20px}
 .single .page footer span{transition:opacity .25s}.single .rest footer span{opacity:0}
+.contents .also{flex-wrap:wrap;row-gap:0}

@@ -3,6 +3,7 @@
    Sections: DATA · PAGES · BOOK (page turning) · PLAYER · SHORTLIST · FIND · LYRICS · BOOT */
 'use strict';
 {
+const UNIVERSE = 'https://pages.becausemarketing.net/b41n'; // the earlier interactive song map
 const EMAIL = 'brandon@becausemarketing.net';
 const AUDIO = window.B41N_AUDIO || 'https://static.wixstatic.com/mp3/';
 /** Songs that are not in the Wix media library ship with the book, in audio/. */
@@ -95,7 +96,7 @@ function buildPages() {
   if (!single) P.push(page('portrait', 'dark', '<div class="full" style="background-image:url(img/portrait.webp)"></div>'));
   P.push(page('about', 'paper about', `${single ? '<div class="banner" style="background-image:url(img/portrait.webp)"></div>' : ''}<h2>About</h2>${aboutText}`, 'About'));
   P.push(page('contents', 'paper contents', `<h2>Contents</h2><ol>${cols.map((c) => `<li><button data-go="${c.id}"><span class="thumb"><img src="img/${SLEEVE_ART[c.id] || c.id}.webp" alt="" draggable="false"></span><span class="n"><b>${esc(c.name)}</b><small>${esc(c.genre)}. ${esc(c.voice)}</small></span><span class="q">${c.songs.length}<small>songs</small></span><span class="pg" data-pg="${c.id}"></span></button></li>`).join('')}</ol>
-    <p class="also"><button data-go="licensing">Licensing</button><button data-go="shortlist">Your shortlist</button><button data-go="contact">Contact</button></p>`, 'Contents'));
+    <p class="also"><button data-go="licensing">Licensing</button><button data-go="shortlist">Your shortlist</button><button data-go="contact">Contact</button><a href="${UNIVERSE}" target="_blank" rel="noopener">Song universe</a></p>`, 'Contents'));
   const n = (f) => songs.filter(f).length;
   const briefs = [['A female lead', 'female', FILTERS.female], ['A male lead', 'male', FILTERS.male], ['Country', 'country', FILTERS.country], ['Pop, rock and indie', 'pop', FILTERS.pop], ['An acoustic version', 'acoustic', FILTERS.acoustic], ['Under three and a half minutes', 'short', FILTERS.short], ['Singles and new releases', 'new', FILTERS.new]];
   P.push(page('brief', 'dark brief', `<div class="full" style="background-image:url(img/embers.webp)"></div><h2>What are you looking&nbsp;for?</h2><ul>${briefs.map(([t, k, f]) => `<li><button data-brief="${k}"><span>${t}</span><b>${n(f)}</b></button></li>`).join('')}</ul><p>${ready} demos are ready to play.</p>`, 'Find by brief'));
@@ -584,7 +585,8 @@ function embers() {
 fetch('catalog.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((data) => {
   cols = data; let n = 0;
   songs = cols.flatMap((c) => c.songs.map((s) => Object.assign(s, { col: c, n: ++n }))); byId = Object.fromEntries(songs.map((s) => [s.id, s]));
-  measure(); count(); layout(location.hash.slice(1) || 'cover'); embers();
+  const asked = new URLSearchParams(location.search).get('song'); // links made for the song universe open the same song here
+  measure(); count(); layout(location.hash.slice(1) || asked || 'cover'); embers();
   document.documentElement.classList.add('ready');
 }).catch((e) => { console.error(e); stage.innerHTML = `<p class="fail">The catalog would not load. Refresh the page, or write to ${EMAIL}.</p>`; });
 }

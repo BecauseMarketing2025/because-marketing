@@ -3,10 +3,11 @@
 // These are emitted three ways: Astro static redirect pages (GitHub Pages / any static host),
 // public/_redirects (Netlify / Cloudflare Pages) and vercel.json, all as 301s.
 // The old Wix site (Bcmx) keeps serving pages that need Wix forms and CMS data
-// (Coach Laurie's golf log and student tracker) and Brandon's B41N page.
+// (Coach Laurie's golf log and student tracker). Brandon's /b41n is now the flip book in public/b41n;
+// its earlier music universe stays on the Wix subdomain at /b41n, linked from the book's Contents page.
 // It lives on its own subdomain; these paths forward there with the same path.
 export const WIX_HOST = 'https://pages.becausemarketing.net';
-export const wixPaths = ['/recon', '/golf', '/golf-log', '/b41n'];
+export const wixPaths = ['/recon', '/golf', '/golf-log'];
 export const wixPrefixes = ['/coachlaurietracker/'];
 
 export const legacyRedirects = {

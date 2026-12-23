@@ -10,7 +10,6 @@
 /recon  https://pages.becausemarketing.net/recon  301!
 /golf  https://pages.becausemarketing.net/golf  301!
 /golf-log  https://pages.becausemarketing.net/golf-log  301!
-/b41n  https://pages.becausemarketing.net/b41n  301!
 /single-post/*  /blog  301
 /blog/page/*  /blog  301
 /coachlaurietracker/*  https://pages.becausemarketing.net/coachlaurietracker/:splat  301
