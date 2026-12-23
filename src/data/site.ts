@@ -20,7 +20,7 @@ export const SITE = {
   formEndpoint: 'https://script.google.com/macros/s/AKfycbzMBXNmfBXpiHGrgygEZfaaIUDGdD6QzT1gNIICfLbRBy6zYol6D9GZ_9gx-VZfhi2V/exec',
   founder: { name: 'Brandon Bain', title: 'Founder & CEO' },
   sister: { name: 'Bedhead Marketing', url: 'https://www.bedheadmarketing.com' },
-  // Brandon's partner at Bedhead (not Because Marketing staff). Facts come from bedheadmarketing.com/about.
+  // Because Marketing partner; title is his role at Bedhead. Facts: bedheadmarketing.com/about, plus Brandon (7 businesses, investor).
   partner: { name: 'Stephen Ferguson', title: 'Co-Founder & President', linkedin: 'https://www.linkedin.com/in/stephen-m-ferguson/' },
   wixPartner: 'https://www.wix.com/marketplace',
   social: {

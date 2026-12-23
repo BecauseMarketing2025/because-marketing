@@ -27,6 +27,8 @@ const ld = [{
 }, {
   '@context': 'https://schema.org', '@type': 'Person', '@id': `${SITE.canonical}/about#stephen-ferguson`, name: SITE.partner.name,
   jobTitle: SITE.partner.title, url: canonical('/about') + '#stephen-ferguson', sameAs: [SITE.partner.linkedin],
+  description: 'Because Marketing partner, entrepreneur and investor who owns seven businesses. Co-founder and president of Bedhead Marketing.',
+  affiliation: { '@id': `${SITE.canonical}/#org` },
   worksFor: { '@type': 'Organization', name: SITE.sister.name, url: SITE.sister.url },
 }, { '@context': 'https://schema.org', '@type': 'AboutPage', url: canonical('/about'), about: { '@id': `${SITE.canonical}/#org` } }];
 ---
@@ -55,7 +57,7 @@ const ld = [{
         <p>Brandon Bain founded Because Marketing after building a successful network security start-up, and has spent well over a decade developing marketing strategies for a wide variety of highly competitive industries. He’s been called upon to build sales funnels, partner channels and marketing systems, and to win market share for companies of every size.</p>
         <p>That background shapes how we work. Marketing isn’t decoration; it’s the front half of your sales process. So we build brands, websites and lead systems that move people toward a yes, and we measure every step.</p>
         <p>Because Marketing was selected for the Fort Bend County Entrepreneur Accelerator program, became a Wix Legend Partner (Wix’s highest partner tier) and has launched more than 200 websites. Our clients have raised over $20MM in private equity and closed $10MM in contracts using materials we built.</p>
-        <p>In 2022 Brandon co-founded our sister company, <a href="#bedhead">Bedhead Marketing</a>, with longtime colleague <a href="#stephen-ferguson">Stephen Ferguson</a>.</p>
+        <p>In 2022 Brandon co-founded our sister company, <a href="#bedhead">Bedhead Marketing</a>, with his business partner <a href="#stephen-ferguson">Stephen Ferguson</a>.</p>
         <p>And the name? Brandon believes the most important asset a company has isn’t its product or service. It’s its <strong>BECAUSE</strong>.</p>
       </div>
     </div>
