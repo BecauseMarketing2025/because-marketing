@@ -149,7 +149,7 @@ function buildPages() {
   P.push(page('notes', 'paper legal', `${frieze('retrospective-song', 'miss-you-missing-me', 'interlocking-hearts', 'you-just-might-miss-it')}<h2>Good to know</h2>
     <h3>Releases and stems</h3><p>Every song in this catalog has been released. Stems can be created for any song on request.</p>
     <h3>How the demos were made</h3><p>The music and vocals on these recordings were created with AI tools. Any resemblance to existing artists or recordings is coincidental.</p>
-    <h3>Co-writers</h3><p>${songs.filter((s) => s.writers).map((s) => `“${esc(s.title)}” was written by ${esc(s.writers)}.`).join(' ')}</p>
+    <h3>Co-writers</h3><p>${[...new Set(songs.map((s) => s.writers).filter(Boolean))].map((w) => { const t = songs.filter((s) => s.writers === w).map((s) => `“${esc(s.title)}”`); return `${t.join(' and ')} ${t.length > 1 ? 'were' : 'was'} written by ${esc(w)}.`; }).join(' ')}</p>
     <h3>Artists named in this catalog</h3><p>Morgan Wallen is named only to identify the artist a song is intended to be offered to. Brandon J. Bain and B41N are not affiliated with, sponsored by, or endorsed by Morgan Wallen, his label, or his publishers, and claim no rights in his work. His name, likeness, trademarks, recordings, and compositions belong to him and their respective owners.</p>`, 'Good to know'));
   P.push(page('shortlist', 'paper short', `${wide('img/sound/permanent-reminder-p.webp')}<h2>Your shortlist</h2><div data-shortlist></div>`, 'Shortlist'));
   if (!single) P.push({ ...poster(byId['breaking-through'].col, byId['breaking-through']), key: 'p-shortlist', name: 'Shortlist' });

@@ -493,4 +493,4 @@ html:not(.single) #where{width:262px}
 @media(hover:hover){.rail input::-webkit-slider-thumb:hover{filter:brightness(1.09) saturate(1.08)}.rail input::-moz-range-thumb:hover{filter:brightness(1.09) saturate(1.08)}}
 .rail input:active::-webkit-slider-thumb{cursor:grabbing;transform:scale(.966);filter:brightness(.96)}.rail input:active::-moz-range-thumb{cursor:grabbing;transform:scale(.966);filter:brightness(.96)}
 .rail input:focus-visible{outline:none}.rail input:focus-visible::-webkit-slider-thumb{outline:3px solid #593220;outline-offset:2px}.rail input:focus-visible::-moz-range-thumb{outline:3px solid #593220;outline-offset:2px}
-@media(max-width:820px){.rail{height:32px}.slide{--tw:44px;--th:32px;--gr:14px}}
+@media(max-width:820px){.rail{height:32px}#where{width:176px}.slide{--tw:44px;--th:32px;--gr:14px}}
