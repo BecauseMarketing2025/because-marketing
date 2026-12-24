@@ -9,12 +9,17 @@ interface Props { items: Product[]; on?: 'rack' | 'shelf' | 'ground' }
 const { items, on = 'rack' } = Astro.props;
 ---
 <ul class:list={["rows wrap", `rows--${on}`]} style={`--bar:url("${bar.src}")`}>
-  {items.map((item) => on === 'rack' ? <Garment item={item} price /> : <ShelfItem item={item} card={on === 'shelf' || item.tag === 'On sale'} />)}
+  {items.map((item) => on === 'rack' ? <Garment item={item} turns price /> : <ShelfItem item={item} card={on === 'shelf' || item.tag === 'On sale'} />)}
 </ul>
+<script>
+  import { flipGarments } from '../scripts/flip';
+  document.querySelectorAll('.rows--rack').forEach((row) => flipGarments(row));
+</script>
 <style>
   .rows { --gap: clamp(10px, 2.4vw, 32px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(48px, 6vw, 88px) var(--gap); margin-block: 0; padding: 0; list-style: none; }
   .rows :global(.rk) { position: relative; width: auto; container-type: inline-size; padding-bottom: 26px; }
   .rows :global(.rk__link) { --u: calc(100cqi / 392); position: relative; z-index: 1; }
+  .rows :global(.turn) { --u: calc(100cqi / 392); }
   /* The first garment in each row carries the wall and the rail, which run the full width of the screen. */
   .rows { --edge: calc((min(1240px, 100vw - 2 * var(--gutter)) - 100vw) / 2); }
   .rows :global(.rk)::before, .rows :global(.rk)::after { position: absolute; left: var(--edge); width: 100vw; pointer-events: none; }
@@ -36,6 +41,9 @@ const { items, on = 'rack' } = Astro.props;
   @media (min-width: 701px) { .rows :global(.rk:nth-child(3n + 1))::before, .rows :global(.rk:nth-child(3n + 1))::after { content: ''; } }
   @media (max-width: 700px) {
     .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* Two small shirts to a row: the turn button is just its arrow. */
+    .rows :global(.turn) { width: 44px; padding: 0; justify-content: center; }
+    .rows :global(.turn [data-label]) { display: none; }
     .rows :global(.rk:nth-child(2n + 1))::before, .rows :global(.rk:nth-child(2n + 1))::after { content: ''; }
     /* A garment left alone in the last row hangs in the middle. */
     .rows :global(.rk:last-child:nth-child(odd)) { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--gap) / 2); --edge: calc(50% - 50vw); }

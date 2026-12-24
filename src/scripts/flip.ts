@@ -237,3 +237,13 @@ export function flip(host: HTMLElement, button: HTMLButtonElement, parts: Parts,
   if (!host.closest('a')) host.addEventListener('click', turn);
   host.addEventListener('pointerenter', () => { ready().catch(() => {}); }, { once: true });
 }
+
+/** Makes the "See the back" button work on every garment (Garment.astro) inside `root`. */
+export function flipGarments(root: ParentNode, turned?: (el: HTMLElement) => void) {
+  root.querySelectorAll<HTMLElement>('.rk').forEach((el) => {
+    const button = el.querySelector<HTMLButtonElement>('.turn');
+    const pic = (sel: string) => el.querySelector<HTMLImageElement>(sel);
+    if (button) flip(el.querySelector<HTMLElement>('.rk__hang')!, button,
+      { front: pic('.is-front')!, back: pic('.is-rear')!, neck: pic('.rk__neck'), hanger: pic('.rk__hanger') }, () => turned?.(el));
+  });
+}
