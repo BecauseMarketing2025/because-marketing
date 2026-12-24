@@ -4,7 +4,10 @@ import Icon from './Icon.astro';
 import { SITE, SERVICES, TOOLS } from '../data/site';
 import { LISTED as WORK, CATEGORIES } from '../data/work';
 import { u } from '../data/url';
+import ShopCallout from './ShopCallout.astro';
 import { shopVisible } from '../data/shop';
+// The shop's own pages don't need a sign pointing to the shop.
+const inShop = /\/shop(\/|\.html|$)/.test(Astro.url.pathname);
 const year = new Date().getFullYear();
 
 // Services fold into the same Build / Grow / Sell groups as the main menu, plus "Who we help" for the landing pages.
@@ -35,6 +38,7 @@ const workGroups = CATEGORIES.map((c) => ({ label: workLabels[c], items: WORK.fi
   <div class="ftr__big wrap" aria-hidden="true">
     <span class="ftr__word">Because</span>
   </div>
+  {shopVisible && !inShop && <div class="ftr__shop wrap"><ShopCallout variant="banner" /></div>}
   <div class="ftr__grid wrap">
     <div class="ftr__brand">
       <a href={u('/')}><Logo /></a>
@@ -115,6 +119,7 @@ const workGroups = CATEGORIES.map((c) => ({ label: workLabels[c], items: WORK.fi
   .ftr { position: relative; border-top: 1px solid var(--line); padding-top: 40px; overflow: hidden; background: radial-gradient(60% 50% at 50% 0%, rgba(255,90,20,.08), transparent 70%); }
   .ftr__big { pointer-events: none; }
   .ftr__word { display: block; font: 900 min(16vw, 236px)/.8 var(--display); font-stretch: 108%; text-transform: uppercase; letter-spacing: -0.03em; color: transparent; -webkit-text-stroke: 1px rgba(246,242,236,.12); text-align: center; white-space: nowrap; }
+  .ftr__shop { position: relative; margin-top: 34px; }
   .ftr__grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 32px; padding-block: 56px 40px; }
   .ftr__brand p { margin: 18px 0; font-size: 15px; max-width: 34ch; }
   .ftr__badges { display: flex; flex-wrap: wrap; gap: 8px; }
