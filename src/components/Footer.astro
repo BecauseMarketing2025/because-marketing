@@ -24,7 +24,7 @@ const year = new Date().getFullYear();
         <li><a href={SITE.social.facebook} target="_blank" rel="noopener" aria-label="Because Marketing on Facebook"><Icon name="facebook" /></a></li>
       </ul>
     </div>
-    <nav class="ftr__fold" aria-label="Services"><p class="ftr__h">Services</p><ul>{SERVICES.map((s) => <li><a href={u(s.href)}>{s.name}</a></li>)}<li><a href={u('/services/small-business-marketing')}>Small Business Marketing</a></li><li><a href={u('/industries')}>Industries We Serve</a></li><li><a href={u('/katy-marketing-agency')}>Katy Marketing Agency</a></li></ul></nav>
+    <nav class="ftr__fold" aria-label="Services"><p class="ftr__h">Services</p><ul>{SERVICES.map((s) => <li><a href={u(s.href)}>{s.name}</a></li>)}<li><a href={u('/services/small-business-marketing')}>Small Business Marketing</a></li><li><a href={u('/services/website-redesign')}>Website Redesign</a></li><li><a href={u('/industries')}>Industries We Serve</a></li><li><a href={u('/katy-marketing-agency')}>Katy Marketing Agency</a></li></ul></nav>
     <nav class="ftr__fold" aria-label="Work"><p class="ftr__h">Work</p><ul>{WORK.map((w) => <li><a href={u(`/portfolio/${w.slug}`)}>{w.short ?? w.client}</a></li>)}<li><a href={u('/websites')}>All websites</a></li></ul></nav>
     <nav class="ftr__fold" aria-label="Free tools"><p class="ftr__h">Free tools</p><ul>{TOOLS.map((t) => <li><a href={u(t.href)}>{'short' in t ? t.short : t.name}</a></li>)}<li><a href={u('/strategy-guide')}>Strategy Guide</a></li><li><a href={u('/blog')}>Blog</a></li></ul></nav>
     <div>

@@ -52,6 +52,7 @@ faq:
 <li><strong>Show the impact.</strong> Specific results ("42 families got hot water this winter") beat vague claims.</li>
 <li><strong>Invite customers in.</strong> Let them vote, volunteer or give alongside you.</li>
 </ol>
+<p>On the other side of the partnership? See how we help with <a href="/industries/nonprofits">nonprofit marketing</a>.</p>
 <h2>Why businesses still hesitate</h2>
 <p>Most owners like the idea and never start. Cost, time and the fear of looking self-serving get in the way. We tackled those objections in <a href="/post/why-you-won-t-implement-cause-marketing">Why You Won't Implement Cause Marketing</a> and the case for giving in <a href="/post/grow-your-blog-community">why giving back is always part of wealth strategy</a>.</p>
 <h2>Ready to find your BECAUSE?</h2>

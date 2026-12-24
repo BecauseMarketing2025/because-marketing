@@ -45,7 +45,7 @@ const total = groups.reduce((n, g) => n + g.items.length, 0);
       {g.items.map((t, i) => <label class="rc__i"><input type="checkbox" data-rc-i={`${g.id}-${i}`} /><span>{t}</span></label>)}
     </fieldset>
   ))}
-  <p class="rc__cta">Rather hand this off? <a href={u('/websites')}>See how we build websites</a> or <a href={u('/project-submit-form')}>tell us about your redesign</a>.</p>
+  <p class="rc__cta">Rather hand this off? <a href={u('/services/website-redesign')}>See how we handle redesigns</a>.</p>
 </section>
 <script>
   document.querySelectorAll<HTMLElement>('[data-rc]').forEach((root) => {

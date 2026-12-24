@@ -24,6 +24,8 @@ export type ServicePage = {
   compare?: { title: string; lead?: string; cols: string[]; rows: { label: string; cells: string[] }[]; pick?: number };
   /** Blog post slugs shown as related reading. */
   posts?: string[];
+  /** Short lead form after "What you get"; also becomes the main hero button. */
+  check?: 'marketing' | 'redesign';
 };
 
 import { MORE_SERVICE_PAGES } from './services-more';
