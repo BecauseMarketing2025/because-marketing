@@ -19,7 +19,7 @@ import bar from '../assets/shop/bar.svg';
 import '../styles/garment.css';
 
 const cards = import.meta.glob<{ default: ImageMetadata }>('../assets/shop/cards/*.webp', { eager: true });
-const cardPic = (label: string) => cards[`../assets/shop/cards/${label.toLowerCase().replace(' ', '-')}.webp`].default;
+const cardPic = (label: string) => cards[`../assets/shop/cards/${label.toLowerCase().replaceAll(' ', '-')}.webp`].default;
 const TABS = [{ id: 'rack', name: 'Shirts & hoodies' }, { id: 'shelf', name: 'Hats, mugs & more' }];
 ---
 <section class="rack" id="shirts" aria-labelledby="rack-title">
@@ -61,7 +61,7 @@ const TABS = [{ id: 'rack', name: 'Shirts & hoodies' }, { id: 'shelf', name: 'Ha
       </div>
       <div class="rack__row rack__row--shelf" id="panel-shelf" role="tabpanel" aria-labelledby="tab-shelf" inert>
         <div class="rack__rail" tabindex="0" role="region" aria-label="Hats, mugs, bags, shoes and more">
-          <ul class="rack__track">{SHELF.map((x) => <ShelfItem item={x} card={x.tag === 'On sale'} buy />)}</ul>
+          <ul class="rack__track">{SHELF.map((x) => <ShelfItem item={x} buy />)}</ul>
         </div>
       </div>
     </div>
