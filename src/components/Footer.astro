@@ -82,7 +82,7 @@ const topWork = WORK.filter((w) => w.featured);
       </ul>
     </nav>
     <div>
-      <p class="ftr__h">Talk to a human</p>
+      <p class="ftr__h">Connect</p>
       <ul>
         <li><a href={SITE.phoneHref}>{SITE.phone}</a></li>
         <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
@@ -91,17 +91,11 @@ const topWork = WORK.filter((w) => w.featured);
         <li><a href={u('/project-submit-form')}>Submit a project</a></li>
         <li><a href={u('/about')}>About Brandon & the team</a></li>
       </ul>
-      <p class="ftr__h" style="margin-top:22px">Follow us</p>
-      <ul class="ftr__inline">
-        <li><a href={SITE.social.facebook} target="_blank" rel="noopener">Facebook</a></li>
-        <li><a href={SITE.social.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
-      </ul>
-      <p class="ftr__h" style="margin-top:22px">Sister company</p>
-      <ul><li><a href={SITE.sister.url} target="_blank" rel="noopener">{SITE.sister.name}</a></li></ul>
     </div>
   </div>
   <div class="ftr__base wrap">
     <p>© {year} Because Marketing. Your Brand On Fire. <a class="ftr__lock" href="https://claude.ai/artifact/D6fpSgR3CGwCDqMS4bgmyA" target="_blank" rel="nofollow noopener noreferrer" aria-label="Admin sign in" title="Admin"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a></p>
+    <p>Sister company: <a href={SITE.sister.url} target="_blank" rel="noopener">{SITE.sister.name}</a></p>
     <p><a href={u('/privacy')}>Privacy</a> · <a href={u('/terms-and-conditions')}>Terms</a> · <a href={u('/accessibility')}>Accessibility</a> · <a href={u('/privacy#cookies')} data-cookie-settings>Cookie settings</a> · <a href={u('/sitemap-index.xml')}>Sitemap</a></p>
   </div>
 </footer>
@@ -121,7 +115,6 @@ const topWork = WORK.filter((w) => w.featured);
   .ftr ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
   .ftr ul a { text-decoration: none; color: var(--ink-2); font-size: 15px; transition: color .2s; }
   .ftr ul a:hover { color: var(--fire-3); }
-  .ftr ul.ftr__inline { display: flex; flex-wrap: wrap; gap: 6px 18px; }
   .ftr__group summary { display: flex; min-height: 27px; align-items: center; justify-content: space-between; gap: 12px; max-width: 170px; list-style: none; cursor: pointer; font-size: 15px; color: var(--ink-2); transition: color .2s; }
   .ftr__group summary::-webkit-details-marker { display: none; }
   .ftr__group summary::after { content: ''; flex: none; width: 7px; height: 7px; margin-right: 3px; border: solid var(--fire-3); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--ease-out); }
