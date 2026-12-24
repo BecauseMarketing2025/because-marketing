@@ -309,22 +309,36 @@ export const PRODUCTS: Product[] = [
     text: 'The smoke phoenix, rising straight off your head.' },
   { slug: 'because-you-noticed-trucker', name: 'Because: You Noticed Trucker', blank: 'trucker', shopOnly: true, prices: [23], wixProductId: '58b093bf-c2e7-4ba6-8c84-4009d33c26e0',
     text: 'An eye on your forehead. Good luck holding a normal conversation.' },
+  { slug: 'your-brand-on-fire-tote', name: 'Your Brand On Fire Tote', blank: 'tote', shopOnly: true, prices: [28], wixProductId: '4a3c1b9e-2c6d-4b35-b882-2837d64aceb3',
+    text: 'Carry it into the trade show. Skip the free ones.' },
+  { slug: 'cant-ignore-a-fire-tote', name: 'Can’t Ignore a Fire Tote', blank: 'tote', shopOnly: true, prices: [28], wixProductId: 'a17cdaeb-1f71-498a-9b3e-39844fca08af',
+    text: 'One road, one fire and plenty of room for groceries.' },
+  { slug: 'its-good-being-hot-tote', name: 'It’s Good Being Hot Tote', blank: 'tote', shopOnly: true, prices: [28], wixProductId: 'c9d951c5-a4b7-4f93-8253-5eb23bd03d9c',
+    text: 'Towel, sunscreen, snacks, skeleton. That’s the beach handled.' },
+  { slug: 'too-hot-to-not-tote', name: 'Too Hot to Not Tote', blank: 'tote', shopOnly: true, prices: [28], wixProductId: 'd08d91bf-c2b3-4ab7-9640-5cf8ab448a7f',
+    text: 'A trunk for people who left the car at home.' },
+  { slug: 'just-ad-gas-tote', name: 'Just Ad Gas Tote', blank: 'tote', shopOnly: true, prices: [28], wixProductId: '94324b88-fd91-4dbe-8355-957a1c871ba2',
+    text: 'Holds the snacks from the gas station, which feels right.' },
+  { slug: 'theres-smoke-tote', name: 'There’s Smoke Tote', blank: 'tote', shopOnly: true, prices: [28], wixProductId: 'a0a31c9c-b739-47c6-bfad-d9aaf802e9fa',
+    text: 'A phoenix made of smoke, on a bag made for errands.' },
+  { slug: 'because-you-noticed-tote', name: 'Because: You Noticed Tote', blank: 'tote', shopOnly: true, prices: [28], wixProductId: '6e34134c-2f10-44ec-b47b-3b2c24e413cc',
+    text: 'It sees everything you put in it.' },
 ];
 // Going live with a product that has no Wix ID would show a dead Buy button, so the build stops instead.
 const missing = PRODUCTS.filter((p) => !p.wixProductId).map((p) => p.slug);
 if (SHOP.live && missing.length && import.meta.env.PUBLIC_SHOP_PREVIEW !== 'true') throw new Error(`These shop items have no wixProductId: ${missing.join(', ')}`);
 /** The same art on different things: item pages point to the others in the set. */
 export const SAME_ART = [
-  ['your-brand-on-fire', 'your-brand-on-fire-hoodie', 'your-brand-on-fire-trucker', 'your-brand-on-fire-mug', 'your-brand-on-fire-tumbler', 'your-brand-on-fire-can-cooler', 'your-brand-on-fire-backpack', 'sticker-your-brand-on-fire', 'poster-your-brand-on-fire'],
-  ['just-ad-gas', 'just-ad-gas-hoodie', 'just-ad-gas-trucker', 'just-ad-gas-mug', 'just-ad-gas-tumbler', 'just-ad-gas-can-cooler', 'sticker-just-ad-gas', 'poster-just-ad-gas'],
+  ['your-brand-on-fire', 'your-brand-on-fire-hoodie', 'your-brand-on-fire-trucker', 'your-brand-on-fire-mug', 'your-brand-on-fire-tumbler', 'your-brand-on-fire-can-cooler', 'your-brand-on-fire-tote', 'your-brand-on-fire-backpack', 'sticker-your-brand-on-fire', 'poster-your-brand-on-fire'],
+  ['just-ad-gas', 'just-ad-gas-hoodie', 'just-ad-gas-trucker', 'just-ad-gas-mug', 'just-ad-gas-tumbler', 'just-ad-gas-can-cooler', 'just-ad-gas-tote', 'sticker-just-ad-gas', 'poster-just-ad-gas'],
   ['burning-desire', 'burning-desire-hoodie', 'burning-desire-trucker', 'burning-desire-mug', 'burning-desire-tumbler', 'burning-desire-can-cooler', 'burning-desire-tote', 'burning-desire-candle', 'sticker-burning-desire', 'poster-burning-desire'],
-  ['because-you-noticed', 'because-you-noticed-hoodie', 'because-you-noticed-trucker', 'you-noticed-mug', 'because-you-noticed-tumbler', 'because-you-noticed-can-cooler', 'sticker-because-you-noticed', 'poster-because-you-noticed'],
-  ['its-good-being-hot', 'its-good-being-hot-hoodie', 'its-good-being-hot-trucker', 'its-good-being-hot-mug', 'its-good-being-hot-tumbler', 'its-good-being-hot-can-cooler', 'sticker-its-good-being-hot', 'poster-its-good-being-hot'],
-  ['too-hot-to-not', 'too-hot-to-not-hoodie', 'too-hot-to-not-trucker', 'too-hot-to-not-mug', 'too-hot-to-not-tumbler', 'too-hot-to-not-can-cooler', 'sticker-too-hot-to-not', 'poster-too-hot-to-not'],
-  ['theres-smoke-tee', 'theres-smoke', 'theres-smoke-trucker', 'theres-smoke-mug', 'theres-smoke-tumbler', 'theres-smoke-can-cooler', 'sticker-theres-smoke', 'poster-theres-smoke'],
+  ['because-you-noticed', 'because-you-noticed-hoodie', 'because-you-noticed-trucker', 'you-noticed-mug', 'because-you-noticed-tumbler', 'because-you-noticed-can-cooler', 'because-you-noticed-tote', 'sticker-because-you-noticed', 'poster-because-you-noticed'],
+  ['its-good-being-hot', 'its-good-being-hot-hoodie', 'its-good-being-hot-trucker', 'its-good-being-hot-mug', 'its-good-being-hot-tumbler', 'its-good-being-hot-can-cooler', 'its-good-being-hot-tote', 'sticker-its-good-being-hot', 'poster-its-good-being-hot'],
+  ['too-hot-to-not', 'too-hot-to-not-hoodie', 'too-hot-to-not-trucker', 'too-hot-to-not-mug', 'too-hot-to-not-tumbler', 'too-hot-to-not-can-cooler', 'too-hot-to-not-tote', 'sticker-too-hot-to-not', 'poster-too-hot-to-not'],
+  ['theres-smoke-tee', 'theres-smoke', 'theres-smoke-trucker', 'theres-smoke-mug', 'theres-smoke-tumbler', 'theres-smoke-can-cooler', 'theres-smoke-tote', 'sticker-theres-smoke', 'poster-theres-smoke'],
   ['phoenix-snapback', 'phoenix-beanie', 'phoenix-fanny-pack', 'phoenix-rocks-glass'],
   ['phoenix-high-tops', 'phoenix-high-tops-womens', 'phoenix-flame-socks'],
-  ['cant-ignore-a-fire', 'cant-ignore-a-fire-hoodie', 'cant-ignore-a-fire-trucker', 'cant-ignore-a-fire-mug', 'cant-ignore-a-fire-tumbler', 'cant-ignore-a-fire-can-cooler', 'sticker-cant-ignore-a-fire', 'poster-cant-ignore-a-fire'],
+  ['cant-ignore-a-fire', 'cant-ignore-a-fire-hoodie', 'cant-ignore-a-fire-trucker', 'cant-ignore-a-fire-mug', 'cant-ignore-a-fire-tumbler', 'cant-ignore-a-fire-can-cooler', 'cant-ignore-a-fire-tote', 'sticker-cant-ignore-a-fire', 'poster-cant-ignore-a-fire'],
   ['phoenix-swimsuit', 'phoenix-leggings', 'sticker-phoenix-logo'],
 ];
 /**
