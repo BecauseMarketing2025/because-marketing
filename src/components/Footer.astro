@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { SITE, SERVICES, TOOLS } from '../data/site';
-import { LISTED as WORK } from '../data/work';
+import { LISTED as WORK, CATEGORIES } from '../data/work';
 import { u } from '../data/url';
 const year = new Date().getFullYear();
 
@@ -21,11 +21,14 @@ const serviceGroups: { label: string; links: FooterLink[] }[] = [
   ] },
 ];
 
-// The calculators fold into one group; the other tools stay in view. The rest of the work is one click away on /portfolio.
+// The calculators fold into one group; the other tools stay in view.
 const tools = TOOLS.map((t) => ({ href: t.href, name: 'short' in t ? t.short : t.name }));
 const calculators = tools.filter((t) => t.name.endsWith('Calculator'));
 const otherTools = tools.filter((t) => !t.name.endsWith('Calculator'));
-const topWork = WORK.filter((w) => w.featured);
+
+// Client names stay inside dropdowns, grouped by the same categories as the filters on /portfolio.
+const workLabels = { 'Website Design': 'Websites', 'Application Development': 'Apps', SEO: 'SEO' } as const;
+const workGroups = CATEGORIES.map((c) => ({ label: workLabels[c], items: WORK.filter((w) => w.categories.includes(c)) })).filter((g) => g.items.length);
 ---
 <footer class="ftr">
   <div class="ftr__big wrap" aria-hidden="true">
@@ -62,7 +65,14 @@ const topWork = WORK.filter((w) => w.featured);
     <nav class="ftr__fold" aria-label="Work">
       <p class="ftr__h">Work</p>
       <ul>
-        {topWork.map((w) => <li><a href={u(`/portfolio/${w.slug}`)}>{w.short ?? w.client}</a></li>)}
+        {workGroups.map((g) => (
+          <li>
+            <details class="ftr__group" name="footer-work">
+              <summary>{g.label}</summary>
+              <ul>{g.items.map((w) => <li><a href={u(`/portfolio/${w.slug}`)}>{w.short ?? w.client}</a></li>)}</ul>
+            </details>
+          </li>
+        ))}
         <li><a href={u('/portfolio')}>All case studies</a></li>
         <li><a href={u('/websites')}>All websites</a></li>
       </ul>
