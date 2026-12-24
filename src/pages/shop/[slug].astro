@@ -3,10 +3,10 @@ import type { ImageMetadata } from 'astro';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ShopRows from '../../components/ShopRows.astro';
-import { getImage } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import ItemGallery from '../../components/ItemGallery.astro';
 import Icon from '../../components/Icon.astro';
-import { BLANKS, pricesNow, pricesWas, PRODUCTS, SHIPPING, SHOP, shopOpen, shopVisible, type Product } from '../../data/shop';
+import { BLANKS, pricesNow, pricesWas, priceVaries, PRODUCTS, SAME_ART, SHIPPING, SHOP, shopOpen, shopVisible, type Product } from '../../data/shop';
 import { SITE } from '../../data/site';
 import { u } from '../../data/url';
 import '../../styles/garment.css';
@@ -33,6 +33,10 @@ const near = PRODUCTS.filter((p) => hangs(p) === hangs(item));
 const pool = near.length > 3 ? near : PRODUCTS.filter((p) => hangs(p) || p === item);
 const more = [1, 2, 3].map((n) => pool[(pool.indexOf(item) + n) % pool.length]);
 const on = hangs(more[0]) ? 'rack' : more.every((p) => BLANKS[p.blank].group === 'Hats') ? 'ground' : 'shelf';
+// The same art on other things
+const sameArt = (SAME_ART.find((set) => set.includes(item.slug)) ?? []).filter((s) => s !== item.slug).slice(0, 3)
+  .map((s) => PRODUCTS.find((p) => p.slug === s)!)
+  .map((p) => ({ item: p, src: (pics[`../../assets/shop/real/${p.slug}.webp`] ?? pics['../../assets/shop/phoenix-snapback.webp']).default }));
 const start = Math.max(0, blank.sizes.indexOf(blank.start ?? 'L')); // the size picked at first
 const cost = item.prices.map((_, i) => Number(pricesNow(item)[i].slice(1)));
 const flat = (pics[`../../assets/shop/real/${item.slug}.webp`] ?? pics['../../assets/shop/phoenix-snapback.webp']).default;
@@ -55,29 +59,47 @@ const jsonLd = !SHOP.live ? [] : [{
         <form class="buy" data-buy data-client={ready ? clientId : ''} data-product={productId} data-slug={item.slug} data-name={item.name} data-image={thumb} data-noun={blank.noun}>
           <p class="buy__price" data-price aria-live="polite"><s data-was={pricesWas(item).join()}>{pricesWas(item)[start]}</s> <b data-list={pricesNow(item).join()}>{pricesNow(item)[start]}</b></p>
           <p class="buy__ship"><Icon name="truck" /> <span>{SHIPPING}<small>Usually arrives in {blank.arrives} days</small></span></p>
-          {blank.slow && <p class="buy__slow">{blank.slow}</p>}
           <div class="buy__options" data-options>
             <fieldset>
-              <legend>Size</legend>
+              <legend>{blank.sizes.length > 1 ? 'Pick your size' : 'Size'}</legend>
               <div class="buy__choices">
                 {blank.sizes.map((s, i) => <label><input type="radio" name="o-Size" value={s} checked={i === start} /><span>{s}</span></label>)}
               </div>
             </fieldset>
           </div>
           {blank.fit && <p class="buy__fit">{blank.fit}</p>}
-          <div class="field buy__qty">
-            <label for="qty">Quantity</label>
-            <input class="input" id="qty" name="qty" type="number" min="1" max="20" value="1" required inputmode="numeric" />
-          </div>
+          {blank.chart && <a class="buy__chart" href="#size-chart">See the size chart</a>}
           <div class="buy__go">
+            <div class="buy__qty">
+              <label class="sr-only" for="qty">Quantity</label>
+              <button type="button" data-step="-1" aria-label="One fewer">–</button>
+              <input id="qty" name="qty" type="number" min="1" max="20" value="1" required inputmode="numeric" />
+              <button type="button" data-step="1" aria-label="One more">+</button>
+            </div>
             <button class="btn btn--fire" type="submit" disabled>{ready ? 'Loading sizes…' : 'Coming soon'}</button>
             <button class="btn btn--ghost" type="button" data-to-cart disabled={ready}>Add to cart</button>
           </div>
-          <p class="buy__note" data-note role="status">{ready ? 'You’ll pay on our secure Wix checkout.' : `You can’t order this ${blank.noun} yet.`}</p>
+          <p class="buy__note" data-note role="status">{!ready && `You can’t order this ${blank.noun} yet.`}</p>
+          <ul class="buy__trust">
+            <li><Icon name="shield" /><span><b>Shows up damaged or misprinted?</b> We’ll make you a new one and ship it free.</span></li>
+            <li><Icon name="check" /><span><b>Secure checkout.</b> Pay by card, Apple Pay or Google Pay.</span></li>
+            {blank.slow && <li><Icon name="calendar" /><span><b>Need it by a certain day?</b> {blank.slow}</span></li>}
+          </ul>
         </form>
+        {sameArt.length > 0 && (
+          <div class="same">
+            <h2>Get the same art on</h2>
+            <ul>{sameArt.map((x) => (
+              <li><a href={u(`/shop/${x.item.slug}`)}>
+                <span class="same__pic"><Image src={x.src} alt="" width={160} loading="lazy" /></span>
+                <span><b>{x.item.name}</b><small>{priceVaries(x.item) && 'From '}{pricesNow(x.item)[0]}</small></span>
+              </a></li>
+            ))}</ul>
+          </div>
+        )}
         <ul class="item__facts">{blank.facts.map((f) => <li>{f}</li>)}{item.back === 'back-logo' && <li>Our small phoenix logo and website below the back collar</li>}</ul>
         {blank.chart && (
-          <details class="item__chart">
+          <details class="item__chart" id="size-chart">
             <summary>Size chart</summary>
             <p>Inches, with the {blank.noun} laid flat. Width runs armpit to armpit. Yours can measure up to 2 inches over or under.</p>
             <table>
@@ -89,6 +111,10 @@ const jsonLd = !SHOP.live ? [] : [{
       </div>
     </div>
   </section>
+  <div class="bar" data-bar inert>
+    <p><b>{item.name}</b><span data-bar-price>{pricesNow(item)[start]}</span></p>
+    <button class="btn btn--fire" type="button" data-bar-add>Add to cart</button>
+  </div>
   <section class="more" aria-labelledby="more-title">
     <div class="wrap more__top"><h2 class="h2" id="more-title">More from the shop</h2><a class="link-arrow" href={u('/shop')}>See them all <Icon name="arrow" /></a></div>
     <ShopRows items={more} on={on} />
@@ -118,7 +144,6 @@ const jsonLd = !SHOP.live ? [] : [{
   .buy__price s:empty { display: none; }
   .buy__price s { font-size: 21px; }
   .buy__ship { display: flex; align-items: center; gap: 10px; margin: -6px 0 0; font-weight: 600; font-size: 16px; }
-  .buy__slow { margin: 0; padding: 12px 16px; border-left: 3px solid var(--fire-3); border-radius: 0 12px 12px 0; background: rgba(255, 174, 43, .1); font-size: 15px; line-height: 1.5; }
   .buy__ship small { display: block; font-size: 15px; font-weight: 400; color: var(--ink-2); }
   .buy__ship :global(svg) { flex: none; width: 22px; height: 22px; color: var(--fire-3); }
   .buy__options { display: grid; gap: 18px; }
@@ -132,14 +157,44 @@ const jsonLd = !SHOP.live ? [] : [{
   .buy :global(.buy__choices input:checked + span) { border-color: var(--fire-3); background: rgba(255, 174, 43, .14); }
   .buy :global(.buy__choices input:focus-visible + span) { outline: 2px solid var(--fire-3); outline-offset: 3px; }
   .buy__fit { margin: -6px 0 0; font-size: 15px; color: var(--fire-3); }
-  .buy__qty { width: 110px; }
-  .buy__go { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 440px; }
+  .buy__chart { margin-top: -6px; font-size: 15px; font-weight: 600; color: var(--fire-3); text-underline-offset: 4px; }
+  .buy__qty { display: grid; grid-template-columns: 38px minmax(0, 1fr) 38px; align-items: stretch; min-height: 54px; border: 1px solid var(--line-2); border-radius: 999px; overflow: hidden; }
+  .buy__qty:focus-within { border-color: var(--fire-3); }
+  .buy__qty button { padding: 0; border: 0; background: none; color: var(--ink); font: 500 20px/1 var(--body); cursor: pointer; }
+  .buy__qty button:hover { color: var(--fire-3); }
+  .buy__qty input { width: 100%; min-width: 0; padding: 0; border: 0; outline: 0; background: none; color: var(--ink); font: 700 16px/1 var(--body); text-align: center; appearance: textfield; -moz-appearance: textfield; }
+  .buy__qty input::-webkit-inner-spin-button, .buy__qty input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+  .buy__go { display: grid; grid-template-columns: 124px repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
   .buy__go .btn { width: 100%; padding-inline: 12px; white-space: nowrap; }
   .buy .btn:disabled { opacity: .55; cursor: not-allowed; }
   .buy__note { margin: 0; font-size: 14px; color: var(--ink-2); }
+  .buy__note:empty { display: none; }
+  .buy__trust { display: grid; gap: 12px; width: 100%; margin: 4px 0 0; padding: 18px 20px; list-style: none; border-radius: 18px; background: var(--bg-2); border: 1px solid var(--line); font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+  .buy__trust li { display: flex; gap: 12px; }
+  .buy__trust b { color: var(--ink); }
+  .buy__trust :global(svg) { flex: none; width: 20px; height: 20px; margin-top: 1px; color: var(--fire-3); }
+  .same { margin-top: 28px; }
+  .same h2 { margin: 0 0 12px; font: 700 16px/1.3 var(--body); text-transform: none; letter-spacing: 0; }
+  .same ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .same a { display: flex; align-items: center; gap: 14px; padding: 8px 14px 8px 8px; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); text-decoration: none; transition: border-color .3s; }
+  .same a:hover { border-color: var(--fire-3); }
+  .same__pic { flex: none; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 11px; background: radial-gradient(circle at 50% 42%, #ff9a3c, #ef6a1a 45%, #a92c0d); }
+  .same__pic :global(img) { width: 58px; height: 58px; object-fit: contain; }
+  .same b { display: block; font-size: 15px; line-height: 1.3; }
+  .same small { display: block; margin-top: 3px; font-size: 14px; color: var(--ink-2); }
+  /* Phones: the price and the button follow you once the real ones have scrolled away. */
+  .bar { display: none; }
   @media (max-width: 860px) {
     .item__grid { grid-template-columns: 1fr; }
-    .buy__go { max-width: none; }
+    .buy__go { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .buy__qty { grid-column: 1 / -1; width: 150px; }
+    .bar { position: fixed; z-index: 90; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px var(--gutter) max(10px, env(safe-area-inset-bottom)); background: rgba(11, 10, 12, .96); border-top: 1px solid var(--line-2); transform: translateY(110%); visibility: hidden; transition: transform .35s var(--ease-out), visibility 0s .35s; }
+    .bar.is-on { transform: none; visibility: visible; transition: transform .35s var(--ease-out); }
+    .bar p { min-width: 0; margin: 0; }
+    .bar b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+    .bar span { font-size: 15px; color: var(--ink-2); }
+    .bar .btn { flex: none; }
+    :global(html.has-bar .a11y), :global(html.has-bar .bmc:not(.is-open)) { margin-bottom: 72px; }
   }
   @media (max-width: 700px) { .more :global(.rk:nth-child(3)) { display: none; } }
 </style>
@@ -174,6 +229,29 @@ const jsonLd = !SHOP.live ? [] : [{
     });
   };
   if (form && !client) toCart.addEventListener('click', () => put());
+
+  form?.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => {
+    const qty = form.querySelector<HTMLInputElement>('[name=qty]')!;
+    qty.value = String(Math.min(20, Math.max(1, (Number(qty.value) || 1) + Number(b.dataset.step))));
+  }));
+  const chart = document.querySelector<HTMLDetailsElement>('#size-chart');
+  form?.querySelector('.buy__chart')?.addEventListener('click', () => { chart!.open = true; });
+
+  // The phone bar: shown while the real buttons are out of sight, and it presses the real one.
+  const bar = document.querySelector<HTMLElement>('[data-bar]');
+  if (form && bar) {
+    const barAdd = bar.querySelector<HTMLButtonElement>('[data-bar-add]')!, shown = form.querySelector<HTMLElement>('[data-price] b')!;
+    const follow = () => { barAdd.disabled = toCart.disabled; bar.querySelector('[data-bar-price]')!.textContent = shown.textContent; };
+    new MutationObserver(follow).observe(form, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['disabled'] });
+    follow();
+    barAdd.addEventListener('click', () => toCart.click());
+    new IntersectionObserver(([e]) => {
+      const on = !e.isIntersecting;
+      bar.classList.toggle('is-on', on);
+      bar.inert = !on;
+      document.documentElement.classList.toggle('has-bar', on);
+    }).observe(form.querySelector('.buy__go')!);
+  }
 
   if (form && client && product) {
     const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
