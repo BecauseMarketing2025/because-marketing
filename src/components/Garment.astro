@@ -5,7 +5,7 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import TurnButton from './TurnButton.astro';
-import { BLANKS, type Product } from '../data/shop';
+import { BLANKS, priceFrom, type Product } from '../data/shop';
 import { u } from '../data/url';
 import teeNeck from '../assets/shop/tee-neck.webp';
 import hoodieNeck from '../assets/shop/hoodie-neck.webp';
@@ -19,14 +19,13 @@ const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/shop/*.webp
 const tags = import.meta.glob<{ default: ImageMetadata }>('../assets/shop/tags/*.webp', { eager: true });
 const img = (name: string) => imgs[`../assets/shop/${name}.webp`].default;
 const tagPic = (label: string) => tags[`../assets/shop/tags/${label.toLowerCase().replace(' ', '-')}.webp`].default;
-const { kind } = BLANKS[item.cut];
-const neck = { tee: teeNeck, hoodie: hoodieNeck, cap: null }[item.cut];
-const hanger = item.cut === 'cap' ? { src: capHook.src, width: 40, height: 124 } : { src: hangerSvg.src, width: 160, height: 92 };
+const { kind, cut = 'tee' } = BLANKS[item.blank];
+const neck = { tee: teeNeck, hoodie: hoodieNeck, cap: null }[cut];
+const hanger = cut === 'cap' ? { src: capHook.src, width: 40, height: 124 } : { src: hangerSvg.src, width: 160, height: 92 };
 const back = turns && item.back;
-const low = Math.min(...item.prices), from = Math.max(...item.prices) > low ? 'From ' : '';
 const pic = { widths: [360, 720, 872], sizes: '340px', loading: 'lazy' as const };
 ---
-<li class="rk" data-cut={item.cut}>
+<li class="rk" data-cut={cut}>
   <a class="rk__link" href={u(`/shop/${item.slug}`)} draggable="false">
     <span class="rk__hang">
       {neck && <Image class="rk__neck" src={neck} alt="" widths={[360, 720]} sizes="340px" loading="lazy" />}
@@ -38,7 +37,7 @@ const pic = { widths: [360, 720, 872], sizes: '340px', loading: 'lazy' as const 
     </span>
     <span class="rk__name">{item.name}</span>
     <span class="rk__kind">{kind}</span>
-    {price && <span class="rk__price">{from}${low}</span>}
+    {price && <span class="rk__price">{priceFrom(item)}</span>}
   </a>
   {back && <TurnButton label={`${item.name}: turn it around`} />}
 </li>

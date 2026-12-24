@@ -14,7 +14,7 @@ export function getStaticPaths() {
   return shopVisible ? PRODUCTS.map((item) => ({ params: { slug: item.slug }, props: { item } })) : [];
 }
 const { item } = Astro.props as { item: Product };
-const blank = BLANKS[item.cut];
+const blank = BLANKS[item.blank];
 const path = `/shop/${item.slug}`;
 const crumbs = [{ name: 'Shop', href: '/shop' }, { name: item.name, href: path }];
 const imgs = import.meta.glob<{ default: ImageMetadata }>(['../../assets/shop/real/*.webp', '../../assets/shop/phoenix-snapback.webp'], { eager: true });
@@ -25,16 +25,19 @@ const clientId = SHOP.wixClientId || import.meta.env.PUBLIC_SHOP_TEST_CLIENT || 
 const productId = item.wixProductId || import.meta.env.PUBLIC_SHOP_TEST_PRODUCT || '';
 const ready = !!clientId && !!productId;
 
-// Three others: the next ones along the rack, wrapping round at the end.
-const at = PRODUCTS.indexOf(item);
-const more = [1, 2, 3].map((n) => PRODUCTS[(at + n) % PRODUCTS.length]);
+// Three others: the next ones in the same place (racks or shelves), wrapping round at the end.
+const hangs = (p: Product) => BLANKS[p.blank].group === 'Shirts & hoodies';
+const near = PRODUCTS.filter((p) => hangs(p) === hangs(item));
+const pool = near.length > 3 ? near : PRODUCTS.filter((p) => hangs(p) || p === item);
+const more = [1, 2, 3].map((n) => pool[(pool.indexOf(item) + n) % pool.length]);
+const shelf = !hangs(more[0]);
 ---
-<Base title={`${item.name} ${blank.noun === 'hat' ? 'Snapback' : blank.noun === 'hoodie' ? 'Hoodie' : 'Shirt'}`} description={`${item.text} ${blank.facts[0]}, made to order.`} path={path} crumbs={crumbs} noindex={!SHOP.live}>
+<Base title={`${item.name} ${blank.noun[0].toUpperCase() + blank.noun.slice(1)}`} description={`${item.text} ${blank.facts[0]}, made to order.`} path={path} crumbs={crumbs} noindex={!SHOP.live}>
   <section class="item">
     <div class="wrap item__grid">
       <div class:list={['item__stage', { 'item__stage--turns': item.back }]}>
-        <div class:list={['item__pic', { 'item__pic--turns': item.back }]} data-cut={item.cut}>
-          <Image class="is-front" src={img(item.slug)} alt={`${item.name}, black ${blank.kind.toLowerCase()}, front`} {...pic} fetchpriority="high" />
+        <div class:list={['item__pic', { 'item__pic--turns': item.back }]} data-cut={blank.cut}>
+          <Image class="is-front" src={img(item.slug)} alt={`${item.name}, ${blank.color ?? 'black'} ${blank.kind.toLowerCase()}, front`} {...pic} fetchpriority="high" />
           {item.back && <Image class="is-rear" src={img(`${item.slug}-back`)} alt={`${item.name}, the back`} {...pic} />}
         </div>
         {item.back && <TurnButton />}
@@ -42,7 +45,7 @@ const more = [1, 2, 3].map((n) => PRODUCTS[(at + n) % PRODUCTS.length]);
       <div class="item__copy">
         <Breadcrumbs items={crumbs} />
         <h1 class="h2">{item.name}</h1>
-        <p class="item__kind">{blank.kind}, black</p>
+        <p class="item__kind">{blank.kind}{blank.color !== '' && `, ${blank.color ?? 'black'}`}</p>
         <p class="lead">{item.text}</p>
         <form class="buy" data-buy data-client={clientId} data-product={productId} data-noun={blank.noun}>
           <p class="buy__price" data-price aria-live="polite"><b data-list={item.prices.join()}>${item.prices[Math.max(0, blank.sizes.indexOf('L'))]}</b> <span>Free US shipping</span></p>
@@ -77,8 +80,8 @@ const more = [1, 2, 3].map((n) => PRODUCTS[(at + n) % PRODUCTS.length]);
     </div>
   </section>
   <section class="more" aria-labelledby="more-title">
-    <div class="wrap more__top"><h2 class="h2" id="more-title">More on the rack</h2><a class="link-arrow" href={u('/shop')}>See them all <Icon name="arrow" /></a></div>
-    <ShopRows items={more} />
+    <div class="wrap more__top"><h2 class="h2" id="more-title">More from the shop</h2><a class="link-arrow" href={u('/shop')}>See them all <Icon name="arrow" /></a></div>
+    <ShopRows items={more} shelf={shelf} />
   </section>
 </Base>
 <style>
