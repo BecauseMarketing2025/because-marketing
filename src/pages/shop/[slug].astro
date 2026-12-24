@@ -21,7 +21,7 @@ const crumbs = [{ name: 'Shop', href: '/shop' }, { name: item.name, href: path }
 
 // The picture search engines show: someone wearing or using it where there is one, else the product itself.
 const pics = import.meta.glob<{ default: ImageMetadata }>(['../../assets/shop/looks/*/*.webp', '../../assets/shop/real/*.webp', '../../assets/shop/phoenix-snapback.webp'], { eager: true });
-const photo = pics[Object.keys(pics).filter((k) => k.includes(`/looks/${item.slug}/`)).sort()[0] ?? `../../assets/shop/real/${item.slug}.webp`].default;
+const photo = pics[Object.keys(pics).filter((k) => k.includes(`/looks/${item.slug}/`) && !/\/(9-|\d-(back|angle|other-side|on-can))/.test(k)).sort()[0] ?? `../../assets/shop/real/${item.slug}.webp`].default;
 
 const clientId = SHOP.wixClientId || import.meta.env.PUBLIC_SHOP_TEST_CLIENT || '';
 const productId = item.wixProductId || import.meta.env.PUBLIC_SHOP_TEST_PRODUCT || '';

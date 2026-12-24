@@ -20,10 +20,11 @@ const crumbs = [{ name: 'Shop', href: '/shop' }, { name: line.name, href: path }
 const stills = import.meta.glob<{ default: ImageMetadata }>('../../../assets/shop/video/*-wide.webp', { eager: true });
 const pics = import.meta.glob<{ default: ImageMetadata }>(['../../../assets/shop/looks/*/*.webp', '../../../assets/shop/real/*.webp'], { eager: true });
 const keys = Object.keys(pics).sort();
+const PLAIN = /\/(9-|\d-(back|angle|other-side|on-can))/; // other views of the product on white
 // Someone using it where there's a picture of that, else the thing on its own
 const items = line.items.map((item) => {
   // The socks print smaller than in their photo, so the real pair goes first
-  const look = item.blank === 'socks' ? undefined : keys.find((k) => k.includes(`/looks/${item.slug}/`) && !/\/2-(back|angle)/.test(k));
+  const look = item.blank === 'socks' ? undefined : keys.find((k) => k.includes(`/looks/${item.slug}/`) && !PLAIN.test(k));
   return { item, kind: BLANKS[item.blank].kind, alone: !look, src: pics[look ?? `../../../assets/shop/real/${item.slug}.webp`].default };
 });
 const kinds = items.map((x) => x.kind.toLowerCase());
