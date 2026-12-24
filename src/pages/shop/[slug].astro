@@ -26,7 +26,7 @@ const near = PRODUCTS.filter((p) => hangs(p) === hangs(item));
 const pool = near.length > 3 ? near : PRODUCTS.filter((p) => hangs(p) || p === item);
 const more = [1, 2, 3].map((n) => pool[(pool.indexOf(item) + n) % pool.length]);
 const on = hangs(more[0]) ? 'rack' : more.every((p) => BLANKS[p.blank].group === 'Hats') ? 'ground' : 'shelf';
-const start = Math.max(0, blank.sizes.indexOf('L'), blank.sizes.indexOf('10')); // the size picked at first
+const start = Math.max(0, blank.sizes.indexOf(blank.start ?? 'L')); // the size picked at first
 ---
 <Base title={blank.cut ? `${item.name} ${blank.noun[0].toUpperCase() + blank.noun.slice(1)}` : item.name} description={`${item.text} ${blank.facts[0]}, made to order.`} path={path} crumbs={crumbs} noindex={!SHOP.live}>
   <section class="item">
@@ -39,7 +39,7 @@ const start = Math.max(0, blank.sizes.indexOf('L'), blank.sizes.indexOf('10')); 
         <p class="lead">{item.text}</p>
         <form class="buy" data-buy data-client={clientId} data-product={productId} data-noun={blank.noun}>
           <p class="buy__price" data-price aria-live="polite"><s data-was={pricesWas(item).join()}>{pricesWas(item)[start]}</s> <b data-list={pricesNow(item).join()}>{pricesNow(item)[start]}</b></p>
-          <p class="buy__ship"><Icon name="truck" /> {SHIPPING}</p>
+          <p class="buy__ship"><Icon name="truck" /> <span>{SHIPPING}<small>Usually arrives in {blank.arrives} days</small></span></p>
           <div class="buy__options" data-options>
             <fieldset>
               <legend>Size</legend>
@@ -99,6 +99,7 @@ const start = Math.max(0, blank.sizes.indexOf('L'), blank.sizes.indexOf('10')); 
   .buy__price s:empty { display: none; }
   .buy__price s { font-size: 21px; }
   .buy__ship { display: flex; align-items: center; gap: 10px; margin: -6px 0 0; font-weight: 600; font-size: 16px; }
+  .buy__ship small { display: block; font-size: 15px; font-weight: 400; color: var(--ink-2); }
   .buy__ship :global(svg) { flex: none; width: 22px; height: 22px; color: var(--fire-3); }
   .buy__options { display: grid; gap: 18px; }
   .buy__options:empty { display: none; }

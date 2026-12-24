@@ -14,75 +14,94 @@ export type Cut = 'tee' | 'hoodie' | 'cap';
 export const GROUPS = ['Shirts & hoodies', 'Hats', 'Mugs & drinkware', 'Bags', 'Shoes & socks', 'Extras'] as const;
 export type Group = (typeof GROUPS)[number];
 
-/** What a design is printed on: the exact Printful product, its facts, and Printful's own measurements in inches. */
-export type Blank = { group: Group; cut?: Cut; kind: string; noun: string; blank: string; color?: string; facts: string[]; sizes: string[]; fit?: string; chart?: [size: string, width: string, length: string][] };
+/**
+ * What a design is printed on: the exact Printful product, its facts, and Printful's own measurements in inches.
+ * `arrives` is Printful's own US delivery estimate in days, read Dec 24 2026. It moves with the season, so check it again before going live.
+ */
+export type Blank = { group: Group; cut?: Cut; kind: string; noun: string; blank: string; color?: string; facts: string[]; sizes: string[]; start?: string; arrives: string; fit?: string; chart?: [size: string, width: string, length: string][] };
 const blanks = {
   tee: {
-    group: 'Shirts & hoodies', cut: 'tee', kind: 'Heavyweight tee', noun: 'shirt', blank: 'Comfort Colors 1717',
+    group: 'Shirts & hoodies', cut: 'tee', kind: 'Heavyweight tee', noun: 'shirt', blank: 'Comfort Colors 1717', arrives: '5 to 15',
     facts: ['Comfort Colors heavyweight tee in black', '100% ring-spun cotton', 'Printed to order'],
     sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
     chart: [['S', '18¼', '26⅝'], ['M', '20¼', '28'], ['L', '22', '29⅜'], ['XL', '24', '30¾'], ['2XL', '26', '31⅝'], ['3XL', '27¾', '32½'], ['4XL', '29¾', '33½']],
   },
   hoodie: {
-    group: 'Shirts & hoodies', cut: 'hoodie', kind: 'Pullover hoodie', noun: 'hoodie', blank: 'Cotton Heritage M2580',
+    group: 'Shirts & hoodies', cut: 'hoodie', kind: 'Pullover hoodie', noun: 'hoodie', blank: 'Cotton Heritage M2580', arrives: '5 to 29',
     facts: ['Cotton Heritage premium pullover in black', '65% ring-spun cotton, 35% polyester, with an all-cotton face', 'Front pouch pocket', 'Printed to order'],
     sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
     fit: 'Runs small. Order one size up from your usual.',
     chart: [['XS', '19', '26'], ['S', '20', '27'], ['M', '21', '28'], ['L', '23', '29'], ['XL', '25', '30'], ['2XL', '26½', '31'], ['3XL', '28', '32'], ['4XL', '30', '33']],
   },
   cap: {
-    group: 'Hats', cut: 'cap', kind: 'Embroidered snapback', noun: 'hat', blank: 'Yupoong 6089M',
+    group: 'Hats', cut: 'cap', kind: 'Embroidered snapback', noun: 'hat', blank: 'Yupoong 6089M', arrives: '6 to 9',
     facts: ['Yupoong classic snapback in black', '80% acrylic, 20% wool', 'Structured, six panels, flat bill, green underneath', 'Fits heads 21⅝ to 23⅝ inches around', 'Stitched to order'],
     sizes: ['One size'],
   },
   trucker: {
-    group: 'Hats', kind: 'Foam trucker hat', noun: 'hat', blank: 'Otto Cap 39-165',
+    group: 'Hats', kind: 'Foam trucker hat', noun: 'hat', blank: 'Otto Cap 39-165', arrives: '5 to 28',
     facts: ['Foam trucker hat in black', 'Polyester and foam', 'Adjustable snap', 'Printed in full color to order'],
     sizes: ['One size'],
   },
   beanie: {
-    group: 'Hats', kind: 'Embroidered beanie', noun: 'beanie', blank: 'Yupoong 1501KC',
+    group: 'Hats', kind: 'Embroidered beanie', noun: 'beanie', blank: 'Yupoong 1501KC', arrives: '6 to 9',
     facts: ['Yupoong cuffed beanie in black', '100% acrylic', 'Wash it by hand', 'Stitched to order'],
     sizes: ['One size'],
   },
   mug: {
-    group: 'Mugs & drinkware', kind: 'Glossy mug', noun: 'mug', blank: 'Black Glossy Mug, 11 oz',
+    group: 'Mugs & drinkware', kind: 'Glossy mug', noun: 'mug', blank: 'Black Glossy Mug, 11 oz', arrives: '5 to 7',
     facts: ['Glossy black ceramic', 'No lead or BPA', 'Safe in the dishwasher and microwave', 'Printed to order'],
     sizes: ['11 oz'],
   },
   tumbler: {
-    group: 'Mugs & drinkware', kind: 'Steel tumbler', noun: 'tumbler', blank: 'Stainless Steel Tumbler, 20 oz',
+    group: 'Mugs & drinkware', kind: 'Steel tumbler', noun: 'tumbler', blank: 'Stainless Steel Tumbler, 20 oz', arrives: '6 to 9',
     facts: ['Stainless steel in black', 'Comes with a lid and a metal straw', 'Wash it by hand', 'Printed to order'],
     sizes: ['20 oz'],
   },
   glass: {
-    group: 'Mugs & drinkware', kind: 'Rocks glass', noun: 'glass', blank: 'Rocks Glass, 10.5 oz', color: '',
+    group: 'Mugs & drinkware', kind: 'Rocks glass', noun: 'glass', blank: 'Rocks Glass, 10.5 oz', arrives: '6 to 9', color: '',
     facts: ['Sturdy clear glass, 3.4 inches tall', 'Wash it by hand', 'Printed to order'],
     sizes: ['10.5 oz'],
   },
   tote: {
-    group: 'Bags', kind: 'Tote bag', noun: 'tote', blank: 'Econscious EC8000',
+    group: 'Bags', kind: 'Tote bag', noun: 'tote', blank: 'Econscious EC8000', arrives: '5 to 9',
     facts: ['100% certified organic cotton in black', '16 x 14½ x 5 inches', 'Holds up to 30 lb', 'Printed to order'],
     sizes: ['One size'],
   },
+  backpack: {
+    group: 'Bags', kind: 'Backpack', noun: 'backpack', blank: 'All-Over Print Backpack', arrives: '5 to 7',
+    facts: ['Water-resistant polyester in black', 'Inside pocket fits a 15-inch laptop', '16⅛ x 12¼ x 3⅞ inches', 'Made to order'],
+    sizes: ['One size'],
+  },
+  fanny: {
+    group: 'Bags', kind: 'Fanny pack', noun: 'fanny pack', blank: 'All-Over Print Fanny Pack', arrives: '5 to 7',
+    facts: ['100% polyester in black', 'Small inside pocket', 'Adjustable strap', 'Made to order'],
+    sizes: ['S/M', 'M/L'],
+  },
   hightops: {
-    group: 'Shoes & socks', kind: 'Men’s canvas shoes', noun: 'pair', blank: 'Men’s High Top Canvas Shoes',
-    facts: ['Black canvas with a padded collar', 'Rubber outsole', 'Breathable lining and a soft insole', 'Made to order, so allow 6 to 11 business days'],
-    sizes: ['5', '5.5', '6', '6.5', '7', '7.5', '8', '8.5', '9', '9.5', '10', '10.5', '11', '11.5', '12', '12.5', '13'],
+    group: 'Shoes & socks', kind: 'Men’s canvas shoes', noun: 'pair', blank: 'Men’s High Top Canvas Shoes', arrives: '9 to 12',
+    facts: ['Black canvas with a padded collar', 'Rubber outsole', 'Breathable lining and a soft insole', 'Made to order'],
+    sizes: ['5', '5.5', '6', '6.5', '7', '7.5', '8', '8.5', '9', '9.5', '10', '10.5', '11', '11.5', '12', '12.5', '13'], start: '10',
     fit: 'US men’s sizes.',
   },
+  hightopsW: {
+    group: 'Shoes & socks', kind: 'Women’s canvas shoes', noun: 'pair', blank: 'Women’s High Top Canvas Shoes', arrives: '9 to 12',
+    facts: ['Black canvas with a padded collar', 'Rubber outsole', 'Breathable lining and a soft insole', 'Made to order'],
+    sizes: ['5', '5.5', '6', '6.5', '7', '7.5', '8', '8.5', '9', '9.5', '10', '10.5', '11', '11.5', '12'], start: '8',
+    fit: 'US women’s sizes.',
+  },
   socks: {
-    group: 'Shoes & socks', kind: 'Crew socks', noun: 'pair', blank: 'Black Foot Sublimated Socks',
+    group: 'Shoes & socks', kind: 'Crew socks', noun: 'pair', blank: 'Black Foot Sublimated Socks', arrives: '5 to 7',
     facts: ['60% nylon, 22% cotton, 18% spandex', 'Cushioned bottom', 'Ribbed leg', 'Printed to order'],
     sizes: ['M', 'L', 'XL'],
   },
   cooler: {
-    group: 'Extras', kind: 'Can cooler', noun: 'can cooler', blank: 'Can Cooler, regular 12 oz',
+    group: 'Extras', kind: 'Can cooler', noun: 'can cooler', blank: 'Can Cooler, regular 12 oz', arrives: '7 to 10',
     facts: ['Black neoprene', 'Fits a regular 12 oz can', 'Printed on both sides, to order'],
     sizes: ['12 oz'],
   },
   candle: {
-    group: 'Extras', kind: 'Soy candle', noun: 'candle', blank: 'Glass Jar Soy Wax Candle', color: '',
+    group: 'Extras', kind: 'Soy candle', noun: 'candle', blank: 'Glass Jar Soy Wax Candle', arrives: '8 to 10', color: '',
     facts: ['Soy wax in a glass jar', 'Unscented', 'Printed to order'],
     sizes: ['One size'],
   },
@@ -132,7 +151,13 @@ export const PRODUCTS: Product[] = [
     text: 'The phoenix on heavy clear glass. It looks best with something amber behind it.' },
   { slug: 'burning-desire-tote', name: 'Burning Desire Tote', blank: 'tote', tag: 'New', prices: [28], wixProductId: '',
     text: 'The tattoo heart on a bag that holds up to 30 pounds. Groceries count.' },
-  { slug: 'phoenix-high-tops', name: 'Phoenix High Tops', blank: 'hightops', tag: 'New', prices: Array(17).fill(71), wixProductId: '',
+  { slug: 'your-brand-on-fire-backpack', name: 'Your Brand On Fire Backpack', blank: 'backpack', tag: 'New', prices: [64], wixProductId: '',
+    text: 'The phoenix rides on your back, and your laptop rides inside.' },
+  { slug: 'phoenix-fanny-pack', name: 'Phoenix Fanny Pack', blank: 'fanny', tag: 'New', prices: [39, 39], wixProductId: '',
+    text: 'Phone, keys, matches. Wear it on your hip or across your chest.' },
+  { slug: 'phoenix-high-tops', name: 'Men’s Phoenix High Tops', blank: 'hightops', tag: 'New', prices: Array(17).fill(71), wixProductId: '',
+    text: 'Black canvas high tops with the phoenix climbing the heels.' },
+  { slug: 'phoenix-high-tops-womens', name: 'Women’s Phoenix High Tops', blank: 'hightopsW', tag: 'New', prices: Array(15).fill(71), wixProductId: '',
     text: 'Black canvas high tops with the phoenix climbing the heels.' },
   { slug: 'phoenix-flame-socks', name: 'Phoenix Flame Socks', blank: 'socks', tag: 'New', prices: [21, 21, 21], wixProductId: '',
     text: 'Black feet, with flames climbing up the ankles.' },
@@ -157,10 +182,10 @@ export const FEATURE_CARD: Tag | '' = 'New';
 
 /** Shop page questions. `open` ones aren't decided yet: they show in the preview only. */
 export const SHOP_FAQS: { q: string; a: string; open?: boolean }[] = [
-  { q: 'How do they fit?', a: 'The tees run from S to 4XL. The hoodie runs small, so go one size up. Every shirt and hoodie page has the measurements, so you can lay a favorite one flat and compare. The high tops come in men’s sizes only.' },
+  { q: 'How do they fit?', a: 'The tees run from S to 4XL. The hoodie runs small, so go one size up. Every shirt and hoodie page has the measurements, so you can lay a favorite one flat and compare. The high tops come in men’s and women’s US sizes.' },
   { q: 'Do you keep these in stock?', a: 'No. Yours gets printed or stitched after you order it, so nothing sits in a warehouse.' },
   { q: 'What does shipping cost?', a: 'Nothing. Shipping is free anywhere in the contiguous US, which is every state except Alaska and Hawaii.' },
-  { q: 'How long does it take to arrive?', a: 'Usually 5 to 9 business days. Most orders are printed or stitched in 2 to 5 business days, then take 3 or 4 more to reach you. The high tops take longer, usually 6 to 11 business days.' },
-  { q: 'What if it doesn’t fit or shows up damaged?', a: 'If it shows up damaged or misprinted, send us a photo within 30 days of getting it, and we’ll replace it or refund you. Each one is made just for you, so we can’t take it back for the wrong size or a change of mind. Check the measurements before you order.' },
+  { q: 'How long does it take to arrive?', a: 'Every item page shows its own estimate. Most things arrive 5 to 10 days after you order, shirts in 5 to 15, and high tops in 9 to 12. The hoodie and the trucker hat can take up to 4 weeks.' },
+  { q: 'What if it doesn’t fit or shows up damaged?', a: 'If it shows up damaged or misprinted, send us a photo within 30 days of getting it. We’ll have a new one made and shipped to you free, and you keep the first one. Each one is made just for you, so we can’t take it back for the wrong size or a change of mind. Check the measurements before you order.' },
   { q: 'Can I order these for my whole team?', a: 'Yes. There’s no minimum, so you can order any mix of sizes right here. For 25 or more of the same item, call 281.940.4104 and we’ll work out a price for you.' },
 ];
