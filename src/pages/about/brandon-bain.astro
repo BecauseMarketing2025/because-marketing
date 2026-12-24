@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import PersonHero from '../../components/PersonHero.astro';
+import PersonPath from '../../components/PersonPath.astro';
+import PersonQuote from '../../components/PersonQuote.astro';
+import PersonNext from '../../components/PersonNext.astro';
+import BrandonMusic from '../../components/BrandonMusic.astro';
+import CTA from '../../components/CTA.astro';
+import photo from '../../assets/brandon-bain-circle.png';
+import stephen from '../../assets/bedhead/stephen-ferguson.png';
+import { INTERVIEW } from '../../data/press';
+import { SITE } from '../../data/site';
+import { u, canonical } from '../../data/url';
+const path = '/about/brandon-bain';
+const stops = [
+  { when: '2004, Mattress Firm', title: 'The number-one store in the nation', text: `Brandon co-managed Mattress Firm’s top store with <a href="${u('/about/stephen-ferguson')}">Stephen Ferguson</a>.` },
+  { when: 'Start-up founder', title: 'Network security', text: 'He built a successful network security start-up, then spent well over a decade building sales funnels, partner channels and marketing systems for companies of every size in highly competitive industries.' },
+  { when: 'Because Marketing', title: 'A name with a reason', text: 'Brandon believes the most important asset a company has isn’t its product or service. It’s its <strong>BECAUSE</strong>. The company was selected for the Fort Bend County Entrepreneur Accelerator and became a Wix Legend Partner, Wix’s highest partner tier.' },
+  { when: '2022', title: 'Bedhead Marketing', text: `He and Stephen teamed up again to co-found <a href="${u('/about#bedhead')}">our sister company</a>, focused on building bedding brands.` },
+];
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'ProfilePage', url: canonical(path),
+  mainEntity: {
+    '@type': 'Person', '@id': `${SITE.canonical}/about#brandon`, name: SITE.founder.name, alternateName: 'B41N', jobTitle: SITE.founder.title, image: canonical('/about/brandon-bain-1280.webp'), url: canonical(path),
+    sameAs: [SITE.founder.linkedin], worksFor: { '@id': `${SITE.canonical}/#org` },
+    knowsAbout: ['Marketing strategy', 'Sales optimization', 'Brand management', 'Cause marketing', 'Website design', 'Songwriting'],
+  },
+}];
+---
+<Base title="Brandon Bain, Founder & CEO" description="Brandon Bain founded Because Marketing in Houston, TX and co-founded Bedhead Marketing. Read his story, and hear the songs he writes as B41N." path={path} crumbs={[{ name: 'About', href: '/about' }, { name: SITE.founder.name, href: path }]} jsonLd={ld}>
+  <PersonHero label={SITE.founder.title} first="Brandon" last="Bain" role="Marketing & Technology Expert" path={path} photo={photo}
+    alt="Brandon Bain, founder and CEO of Because Marketing" linkedin={SITE.founder.linkedin}
+    lead="A sales strategist first. Brandon treats marketing as the front half of your sales process, not decoration."
+    stats={SITE.founder.stats}>
+    <a class="btn btn--fire" href={SITE.calendly} target="_blank" rel="noopener">Book 15 minutes</a>
+  </PersonHero>
+
+  <PersonPath kicker="His story" title={'Sales first. <span class="fire-text">Then marketing.</span>'} stops={stops} />
+
+  <PersonQuote quote={INTERVIEW.quote} cite={INTERVIEW.url} note={`Brandon in ${INTERVIEW.outlet}.`}>
+    <a href={INTERVIEW.url} target="_blank" rel="noopener">Read the interview</a> or <a href={u('/about#press')}>see his podcasts</a>.
+  </PersonQuote>
+
+  <section class="section"><div class="wrap"><BrandonMusic /></div></section>
+
+  <PersonNext name="Stephen Ferguson" role="Partner" photo={stephen} href="/about/stephen-ferguson" />
+  <CTA />
+</Base>

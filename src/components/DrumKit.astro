@@ -1,0 +1,182 @@
+---
+// Stephen's page: a vintage four-piece kit that plays. Every drum and cymbal is a button; the sounds are made in the
+// browser (no audio files) and nothing sounds until someone touches it. "Play a groove" runs two bars.
+import Icon from './Icon.astro';
+// Glitter for the sparkle finish, from a fixed seed so every build draws the same drums.
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const glitter = Array.from({ length: 150 }, () => ({ x: +(rnd() * 60).toFixed(1), y: +(rnd() * 60).toFixed(1), r: +(0.35 + rnd() * 0.85).toFixed(2), c: ['#ffe9b8', '#ffd36b', '#ff9a3c', '#7a1c08', '#fff'][Math.floor(rnd() * 5)] }));
+// A drum shell seen from the front: top rim at (x, y), rx wide, h deep.
+const shell = (x: number, y: number, rx: number, ry: number, h: number) => `M${x - rx} ${y}v${h}a${rx} ${ry} 0 0 0 ${rx * 2} 0v${-h}z`;
+const lugs = (x: number, y: number, rx: number, ry: number) => [-0.78, -0.3, 0.3, 0.78].map((k) => ({ x: x + rx * k, y: y + ry * Math.sqrt(1 - k * k) }));
+const DRUMS = [
+  { id: 'tom', label: 'Rack tom', x: 352, y: 206, rx: 88, ry: 22, h: 84, tilt: 5, fill: 'url(#dk-shell)' },
+  { id: 'snare', label: 'Snare drum', x: 226, y: 372, rx: 86, ry: 21, h: 50, tilt: -3, fill: 'url(#dk-chrome)' },
+  { id: 'floor', label: 'Floor tom', x: 700, y: 352, rx: 104, ry: 25, h: 156, tilt: 0, fill: 'url(#dk-shell)' },
+];
+---
+<div class="dk" data-drums>
+  <svg class="dk-kit" viewBox="0 0 900 610" role="group" aria-label="Playable drum kit">
+    <defs>
+      <linearGradient id="dk-shell" x1="0" x2="1"><stop stop-color="#5e1606" /><stop offset=".2" stop-color="#d1490f" /><stop offset=".42" stop-color="#ffa53a" /><stop offset=".62" stop-color="#e0560f" /><stop offset="1" stop-color="#4c1104" /></linearGradient>
+      <linearGradient id="dk-chrome" x1="0" x2="1"><stop stop-color="#4b4744" /><stop offset=".18" stop-color="#d9d3cb" /><stop offset=".34" stop-color="#7d7771" /><stop offset=".52" stop-color="#fbf7f0" /><stop offset=".72" stop-color="#8b847d" /><stop offset="1" stop-color="#3d3a37" /></linearGradient>
+      <linearGradient id="dk-post" x1="0" x2="1"><stop stop-color="#5a5551" /><stop offset=".45" stop-color="#e8e2d9" /><stop offset="1" stop-color="#4a4642" /></linearGradient>
+      <radialGradient id="dk-head" cx=".42" cy=".34" r=".8"><stop stop-color="#fffaf0" /><stop offset=".7" stop-color="#eadfcb" /><stop offset="1" stop-color="#bfae92" /></radialGradient>
+      <linearGradient id="dk-brass" x1="0" x2="1" y2=".3"><stop stop-color="#8a5a12" /><stop offset=".25" stop-color="#f3cf6d" /><stop offset=".45" stop-color="#b57d1f" /><stop offset=".62" stop-color="#ffe9a6" /><stop offset="1" stop-color="#855410" /></linearGradient>
+      <linearGradient id="dk-hoop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffae2b" /><stop offset=".5" stop-color="#d1490f" /><stop offset="1" stop-color="#6b1a06" /></linearGradient>
+      <radialGradient id="dk-floor"><stop stop-color="#ff6a13" stop-opacity=".34" /><stop offset="1" stop-color="#ff3b1f" stop-opacity="0" /></radialGradient>
+      <pattern id="dk-glitter" width="60" height="60" patternUnits="userSpaceOnUse">{glitter.map((g) => <circle cx={g.x} cy={g.y} r={g.r} fill={g.c} />)}</pattern>
+    </defs>
+    <ellipse cx="455" cy="560" rx="440" ry="50" fill="url(#dk-floor)" />
+
+    <!-- Stands -->
+    <g stroke="#a39c94" stroke-width="7" stroke-linecap="round" fill="none" aria-hidden="true">
+      <path d="M96.5 288V560" /><path d="M96 500 58 566M97 500l40 66" stroke-width="5" />
+      <path d="M205.5 104V560" /><path d="M205 490l-46 76M206 490l50 76" stroke-width="5" />
+      <path d="M612.5 132V560" /><path d="M612 490l-44 76M613 490l46 76" stroke-width="5" />
+      <path d="M226.5 440V540" /><path d="M226 500l-44 64M227 500l46 64M168 448l58 40M284 446l-58 42" stroke-width="5" />
+      <path d="M612 352V572M788 352V572M700.5 500V576" />
+      <path d="M430 262 444 226" stroke-width="10" />
+      <path d="M318 520 286 572M596 520l32 52" />
+    </g>
+
+    <!-- Kick -->
+    <g class="dk-pad" data-hit="kick" role="button" tabindex="0" aria-label="Bass drum">
+      <g class="dk-move">
+        <circle cx="457" cy="416" r="164" fill="#3a0e04" />
+        <circle cx="457" cy="416" r="156" fill="none" stroke="url(#dk-hoop)" stroke-width="17" />
+        <circle cx="457" cy="416" r="156" fill="none" stroke="url(#dk-glitter)" stroke-width="17" />
+        <circle cx="457" cy="416" r="146" fill="url(#dk-head)" />
+        <circle cx="457" cy="416" r="136" fill="none" stroke="#b7a587" stroke-width="1.5" />
+        <text class="dk-ferg" x="457" y="446" text-anchor="middle">FERG</text>
+        {Array.from({ length: 8 }, (_, i) => { const a = (i + 0.5) * Math.PI / 4; return <rect x="-5" y="-13" width="10" height="26" rx="4" fill="#d9d3cb" transform={`translate(${(457 + Math.cos(a) * 157).toFixed(1)} ${(416 + Math.sin(a) * 157).toFixed(1)}) rotate(${(i + 0.5) * 45 + 90})`} />; })}
+      </g>
+    </g>
+
+    {DRUMS.map((d) => (
+      <g class="dk-pad" data-hit={d.id} role="button" tabindex="0" aria-label={d.label}>
+        <g transform={`rotate(${d.tilt} ${d.x} ${d.y})`}><g class="dk-move">
+          <path d={shell(d.x, d.y, d.rx, d.ry, d.h)} fill={d.fill} />
+          {d.id !== 'snare' && <path d={shell(d.x, d.y, d.rx, d.ry, d.h)} fill="url(#dk-glitter)" opacity=".8" />}
+          {lugs(d.x, d.y, d.rx, d.ry).map((l) => <g><path d={`M${l.x} ${l.y}v${d.h}`} stroke="#d9d3cb" stroke-width="2.5" /><rect x={l.x - 5} y={l.y + d.h * 0.32} width="10" height={d.h * 0.36} rx="4" fill="url(#dk-post)" /></g>)}
+          <path d={`M${d.x - d.rx - 3} ${d.y + d.h - 9}a${d.rx + 3} ${d.ry} 0 0 0 ${d.rx * 2 + 6} 0v11a${d.rx + 3} ${d.ry} 0 0 1 ${-d.rx * 2 - 6} 0z`} fill="url(#dk-chrome)" />
+          <path d={`M${d.x - d.rx - 3} ${d.y}a${d.rx + 3} ${d.ry + 1} 0 0 0 ${d.rx * 2 + 6} 0v12a${d.rx + 3} ${d.ry + 1} 0 0 1 ${-d.rx * 2 - 6} 0z`} fill="url(#dk-chrome)" />
+          <ellipse cx={d.x} cy={d.y} rx={d.rx + 3} ry={d.ry + 1} fill="#8b847d" />
+          <ellipse class="dk-skin" cx={d.x} cy={d.y} rx={d.rx - 4} ry={d.ry - 3} fill="url(#dk-head)" />
+        </g></g>
+      </g>
+    ))}
+
+    <!-- Cymbals: a wide clear oval behind each makes them easy to tap. -->
+    <g class="dk-pad dk-cym" data-hit="hat" role="button" tabindex="0" aria-label="Hi-hat">
+      <ellipse cx="97" cy="286" rx="92" ry="34" fill="transparent" />
+      <path d="M12 292q85-10 170 0-62 7-74 13-11 5-22 0-12-6-74-13z" fill="#7a4d0e" />
+      <g class="dk-move" style="transform-origin: 97px 284px"><path d="M12 286q62-8 74-14 11-5 22 0 12 6 74 14-85 18-170 0z" fill="url(#dk-brass)" /><path d="M94 250h6v22h-6z" fill="#e8e2d9" /></g>
+    </g>
+    <g class="dk-pad dk-cym" data-hit="crash" role="button" tabindex="0" aria-label="Crash cymbal">
+      <g transform="rotate(-10 206 104)">
+        <ellipse cx="206" cy="102" rx="126" ry="38" fill="transparent" />
+        <g class="dk-move" style="transform-origin: 206px 102px"><path d="M88 106q92-12 104-20 14-7 28 0 12 8 104 20-118 26-236 0z" fill="url(#dk-brass)" /><path d="M118 107q88 11 176 0" fill="none" stroke="#7a4d0e" stroke-opacity=".5" /><path d="M202 68h8v18h-8z" fill="#e8e2d9" /></g>
+      </g>
+    </g>
+    <g class="dk-pad dk-cym" data-hit="ride" role="button" tabindex="0" aria-label="Ride cymbal">
+      <g transform="rotate(9 613 130)">
+        <ellipse cx="613" cy="128" rx="150" ry="42" fill="transparent" />
+        <g class="dk-move" style="transform-origin: 613px 128px"><path d="M471 132q112-14 126-23 16-8 32 0 14 9 126 23-142 30-284 0z" fill="url(#dk-brass)" /><path d="M506 134q107 13 214 0M540 131q73 8 146 0" fill="none" stroke="#7a4d0e" stroke-opacity=".5" /><path d="M609 90h8v18h-8z" fill="#e8e2d9" /></g>
+      </g>
+    </g>
+  </svg>
+  <div class="dk-bar">
+    <p>Tap a drum. It plays.</p>
+    <button class="btn btn--fire btn--sm" type="button" data-groove><Icon name="play" /> <span>Play a groove</span></button>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-drums]');
+  if (root) {
+    let ctx: AudioContext | undefined, out: AudioNode, hiss: AudioBuffer;
+    const audio = () => {
+      if (!ctx) {
+        ctx = new AudioContext();
+        const squash = ctx.createDynamicsCompressor(); squash.connect(ctx.destination); out = squash;
+        hiss = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+        const d = hiss.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      if (ctx.state === 'suspended') void ctx.resume();
+      return ctx;
+    };
+    const fade = (c: AudioContext, t: number, level: number, secs: number) => {
+      const g = c.createGain(); g.gain.setValueAtTime(level, t); g.gain.exponentialRampToValueAtTime(0.0001, t + secs); g.connect(out); return g;
+    };
+    // A drum head: a tone that drops in pitch.
+    const thump = (c: AudioContext, t: number, from: number, to: number, secs: number, level: number) => {
+      const o = c.createOscillator(); o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + secs * 0.4);
+      o.connect(fade(c, t, level, secs)); o.start(t); o.stop(t + secs);
+    };
+    // Snare wires and cymbals: filtered noise.
+    const wash = (c: AudioContext, t: number, kind: BiquadFilterType, freq: number, secs: number, level: number) => {
+      const n = c.createBufferSource(); n.buffer = hiss; n.loop = true; const f = c.createBiquadFilter(); f.type = kind; f.frequency.value = freq;
+      n.connect(f).connect(fade(c, t, level, secs)); n.start(t, Math.random()); n.stop(t + secs);
+    };
+    // Brass: a few clashing partials.
+    const ring = (c: AudioContext, t: number, base: number, secs: number, level: number) => [1, 1.34, 1.79, 2.41].forEach((k) => {
+      const o = c.createOscillator(); o.type = 'square'; o.frequency.value = base * k;
+      const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 5000; o.connect(f).connect(fade(c, t, level, secs)); o.start(t); o.stop(t + secs);
+    });
+    const SOUNDS: Record<string, (c: AudioContext, t: number) => void> = {
+      kick: (c, t) => { thump(c, t, 135, 46, 0.42, 1); wash(c, t, 'lowpass', 900, 0.03, 0.5); },
+      snare: (c, t) => { thump(c, t, 260, 170, 0.16, 0.5); wash(c, t, 'highpass', 1700, 0.2, 0.55); },
+      tom: (c, t) => thump(c, t, 230, 125, 0.42, 0.8),
+      floor: (c, t) => thump(c, t, 145, 74, 0.62, 0.9),
+      hat: (c, t) => { wash(c, t, 'highpass', 8000, 0.07, 0.32); ring(c, t, 2300, 0.05, 0.05); },
+      ride: (c, t) => { ring(c, t, 1700, 0.9, 0.05); wash(c, t, 'highpass', 7000, 0.5, 0.1); },
+      crash: (c, t) => { wash(c, t, 'highpass', 4200, 1.5, 0.42); ring(c, t, 1250, 1.1, 0.04); },
+    };
+    const pads = new Map(Array.from(root.querySelectorAll<SVGGElement>('[data-hit]')).map((p) => [p.dataset.hit!, p]));
+    const show = (id: string) => { const p = pads.get(id)!; p.classList.remove('is-hit'); void p.getBoundingClientRect(); p.classList.add('is-hit'); };
+    const hit = (id: string) => { const c = audio(); SOUNDS[id](c, c.currentTime); show(id); };
+    pads.forEach((p, id) => {
+      p.addEventListener('pointerdown', () => hit(id));
+      p.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) hit(id); } });
+      // Screen readers send a click with no pointer behind it.
+      p.addEventListener('click', (e) => { if (e.detail === 0) hit(id); });
+    });
+
+    // Two bars, sixteenth notes, 104 beats a minute; the second bar ends in a fill and a crash.
+    const BARS: Record<string, string> = {
+      hat:   'x.x.x.x.x.x.x.x.x.x.x.x.........',
+      kick:  'x......xx.x.....x......xx.......x',
+      snare: '....x.......x.......x...xx......',
+      tom:   '..........................xx....',
+      floor: '............................xxxx',
+      crash: '................................x',
+    };
+    const btn = root.querySelector<HTMLButtonElement>('[data-groove]')!, label = btn.querySelector('span')!;
+    let timer = 0;
+    const stop = () => { clearInterval(timer); timer = 0; label.textContent = 'Play a groove'; };
+    btn.addEventListener('click', () => {
+      if (timer) return stop();
+      let step = 0;
+      const tick = () => { for (const id in BARS) if (BARS[id][step] === 'x') hit(id); if (++step > 32) stop(); };
+      label.textContent = 'Stop'; audio(); timer = window.setInterval(tick, 60000 / 104 / 4); tick();
+    });
+  }
+</script>
+
+<style>
+  .dk-kit { width: 100%; height: auto; overflow: visible; }
+  .dk-pad { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .dk-pad:hover { filter: brightness(1.1); }
+  .dk-pad:focus-visible { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px var(--fire-3)); }
+  .dk-move { transform-box: fill-box; transform-origin: 50% 50%; }
+  .dk-cym .dk-move { transform-box: view-box; }
+  .dk-pad.is-hit .dk-move { animation: dk-thud .22s var(--ease-out); }
+  .dk-pad.is-hit .dk-skin { animation: dk-flash .3s; }
+  .dk-cym.is-hit .dk-move { animation: dk-sway .8s ease-out; }
+  @keyframes dk-thud { 25% { transform: translateY(4px) scale(.988); } }
+  @keyframes dk-flash { 15% { fill: #ffd36b; } }
+  @keyframes dk-sway { 12% { transform: rotate(5deg); } 34% { transform: rotate(-3.500deg); } 58% { transform: rotate(2deg); } 80% { transform: rotate(-.800deg); } }
+  .dk-ferg { font: 900 76px/1 var(--display); fill: #b8380c; }
+  .dk-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 22px; margin-top: 18px; }
+  .dk-bar p { margin: 0; font-weight: 600; }
+</style>

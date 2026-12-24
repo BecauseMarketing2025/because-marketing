@@ -1,0 +1,24 @@
+---
+// Foot of a person's page: across to the other half of the partnership.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+import { u } from '../data/url';
+interface Props { name: string; role: string; photo: ImageMetadata; href: string }
+const { name, role, photo, href } = Astro.props;
+---
+<nav class="wrap" aria-label="More of the team">
+  <a class="pn card" href={u(href)}>
+    <Image src={photo} alt="" width={220} loading="lazy" decoding="async" />
+    <span class="pn-t"><strong>Meet {name}</strong><small>{role}</small></span>
+    <Icon name="arrow" />
+  </a>
+</nav>
+<style>
+  .pn { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 32px); text-decoration: none; padding: clamp(18px, 2vw, 28px); }
+  .pn :global(img) { width: clamp(76px, 9vw, 110px); height: auto; flex: none; }
+  .pn-t { flex: 1; } .pn strong { display: block; font: 850 clamp(21px, 2.8vw, 38px)/1.02 var(--display); text-transform: uppercase; margin-bottom: 6px; }
+  .pn small { font-size: 16px; color: var(--ink-2); }
+  .pn :global(svg) { width: 28px; height: 28px; flex: none; color: var(--fire-3); transition: transform .3s var(--ease-out); }
+  .pn:hover :global(svg) { transform: translateX(6px); }
+</style>

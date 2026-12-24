@@ -74,7 +74,7 @@ const ld = [{
   '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.data.title, description: p.data.description,
   datePublished: p.data.date.toISOString(), dateModified: (p.data.updated ?? p.data.date).toISOString(),
   url, mainEntityOfPage: url, ...(cover ? { image: cover } : {}), wordCount: words,
-  author: { '@type': 'Person', '@id': `${SITE.canonical}/about#brandon`, name: SITE.founder.name, url: canonical('/about') },
+  author: { '@type': 'Person', '@id': `${SITE.canonical}/about#brandon`, name: SITE.founder.name, url: canonical('/about/brandon-bain') },
   publisher: { '@id': `${SITE.canonical}/#org` }, articleSection: cats.map((c) => c.label), timeRequired: `PT${p.data.minutes}M`,
   ...(toc.length ? { hasPart: toc.filter((h) => h.depth === 2).map((h) => ({ '@type': 'WebPageElement', name: h.text, url: `${url}#${h.slug}` })) } : {}),
 }, ...(faq.length ? [{
@@ -94,7 +94,7 @@ const ld = [{
         <h1 class="ph__title">{p.data.title}</h1>
         <p class="ph__dek">{p.data.excerpt}</p>
         <div class="ph__row">
-          <a class="by" href={u('/about')}>
+          <a class="by" href={u('/about/brandon-bain')}>
             <span class="av" aria-hidden="true">B</span>
             <span><strong>{SITE.founder.name}</strong><small>Founder, Because Marketing</small></span>
           </a>
@@ -164,12 +164,12 @@ const ld = [{
           <span class="av av--lg" aria-hidden="true">B</span>
           <div>
             <p class="author__k">Written by</p>
-            <p class="author__n"><a href={u('/about')}>{SITE.founder.name}</a></p>
+            <p class="author__n"><a href={u('/about/brandon-bain')}>{SITE.founder.name}</a></p>
             <p class="author__t">{SITE.founder.title}, Because Marketing</p>
             <p class="author__b">Brandon is a sales optimization strategist masquerading as a marketer. He has spent well over a decade building sales funnels, partner channels and marketing systems for small and mid-sized businesses, and he believes the most important asset a company has is its BECAUSE.</p>
             <div class="btn-row">
               <a class="btn btn--ghost btn--sm" href={SITE.calendly} target="_blank" rel="noopener">Book a 15-minute call</a>
-              <a class="author__more" href={u('/about')}>More about Brandon</a>
+              <a class="author__more" href={u('/about/brandon-bain')}>More about Brandon</a>
             </div>
           </div>
         </section>

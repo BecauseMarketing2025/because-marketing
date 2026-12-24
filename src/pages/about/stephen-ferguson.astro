@@ -1,0 +1,117 @@
+---
+import Base from '../../layouts/Base.astro';
+import PersonHero from '../../components/PersonHero.astro';
+import PersonPath from '../../components/PersonPath.astro';
+import PersonQuote from '../../components/PersonQuote.astro';
+import PersonNext from '../../components/PersonNext.astro';
+import DrumKit from '../../components/DrumKit.astro';
+import CTA from '../../components/CTA.astro';
+import Icon from '../../components/Icon.astro';
+import photo from '../../assets/bedhead/stephen-ferguson.png';
+import brandon from '../../assets/brandon-bain-circle.png';
+import { SITE } from '../../data/site';
+import { u, canonical } from '../../data/url';
+const path = '/about/stephen-ferguson';
+const stops = [
+  { when: '2002, Mattress Firm', title: 'The top salesperson in the country', text: 'Stephen started on the sales floor and quickly became Mattress Firm’s number-one salesperson nationwide. He held that spot for as long as he was in retail sales.' },
+  { when: 'Houston', title: 'Building the teams', text: 'He moved up to store manager, then area manager. He trained high-performing sales teams, mentored multiple million-dollar writers and opened dozens of successful stores.' },
+  { when: 'Franchise owner', title: 'His own Mattress Firm', text: 'As a franchisee he ran all of it: real estate, marketing, HR, warehousing, distribution and the customer experience.' },
+  { when: 'Alabama', title: 'Bedzzz Express and Mattress Warehouse', text: 'Stephen helped lead a run of explosive growth. Along the way, Furniture Today named the company “Bedding Giant of the Year.”', grow: { from: 14, to: 55 } },
+  { when: 'Austin, Texas', title: 'The number-one market', text: 'Mattress Firm recruited him back to lead Austin, where his team built the top-performing market in the country.' },
+  { when: 'Corporate', title: 'Head buyer for the enterprise', text: 'He developed and sourced many of the company’s most successful mattress programs, traveling internationally to do it. He learned to connect the different “languages” of the business: merchandising, marketing, sales training, retail and e-commerce.' },
+  { when: '2022 to today', title: 'Bedhead Marketing', text: `He reunited with <a href="${u('/about/brandon-bain')}">Brandon Bain</a>, his co-manager at Mattress Firm’s number-one store back in 2004, to start a firm that brings all of those disciplines together.` },
+];
+const steps = [
+  { t: 'Product and brand', d: 'Develop the product and the strategy behind it first.' },
+  { t: 'Creative', d: 'Build the assets that tell its story.' },
+  { t: 'Digital', d: 'Carry that story to the website and e-commerce.' },
+  { t: 'Retail', d: 'Bring the product to life inside the store.' },
+  { t: 'Education', d: 'Teach the people who sell it, with workshops on leadership, DISC assessments, SWOT analysis and retail sales strategy.' },
+];
+const tricks = [
+  { t: 'The 30-second story', d: 'He can turn a complex sleep technology into a sales story a retail associate can explain in under 30 seconds.' },
+  { t: 'Hundreds of grand openings', d: 'He has helped open hundreds of retail stores across multiple markets.' },
+  { t: 'A well-stamped passport', d: 'He has traveled internationally to source materials and build bedding programs.' },
+];
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'ProfilePage', url: canonical(path),
+  mainEntity: {
+    '@type': 'Person', '@id': `${SITE.canonical}/about#stephen-ferguson`, name: SITE.partner.name, alternateName: 'Ferg', jobTitle: SITE.partner.title, url: canonical(path), sameAs: [SITE.partner.linkedin],
+    description: 'Because Marketing partner, entrepreneur and investor who owns seven businesses. Co-founder and president of Bedhead Marketing.',
+    affiliation: { '@id': `${SITE.canonical}/#org` }, worksFor: { '@type': 'Organization', name: SITE.sister.name, url: SITE.sister.url },
+    knowsAbout: ['Retail sales', 'Merchandising', 'Product development', 'Sales training', 'Bedding industry'],
+  },
+}];
+---
+<Base title="Stephen “Ferg” Ferguson, Partner" description="Stephen Ferguson is a Because Marketing partner and co-founder of Bedhead Marketing. He went from the top mattress salesperson in the country to head buyer at Mattress Firm." path={path} crumbs={[{ name: 'About', href: '/about' }, { name: SITE.partner.name, href: path }]} jsonLd={ld}>
+  <PersonHero label="Partner" first="Stephen" nickname="Ferg" last="Ferguson" role="Sales & Business Strategist" path={path} photo={photo}
+    alt="Stephen Ferguson, co-founder and president of Bedhead Marketing" linkedin={SITE.partner.linkedin}
+    lead="An entrepreneur, creator and lifelong student of how products, brands and people connect. Nearly 25 years in the mattress business taught him every side of it, from the sales floor to the buyer’s desk."
+    stats={[{ n: '7', t: 'businesses owned' }, { n: '#1', t: 'salesperson nationwide at Mattress Firm' }, { n: '$1B+', t: 'in annual buying managed' }, { n: '40K+', t: 'salespeople trained' }]} />
+
+  <PersonPath kicker="His career" title={'He’s done every job <span class="fire-text">in the store.</span>'} stops={stops} />
+
+  <PersonQuote quote="Make it better than it has to be." note="Stephen’s favorite quote" />
+
+  <section class="section" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="why-top">
+        <h2 class="h2" id="why-title">Great products fail when <span class="fire-text">the story isn’t clear.</span></h2>
+        <div>
+          <p>Stephen saw it his whole career. Product development, marketing, retail and sales training rarely talked to each other. The presentation wasn’t right, or the sales team couldn’t explain the value.</p>
+          <p>Bedhead Marketing was built to fix that. Stephen leads projects from beginning to end, backed by a team with more than 200 years of combined mattress industry experience.</p>
+        </div>
+      </div>
+      <ol class="steps">
+        {steps.map((s, i) => <li data-reveal style={`--d:${i}`}><h3>{s.t}</h3><p>{s.d}</p></li>)}
+      </ol>
+      <div class="btn-row">
+        <a class="btn btn--fire" href={SITE.sister.url} target="_blank" rel="noopener">Visit Bedhead Marketing <Icon name="arrow" /></a>
+        <a class="link-arrow" href="https://www.youtube.com/watch?v=CJKZbNbBU7Y" target="_blank" rel="noopener">Watch Stephen and Brandon on The FAM <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section off" aria-labelledby="off-title">
+    <div class="wrap">
+      <div class="off-top">
+        <div class="off-copy">
+          <p class="kicker">Off the clock</p>
+          <h2 class="h2" id="off-title">Dad. Host. <span class="fire-text">Drummer.</span></h2>
+          <p>Stephen is a father of two and a dedicated family man who loves traveling the world with his family.</p>
+          <p>He’s happiest bringing people together. Hosting dinners, cooking for friends or organizing events, he likes a room where people can connect, collaborate and share ideas.</p>
+          <p>He’s also a musician who plays drums and collects vintage drum gear. Art, storytelling and business tend to blend in whatever he builds.</p>
+        </div>
+        <DrumKit />
+      </div>
+      <h3 class="tricks-h">Stupid human tricks</h3>
+      <ul class="tricks">
+        {tricks.map((t) => <li><strong>{t.t}</strong><p>{t.d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <PersonNext name="Brandon Bain" role="Founder & CEO" photo={brandon} href="/about/brandon-bain" />
+  <CTA />
+</Base>
+<style>
+  .why-top { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(24px, 5vw, 80px); align-items: end; }
+  .why-top .h2 { margin: 0; } .why-top p { color: var(--ink-2); } .why-top p:last-child { margin: 0; }
+  .steps { list-style: none; margin: clamp(40px, 5vw, 72px) 0 clamp(32px, 4vw, 52px); padding: 0; display: grid; grid-template-columns: repeat(4, 1fr) 1.45fr; border-top: 3px solid; border-image: var(--fire) 1; }
+  .steps li { padding: 24px clamp(14px, 1.6vw, 24px) 0 0; }
+  .steps h3 { font-size: clamp(20px, 1.7vw, 24px); font-weight: 800; margin: 0 0 10px; }
+  .steps p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+  .btn-row { gap: 16px 28px; }
+  .off { background: radial-gradient(50% 46% at 74% 34%, rgba(255, 90, 20, .17), transparent 72%), var(--bg-2); margin-bottom: clamp(48px, 6vw, 80px); }
+  .off-top { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .off-copy > p:not(.kicker) { color: var(--ink-2); }
+  .tricks-h { font-size: clamp(24px, 2.6vw, 36px); font-weight: 850; text-transform: uppercase; margin: clamp(48px, 6vw, 84px) 0 24px; }
+  .tricks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px clamp(24px, 4vw, 56px); }
+  .tricks li { border-top: 1px solid var(--line-2); padding-top: 18px; }
+  .tricks strong { font: 750 20px/1.2 var(--display); } .tricks p { margin: 8px 0 0; color: var(--ink-2); }
+  @media (max-width: 1000px) {
+    .why-top, .off-top { grid-template-columns: minmax(0, 1fr); }
+    .steps { grid-template-columns: 1fr; } .steps li { display: grid; grid-template-columns: 9.5em 1fr; gap: 6px 18px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 700px) { .tricks { grid-template-columns: 1fr; } .steps li { grid-template-columns: 1fr; } }
+</style>

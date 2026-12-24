@@ -18,7 +18,8 @@ export const SITE = {
   ga4: 'G-P09F569B10',
   // Website forms backend (Google Apps Script web app, source in /forms/Code.gs).
   formEndpoint: 'https://script.google.com/macros/s/AKfycbzMBXNmfBXpiHGrgygEZfaaIUDGdD6QzT1gNIICfLbRBy6zYol6D9GZ_9gx-VZfhi2V/exec',
-  founder: { name: 'Brandon Bain', title: 'Founder & CEO', linkedin: 'https://www.linkedin.com/in/brandonbain/' },
+  founder: { name: 'Brandon Bain', title: 'Founder & CEO', linkedin: 'https://www.linkedin.com/in/brandonbain/',
+    stats: [{ n: '3', t: 'companies founded' }, { n: '10+', t: 'years in marketing strategy' }, { n: '200+', t: 'websites launched' }, { n: '$20MM+', t: 'raised by clients' }] },
   sister: { name: 'Bedhead Marketing', url: 'https://www.bedheadmarketing.com' },
   // Because Marketing partner; title is his role at Bedhead. Facts: bedheadmarketing.com/about, plus Brandon (7 businesses, investor).
   partner: { name: 'Stephen Ferguson', title: 'Co-Founder & President', linkedin: 'https://www.linkedin.com/in/stephen-m-ferguson/' },
