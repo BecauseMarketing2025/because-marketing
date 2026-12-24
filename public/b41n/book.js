@@ -8,6 +8,8 @@ const EMAIL = 'brandon@becausemarketing.net';
 const AUDIO = window.B41N_AUDIO || 'https://static.wixstatic.com/mp3/';
 /** Songs that are not in the Wix media library ship with the book, in audio/. */
 const src = (file) => (file.startsWith('audio/') ? file : AUDIO + file);
+/** Songs with a video name it in the catalog as "<file id>/<best size>". Phones get the lighter 480p copy. */
+const film = (s) => (window.B41N_VIDEO ? `${window.B41N_VIDEO}${s.id}.mp4` : `https://video.wixstatic.com/video/${single ? s.video.replace(/\d+p$/, '480p') : s.video}/mp4/file.mp4`);
 const LINKS = [
   ['Spotify', 'https://open.spotify.com/artist/33MRGkT8FYfpb4xpUBDYyz'],
   ['Apple Music', 'https://music.apple.com/us/artist/b41n/1895133879'],
@@ -26,17 +28,36 @@ const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } cat
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const I = {
   play: '<svg viewBox="0 0 24 24" class="solid i-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="solid i-pause"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>',
+  film: '<svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>',
   mark: '<svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg>',
 };
 
 /* ---------- DATA ---------- */
 let cols = [], songs = [], byId = {}, lyricsP = null;
 const COUNTRY = ['hard-way-home', 'porch-light-gospels', 'blood-and-bones', 'lipstick-letters'];
-const NIGHT = new Set(['neon-vibes', 'retrospective']);           // collections printed on black paper
-const SLEEVED = new Set(['hard-way-home', 'porch-light-gospels', 'blood-and-bones', 'lipstick-letters', 'neon-vibes']); // covers that already carry their title
-const SLEEVE_ART = { retrospective: 'retro', 'wabi-sabi': 'wabi', singles: 'singles' };
-const SPARE = { 'neon-vibes': ['neon-vibes-bg'], all: ['cover', 'embers', 'singles', 'retro-bg', 'cover-back'], 'hard-way-home': ['cover', 'singles', 'cover-back'], 'porch-light-gospels': ['singles', 'cover'], 'blood-and-bones': ['cover-back', 'cover', 'singles'], 'lipstick-letters': ['cover', 'singles-bg'] };
-const bg = (c) => `img/${(SLEEVE_ART[c.id] || c.id)}-bg.webp`;
+/** Every song has a picture built around its title: a wide one for pages, a small square one for lists. */
+const pic = (s) => `img/sound/${s.id}-p.webp`;
+/** The small square ones share a single picture, nine across, in catalog order. */
+const icon = (s) => `<i class="ic" style="background-position:${((s.n - 1) % 9) * 12.5}% ${Math.floor((s.n - 1) / 9) * (100 / 7)}%"></i>`;
+const reel = (s) => (s.video ? `<span class="has">${I.film}</span><span class="sr">, has a video</span>` : '');
+const sky = (id, v) => `img/form/${id}-p${v ? `-${v}` : ''}.webp`;
+/** What each tile of the mosaic (img/form/all-p.webp, eight across) shows: a song, or a collection. */
+const MOSAIC = [
+  'good', 'this-ones-gonna-hurt', 'she-makes-miracles', 'lie-with-me', 'lipstick-letters', 'stop-the-bleeding', 'youll-never-see-you-like-i-do', 'breaking-through',
+  'neon-vibes', 'dreams-come-true', 'i-never-think-about-you', 'all-the-things-i-cant-change', 'i-c-u', 'this-too-shall-pass', 'how-do-you-do', 'half-of-me',
+  'retrospective', 'no-one-makes-it-out-alive', 'miss-you-missing-me', 'my-love', 'retrospective-song', 'interlocking-hearts', 'kiss-me-goodbye', 'fracture',
+  'die-your-hero', 'the-air-i-breathe', 'no-ifs-left-to-give', 'grew-my-heart-in-two', 'steal-this-song', 'haunted-house', 'cold-shoulder', 'wrong-answers-only',
+  'you-are-my-person', 'singles', 'ima-need-a-minute', 'leave-room-for-jesus', 'i-dont-deserve-you', 'my-own-worst-enemy', 'one-act-of-kindness-inspires-another', 'lifes-a-dash',
+  'hard-times', 'let-go-on-bad-behavior', 'a-love-that-never-was', 'montgomery', 'her-problem', 'hard-way-home', 'she-makes-miracles', 'you-just-might-miss-it',
+  'wabi-sabi', 'lovin-me-the-hard-way', 'the-one-you-feed-two-wolves', 'fix-me', 'retrospective-song', 'you-first', 'f-e-a-r', 'addicted-to-the-hurt',
+  'gods-plan', 'blood-and-bones', 'force-of-nature', 'porch-light-gospels', 'valentines-day', 'thank-god-for-exs', 'jose-cuervo-was-a-friend-of-mine', 'feel-better',
+  'make-love-last-forever', 'dont-let-the-door-hit-ya', 'dead-to-rights', 'someone-else-on-the-beach', 'permanent-reminder', 'whatever-it-takes-part-1', 'hero-out-of-me', 'apathetic',
+  'lifes-not-fair-but-its-still-good', 'f-e-a-r', 'someone-else-on-the-beach', 'everything-i-never-knew-i-always-wanted', 'lovin-me-the-hard-way', 'unapologetic', 'dont-say-i-didnt-warn-you', 'whatever-it-took-part-2',
+];
+const wall = () => `<div class="wall grid">${MOSAIC.map((id, i) => {
+  const c = cols.find((x) => x.id === id), t = esc(c ? c.name : byId[id].title), again = MOSAIC.indexOf(id) < i;
+  return `<button data-go="${id}" data-wall="${t}"${c ? ' data-kind="Collection"' : ''} aria-label="Go to ${t}" style="--x:${i % 8};--y:${Math.floor(i / 8)}"${again ? ' tabindex="-1"' : ''}><i><span>${t}${c ? '<small>Collection</small>' : ''}</span></i></button>`;
+}).join('')}</div>`;
 const loadLyrics = () => (lyricsP ||= fetch('lyrics.json').then((r) => r.json()));
 
 function wave(s, cls = '') {
@@ -44,11 +65,7 @@ function wave(s, cls = '') {
   return `<div class="wave ${cls}" data-wave="${s.id}">${bars}</div>`;
 }
 /** Song artwork: its own cover, or a B41N sleeve cut from the catalog's art when the song has none. */
-function art(s, cls = '') {
-  if (s.cover) return `<div class="art ${cls}"><img src="img/songs/${s.id}.webp" alt="" draggable="false"></div>`;
-  const n = s.n * 37 % 100, pool = SPARE[s.col.id] || SPARE.all;
-  return `<div class="art set ${cls}" style="background-image:url(img/${pool[s.n % pool.length]}.webp);background-position:${n}% ${15 + (n * 3) % 70}%"><i class="foil"></i></div>`;
-}
+function art(s, cls = '') { return `<div class="art ${cls}"><img src="${pic(s)}" alt="" draggable="false"></div>`; }
 
 /* ---------- PAGES ---------- */
 let single = false, pages = [], at = {}, last = 0;
@@ -59,9 +76,10 @@ function songBlock(s) {
   const facts = [s.voice && (s.voice === 'Duet' ? 'Male and female duet' : `${s.voice} voice`), COUNTRY.includes(s.col.id) ? s.col.genre : s.tags.join(', ') || (s.col.id === 'singles' ? '' : s.col.genre)].filter(Boolean).join(' · ');
   const status = s.status === 'unavailable' ? '<span class="tag off">Unavailable</span>' : s.status === 'available' ? '<span class="tag">Available</span>' : '';
   return `<article class="song ${s.style || s.lyric ? '' : 'bare'}" data-song="${s.id}">
-    ${art(s)}
+    <div class="look" role="button" tabindex="0" data-listen="${s.id}" aria-label="Watch ${esc(s.title)} play">${art(s)}<b class="grow"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></b></div>
+    <div class="name"><h3>${esc(s.title)}${s.explicit ? ' <abbr title="Explicit lyrics">E</abbr>' : ''}</h3></div>
+    ${s.video ? `<div class="reel"><button data-watch="${s.id}" aria-label="Watch the ${esc(s.title)} video">${I.film}<span>Watch the video</span></button></div>` : ''}
     <div class="body">
-      <h3>${esc(s.title)}${s.explicit ? ' <abbr title="Explicit lyrics">E</abbr>' : ''}</h3>
       <p class="facts">${facts ? `<span>${esc(facts)}</span>` : ''}${status}</p>
       ${s.story ? `<p class="story">${esc(s.story)}</p>` : ''}
       ${s.style ? `<p class="style">${esc(s.style)}.</p>` : ''}
@@ -78,10 +96,13 @@ function songBlock(s) {
     </div>
   </article>`;
 }
-const poster = (c, s) => page(`p-${c.id}`, 'dark poster', `<div class="full" style="background-image:url(${bg(c)})"></div>
-  <blockquote><p>${esc(s.lyric)}</p><cite>${esc(s.title)}</cite></blockquote>${s.audio ? `<button class="pill" data-play="${s.id}">${I.play}<span>Play the song</span></button>` : ''}`, c.name);
-const sleeve = (c) => `<div class="record" data-col="${c.id}"><div class="disc"><i></i></div><div class="sleeve"><img src="img/${SLEEVE_ART[c.id] || c.id}.webp" alt="${esc(c.name)} cover" draggable="false">${SLEEVED.has(c.id) ? '' : `<div class="slt"><b>${esc(c.name)}</b><i class="foil"></i></div>`}</div></div>`;
-const trackRow = (s, i) => `<li data-song="${s.id}"><button class="play" data-play="${s.id}" ${s.audio ? '' : 'disabled'} aria-label="Play ${esc(s.title)}"><em>${i + 1}</em>${I.play}</button><button class="name" data-go="${s.id}">${esc(s.title)}</button><time>${s.sec ? mmss(s.sec) : ''}</time></li>`;
+const poster = (c, s) => page(`p-${c.id}`, `paper poster k-${c.id}`, `
+  <blockquote><p>${esc(s.lyric)}</p><cite>${esc(s.title)}</cite></blockquote>${s.audio ? `<button class="pill" data-play="${s.id}">${I.play}<span>Play the song</span></button><div class="plate" style="background-image:url(${pic(s)})"></div>` : ''}`, c.name);
+const thumb = (s, big) => `<button class="mini" data-listen="${s.id}" tabindex="-1" aria-hidden="true">${s.video ? `<b class="vid">${I.film}</b>` : ''}${big ? `<img src="${pic(s)}" alt="" draggable="false">` : icon(s)}</button>`;
+/** A row of sculptures that runs off both edges of the page. */
+const frieze = (...ids) => `<div class="frieze">${ids.slice(0, single ? 3 : 4).map((id) => `<button data-listen="${id}" aria-label="Watch ${esc(byId[id].title)} play"><img src="img/sound/${id}-p.webp" alt="" draggable="false"></button>`).join('')}</div>`;
+const wide = (img) => `<div class="bleed" style="background-image:url(${img})"></div>`;
+const trackRow = (s, i, all) => `<li data-song="${s.id}"><button class="play" data-play="${s.id}" ${s.audio ? '' : 'disabled'} aria-label="Play ${esc(s.title)}"><em>${i + 1}</em>${I.play}</button>${thumb(s, all.length < 7)}<button class="name" data-go="${s.id}">${esc(s.title)}${reel(s)}</button><time>${s.sec ? mmss(s.sec) : ''}</time></li>`;
 
 function buildPages() {
   const P = [], ready = songs.filter((s) => s.audio).length, coll = cols.filter((c) => c.id !== 'singles').length;
@@ -89,56 +110,52 @@ function buildPages() {
     <p>His catalog moves through modern country, Americana, folk, pop, and cinematic influences, pairing memorable hooks with vivid storytelling and conversational lyrics. The songs explore love, regret, ambition, family, faith, heartbreak, and the quiet moments that shape who we become.</p>
     <p>Every song begins with an emotion, an idea, or a line that feels true. From stripped-down acoustic confessionals to bold, radio-ready anthems, the goal remains the same: write songs that connect quickly, linger after the final note, and give an artist something meaningful to make their own.</p>
     <p class="sign">Piano, songwriting, guitar</p>`;
-  P.push(page('cover', 'cover hard', `<div class="full" style="background-image:url(img/cover.webp)"></div>${foilLogo}<p class="sub">The song catalog</p><p class="by">Songs by Brandon J. Bain</p><button class="pill open" data-turn="1"><span>Open the book</span></button><i class="sheen"></i>`, 'Cover'));
-  if (!single) P.push(page('end1', 'dark hard end', '<div class="full" style="background-image:url(img/embers.webp)"></div>'));
-  P.push(page('title', 'paper title', `<div class="mid">${foilLogo}<h1>${songs.length} songs looking for the right voice</h1><p>${coll} collections and ${cols.at(-1).songs.length} singles by Texas songwriter Brandon J. Bain, open to artists, managers, publishers, labels, and music supervisors.</p></div>
-    <ul class="how"><li><b>Listen</b>Press play on any song. It keeps playing while you turn pages.</li><li><b>Read</b>Open the lyrics beside the demo.</li><li><b>Shortlist</b>Tap the bookmark, then send your list from the back of the book.</li></ul>`, 'Title page'));
-  if (!single) P.push(page('portrait', 'dark', '<div class="full" style="background-image:url(img/portrait.webp)"></div>'));
-  P.push(page('about', 'paper about', `${single ? '<div class="banner" style="background-image:url(img/portrait.webp)"></div>' : ''}<h2>About</h2>${aboutText}`, 'About'));
-  P.push(page('contents', 'paper contents', `<h2>Contents</h2><ol>${cols.map((c) => `<li><button data-go="${c.id}"><span class="thumb"><img src="img/${SLEEVE_ART[c.id] || c.id}.webp" alt="" draggable="false"></span><span class="n"><b>${esc(c.name)}</b><small>${esc(c.genre)}. ${esc(c.voice)}</small></span><span class="q">${c.songs.length}<small>songs</small></span><span class="pg" data-pg="${c.id}"></span></button></li>`).join('')}</ol>
+  P.push(page('cover', 'cover hard', `<div class="full" style="background-image:url(img/form/cover-p.webp)"></div>${foilLogo}<p class="sub">The song catalog</p><p class="by">Songs by Brandon J. Bain</p><button class="pill open" data-turn="1"><span>Open the book</span></button><i class="sheen"></i>`, 'Cover'));
+  const mosaic = `<div class="full" style="background-image:url(img/form/all-p.webp)"></div>${wall()}`;
+  if (single) P.push(page('end1', 'paper walls', `${wall()}<div class="pick"><p>Tap a picture to see its song.</p></div>`, 'Every song'));
+  else P.push(page('end1', 'paper hard end', mosaic));
+  P.push(page('title', 'paper title', `${frieze('someone-else-on-the-beach', 'she-makes-miracles', 'retrospective-song', 'how-do-you-do')}<div class="mid">${foilLogo}<h1>${songs.length} songs looking for the right voice</h1><p>${coll} collections and ${cols.at(-1).songs.length} singles by Texas songwriter Brandon J. Bain, open to artists, managers, publishers, labels, and music supervisors.</p><p class="made">Every song has its own sculpture, built around its title.</p></div>
+    <ul class="how"><li><b>Listen</b>Press play on any song, or tap its picture for the big view.</li><li><b>Watch</b>${songs.filter((s) => s.video).length} songs have a video that plays right on the page.</li><li><b>Read</b>Open the lyrics beside the demo.</li><li><b>Shortlist</b>Tap the bookmark, then send your list from the back of the book.</li></ul>`, 'Title page'));
+  if (!single) P.push(page('portrait', 'dark', '<div class="full" style="background-image:url(img/form/detail-p.webp)"></div>'));
+  P.push(page('about', 'paper about', `<img class="seated" src="img/form/brandon.webp" width="1674" height="940" alt="Brandon J. Bain, seated on a stool in a navy suit, smiling" draggable="false"><h2>About</h2>${aboutText}`, 'About'));
+  P.push(page('contents', 'paper contents', `<h2>Contents</h2><ol>${cols.map((c) => `<li><button data-go="${c.id}"><span class="thumb"><img src="${sky(c.id, 1)}" alt="" draggable="false"></span><span class="n"><b>${esc(c.name)}</b><small>${esc(c.genre)}. ${esc(c.voice)}</small></span><span class="q">${c.songs.length}<small>songs</small></span><span class="pg" data-pg="${c.id}"></span></button></li>`).join('')}</ol>
     <p class="also"><button data-go="licensing">Licensing</button><button data-go="shortlist">Your shortlist</button><button data-go="contact">Contact</button><a href="${UNIVERSE}" target="_blank" rel="noopener">Song universe</a></p>`, 'Contents'));
   const n = (f) => songs.filter(f).length;
-  const briefs = [['A female lead', 'female', FILTERS.female], ['A male lead', 'male', FILTERS.male], ['Country', 'country', FILTERS.country], ['Pop, rock and indie', 'pop', FILTERS.pop], ['An acoustic version', 'acoustic', FILTERS.acoustic], ['Under three and a half minutes', 'short', FILTERS.short], ['Singles and new releases', 'new', FILTERS.new]];
-  P.push(page('brief', 'dark brief', `<div class="full" style="background-image:url(img/embers.webp)"></div><h2>What are you looking&nbsp;for?</h2><ul>${briefs.map(([t, k, f]) => `<li><button data-brief="${k}"><span>${t}</span><b>${n(f)}</b></button></li>`).join('')}</ul><p>${ready} demos are ready to play.</p>`, 'Find by brief'));
+  const briefs = [['A female lead', 'female', FILTERS.female, 'dreams-come-true'], ['A male lead', 'male', FILTERS.male, 'unapologetic'], ['Country', 'country', FILTERS.country, 'how-do-you-do'], ['Pop, rock and indie', 'pop', FILTERS.pop, 'retrospective-song'], ['An acoustic version', 'acoustic', FILTERS.acoustic, 'steal-this-song'], ['Under three and a half minutes', 'short', FILTERS.short, 'ima-need-a-minute'], ['Singles and new releases', 'new', FILTERS.new, 'montgomery'], ['Songs with a video', 'video', FILTERS.video, 'you-are-my-person']];
+  P.push(page('brief', 'paper brief', `<h2>What are you looking&nbsp;for?</h2><ul>${briefs.map(([t, k, f, id]) => `<li><button data-brief="${k}"><i style="background-image:url(img/sound/${id}-p.webp)"></i><span>${t}</span><b>${n(f)}</b></button></li>`).join('')}</ul><p>${ready} demos are ready to play.</p>`, 'Find by brief'));
 
   for (const c of cols) {
-    const night = NIGHT.has(c.id) ? 'dark night' : 'paper';
-    const head = `<p class="genre">${esc(c.genre)}. ${esc(c.voice)}</p><h2 class="${c.name.length > 14 ? 'lg' : ''}">${esc(c.name)}</h2><p class="desc">${esc(c.about)}</p>`;
-    const list = `<ol class="tracks ${c.songs.length > 9 ? 'tight' : ''}">${c.songs.map(trackRow).join('')}</ol>`;
-    const back = `<div class="full dim" style="background-image:url(${bg(c)})"></div>`;
+    const night = `paper k-${c.id}`;
+    const head = `<p class="genre">${esc(c.genre)}. ${esc(c.voice)}</p><h2 class="${c.name.length > 14 ? 'lg' : ''}">${esc(c.name)}</h2>`, desc = `<p class="desc">${esc(c.about)}</p>`;
+    const list = `<ol class="tracks ${c.songs.length > 9 ? 'tight' : c.songs.length < 7 ? 'few' : ''}">${c.songs.map(trackRow).join('')}</ol>`;
+    const back = `<div class="full" style="background-image:url(${sky(c.id)})"></div>`;
     if (single) {
-      P.push(page(c.id, 'dark opener', `${back}${sleeve(c)}${head}`, c.name));
-      P.push(page(`t-${c.id}`, 'dark opener list', `${back}<h2 class="sm">${esc(c.name)}</h2>${list}`, c.name));
+      P.push(page(c.id, `paper opener k-${c.id}`, `<div class="scene" style="background-image:url(${sky(c.id, 1)})"></div>${head}${desc}`, c.name));
+      P.push(page(`t-${c.id}`, `paper opener list k-${c.id}`, `<div class="scene low" style="background-image:url(${sky(c.id, 1)})"></div><h2 class="sm">${esc(c.name)}</h2>${list}`, c.name));
       for (const s of c.songs) { P.push(page(s.id, `${night} songs one`, songBlock(s), c.name)); }
     } else {
-      P.push(page(c.id, 'dark opener left', `${back}${sleeve(c)}`, c.name));
-      P.push(page(`t-${c.id}`, 'dark opener right', `${back}${head}${list}`, c.name));
+      P.push(page(c.id, `paper opener left k-${c.id}`, back, c.name));
+      P.push(page(`t-${c.id}`, `paper opener right k-${c.id}`, `${head}${desc}${list}`, c.name));
       const start = P.length;
-      // Songs with nothing written about them yet sit three to a page, the rest two.
-      let i = 0;
-      while (i < c.songs.length) {
-        const three = c.songs.slice(i, i + 3), take = three.length === 3 && three.every((s) => !s.story) ? 3 : 2;
-        const set = c.songs.slice(i, i + take); i += take;
-        P.push({ ...page(set[0].id, `${night} songs n${set.length}`, set.map(songBlock).join(''), c.name), ids: set.map((s) => s.id) });
-      }
-      if ((P.length - start) % 2) P.push(poster(c, c.songs.slice(0, -2).filter((s) => s.lyric && s.lyric.length < 80).sort((a, b) => b.lyric.length - a.lyric.length)[0]));
+      for (const s of c.songs) P.push(page(s.id, `${night} songs one`, songBlock(s), c.name));
+      if ((P.length - start) % 2) P.push(poster(c, c.songs.filter((s) => s.lyric && s.lyric.length < 80).sort((a, b) => b.lyric.length - a.lyric.length)[0]));
     }
   }
-  P.push(page('licensing', 'paper legal', `<h2>Licensing</h2>
+  P.push(page('licensing', 'paper legal', `${frieze('make-love-last-forever', 'half-of-me', 'the-one-you-feed-two-wolves', 'die-your-hero')}<h2>Licensing</h2>
     <h3>Who it’s for</h3><p>Recording artists, producers, publishers, music supervisors, filmmakers, advertisers, and other approved creative partners.</p>
     <h3>What’s possible</h3><p>Artist cuts, co-writing, publishing partnerships, and synchronization licensing for film, television, advertising, digital media, and other commercial uses.</p>
     <h3>Who owns it</h3><p>All songs, lyrics, melodies, compositions, and related intellectual property remain the property of Brandon J. Bain and their respective rights holders unless otherwise agreed to in writing. No song may be recorded, reproduced, distributed, altered, licensed, or commercially used without prior written authorization and an executed agreement.</p>
     <h3>Next step</h3><p>Shortlist the songs you want to talk about and send the list. For availability, publishing information, or permission requests, write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`, 'Licensing'));
-  P.push(page('notes', 'paper legal', `<h2>Good to know</h2>
+  P.push(page('notes', 'paper legal', `${frieze('retrospective-song', 'miss-you-missing-me', 'interlocking-hearts', 'you-just-might-miss-it')}<h2>Good to know</h2>
     <h3>Releases and stems</h3><p>Every song in this catalog has been released. Stems can be created for any song on request.</p>
     <h3>How the demos were made</h3><p>The music and vocals on these recordings were created with AI tools. Any resemblance to existing artists or recordings is coincidental.</p>
     <h3>Co-writers</h3><p>${songs.filter((s) => s.writers).map((s) => `“${esc(s.title)}” was written by ${esc(s.writers)}.`).join(' ')}</p>
     <h3>Artists named in this catalog</h3><p>Morgan Wallen is named only to identify the artist a song is intended to be offered to. Brandon J. Bain and B41N are not affiliated with, sponsored by, or endorsed by Morgan Wallen, his label, or his publishers, and claim no rights in his work. His name, likeness, trademarks, recordings, and compositions belong to him and their respective owners.</p>`, 'Good to know'));
-  P.push(page('shortlist', 'dark short', `<div class="full dim" style="background-image:url(img/retro-bg.webp)"></div><h2>Your shortlist</h2><div data-shortlist></div>`, 'Shortlist'));
-  if (!single) P.push({ ...poster(cols[0], songs.find((s) => s.id === 'fix-me')), key: 'p-shortlist', name: 'Shortlist' });
-  P.push(page('contact', 'dark contact', `<div class="full" style="background-image:url(img/singles-bg.webp)"></div><div class="mid">${foilLogo}<h2>Let’s get a song cut</h2><a class="pill" href="mailto:${EMAIL}?subject=B41N%20song%20catalog"><span>Email Brandon</span></a><p class="mail">${EMAIL}</p></div><div class="links">${LINKS.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div><p class="fine">© ${new Date().getFullYear()} B41N. All rights reserved.</p>`, 'Contact'));
-  if (!single) P.push(page('end2', 'dark hard end', '<div class="full" style="background-image:url(img/embers.webp);transform:scaleX(-1)"></div>'));
-  P.push(page('back', 'cover hard back', `<div class="full" style="background-image:url(img/cover-back.webp)"></div>${foilLogo}<p class="by">becausemarketing.net</p>`, 'Back cover'));
+  P.push(page('shortlist', 'paper short', `${wide('img/sound/permanent-reminder-p.webp')}<h2>Your shortlist</h2><div data-shortlist></div>`, 'Shortlist'));
+  if (!single) P.push({ ...poster(byId['breaking-through'].col, byId['breaking-through']), key: 'p-shortlist', name: 'Shortlist' });
+  P.push(page('contact', 'paper contact', `${wide(sky('singles', 1))}<div class="mid"><h2>Let’s get a song cut</h2><a class="pill" href="mailto:${EMAIL}?subject=B41N%20song%20catalog"><span>Email Brandon</span></a><p class="mail">${EMAIL}</p></div><div class="links">${LINKS.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div><p class="fine">© ${new Date().getFullYear()} B41N. All rights reserved.</p>`, 'Contact'));
+  if (!single) P.push(page('end2', 'paper hard end', mosaic));
+  P.push(page('back', 'cover hard back', `<div class="full" style="background-image:url(img/form/back-p.webp)"></div>${foilLogo}<p class="by web">becausemarketing.net/b41n</p>`, 'Back cover'));
 
   pages = P; at = {};
   P.forEach((p, i) => { p.i = i; at[p.key] = i; (p.ids || []).forEach((id) => { at[id] = i; }); });
@@ -177,7 +194,7 @@ function spills(el) {
   const box = el.getBoundingClientRect(), foot = $(':scope>footer', el), end = foot ? foot.getBoundingClientRect().top : box.bottom - 8;
   if (el.scrollHeight - el.clientHeight > 1) return true;
   for (const c of el.children) {
-    if (c === foot || c.matches('.full,.sheen')) continue;
+    if (c === foot || c.matches('.full,.wall,.plate,.sheen,.bleed,.frieze,.scene,.banner')) continue;
     for (const x of [c, ...$$('h1,h2,h3,p,li,blockquote,cite,.pill,.deck,.links', c)]) { const b = x.getBoundingClientRect(); if (b.height && (b.bottom > end + 1 || b.top < box.top - 1)) return true; }
   }
   return $$('.song', el).some((s) => { const d = $('.deck', s).getBoundingClientRect().top, b = $('blockquote', s) || $('.body', s); return b.getBoundingClientRect().bottom > d + 1; });
@@ -237,6 +254,7 @@ function settle() {
   stackL.style.width = `${cur === 0 ? 0 : 2 + f * 11}px`; stackR.style.width = `${cur === last ? 0 : 2 + (1 - f) * 11}px`;
   $('#prev').disabled = cur === 0; $('#next').disabled = cur === last;
   const rail = $('#rail'); rail.value = cur; rail.style.setProperty('--f', `${f * 100}%`);
+  light([rightOf(cur), leftOf(cur)].map((p) => p && /\bk-([\w-]+)/.exec(p.cls)).find(Boolean)?.[1] || 'cover');
   const l = leftOf(cur), r = rightOf(cur), main = [r, l].find((p) => p && p.name) || r || l;
   const nums = [l, r].filter(Boolean).map((p) => p.i);
   $('#where').textContent = main.key === 'cover' || main.key === 'back' ? main.name : single ? `${main.name} · ${nums[0]}` : `${main.name} · ${nums.join('–')} of ${pages.length - 1}`;
@@ -244,8 +262,18 @@ function settle() {
   const key = (l && l.name ? l : main).key;
   try { history.replaceState(null, '', key === 'cover' ? location.pathname + location.search : `#${key}`); } catch {}
   for (const s of [cur - 1, cur + 1]) if (s >= 0 && s <= last) for (const p of [leftOf(s), rightOf(s)]) if (p) for (const m of p.html.matchAll(/img\/[\w/-]+\.webp/g)) new Image().src = m[0];
+  Film.keep();
 }
 
+/** The room takes a quiet tint from the collection that is open. */
+let lit = '';
+function light(k) {
+  if (k === lit) return;
+  lit = k;
+  const room = $('#room'), next = document.createElement('div');
+  next.className = `room k-${k}`; room.append(next);
+  next.animate([{ opacity: 0 }, { opacity: 1 }], { duration: calm.matches ? 0 : 1400, easing: 'ease' }).onfinish = () => { if (room.lastChild === next) room.replaceChildren(next); };
+}
 /** A turning page: vertical strips, each hinged on the one before, front and back printed on both faces. */
 function makeLeaf(from, to) {
   const fwd = to > from, front = fwd ? rightOf(from) : rightOf(to), back = fwd ? leftOf(to) : leftOf(from);
@@ -278,7 +306,7 @@ function pose(leaf) {
   const rank = leaves.length - leaves.indexOf(leaf), up1 = (t < 0.5) === leaf.fwd;
   leaf.el.style.transform = `translateZ(${7 + (up1 ? rank : -rank) * 0.7}px)`;
   const angle = (i) => clamp(A + bend * (0.5 - (n > 1 ? i / (n - 1) : 0.5)), -180, 0);
-  const dark = (i) => Math.sin((angle(clamp(i, 0, n - 1)) * Math.PI) / -180), rgba = (v) => `rgba(26,10,2,${v.toFixed(3)})`;
+  const dark = (i) => Math.sin((angle(clamp(i, 0, n - 1)) * Math.PI) / -180), rgba = (v) => `rgba(48,42,34,${(v * 0.55).toFixed(3)})`;
   leaf.strips.forEach(({ s, a, b }, i) => {
     s.style.transform = `rotateY(${angle(i) - (i ? angle(i - 1) : 0)}deg)`;
     // Shade runs smoothly from strip to strip, so the bend reads as one curve.
@@ -357,7 +385,7 @@ function land(leaf, ms = single ? 780 : 1000) {
 }
 function fallBack(leaf, ms = 420) {
   leaf.dragged = true;
-  run(leaf, 0, ms, () => { if (leaf.fwd) put(R, rightOf(leaf.from), 'r'); else put(L, leftOf(leaf.from), 'l'); drop(leaf); });
+  run(leaf, 0, ms, () => { if (leaf.fwd) put(R, rightOf(leaf.from), 'r'); else put(L, leftOf(leaf.from), 'l'); drop(leaf); Film.keep(); });
 }
 /** Turn to a spread. Quick presses overlap; a far jump riffles a few pages on the way. */
 function go(to) {
@@ -377,7 +405,7 @@ const goKey = (k) => { if (k in at) go(spreadOf(at[k])); };
 /* dragging and edge peeling */
 let drag = null;
 book.addEventListener('pointerdown', (e) => {
-  if (e.button || calm.matches || e.target.closest('button,a,input,.wave')) return;
+  if (e.button || calm.matches || e.target.closest('button:not(.wall>*),a,input,.wave,.film')) return;
   drag = { x: e.clientX, y: e.clientY, id: e.pointerId, leaf: null, time: e.timeStamp };
 });
 addEventListener('pointermove', (e) => {
@@ -399,7 +427,7 @@ addEventListener('pointermove', (e) => {
   const r = book.getBoundingClientRect(), y = e.clientY > r.top && e.clientY < r.bottom, m = 40 * z, over = !e.target.closest?.('button,a,dialog,.player,.rail,.top');
   const side = y && over && cur !== last && R.firstChild && inEdge(R, e.clientX, 1, m) ? 1 : y && over && cur !== 0 && inEdge(L, e.clientX, -1, m) ? -1 : 0;
   book.classList.toggle('edge-hot', !!side);
-  if (side && !peek && !leaves.length) { peek = lift(cur, cur + side); peek.dragged = true; run(peek, 0.055, 320, () => {}); }
+  if (side && !peek && !leaves.length && !Film.on) { peek = lift(cur, cur + side); peek.dragged = true; run(peek, 0.055, 320, () => {}); }
   else if (!side && peek) { const p = peek; peek = null; fallBack(p, 260); }
 });
 const inEdge = (slot, x, dir, m) => { const b = slot.getBoundingClientRect(); return dir > 0 ? x > b.right - m && x < b.right + 6 : x < b.left + m && x > b.left - 6; };
@@ -408,7 +436,7 @@ const release = (e) => {
   const d = drag; drag = null; document.documentElement.classList.remove('grabbing');
   if (!d.leaf) {
     if (peek && e.type === 'pointerup') go(peek.to);
-    else if (single && e.type === 'pointerup' && !e.target.closest('button,a') && Math.abs(e.clientX - d.x) < 6) { const f = e.clientX / innerWidth; if (f > 0.86) go(cur + 1); else if (f < 0.14) go(cur - 1); }
+    else if (single && e.type === 'pointerup' && !e.target.closest('button,a,[data-listen]') && Math.abs(e.clientX - d.x) < 6) { const f = e.clientX / innerWidth; if (f > 0.86) go(cur + 1); else if (f < 0.14) go(cur - 1); }
     return;
   }
   const flick = d.leaf.fwd ? d.v < -0.35 : d.v > 0.35;
@@ -432,7 +460,7 @@ function play(id, acoustic = false) {
   $('#pwave').innerHTML = $(':scope > *', Object.assign(document.createElement('div'), { innerHTML: wave(s) })).innerHTML;
   $('#pdur').textContent = mmss(s.sec); $('#plyr').hidden = !s.lyrics;
   if ('mediaSession' in navigator) { try { navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: 'B41N', album: s.col.name }); } catch {} }
-  sync(document); tick();
+  sync(document); tick(); Live.follow(s);
 }
 const start = () => audio.play().catch((e) => { if (e.name !== 'AbortError') toast('That demo would not load. Check your connection and try again.'); });
 function step(d) { const list = songs.filter((s) => s.audio), i = list.indexOf(now); play(list[(i + d + list.length) % list.length].id); }
@@ -454,11 +482,12 @@ function sync(root) {
   if (now) $('#pstar').classList.toggle('on', short.has(now.id));
 }
 for (const ev of ['play', 'pause']) audio.addEventListener(ev, () => sync(document));
+audio.addEventListener('play', () => Film.stop());
 audio.addEventListener('timeupdate', tick);
 audio.addEventListener('ended', () => step(1));
 $('#pplay').onclick = () => now && (audio.paused ? start() : audio.pause());
 $('#pnext').onclick = () => step(1); $('#pprev').onclick = () => (audio.currentTime > 4 ? (audio.currentTime = 0) : step(-1));
-$('#pcover').onclick = () => now && goKey(now.id);
+$('#pcover').onclick = () => now && Live.open(now.id);
 $('#plyr').onclick = () => now && showLyrics(now.id);
 $('#pstar').onclick = () => now && star(now.id);
 const seek = (w, x) => { const b = w.getBoundingClientRect(); if (audio.duration) { audio.currentTime = clamp((x - b.left) / b.width, 0, 0.999) * audio.duration; tick(); } };
@@ -481,7 +510,7 @@ function fillShortlist(el) {
   const p = picked();
   if (!p.length) { el.innerHTML = '<p class="lead">Nothing here yet.</p><p>Tap the bookmark on any song and it lands on this page, ready to send. Your list stays on this device.</p><button class="pill" data-go="contents"><span>Browse the collections</span></button>'; return; }
   const body = `Hi Brandon,\n\nI went through the B41N catalog and would like to talk about:\n\n${listText()}\n\n`;
-  el.innerHTML = `<ol class="tracks">${p.map((s, i) => `<li data-song="${s.id}"><button class="play" data-play="${s.id}" ${s.audio ? '' : 'disabled'} aria-label="Play ${esc(s.title)}"><em>${i + 1}</em>${I.play}</button><button class="name" data-go="${s.id}">${esc(s.title)}<small>${esc(s.col.name)}</small></button><button class="mark on" data-star="${s.id}" aria-label="Remove ${esc(s.title)}">${I.mark}</button></li>`).join('')}</ol>
+  el.innerHTML = `<ol class="tracks">${p.map((s, i) => `<li data-song="${s.id}"><button class="play" data-play="${s.id}" ${s.audio ? '' : 'disabled'} aria-label="Play ${esc(s.title)}"><em>${i + 1}</em>${I.play}</button>${thumb(s)}<button class="name" data-go="${s.id}">${esc(s.title)}<small>${esc(s.col.name)}</small></button><button class="mark on" data-star="${s.id}" aria-label="Remove ${esc(s.title)}">${I.mark}</button></li>`).join('')}</ol>
     <div class="acts"><a class="pill" href="mailto:${EMAIL}?subject=${encodeURIComponent('B41N shortlist')}&body=${encodeURIComponent(body)}"><span>Email this list</span></a><button class="txt" data-copy>Copy it instead</button></div>`;
   sync(el);
 }
@@ -491,16 +520,16 @@ const FILTERS = {
   female: (s) => /Female|Duet/.test(s.voice) || s.col.voice === 'Female voice', male: (s) => /^Male|Duet/.test(s.voice) || (!s.voice && s.col.voice === 'Male voice'),
   duet: (s) => s.voice === 'Duet', country: (s) => COUNTRY.includes(s.col.id) || s.tags.includes('Country'),
   pop: (s) => !COUNTRY.includes(s.col.id) && (s.col.id !== 'singles' || s.tags.some((t) => /Pop|Rock|Indie|EDM|R&B/.test(t))),
-  acoustic: (s) => !!s.acoustic, short: (s) => s.audio && s.sec < 210, new: (s) => s.col.id === 'singles',
+  acoustic: (s) => !!s.acoustic, short: (s) => s.audio && s.sec < 210, new: (s) => s.col.id === 'singles', video: (s) => !!s.video,
 };
-const CHIP = { female: 'Female voice', male: 'Male voice', duet: 'Duet', country: 'Country', pop: 'Pop, rock, indie', acoustic: 'Acoustic version', short: 'Under 3:30', new: 'Singles' };
+const CHIP = { video: 'Has a video', female: 'Female voice', male: 'Male voice', duet: 'Duet', country: 'Country', pop: 'Pop, rock, indie', acoustic: 'Acoustic version', short: 'Under 3:30', new: 'Singles' };
 let active = new Set();
 function search() {
   const q = $('#q').value.trim().toLowerCase().replace(/’/g, "'"), hay = (s) => `${s.title} ${s.story || ''} ${s.style || ''} ${s.lyric || ''} ${s.col.name} ${s.col.genre} ${s.tags.join(' ')} ${s.words || ''}`.toLowerCase().replace(/’/g, "'");
   const hits = songs.filter((s) => [...active].every((k) => FILTERS[k](s)) && (!q || hay(s).includes(q)));
   if (q) hits.sort((a, b) => b.title.toLowerCase().includes(q) - a.title.toLowerCase().includes(q));
   $('#found').textContent = hits.length === 1 ? '1 song' : `${hits.length} songs`;
-  $('#results').innerHTML = hits.map((s) => `<li data-song="${s.id}"><button class="play" data-play="${s.id}" ${s.audio ? '' : 'disabled'} aria-label="Play ${esc(s.title)}">${I.play}</button><button class="name" data-go="${s.id}"><b>${esc(s.title)}</b><small>${esc(s.col.name)}</small></button><time>${s.sec ? mmss(s.sec) : ''}</time><button class="mark" data-star="${s.id}" aria-label="Shortlist ${esc(s.title)}">${I.mark}</button></li>`).join('');
+  $('#results').innerHTML = hits.map((s) => `<li data-song="${s.id}"><button class="play" data-play="${s.id}" ${s.audio ? '' : 'disabled'} aria-label="Play ${esc(s.title)}">${I.play}</button>${thumb(s)}<button class="name" data-go="${s.id}"><b>${esc(s.title)}${reel(s)}</b><small>${esc(s.col.name)}</small></button><time>${s.sec ? mmss(s.sec) : ''}</time><button class="mark" data-star="${s.id}" aria-label="Shortlist ${esc(s.title)}">${I.mark}</button></li>`).join('');
   $$('#chips button').forEach((b) => b.setAttribute('aria-pressed', active.has(b.dataset.chip)));
   sync($('#find'));
 }
@@ -514,25 +543,186 @@ $('#q').oninput = search;
 $('#openFind').onclick = () => ($('#find').open ? $('#find').close() : openFind());
 
 /* ---------- LYRICS ---------- */
+function lyricHTML(l) {
+  const head = /^\[?\s*((final|pre|post|power|sung|spoken)?[\s-]*(verse|chorus|bridge|intro|outro|hook|pre-?chorus|tag|refrain|instrumental)[^a-z]*(\d+)?[\w\s(),[\]-]{0,18}|spoken( quickly)?)\]?$/i;
+  return l.split('\n').map((x) => (!x ? '<br>' : head.test(x) ? `<h3>${esc(x.replace(/[[\]]/g, '').trim().toLowerCase().replace(/^./, (c) => c.toUpperCase()))}</h3>` : `<p>${esc(x)}</p>`)).join('');
+}
 async function showLyrics(id) {
-  const s = byId[id]; $('#find').close(); $('#ltitle').textContent = s.title; $('#ltext').textContent = 'Loading…'; if (!$('#lyrics').open) $('#lyrics').show(); panel();
+  const s = byId[id]; $('#find').close(); $('#ltitle').textContent = s.title; $('#lart').innerHTML = `<img src="${pic(s)}" alt="">`; $('#lyrics').className = `k-${s.col.id}`; $('#ltext').textContent = 'Loading…'; if (!$('#lyrics').open) $('#lyrics').show(); panel();
   try {
     const l = (await loadLyrics())[id] || '';
-    const head = /^\[?\s*((final|pre|post|power|sung|spoken)?[\s-]*(verse|chorus|bridge|intro|outro|hook|pre-?chorus|tag|refrain|instrumental)[^a-z]*(\d+)?[\w\s(),[\]-]{0,18}|spoken( quickly)?)\]?$/i;
-    $('#ltext').innerHTML = l.split('\n').map((x) => (!x ? '<br>' : head.test(x) ? `<h3>${esc(x.replace(/[[\]]/g, '').trim().toLowerCase().replace(/^./, (c) => c.toUpperCase()))}</h3>` : `<p>${esc(x)}</p>`)).join('');
+    $('#ltext').innerHTML = lyricHTML(l);
   } catch { lyricsP = null; $('#ltext').textContent = 'The lyrics would not load. Try again in a moment.'; }
   $('#lyrics').scrollTop = 0;
+}
+
+/* Videos play on the page itself, in place of the song's picture, or on the stage of the listening view.
+   One <video> serves the whole book. It survives a page being drawn again, and stops when its page is turned. */
+const Film = (() => {
+  const v = document.createElement('video'), box = document.createElement('div'), back = document.createElement('img'); let song = null, live = false, rolling = false;
+  Object.assign(v, { controls: true, playsInline: true, preload: 'metadata' }); v.setAttribute('playsinline', ''); back.alt = '';
+  box.className = 'film'; box.innerHTML = '<button class="shut" aria-label="Close the video"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>'; box.prepend(back, v);
+  const full = () => document.fullscreenElement === v || !!v.webkitDisplayingFullscreen;
+  /** Lay the video over the picture. False when that song's page is not open. */
+  function mount() {
+    if (live) { box.removeAttribute('style'); $('#lstage').append(box); return true; }
+    const el = $(`#book>.slot .song[data-song="${song.id}"]`); if (!el) return false;
+    const look = $('.look', el); Object.assign(box.style, { top: `${look.offsetTop}px`, height: `${look.offsetHeight}px` });
+    if (box.parentNode !== el) el.append(box);
+    return true;
+  }
+  const roll = () => v.play().catch((e) => { if (e.name !== 'AbortError' && e.name !== 'NotAllowedError' && song) toast('That video would not start. Check your connection and try again.'); });
+  function stop() {
+    if (!song) return;
+    const id = song.id, focus = box.contains(document.activeElement);
+    song = null; rolling = false; v.pause(); box.remove(); v.removeAttribute('src'); v.load();
+    if (focus) $(`${live ? '#listen' : '#book>.slot'} [data-watch="${id}"]`)?.focus({ preventScroll: true });
+  }
+  function open(id) {
+    const s = byId[id]; if (!s?.video) return;
+    stop(); audio.pause(); song = s; live = $('#listen').open;
+    back.src = pic(s); v.setAttribute('aria-label', `${s.title}, video`); v.src = film(s);
+    if (!mount()) { stop(); return; }
+    v.focus({ preventScroll: true }); roll();
+    if ('mediaSession' in navigator) { try { navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: 'B41N', album: s.col.name }); } catch {} }
+  }
+  /** After the book redraws or turns: put the video back on its page, or stop it when that page has gone. */
+  function keep() {
+    if (!song || live) return;
+    if (![leftOf(cur), rightOf(cur)].some((p) => p?.key === song.id)) { stop(); return; }
+    const lost = !v.isConnected; if (mount() && lost && rolling) roll();
+  }
+  v.addEventListener('playing', () => { rolling = true; });
+  v.addEventListener('pause', () => { if (v.isConnected) rolling = false; }); // leaving the page also pauses it
+  v.addEventListener('ended', stop);
+  v.addEventListener('error', () => { if (song && v.getAttribute('src')) { stop(); toast('That video would not load. Check your connection and try again.'); } });
+  $('.shut', box).onclick = (e) => { e.stopPropagation(); stop(); };
+  for (const ev of ['fullscreenchange', 'webkitendfullscreen']) v.addEventListener(ev, () => { if (song && !full()) refit(); });
+  return { open, stop, keep, full, toggle() { if (v.paused) roll(); else v.pause(); }, get on() { return !!song; } };
+})();
+
+/* Listening view: a song's sculpture, built live from the same loudness curve as its printed picture.
+   The played part stands up, the light travels with the song, and a finger or cursor can move the light. */
+const GLOSS = { 'hard-way-home': 0.22, 'porch-light-gospels': 0.12, 'blood-and-bones': 0.06, 'lipstick-letters': 0.42, 'neon-vibes': 0.45, retrospective: 0.35, 'wabi-sabi': 0.2, singles: 0.5 };
+const LIVE_VERT = `#version 300 es
+in vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`;
+/* The song's own picture, lit a second time. Light and dark in the picture stand in for its relief, so a lamp can move over it;
+   with the lamp at rest (upper left) and nothing playing it is exactly the printed picture. */
+const LIVE_FRAG = `#version 300 es
+precision highp float;
+uniform sampler2D uM; uniform vec2 uR, uZ, uS; uniform float uP, uA, uL, uG;
+out vec4 o;
+float lum(vec2 u, float b){ return dot(textureLod(uM, u, b).rgb, vec3(.30, .59, .11)); }
+vec2 slope(vec2 u, float b){ vec2 e = exp2(b) / uS; return vec2(lum(u + vec2(e.x, 0.), b) - lum(u - vec2(e.x, 0.), b), lum(u + vec2(0., e.y), b) - lum(u - vec2(0., e.y), b)); }
+void main(){ vec2 g = vec2(gl_FragCoord.x, uR.y - gl_FragCoord.y), u = (g - .5 * uR) / max(uR.x / uS.x, uR.y / uS.y) / uS + .5;
+  vec3 c = pow(texture(uM, u).rgb, vec3(2.2)); vec2 s = slope(u, 2.) + 1.3 * slope(u, 3.5), d = vec2(cos(uZ.x), sin(uZ.x)), home = vec2(-.788, -.616);
+  float turn = clamp(dot(s, d - home) * 1.25, -.55, .9), low = 1. - smoothstep(.34, .95, uZ.y), q = dot((g / uR - .5) * 2., d);
+  c *= 1. + turn; c *= 1. + .16 * q * length(d - home);
+  float x = u.x - uP, near = exp(-x * x / .010), past = smoothstep(.07, -.07, x), y = dot(c, vec3(.30, .59, .11));
+  vec3 rest = mix(vec3(y), c, .72) * .60; c = mix(c, mix(rest, c * 1.05, past), uA);
+  c += uA * uL * near * c * (.55 + uG) + uA * uL * near * uG * pow(clamp(y, 0., 1.), 1.5) * vec3(1., .93, .80) * .8;
+  c = c * (1. + c * .06) / (1. + c * .06 * step(1., c));
+  o = vec4(pow(clamp(c, 0., 1.), vec3(1. / 2.2)), 1.); }`;
+
+/** The live sculpture on a canvas. Returns null when the browser can't draw it; the printed picture then stays. */
+function sculptor(canvas) {
+  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power' }); if (!gl) return null;
+  const P = gl.createProgram(), at = {}, u = (n) => (n in at ? at[n] : (at[n] = gl.getUniformLocation(P, n)));
+  for (const [t, s] of [[gl.VERTEX_SHADER, LIVE_VERT], [gl.FRAGMENT_SHADER, LIVE_FRAG]]) { const S = gl.createShader(t); gl.shaderSource(S, s); gl.compileShader(S); if (!gl.getShaderParameter(S, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(S)); return null; } gl.attachShader(P, S); }
+  gl.bindAttribLocation(P, 0, 'p'); gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) return null;
+  gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+  return {
+    size(w, h, q) { const k = Math.min(1.75, devicePixelRatio || 1, Math.sqrt(1.1e6 / Math.max(1, w * h))) * q, x = Math.max(2, Math.round(w * k)), y = Math.max(2, Math.round(h * k)); if (canvas.width !== x || canvas.height !== y) { canvas.width = x; canvas.height = y; } },
+    song(s, img) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D); gl.uniform1f(u('uG'), GLOSS[s.col.id]); gl.uniform2f(u('uS'), img.naturalWidth, img.naturalHeight); },
+    draw({ p, a, l, az, el }) { gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(u('uR'), canvas.width, canvas.height); gl.uniform2f(u('uZ'), az, el); gl.uniform1f(u('uP'), p); gl.uniform1f(u('uA'), a); gl.uniform1f(u('uL'), l); gl.drawArrays(gl.TRIANGLES, 0, 3); },
+  };
+}
+/** Loudness of a song from start to end, 0 to 1. */
+function level(s) {
+  const w = [...s.wave].map((ch) => parseInt(ch, 36) / 35), o = [...w].sort((x, y) => x - y), q = (f) => { const x = f * (o.length - 1), i = Math.floor(x); return o[i] + ((o[i + 1] ?? o[i]) - o[i]) * (x - i); };
+  return w.map((v) => clamp((v - q(0.04)) / (q(0.97) - q(0.04) + 1e-6), 0, 1));
+}
+
+const Live = (() => {
+  const box = $('#listen'), stageEl = $('#lstage'), cv = $('#lcanvas'); let art3 = null, tried = false, song = null, raf = 0, lv = [], q = 1, slow = 0, prev = 0, touch = null, ready = false;
+  const st = { p: 0, a: 0, t: 0, l: 0, az: 0, el: 0.5 }, HOME = Math.PI * 1.211; // light from the upper left, as printed
+  st.az = HOME;
+  const mine = () => song && now === song;
+  function frame(ts) {
+    raf = 0; if (!box.open || !art3 || !ready) return;
+    const dt = Math.min(0.1, (ts - prev) / 1000 || 0.016); if (ts - prev < 26) { raf = requestAnimationFrame(frame); return; }
+    slow = dt > 0.075 ? slow + 1 : Math.max(0, slow - 1); if (slow > 12 && q > 0.45) { q *= 0.75; slow = 0; }
+    prev = ts;
+    const on = mine() && !audio.paused, d = audio.duration || song.sec, f = mine() && d ? audio.currentTime / d : 0, begun = mine() && (on || f > 0);
+    const x = f * (lv.length - 1), i = Math.floor(x), loud = lv[i] + ((lv[i + 1] ?? lv[i]) - lv[i]) * (x - i), k = 1 - Math.exp(-dt * 4);
+    st.a += ((begun ? 1 : 0) - st.a) * (1 - Math.exp(-dt * 1.6)); st.p += (f - st.p) * (Math.abs(f - st.p) > 0.02 ? k : 1); st.l += ((on ? 0.35 + 0.65 * loud : 0) - st.l) * k;
+    if (on && !calm.matches) st.t += dt * (0.25 + 1.1 * loud);
+    const az = touch ? touch.az : HOME + (calm.matches ? 0 : 0.55 * Math.sin(st.t * 0.32)), el = touch ? touch.el : 0.5;
+    st.az += (az - st.az) * k; st.el += (el - st.el) * k;
+    art3.size(stageEl.clientWidth, stageEl.clientHeight, q); art3.draw(st); box.classList.remove('flat');
+    if (on || touch || Math.abs(az - st.az) > 0.002 || Math.abs((begun ? 1 : 0) - st.a) > 0.004 || st.l > 0.01 || Math.abs(f - st.p) > 0.001) wake();
+  }
+  const wake = () => { if (!raf && box.open && art3) raf = requestAnimationFrame(frame); };
+  function show(s) {
+    song = s; lv = level(s); box.className = `k-${s.col.id}`;
+    $('#lpic').src = pic(s);
+    $('#lcol').textContent = s.col.name; $('#lname').textContent = s.title; $('#lstory').textContent = s.story || '';
+    $('#ldeck').innerHTML = `<button class="play" data-play="${s.id}" ${ac && now === s ? 'data-ac="1"' : ''} aria-label="Play ${esc(s.title)}">${I.play}</button>${wave(s)}<time>${mmss(s.sec)}</time>`;
+    Film.stop(); const wt = $('#lwatch'); wt.hidden = !s.video; wt.dataset.watch = s.id;
+    const mk = $('#lmark'); mk.dataset.star = s.id; $('#lpage').dataset.go = s.id;
+    $('#lwords').innerHTML = ''; if (s.lyrics) loadLyrics().then((l) => { if (song === s) $('#lwords').innerHTML = `<h2>Lyrics</h2>${lyricHTML(l[s.id] || '')}<p class="rights">© Brandon J. Bain. All rights reserved.</p>`; }).catch(() => {});
+    $('#lside').scrollTop = 0; sync(box); if (now === s) tick();
+    if (!tried) { tried = true; art3 = sculptor(cv); if (art3) cv.addEventListener('webglcontextlost', () => { art3 = null; box.classList.add('flat'); }); }
+    box.classList.add('flat'); ready = false;
+    if (art3) { const im = new Image(); im.onload = () => { if (song !== s || !art3) return; art3.song(s, im); st.a = 0; st.p = 0; st.t = 0; ready = true; wake(); }; im.src = pic(s); }
+  }
+  function open(id) {
+    const s = byId[id]; if (!s) return; $('#find').close(); $('#lyrics').close(); Film.stop(); if (!box.open) box.showModal(); show(s);
+    if (s.audio && (now !== s || audio.paused)) { if (now === s) start(); else play(id); }
+  }
+  const aim = (e) => { const b = stageEl.getBoundingClientRect(), x = ((e.clientX - b.left) / b.width) * 2 - 1, y = ((e.clientY - b.top) / b.height) * 2 - 1; touch = { az: near(Math.atan2(y, x)), el: clamp(1.05 - Math.hypot(x, y) * 0.6, 0.34, 1.05) }; wake(); };
+  const near = (a) => a + Math.round((st.az - a) / (2 * Math.PI)) * 2 * Math.PI;
+  stageEl.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || e.pressure) aim(e); }); stageEl.addEventListener('pointerdown', aim);
+  const off = () => { touch = null; st.az = HOME + near0(st.az - HOME); wake(); }, near0 = (a) => a - Math.round(a / (2 * Math.PI)) * 2 * Math.PI;
+  for (const ev of ['pointerleave', 'pointerup', 'pointercancel']) stageEl.addEventListener(ev, (e) => { if (ev !== 'pointerup' || e.pointerType !== 'mouse') off(); });
+  $('#ldeck').addEventListener('pointerdown', (e) => { const w = e.target.closest('.wave'); if (w && mine()) seek(w, e.clientX); });
+  $('#lprev').onclick = () => hop(-1); $('#lnext').onclick = () => hop(1);
+  const hop = (d) => { const list = songs.filter((s) => s.audio), i = list.indexOf(song); play(list[(i + d + list.length) % list.length].id); };
+  for (const ev of ['play', 'pause', 'seeked', 'timeupdate']) audio.addEventListener(ev, wake);
+  addEventListener('resize', wake);
+  return { open, follow(s) { if (box.open && song !== s) show(s); }, close() { box.close(); }, get isOpen() { return box.open; }, st };
+})();
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-listen]'); if (a && !a.closest('.leaf,.fold')) Live.open(a.dataset.listen); });
+document.addEventListener('keydown', (e) => { const a = e.target.closest?.('[data-listen]'); if (a && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); Live.open(a.dataset.listen); } }, true);
+
+/* The wall of pictures: point at one and it lifts off the page with its name. On a touch screen the first tap lifts it, the second opens it. */
+let finger = false; addEventListener('pointerdown', (e) => { finger = e.pointerType !== 'mouse'; }, true);
+/** The lifted tile gets the song's own, sharper picture. */
+for (const ev of ['pointerover', 'focusin']) document.addEventListener(ev, (e) => {
+  const b = e.target.closest?.('.wall>button'); if (!b || b.dataset.sharp) return;
+  const id = b.dataset.go; b.dataset.sharp = 1; $('i', b).style.backgroundImage = `url(${byId[id] ? pic(byId[id]) : sky(id, 1)}),url(img/form/all-p.webp)`;
+});
+/** True when this tap only lifted a tile. */
+function lifted(b) {
+  if (!finger || b.classList.contains('up')) return false;
+  $$('.wall>.up').forEach((x) => x.classList.remove('up')); b.classList.add('up');
+  const pick = $('.pick', b.closest('.page')), name = esc(b.dataset.wall);
+  if (pick) pick.innerHTML = `<p><small>${b.dataset.kind || esc(byId[b.dataset.go].col.name)}</small><b>${name}</b></p><button class="pill" data-go="${b.dataset.go}"><span>Open</span></button>`;
+  $('#live').textContent = b.dataset.wall; return true;
 }
 
 /* ---------- BOOT ---------- */
 let toastT; const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); };
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button,a'); if (!b) return; const d = b.dataset;
-  if (b.closest('.leaf')) return;
-  if (d.play) play(d.play, !!d.ac);
+  if (b.closest('.leaf') || (d.wall && lifted(b))) return;
+  if (d.watch) Film.open(d.watch);
+  else if (d.play) play(d.play, !!d.ac);
   else if (d.star) star(d.star);
   else if (d.lyrics) showLyrics(d.lyrics);
-  else if (d.go) { if (innerWidth < 1240) $('#find').close(); goKey(d.go); }
+  else if (d.go) { if (Live.isOpen) Live.close(); if (innerWidth < 1240) $('#find').close(); goKey(d.go); }
   else if (d.turn) go(cur + +d.turn);
   else if (d.brief) openFind([d.brief]);
   else if (d.chip) { if (active.has(d.chip)) active.delete(d.chip); else active.add(d.chip); search(); }
@@ -542,6 +732,12 @@ document.addEventListener('click', (e) => {
 addEventListener('keydown', (e) => {
   if (e.target.matches('input[type=search]') && e.key !== 'Escape') return;
   if (e.key === 'Escape') { $('#find').close(); $('#lyrics').close(); }
+  if (Film.on && (e.key === ' ' || e.key === 'Escape' || (e.target.closest?.('.film') && e.key.startsWith('Arrow')))) {
+    // The browser's own video controls handle their keys while they have the focus.
+    if (e.key === 'Escape') { e.preventDefault(); if (!Film.full()) Film.stop(); } else if (e.key === ' ' && !e.target.closest('button,a,video')) { e.preventDefault(); Film.toggle(); }
+    return;
+  }
+  if (Live.isOpen) { if (e.key === ' ' && !e.target.closest('button,a')) { e.preventDefault(); $('#pplay').click(); } return; }
   if (e.target.id === 'rail' || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); $('#next').click(); }
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); $('#prev').click(); }
@@ -552,7 +748,7 @@ $('#full').onclick = () => (document.fullscreenElement ? document.exitFullscreen
 if (!document.fullscreenEnabled) $('#full').hidden = true;
 const keyNow = () => (leftOf(cur)?.name ? leftOf(cur) : rightOf(cur) || leftOf(cur)).key;
 function refit() {
-  if (!pages.length) return; // the catalog is still loading
+  if (!pages.length || Film.full()) return; // still loading, or a video fills the screen (the book refits when it closes)
   const k = keyNow();
   if (measure()) { layout(k); return; }
   leaves.slice().forEach((l) => { cancelAnimationFrame(l.raf); drop(l); }); peek = null;
@@ -570,6 +766,7 @@ function panel() {
   if (want !== beside) { beside = want; document.documentElement.classList.toggle('panel', want); refit(); }
 }
 $$('dialog').forEach((d) => d.addEventListener('close', panel));
+$('#listen').addEventListener('close', Film.stop);
 addEventListener('hashchange', () => goKey(location.hash.slice(1)));
 addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { const s = document.documentElement.style; s.setProperty('--mx', (e.clientX / innerWidth).toFixed(3)); s.setProperty('--my', (e.clientY / innerHeight).toFixed(3)); } }, { passive: true });
 
@@ -587,6 +784,7 @@ fetch('catalog.json').then((r) => { if (!r.ok) throw new Error(r.status); return
   songs = cols.flatMap((c) => c.songs.map((s) => Object.assign(s, { col: c, n: ++n }))); byId = Object.fromEntries(songs.map((s) => [s.id, s]));
   const asked = new URLSearchParams(location.search).get('song'); // links made for the song universe open the same song here
   measure(); count(); layout(location.hash.slice(1) || asked || 'cover'); embers();
+  if (asked && /[?&]watch\b/.test(location.search)) Film.open(asked);
   document.documentElement.classList.add('ready');
 }).catch((e) => { console.error(e); stage.innerHTML = `<p class="fail">The catalog would not load. Refresh the page, or write to ${EMAIL}.</p>`; });
 }
