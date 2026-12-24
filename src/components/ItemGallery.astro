@@ -25,8 +25,9 @@ const describe = (file: string) => {
   if (/art|stitch/.test(file)) return 'a close-up of the design';
   const back = /back/.test(file) ? ', from the back' : '';
   if (/folded/.test(file)) return 'folded';
-  if (/hanger/.test(file)) return 'on a hanger';
   if (/scene/.test(file)) return 'in use';
+  if (/on-/.test(file)) return file.replace(/^\d-|\.\w+$/g, '').replace('on-', 'on a ');
+  if (/flat/.test(file)) return 'laid flat';
   if (/lifestyle/.test(file)) return /Mugs|Extras/.test(blank.group) ? 'in use' : 'on a model';
   return `another view${back}`;
 };

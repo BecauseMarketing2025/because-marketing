@@ -1,14 +1,14 @@
 ---
-// Rows of products against a firelit wall: garments under a rail, or things standing on a shelf or on the ground.
+// Rows of products against a firelit wall: garments under a rail, things standing on a shelf or on the ground, or things up on the wall itself.
 // Used by the shop page and by "more from the shop" on item pages.
 import Garment from './Garment.astro';
 import ShelfItem from './ShelfItem.astro';
 import bar from '../assets/shop/bar.svg';
 import type { Product } from '../data/shop';
-interface Props { items: Product[]; on?: 'rack' | 'shelf' | 'ground' }
-const { items, on = 'rack' } = Astro.props;
+interface Props { items: Product[]; on?: 'rack' | 'shelf' | 'ground' | 'wall'; /** How many to a row on the wall. */ across?: number }
+const { items, on = 'rack', across = 3 } = Astro.props;
 ---
-<ul class:list={["rows wrap", `rows--${on}`]} style={`--bar:url("${bar.src}")`}>
+<ul class:list={["rows wrap", `rows--${on}`]} style={`--bar:url("${bar.src}");--across:${across}`}>
   {items.map((item) => on === 'rack' ? <Garment item={item} turns price /> : <ShelfItem item={item} />)}
 </ul>
 <script>
@@ -38,9 +38,18 @@ const { items, on = 'rack' } = Astro.props;
     top: calc(286 * 100cqi / 392); bottom: 0; height: auto; border-radius: 0; box-shadow: 0 -10px 30px rgba(40, 10, 2, .45);
     background: radial-gradient(60% 90% at 50% 0, rgba(255, 128, 40, .5), transparent 75%), linear-gradient(180deg, #7d280c, #35110a 55%, #1d0a08);
   }
+  /* The wall: one stretch of firelight behind every row. */
+  .rows--wall { position: relative; grid-template-columns: repeat(var(--across), minmax(0, 1fr)); row-gap: clamp(30px, 3.4vw, 50px); max-width: 1240px; justify-content: center; padding-block: 34px 40px; }
+  .rows--wall::before { content: ''; position: absolute; z-index: -2; inset: -34px 0 0 50%; width: 100vw; margin-left: -50vw; background: radial-gradient(50% 60% at 50% 46%, rgba(255, 150, 50, .65), transparent 100%), linear-gradient(180deg, transparent, #b8330f 16%, #ef6a1a 52%, #a92c0d 88%, #4a1307 100%); }
+  .rows--wall :global(.rk)::before, .rows--wall :global(.rk)::after { display: none; }
+  .rows--wall :global(.rk) { padding-bottom: 0; }
+  .rows--wall :global(.shelf) { height: auto; aspect-ratio: 1 / 1.16; align-items: center; margin-bottom: 14px; }
+  .rows--wall :global(.shelf)::after { display: none; }
+  .rows--wall :global(.shelf__pic) { max-width: 92%; max-height: 100%; filter: drop-shadow(0 8px 10px rgba(30, 8, 2, .5)); }
+  .rows--wall :global(.rk__name) { text-wrap: balance; }
   @media (min-width: 701px) { .rows :global(.rk:nth-child(3n + 1))::before, .rows :global(.rk:nth-child(3n + 1))::after { content: ''; } }
   @media (max-width: 700px) {
-    .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rows, .rows--wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     /* Two small shirts to a row: the turn button is just its arrow. */
     .rows :global(.turn) { width: 44px; padding: 0; justify-content: center; }
     .rows :global(.turn [data-label]) { display: none; }
