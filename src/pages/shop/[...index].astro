@@ -13,7 +13,7 @@ const crumbs = [{ name: 'Shop', href: '/shop' }];
 const faqs = SHOP_FAQS.filter((f) => !SHOP.live || !f.open);
 ---
 <Base title="Shop: Shirts & Hats" description="Tour-style shirts, a hoodie and a snapback from Because Marketing in Houston, TX. Original phoenix and fire art, made to order." path="/shop" crumbs={crumbs} noindex={!SHOP.live}>
-  <PageHero compact crumbs={crumbs} title="Because you’d <em>actually wear it.</em>" lead="Original fire and phoenix art on heavy black tees, a hoodie and a snapback. Each one is made when you order it.">
+  <PageHero compact crumbs={crumbs} title="Wear the <em>fire.</em>" lead="Original fire and phoenix art on heavy black tees, a hoodie and a snapback. Each one is made when you order it.">
     {!SHOP.live && <p class="shop__note">Preview. Nothing is for sale yet. The paper tags are samples.</p>}
   </PageHero>
   <section class="shop" aria-label="All shirts and hats"><ShopRows items={PRODUCTS} /></section>

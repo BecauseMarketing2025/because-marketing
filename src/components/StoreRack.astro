@@ -102,7 +102,7 @@ const cardPic = (label: string) => cards[`../assets/shop/cards/${label.toLowerCa
   .rack__tee { position: absolute; width: 70%; right: 10%; top: 0; z-index: 0; cursor: pointer; }
   .rack__tee img { display: block; width: 100%; }
   .rack__tee .is-rear { position: absolute; left: 0; top: 0; }
-  .rack__pair .turn { position: absolute; z-index: 2; right: 45%; bottom: 7%; transform: translateX(50%); }
+  .rack__pair :global(.turn) { position: absolute; z-index: 2; right: 45%; bottom: 7%; transform: translateX(50%); }
   .rack__pair .rack__hat, .rack__pair .rack__card { position: absolute; z-index: 1; bottom: -1%; filter: drop-shadow(0 6px 5px rgba(14, 4, 0, .6)) drop-shadow(0 14px 16px rgba(14, 4, 0, .4)); }
   .rack__hat { width: 40%; left: 0; }
   .rack__card { width: 29%; right: -1%; }
@@ -136,7 +136,7 @@ const cardPic = (label: string) => cards[`../assets/shop/cards/${label.toLowerCa
 
   @media (max-width: 960px) {
     .rack__top { grid-template-columns: 1fr; }
-    .rack__pair .turn { right: 40%; bottom: 17%; }
+    .rack__pair :global(.turn) { right: 40%; bottom: 17%; }
     .rack__stage { background: radial-gradient(90% 26% at 60% 47%, rgba(255, 140, 45, .9), rgba(255, 90, 20, .5) 50%, transparent 100%), linear-gradient(180deg, transparent 50%, #b8330f 68%, #ef6a1a 82%, #a92c0d 95%, #5d1808 100%), var(--bg); }
   }
 </style>
