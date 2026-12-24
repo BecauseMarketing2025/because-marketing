@@ -73,7 +73,7 @@ const jsonLd = !SHOP.live ? [] : [{
           <button class="btn btn--ghost" type="button" data-to-cart disabled={ready}>Add to cart</button>
           <p class="buy__note" data-note role="status">{ready ? 'You’ll pay on our secure Wix checkout.' : `You can’t order this ${blank.noun} yet.`}</p>
         </form>
-        <ul class="item__facts">{blank.facts.map((f) => <li>{f}</li>)}</ul>
+        <ul class="item__facts">{blank.facts.map((f) => <li>{f}</li>)}{item.back === 'back-logo' && <li>Our small phoenix logo and website below the back collar</li>}</ul>
         {blank.chart && (
           <details class="item__chart">
             <summary>Size chart</summary>

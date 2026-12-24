@@ -25,7 +25,8 @@ const describe = (file: string) => {
   if (/worn/.test(file)) return 'being worn';
   return /model/.test(file) ? `worn by a model${back}` : `another view${back}`;
 };
-const looks = Object.keys(all).filter((k) => k.includes(`/looks/${item.slug}/`)).sort().map((k) => ({ src: all[k].default, text: describe(k.split('/').pop()!) }));
+const looks = Object.keys(all).filter((k) => k.includes(`/looks/${item.slug}/`) || (item.back === 'back-logo' && k.includes('/looks/back-logo/')))
+  .sort((a, b) => a.split('/').pop()!.localeCompare(b.split('/').pop()!)).map((k) => ({ src: all[k].default, text: describe(k.split('/').pop()!) }));
 const pic = { widths: [420, 640, 848], sizes: '(max-width: 860px) 84vw, 560px', loading: 'eager' as const };
 ---
 <div class="gal" data-gallery>
@@ -33,7 +34,7 @@ const pic = { widths: [420, 640, 848], sizes: '(max-width: 860px) 84vw, 560px', 
     <div class:list={['gal__slide', 'stage', { 'stage--turns': item.back }]}>
       <div class:list={['item__pic', { 'item__pic--turns': item.back }]} data-cut={blank.cut}>
         <Image class="is-front" src={img(item.slug)} alt={`${item.name}, ${blank.color ?? 'black'} ${blank.kind.toLowerCase()}, front`} {...pic} fetchpriority="high" />
-        {item.back && <Image class="is-rear" src={img(`${item.slug}-back`)} alt={`${item.name}, the back`} {...pic} />}
+        {item.back && <Image class="is-rear" src={img(item.back === 'back-logo' ? item.back : `${item.slug}-back`)} alt={`${item.name}, the back`} {...pic} />}
       </div>
       {item.back && <TurnButton />}
     </div>
