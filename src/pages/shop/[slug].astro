@@ -1,10 +1,8 @@
 ---
-import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ShopRows from '../../components/ShopRows.astro';
-import TurnButton from '../../components/TurnButton.astro';
+import ItemGallery from '../../components/ItemGallery.astro';
 import Icon from '../../components/Icon.astro';
 import { BLANKS, pricesNow, pricesWas, PRODUCTS, SHIPPING, SHOP, shopVisible, type Product } from '../../data/shop';
 import { u } from '../../data/url';
@@ -17,9 +15,6 @@ const { item } = Astro.props as { item: Product };
 const blank = BLANKS[item.blank];
 const path = `/shop/${item.slug}`;
 const crumbs = [{ name: 'Shop', href: '/shop' }, { name: item.name, href: path }];
-const imgs = import.meta.glob<{ default: ImageMetadata }>(['../../assets/shop/real/*.webp', '../../assets/shop/phoenix-snapback.webp'], { eager: true });
-const img = (name: string) => (imgs[`../../assets/shop/real/${name}.webp`] ?? imgs[`../../assets/shop/${name}.webp`]).default;
-const pic = { widths: [420, 640, 848], sizes: '(max-width: 860px) 84vw, 560px', loading: 'eager' as const };
 
 const clientId = SHOP.wixClientId || import.meta.env.PUBLIC_SHOP_TEST_CLIENT || '';
 const productId = item.wixProductId || import.meta.env.PUBLIC_SHOP_TEST_PRODUCT || '';
@@ -36,13 +31,7 @@ const start = Math.max(0, blank.sizes.indexOf('L')); // the size picked at first
 <Base title={`${item.name} ${blank.noun[0].toUpperCase() + blank.noun.slice(1)}`} description={`${item.text} ${blank.facts[0]}, made to order.`} path={path} crumbs={crumbs} noindex={!SHOP.live}>
   <section class="item">
     <div class="wrap item__grid">
-      <div class:list={['item__stage', { 'item__stage--turns': item.back }]}>
-        <div class:list={['item__pic', { 'item__pic--turns': item.back }]} data-cut={blank.cut}>
-          <Image class="is-front" src={img(item.slug)} alt={`${item.name}, ${blank.color ?? 'black'} ${blank.kind.toLowerCase()}, front`} {...pic} fetchpriority="high" />
-          {item.back && <Image class="is-rear" src={img(`${item.slug}-back`)} alt={`${item.name}, the back`} {...pic} />}
-        </div>
-        {item.back && <TurnButton />}
-      </div>
+      <ItemGallery item={item} />
       <div class="item__copy">
         <Breadcrumbs items={crumbs} />
         <h1 class="h2">{item.name}</h1>
@@ -89,18 +78,6 @@ const start = Math.max(0, blank.sizes.indexOf('L')); // the size picked at first
 <style>
   .item { padding: calc(var(--header-h) + clamp(20px, 3vw, 48px)) 0 clamp(56px, 7vw, 100px); }
   .item__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
-  .item__stage {
-    position: sticky; top: calc(var(--header-h) + 20px); display: grid; place-items: center; align-content: center; border-radius: var(--radius-lg); padding: clamp(18px, 2.6vw, 36px);
-    aspect-ratio: 1 / 1.08; width: 100%;
-    background: radial-gradient(60% 52% at 50% 42%, #ff9a3c, #ef6a1a 45%, #b8330f 78%, #7a1f0a 100%);
-  }
-  .item__stage--turns { padding-bottom: 76px; }
-  .item__pic { position: relative; width: 100%; }
-  .item__pic[data-cut='hoodie'] { width: 82%; }
-  .item__pic :global(img) { width: 100%; filter: drop-shadow(0 26px 28px rgba(30, 8, 2, .45)); }
-  .item__pic--turns { cursor: pointer; }
-  .item__pic :global(.is-rear) { position: absolute; inset: 0; }
-  .item__stage :global(.turn) { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 3; }
   .item__copy { padding-top: clamp(0px, 1vw, 14px); }
   .item__kind { margin: 0 0 14px; font-weight: 600; color: var(--fire-3); }
   .item__facts { margin: 30px 0 0; padding: 22px 0 0 18px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 16px; line-height: 1.75; }
@@ -139,17 +116,12 @@ const start = Math.max(0, blank.sizes.indexOf('L')); // the size picked at first
   .buy__note { margin: 0; font-size: 14px; color: var(--ink-2); }
   @media (max-width: 860px) {
     .item__grid { grid-template-columns: 1fr; }
-    .item__stage { position: relative; top: 0; }
     .buy .btn { width: 100%; }
   }
   @media (max-width: 700px) { .more :global(.rk:nth-child(3)) { display: none; } }
 </style>
 <script>
   import { loadVariants, checkoutUrl, type Variant } from '../../scripts/wix-store';
-  import { flip } from '../../scripts/flip';
-
-  const pic = document.querySelector<HTMLElement>('.item__pic--turns');
-  if (pic) flip(pic, pic.parentElement!.querySelector<HTMLButtonElement>('.turn')!, { front: pic.querySelector('.is-front')!, back: pic.querySelector('.is-rear')! });
 
   const form = document.querySelector<HTMLFormElement>('[data-buy]');
   const { client, product, noun } = form?.dataset ?? {};
