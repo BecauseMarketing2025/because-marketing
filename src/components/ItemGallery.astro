@@ -28,6 +28,7 @@ const describe = (file: string) => {
   if (/scene/.test(file)) return 'in use';
   if (/on-/.test(file)) return file.replace(/^\d-|\.\w+$/g, '').replace('on-', 'on a ');
   if (/flat/.test(file)) return 'laid flat';
+  if (/model/.test(file)) return `on a model${back}`;
   if (/lifestyle/.test(file)) return /Mugs|Extras/.test(blank.group) ? 'in use' : 'on a model';
   return `another view${back}`;
 };
