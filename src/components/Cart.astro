@@ -1,0 +1,244 @@
+---
+// The cart panel, on every page while the shop is on. Two views: pick a size (from an "Add to cart" button on the
+// home page rack), and the cart itself. The cart lives in the browser (scripts/cart.ts); payment happens on Wix.
+import Icon from './Icon.astro';
+import { SHIPPING, SHOP, shopOpen } from '../data/shop';
+---
+<dialog class="cart" data-cart data-client={shopOpen ? SHOP.wixClientId || import.meta.env.PUBLIC_SHOP_TEST_CLIENT : ''} aria-labelledby="cart-title">
+  <div class="cart__in">
+    <div class="cart__head">
+      <h2 id="cart-title" data-cart-title tabindex="-1">Your cart</h2>
+      <button type="button" class="cart__close" data-cart-close aria-label="Close"><Icon name="close" /></button>
+    </div>
+    <form class="cart__pick" data-pick hidden>
+      <div class="cart__item">
+        <img data-pick-img alt="" width="96" height="104" />
+        <div><strong data-pick-name></strong><b data-pick-price aria-live="polite"></b></div>
+      </div>
+      <fieldset><legend>Pick a size</legend><div class="cart__sizes" data-pick-sizes></div></fieldset>
+      <p class="cart__fit" data-pick-fit></p>
+      <button class="btn btn--fire" type="submit" data-pick-add>Add to cart</button>
+      <p class="cart__note" data-pick-note role="status"></p>
+    </form>
+    <div class="cart__view" data-view>
+      <p data-cart-empty>Nothing in here yet.</p>
+      <ul class="cart__lines" data-cart-lines></ul>
+      <div class="cart__foot" data-cart-foot>
+        <p class="cart__sum"><span>Subtotal</span> <b data-cart-total></b></p>
+        <p class="cart__ship"><Icon name="truck" /> {SHIPPING}</p>
+        <button class="btn btn--fire" type="button" data-cart-checkout disabled={!shopOpen}>{shopOpen ? 'Check out' : 'Checkout opens soon'}</button>
+        <p class="cart__note" data-cart-note role="status">{shopOpen ? 'You’ll pay on our secure Wix checkout.' : 'You can’t order yet.'}</p>
+      </div>
+      <button class="cart__more" type="button" data-cart-close>Keep shopping</button>
+    </div>
+  </div>
+  <template data-cart-line>
+    <li>
+      <img alt="" width="72" height="78" />
+      <div class="cart__what"><a></a><small></small><button type="button" data-drop>Remove</button></div>
+      <div class="cart__num">
+        <b></b>
+        <span class="cart__qty"><button type="button" data-less>−</button><output></output><button type="button" data-plus>+</button></span>
+      </div>
+    </li>
+  </template>
+</dialog>
+
+<style>
+  .cart {
+    position: fixed; inset: 0 0 0 auto; width: min(440px, 100vw); height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-left: 1px solid var(--line-2);
+    background: var(--bg-2); color: var(--ink); box-shadow: -30px 0 80px rgba(0, 0, 0, .5);
+  }
+  .cart::backdrop { background: rgba(6, 4, 6, .66); }
+  @media (prefers-reduced-motion: no-preference) {
+    .cart[open] { animation: cart-in .45s var(--ease-out); }
+    .cart[open]::backdrop { animation: cart-dim .45s ease-out; }
+  }
+  @keyframes cart-in { from { transform: translateX(60px); opacity: 0; } }
+  @keyframes cart-dim { from { opacity: 0; } }
+  .cart__in { display: flex; flex-direction: column; min-height: 100%; padding: 22px clamp(18px, 5vw, 28px) max(24px, env(safe-area-inset-bottom)); }
+  .cart__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+  .cart__head h2 { margin: 0; font: 800 26px/1.1 var(--display); outline: none; }
+  .cart__close { display: grid; place-items: center; width: 46px; height: 46px; margin-right: -8px; border: 1px solid var(--line-2); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
+  .cart__close :global(svg) { width: 20px; height: 20px; }
+  .cart [hidden] { display: none !important; }
+  .cart__pick { display: grid; gap: 22px; align-content: start; }
+  .cart__item { display: flex; align-items: center; gap: 16px; }
+  .cart__item strong, .cart__item b { display: block; font-family: var(--display); }
+  .cart__item strong { font-size: 19px; line-height: 1.25; }
+  .cart__item b { margin-top: 8px; font-size: 20px; }
+  .cart img { object-fit: contain; border-radius: 12px; padding: 6px; background: radial-gradient(circle at 50% 40%, #ff9a3c, #d9501a 70%, #8c260c); }
+  .cart fieldset { margin: 0; padding: 0; border: 0; }
+  .cart legend { margin-bottom: 10px; padding: 0; font-weight: 700; font-size: 15px; }
+  .cart__sizes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cart__sizes :global(label) { position: relative; cursor: pointer; }
+  .cart__sizes :global(input) { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .cart__sizes :global(span) { display: grid; place-items: center; min-width: 50px; min-height: 48px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 12px; font-weight: 600; font-size: 15px; }
+  .cart__sizes :global(input:checked + span) { border-color: var(--fire-3); background: rgba(255, 174, 43, .14); }
+  .cart__sizes :global(input:disabled + span) { opacity: .4; text-decoration: line-through; }
+  .cart__sizes :global(input:focus-visible + span) { outline: 2px solid var(--fire-3); outline-offset: 3px; }
+  .cart__fit { margin: -8px 0 0; font-size: 15px; color: var(--fire-3); }
+  .cart__fit:empty, .cart__note:empty { display: none; }
+  .cart__view { display: flex; flex-direction: column; flex: 1; }
+  .cart__lines { margin: 0; padding: 0; list-style: none; }
+  .cart__lines li { display: flex; align-items: flex-start; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .cart__what { flex: 1; min-width: 0; }
+  .cart__what a { display: block; font: 800 16px/1.3 var(--display); color: var(--ink); text-decoration: none; }
+  .cart__what a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .cart__what small { display: block; margin-top: 3px; font-size: 14px; color: var(--ink-2); }
+  .cart__what button, .cart__more { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink-2); font: 600 14px/1 var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .cart__what button:hover, .cart__more:hover { color: var(--ink); }
+  .cart__num { display: grid; justify-items: end; gap: 12px; }
+  .cart__qty { display: flex; align-items: center; border: 1px solid var(--line-2); border-radius: 999px; }
+  .cart__qty button { width: 44px; height: 44px; border: 0; background: none; color: var(--ink); font-size: 20px; cursor: pointer; }
+  .cart__qty button:disabled { opacity: .35; }
+  .cart__qty output { min-width: 20px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .cart__foot { display: grid; gap: 14px; margin-top: auto; padding-top: 22px; border-top: 1px solid var(--line-2); }
+  .cart__sum { display: flex; justify-content: space-between; margin: 0; font: 800 21px/1 var(--display); }
+  .cart__ship { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 15px; font-weight: 600; }
+  .cart__ship :global(svg) { width: 21px; height: 21px; color: var(--fire-3); }
+  .cart .btn { width: 100%; justify-content: center; }
+  .cart .btn:disabled { opacity: .55; cursor: not-allowed; }
+  .cart__note { margin: 0; font-size: 14px; color: var(--ink-2); text-align: center; }
+  .cart__more { align-self: center; margin-top: 8px; padding: 0 12px; }
+</style>
+
+<script>
+  import { addToCart, cartCount, cartLines, cartTotal, dollars, markSent, MOST, setQuantity } from '../scripts/cart';
+  import { checkoutUrl, loadVariants, type Variant } from '../scripts/wix-store';
+
+  const box = document.querySelector<HTMLDialogElement>('[data-cart]')!;
+  const el = <T extends HTMLElement>(sel: string) => box.querySelector<T>(sel)!;
+  const client = box.dataset.client ?? '';
+  const title = el('[data-cart-title]'), pick = el<HTMLFormElement>('[data-pick]'), view = el('[data-view]');
+  const rows = el('[data-cart-lines]'), pay = el<HTMLButtonElement>('[data-cart-checkout]'), note = el('[data-cart-note]');
+  const calmNote = note.textContent!;
+  const openers = [...document.querySelectorAll<HTMLButtonElement>('[data-cart-open]')];
+
+  const show = (which: 'pick' | 'cart') => {
+    pick.hidden = which !== 'pick';
+    view.hidden = which === 'pick';
+    title.textContent = which === 'pick' ? 'Add to cart' : 'Your cart';
+    if (!box.open) box.showModal();
+    title.focus();
+  };
+
+  function draw() {
+    const n = cartCount();
+    openers.forEach((b) => {
+      b.hidden = !n;
+      b.setAttribute('aria-label', `Open your cart, ${n} ${n === 1 ? 'item' : 'items'}`);
+      b.querySelector('[data-cart-count]')!.textContent = String(n);
+    });
+    el('[data-cart-empty]').hidden = !!n;
+    el('[data-cart-foot]').hidden = !n;
+    el('[data-cart-total]').textContent = dollars(cartTotal());
+    // Redrawing would lose the keyboard's place, so put it back on the same button.
+    const at = rows.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.at : '';
+    rows.replaceChildren(...cartLines().map((l) => {
+      const row = el<HTMLTemplateElement>('[data-cart-line]' as 'template').content.firstElementChild!.cloneNode(true) as HTMLElement;
+      const get = <T extends HTMLElement>(sel: string) => row.querySelector<T>(sel)!;
+      get<HTMLImageElement>('img').src = l.image;
+      get<HTMLAnchorElement>('a').href = l.href;
+      get('a').textContent = l.name;
+      get('small').textContent = l.size;
+      get('b').textContent = dollars(l.price * l.quantity);
+      get('output').textContent = String(l.quantity);
+      const act = (sel: string, label: string, quantity: number) => {
+        const b = get<HTMLButtonElement>(sel);
+        b.setAttribute('aria-label', `${label} ${l.name}${l.size ? `, ${l.size}` : ''}`);
+        b.dataset.at = sel + l.key;
+        b.addEventListener('click', () => setQuantity(l.key, quantity));
+        return b;
+      };
+      act('[data-drop]', 'Remove', 0);
+      act('[data-less]', 'One less', l.quantity - 1);
+      act('[data-plus]', 'One more', l.quantity + 1).disabled = l.quantity >= MOST;
+      return row;
+    }));
+    if (at) (rows.querySelector<HTMLElement>(`[data-at="${CSS.escape(at)}"]`) ?? title).focus();
+  }
+
+  // ---- "Add to cart" on the rack: pick a size first. Buttons carry the item as JSON (Garment.astro).
+  type Item = { slug: string; name: string; noun: string; product: string; image: string; href: string; sizes: string[]; prices: number[]; start: number; fit: string };
+  const sizes = el('[data-pick-sizes]'), price = el('[data-pick-price]'), add = el<HTMLButtonElement>('[data-pick-add]'), pickNote = el('[data-pick-note]');
+  let item: Item | undefined, wix: Variant[] | undefined;
+  const size = () => sizes.querySelector<HTMLInputElement>('input:checked')?.value ?? '';
+  const match = (s: string) => (item!.sizes.length < 2 ? wix?.[0] : wix?.find((v) => v.choices.Size === s));
+
+  const refresh = () => {
+    const v = match(size());
+    price.textContent = v?.price ?? dollars(item!.prices[item!.sizes.indexOf(size())]);
+    const loading = !!client && !wix, gone = !!wix && !v?.inStock;
+    add.disabled = loading || gone;
+    add.textContent = loading ? 'Loading…' : gone ? 'Sold out' : 'Add to cart';
+    if (wix) sizes.querySelectorAll('input').forEach((i) => { i.disabled = !match(i.value)?.inStock; });
+  };
+
+  function choose(next: Item) {
+    item = next; wix = undefined; pickNote.textContent = '';
+    el<HTMLImageElement>('[data-pick-img]').src = next.image;
+    el('[data-pick-name]').textContent = next.name;
+    el('[data-pick-fit]').textContent = next.fit;
+    sizes.closest('fieldset')!.hidden = next.sizes.length < 2;
+    sizes.replaceChildren(...next.sizes.map((s, i) => {
+      const label = document.createElement('label'), input = document.createElement('input'), text = document.createElement('span');
+      Object.assign(input, { type: 'radio', name: 'cart-size', value: s, checked: i === next.start });
+      text.textContent = s;
+      label.append(input, text);
+      return label;
+    }));
+    refresh();
+    show('pick');
+    if (!client) return;
+    loadVariants(client, next.product).then((found) => {
+      if (item !== next) return; // another item was picked meanwhile
+      if (!found.length) throw new Error('No sizes returned');
+      wix = found;
+      refresh();
+    }).catch((err) => {
+      if (item !== next) return;
+      console.error(err);
+      add.textContent = 'Unavailable right now';
+      pickNote.textContent = `We couldn’t load this ${next.noun}. Close this and try again.`;
+    });
+  }
+  sizes.addEventListener('change', refresh);
+  pick.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const s = size(), v = match(s);
+    if (!item || (client && !v?.inStock)) return;
+    const shown = item.sizes.length < 2 ? '' : s;
+    addToCart({
+      key: `${item.slug}/${shown}`, product: item.product, name: item.name, size: shown, image: item.image, href: item.href,
+      price: v?.amount ?? item.prices[item.sizes.indexOf(s)], options: v?.cartOptions ?? {}, quantity: 1,
+    });
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-add]').forEach((b) => b.addEventListener('click', () => choose(JSON.parse(b.dataset.add!))));
+
+  // ---- the cart
+  addEventListener('cart:change', draw);
+  addEventListener('cart:open', () => show('cart'));
+  openers.forEach((b) => b.addEventListener('click', () => show('cart')));
+  box.querySelectorAll('[data-cart-close]').forEach((b) => b.addEventListener('click', () => box.close()));
+  box.addEventListener('click', (e) => { if (e.target === box) box.close(); }); // the dimmed page beside the panel
+
+  pay.addEventListener('click', async () => {
+    pay.disabled = true;
+    pay.textContent = 'Opening checkout…';
+    note.textContent = calmNote;
+    try {
+      const url = await checkoutUrl(client, cartLines());
+      markSent();
+      location.assign(url);
+    } catch (err) {
+      console.error(err);
+      ready();
+      note.textContent = 'Checkout didn’t open. Please try again.';
+    }
+  });
+  const ready = () => { pay.disabled = false; pay.textContent = 'Check out'; };
+  // Coming back from checkout with the browser's Back button restores the page as it was left.
+  addEventListener('pageshow', (e) => { if (e.persisted && client) ready(); });
+  draw();
+</script>

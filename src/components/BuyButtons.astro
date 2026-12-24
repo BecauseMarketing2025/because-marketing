@@ -1,0 +1,20 @@
+---
+// "Learn more" and "Add to cart" under an item on the home page. The cart panel (Cart.astro) reads data-add.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { BLANKS, pricesNow, type Product } from '../data/shop';
+import { u } from '../data/url';
+interface Props { item: Product; /** Its picture in the cart. */ image: ImageMetadata }
+const { item, image } = Astro.props;
+const blank = BLANKS[item.blank];
+const href = u(`/shop/${item.slug}`);
+const add = JSON.stringify({
+  slug: item.slug, name: item.name, noun: blank.noun, href, sizes: blank.sizes, fit: blank.fit ?? '',
+  product: item.wixProductId || import.meta.env.PUBLIC_SHOP_TEST_PRODUCT || '', image: (await getImage({ src: image, width: 200 })).src,
+  prices: pricesNow(item).map((p) => Number(p.slice(1))), start: Math.max(0, blank.sizes.indexOf(blank.start ?? 'L')),
+});
+---
+<div class="rk__buy">
+  <a class="btn btn--sm rk__more" href={href} draggable="false" aria-label={`Learn more about ${item.name}`}>Learn more</a>
+  <button class="btn btn--sm btn--fire" type="button" data-add={add} aria-label={`Add ${item.name} to cart`}>Add to cart</button>
+</div>

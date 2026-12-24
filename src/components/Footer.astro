@@ -4,6 +4,7 @@ import Icon from './Icon.astro';
 import { SITE, SERVICES, TOOLS } from '../data/site';
 import { LISTED as WORK, CATEGORIES } from '../data/work';
 import { u } from '../data/url';
+import { shopVisible } from '../data/shop';
 const year = new Date().getFullYear();
 
 // Services fold into the same Build / Grow / Sell groups as the main menu, plus "Who we help" for the landing pages.
@@ -100,6 +101,7 @@ const workGroups = CATEGORIES.map((c) => ({ label: workLabels[c], items: WORK.fi
         <li><a href={u('/contact')}>Contact us</a></li>
         <li><a href={u('/project-submit-form')}>Submit a project</a></li>
         <li><a href={u('/about')}>About Brandon & the team</a></li>
+        {shopVisible && <li><a href={u('/shop')}>Shop</a></li>}
       </ul>
     </div>
   </div>

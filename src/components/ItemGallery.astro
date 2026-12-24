@@ -1,0 +1,99 @@
+---
+// The pictures on an item page: the product on a firelit stage first, then every picture in src/assets/shop/looks/<slug>/,
+// in file-name order (1-model-front, 2-model-back, 9-art…). Swipe, or pick a thumbnail.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import TurnButton from './TurnButton.astro';
+import { BLANKS, type Product } from '../data/shop';
+import '../styles/garment.css';
+
+interface Props { item: Product }
+const { item } = Astro.props;
+const blank = BLANKS[item.blank];
+const imgs = import.meta.glob<{ default: ImageMetadata }>(['../assets/shop/real/*.webp', '../assets/shop/phoenix-snapback.webp'], { eager: true });
+const img = (name: string) => (imgs[`../assets/shop/real/${name}.webp`] ?? imgs[`../assets/shop/${name}.webp`]).default;
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/shop/looks/*/*.{webp,jpg,png}', { eager: true });
+
+/** What a look shows, from its file name. */
+const describe = (file: string) => {
+  if (/art|stitch/.test(file)) return 'a close-up of the design';
+  const back = /back/.test(file) ? ', from the back' : '';
+  if (/folded/.test(file)) return 'folded';
+  if (/hanger/.test(file)) return 'on a hanger';
+  if (/scene/.test(file)) return 'in use';
+  if (/hand/.test(file)) return 'held in the hand';
+  if (/worn/.test(file)) return 'being worn';
+  return /model/.test(file) ? `worn by a model${back}` : `another view${back}`;
+};
+const looks = Object.keys(all).filter((k) => k.includes(`/looks/${item.slug}/`) || (item.back === 'back-logo' && k.includes('/looks/back-logo/')))
+  .sort((a, b) => a.split('/').pop()!.localeCompare(b.split('/').pop()!)).map((k) => ({ src: all[k].default, text: describe(k.split('/').pop()!) }));
+const pic = { widths: [420, 640, 848], sizes: '(max-width: 860px) 84vw, 560px', loading: 'eager' as const };
+---
+<div class="gal" data-gallery>
+  <div class="gal__view" data-view tabindex="0" role="region" aria-label={`Pictures of ${item.name}`}>
+    <div class:list={['gal__slide', 'stage', { 'stage--turns': item.back }]}>
+      <div class:list={['item__pic', { 'item__pic--turns': item.back }]} data-cut={blank.cut}>
+        <Image class="is-front" src={img(item.slug)} alt={`${item.name}, ${blank.color ?? 'black'} ${blank.kind.toLowerCase()}, front`} {...pic} fetchpriority="high" />
+        {item.back && <Image class="is-rear" src={img(item.back === 'back-logo' ? item.back : `${item.slug}-back`)} alt={`${item.name}, the back`} {...pic} />}
+      </div>
+      {item.back && <TurnButton />}
+    </div>
+    {looks.map((l) => (
+      <div class="gal__slide"><Image class="gal__photo" src={l.src} alt={`${item.name}, ${l.text}`} widths={[480, 800, 1000]} sizes="(max-width: 860px) 92vw, 620px" loading="lazy" /></div>
+    ))}
+  </div>
+  {looks.length > 0 && (
+    <ul class="gal__thumbs">
+      <li><button type="button" class="stage" aria-label="The product" aria-current="true"><Image src={img(item.slug)} alt="" width={160} loading="lazy" /></button></li>
+      {looks.map((l) => <li><button type="button" aria-label={l.text[0].toUpperCase() + l.text.slice(1)}><Image src={l.src} alt="" width={160} loading="lazy" /></button></li>)}
+    </ul>
+  )}
+</div>
+<style>
+  .gal { position: sticky; top: calc(var(--header-h) + 20px); min-width: 0; }
+  .gal__view { container-type: inline-size; display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--radius-lg); }
+  .gal__view::-webkit-scrollbar { display: none; }
+  .gal__view:focus-visible { outline: 2px solid var(--fire-3); outline-offset: 3px; }
+  .gal__slide { position: relative; flex: 0 0 100%; min-width: 0; aspect-ratio: 1 / 1.08; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; background: var(--bg-2); }
+  .gal__photo { width: calc(100% + 1px); height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .stage { background: radial-gradient(60% 52% at 50% 42%, #ff9a3c, #ef6a1a 45%, #b8330f 78%, #7a1f0a 100%); }
+  .gal__slide.stage { display: grid; place-items: center; align-content: center; padding: clamp(18px, 2.6vw, 36px); }
+  .gal__slide.stage--turns { padding-bottom: 76px; }
+  .item__pic { position: relative; width: 100%; }
+  .item__pic[data-cut='hoodie'] { width: 82%; }
+  .item__pic :global(img) { width: 100%; filter: drop-shadow(0 26px 28px rgba(30, 8, 2, .45)); }
+  .item__pic:not([data-cut]) { display: grid; place-items: center; }
+  .item__pic:not([data-cut]) :global(img) { width: auto; max-width: 88%; height: auto; max-height: 86cqi; }
+  .item__pic--turns { width: 83%; cursor: pointer; }
+  .item__pic :global(.is-rear) { position: absolute; inset: 0; }
+  .gal__slide :global(.turn) { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 3; }
+  .gal__thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .gal__thumbs button { display: grid; grid-template: 100% / 100%; place-items: center; width: 76px; height: 82px; padding: 0; border: 2px solid transparent; border-radius: 14px; overflow: hidden; background-color: var(--bg-2); opacity: .7; transition: opacity .3s, border-color .3s; }
+  .gal__thumbs button:hover, .gal__thumbs [aria-current='true'] { opacity: 1; }
+  .gal__thumbs [aria-current='true'] { border-color: var(--fire-3); }
+  .gal__thumbs img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .gal__thumbs .stage img { width: 82%; height: 82%; object-fit: contain; object-position: 50%; }
+  @media (max-width: 860px) {
+    .gal { position: relative; top: 0; }
+    .gal__thumbs { flex-wrap: nowrap; gap: 8px; }
+    .gal__thumbs li { flex: 0 1 62px; min-width: 0; }
+    .gal__thumbs button { width: 100%; height: auto; aspect-ratio: 1 / 1.08; }
+  }
+</style>
+<script>
+  import { flip } from '../scripts/flip';
+
+  const pic = document.querySelector<HTMLElement>('.item__pic--turns');
+  if (pic) flip(pic, pic.parentElement!.querySelector<HTMLButtonElement>('.turn')!, { front: pic.querySelector('.is-front')!, back: pic.querySelector('.is-rear')! });
+
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gal) => {
+    const view = gal.querySelector<HTMLElement>('[data-view]')!;
+    const thumbs = [...gal.querySelectorAll<HTMLButtonElement>('.gal__thumbs button')];
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    thumbs.forEach((b, i) => b.addEventListener('click', () => view.scrollTo({ left: i * view.getBoundingClientRect().width, behavior: calm.matches ? 'instant' : 'smooth' })));
+    view.addEventListener('scroll', () => {
+      const at = Math.round(view.scrollLeft / view.clientWidth);
+      thumbs.forEach((b, i) => { if (i === at) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    }, { passive: true });
+  });
+</script>

@@ -2,6 +2,7 @@
 import Legal from '../layouts/Legal.astro';
 import { SITE } from '../data/site';
 import { u } from '../data/url';
+import { shopVisible } from '../data/shop';
 ---
 <Legal title="Terms and Conditions" description="Terms and conditions for using becausemarketing.net and its free tools." path="/terms-and-conditions" updated="December 2026">
   <p>By using becausemarketing.net you agree to these terms and to our <a href={u("/privacy")}>Privacy Policy</a>. If you don’t agree, please don’t use the site.</p>
@@ -15,6 +16,10 @@ import { u } from '../data/url';
   <p>Our calculators and estimators provide general guidelines and rough estimates only. They are not quotes, financial advice or guarantees of results. Official pricing is provided in a written proposal.</p>
   <h2>Services</h2>
   <p>Client engagements are governed by a separate written agreement, including the terms of our <a href={u("/happiness-guarantee")}>Happiness Guarantee</a>.</p>
+  {shopVisible && <>
+    <h2>Shop orders</h2>
+    <p>Everything in our <a href={u('/shop')}>shop</a> is made to order. We ship to the contiguous United States only, and delivery times are estimates. If an item arrives damaged or misprinted, send us a photo within 30 days of getting it and we’ll have a new one made and shipped to you free. We can’t accept returns or exchanges for the wrong size or a change of mind. The Happiness Guarantee covers our marketing services, not shop items.</p>
+  </>}
   <h2>Intellectual property</h2>
   <p>The Because Marketing name, logo, “Your Brand On Fire” tagline and site content are our property. Client names and work samples are shown with permission and remain the property of their owners.</p>
   <h2>Third-party links and services</h2>

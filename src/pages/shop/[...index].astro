@@ -1,0 +1,46 @@
+---
+// /shop: everything on the racks. A rest route, so nothing at all is built while the shop is hidden.
+import heroGroup from '../../assets/shop/hero-group.webp';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ShopRows from '../../components/ShopRows.astro';
+import Icon from '../../components/Icon.astro';
+import FAQ from '../../components/FAQ.astro';
+import { BLANKS, GROUPS, PRODUCTS, SHIPPING, SHOP, SHOP_FAQS, shopVisible } from '../../data/shop';
+
+export function getStaticPaths() {
+  return shopVisible ? [{ params: { index: undefined } }] : [];
+}
+const crumbs = [{ name: 'Shop', href: '/shop' }];
+const groups = GROUPS.map((name) => ({ name, id: name.toLowerCase().replace(/[^a-z]+/g, '-'), items: PRODUCTS.filter((p) => BLANKS[p.blank].group === name) })).filter((g) => g.items.length);
+const faqs = SHOP_FAQS.filter((f) => !SHOP.live || !f.open);
+---
+<Base title="Shop: Shirts, Hats & Mugs" description="Tour-style shirts, hats, mugs, bags and shoes from Because Marketing in Houston, TX. Original phoenix and fire art, made to order, with free shipping in the contiguous US." path="/shop" crumbs={crumbs} noindex={!SHOP.live}>
+  <PageHero compact art={heroGroup} artAlt="Our shirts, hoodie, hats, bags, shoes, mug, tumbler, candle and can cooler grouped in front of the glowing phoenix logo" crumbs={crumbs} title="<em>Fire</em> merch." lead="Original phoenix and flame art on things you’ll actually use. Each one is made when you order it.">
+    <p class="shop__ship"><Icon name="truck" /> Free shipping</p>
+    <p class="shop__note">{SHIPPING}.</p>
+  </PageHero>
+  <div class="shop">
+    {groups.length > 1 && (
+      <nav class="shop__nav" aria-label="Shop sections"><ul class="wrap">{groups.map((g) => <li><a href={`#${g.id}`}>{g.name}</a></li>)}</ul></nav>
+    )}
+    {groups.map((g, i) => (
+      <section class="shop__group" id={g.id} aria-labelledby={`${g.id}-title`}>
+        <h2 class="h2 wrap" id={`${g.id}-title`}>{g.name}</h2>
+        <ShopRows items={g.items} on={i === 0 ? 'rack' : g.name === 'Hats' ? 'ground' : 'shelf'} />
+      </section>
+    ))}
+  </div>
+  <FAQ items={faqs} title="Before you order." />
+</Base>
+<style>
+  .shop__nav { position: sticky; top: var(--header-h); z-index: 5; background: rgba(11, 10, 12, .94); border-block: 1px solid var(--line); }
+  .shop__nav ul { display: flex; gap: 6px; margin-block: 0; padding: 8px 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+  .shop__nav a { display: grid; place-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; font-weight: 600; font-size: 15px; white-space: nowrap; color: var(--ink-2); text-decoration: none; transition: color .2s, background-color .2s; }
+  .shop__nav a:hover { color: var(--ink); background: var(--bg-3); }
+  .shop__group { isolation: isolate; overflow: clip; padding-top: clamp(44px, 5vw, 72px); scroll-margin-top: 30px; }
+  .shop__group h2 { margin-block: 0 clamp(40px, 4vw, 56px); }
+  .shop__ship { display: inline-flex; align-items: center; gap: 12px; margin: 24px 0 0; padding: 11px 20px 11px 16px; border-radius: 999px; border: 1px solid rgba(255, 174, 43, .45); background: rgba(255, 106, 19, .12); font-weight: 700; }
+  .shop__ship :global(svg) { flex: none; width: 24px; height: 24px; color: var(--fire-3); }
+  .shop__note { margin: 18px 0 0; font-size: 15px; color: var(--ink-2); }
+</style>

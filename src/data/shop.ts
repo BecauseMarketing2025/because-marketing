@@ -1,0 +1,203 @@
+// The shop. Wix takes the payment and Printful prints and ships.
+// The shop pages and the home page rack are built only while SHOP.live is true, or with PUBLIC_SHOP_PREVIEW=true for a local look.
+export const SHOP = {
+  live: true,
+  /** Public client ID of the headless (OAuth) app on the Wix site that holds the store. Safe to publish. */
+  wixClientId: '6bde9aa9-ca45-457f-aab0-206ebde6783d',
+};
+export const shopVisible = SHOP.live || import.meta.env.PUBLIC_SHOP_PREVIEW === 'true';
+
+/** Things can really be bought: the shop is live, or a test build has a product to buy. */
+export const shopOpen = SHOP.live || !!import.meta.env.PUBLIC_SHOP_TEST_PRODUCT;
+
+export type Tag = 'Most popular' | 'New' | 'On sale' | 'Staff pick';
+/** How a garment hangs on the rack (components/Garment.astro). Things without a cut stand on a shelf. */
+export type Cut = 'tee' | 'hoodie' | 'cap';
+/** The shop's sections, in order. Empty ones don't show. */
+export const GROUPS = ['Shirts & hoodies', 'Hats', 'Mugs & drinkware', 'Bags', 'Shoes & socks', 'Extras'] as const;
+export type Group = (typeof GROUPS)[number];
+
+/**
+ * What a design is printed on: the exact Printful product, its facts, and Printful's own measurements in inches.
+ * `arrives` is Printful's own US delivery estimate in days, read Dec 24 2026. It moves with the season, so check it again before going live.
+ * `slow` is the note on item pages for things that can take longer than the rest of the shop (Brandon, Dec 24 2026).
+ */
+export type Blank = { group: Group; cut?: Cut; kind: string; noun: string; blank: string; color?: string; facts: string[]; sizes: string[]; start?: string; arrives: string; slow?: string; fit?: string; chart?: [size: string, width: string, length: string][] };
+const blanks = {
+  tee: {
+    group: 'Shirts & hoodies', cut: 'tee', kind: 'Heavyweight tee', noun: 'shirt', blank: 'Comfort Colors 1717', arrives: '5 to 15', slow: 'Shirts can take longer than the rest of the shop, up to 15 days. Order early if you need one by a certain day.',
+    facts: ['Comfort Colors heavyweight tee in black', '100% ring-spun cotton', 'Printed to order'],
+    sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
+    chart: [['S', '18¼', '26⅝'], ['M', '20¼', '28'], ['L', '22', '29⅜'], ['XL', '24', '30¾'], ['2XL', '26', '31⅝'], ['3XL', '27¾', '32½'], ['4XL', '29¾', '33½']],
+  },
+  hoodie: {
+    group: 'Shirts & hoodies', cut: 'hoodie', kind: 'Pullover hoodie', noun: 'hoodie', blank: 'Cotton Heritage M2580', arrives: '5 to 29', slow: 'This hoodie can take longer than the rest of the shop, up to 4 weeks. Order early if you need it by a certain day.',
+    facts: ['Cotton Heritage premium pullover in black', '65% ring-spun cotton, 35% polyester, with an all-cotton face', 'Front pouch pocket', 'Printed to order'],
+    sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
+    fit: 'Runs small. Order one size up from your usual.',
+    chart: [['XS', '19', '26'], ['S', '20', '27'], ['M', '21', '28'], ['L', '23', '29'], ['XL', '25', '30'], ['2XL', '26½', '31'], ['3XL', '28', '32'], ['4XL', '30', '33']],
+  },
+  cap: {
+    group: 'Hats', cut: 'cap', kind: 'Embroidered snapback', noun: 'hat', blank: 'Yupoong 6089M', arrives: '6 to 9',
+    facts: ['Yupoong classic snapback in black', '80% acrylic, 20% wool', 'Structured, six panels, flat bill, green underneath', 'Fits heads 21⅝ to 23⅝ inches around', 'Stitched to order'],
+    sizes: ['One size'],
+  },
+  trucker: {
+    group: 'Hats', kind: 'Foam trucker hat', noun: 'hat', blank: 'Otto Cap 39-165', arrives: '5 to 28', slow: 'This hat can take longer than the rest of the shop, up to 4 weeks. Order early if you need it by a certain day.',
+    facts: ['Foam trucker hat in black', 'Polyester and foam', 'Adjustable snap', 'Printed in full color to order'],
+    sizes: ['One size'],
+  },
+  beanie: {
+    group: 'Hats', kind: 'Embroidered beanie', noun: 'beanie', blank: 'Yupoong 1501KC', arrives: '6 to 9',
+    facts: ['Yupoong cuffed beanie in black', '100% acrylic', 'Wash it by hand', 'Stitched to order'],
+    sizes: ['One size'],
+  },
+  mug: {
+    group: 'Mugs & drinkware', kind: 'Glossy mug', noun: 'mug', blank: 'Black Glossy Mug, 11 oz', arrives: '5 to 7',
+    facts: ['Glossy black ceramic', 'No lead or BPA', 'Safe in the dishwasher and microwave', 'Printed to order'],
+    sizes: ['11 oz'],
+  },
+  tumbler: {
+    group: 'Mugs & drinkware', kind: 'Steel tumbler', noun: 'tumbler', blank: 'Stainless Steel Tumbler, 20 oz', arrives: '6 to 9',
+    facts: ['Stainless steel in black', 'Comes with a lid and a metal straw', 'Wash it by hand', 'Printed to order'],
+    sizes: ['20 oz'],
+  },
+  glass: {
+    group: 'Mugs & drinkware', kind: 'Rocks glass', noun: 'glass', blank: 'Rocks Glass, 10.5 oz', arrives: '6 to 9', color: '',
+    facts: ['Sturdy clear glass, 3.4 inches tall', 'Wash it by hand', 'Printed to order'],
+    sizes: ['10.5 oz'],
+  },
+  tote: {
+    group: 'Bags', kind: 'Tote bag', noun: 'tote', blank: 'Econscious EC8000', arrives: '5 to 9',
+    facts: ['100% certified organic cotton in black', '16 x 14½ x 5 inches', 'Holds up to 30 lb', 'Printed to order'],
+    sizes: ['One size'],
+  },
+  backpack: {
+    group: 'Bags', kind: 'Backpack', noun: 'backpack', blank: 'All-Over Print Backpack', arrives: '5 to 7',
+    facts: ['Water-resistant polyester in black', 'Inside pocket fits a 15-inch laptop', '16⅛ x 12¼ x 3⅞ inches', 'Made to order'],
+    sizes: ['One size'],
+  },
+  fanny: {
+    group: 'Bags', kind: 'Fanny pack', noun: 'fanny pack', blank: 'All-Over Print Fanny Pack', arrives: '5 to 7',
+    facts: ['100% polyester in black', 'Small inside pocket', 'Adjustable strap', 'Made to order'],
+    sizes: ['S/M', 'M/L'],
+  },
+  hightops: {
+    group: 'Shoes & socks', kind: 'Men’s canvas shoes', noun: 'pair', blank: 'Men’s High Top Canvas Shoes', arrives: '9 to 12', slow: 'High tops take longer to make than the rest of the shop. Order early if you need them by a certain day.',
+    facts: ['Black canvas with a padded collar', 'Rubber outsole', 'Breathable lining and a soft insole', 'Made to order'],
+    sizes: ['5', '5.5', '6', '6.5', '7', '7.5', '8', '8.5', '9', '9.5', '10', '10.5', '11', '11.5', '12', '12.5', '13'], start: '10',
+    fit: 'US men’s sizes.',
+  },
+  hightopsW: {
+    group: 'Shoes & socks', kind: 'Women’s canvas shoes', noun: 'pair', blank: 'Women’s High Top Canvas Shoes', arrives: '9 to 12', slow: 'High tops take longer to make than the rest of the shop. Order early if you need them by a certain day.',
+    facts: ['Black canvas with a padded collar', 'Rubber outsole', 'Breathable lining and a soft insole', 'Made to order'],
+    sizes: ['5', '5.5', '6', '6.5', '7', '7.5', '8', '8.5', '9', '9.5', '10', '10.5', '11', '11.5', '12'], start: '8',
+    fit: 'US women’s sizes.',
+  },
+  socks: {
+    group: 'Shoes & socks', kind: 'Crew socks', noun: 'pair', blank: 'Black Foot Sublimated Socks', arrives: '5 to 7',
+    facts: ['60% nylon, 22% cotton, 18% spandex', 'Cushioned bottom', 'Ribbed leg', 'Printed to order'],
+    sizes: ['M', 'L', 'XL'],
+  },
+  cooler: {
+    group: 'Extras', kind: 'Can cooler', noun: 'can cooler', blank: 'Can Cooler, regular 12 oz', arrives: '7 to 10',
+    facts: ['Black neoprene', 'Fits a regular 12 oz can', 'Printed on both sides, to order'],
+    sizes: ['12 oz'],
+  },
+  candle: {
+    group: 'Extras', kind: 'Soy candle', noun: 'candle', blank: 'Glass Jar Soy Wax Candle', arrives: '8 to 10', color: '',
+    facts: ['Soy wax in a glass jar', 'Unscented', 'Printed to order'],
+    sizes: ['One size'],
+  },
+} satisfies Record<string, Blank>;
+export const BLANKS: Record<keyof typeof blanks, Blank> = blanks;
+
+/**
+ * Everything in the shop. The first item is the home page's featured shirt; the other hanging ones fill its rack.
+ * Pictures: src/assets/shop/<slug>.webp hangs on the rack, src/assets/shop/real/<slug>.webp is Printful's own picture, on the item page
+ * and on the shelves (the snapback uses one picture for both). Things that don't hang only need the real/ one.
+ * `back` is the rack picture of a printed back, for items that have one in Printful; its item page uses real/<slug>-back.webp.
+ * 'back-logo' is the small logo and website below the collar, the same picture on every front-print tee. No `back`, no turn button.
+ * `tag` is the paper swing tag (Brandon's designs, src/assets/shop/tags). These are samples: before going live, keep only tags that are true.
+ * `prices` go with BLANKS sizes in order: whole dollars with US shipping built in (Brandon, Dec 24 2026; workings in project files
+ * merch-store/pricing/final-prices.csv). Wix does the charging, so give the Wix products the same prices.
+ * `wixProductId` is the product's ID in Wix Stores. The Buy button stays off until it is set.
+ */
+export type Product = { slug: string; name: string; blank: keyof typeof blanks; text: string; back?: string; tag?: Tag; prices: number[]; wixProductId: string };
+const TEE_PRICES = [31, 31, 31, 31, 34, 37, 39]; // with the small logo below the back collar
+export const PRODUCTS: Product[] = [
+  { slug: 'your-brand-on-fire', name: 'Your Brand On Fire', blank: 'tee', tag: 'New', back: 'back-tour', prices: [36, 36, 36, 36, 39, 41, 44], wixProductId: 'ccf49aad-4100-4031-971f-6ee4083a6d87',
+    text: 'A phoenix rising out of its own flames. Turn it around for the tour dates, from The Spark to The Encore.' },
+  { slug: 'cant-ignore-a-fire', name: 'Can’t Ignore a Fire', blank: 'tee', tag: 'New', back: 'back-logo', prices: TEE_PRICES, wixProductId: '57829eff-c0eb-4b2c-8a06-82501b708125',
+    text: 'One person on an empty road, and the whole horizon going up in front of them.' },
+  { slug: 'theres-smoke', name: 'There’s Smoke Hoodie', blank: 'hoodie', tag: 'New', prices: [48, 48, 48, 48, 48, 51, 54, 57], wixProductId: '96f72540-bbbd-4aeb-a33c-0c11711b98b8',
+    text: 'A phoenix made of nothing but smoke. You know what comes next.' },
+  { slug: 'its-good-being-hot', name: 'It’s Good Being Hot', blank: 'tee', tag: 'New', back: 'back-logo', prices: TEE_PRICES, wixProductId: 'b903fc90-c23c-4a2f-8430-e3131cd44db3',
+    text: 'A skeleton in a lawn chair, drink in hand, not one bit bothered by the flames.' },
+  { slug: 'because-you-noticed', name: 'Because: You Noticed', blank: 'tee', tag: 'New', back: 'back-logo', prices: TEE_PRICES, wixProductId: '48aa1005-127b-4582-8553-dbc972b100f9',
+    text: 'One wide-open eye with a phoenix in the middle of it. It works on everyone who walks by.' },
+  { slug: 'phoenix-snapback', name: 'The Phoenix Hat', blank: 'cap', tag: 'New', prices: [30], wixProductId: '7ed82c86-7a15-48f5-aa24-58bac3bf9155',
+    text: 'The phoenix on its own, stitched in red, orange and yellow. No words needed.' },
+  { slug: 'burning-desire', name: 'Burning Desire', blank: 'tee', tag: 'New', back: 'back-logo', prices: TEE_PRICES, wixProductId: '2396b4a4-2a59-4c96-9d0b-090384a30b3f',
+    text: 'An old-school tattoo heart wrapped in thorns and roses, with a phoenix leaving the top of it.' },
+  { slug: 'too-hot-to-not', name: 'Too Hot to Not', blank: 'tee', tag: 'New', back: 'back-logo', prices: TEE_PRICES, wixProductId: '8a3d5750-982f-489d-a9b2-fb262acc185a',
+    text: 'A black hot rod tearing out of a desert sunset. Check the front plate.' },
+  { slug: 'just-ad-gas', name: 'Just Ad Gas', blank: 'tee', tag: 'New', back: 'back-logo', prices: TEE_PRICES, wixProductId: '8c7daec4-df57-41a4-bfdb-d679037148ab',
+    text: 'A gas can with wings, a lit spout and one letter missing on purpose.' },
+  { slug: 'theres-smoke-tee', name: 'There’s Smoke Tee', blank: 'tee', tag: 'New', back: 'back-logo', prices: TEE_PRICES, wixProductId: 'ae917316-db94-4c88-8cc1-cedbb50eb249',
+    text: 'The smoke phoenix, on a shirt for Houston weather.' },
+  { slug: 'too-hot-to-not-trucker', name: 'Too Hot to Not Trucker', blank: 'trucker', tag: 'New', prices: [23], wixProductId: '29ae3c86-c583-4aa7-96ba-cddfacb29cfe',
+    text: 'The hot rod and the desert sunset, on a foam front made for the drive.' },
+  { slug: 'phoenix-beanie', name: 'Phoenix Beanie', blank: 'beanie', tag: 'New', prices: [24], wixProductId: 'a0c223f8-f92b-476a-9295-58308aaad72b',
+    text: 'The phoenix stitched on the cuff, for the two cold weeks a year in Houston.' },
+  { slug: 'you-noticed-mug', name: 'You Noticed Mug', blank: 'mug', tag: 'New', prices: [19], wixProductId: '94cf0f7c-68f8-4508-83e0-b38264419469',
+    text: 'It looks back at you before you’ve had your coffee.' },
+  { slug: 'just-ad-gas-tumbler', name: 'Just Ad Gas Tumbler', blank: 'tumbler', tag: 'New', prices: [42], wixProductId: '68ba0931-adfc-4fa9-8ab4-9a69fde7cd4e',
+    text: 'Twenty ounces of whatever keeps you running.' },
+  { slug: 'phoenix-rocks-glass', name: 'Phoenix Rocks Glass', blank: 'glass', tag: 'New', prices: [20], wixProductId: '6f7d98a4-fd9d-4751-9a2f-c642d1a6b81a',
+    text: 'The phoenix on heavy clear glass. It looks best with something amber behind it.' },
+  { slug: 'burning-desire-tote', name: 'Burning Desire Tote', blank: 'tote', tag: 'New', prices: [28], wixProductId: '74a8268b-9959-463c-a899-dc9647f78850',
+    text: 'The tattoo heart on a bag that holds up to 30 pounds. Groceries count.' },
+  { slug: 'your-brand-on-fire-backpack', name: 'Your Brand On Fire Backpack', blank: 'backpack', tag: 'New', prices: [64], wixProductId: 'c7ce01a3-5864-47cb-846d-853eb581a317',
+    text: 'The phoenix rides on your back, and your laptop rides inside.' },
+  { slug: 'phoenix-fanny-pack', name: 'Phoenix Fanny Pack', blank: 'fanny', tag: 'New', prices: [39, 39], wixProductId: '82882e60-1afc-4cbf-ad5f-b9adad04539f',
+    text: 'Phone, keys, matches. Wear it on your hip or across your chest.' },
+  { slug: 'phoenix-high-tops', name: 'Men’s Phoenix High Tops', blank: 'hightops', tag: 'New', prices: Array(17).fill(71), wixProductId: '53179aa7-70e3-4fac-bc0b-81b167270256',
+    text: 'Black canvas high tops with the phoenix climbing the heels.' },
+  { slug: 'phoenix-high-tops-womens', name: 'Women’s Phoenix High Tops', blank: 'hightopsW', tag: 'New', prices: Array(15).fill(71), wixProductId: 'e63ba669-6544-4cb6-9fc6-5c5595e5142d',
+    text: 'Black canvas high tops with the phoenix climbing the heels.' },
+  { slug: 'phoenix-flame-socks', name: 'Phoenix Flame Socks', blank: 'socks', tag: 'New', prices: [21, 21, 21], wixProductId: 'fe5fbecd-9fd6-4ab9-a0ca-9d83641799de',
+    text: 'Black feet, with flames climbing up the ankles.' },
+  { slug: 'its-good-being-hot-can-cooler', name: 'It’s Good Being Hot Can Cooler', blank: 'cooler', tag: 'New', prices: [11], wixProductId: '8c0c2dbe-9234-4c5c-be7a-c1a22dd965e9',
+    text: 'The skeleton keeps the heat, and your drink stays cold.' },
+  { slug: 'burning-desire-candle', name: 'Burning Desire Candle', blank: 'candle', tag: 'New', prices: [27], wixProductId: 'dc2e43c8-1813-463e-b5ce-64203b470cc6',
+    text: 'The heart, the thorns and the roses, with a real flame on top.' },
+];
+// Going live with a product that has no Wix ID would show a dead Buy button, so the build stops instead.
+const missing = PRODUCTS.filter((p) => !p.wixProductId).map((p) => p.slug);
+if (SHOP.live && missing.length) throw new Error(`These shop items have no wixProductId: ${missing.join(', ')}`);
+export const [FEATURED, ...others] = PRODUCTS;
+export const RACK = others.filter((p) => BLANKS[p.blank].cut);
+/** Everything that doesn't hang: the home page's shelf. */
+export const SHELF = others.filter((p) => !BLANKS[p.blank].cut);
+/** Brandon, Dec 24 2026: anything tagged "On sale" is 10% off. Put the same sale on the product in Wix, which does the charging. */
+export const SALE = 0.1;
+export const SHIPPING = 'Free shipping anywhere in the contiguous US';
+const dollars = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
+/** What each size costs now, and what it cost before a sale (empty when it isn't on sale). Same order as the sizes. */
+export const pricesNow = ({ prices, tag }: Product) => prices.map((p) => dollars(tag === 'On sale' ? Math.round(p * (1 - SALE) * 100) / 100 : p));
+export const pricesWas = ({ prices, tag }: Product) => (tag === 'On sale' ? prices.map(dollars) : []);
+/** True when bigger sizes cost more, so a list should say "From". */
+export const priceVaries = ({ prices }: Product) => new Set(prices).size > 1;
+/** Tent card standing beside the featured shirt and hat (src/assets/shop/cards); empty for none. */
+export const FEATURE_CARD: Tag | '' = 'New';
+
+/** Shop page questions. `open` ones aren't decided yet: they show in the preview only. */
+export const SHOP_FAQS: { q: string; a: string; open?: boolean }[] = [
+  { q: 'How do they fit?', a: 'The tees run from S to 4XL. The hoodie runs small, so go one size up. Every shirt and hoodie page has the measurements, so you can lay a favorite one flat and compare. The high tops come in men’s and women’s US sizes.' },
+  { q: 'Do you keep these in stock?', a: 'No. Yours gets printed or stitched after you order it, so nothing sits in a warehouse.' },
+  { q: 'What does shipping cost?', a: 'Nothing. Shipping is free anywhere in the contiguous US, which is every state except Alaska and Hawaii.' },
+  { q: 'How long does it take to arrive?', a: 'Every item page shows its own estimate. Most things arrive 5 to 10 days after you order, shirts in 5 to 15, and high tops in 9 to 12. The hoodie and the trucker hat can take up to 4 weeks.' },
+  { q: 'What if it doesn’t fit or shows up damaged?', a: 'If it shows up damaged or misprinted, send us a photo within 30 days of getting it. We’ll have a new one made and shipped to you free, and you keep the first one. Each one is made just for you, so we can’t take it back for the wrong size or a change of mind. Check the measurements before you order.' },
+  { q: 'Can I order these for my whole team?', a: 'Yes. There’s no minimum, so you can order any mix of sizes right here. For 25 or more of the same item, call 281.940.4104 and we’ll work out a price for you.' },
+];

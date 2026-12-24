@@ -1,0 +1,48 @@
+---
+// One garment on its hanger, linked to its shop page: used by the home page rack and the shop's rows.
+// It is two pictures: <cut>-neck.webp (inside of the neck, behind the hanger) and <slug>.webp (in front of it).
+// The hanger and cap hook are Brandon's rack kit (BCM-Rack-v2). The parent sets --u, the size of one unit.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import TurnButton from './TurnButton.astro';
+import Price from './Price.astro';
+import BuyButtons from './BuyButtons.astro';
+import { BLANKS, type Product } from '../data/shop';
+import { u } from '../data/url';
+import teeNeck from '../assets/shop/tee-neck.webp';
+import hoodieNeck from '../assets/shop/hoodie-neck.webp';
+import hangerSvg from '../assets/shop/hanger.svg';
+import capHook from '../assets/shop/cap-hook.svg';
+import '../styles/garment.css';
+
+interface Props { item: Product; /** Can be turned around to show the back. */ turns?: boolean; /** Show the price. */ price?: boolean; /** Show "Learn more" and "Add to cart". */ buy?: boolean }
+const { item, turns = false, price = false, buy = false } = Astro.props;
+const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/shop/*.webp', { eager: true });
+const tags = import.meta.glob<{ default: ImageMetadata }>('../assets/shop/tags/*.webp', { eager: true });
+const img = (name: string) => imgs[`../assets/shop/${name}.webp`].default;
+const tagPic = (label: string) => tags[`../assets/shop/tags/${label.toLowerCase().replace(' ', '-')}.webp`].default;
+const { kind, cut = 'tee' } = BLANKS[item.blank];
+const neck = { tee: teeNeck, hoodie: hoodieNeck, cap: null }[cut];
+const hanger = cut === 'cap' ? { src: capHook.src, width: 40, height: 124 } : { src: hangerSvg.src, width: 160, height: 92 };
+// Without a print of its own, a back is the plain garment, as it ships.
+const back = turns && (item.back ?? { tee: 'back-tee', hoodie: 'back-hoodie', cap: 'back-cap' }[cut]);
+const href = u(`/shop/${item.slug}`);
+const pic = { widths: [360, 720, 872], sizes: '340px', loading: 'lazy' as const };
+---
+<li class="rk" data-cut={cut}>
+  <a class="rk__link" href={href} draggable="false">
+    <span class="rk__hang">
+      {neck && <Image class="rk__neck" src={neck} alt="" widths={[360, 720]} sizes="340px" loading="lazy" />}
+      <img class="rk__hanger" {...hanger} alt="" />
+      <Image class="rk__img is-front" src={img(item.slug)} alt={`${item.name}, black ${kind.toLowerCase()}`} {...pic} />
+      {back && <Image class="rk__img is-rear" src={img(back)} alt={`${item.name}, ${item.back ? 'the back' : 'the plain black back'}`} {...pic} />}
+      {item.tag && <span class="rk__tag"><Image src={tagPic(item.tag)} alt={item.tag} loading="lazy" /></span>}
+      {item.tag && <span class="rk__stem"><img {...hanger} alt="" /></span>}
+    </span>
+    <span class="rk__name">{item.name}</span>
+    <span class="rk__kind">{kind}</span>
+    {price && <Price item={item} />}
+  </a>
+  {back && <TurnButton label={`${item.name}: turn it around`} />}
+  {buy && <BuyButtons item={item} image={img(item.slug)} />}
+</li>

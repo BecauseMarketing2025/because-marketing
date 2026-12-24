@@ -1,0 +1,8 @@
+---
+// A product's price in a list. On sale, the old price is crossed out in front of the new one.
+import { pricesNow, pricesWas, priceVaries, type Product } from '../data/shop';
+interface Props { item: Product }
+const { item } = Astro.props;
+const low = item.prices.indexOf(Math.min(...item.prices)), was = pricesWas(item)[low];
+---
+<span class="rk__price">{priceVaries(item) && 'From '}{was && <><span class="sr-only">was </span><s>{was}</s><span class="sr-only">, now </span></>} {pricesNow(item)[low]}</span>

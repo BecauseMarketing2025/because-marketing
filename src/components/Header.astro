@@ -5,6 +5,7 @@ import Icon from './Icon.astro';
 import { SERVICES, TOOLS, RESOURCES, SITE } from '../data/site';
 import { LISTED as WORK } from '../data/work';
 import { u } from '../data/url';
+import { shopVisible } from '../data/shop';
 
 const groups = ['Build', 'Grow', 'Sell'] as const;
 const featured = WORK.filter((w) => w.image).slice(0, 4);
@@ -44,6 +45,7 @@ const path = Astro.url.pathname;
     <div class="hdr__cta">
       <a class="hdr__phone" href={SITE.phoneHref}><Icon name="phone" /><span>{SITE.phone}</span></a>
       <a class="btn btn--fire btn--sm" href={u('/project-submit-form')}>Start a project</a>
+      {shopVisible && <button class="hdr__cart" type="button" data-cart-open hidden><Icon name="bag" /><span data-cart-count></span></button>}
       <button class="hdr__burger" aria-expanded="false" aria-controls="mobile-menu" data-burger>
         <span class="sr-only">Menu</span><i></i><i></i><i></i>
       </button>
@@ -147,6 +149,7 @@ const path = Astro.url.pathname;
               <li><a class="mega__res" href={u('/about#values')}><strong>What we believe</strong><small>The fine print we live by.</small></a></li>
               <li><a class="mega__res" href={u('/about#where')}><strong>Where we are</strong><small>Houston, Texas. Serving clients nationwide.</small></a></li>
               <li><a class="mega__res" href={u('/industries')}><strong>Industries we serve</strong><small>Trades, healthcare, builders, brands, B2B and more.</small></a></li>
+              {shopVisible && <li><a class="mega__res" href={u('/shop')}><strong>Shop</strong><small>Shirts, hats, mugs and more with our phoenix on them.</small></a></li>}
             </ul>
           </div>
           <div class="mega__col">
@@ -196,6 +199,7 @@ const path = Astro.url.pathname;
       </details>
       <a class="mm__link" href={u('/industries')}>Industries</a>
       <a class="mm__link" href={u('/about')}>About</a>
+      {shopVisible && <a class="mm__link" href={u('/shop')}>Shop</a>}
       <div class="mm__cta">
         <a class="btn btn--fire" href={u('/project-submit-form')}>Start a project</a>
         <a class="btn btn--ghost" href={SITE.calendly} target="_blank" rel="noopener">Book a 15-min call</a>
@@ -230,6 +234,10 @@ const path = Astro.url.pathname;
   .hdr__cta { display: flex; align-items: center; gap: 14px; }
   .hdr__phone { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; color: var(--ink-2); text-decoration: none; }
   .hdr__phone :global(svg) { width: 16px; height: 16px; color: var(--fire-3); }
+  .hdr__cart { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); color: var(--ink); cursor: pointer; }
+  .hdr__cart[hidden] { display: none; }
+  .hdr__cart :global(svg) { width: 21px; height: 21px; }
+  .hdr__cart span { position: absolute; top: -5px; right: -5px; min-width: 21px; height: 21px; padding: 0 5px; border-radius: 999px; background: var(--fire); color: #140700; font: 800 12px/21px var(--body); text-align: center; }
   .hdr__burger { display: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); position: relative; }
   .hdr__burger i { position: absolute; left: 13px; right: 13px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .35s var(--ease-out), opacity .2s; }
   .hdr__burger i:nth-of-type(1) { top: 16px; } .hdr__burger i:nth-of-type(2) { top: 22px; right: 18px; } .hdr__burger i:nth-of-type(3) { top: 28px; }

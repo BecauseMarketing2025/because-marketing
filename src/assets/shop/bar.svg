@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="10" viewBox="0 0 1440 10" preserveAspectRatio="none">
+  <title>Brushed metal clothing rail</title>
+  <defs>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#a69a8c"/>
+      <stop offset=".07" stop-color="#e7d8c7"/>
+      <stop offset=".18" stop-color="#fff8e9"/>
+      <stop offset=".31" stop-color="#cdbfb1"/>
+      <stop offset=".52" stop-color="#98877b"/>
+      <stop offset=".76" stop-color="#635650"/>
+      <stop offset=".91" stop-color="#42362f"/>
+      <stop offset="1" stop-color="#2d2521"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="10" rx="5" fill="url(#steel)"/>
+</svg>

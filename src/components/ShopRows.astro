@@ -1,0 +1,47 @@
+---
+// Rows of products against a firelit wall: garments under a rail, or things standing on a shelf or on the ground.
+// Used by the shop page and by "more from the shop" on item pages.
+import Garment from './Garment.astro';
+import ShelfItem from './ShelfItem.astro';
+import bar from '../assets/shop/bar.svg';
+import type { Product } from '../data/shop';
+interface Props { items: Product[]; on?: 'rack' | 'shelf' | 'ground' }
+const { items, on = 'rack' } = Astro.props;
+---
+<ul class:list={["rows wrap", `rows--${on}`]} style={`--bar:url("${bar.src}")`}>
+  {items.map((item) => on === 'rack' ? <Garment item={item} price /> : <ShelfItem item={item} card={on === 'shelf' || item.tag === 'On sale'} />)}
+</ul>
+<style>
+  .rows { --gap: clamp(10px, 2.4vw, 32px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(48px, 6vw, 88px) var(--gap); margin-block: 0; padding: 0; list-style: none; }
+  .rows :global(.rk) { position: relative; width: auto; container-type: inline-size; padding-bottom: 26px; }
+  .rows :global(.rk__link) { --u: calc(100cqi / 392); position: relative; z-index: 1; }
+  /* The first garment in each row carries the wall and the rail, which run the full width of the screen. */
+  .rows { --edge: calc((min(1240px, 100vw - 2 * var(--gutter)) - 100vw) / 2); }
+  .rows :global(.rk)::before, .rows :global(.rk)::after { position: absolute; left: var(--edge); width: 100vw; pointer-events: none; }
+  .rows :global(.rk)::before {
+    z-index: -2; top: -34px; bottom: 0;
+    background: radial-gradient(42% 60% at 50% 40%, rgba(255, 150, 50, .7), transparent 100%), linear-gradient(180deg, transparent, #b8330f 26%, #ef6a1a 58%, #a92c0d 86%, #4a1307 100%);
+  }
+  .rows :global(.rk)::after { z-index: -1; top: calc(13 * 100cqi / 392); height: max(5px, calc(10 * 100cqi / 392)); background: var(--bar) 0 0 / 100% 100%; box-shadow: 0 8px 16px #2e090976; }
+  /* A shelf: the lit top edge, then the board's front face, casting a shadow down the wall. */
+  .rows--shelf :global(.rk)::after {
+    top: calc(330 * 100cqi / 392); height: max(12px, calc(20 * 100cqi / 392)); border-radius: 0;
+    background: linear-gradient(180deg, #f0b27a 0 14%, #7a4526 15%, #5b2f18 60%, #38190b); box-shadow: 0 16px 26px rgba(30, 8, 2, .55);
+  }
+  /* The ground: a dark floor meeting the wall behind the hats, catching the firelight in the middle. The prices sit on it. */
+  .rows--ground :global(.rk)::after {
+    top: calc(286 * 100cqi / 392); bottom: 0; height: auto; border-radius: 0; box-shadow: 0 -10px 30px rgba(40, 10, 2, .45);
+    background: radial-gradient(60% 90% at 50% 0, rgba(255, 128, 40, .5), transparent 75%), linear-gradient(180deg, #7d280c, #35110a 55%, #1d0a08);
+  }
+  @media (min-width: 701px) { .rows :global(.rk:nth-child(3n + 1))::before, .rows :global(.rk:nth-child(3n + 1))::after { content: ''; } }
+  @media (max-width: 700px) {
+    .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rows :global(.rk:nth-child(2n + 1))::before, .rows :global(.rk:nth-child(2n + 1))::after { content: ''; }
+    /* A garment left alone in the last row hangs in the middle. */
+    .rows :global(.rk:last-child:nth-child(odd)) { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--gap) / 2); --edge: calc(50% - 50vw); }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .rows :global(.rk__link:hover .rk__hang) { animation: sway 2.6s ease-in-out; }
+  }
+  @keyframes sway { 20% { transform: rotate(1.5deg); } 50% { transform: rotate(-1deg); } 78% { transform: rotate(.4deg); } }
+</style>
