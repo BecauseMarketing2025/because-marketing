@@ -40,6 +40,7 @@ const start = Math.max(0, blank.sizes.indexOf(blank.start ?? 'L')); // the size 
         <form class="buy" data-buy data-client={clientId} data-product={productId} data-noun={blank.noun}>
           <p class="buy__price" data-price aria-live="polite"><s data-was={pricesWas(item).join()}>{pricesWas(item)[start]}</s> <b data-list={pricesNow(item).join()}>{pricesNow(item)[start]}</b></p>
           <p class="buy__ship"><Icon name="truck" /> <span>{SHIPPING}<small>Usually arrives in {blank.arrives} days</small></span></p>
+          {blank.slow && <p class="buy__slow">{blank.slow}</p>}
           <div class="buy__options" data-options>
             <fieldset>
               <legend>Size</legend>
@@ -99,6 +100,7 @@ const start = Math.max(0, blank.sizes.indexOf(blank.start ?? 'L')); // the size 
   .buy__price s:empty { display: none; }
   .buy__price s { font-size: 21px; }
   .buy__ship { display: flex; align-items: center; gap: 10px; margin: -6px 0 0; font-weight: 600; font-size: 16px; }
+  .buy__slow { margin: 0; padding: 12px 16px; border-left: 3px solid var(--fire-3); border-radius: 0 12px 12px 0; background: rgba(255, 174, 43, .1); font-size: 15px; line-height: 1.5; }
   .buy__ship small { display: block; font-size: 15px; font-weight: 400; color: var(--ink-2); }
   .buy__ship :global(svg) { flex: none; width: 22px; height: 22px; color: var(--fire-3); }
   .buy__options { display: grid; gap: 18px; }

@@ -17,17 +17,18 @@ export type Group = (typeof GROUPS)[number];
 /**
  * What a design is printed on: the exact Printful product, its facts, and Printful's own measurements in inches.
  * `arrives` is Printful's own US delivery estimate in days, read Dec 24 2026. It moves with the season, so check it again before going live.
+ * `slow` is the note on item pages for things that can take longer than the rest of the shop (Brandon, Dec 24 2026).
  */
-export type Blank = { group: Group; cut?: Cut; kind: string; noun: string; blank: string; color?: string; facts: string[]; sizes: string[]; start?: string; arrives: string; fit?: string; chart?: [size: string, width: string, length: string][] };
+export type Blank = { group: Group; cut?: Cut; kind: string; noun: string; blank: string; color?: string; facts: string[]; sizes: string[]; start?: string; arrives: string; slow?: string; fit?: string; chart?: [size: string, width: string, length: string][] };
 const blanks = {
   tee: {
-    group: 'Shirts & hoodies', cut: 'tee', kind: 'Heavyweight tee', noun: 'shirt', blank: 'Comfort Colors 1717', arrives: '5 to 15',
+    group: 'Shirts & hoodies', cut: 'tee', kind: 'Heavyweight tee', noun: 'shirt', blank: 'Comfort Colors 1717', arrives: '5 to 15', slow: 'Shirts can take longer than the rest of the shop, up to 15 days. Order early if you need one by a certain day.',
     facts: ['Comfort Colors heavyweight tee in black', '100% ring-spun cotton', 'Printed to order'],
     sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
     chart: [['S', '18¼', '26⅝'], ['M', '20¼', '28'], ['L', '22', '29⅜'], ['XL', '24', '30¾'], ['2XL', '26', '31⅝'], ['3XL', '27¾', '32½'], ['4XL', '29¾', '33½']],
   },
   hoodie: {
-    group: 'Shirts & hoodies', cut: 'hoodie', kind: 'Pullover hoodie', noun: 'hoodie', blank: 'Cotton Heritage M2580', arrives: '5 to 29',
+    group: 'Shirts & hoodies', cut: 'hoodie', kind: 'Pullover hoodie', noun: 'hoodie', blank: 'Cotton Heritage M2580', arrives: '5 to 29', slow: 'This hoodie can take longer than the rest of the shop, up to 4 weeks. Order early if you need it by a certain day.',
     facts: ['Cotton Heritage premium pullover in black', '65% ring-spun cotton, 35% polyester, with an all-cotton face', 'Front pouch pocket', 'Printed to order'],
     sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
     fit: 'Runs small. Order one size up from your usual.',
@@ -39,7 +40,7 @@ const blanks = {
     sizes: ['One size'],
   },
   trucker: {
-    group: 'Hats', kind: 'Foam trucker hat', noun: 'hat', blank: 'Otto Cap 39-165', arrives: '5 to 28',
+    group: 'Hats', kind: 'Foam trucker hat', noun: 'hat', blank: 'Otto Cap 39-165', arrives: '5 to 28', slow: 'This hat can take longer than the rest of the shop, up to 4 weeks. Order early if you need it by a certain day.',
     facts: ['Foam trucker hat in black', 'Polyester and foam', 'Adjustable snap', 'Printed in full color to order'],
     sizes: ['One size'],
   },
@@ -79,13 +80,13 @@ const blanks = {
     sizes: ['S/M', 'M/L'],
   },
   hightops: {
-    group: 'Shoes & socks', kind: 'Men’s canvas shoes', noun: 'pair', blank: 'Men’s High Top Canvas Shoes', arrives: '9 to 12',
+    group: 'Shoes & socks', kind: 'Men’s canvas shoes', noun: 'pair', blank: 'Men’s High Top Canvas Shoes', arrives: '9 to 12', slow: 'High tops take longer to make than the rest of the shop. Order early if you need them by a certain day.',
     facts: ['Black canvas with a padded collar', 'Rubber outsole', 'Breathable lining and a soft insole', 'Made to order'],
     sizes: ['5', '5.5', '6', '6.5', '7', '7.5', '8', '8.5', '9', '9.5', '10', '10.5', '11', '11.5', '12', '12.5', '13'], start: '10',
     fit: 'US men’s sizes.',
   },
   hightopsW: {
-    group: 'Shoes & socks', kind: 'Women’s canvas shoes', noun: 'pair', blank: 'Women’s High Top Canvas Shoes', arrives: '9 to 12',
+    group: 'Shoes & socks', kind: 'Women’s canvas shoes', noun: 'pair', blank: 'Women’s High Top Canvas Shoes', arrives: '9 to 12', slow: 'High tops take longer to make than the rest of the shop. Order early if you need them by a certain day.',
     facts: ['Black canvas with a padded collar', 'Rubber outsole', 'Breathable lining and a soft insole', 'Made to order'],
     sizes: ['5', '5.5', '6', '6.5', '7', '7.5', '8', '8.5', '9', '9.5', '10', '10.5', '11', '11.5', '12'], start: '8',
     fit: 'US women’s sizes.',
