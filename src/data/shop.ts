@@ -1,7 +1,7 @@
 // The shop. Wix takes the payment and Printful prints and ships.
 // The shop pages and the home page rack are built only while SHOP.live is true, or with PUBLIC_SHOP_PREVIEW=true for a local look.
 export const SHOP = {
-  live: false,
+  live: true,
   /** Public client ID of the headless (OAuth) app on the Wix site that holds the store. Safe to publish. */
   wixClientId: '6bde9aa9-ca45-457f-aab0-206ebde6783d',
 };
