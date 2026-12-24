@@ -65,4 +65,4 @@ faq:
 <li>What are the contract terms and how do I exit?</li>
 <li>Can I talk to two current clients?</li>
 </ol>
-<p>Budget and quality are linked, and we're honest about it in <a href="/post/how-resources-relate-to-results">How Resources Relate to Results</a>. If you're leaning toward an agency, see <a href="/services">what we do</a> and <a href="/portfolio">the work we've done</a>, then <a href="https://calendly.com/because-marketing/15min" rel="noopener">book a 15-minute call</a> and we'll tell you honestly whether we're the right fit.</p>
+<p>Budget and quality are linked, and we're honest about it in <a href="/post/how-resources-relate-to-results">How Resources Relate to Results</a>. If you want a plan before you hire anyone, start with a <a href="/services/marketing-consulting">marketing consultant</a>. If you're leaning toward an agency, see <a href="/services">what we do</a> and <a href="/portfolio">the work we've done</a>, then <a href="https://calendly.com/because-marketing/15min" rel="noopener">book a 15-minute call</a> and we'll tell you honestly whether we're the right fit.</p>

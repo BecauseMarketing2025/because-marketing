@@ -252,6 +252,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
       points: ['Marketing audit and 90-day plan', 'Budget and channel recommendations', 'Fractional CMO leadership', 'Coaching for your in-house team'],
     },
     widget: 'consult',
+    check: 'marketing',
     deliverables: [
       { name: 'Marketing audit', text: 'Website, Google presence, ads, social, email, reviews and sales follow-up, scored with what to fix first.' },
       { name: '90-day plan', text: 'A one-page plan with goals, channels, budget, owners and the numbers to watch each week.' },
@@ -302,7 +303,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
       ],
     },
     faqs: [
-      { q: 'How much does a marketing consultant cost?', a: 'Consultants typically charge by the project, by the hour or as a monthly retainer, and rates vary widely with experience. We scope every engagement after a free 15-minute call so you know the cost before any work starts.' },
+      { q: 'How much does a marketing consultant cost?', a: 'Consultants typically charge by the project, by the hour or as a monthly retainer. Upwork lists freelance marketing consultants at about $20 to $60 an hour, and senior strategists and agencies usually charge more. We scope every engagement after a free 15-minute call so you know the cost before any work starts.' },
       { q: 'What is a fractional CMO?', a: 'A fractional chief marketing officer is an experienced marketing leader who works with your business part-time for a monthly fee. You get senior strategy, planning and team leadership without a full-time executive salary.' },
       { q: 'Do you only consult, or also do the work?', a: 'Both. Some clients want a plan their team carries out; others want us to run it. Because Marketing has designers, developers, writers and ad specialists in-house, so the plan never has to change hands.' },
       { q: 'Do you offer marketing consulting near me in Katy or Houston?', a: 'Yes. We meet in person across the Houston area, including Katy, Cypress and Sugar Land, and work remotely with clients across the country.' },
@@ -513,5 +514,83 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
     ],
     tool: { href: '/services/social-media-packages#package-builder', label: 'Build my package' },
     posts: ['best-social-media-platforms-for-small-business', 'how-much-time-does-social-media-take', 'small-business-marketing-packages'],
+  },
+  {
+    slug: 'website-redesign',
+    name: 'Website Redesign',
+    title: 'Website Redesign Services Built to Protect Your SEO',
+    description:
+      'Website redesign services for small and mid-sized businesses: a modern, faster site with your URLs, redirects and ranking content planned before launch. Houston-based, serving the U.S.',
+    kicker: 'Website Redesign',
+    headline: 'New site. <em>Same rankings plan.</em>',
+    intro:
+      'A redesign should bring in more business, not erase years of Google rankings. We rebuild your site around what buyers need, and we plan every URL, redirect and page of copy before anything goes live.',
+    answer: {
+      q: 'How do you redesign a website without losing SEO?',
+      a: 'Keep the same URLs wherever you can, send every changed URL to its closest new page with a 301 redirect, and carry over the titles, headings and copy that already rank. Then submit the new sitemap and watch Search Console after launch. Google says to expect some temporary ranking movement while it recrawls the site, so the goal is to give it as few surprises as possible.',
+      points: ['Every old URL accounted for', 'Ranking copy carried over', 'Tested before and after launch', 'Search Console watched after launch'],
+    },
+    check: 'redesign',
+    showcase: {
+      title: 'A redesign, start to finish',
+      lead: 'RohmTek’s catalog is deeply technical. The redesign helps experts move fast and walks newcomers to the right instrument.',
+      slugs: ['rohmtek'],
+    },
+    deliverables: [
+      { name: 'Site & rankings review', text: 'Which pages and searches bring you traffic today, so we know what must be protected.' },
+      { name: 'URL & redirect map', text: 'Every old address matched to its new home, page by page, and tested.' },
+      { name: 'New design', text: 'A custom look built around your offer and your buyer, on desktop and phone.' },
+      { name: 'Copy that sells and ranks', text: 'We keep the words that bring people in and sharpen the ones that should turn them into customers.' },
+      { name: 'Launch checks', text: 'Forms, tracking, speed, sitemap and redirects checked on launch day.' },
+      { name: 'After-launch watch', text: 'We follow Search Console for errors and missed redirects, then fix what shows up.' },
+    ],
+    outcomes: ['A site you’re proud to send', 'Rankings planned for, not hoped for', 'More calls from the same traffic'],
+    sections: [
+      {
+        h: 'Signs it’s time for a redesign',
+        html: `<ul>
+<li>It’s hard to read or use on a phone.</li>
+<li>Visitors show up, but few of them call or fill in a form.</li>
+<li>Your services, prices or brand have changed and the site hasn’t.</li>
+<li>You can’t update it yourself, or you’re afraid to touch it.</li>
+<li>You hesitate before giving someone the address.</li>
+</ul>
+<p>Sometimes a few fixes are enough. Read <a href="/post/signs-your-website-is-costing-you-leads">the signs your website is costing you leads</a> before you commit to a full rebuild.</p>`,
+      },
+      {
+        h: 'Where redesigns lose rankings',
+        html: `<table><thead><tr><th>What goes wrong</th><th>What we do instead</th></tr></thead><tbody>
+<tr><td>Old URLs lead to “page not found”</td><td>Keep the URL, or redirect it to the closest matching page</td></tr>
+<tr><td>Every old page redirects to the home page</td><td>Match page to page. Google advises against sending many old URLs to one unrelated page</td></tr>
+<tr><td>Copy gets cut to make the design cleaner</td><td>Keep the content that answers what people search for</td></tr>
+<tr><td>A “noindex” setting is left on from testing</td><td>Check it on launch day</td></tr>
+<tr><td>Redirects are removed after a few months</td><td>Keep them at least a year, which is Google’s general advice</td></tr>
+</tbody></table>
+<p>Google covers this in its <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" target="_blank" rel="noopener">guide to moving a site</a>. Doing it yourself? Use our printable <a href="/post/website-redesign-seo-checklist">website redesign SEO checklist</a>.</p>`,
+      },
+      {
+        h: 'We did it to our own site first',
+        html: `<p>We rebuilt becausemarketing.net and moved it off a website builder. Every blog post kept its original address. Read <a href="/post/we-rebuilt-our-own-website">how and why we rebuilt our own website</a>.</p>`,
+      },
+    ],
+    process: {
+      title: 'How a redesign works',
+      steps: [
+        { name: 'Review', text: 'What ranks, what sells and what gets in the way today.' },
+        { name: 'Plan', text: 'Pages, URLs, redirects and copy agreed before design starts.' },
+        { name: 'Design & build', text: 'You approve the concept, then we build and test it.' },
+        { name: 'Launch & watch', text: 'We go live, submit the sitemap and follow the first weeks.' },
+      ],
+    },
+    faqs: [
+      { q: 'Will a website redesign hurt my SEO?', a: 'It can, if URLs change without redirects or ranking content disappears. Google says to expect temporary ranking movement with any significant change to a site. Careful URL mapping, redirects and preserved content lower the risk, but no one can honestly promise zero movement.' },
+      { q: 'How long does Google take to pick up a redesigned site?', a: 'Google says a medium-sized site can take a few weeks or more to show new URLs in place of old ones, and larger sites take longer. If your URLs stay the same, there is less for Google to relearn.' },
+      { q: 'How much does a website redesign cost?', a: 'It depends on the number of pages, features and how much copy needs work. You get a clear quote before work starts. You can pay 50% to start and 50% on delivery, or spread it over 12 months at 0% interest.' },
+      { q: 'Can you move my site to a different platform?', a: 'Yes. We build on Wix, Wix Studio, WordPress and Shopify, and we plan the redirects when a move changes your URLs.' },
+      { q: 'My traffic dropped after a redesign. Can you help?', a: 'Yes. Send us the site with the form above. We’ll look for missing redirects, blocked pages and lost content first, because those are common causes.' },
+      { q: 'What if I don’t like the new design?', a: 'With the 50% deposit option, our Happiness Guarantee lets you walk away after the design concept and owe nothing more. It doesn’t apply to 12-month installment plans.' },
+    ],
+    tool: { href: '/post/website-redesign-seo-checklist', label: 'Get the free checklist' },
+    posts: ['website-redesign-seo-checklist', 'signs-your-website-is-costing-you-leads', 'how-much-does-a-website-cost-in-houston'],
   },
 ];

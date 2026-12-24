@@ -8,6 +8,7 @@ import { CATEGORIES, TOOLS } from '../../data/blog';
 import IdeaPicker from '../../components/tools/IdeaPicker.astro';
 import RedesignChecklist from '../../components/tools/RedesignChecklist.astro';
 import SeoCost from '../../components/tools/SeoCost.astro';
+import CheckForm from '../../components/tools/CheckForm.astro';
 import PackageBuilder from '../../components/tools/PackageBuilder.astro';
 import { SITE } from '../../data/site';
 import { u, canonical, wixImg } from '../../data/url';
@@ -43,9 +44,11 @@ const WIDGETS = {
   'redesign-checklist': { slug: 'checklist', text: 'Your redesign SEO checklist' },
   'seo-cost': { slug: 'seo-cost-calculator', text: 'SEO cost calculator' },
   'package-builder': { slug: 'package-builder', text: 'Build my package' },
+  'marketing-check': { slug: 'marketing-check', text: 'Get a marketing check' },
 };
 const [before, after = ''] = html.split('<!--widget-->');
 if (p.data.widget) headings.splice((before.match(/<h[23] /g) ?? []).length, 0, { depth: 2, ...WIDGETS[p.data.widget] });
+if (p.data.widget === 'redesign-checklist') headings.push({ depth: 2, slug: 'redesign-check', text: 'Check my redesign' });
 if (faq.length) headings.push({ depth: 2, slug: 'faq', text: 'Frequently asked questions' });
 const path = `/post/${p.id}`;
 const url = canonical(path);
@@ -124,7 +127,8 @@ const ld = [{
         <div class="prose" data-prose>
           <Fragment set:html={before} />
           {p.data.widget === 'ideas' && <IdeaPicker />}
-          {p.data.widget === 'redesign-checklist' && <RedesignChecklist />}
+          {p.data.widget === 'redesign-checklist' && <><RedesignChecklist /><CheckForm kind="redesign" inPost /></>}
+          {p.data.widget === 'marketing-check' && <CheckForm kind="marketing" inPost />}
           {p.data.widget === 'seo-cost' && <SeoCost />}
           {p.data.widget === 'package-builder' && <PackageBuilder mode="full" inPost />}
           <Fragment set:html={after} />

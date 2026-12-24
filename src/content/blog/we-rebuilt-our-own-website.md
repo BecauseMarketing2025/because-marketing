@@ -52,4 +52,4 @@ faq:
 <li>Decide what every page is for before anyone designs it.</li>
 <li>Speed is a feature. Visitors notice it even when they can't name it.</li>
 </ul>
-<p>Thinking about your own rebuild? See <a href="/site-features">what's in every site we build</a>, estimate what a better site could earn with the <a href="/site-design-estimator">Website ROI Calculator</a>, or <a href="/project-submit-form">start a project</a>.</p>
+<p>Thinking about your own rebuild? Start with our <a href="/services/website-redesign">website redesign service</a>, see <a href="/site-features">what's in every site we build</a>, estimate what a better site could earn with the <a href="/site-design-estimator">Website ROI Calculator</a>, or <a href="/project-submit-form">start a project</a>.</p>

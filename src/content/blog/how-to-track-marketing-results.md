@@ -50,4 +50,4 @@ faq:
 <h2>A note on perfect data</h2>
 <p>Privacy changes and ad blockers mean no tracking setup sees everything. That's fine. You don't need perfect data to make better decisions, just consistent data. Read why done beats perfect in <a href="/post/the-problem-with-perfect-the-minimally-viable-product">The Problem with Perfect</a>.</p>
 <h2>Put numbers to it</h2>
-<p>Plug your spend, leads and average sale into the <a href="/marketing-roi-calculator">Marketing ROI Calculator</a> to see your break-even and return. Click-2-Client tracking is built into our <a href="/services/lead-generation">Lead Generation and SEO service</a>, so every report shows calls, forms and sales tied to their source.</p>
+<p>Plug your spend, leads and average sale into the <a href="/marketing-roi-calculator">Marketing ROI Calculator</a> to see your break-even and return. Click-2-Client tracking is built into our <a href="/services/lead-generation">Lead Generation and SEO service</a>, so every report shows calls, forms and sales tied to their source. If the numbers still don't make sense, a <a href="/services/marketing-consulting">marketing consultant</a> can read them with you.</p>

@@ -134,6 +134,7 @@ export const HERO_IMAGES: Record<string, { img: string; caption?: string }> = {
   'content-marketing': { img: 'seo-growth-stack.jpg', caption: 'Click value (what the same Google traffic would cost in ads) climbing for Shop Mattress Lab, Suave and Bedhead Marketing (SpyFu)' },
   'paid-advertising': { img: 'fb-ads.jpg' },
   'email-marketing': { img: 'email-confirmation.jpg' },
+  'website-redesign': { img: 'etx-mock.jpg', caption: 'East Texas Truck & Tire: one site on every screen' },
   'marketing-consulting': { img: 'guide-know-buyer.jpg' },
   'small-business-marketing': { img: 'logos-wall.jpg' },
   'social-media-packages': { img: 'fb-page-imac.jpg' },
