@@ -1,0 +1,107 @@
+---
+// One line: its clip on top, everything it's printed on, then the other lines.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Clip from '../../../components/Clip.astro';
+import LineTiles from '../../../components/LineTiles.astro';
+import Price from '../../../components/Price.astro';
+import { BLANKS, LINES, SHIPPING, SHOP, shopVisible, type Line } from '../../../data/shop';
+import { SITE } from '../../../data/site';
+import { u } from '../../../data/url';
+
+export function getStaticPaths() {
+  return shopVisible ? LINES.map((line) => ({ params: { line: line.slug }, props: { line } })) : [];
+}
+const { line } = Astro.props as { line: Line };
+const path = `/shop/lines/${line.slug}`;
+const crumbs = [{ name: 'Shop', href: '/shop' }, { name: line.name, href: path }];
+const stills = import.meta.glob<{ default: ImageMetadata }>('../../../assets/shop/video/*-wide.webp', { eager: true });
+const pics = import.meta.glob<{ default: ImageMetadata }>('../../../assets/shop/looks/*/*.webp', { eager: true });
+const keys = Object.keys(pics).sort();
+const items = line.items.map((item) => ({ item, kind: BLANKS[item.blank].kind, src: pics[keys.find((k) => k.includes(`/looks/${item.slug}/`))!].default }));
+const kinds = items.map((x) => x.kind.toLowerCase());
+const list = kinds.length > 1 ? `${kinds.slice(0, -1).join(', ')} and ${kinds.at(-1)}` : kinds[0];
+const jsonLd = !SHOP.live ? [] : [{
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: line.name, url: `${SITE.canonical}${path}`,
+  mainEntity: { '@type': 'ItemList', itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.item.name, url: `${SITE.canonical}/shop/${x.item.slug}` })) },
+}];
+---
+<Base title={`${line.name}: The Whole Line`} description={`Everything in the ${line.name} line from Because Marketing: ${list}. Original art, made to order, with free shipping in the contiguous US.`} path={path} crumbs={crumbs} noindex={!SHOP.live} jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="hero__pic"><Clip eager name={`${line.slug}-wide`} still={stills[`../../../assets/shop/video/${line.slug}-wide.webp`].default} alt={`${line.items[0].name}, on a model`} widths={[640, 960, 1280]} sizes="(max-width: 860px) 100vw, 76vw" /></div>
+    <div class="hero__text">
+      <Breadcrumbs items={crumbs} />
+      <h1 class="h1">{line.name}</h1>
+      <p>{line.text}</p>
+      <p class="hero__ship">{SHIPPING}.</p>
+    </div>
+  </section>
+  <section class="wrap all" aria-labelledby="all-title">
+    <h2 class="h2" id="all-title">{items.length > 1 ? 'Get it on' : 'Get the shirt'}</h2>
+    <ul class="all__items" data-n={items.length}>
+      {items.map((x) => (
+        <li><a href={u(`/shop/${x.item.slug}`)}>
+          <span class="all__pic"><Image src={x.src} alt="" widths={[400, 640, 1000]} sizes="(max-width: 700px) 92vw, 600px" loading="lazy" /></span>
+          <b>{x.item.name}</b>
+          {items.length === 1 && <span class="all__text">{x.item.text}</span>}
+          <span class="all__line">{x.kind}<Price item={x.item} /></span>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+  <section class="wrap more" aria-labelledby="more-title">
+    <h2 class="h2" id="more-title">More lines</h2>
+    <LineTiles except={line.slug} />
+    <a class="btn btn--ghost" href={u('/shop')}>See the whole shop</a>
+  </section>
+</Base>
+<style>
+  .hero { position: relative; isolation: isolate; overflow: hidden; padding-top: var(--header-h); }
+  .hero__pic { position: relative; aspect-ratio: 16 / 9; }
+  .hero__pic :global(.clip__pic) { object-position: 50% 50%; }
+  .hero__text h1 { margin: 0; font-size: clamp(38px, 4.4vw, 62px); }
+  .hero__text p { margin: 18px 0 0; font-size: 18px; }
+  .hero__text .hero__ship { font-size: 15px; color: var(--ink-2); }
+  .all { padding-block: clamp(48px, 6vw, 84px); }
+  .all h2, .more h2 { margin: 0 0 clamp(24px, 3vw, 38px); }
+  .all__items { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(28px, 3vw, 40px) clamp(14px, 1.8vw, 26px); margin: 0; padding: 0; list-style: none; }
+  .all__items li { grid-column: span 2; }
+  .all__items:is([data-n='2'], [data-n='4']) li { grid-column: span 3; }
+  /* Five: three, then two bigger ones. */
+  .all__items[data-n='5'] li:nth-child(n + 4) { grid-column: span 3; }
+  .all__items[data-n='5'] li:nth-child(n + 4) .all__pic { aspect-ratio: 3 / 2; }
+  .all__items a { display: block; color: var(--ink); text-decoration: none; }
+  .all__pic { display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-lg); background: var(--bg-2); }
+  .all__items:is([data-n='2'], [data-n='4']) .all__pic { aspect-ratio: 1 / .9; }
+  .all__pic :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .all__items b { display: block; margin-top: 16px; font-size: 19px; line-height: 1.3; }
+  .all__items a:hover b { color: var(--fire-3); }
+  .all__line { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; color: var(--ink-2); }
+  .all__line :global(.rk__price) { color: var(--ink); font-weight: 700; }
+  /* One thing so far: its picture with the words beside it. */
+  @media (min-width: 701px) {
+    .all__items[data-n='1'] li { grid-column: 1 / -1; }
+    .all__items[data-n='1'] a { display: grid; grid-template: 1fr auto auto 1fr / 1.1fr 1fr; column-gap: clamp(28px, 5vw, 72px); }
+    .all__items[data-n='1'] .all__pic { grid-row: 1 / -1; aspect-ratio: 1 / .9; }
+    .all__items[data-n='1'] b { align-self: end; font-size: 28px; }
+    .all__items[data-n='1'] .all__line { justify-content: start; gap: 20px; margin-top: 16px; }
+  }
+  .all__text { display: block; margin-top: 8px; color: var(--ink-2); }
+  .more { padding-bottom: clamp(56px, 7vw, 96px); }
+  .more .btn { margin-top: 34px; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .all__pic :global(img) { transition: transform .8s var(--ease-out); }
+    .all__items a:hover .all__pic :global(img) { transform: scale(1.03); }
+  }
+  @media (max-width: 860px) { .hero__text { padding: 24px var(--gutter) 0; } }
+  @media (max-width: 700px) { .all__items li, .all__items[data-n] li, .all__items[data-n='5'] li:nth-child(n + 4) { grid-column: 1 / -1; } }
+  /* The picture fades into the page on its right, where the words are. */
+  @media (min-width: 861px) {
+    .hero__pic { width: min(76%, 1480px); max-height: calc(100vh - var(--header-h)); }
+    .hero__pic::after { content: ''; position: absolute; inset: 0 -1px 0 0; pointer-events: none; background: linear-gradient(90deg, transparent 58%, var(--bg) 99%); }
+    .hero__pic :global(.clip__play) { top: 16px; right: auto; bottom: auto; left: 16px; }
+    .hero__text { position: absolute; z-index: 1; top: calc(50% + var(--header-h) / 2); right: max(var(--gutter), calc((100vw - 1240px) / 2)); width: min(32%, 430px); transform: translateY(-50%); }
+  }
+</style>

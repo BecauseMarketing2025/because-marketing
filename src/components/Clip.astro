@@ -1,0 +1,40 @@
+---
+// A short silent clip over its own first frame. It loads and plays only while in view, and its button pauses it.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+import { u } from '../data/url';
+interface Props { name: string; still: ImageMetadata; alt: string; widths: number[]; sizes: string; /** For a clip at the top of a page. */ eager?: boolean }
+const { name, still, alt, widths, sizes, eager = false } = Astro.props;
+---
+<div class="clip" data-clip>
+  <Image class="clip__pic" src={still} alt={alt} widths={widths} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+  <video class="clip__pic clip__video" data-src={u(`/shop-video/${name}.mp4`)} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <button type="button" class="clip__play" aria-label="Play the video"><Icon name="play" /></button>
+</div>
+<style>
+  .clip { position: absolute; inset: 0; overflow: hidden; }
+  .clip__pic { width: calc(100% + 1px); max-width: none; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  /* The clip fades in over its own first frame, so there's never an empty picture. */
+  .clip__video { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; }
+  .clip__video.is-ready { opacity: 1; }
+  .clip__play { position: absolute; right: 16px; bottom: 16px; z-index: 2; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid rgba(255, 233, 210, .3); border-radius: 50%; background: rgba(18, 8, 5, .7); color: #fff3e4; cursor: pointer; }
+  .clip__play:hover { border-color: var(--fire-3); }
+  .clip__play :global(svg) { width: 20px; height: 20px; }
+  .clip__play.is-playing :global(svg) { display: none; }
+  .clip__play.is-playing::before { content: ''; width: 12px; height: 15px; border: solid currentColor; border-width: 0 4px; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-clip]').forEach((clip) => {
+    const video = clip.querySelector('video')!;
+    const button = clip.querySelector('button')!;
+    // Once someone pauses it, it stays paused.
+    let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const play = () => { if (!video.src) video.src = video.dataset.src!; video.play().catch(() => {}); };
+    const label = () => { button.classList.toggle('is-playing', !video.paused); button.setAttribute('aria-label', video.paused ? 'Play the video' : 'Pause the video'); };
+    video.addEventListener('playing', () => { video.classList.add('is-ready'); label(); });
+    video.addEventListener('pause', label);
+    button.addEventListener('click', () => { wanted = video.paused; if (wanted) play(); else video.pause(); });
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && wanted) play(); else video.pause(); }, { threshold: .5 }).observe(video);
+  });
+</script>

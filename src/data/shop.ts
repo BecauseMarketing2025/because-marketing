@@ -189,6 +189,22 @@ export const SAME_ART = [
   ['phoenix-snapback', 'phoenix-beanie', 'phoenix-fanny-pack', 'phoenix-rocks-glass'],
   ['phoenix-high-tops', 'phoenix-high-tops-womens', 'phoenix-flame-socks'],
 ];
+/**
+ * A line is one saying and everything it's printed on. Each has a page at /shop/lines/<slug>, named after its first shirt.
+ * The page's looping hero is public/shop-video/<slug>-wide.mp4 (made by merch-store/mockup-source/line-hero.py in the project files).
+ */
+const lines: { slug: string; name: string; text: string }[] = [
+  { slug: 'because-you-noticed', name: 'Because: You Noticed', text: 'You looked. Everybody does. That’s the whole idea.' },
+  { slug: 'burning-desire', name: 'Burning Desire', text: 'For people who want it badly enough to get a little scorched.' },
+  { slug: 'its-good-being-hot', name: 'It’s Good Being Hot', text: 'Pull up a lawn chair. The flames aren’t going anywhere and neither are you.' },
+  { slug: 'your-brand-on-fire', name: 'Your Brand On Fire', text: 'It’s what we do for a living. Now you can wear it.' },
+  { slug: 'too-hot-to-not', name: 'Too Hot to Not', text: 'Some ideas are too good to sit on. Foot down, windows open.' },
+  { slug: 'just-ad-gas', name: 'Just Ad Gas', text: 'You already have the spark. And yes, we spelled it that way on purpose.' },
+  { slug: 'cant-ignore-a-fire', name: 'Can’t Ignore a Fire', text: 'Nobody has ever driven past one without looking.' },
+  { slug: 'theres-smoke', name: 'There’s Smoke', text: 'You know how the rest of it goes.' },
+];
+export const LINES = lines.map((l) => ({ ...l, items: (SAME_ART.find((set) => set.includes(l.slug)) ?? [l.slug]).map((s) => PRODUCTS.find((p) => p.slug === s)!) }));
+export type Line = (typeof LINES)[number];
 export const [FEATURED, ...others] = PRODUCTS;
 export const RACK = others.filter((p) => BLANKS[p.blank].cut);
 /** Everything that doesn't hang: the home page's shelf. */

@@ -6,7 +6,7 @@ import ShopRows from '../../components/ShopRows.astro';
 import { getImage, Image } from 'astro:assets';
 import ItemGallery from '../../components/ItemGallery.astro';
 import Icon from '../../components/Icon.astro';
-import { BLANKS, pricesNow, pricesWas, priceVaries, PRODUCTS, SAME_ART, SHIPPING, SHOP, shopOpen, shopVisible, type Product } from '../../data/shop';
+import { BLANKS, LINES, pricesNow, pricesWas, priceVaries, PRODUCTS, SAME_ART, SHIPPING, SHOP, shopOpen, shopVisible, type Product } from '../../data/shop';
 import { SITE } from '../../data/site';
 import { u } from '../../data/url';
 import '../../styles/garment.css';
@@ -37,6 +37,7 @@ const on = hangs(more[0]) ? 'rack' : more.every((p) => BLANKS[p.blank].group ===
 const sameArt = (SAME_ART.find((set) => set.includes(item.slug)) ?? []).filter((s) => s !== item.slug).slice(0, 3)
   .map((s) => PRODUCTS.find((p) => p.slug === s)!)
   .map((p) => ({ item: p, src: (pics[`../../assets/shop/real/${p.slug}.webp`] ?? pics['../../assets/shop/phoenix-snapback.webp']).default }));
+const line = LINES.find((l) => l.items.includes(item));
 const start = Math.max(0, blank.sizes.indexOf(blank.start ?? 'L')); // the size picked at first
 const cost = item.prices.map((_, i) => Number(pricesNow(item)[i].slice(1)));
 const flat = (pics[`../../assets/shop/real/${item.slug}.webp`] ?? pics['../../assets/shop/phoenix-snapback.webp']).default;
@@ -97,6 +98,7 @@ const jsonLd = !SHOP.live ? [] : [{
             ))}</ul>
           </div>
         )}
+        {line && <a class="same__line" href={u(`/shop/lines/${line.slug}`)}>See the whole {line.name} line</a>}
         <ul class="item__facts">{blank.facts.map((f) => <li>{f}</li>)}{item.back === 'back-logo' && <li>Our small phoenix logo and website below the back collar</li>}</ul>
         {blank.chart && (
           <details class="item__chart" id="size-chart">
@@ -173,6 +175,7 @@ const jsonLd = !SHOP.live ? [] : [{
   .buy__trust li { display: flex; gap: 12px; }
   .buy__trust b { color: var(--ink); }
   .buy__trust :global(svg) { flex: none; width: 20px; height: 20px; margin-top: 1px; color: var(--fire-3); }
+  .same__line { display: inline-block; margin-top: 14px; padding-block: 8px; color: var(--fire-3); font-weight: 600; text-underline-offset: 4px; }
   .same { margin-top: 28px; }
   .same h2 { margin: 0 0 12px; font: 700 16px/1.3 var(--body); text-transform: none; letter-spacing: 0; }
   .same ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
