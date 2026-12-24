@@ -401,3 +401,15 @@ dialog{background:#fff;border-color:#1d1b1914;box-shadow:0 30px 90px #4a423847}d
 /* wide pages have room for the video sign beside the title; small screens carry it on the picture */
 .has{display:none}.opener.right:not(.single *) .tracks:not(.few) .vid{display:none}.opener.right:not(.single *) .tracks:not(.few) .has{display:inline-block;vertical-align:-3px;margin-left:8px;color:var(--c)}.has svg{display:block!important;width:17px;height:17px;stroke-width:1.7}
 .brief li:nth-child(2) i{background-position:50% 42%!important}
+
+/* ---------- TYPE: Brandon's B41N font kit. Display for titles and quotes, Engraved only where it is large enough for its grooves to show.
+   One weight, tracking at zero. Small text and controls stay in Inter. ---------- */
+@font-face{font-family:'B41N Display';src:url(type/B41N-Display.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'B41N Engraved';src:url(type/B41N-Engraved.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{--display:'B41N Display',Georgia,serif;--engraved:'B41N Engraved','B41N Display',Georgia,serif;font-synthesis:none}
+.page.page :is(h1,h2,h3,blockquote,blockquote p,.lead),.cover.cover .sub,.page .how b,.contents .n b,.contents .q,.contents .pg,.page.brief li button,.pick b,dialog h2,#lname,.slt b{font-weight:400!important;font-stretch:100%!important;letter-spacing:0!important}
+.contents .q,.contents .pg,.brief li b{font-variant-ligatures:none} /* "41" would join up like the logo */
+.page h2{line-height:1.02}.title .mid h1{line-height:1.04}.poster blockquote p{line-height:1.08!important}.song blockquote{line-height:1.2}
+.page .how b{font-size:20px}.contents .n b{font-size:23px}.brief:not(.single *) li button{font-size:23px}.brief li b{font:650 22px/1 var(--body)}.contents .pg{font:650 19px/1 var(--body)!important}.contents .q{font:600 17px/1.1 var(--body)!important}
+.wall span{font-family:var(--body)}
+.opener.right:not(.single *)>h2,.opener.right:not(.single *) .scroll>h2{font-family:var(--engraved);font-size:72px;line-height:1}
