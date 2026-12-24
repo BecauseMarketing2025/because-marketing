@@ -5,6 +5,7 @@ import Icon from './Icon.astro';
 import { SERVICES, TOOLS, RESOURCES, SITE } from '../data/site';
 import { LISTED as WORK } from '../data/work';
 import { u } from '../data/url';
+import ShopCallout from './ShopCallout.astro';
 import { shopVisible } from '../data/shop';
 
 const groups = ['Build', 'Grow', 'Sell'] as const;
@@ -149,7 +150,6 @@ const path = Astro.url.pathname;
               <li><a class="mega__res" href={u('/about#values')}><strong>What we believe</strong><small>The fine print we live by.</small></a></li>
               <li><a class="mega__res" href={u('/about#where')}><strong>Where we are</strong><small>Houston, Texas. Serving clients nationwide.</small></a></li>
               <li><a class="mega__res" href={u('/industries')}><strong>Industries we serve</strong><small>Trades, healthcare, builders, brands, B2B and more.</small></a></li>
-              {shopVisible && <li><a class="mega__res" href={u('/shop')}><strong>Shop</strong><small>Shirts, hats, mugs and more with our phoenix on them.</small></a></li>}
             </ul>
           </div>
           <div class="mega__col">
@@ -175,12 +175,15 @@ const path = Astro.url.pathname;
           </aside>
         </div>
       </section>
+
+      {shopVisible && <div class="mega__shop"><ShopCallout variant="strip" /></div>}
     </div>
   </div>
 
   <!-- ===== Mobile menu ===== -->
   <div class="mm" id="mobile-menu" data-mobile hidden style={`--mark:url(${u('/brand/phoenix-mark.png')})`}>
     <nav class="mm__inner" aria-label="Mobile">
+      {shopVisible && <ShopCallout variant="card" />}
       <details class="mm__group">
         <summary>Services</summary>
         <ul>{SERVICES.map((s) => <li><a href={u(s.href)}><span class="icon"><Icon name={s.icon} /></span>{s.name}</a></li>)}<li><a href={u('/services')}>All services →</a></li></ul>
@@ -199,7 +202,6 @@ const path = Astro.url.pathname;
       </details>
       <a class="mm__link" href={u('/industries')}>Industries</a>
       <a class="mm__link" href={u('/about')}>About</a>
-      {shopVisible && <a class="mm__link" href={u('/shop')}>Shop</a>}
       <div class="mm__cta">
         <a class="btn btn--fire" href={u('/project-submit-form')}>Start a project</a>
         <a class="btn btn--ghost" href={SITE.calendly} target="_blank" rel="noopener">Book a 15-min call</a>
@@ -250,6 +252,8 @@ const path = Astro.url.pathname;
   .mega__inner { position: relative; padding-block: 28px 34px; }
   .mega__panel { display: none; gap: 28px; grid-template-columns: 1fr 340px; animation: megaIn .45s var(--ease-out); }
   .mega__panel.is-active { display: grid; }
+  .mega__shop { margin-top: 24px; }
+  .mm__inner > :global(.callout) { margin-bottom: 14px; }
   @keyframes megaIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
   .mega__label { font: 700 11px/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
   /* Build, Grow and Sell share one row grid (subgrid), so the items in each row line up at the top. */
@@ -331,6 +335,7 @@ const path = Astro.url.pathname;
   .mm__phone { display: inline-flex; gap: 8px; align-items: center; justify-content: center; padding: 12px; color: var(--ink-2); text-decoration: none; font-weight: 600; }
   .mm__phone :global(svg) { width: 16px; }
 
+  @media (max-height: 760px) { .mega__inner { padding-block: 18px 16px; } .mega__shop { margin-top: 12px; } .mega .mega__svc { padding-block: 6px; } }
   @media (max-width: 1100px) { .hdr__phone { display: none; } }
   @media (max-width: 960px) {
     .hdr__nav, .mega { display: none !important; }
