@@ -76,7 +76,7 @@ function songBlock(s) {
   const facts = [s.voice && (s.voice === 'Duet' ? 'Male and female duet' : `${s.voice} voice`), COUNTRY.includes(s.col.id) ? s.col.genre : s.tags.join(', ') || (s.col.id === 'singles' ? '' : s.col.genre)].filter(Boolean).join(' · ');
   const status = s.status === 'unavailable' ? '<span class="tag off">Unavailable</span>' : s.status === 'available' ? '<span class="tag">Available</span>' : '';
   return `<article class="song ${s.style || s.lyric ? '' : 'bare'}" data-song="${s.id}">
-    <div class="look" role="button" tabindex="0" data-listen="${s.id}" aria-label="Watch ${esc(s.title)} play">${art(s)}<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></div>
+    <div class="look" role="button" tabindex="0" data-listen="${s.id}" aria-label="Watch ${esc(s.title)} play">${art(s)}<b class="grow"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></b></div>
     <div class="name"><h3>${esc(s.title)}${s.explicit ? ' <abbr title="Explicit lyrics">E</abbr>' : ''}</h3></div>
     ${s.video ? `<div class="reel"><button data-watch="${s.id}" aria-label="Watch the ${esc(s.title)} video">${I.film}<span>Watch the video</span></button></div>` : ''}
     <div class="body">
