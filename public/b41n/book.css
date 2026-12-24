@@ -494,3 +494,9 @@ html:not(.single) #where{width:262px}
 .rail input:active::-webkit-slider-thumb{cursor:grabbing;transform:scale(.966);filter:brightness(.96)}.rail input:active::-moz-range-thumb{cursor:grabbing;transform:scale(.966);filter:brightness(.96)}
 .rail input:focus-visible{outline:none}.rail input:focus-visible::-webkit-slider-thumb{outline:3px solid #593220;outline-offset:2px}.rail input:focus-visible::-moz-range-thumb{outline:3px solid #593220;outline-offset:2px}
 @media(max-width:820px){.rail{height:32px}#where{width:176px}.slide{--tw:44px;--th:32px;--gr:14px}}
+
+/* the page name rides above the handle; the slider itself sits on the page's center line */
+.rail{height:60px;align-items:flex-end}
+.rail .ticks{display:none}
+html .slide #where{position:absolute;left:0;bottom:calc(100% + 2px);width:max-content;max-width:calc(100vw - 24px);line-height:20px;text-align:center;pointer-events:none;overflow:visible;transform:translateX(var(--wx,0px))}
+@media(max-width:820px){.rail{height:52px}html .slide #where{bottom:100%;line-height:18px}}
