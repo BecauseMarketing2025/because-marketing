@@ -44,7 +44,7 @@ const jsonLd = !SHOP.live ? [] : [{
   </section>
   <section class="wrap all" aria-labelledby="all-title">
     <h2 class="h2" id="all-title">{items.length > 1 ? 'Get it on' : 'Get the shirt'}</h2>
-    <ul class="all__items" data-n={items.length} data-over={items.length > 1 ? items.length % 3 : 0}>
+    <ul class:list={["all__items", { "is-long": items.length > 6 }]} data-n={items.length} data-over={items.length > 1 ? items.length % 3 : 0}>
       {items.map((x) => (
         <li><a href={u(`/shop/${x.item.slug}`)}>
           <span class:list={['all__pic', x.alone && 'is-alone']}><Image src={x.src} alt="" widths={[400, 640, 1000]} sizes="(max-width: 700px) 92vw, 600px" loading="lazy" /></span>
@@ -100,7 +100,15 @@ const jsonLd = !SHOP.live ? [] : [{
     .all__items a:hover .all__pic :global(img) { transform: scale(1.03); }
   }
   @media (max-width: 860px) { .hero__text { padding: 24px var(--gutter) 0; } }
-  @media (max-width: 700px) { .all__items li { grid-column: 1 / -1; } }
+  @media (max-width: 700px) {
+    .all__items li { grid-column: 1 / -1; }
+    /* A long line goes two to a row. */
+    .all__items.is-long li { grid-column: span 3; }
+    .all__items.is-long li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .all__items.is-long b { margin-top: 12px; font-size: 16px; }
+    .all__items.is-long .all__line { display: block; font-size: 15px; }
+    .all__items.is-long .all__line :global(.rk__price) { display: block; margin-top: 2px; }
+  }
   /* The picture fades into the page on its right, where the words are. */
   @media (min-width: 861px) {
     .hero__pic { width: min(76%, 1480px); max-height: calc(100vh - var(--header-h)); }
