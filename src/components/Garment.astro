@@ -24,8 +24,8 @@ const blank = BLANKS[item.blank];
 const { kind, cut = 'tee' } = blank;
 const neck = { tee: teeNeck, hoodie: hoodieNeck, cap: null }[cut];
 const hanger = cut === 'cap' ? { src: capHook.src, width: 40, height: 124 } : { src: hangerSvg.src, width: 160, height: 92 };
-// Without a print of its own, a back is the plain garment, as it ships. There's no picture of the hat from behind.
-const back = turns && (item.back ?? { tee: 'back-tee', hoodie: 'back-hoodie', cap: undefined }[cut]);
+// Without a print of its own, a back is the plain garment, as it ships.
+const back = turns && (item.back ?? { tee: 'back-tee', hoodie: 'back-hoodie', cap: 'back-cap' }[cut]);
 const href = u(`/shop/${item.slug}`);
 // What the cart panel needs to add this item (Cart.astro)
 const add = buy && JSON.stringify({
