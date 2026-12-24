@@ -3,24 +3,26 @@
 <head>
 <meta charset="utf-8">
 <title>B41N Song Catalog</title>
-<meta name="claude:search" content="An interactive flip book of the B41N song catalog for artists, managers, publishers and labels. Turn the pages, play every demo, read lyrics, search by voice or genre, and build a shortlist to email. Dark, gold and fire coloured, like a hardcover coffee-table book.">
+<meta name="claude:search" content="An interactive flip book of the B41N song catalog for artists, managers, publishers and labels. Turn the pages, play every demo, read lyrics, search by voice or genre, and build a shortlist to email. A bright gallery book with a sculpted picture for every song.">
 <meta name="description" content="Turn the pages, press play. The B41N song catalog by Texas songwriter Brandon J. Bain, for artists, managers, publishers and labels.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Unlisted, like /b41n: shared by link, kept out of search. Remove this line to let Google list it. -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0b0a0c">
+<meta name="theme-color" content="#efedea">
 <meta property="og:type" content="website">
 <meta property="og:title" content="B41N Song Catalog">
 <meta property="og:description" content="Turn the pages, press play. Songs by Brandon J. Bain for artists, managers, publishers and labels.">
 <meta property="og:url" content="https://www.becausemarketing.net/b41n/">
 <meta property="og:image" content="https://www.becausemarketing.net/b41n/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../favicon-48.png">
+<link rel="icon" href="img/logo/icon.png">
+<link rel="apple-touch-icon" href="img/logo/touch.png">
 <link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/cover.webp" as="image">
+<link rel="preload" href="img/form/cover-p.webp" as="image">
 <link rel="stylesheet" href="book.css">
 </head>
 <body>
+<div id="room" aria-hidden="true"></div>
 <canvas id="embers" aria-hidden="true"></canvas>
 
 <header class="top">
@@ -43,7 +45,7 @@
 
 <div class="dock"><p class="hint" id="hint"></p>
 <section class="player" id="player" aria-label="Player" hidden>
-  <button class="pcover" id="pcover" aria-label="Turn to this song"></button>
+  <button class="pcover" id="pcover" aria-label="Open the listening view"></button>
   <div class="pinfo"><strong id="ptitle"></strong><span id="pcol"></span></div>
   <div class="pctl">
     <button id="pprev" aria-label="Previous song"><svg viewBox="0 0 24 24" class="solid"><path d="M6 5h2.4v14H6zM20 5v14L9.6 12z"/></svg></button>
@@ -64,8 +66,20 @@
 
 <dialog id="lyrics" aria-label="Lyrics">
   <header><h2 id="ltitle"></h2><button class="x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></header>
+  <div id="lart"></div>
   <div id="ltext"></div>
   <p class="rights">© Brandon J. Bain. All rights reserved.</p>
+</dialog>
+
+<dialog id="listen" aria-label="Listening view">
+  <div id="lstage"><img id="lpic" alt=""><canvas id="lcanvas" aria-hidden="true"></canvas><button id="lwatch" hidden><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg><span>Watch the video</span></button></div>
+  <button class="x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div id="lside">
+    <p id="lcol"></p><h1 id="lname"></h1><p id="lstory"></p>
+    <div class="deck" id="ldeck"></div>
+    <div id="lacts"><button id="lprev" aria-label="Previous song"><svg viewBox="0 0 24 24" class="solid"><path d="M6 5h2.4v14H6zM20 5v14l-10.4-7z"/></svg></button><button id="lnext" aria-label="Next song"><svg viewBox="0 0 24 24" class="solid"><path d="M15.6 5H18v14h-2.4zM4 5l10.4 7L4 19z"/></svg></button><button id="lmark" class="mark" aria-label="Add to shortlist"><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg></button><button id="lpage" class="txt">Go to its page</button></div>
+    <div id="lwords"></div>
+  </div>
 </dialog>
 
 <div id="toast" role="status"></div>
