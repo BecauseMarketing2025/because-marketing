@@ -15,15 +15,17 @@ export type Tag = 'Most popular' | 'New' | 'On sale' | 'Staff pick' | 'Hot' | 'G
 /** How a garment hangs on the rack (components/Garment.astro). Things without a cut stand on a shelf. */
 export type Cut = 'tee' | 'hoodie' | 'cap';
 /** The shop's sections, in order. Empty ones don't show. */
-export const GROUPS = ['Shirts & hoodies', 'Hats', 'Mugs & drinkware', 'Bags', 'Shoes & socks', 'Extras'] as const;
+export const GROUPS = ['Shirts & hoodies', 'Hats', 'Swim & leggings', 'Mugs & drinkware', 'Bags', 'Shoes & socks', 'Stickers', 'Posters', 'Extras'] as const;
 export type Group = (typeof GROUPS)[number];
+/** Sections that go up on the wall instead of on a rail or a shelf, with how many to a row. */
+export const WALL: Partial<Record<Group, number>> = { 'Swim & leggings': 2, Stickers: 5, Posters: 4 };
 
 /**
  * What a design is printed on: the exact Printful product, its facts, and Printful's own measurements in inches.
  * `arrives` is Printful's own US delivery estimate in days, read Dec 24 2026. It moves with the season, so check it again before going live.
  * `slow` is the note on item pages for things that can take longer than the rest of the shop (Brandon, Dec 24 2026).
  */
-export type Blank = { group: Group; cut?: Cut; kind: string; noun: string; blank: string; color?: string; facts: string[]; sizes: string[]; start?: string; arrives: string; slow?: string; fit?: string; chart?: [size: string, width: string, length: string][] };
+export type Blank = { group: Group; cut?: Cut; kind: string; noun: string; blank: string; color?: string; facts: string[]; sizes: string[]; start?: string; arrives: string; slow?: string; fit?: string; chart?: string[][]; /** For charts that aren't a garment's width and length: their column names, and what they measure. */ chartOf?: { heads: string[]; note: string } };
 const blanks = {
   tee: {
     group: 'Shirts & hoodies', cut: 'tee', kind: 'Heavyweight tee', noun: 'shirt', blank: 'Comfort Colors 1717', arrives: '5 to 15', slow: 'Shirts can take longer than the rest of the shop, up to 15 days. Order early if you need one by a certain day.',
@@ -52,6 +54,30 @@ const blanks = {
     group: 'Hats', kind: 'Embroidered beanie', noun: 'beanie', blank: 'Yupoong 1501KC', arrives: '6 to 9',
     facts: ['Yupoong cuffed beanie in black', '100% acrylic', 'Wash it by hand', 'Stitched to order'],
     sizes: ['One size'],
+  },
+  swimsuit: {
+    group: 'Swim & leggings', kind: 'One-piece swimsuit', noun: 'swimsuit', blank: 'All-Over Print One-Piece Swimsuit', arrives: '5 to 7',
+    facts: ['78% recycled polyester, 22% elastane', 'UPF 50+ sun protection', 'Scoop neck, low scoop back, cheeky fit', 'Double-layer front', 'Made to order'],
+    sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'], start: 'M',
+    chartOf: { heads: ['Half chest', 'Half hip', 'Length'], note: 'Inches, with the swimsuit laid flat and not stretched. Double the chest and hip numbers to go all the way around.' },
+    chart: [['XS', '12¼', '13⅝', '25¾'], ['S', '13', '14⅜', '26⅛'], ['M', '13¾', '15⅛', '26⅝'], ['L', '14⅝', '16', '27'], ['XL', '16⅛', '17½', '27¾'], ['2XL', '17¾', '19⅛', '28½'], ['3XL', '19¼', '20⅝', '29⅜']],
+  },
+  leggings: {
+    group: 'Swim & leggings', kind: 'Yoga leggings', noun: 'pair', blank: 'All-Over Print Yoga Leggings', arrives: '5 to 7',
+    facts: ['78% recycled polyester, 22% elastane', 'Four-way stretch, moisture-wicking, UPF 50+', 'Raised waistband with BCM on the front and back', 'Flat seams and a triangle gusset', 'Made to order'],
+    sizes: ['XS', 'S', 'M', 'L', 'XL'], start: 'M',
+    chartOf: { heads: ['Waist', 'Hips', 'Inseam'], note: 'Inches. Waist and hips are your own measurements, all the way around. Inseam is the leggings’.' },
+    chart: [['XS', '25¼', '35⅜', '27⅛'], ['S', '26¾', '37', '27½'], ['M', '28⅜', '38⅝', '28'], ['L', '31½', '41¾', '28¾'], ['XL', '34⅝', '44⅞', '29½']],
+  },
+  sticker: {
+    group: 'Stickers', kind: 'Kiss-cut sticker', noun: 'sticker', blank: 'Kiss-Cut Stickers', arrives: '7 to 9', color: '',
+    facts: ['Glossy vinyl that resists water, scratches and sun', 'Peels off a square backing sheet', 'Thin white border around the design', 'Printed to order'],
+    sizes: ['4 × 4 in', '5.5 × 5.5 in'],
+  },
+  poster: {
+    group: 'Posters', kind: 'Matte poster', noun: 'poster', blank: 'Enhanced Matte Paper Poster (in)', arrives: '3 to 6', color: '',
+    facts: ['Thick matte paper, 10.3 mil', 'Museum-quality print', 'Comes unframed', 'Printed to order'],
+    sizes: ['12 × 16 in', '18 × 24 in'],
   },
   mug: {
     group: 'Mugs & drinkware', kind: 'Glossy mug', noun: 'mug', blank: 'Black Glossy Mug, 11 oz', arrives: '5 to 7',
@@ -173,26 +199,82 @@ export const PRODUCTS: Product[] = [
     text: 'The skeleton keeps the heat, and your drink stays cold.' },
   { slug: 'burning-desire-candle', name: 'Burning Desire Candle', blank: 'candle', tag: 'Gift Idea', prices: [27], wixProductId: 'dc2e43c8-1813-463e-b5ce-64203b470cc6',
     text: 'The heart, the thorns and the roses, with a real flame on top.' },
+  { slug: 'phoenix-swimsuit', name: 'Phoenix Swimsuit', blank: 'swimsuit', prices: [42, 42, 42, 42, 42, 44, 47], wixProductId: '11986692-c543-46aa-a174-ca95e8469c0e',
+    text: 'The whole phoenix, wings up, from neckline to hip. Nobody will lose you at the beach.' },
+  { slug: 'phoenix-leggings', name: 'Phoenix Leggings', blank: 'leggings', prices: [47, 47, 47, 47, 47], wixProductId: '56d3626c-e626-4f3c-9470-093da8045100',
+    text: 'One wing up each leg. Leg day was going to burn anyway.' },
+  { slug: 'sticker-phoenix-logo', name: 'Phoenix Logo Sticker', blank: 'sticker', prices: [9, 10], wixProductId: '92a21a36-2997-434f-9460-03325653e412',
+    text: 'Our phoenix and our letters. Stick it on something fast.' },
+  { slug: 'sticker-your-brand-on-fire', name: 'Your Brand On Fire Sticker', blank: 'sticker', prices: [9, 10], wixProductId: '40b8a1f6-848b-47e0-ba15-deb8f28a711d',
+    text: 'The phoenix and its flames, for a laptop that means business.' },
+  { slug: 'sticker-burning-desire', name: 'Burning Desire Sticker', blank: 'sticker', prices: [9, 10], wixProductId: 'fdd2d702-ae27-41ce-be51-eb4869d71a50',
+    text: 'The tattoo heart, without the needle.' },
+  { slug: 'sticker-too-hot-to-not', name: 'Too Hot to Not Sticker', blank: 'sticker', prices: [9, 10], wixProductId: '6ad24013-edbf-4c4d-a3c6-c5fd1d9d37e8',
+    text: 'A black hot rod for the back of your not-so-hot rod.' },
+  { slug: 'sticker-just-ad-gas', name: 'Just Ad Gas Sticker', blank: 'sticker', prices: [9, 10], wixProductId: 'cfb7b6b2-a841-4607-808f-ee7742c5cc79',
+    text: 'The winged gas can. Toolboxes love it.' },
+  { slug: 'sticker-cant-ignore-a-fire', name: 'Can’t Ignore a Fire Sticker', blank: 'sticker', prices: [9, 10], wixProductId: '921b7137-0ca5-4dff-94c4-0b6e23911ac5',
+    text: 'One person, one road and a very big fire.' },
+  { slug: 'sticker-because-you-noticed', name: 'Because: You Noticed Sticker', blank: 'sticker', prices: [9, 10], wixProductId: 'c570681f-496c-469e-98d2-9662d14c17b6',
+    text: 'An eye that looks back. Put it where people stare.' },
+  { slug: 'sticker-its-good-being-hot', name: 'It’s Good Being Hot Sticker', blank: 'sticker', prices: [9, 10], wixProductId: '7c3d6414-8ad7-4c51-87c4-0ed9b3f50315',
+    text: 'The skeleton in the lawn chair, ready for your cooler.' },
+  { slug: 'sticker-theres-smoke', name: 'There’s Smoke Sticker', blank: 'sticker', prices: [9, 10], wixProductId: '0738f8a6-0489-429d-af68-c98fb84c30f3',
+    text: 'The smoke phoenix, curling up off whatever you stick it to.' },
+  { slug: 'poster-your-brand-on-fire', name: 'Your Brand On Fire Poster', blank: 'poster', prices: [22, 24], wixProductId: 'f874a596-6da1-4477-b6b6-cfe70c190c24',
+    text: 'The phoenix rising out of its own flames, for the wall behind your desk.' },
+  { slug: 'poster-burning-desire', name: 'Burning Desire Poster', blank: 'poster', prices: [22, 24], wixProductId: 'fc644135-09cb-4605-a6a0-aa316004deb4',
+    text: 'The tattoo heart, thorns and all, big enough to see every rose.' },
+  { slug: 'poster-too-hot-to-not', name: 'Too Hot to Not Poster', blank: 'poster', prices: [22, 24], wixProductId: '5bb97821-8436-4f90-838b-bc9107711247',
+    text: 'The hot rod and the desert sunset, parked on your wall.' },
+  { slug: 'poster-just-ad-gas', name: 'Just Ad Gas Poster', blank: 'poster', prices: [22, 24], wixProductId: '4e7c7849-d549-46d1-a378-3b33624d6168',
+    text: 'A gas can with wings, for the garage or the corner office.' },
+  { slug: 'poster-cant-ignore-a-fire', name: 'Can’t Ignore a Fire Poster', blank: 'poster', prices: [22, 24], wixProductId: '7675bb3c-225a-4d93-b318-1a2a3ec1c59a',
+    text: 'The whole horizon going up. Hang it where people wait.' },
+  { slug: 'poster-because-you-noticed', name: 'Because: You Noticed Poster', blank: 'poster', prices: [22, 24], wixProductId: '151bb391-030b-4760-9544-3bf19b5f7e99',
+    text: 'One big eye that follows you around the room.' },
+  { slug: 'poster-its-good-being-hot', name: 'It’s Good Being Hot Poster', blank: 'poster', prices: [22, 24], wixProductId: 'a72e580b-58a6-41c0-afeb-a6952992defe',
+    text: 'The skeleton has a drink, a lawn chair and no plans to move.' },
+  { slug: 'poster-theres-smoke', name: 'There’s Smoke Poster', blank: 'poster', prices: [22, 24], wixProductId: '7ee77ded-a88c-4560-a69d-383650143450',
+    text: 'A phoenix made of smoke. The fire is up to you.' },
 ];
 // Going live with a product that has no Wix ID would show a dead Buy button, so the build stops instead.
 const missing = PRODUCTS.filter((p) => !p.wixProductId).map((p) => p.slug);
-if (SHOP.live && missing.length) throw new Error(`These shop items have no wixProductId: ${missing.join(', ')}`);
+if (SHOP.live && missing.length && import.meta.env.PUBLIC_SHOP_PREVIEW !== 'true') throw new Error(`These shop items have no wixProductId: ${missing.join(', ')}`);
 /** The same art on different things: item pages point to the others in the set. */
 export const SAME_ART = [
-  ['your-brand-on-fire', 'your-brand-on-fire-backpack'],
-  ['just-ad-gas', 'just-ad-gas-tumbler'],
-  ['burning-desire', 'burning-desire-tote', 'burning-desire-candle'],
-  ['because-you-noticed', 'you-noticed-mug'],
-  ['its-good-being-hot', 'its-good-being-hot-can-cooler'],
-  ['too-hot-to-not', 'too-hot-to-not-trucker'],
-  ['theres-smoke', 'theres-smoke-tee'],
+  ['your-brand-on-fire', 'your-brand-on-fire-backpack', 'sticker-your-brand-on-fire', 'poster-your-brand-on-fire'],
+  ['just-ad-gas', 'just-ad-gas-tumbler', 'sticker-just-ad-gas', 'poster-just-ad-gas'],
+  ['burning-desire', 'burning-desire-tote', 'burning-desire-candle', 'sticker-burning-desire', 'poster-burning-desire'],
+  ['because-you-noticed', 'you-noticed-mug', 'sticker-because-you-noticed', 'poster-because-you-noticed'],
+  ['its-good-being-hot', 'its-good-being-hot-can-cooler', 'sticker-its-good-being-hot', 'poster-its-good-being-hot'],
+  ['too-hot-to-not', 'too-hot-to-not-trucker', 'sticker-too-hot-to-not', 'poster-too-hot-to-not'],
+  ['theres-smoke', 'theres-smoke-tee', 'sticker-theres-smoke', 'poster-theres-smoke'],
   ['phoenix-snapback', 'phoenix-beanie', 'phoenix-fanny-pack', 'phoenix-rocks-glass'],
   ['phoenix-high-tops', 'phoenix-high-tops-womens', 'phoenix-flame-socks'],
+  ['cant-ignore-a-fire', 'sticker-cant-ignore-a-fire', 'poster-cant-ignore-a-fire'],
+  ['phoenix-swimsuit', 'phoenix-leggings', 'sticker-phoenix-logo'],
 ];
+/**
+ * A line is one saying and everything it's printed on. Each has a page at /shop/lines/<slug>, named after its first shirt.
+ * The page's looping hero is public/shop-video/<slug>-wide.mp4 (made by merch-store/mockup-source/line-hero.py in the project files).
+ */
+const lines: { slug: string; name: string; text: string }[] = [
+  { slug: 'because-you-noticed', name: 'Because: You Noticed', text: 'You looked. Everybody does. That’s the whole idea.' },
+  { slug: 'burning-desire', name: 'Burning Desire', text: 'For people who want it badly enough to get a little scorched.' },
+  { slug: 'its-good-being-hot', name: 'It’s Good Being Hot', text: 'Pull up a lawn chair. The flames aren’t going anywhere and neither are you.' },
+  { slug: 'your-brand-on-fire', name: 'Your Brand On Fire', text: 'It’s what we do for a living. Now you can wear it.' },
+  { slug: 'too-hot-to-not', name: 'Too Hot to Not', text: 'Some ideas are too good to sit on. Foot down, windows open.' },
+  { slug: 'just-ad-gas', name: 'Just Ad Gas', text: 'You already have the spark. And yes, we spelled it that way on purpose.' },
+  { slug: 'cant-ignore-a-fire', name: 'Can’t Ignore a Fire', text: 'Nobody has ever driven past one without looking.' },
+  { slug: 'theres-smoke', name: 'There’s Smoke', text: 'You know how the rest of it goes.' },
+];
+export const LINES = lines.map((l) => ({ ...l, items: (SAME_ART.find((set) => set.includes(l.slug)) ?? [l.slug]).map((s) => PRODUCTS.find((p) => p.slug === s)!) }));
+export type Line = (typeof LINES)[number];
 export const [FEATURED, ...others] = PRODUCTS;
 export const RACK = others.filter((p) => BLANKS[p.blank].cut);
-/** Everything that doesn't hang: the home page's shelf. */
-export const SHELF = others.filter((p) => !BLANKS[p.blank].cut);
+/** Everything that stands on a shelf: the home page's second tab. */
+export const SHELF = others.filter((p) => !BLANKS[p.blank].cut && !WALL[BLANKS[p.blank].group]);
 /** Brandon, Dec 24 2026: anything tagged "On sale" is 10% off. Put the same sale on the product in Wix, which does the charging. */
 export const SALE = 0.1;
 export const SHIPPING = 'Free shipping anywhere in the contiguous US';
@@ -207,10 +289,10 @@ export const FEATURE_CARD: Tag | '' = 'New';
 
 /** Shop page questions. `open` ones aren't decided yet: they show in the preview only. */
 export const SHOP_FAQS: { q: string; a: string; open?: boolean }[] = [
-  { q: 'How do they fit?', a: 'The tees run from S to 4XL. The hoodie runs small, so go one size up. Every shirt and hoodie page has the measurements, so you can lay a favorite one flat and compare. The high tops come in men’s and women’s US sizes.' },
+  { q: 'How do they fit?', a: 'The tees run from S to 4XL. The hoodie runs small, so go one size up. Every shirt, hoodie, swimsuit and leggings page has the measurements, so you can check yours before you order. The high tops come in men’s and women’s US sizes.' },
   { q: 'Do you keep these in stock?', a: 'No. Yours gets printed or stitched after you order it, so nothing sits in a warehouse.' },
   { q: 'What does shipping cost?', a: 'Nothing. Shipping is free anywhere in the contiguous US, which is every state except Alaska and Hawaii.' },
-  { q: 'How long does it take to arrive?', a: 'Every item page shows its own estimate. Most things arrive 5 to 10 days after you order, shirts in 5 to 15, and high tops in 9 to 12. The hoodie and the trucker hat can take up to 4 weeks.' },
+  { q: 'How long does it take to arrive?', a: 'Every item page shows its own estimate. Most things arrive 3 to 10 days after you order, shirts in 5 to 15, and high tops in 9 to 12. The hoodie and the trucker hat can take up to 4 weeks.' },
   { q: 'What if it doesn’t fit or shows up damaged?', a: 'If it shows up damaged or misprinted, send us a photo within 30 days of getting it. We’ll have a new one made and shipped to you free, and you keep the first one. Each one is made just for you, so we can’t take it back for the wrong size or a change of mind. Check the measurements before you order.' },
   { q: 'Can I order these for my whole team?', a: 'Yes. There’s no minimum, so you can order any mix of sizes right here. For 25 or more of the same item, call 281.940.4104 and we’ll work out a price for you.' },
 ];
