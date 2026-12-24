@@ -134,7 +134,7 @@ export const PRODUCTS: Product[] = [
     text: 'One wide-open eye with a phoenix in the middle of it. It works on everyone who walks by.' },
   { slug: 'phoenix-snapback', name: 'The Phoenix', blank: 'cap', tag: 'New', prices: [30], wixProductId: '',
     text: 'The phoenix on its own, stitched in red, orange and yellow. No words needed.' },
-  { slug: 'burning-desire', name: 'Burning Desire', blank: 'tee', tag: 'New', prices: TEE_PRICES, wixProductId: '',
+  { slug: 'burning-desire', name: 'Burning Desire', blank: 'tee', tag: 'New', prices: TEE_PRICES, wixProductId: '2396b4a4-2a59-4c96-9d0b-090384a30b3f',
     text: 'An old-school tattoo heart wrapped in thorns and roses, with a phoenix leaving the top of it.' },
   { slug: 'too-hot-to-not', name: 'Too Hot to Not', blank: 'tee', tag: 'New', prices: TEE_PRICES, wixProductId: '',
     text: 'A black hot rod tearing out of a desert sunset. Check the front plate.' },
