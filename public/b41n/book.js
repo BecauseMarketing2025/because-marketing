@@ -65,7 +65,8 @@ function wave(s, cls = '') {
   return `<div class="wave ${cls}" data-wave="${s.id}">${bars}</div>`;
 }
 /** Song artwork: its own cover, or a B41N sleeve cut from the catalog's art when the song has none. */
-function art(s, cls = '') { return `<div class="art ${cls}"><img src="${pic(s)}" alt="" draggable="false"></div>`; }
+/** The small picture from the shared sheet sits under each song's own, so pages that fly past are never blank. */
+function art(s, cls = '') { return `<div class="art ${cls}" style="background:url(img/sound/all-p.webp) ${((s.n - 1) % 9) * 12.5}% ${Math.floor((s.n - 1) / 9) * (100 / 7)}%/900% 800%"><img src="${pic(s)}" alt="" draggable="false"></div>`; }
 
 /* ---------- PAGES ---------- */
 let single = false, pages = [], at = {}, last = 0;
@@ -234,6 +235,7 @@ function measure() {
   return was !== single;
 }
 function layout(keepKey) {
+  endScrub();
   buildPages();
   book.innerHTML = '<div class="board l"></div><div class="board r"></div><div class="edge l"></div><div class="edge r"></div><div class="slot l"></div><div class="slot r"></div>';
   [L, R, stackL, stackR] = [$('.slot.l', book), $('.slot.r', book), $('.edge.l', book), $('.edge.r', book)];
@@ -248,26 +250,31 @@ const put = (slot, p, side) => { slot.replaceChildren(render(p, side)); keepPlac
 /** The page name sits centered over the slider's handle, and stops at the edge of the screen. */
 function label(s) {
   const l = leftOf(s), r = rightOf(s), p = [r, l].find((x) => x && x.name) || r || l, nums = [l, r].filter(Boolean).map((x) => x.i);
-  const slide = $('.slide'), out = $('#where');
-  slide.style.setProperty('--f', s / last);
+  const slide = $('.slide'), out = $('#where'), f = (scrub ? +$('#rail').value : s) / last;
+  slide.style.setProperty('--f', f); $('#rail').setAttribute('aria-valuetext', p.name);
   out.textContent = p.key === 'cover' || p.key === 'back' ? p.name : single ? `${p.name} · ${nums[0]}` : `${p.name} · ${nums.join('–')} of ${pages.length - 1}`;
   const box = slide.getBoundingClientRect(), tw = parseFloat(getComputedStyle(slide).getPropertyValue('--tw')), w = out.offsetWidth;
-  const x = tw / 2 + (box.width - tw) * (s / last) - w / 2;
+  const x = tw / 2 + (box.width - tw) * f - w / 2;
   slide.style.setProperty('--wx', `${clamp(x, 12 - box.left, innerWidth - 12 - w - box.left)}px`);
 }
 
+/** Covers, page edges and the book's place on the table, for any point between two spreads. */
+function dress(p) {
+  const f = p / last, front = p < 0.5, back = p > last - 0.5;
+  book.classList.toggle('at-front', front); book.classList.toggle('at-back', back);
+  book.style.setProperty('--shift', single ? '0px' : `${((Math.max(0, p - last + 1) - Math.max(0, 1 - p)) * W * z) / 2}px`);
+  stackL.style.width = `${front ? 0 : 2 + f * 11}px`; stackR.style.width = `${back ? 0 : 2 + (1 - f) * 11}px`;
+}
 /** Everything that follows the current spread: shift, page stack, address, labels, neighbours. */
 function settle() {
-  const f = cur / last, open = [leftOf(cur), rightOf(cur)];
+  const open = [leftOf(cur), rightOf(cur)];
   pages.forEach((p) => { if (!open.includes(p)) p.top = 0; });
-  book.classList.toggle('at-front', cur === 0); book.classList.toggle('at-back', cur === last);
-  book.style.setProperty('--shift', single ? '0px' : cur === 0 ? `${(-W * z) / 2}px` : cur === last ? `${(W * z) / 2}px` : '0px');
-  stackL.style.width = `${cur === 0 ? 0 : 2 + f * 11}px`; stackR.style.width = `${cur === last ? 0 : 2 + (1 - f) * 11}px`;
+  dress(cur);
   $('#prev').disabled = cur === 0; $('#next').disabled = cur === last;
-  $('#rail').value = cur;
-  light([rightOf(cur), leftOf(cur)].map((p) => p && /\bk-([\w-]+)/.exec(p.cls)).find(Boolean)?.[1] || 'cover');
+  tint();
   const l = leftOf(cur), r = rightOf(cur), main = [r, l].find((p) => p && p.name) || r || l;
   const nums = [l, r].filter(Boolean).map((p) => p.i);
+  $('#rail').value = cur;
   label(cur);
   $('#live').textContent = `${main.name}, page ${nums.join(' and ')}`;
   const key = (l && l.name ? l : main).key;
@@ -278,6 +285,7 @@ function settle() {
 
 /** The room takes a quiet tint from the collection that is open. */
 let lit = '';
+const tint = () => light([rightOf(cur), leftOf(cur)].map((p) => p && /\bk-([\w-]+)/.exec(p.cls)).find(Boolean)?.[1] || 'cover');
 function light(k) {
   if (k === lit) return;
   lit = k;
@@ -286,11 +294,11 @@ function light(k) {
   next.animate([{ opacity: 0 }, { opacity: 1 }], { duration: calm.matches ? 0 : 1400, easing: 'ease' }).onfinish = () => { if (room.lastChild === next) room.replaceChildren(next); };
 }
 /** A turning page: vertical strips, each hinged on the one before, front and back printed on both faces. */
-function makeLeaf(from, to) {
+function makeLeaf(from, to, cuts = N) {
   const fwd = to > from, front = fwd ? rightOf(from) : rightOf(to), back = fwd ? leftOf(to) : leftOf(from);
-  const hard = !!((front && /hard/.test(front.cls)) || (back && /hard/.test(back.cls)));
+  const stiff = (p) => !!p && p.cls.split(' ').includes('hard'), hard = stiff(front) || stiff(back); // the covers only, not 'k-hard-way-home'
   if (flat) return makeFold(from, to, fwd, front, back, hard);
-  const n = hard ? 1 : N, w = (W * z) / n, el = document.createElement('div');
+  const n = hard ? 1 : cuts, w = (W * z) / n, el = document.createElement('div');
   el.className = `leaf${hard ? ' board-leaf' : ''}`; el.inert = true; el.setAttribute('aria-hidden', 'true');
   const F = render(front, 'r'), B = back ? render(back, 'l') : Object.assign(document.createElement('div'), { className: 'page paper blank l' });
   const strips = []; let host = el;
@@ -401,6 +409,7 @@ function fallBack(leaf, ms = 420) {
 /** Turn to a spread. Quick presses overlap; a far jump riffles a few pages on the way. */
 function go(to) {
   to = clamp(to, 0, last);
+  if (scrub) { scrub.held = false; scrub.to = to; $('#rail').value = to; label(to); return; }
   if (peek) { const p = peek; peek = null; if (p.to === to) { land(p, 850); return; } p.el.style.display = 'none'; cancelAnimationFrame(p.raf); if (p.fwd) put(R, rightOf(p.from), 'r'); else put(L, leftOf(p.from), 'l'); drop(p); }
   if (to === cur) return;
   if (calm.matches) { cur = to; put(L, leftOf(cur), 'l'); put(R, rightOf(cur), 'r'); book.animate([{ opacity: 0.2 }, { opacity: 1 }], 220); settle(); return; }
@@ -409,14 +418,14 @@ function go(to) {
   const span = Math.abs(to - cur), hops = span > 6 ? 4 : span > 2 ? 3 : 1, from = cur;
   if (hops === 1) { land(lift(cur, to)); return; }
   const stops = Array.from({ length: hops }, (_, i) => (i === hops - 1 ? to : from + (fwd ? 1 : -1) * (i + 1)));
-  stops.forEach((s, i) => setTimeout(() => { if (cur !== (i ? stops[i - 1] : from)) return; land(lift(cur, s), 820 + i * 60); }, i * 130));
+  stops.forEach((s, i) => setTimeout(() => { if (scrub || cur !== (i ? stops[i - 1] : from)) return; land(lift(cur, s), 820 + i * 60); }, i * 130));
 }
 const goKey = (k) => { if (k in at) go(spreadOf(at[k])); };
 
 /* dragging and edge peeling */
 let drag = null;
 book.addEventListener('pointerdown', (e) => {
-  if (e.button || calm.matches || e.target.closest('button:not(.wall>*),a,input,.wave,.film')) return;
+  if (e.button || scrub || calm.matches || e.target.closest('button:not(.wall>*),a,input,.wave,.film')) return;
   drag = { x: e.clientX, y: e.clientY, id: e.pointerId, leaf: null, time: e.timeStamp };
 });
 addEventListener('pointermove', (e) => {
@@ -434,7 +443,7 @@ addEventListener('pointermove', (e) => {
     drag.leaf.t = clamp(drag.t0 + (drag.leaf.fwd ? -dx : dx) / range, 0, 1); drag.v = (e.clientX - (drag.px ?? e.clientX)) / Math.max(1, e.timeStamp - (drag.pt ?? e.timeStamp)); drag.px = e.clientX; drag.pt = e.timeStamp;
     pose(drag.leaf); return;
   }
-  if (e.pointerType !== 'mouse' || single || calm.matches || e.buttons) return;
+  if (e.pointerType !== 'mouse' || scrub || single || calm.matches || e.buttons) return;
   const r = book.getBoundingClientRect(), y = e.clientY > r.top && e.clientY < r.bottom, m = 40 * z, over = !e.target.closest?.('button,a,dialog,.player,.rail,.top');
   const side = y && over && cur !== last && R.firstChild && inEdge(R, e.clientX, 1, m) ? 1 : y && over && cur !== 0 && inEdge(L, e.clientX, -1, m) ? -1 : 0;
   book.classList.toggle('edge-hot', !!side);
@@ -456,10 +465,71 @@ const release = (e) => {
 addEventListener('pointerup', release); addEventListener('pointercancel', release);
 $('#prev').onclick = () => go((queued ?? cur) - 1);
 $('#next').onclick = () => go((queued ?? cur) + 1);
-$('#rail').oninput = (e) => label(+e.target.value);
-new ResizeObserver(() => { if (pages.length) label(+$('#rail').value); }).observe($('.slide'));
-document.fonts?.ready.then(() => { if (pages.length) label(+$('#rail').value); });
-$('#rail').onchange = (e) => go(+e.target.value);
+
+/* The slider turns the pages as it moves. `pos` is where the book is, in spreads and parts of a spread; it chases the handle.
+   Slowly, one page follows the hand. The further the handle gets ahead, the more pages are in the air at once. */
+let scrub = null;
+const nearest = (v) => clamp(Math.round(v), 0, last);
+function clearLeaves() { leaves.slice().forEach((l) => { cancelAnimationFrame(l.raf); drop(l); }); peek = null; queued = null; }
+function endScrub() {
+  if (!scrub) return;
+  cancelAnimationFrame(scrub.raf); scrub = null; clearLeaves(); book.classList.remove('scrub');
+}
+function startScrub() {
+  clearLeaves(); drag = null; document.documentElement.classList.remove('grabbing'); book.classList.remove('edge-hot');
+  scrub = { pos: cur, to: cur, held: true, lo: cur, hi: cur, at: performance.now() };
+  put(L, leftOf(cur), 'l'); put(R, rightOf(cur), 'r'); book.classList.add('scrub');
+  scrub.raf = requestAnimationFrame(chase);
+}
+/** Show the book at `p`: page i, on its way from spread i to i + 1, is in the air while p passes it. */
+function hold(p, spread) {
+  const t = (i) => (p - i + (spread - 1) / 2) / spread;
+  let lo = Math.max(0, Math.floor(p - (spread + 1) / 2)), hi;
+  while (lo < last && t(lo) >= 1 - 1e-4) lo++;
+  for (hi = lo; hi < last && t(hi) > 1e-4;) hi++;
+  // Pages rushing past are cut into fewer strips, which are quicker to build; one that slows down gets its full curve back.
+  const cuts = spread > 1.5 ? N / 2 : N, rough = (l) => spread < 1.1 && l.strips && !l.hard && l.strips.length < N;
+  leaves.slice().forEach((l) => { if (l.from < lo || l.from >= hi || rough(l)) drop(l); });
+  for (let i = lo; i < hi; i++) if (!leaves.some((l) => l.from === i)) leaves.push(makeLeaf(i, i + 1, cuts));
+  leaves.sort((a, b) => a.from - b.from);
+  if (lo !== scrub.lo) put(L, leftOf(lo), 'l');
+  if (hi !== scrub.hi) put(R, rightOf(hi), 'r');
+  scrub.lo = lo; scrub.hi = hi;
+  leaves.forEach((l) => { l.t = clamp(t(l.from), 0, 1); pose(l); });
+  dress(p);
+}
+function chase(now) {
+  const s = scrub, dt = clamp(now - s.at, 1, 50), gap = s.to - s.pos; s.at = now;
+  const step = gap * (1 - Math.exp(-dt / (s.held ? 55 : 90))), most = (dt * last) / 1000; // the whole book in a second at most
+  s.pos += clamp(step, -most, most);
+  if (Math.abs(s.to - s.pos) < 0.004) s.pos = s.to;
+  cur = nearest(s.pos);
+  if (!s.held && s.pos === s.to) { endScrub(); put(L, leftOf(cur), 'l'); put(R, rightOf(cur), 'r'); settle(); return; }
+  hold(s.pos, 1 + clamp(Math.abs(s.to - s.pos) - 0.4, 0, 3));
+  if (Math.abs(s.to - s.pos) < 0.6) tint(); // the room changes color once the pages slow down
+  s.raf = requestAnimationFrame(chase);
+}
+$('#rail').oninput = (e) => {
+  const v = +e.target.value, n = nearest(v);
+  if (calm.matches) { // no moving pages: each spread simply appears as the handle reaches it
+    if (n !== cur) { clearLeaves(); cur = n; put(L, leftOf(cur), 'l'); put(R, rightOf(cur), 'r'); settle(); }
+    e.target.value = v; $('.slide').style.setProperty('--f', v / last); return;
+  }
+  if (!scrub) startScrub();
+  scrub.held = true; scrub.to = v; label(n);
+};
+$('#rail').onkeydown = (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const d = { ArrowRight: 1, ArrowUp: 1, PageDown: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: -1 }[e.key], from = scrub ? nearest(scrub.to) : queued ?? cur;
+  if (d) go(from + d); else if (e.key === 'Home') go(0); else if (e.key === 'End') go(last); else return;
+  e.preventDefault();
+};
+new ResizeObserver(() => { if (pages.length) label(nearest(+$('#rail').value)); }).observe($('.slide'));
+document.fonts?.ready.then(() => { if (pages.length) label(nearest(+$('#rail').value)); });
+/** Let go: the book finishes on the nearest spread. `change` alone is not enough: it stays silent when the handle ends where it began. */
+const letGo = () => { if (scrub?.held) go(nearest(scrub.to)); else if (calm.matches) settle(); };
+$('#rail').onchange = (e) => { letGo(); if (!scrub) go(nearest(+e.target.value)); };
+for (const ev of ['mouseup', 'touchend', 'blur']) $('#rail').addEventListener(ev, letGo);
 
 /* ---------- PLAYER ---------- */
 const audio = new Audio(); audio.preload = 'none';
@@ -764,7 +834,7 @@ function refit() {
   if (!pages.length || Film.full()) return; // still loading, or a video fills the screen (the book refits when it closes)
   const k = keyNow();
   if (measure()) { layout(k); return; }
-  leaves.slice().forEach((l) => { cancelAnimationFrame(l.raf); drop(l); }); peek = null;
+  endScrub(); clearLeaves();
   pages.forEach((p) => { delete p.fit; }); put(L, leftOf(cur), 'l'); put(R, rightOf(cur), 'r'); settle();
 }
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(refit, 120); });
