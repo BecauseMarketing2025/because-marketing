@@ -15,7 +15,7 @@ export const legacyRedirects = {
   '/v-commerce': '/websites',
   '/v-commerce2': '/websites',
   '/etj': '/portfolio',
-  '/brandon-bain-music': '/about',
+  '/brandon-bain-music': '/about/brandon-bain',
   '/online-reputation': '/services/lead-generation',
   '/home': '/',
   '/strategyguide': '/strategy-guide',
@@ -30,6 +30,6 @@ export const wildcardRedirects = [
   ['/forum/*', '/blog'],
   ['/blog/tags/*', '/blog'],
   ['/blog/hashtags/*', '/blog'],
-  ['/blog/author/*', '/about'],
+  ['/blog/author/*', '/about/brandon-bain'],
   ['/profile/*', '/about'],
 ];

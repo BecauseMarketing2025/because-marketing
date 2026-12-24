@@ -6,7 +6,6 @@ import CTA from '../components/CTA.astro';
 import Icon from '../components/Icon.astro';
 import BedheadSister from '../components/BedheadSister.astro';
 import PersonCard from '../components/PersonCard.astro';
-import BrandonMusic from '../components/BrandonMusic.astro';
 import brandon from '../assets/brandon-bain-circle.png';
 import stephen from '../assets/bedhead/stephen-ferguson.png';
 import Press from '../components/Press.astro';
@@ -21,7 +20,7 @@ const values = [
 ];
 const ld = [{
   '@context': 'https://schema.org', '@type': 'Person', '@id': `${SITE.canonical}/about#brandon`, name: SITE.founder.name,
-  jobTitle: SITE.founder.title, image: canonical('/about/brandon-bain-1280.webp'), worksFor: { '@id': `${SITE.canonical}/#org` }, url: canonical('/about'), sameAs: [SITE.founder.linkedin],
+  jobTitle: SITE.founder.title, image: canonical('/about/brandon-bain-1280.webp'), worksFor: { '@id': `${SITE.canonical}/#org` }, url: canonical('/about/brandon-bain'), sameAs: [SITE.founder.linkedin],
   subjectOf: [
     { '@type': 'Article', headline: INTERVIEW.title, url: INTERVIEW.url, datePublished: INTERVIEW.date, publisher: { '@type': 'Organization', name: INTERVIEW.outlet } },
     ...EPISODES.map((e) => ({ '@type': 'PodcastEpisode', name: e.title, url: e.url, datePublished: e.date, partOfSeries: { '@type': 'PodcastSeries', name: e.show },
@@ -30,7 +29,7 @@ const ld = [{
   knowsAbout: ['Marketing strategy', 'Sales optimization', 'Brand management', 'Cause marketing', 'Website design'],
 }, {
   '@context': 'https://schema.org', '@type': 'Person', '@id': `${SITE.canonical}/about#stephen-ferguson`, name: SITE.partner.name,
-  jobTitle: SITE.partner.title, url: canonical('/about') + '#stephen-ferguson', sameAs: [SITE.partner.linkedin],
+  jobTitle: SITE.partner.title, url: canonical('/about/stephen-ferguson'), sameAs: [SITE.partner.linkedin],
   description: 'Because Marketing partner, entrepreneur and investor who owns seven businesses. Co-founder and president of Bedhead Marketing.',
   affiliation: { '@id': `${SITE.canonical}/#org` },
   worksFor: { '@type': 'Organization', name: SITE.sister.name, url: SITE.sister.url },
@@ -53,15 +52,14 @@ const ld = [{
     <div class="wrap people">
       <PersonCard id="brandon-bain" label={SITE.founder.title} name={SITE.founder.name} role="Marketing & Technology Expert" photo={brandon}
         alt="Brandon Bain, founder and CEO of Because Marketing" linkedin={SITE.founder.linkedin}
-        stats={[{ n: '3', t: 'companies founded' }, { n: '10+', t: 'years in marketing strategy' }, { n: '200+', t: 'websites launched' }, { n: '$20MM+', t: 'raised by clients' }]}>
+        stats={SITE.founder.stats} href="/about/brandon-bain">
         <p>Brandon founded Because Marketing after building a successful network security start-up. He has spent well over a decade building sales funnels, partner channels and marketing systems for companies of every size in highly competitive industries.</p>
         <p>That background shapes how we work. Marketing isn’t decoration; it’s the front half of your sales process. Because Marketing was selected for the Fort Bend County Entrepreneur Accelerator and became a Wix Legend Partner, Wix’s highest partner tier.</p>
         <p>In 2022 he co-founded our sister company, <a href="#bedhead">Bedhead Marketing</a>, with Stephen. And our name? Brandon believes the most important asset a company has isn’t its product or service. It’s its <strong>BECAUSE</strong>.</p>
       </PersonCard>
-      <BrandonMusic />
       <PersonCard id="stephen-ferguson" label="Partner" name={SITE.partner.name} role="Sales & Business Strategist" photo={stephen}
         alt="Stephen Ferguson, co-founder and president of Bedhead Marketing" linkedin={SITE.partner.linkedin}
-        stats={[{ n: '7', t: 'businesses owned' }, { n: '21+', t: 'years in business' }, { n: '$1B+', t: 'in annual buying managed' }, { n: '40K+', t: 'salespeople trained' }]}>
+        stats={[{ n: '7', t: 'businesses owned' }, { n: '21+', t: 'years in business' }, { n: '$1B+', t: 'in annual buying managed' }, { n: '40K+', t: 'salespeople trained' }]} href="/about/stephen-ferguson">
         <p>Stephen is an entrepreneur, investor and patent holder who owns seven businesses. He and Brandon go back to 2004, when they co-managed Mattress Firm’s number-one store in the nation.</p>
         <p>He spent two decades in retail leadership, working his way from the sales floor to Director of Merchandising. In 2022 he and Brandon reunited to start Bedhead Marketing, where Stephen leads operations and business development.</p>
       </PersonCard>

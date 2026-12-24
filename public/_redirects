@@ -3,7 +3,7 @@
 /v-commerce  /websites  301!
 /v-commerce2  /websites  301!
 /etj  /portfolio  301!
-/brandon-bain-music  /about  301!
+/brandon-bain-music  /about/brandon-bain  301!
 /online-reputation  /services/lead-generation  301!
 /home  /  301!
 /strategyguide  /strategy-guide  301!
@@ -16,5 +16,5 @@
 /forum/*  /blog  301
 /blog/tags/*  /blog  301
 /blog/hashtags/*  /blog  301
-/blog/author/*  /about  301
+/blog/author/*  /about/brandon-bain  301
 /profile/*  /about  301

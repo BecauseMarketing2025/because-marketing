@@ -19,6 +19,8 @@ export async function GET() {
   L.push('', '## Industries');
   L.push(`- [All industries](${canonical('/industries')})`);
   INDUSTRIES.forEach((i) => L.push(`- [${i.name}](${canonical(`/industries/${i.slug}`)}): ${i.answer.a}`));
+  L.push('', '## People');
+  L.push(`- [${SITE.founder.name}](${canonical('/about/brandon-bain')}): ${SITE.founder.title} of ${SITE.name}.`, `- [${SITE.partner.name}](${canonical('/about/stephen-ferguson')}): ${SITE.name} partner, ${SITE.partner.title} of ${SITE.sister.name}.`);
   L.push('', '## Locations');
   L.push(`- [Katy, TX marketing agency](${canonical('/katy-marketing-agency')}): SEO, websites, ads and content for Katy, Cinco Ranch, Fulshear, Brookshire, Richmond, Cypress and Sugar Land (zip codes 77449, 77450, 77491, 77492, 77493, 77494, 77441, 77423, 77406).`);
   L.push('', '## Free tools');

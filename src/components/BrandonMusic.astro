@@ -1,5 +1,5 @@
 ---
-// About page, right under Brandon's card: his songwriting as B41N, with a way into the song book at /b41n.
+// Brandon's page (/about/brandon-bain): his songwriting as B41N, with a way into the song book at /b41n.
 // The art is his own B41N wordmark with its letters spelled out underneath, so the 4 and 1 read as A and I.
 // The song count and the sound wave come from the book's own catalog (public/b41n/catalog.json).
 import { readFileSync } from 'node:fs';
@@ -23,7 +23,7 @@ const wave = [...songs.find((s) => s.id === 'hard-times')!.wave].map((c) => Math
     <div class="music-copy">
       <p class="kicker">Brandon’s music</p>
       <h2 class="music-title" id="music-title">There’s AI in the middle of <span class="fire-text">his name.</span></h2>
-      <p>Music is Brandon’s other passion. He plays piano and guitar, and he writes songs as <strong>B41N</strong>: modern country, folk, pop and whatever else the story calls for.</p>
+      <p>Music is Brandon’s other passion. He plays piano, guitar and alto saxophone, and he writes songs as <strong>B41N</strong>: modern country, folk, pop and whatever else the story calls for.</p>
       <p>Look at the name again. It’s Bain, with a 4 for the A and a 1 for the I. That’s a nod to the AI he uses to develop his demo tracks, so a song can be heard the way he imagined it.</p>
       <p>His catalog is a book you can flip through, with {songs.length} songs to play.</p>
       <a class="btn btn--fire" href={BOOK}>Open the song book <Icon name="arrow" /></a>

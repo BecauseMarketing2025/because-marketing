@@ -2,8 +2,12 @@
 // Tap-to-enlarge viewer for website screenshots. Any element with data-zoom="<image url>" opens it;
 // data-name / data-note set the caption, and data-video="<mp4 url>" plays a recording instead when one exists.
 // Arrows (buttons, keys or a swipe) step through every [data-zoom] on the page that isn't a hidden copy.
+// data-alt describes a picture that isn't a website; `label` and `item` name the viewer and its arrows.
+// `fit` keeps tall pictures at their own shape instead of filling the viewer's width.
+interface Props { label?: string; item?: string; fit?: boolean }
+const { label = 'Website screenshot', item = 'site', fit = false } = Astro.props;
 ---
-<dialog class="zoom" data-zoom-dialog aria-label="Website screenshot">
+<dialog class:list={['zoom', { 'zoom--fit': fit }]} data-zoom-dialog aria-label={label}>
   <figure class="zoom__fig">
     <div class="zoom__stage">
       <img class="zoom__img" data-zoom-img alt="" decoding="async" />
@@ -14,10 +18,10 @@
   <button type="button" class="zoom__btn zoom__x" data-zoom-close aria-label="Close">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
-  <button type="button" class="zoom__btn zoom__prev" data-zoom-step="-1" aria-label="Previous site">
+  <button type="button" class="zoom__btn zoom__prev" data-zoom-step="-1" aria-label={`Previous ${item}`}>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
   </button>
-  <button type="button" class="zoom__btn zoom__next" data-zoom-step="1" aria-label="Next site">
+  <button type="button" class="zoom__btn zoom__next" data-zoom-step="1" aria-label={`Next ${item}`}>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
   </button>
 </dialog>
@@ -44,7 +48,7 @@
       const el = list[i];
       name.textContent = el.dataset.name || 'Client website';
       note.textContent = el.dataset.note || '';
-      img.alt = `${el.dataset.name || 'Client'} website by Because Marketing`;
+      img.alt = el.dataset.alt || `${el.dataset.name || 'Client'} website by Because Marketing`;
       if (el.dataset.video) {
         img.hidden = true; vid.hidden = false;
         vid.poster = el.dataset.zoom!; vid.src = el.dataset.video; vid.play().catch(() => {});
@@ -86,6 +90,7 @@
   .zoom__stage { width: 100%; display: grid; place-items: center; }
   .zoom__img, .zoom__vid { display: block; width: auto; max-width: 100%; max-height: calc(100dvh - 140px); border-radius: 14px; border: 1px solid var(--line-2); box-shadow: 0 40px 120px -30px rgba(0,0,0,.9); background: var(--bg-3); }
   .zoom__img { width: 100%; height: auto; object-fit: contain; }
+  .zoom--fit .zoom__img { width: auto; border-radius: 6px; }
   .zoom__img[hidden], .zoom__vid[hidden], .zoom__btn[hidden] { display: none; }
   .zoom__cap { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: center; text-align: center; padding: 0 56px; }
   .zoom__cap strong { font: 800 18px/1.2 var(--display); }

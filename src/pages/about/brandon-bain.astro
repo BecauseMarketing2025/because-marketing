@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PersonHero from '../../components/PersonHero.astro';
+import PersonPath from '../../components/PersonPath.astro';
+import PersonQuote from '../../components/PersonQuote.astro';
+import PersonTricks from '../../components/PersonTricks.astro';
+import PersonNext from '../../components/PersonNext.astro';
+import BrandonMusic from '../../components/BrandonMusic.astro';
+import CTA from '../../components/CTA.astro';
+import photo from '../../assets/brandon-bain-circle.png';
+import family from '../../assets/brandon-family.jpg';
+import stephen from '../../assets/bedhead/stephen-ferguson.png';
+import { INTERVIEW } from '../../data/press';
+import { SITE } from '../../data/site';
+import { u, canonical } from '../../data/url';
+const path = '/about/brandon-bain';
+const stops = [
+  { when: '1998, Mattress Firm', title: 'The first intern they ever had', text: 'Brandon became Mattress Firm’s first-ever intern. He won a sales award, was voted most likely to succeed and wrote his dissertation on “Becoming Trusted Advisors Through Process & Education.”' },
+  { when: '1999, College Station', title: 'A real estate license', text: 'He put himself through college by helping other students find houses.' },
+  { when: '2003, Universal Computer Systems', title: 'A perfect score and a commercial driver’s license', text: 'More than 100 applicants took the entrance exam at the car dealer software company, and he was one of only two with a perfect score. He got his commercial driver’s license and traveled the country demonstrating the technology to dealers.' },
+  { when: '2004, Mattress Firm', title: 'The number-one store in the nation', text: `Brandon co-managed Mattress Firm’s top store with <a href="${u('/about/stephen-ferguson')}">Stephen Ferguson</a>.` },
+  { when: '2008', title: 'From finance to founding Endian', text: 'He passed his Series 6, Series 66 and general lines exams for financial planning and briefly worked in financial services. That same year he founded Endian, a network security start-up. He built it into a success, then spent well over a decade building sales funnels, partner channels and marketing systems for companies of every size in highly competitive industries.' },
+  { when: 'Because Marketing', title: 'A name with a reason', text: 'Brandon believes the most important asset a company has isn’t its product or service. It’s its <strong>BECAUSE</strong>. The company was selected for the Fort Bend County Entrepreneur Accelerator and became a Wix Legend Partner, Wix’s highest partner tier.' },
+  { when: '2022', title: 'Bedhead Marketing', text: `He and Stephen teamed up again to co-found <a href="${u('/about#bedhead')}">our sister company</a>, focused on building bedding brands.` },
+];
+// Reads aloud in about 30 seconds.
+const story = 'Mattress Firm’s first intern. The student who found other students a place to live. One of two perfect scores on a tough exam, then a commercial driver showing software to car dealers across the country. Founder of a network security start-up. Then he built a company around the question every business has to answer: why do we do this? He called it Because, and his own name turned up in the middle of the tagline.';
+const tricks = [
+  { t: 'Second place on the dance floor', d: 'He took it at a father-daughter dance, up against hundreds of dads and daughters.' },
+  { t: 'He’ll make it himself', d: 'He draws, sews, 3D prints and runs a Cricut.' },
+  { t: 'Fast hands', d: 'He juggles and does sleight of hand.' },
+  { t: 'Three instruments', d: 'Piano, guitar and alto saxophone.' },
+  { t: 'Mid-80s golfer', d: 'That’s his score, not the decade.' },
+];
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'ProfilePage', url: canonical(path),
+  mainEntity: {
+    '@type': 'Person', '@id': `${SITE.canonical}/about#brandon`, name: SITE.founder.name, alternateName: 'B41N', jobTitle: SITE.founder.title, image: canonical('/about/brandon-bain-1280.webp'), url: canonical(path),
+    sameAs: [SITE.founder.linkedin], worksFor: { '@id': `${SITE.canonical}/#org` },
+    knowsAbout: ['Marketing strategy', 'Sales optimization', 'Brand management', 'Cause marketing', 'Website design', 'Songwriting'],
+  },
+}];
+---
+<Base title="Brandon Bain, Founder & CEO" description="Brandon Bain founded Because Marketing in Houston, TX and co-founded Bedhead Marketing. Read his story, and hear the songs he writes as B41N." path={path} crumbs={[{ name: 'About', href: '/about' }, { name: SITE.founder.name, href: path }]} jsonLd={ld}>
+  <PersonHero label={SITE.founder.title} first="Brandon" last="Bain" role="Marketing & Technology Expert" path={path} photo={photo}
+    alt="Brandon Bain, founder and CEO of Because Marketing" linkedin={SITE.founder.linkedin}
+    lead="A sales strategist first. Brandon treats marketing as the front half of your sales process, not decoration."
+    stats={SITE.founder.stats}>
+    <a class="btn btn--fire" href={SITE.calendly} target="_blank" rel="noopener">Book 15 minutes</a>
+  </PersonHero>
+
+  <PersonPath kicker="His story" title={'Sales first. <span class="fire-text">Then marketing.</span>'} stops={stops} />
+
+  <PersonQuote quote={INTERVIEW.quote} cite={INTERVIEW.url} note={`Brandon in ${INTERVIEW.outlet}.`}>
+    <a href={INTERVIEW.url} target="_blank" rel="noopener">Read the interview</a> or <a href={u('/about#press')}>see his podcasts</a>.
+  </PersonQuote>
+
+  <section class="section" aria-labelledby="home-title">
+    <div class="wrap home">
+      <div>
+        <p class="kicker">Off the clock</p>
+        <h2 class="h2" id="home-title">Husband. Dad. <span class="fire-text">Songwriter.</span></h2>
+        <p class="lead">Brandon is married to Traci, and they have three children.</p>
+        <p class="lead">When he isn’t working, you’ll find him dancing with his daughters, playing golf or writing songs.</p>
+      </div>
+      <Image src={family} alt="Brandon Bain with his wife, Traci, and their three children" widths={[480, 760, 1100, 1650]} sizes="(max-width: 1000px) 92vw, 640px" loading="lazy" decoding="async" />
+    </div>
+    <div class="wrap"><BrandonMusic /></div>
+  </section>
+  <section class="section tricks"><div class="wrap"><PersonTricks story={story} tricks={tricks}>
+    <figure class="dance">
+      <video controls playsinline preload="none" poster="/about/brandon-dance-poster.webp" width="1280" height="720" aria-label="Video of Brandon Bain dancing with his two daughters at their 2023 father-daughter dance">
+        <source src="/about/brandon-dance.mp4" type="video/mp4" />
+      </video>
+      <figcaption>Brandon and his daughters at their 2023 father-daughter dance</figcaption>
+    </figure>
+  </PersonTricks></div></section>
+
+  <PersonNext name="Stephen Ferguson" role="Partner" photo={stephen} href="/about/stephen-ferguson" />
+  <CTA />
+</Base>
+<style>
+  .home { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); align-items: center; margin-bottom: clamp(56px, 8vw, 110px); }
+  .home .h2 { margin-bottom: 24px; } .home :global(img) { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); }
+  @media (max-width: 1000px) { .home { grid-template-columns: minmax(0, 1fr); } }
+  .dance { margin: 0; } .dance video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: var(--radius-lg); }
+  .dance figcaption { margin-top: 12px; font-size: 15px; color: var(--ink-2); }
+  .tricks { background: var(--bg-2); margin-bottom: clamp(48px, 6vw, 80px); }
+</style>

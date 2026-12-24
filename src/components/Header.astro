@@ -148,9 +148,9 @@ const path = Astro.url.pathname;
             <p class="mega__label">Who we are</p>
             <ul>
               <li><a class="mega__res" href={u('/about')}><strong>Our story</strong><small>There’s a name in the fire. Here’s why.</small></a></li>
-              <li><a class="mega__res" href={u('/about#founder')}><strong>Meet the founder</strong><small>Brandon Bain, a sales strategist masquerading as a marketer.</small></a></li>
+              <li><a class="mega__res" href={u('/about/brandon-bain')}><strong>Meet Brandon Bain</strong><small>Founder & CEO, and the songwriter behind B41N.</small></a></li>
+              <li><a class="mega__res" href={u('/about/stephen-ferguson')}><strong>Meet Stephen Ferguson</strong><small>Partner, sales strategist and drummer.</small></a></li>
               <li><a class="mega__res" href={u('/about#values')}><strong>What we believe</strong><small>The fine print we live by.</small></a></li>
-              <li><a class="mega__res" href={u('/about#where')}><strong>Where we are</strong><small>Houston, Texas. Serving clients nationwide.</small></a></li>
               <li><a class="mega__res" href={u('/industries')}><strong>Industries we serve</strong><small>Trades, healthcare, builders, brands, B2B and more.</small></a></li>
             </ul>
           </div>
@@ -202,7 +202,10 @@ const path = Astro.url.pathname;
         <ul>{RESOURCES.map((r) => <li><a href={u(r.href)}>{r.name}</a></li>)}</ul>
       </details>
       <a class="mm__link" href={u('/industries')}>Industries</a>
-      <a class="mm__link" href={u('/about')}>About</a>
+      <details class="mm__group">
+        <summary>About</summary>
+        <ul><li><a href={u('/about')}>Our story</a></li><li><a href={u('/about/brandon-bain')}>Brandon Bain</a></li><li><a href={u('/about/stephen-ferguson')}>Stephen Ferguson</a></li></ul>
+      </details>
       <div class="mm__cta">
         <a class="btn btn--fire" href={u('/project-submit-form')}>Start a project</a>
         <a class="btn btn--ghost" href={SITE.calendly} target="_blank" rel="noopener">Book a 15-min call</a>

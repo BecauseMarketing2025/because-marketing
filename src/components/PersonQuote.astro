@@ -1,0 +1,19 @@
+---
+// A person's own words, big, on a full-width band of fire.
+interface Props { quote: string; note: string; cite?: string }
+const { quote, note, cite } = Astro.props;
+---
+<section class="pq">
+  <figure class="wrap" data-reveal>
+    <blockquote cite={cite}><p>“{quote}”</p></blockquote>
+    <figcaption>{note} <slot /></figcaption>
+  </figure>
+</section>
+<style>
+  .pq { background: var(--fire); color: #140700; padding-block: clamp(56px, 8vw, 116px); }
+  .pq figure { margin-block: 0; } .pq blockquote { margin: 0; }
+  .pq blockquote p { font: 900 clamp(34px, 6vw, 88px)/.96 var(--display); font-stretch: 108%; text-transform: uppercase; letter-spacing: -.015em; margin: 0; text-indent: -.42em; padding-left: .42em; text-wrap: balance; }
+  .pq figcaption { margin-top: 24px; font-weight: 700; font-size: 17px; }
+  .pq figcaption :global(a) { color: inherit; }
+  .pq ::selection { background: #140700; color: var(--fire-3); }
+</style>

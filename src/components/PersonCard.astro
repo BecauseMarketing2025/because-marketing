@@ -1,11 +1,12 @@
 ---
 // About page: one person in the leadership pair (Brandon, then Stephen). Fire-lit portrait, story (slot),
-// a row of number key points (numbers only, so the row lines up) and a LinkedIn link.
+// a row of number key points (numbers only, so the row lines up) and links to their own page and LinkedIn.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icon from './Icon.astro';
-interface Props { id: string; label: string; name: string; role: string; photo: ImageMetadata; alt: string; stats: { n: string; t: string }[]; linkedin: string }
-const { id, label, name, role, photo, alt, stats, linkedin } = Astro.props;
+import { u } from '../data/url';
+interface Props { id: string; label: string; name: string; role: string; photo: ImageMetadata; alt: string; stats: { n: string; t: string }[]; linkedin: string; href: string }
+const { id, label, name, role, photo, alt, stats, linkedin, href } = Astro.props;
 ---
 <article class="person card" id={id} aria-labelledby={`${id}-name`}>
   <div class="person-pic">
@@ -19,7 +20,10 @@ const { id, label, name, role, photo, alt, stats, linkedin } = Astro.props;
     <dl class="person-stats">
       {stats.map((c) => <div><dt>{c.t}</dt><dd>{c.n}</dd></div>)}
     </dl>
-    <a class="link-arrow" href={linkedin} target="_blank" rel="noopener">Connect with {name.split(' ')[0]} on LinkedIn <Icon name="arrow" /></a>
+    <div class="btn-row person-links">
+      <a class="btn btn--fire" href={u(href)}>{name.split(' ')[0]}’s full story <Icon name="arrow" /></a>
+      <a class="link-arrow" href={linkedin} target="_blank" rel="noopener">Connect on LinkedIn <Icon name="arrow" /></a>
+    </div>
   </div>
 </article>
 
@@ -38,6 +42,7 @@ const { id, label, name, role, photo, alt, stats, linkedin } = Astro.props;
   .person-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; }
   .person-stats dt { font-size: 13.5px; line-height: 1.35; color: var(--ink-2); }
   .person-stats dd { margin: 0; justify-self: start; width: fit-content; font: 900 clamp(26px, 2.4vw, 34px)/1 var(--display); background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .person-links { gap: 16px 26px; }
   @media (max-width: 1100px) { .person-stats { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 860px) {
     .person { grid-template-columns: 1fr; }

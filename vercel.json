@@ -24,7 +24,7 @@
     },
     {
       "source": "/brandon-bain-music",
-      "destination": "/about",
+      "destination": "/about/brandon-bain",
       "permanent": true
     },
     {
@@ -89,7 +89,7 @@
     },
     {
       "source": "/blog/author/:path*",
-      "destination": "/about",
+      "destination": "/about/brandon-bain",
       "permanent": true
     },
     {
