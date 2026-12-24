@@ -47,7 +47,7 @@ const img = (slug: string) => imgs[`../assets/shop/${slug}.webp`].default;
       <ul class="rack__track">
         {RACK.map((x) => (
           <li class="rk" data-cut={x.cut}>
-            <a class="rk__link" href="#shirts">
+            <a class="rk__link" href="#shirts" draggable="false">
               <span class="rk__hang">
                 {NECK[x.cut] && <Image class="rk__neck" src={NECK[x.cut]!} alt="" widths={[360, 720]} sizes="340px" loading="lazy" />}
                 <img class="rk__hanger" src={(x.cut === 'cap' ? capHook : hanger).src} width={x.cut === 'cap' ? 40 : 160} height={x.cut === 'cap' ? 124 : 92} alt="" />
@@ -72,24 +72,10 @@ const img = (slug: string) => imgs[`../assets/shop/${slug}.webp`].default;
 </section>
 
 <script>
+  import { rack } from '../scripts/rack';
   const rail = document.querySelector<HTMLElement>('[data-rack]');
   const arrows = document.querySelector<HTMLElement>('[data-rack-arrows]');
-  if (rail && arrows) {
-    const btns = [...arrows.querySelectorAll<HTMLButtonElement>('button')];
-    const sync = () => {
-      const max = rail.scrollWidth - rail.clientWidth;
-      arrows.hidden = max < 8;
-      btns[0].disabled = rail.scrollLeft < 8;
-      btns[1].disabled = rail.scrollLeft > max - 8;
-    };
-    btns.forEach((b) => b.addEventListener('click', () => {
-      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      rail.scrollBy({ left: Number(b.dataset.dir) * rail.clientWidth * 0.7, behavior: calm ? 'auto' : 'smooth' });
-    }));
-    rail.addEventListener('scroll', sync, { passive: true });
-    new ResizeObserver(sync).observe(rail);
-    sync();
-  }
+  if (rail && arrows) rack(rail, arrows);
 </script>
 
 <style>
@@ -123,13 +109,17 @@ const img = (slug: string) => imgs[`../assets/shop/${slug}.webp`].default;
   }
   .rack__rail::-webkit-scrollbar { display: none; }
   .rack__rail:focus-visible { outline: 2px solid var(--fire-4); outline-offset: -4px; }
+  /* scripts/rack.ts is running: it handles momentum itself, so no snapping */
+  .rack__rail.is-live { scroll-snap-type: none; }
+  @media (hover: hover) { .rack__rail.is-live { cursor: grab; user-select: none; -webkit-user-select: none; } .rack__rail.is-live a { cursor: inherit; } }
+  .rack__rail.is-grabbed { cursor: grabbing; }
   .rack__track { display: flex; gap: calc(26 * var(--u)); width: max-content; margin: 0; padding: 0 var(--gut); list-style: none; }
   .rk { flex: none; width: calc(330 * var(--u)); scroll-snap-align: start; --top: 58; --w: 320; --x: -1; }
   .rk[data-cut='hoodie'] { width: calc(372 * var(--u)); --top: 33; --w: 374; --x: -3; }
   .rk[data-cut='cap'] { width: calc(290 * var(--u)); --top: 113; --w: 250; --x: 0; }
   .rk__link { display: block; color: var(--ink); text-decoration: none; text-align: center; }
-  .rk__hang { position: relative; display: block; height: calc(474 * var(--u)); transform-origin: 50% calc(13 * var(--u)); transition: transform .9s var(--ease-out); }
-  .rk__hang img { position: absolute; display: block; max-width: none; height: auto; margin: 0; transform: translateX(-50%); }
+  .rk__hang { position: relative; display: block; height: calc(474 * var(--u)); transform-origin: 50% calc(13 * var(--u)); will-change: transform; }
+  .rk__hang img { position: absolute; display: block; max-width: none; height: auto; margin: 0; transform: translateX(-50%); transform-origin: 50% 0; }
   .rk__hang .rk__hanger { z-index: 1; top: 0; left: 50%; width: calc(160 * var(--u)); pointer-events: none; }
   .rk[data-cut='cap'] .rk__hanger { width: calc(40 * var(--u)); }
   .rk__hang .rk__neck, .rk__hang .rk__img { top: calc(var(--top) * var(--u)); left: calc(50% + var(--x) * var(--u)); width: calc(var(--w) * var(--u)); }
@@ -137,7 +127,7 @@ const img = (slug: string) => imgs[`../assets/shop/${slug}.webp`].default;
   .rk__hang .rk__img { z-index: 2; filter: drop-shadow(0 calc(20 * var(--u)) calc(16 * var(--u)) #300c0766); }
   .rk__name { display: block; margin-top: 10px; font: 800 17px/1.25 var(--display); }
   .rk__kind { display: block; margin-top: 4px; font-size: 14px; color: #ffe9d2; }
-  @media (hover: hover) { .rk__link:hover .rk__hang { transform: rotate(-1.6deg); } .rk__link:hover .rk__name { text-decoration: underline; text-underline-offset: 4px; } }
+  @media (hover: hover) { .rk__link:hover .rk__name { text-decoration: underline; text-underline-offset: 4px; } }
 
   .rack__foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 20px 28px; min-height: 92px; }
   .rack__foot p { margin: 0; color: var(--muted); font-size: 14px; }
@@ -153,5 +143,4 @@ const img = (slug: string) => imgs[`../assets/shop/${slug}.webp`].default;
     .rack__top { grid-template-columns: 1fr; }
     .rack__stage { background: radial-gradient(90% 26% at 60% 47%, rgba(255, 140, 45, .9), rgba(255, 90, 20, .5) 50%, transparent 100%), linear-gradient(180deg, transparent 50%, #b8330f 68%, #ef6a1a 82%, #a92c0d 95%, #5d1808 100%), var(--bg); }
   }
-  @media (prefers-reduced-motion: reduce) { .rk__hang { transition: none; } }
 </style>
