@@ -25,17 +25,21 @@ export const SHIRTS: Shirt[] = [
  * Home page store section (StoreRack.astro). Layout preview: the art is Brandon’s Dec 24 concepts (R2/R3).
  * The featured pair (Your Brand On Fire tee, Yupoong 6089M snapback) is set in the component.
  * `blank` is the exact Printful product, checked in Brandon's Printful catalog on Dec 24 2026, all offered in black.
+ * `back` is the picture shown when a garment is turned around (stand-in art until Brandon picks the backs).
+ * `tag` is the paper swing tag. The ones here are samples: before going live, keep only tags that are true.
  * No prices are decided, so the section shows none.
  */
 const TEE = 'Comfort Colors 1717';
-export type RackItem = { slug: string; name: string; kind: string; blank: string; cut: 'tee' | 'hoodie' | 'cap' };
+export type RackItem = { slug: string; name: string; kind: string; blank: string; cut: 'tee' | 'hoodie' | 'cap'; back?: string; tag?: string };
+/** Tag on the featured tee; empty for none. */
+export const FEATURE_TAG: string = 'Most popular';
 export const RACK: RackItem[] = [
-  { slug: 'cant-ignore-a-fire', name: 'Can’t Ignore a Fire', kind: 'Heavyweight tee', blank: TEE, cut: 'tee' },
-  { slug: 'theres-smoke', name: 'There’s Smoke', kind: 'Pullover hoodie', blank: 'Cotton Heritage M2580', cut: 'hoodie' },
-  { slug: 'its-good-being-hot', name: 'It’s Good Being Hot', kind: 'Heavyweight tee', blank: TEE, cut: 'tee' },
-  { slug: 'because-you-noticed', name: 'Because: You Noticed', kind: 'Heavyweight tee', blank: TEE, cut: 'tee' },
-  { slug: 'phoenix-snapback', name: 'The Phoenix', kind: 'Embroidered snapback', blank: 'Yupoong 6089M', cut: 'cap' },
-  { slug: 'burning-desire', name: 'Burning Desire', kind: 'Heavyweight tee', blank: TEE, cut: 'tee' },
-  { slug: 'too-hot-to-not', name: 'Too Hot to Not', kind: 'Heavyweight tee', blank: TEE, cut: 'tee' },
-  { slug: 'just-ad-gas', name: 'Just Ad Gas', kind: 'Heavyweight tee', blank: TEE, cut: 'tee' },
+  { slug: 'cant-ignore-a-fire', name: 'Can’t Ignore a Fire', kind: 'Heavyweight tee', blank: TEE, cut: 'tee', back: 'back-badge', tag: 'New' },
+  { slug: 'theres-smoke', name: 'There’s Smoke', kind: 'Pullover hoodie', blank: 'Cotton Heritage M2580', cut: 'hoodie', back: 'back-hoodie' },
+  { slug: 'its-good-being-hot', name: 'It’s Good Being Hot', kind: 'Heavyweight tee', blank: TEE, cut: 'tee', back: 'back-badge' },
+  { slug: 'because-you-noticed', name: 'Because: You Noticed', kind: 'Heavyweight tee', blank: TEE, cut: 'tee', back: 'back-badge', tag: 'On sale' },
+  { slug: 'phoenix-snapback', name: 'The Phoenix', kind: 'Embroidered snapback', blank: 'Yupoong 6089M', cut: 'cap', tag: 'Most popular' },
+  { slug: 'burning-desire', name: 'Burning Desire', kind: 'Heavyweight tee', blank: TEE, cut: 'tee', back: 'back-badge', tag: 'Staff pick' },
+  { slug: 'too-hot-to-not', name: 'Too Hot to Not', kind: 'Heavyweight tee', blank: TEE, cut: 'tee', back: 'back-badge' },
+  { slug: 'just-ad-gas', name: 'Just Ad Gas', kind: 'Heavyweight tee', blank: TEE, cut: 'tee', back: 'back-badge' },
 ];

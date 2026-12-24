@@ -9,9 +9,10 @@ const GLIDE = 2.5; // friction once let go: higher stops sooner
 const MAX_THROW = 3000; // px/s
 
 type Garment = {
-  el: HTMLElement; hang: HTMLElement; cloth: HTMLElement[];
+  el: HTMLElement; hang: HTMLElement;
   swing: number; lag: number; lagV: number; // pendulum: how far the garment trails its hook
   drape: number; drapeV: number; // the fabric trails the hanger
+  tag: number; tagV: number; // the paper tag on its string, lighter and quicker than the cloth
   slip: number; slipV: number; stiff: number; // the hook slips a little along the rail
 };
 
@@ -20,10 +21,10 @@ export function rack(rail: HTMLElement, arrows: HTMLElement) {
   const btns = [...arrows.querySelectorAll<HTMLButtonElement>('button')];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const items: Garment[] = [...track.querySelectorAll<HTMLElement>('.rk')].map((el, i) => ({
-    el, hang: el.querySelector<HTMLElement>('.rk__hang')!, cloth: [...el.querySelectorAll<HTMLElement>('.rk__neck, .rk__img')],
+    el, hang: el.querySelector<HTMLElement>('.rk__hang')!,
     // No two hangers swing in step; the cap is light and quick, the hoodie heavy and slow.
     swing: SWING * (el.dataset.cut === 'cap' ? 1.18 : el.dataset.cut === 'hoodie' ? 0.9 : 1 + 0.05 * Math.sin(i * 2.4)),
-    lag: 0, lagV: 0, drape: 0, drapeV: 0, slip: 0, slipV: 0, stiff: 13,
+    lag: 0, lagV: 0, drape: 0, drapeV: 0, tag: 0, tagV: 0, slip: 0, slipV: 0, stiff: 13,
   }));
 
   let pos = rail.scrollLeft, over = 0, overV = 0, vel = 0, seen = pos;
@@ -90,17 +91,21 @@ export function rack(rail: HTMLElement, arrows: HTMLElement) {
       for (let s = 0; s < steps; s++) {
         g.drapeV += (30 * (tilt - g.drape) - 4.6 * g.drapeV) * h;
         g.drape += g.drapeV * h;
+        g.tagV += (38 * (tilt * -2.2 - g.tag) - 2.4 * g.tagV) * h;
+        g.tag += g.tagV * h;
       }
       const slip = 15 * Math.tanh(g.slip / 30), flare = Math.max(-3.5, Math.min(3.5, (tilt - g.drape) * 1.1));
-      if (Math.abs(tilt) + Math.abs(flare) > 0.02 || Math.abs(g.lagV) > 3 || Math.abs(slip) > 0.1) {
+      if (Math.abs(tilt) + Math.abs(flare) > 0.02 || Math.abs(g.lagV) > 3 || Math.abs(slip) > 0.1 || Math.abs(g.tag) + Math.abs(g.tagV) > 0.15) {
         awake = true;
         g.hang.style.transform = `translate3d(${slip.toFixed(2)}px,0,0) rotate(${tilt.toFixed(3)}deg)`;
         // hem trails the shoulders: shear the cloth from its top edge, so the neck stays on the hanger
-        for (const c of g.cloth) c.style.transform = `translateX(-50%) skewX(${flare.toFixed(3)}deg)`;
+        g.hang.style.setProperty('--flare', `${flare.toFixed(3)}deg`);
+        g.hang.style.setProperty('--sway', `${g.tag.toFixed(2)}deg`);
       } else {
-        g.lag = g.lagV = g.slip = g.slipV = g.drape = g.drapeV = 0;
+        g.lag = g.lagV = g.slip = g.slipV = g.drape = g.drapeV = g.tag = g.tagV = 0;
         g.hang.style.transform = '';
-        for (const c of g.cloth) c.style.transform = '';
+        g.hang.style.removeProperty('--flare');
+        g.hang.style.removeProperty('--sway');
       }
     }
     frame = awake ? requestAnimationFrame(tick) : 0;
@@ -176,4 +181,6 @@ export function rack(rail: HTMLElement, arrows: HTMLElement) {
   new ResizeObserver(() => { pos = seen = rail.scrollLeft; sync(); }).observe(rail);
   rail.classList.add('is-live');
   sync();
+  /** Sets one garment swinging a little, and its neighbours less. */
+  return (el: HTMLElement, v: number) => { push(items.findIndex((g) => g.el === el), v); wake(); };
 }
