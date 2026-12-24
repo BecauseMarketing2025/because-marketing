@@ -223,6 +223,7 @@
     "story": "A couple caught between pride and reconciliation discovers that even after a bitter disagreement, the warmth between them may not be gone for good.",
     "style": "Clean, traditional country duet with call-and-response vocals, acoustic guitar, restrained electric fills, and a warm midtempo arrangement",
     "lyric": "And you’ll never get the cold shoulder from this warm heart",
+    "writers": "Brandon J. Bain and Robert Bain",
     "status": "available",
     "sec": 165,
     "wave": "54564ieighmlniekqsvsssstuijoosqrptsvtrrzvqqszvsnmxuvsurrlkhlptsuutb68740",
@@ -313,6 +314,7 @@
     "story": "A newly sober man looks back on his tequila-soaked years with humor and affection before saying goodbye to the drinking buddy who stayed far too long.",
     "style": "Playful classic country with honky-tonk and Tex-Mex influence, lively percussion, subtle mariachi color, and a barroom singalong chorus",
     "lyric": "Jose Cuervo was a friend of mine. His amigos, little salt and lime",
+    "writers": "Brandon J. Bain and Robert Bain",
     "status": "available",
     "sec": 213,
     "wave": "4445dcbfcmkljbtuwwzwuspqsruuvvrtuutssrwmnnpsomlnijlkiklnolgvtxyzxwwurt96",
@@ -1004,7 +1006,8 @@
     "wave": "4455a797b698hilkfffhghgfghifhgifjijilnlhkmikjmmormfgi858ojmpom7ptuzg8f91",
     "audio": "d12b1c_d03ef9d80f1c458292819be5db546896.mp3",
     "cover": "ed3d2a2d",
-    "lyrics": true
+    "lyrics": true,
+    "video": "video/hard-times.mp4"
    },
    {
     "id": "hero-out-of-me",
