@@ -177,6 +177,9 @@ const jsonLd = !SHOP.live ? [] : [{
     const note = form.querySelector<HTMLElement>('[data-note]')!;
     const options = form.querySelector<HTMLElement>('[data-options]')!;
     let variants: Variant[] = [];
+    // Wix can list sizes in another order (L, M, XL): keep the page's own.
+    const order = [...form.querySelectorAll<HTMLInputElement>('[name="o-Size"]')].map((i) => i.value);
+    const place = (v: Variant) => { const at = order.indexOf(v.choices.Size); return at < 0 ? order.length : at; };
 
     const chosen = () => variants.find((v) => Object.entries(v.choices).every(([name, value]) =>
       form.querySelector<HTMLInputElement>(`input[name="${CSS.escape('o-' + name)}"]:checked`)?.value === value));
@@ -219,7 +222,7 @@ const jsonLd = !SHOP.live ? [] : [{
 
     loadVariants(client, product).then((found) => {
       if (!found.length) throw new Error('No sizes returned');
-      variants = found;
+      variants = found.sort((a, b) => place(a) - place(b));
       delete price.dataset.list;
       drawOptions();
       refresh();
