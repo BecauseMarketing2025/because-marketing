@@ -408,8 +408,30 @@ dialog{background:#fff;border-color:#1d1b1914;box-shadow:0 30px 90px #4a423847}d
 @font-face{font-family:'B41N Engraved';src:url(type/B41N-Engraved.woff2) format('woff2');font-weight:400;font-display:swap}
 :root{--display:'B41N Display',Georgia,serif;--engraved:'B41N Engraved','B41N Display',Georgia,serif;font-synthesis:none}
 .page.page :is(h1,h2,h3,blockquote,blockquote p,.lead),.cover.cover .sub,.page .how b,.contents .n b,.contents .q,.contents .pg,.page.brief li button,.pick b,dialog h2,#lname,.slt b{font-weight:400!important;font-stretch:100%!important;letter-spacing:0!important}
-.contents .q,.contents .pg,.brief li b{font-variant-ligatures:none} /* "41" would join up like the logo */
+
 .page h2{line-height:1.02}.title .mid h1{line-height:1.04}.poster blockquote p{line-height:1.08!important}.song blockquote{line-height:1.2}
-.page .how b{font-size:20px}.contents .n b{font-size:23px}.brief:not(.single *) li button{font-size:23px}.brief li b{font:650 22px/1 var(--body)}.contents .pg{font:650 19px/1 var(--body)!important}.contents .q{font:600 17px/1.1 var(--body)!important}
+.page .how b{font-size:20px}.contents .n b{font-size:23px}.brief:not(.single *) li button{font-size:23px}
 .wall span{font-family:var(--body)}
 .opener.right:not(.single *)>h2,.opener.right:not(.single *) .scroll>h2{font-family:var(--engraved);font-size:72px;line-height:1}
+
+/* numbers: the kit's figures everywhere, with "41" kept as two digits instead of the logo's joined pair */
+.contents .q,.contents .pg,.brief li b,.tracks .play em,time,.page>footer b,.count,#where{font-family:var(--display)!important;font-weight:400!important;font-stretch:100%;letter-spacing:0;font-variant-ligatures:none;font-variant-numeric:normal}
+.contents .pg{font-size:25px!important;line-height:1}.contents .q{font-size:22px!important;line-height:1}.contents .q small{font:12px/1.4 var(--body)}.brief li b{font-size:28px;line-height:1}
+.tracks .play em{font-size:17px!important}.tracks time,#results time{font-size:16px!important}.deck time{font-size:16.5px!important}.page>footer b{font-size:17px;line-height:1}
+.pbar time{font-size:16px;min-width:36px}#where{font-size:16px}
+.single .deck time{font-size:15px!important}
+/* song pages: every picture is one size and carries its title, light on deep color or dark on pale */
+.page.songs{--pic:446px;--wash:42 19 7;--ttl:#fff8ec}.single .page.songs{--pic:clamp(218px,calc(var(--h) - 366px),360px)}
+.page.songs.k-blood-and-bones{--wash:52 14 8}.page.songs.k-lipstick-letters{--wash:48 4 16}.page.songs.k-neon-vibes{--wash:22 12 74}.page.songs.k-retrospective{--wash:12 32 44}
+.page.songs.k-porch-light-gospels,.page.songs.k-singles{--wash:250 243 230;--ttl:#1d1b19}.page.songs.k-wabi-sabi{--wash:241 244 239;--ttl:#1d1b19}
+.page.songs .song .look{flex:0 0 var(--pic)!important;height:var(--pic);min-height:0!important}
+.page.songs .look::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(rgb(var(--wash)/0),rgb(var(--wash)/.34) 38%,rgb(var(--wash)/.8) 72%,rgb(var(--wash)/.93));pointer-events:none}
+.page.songs .name{position:relative;z-index:2;height:0;flex:none;pointer-events:none}.page.songs .name h3{position:absolute;left:52px;right:52px;bottom:20px;color:var(--ttl);font-size:40px!important;line-height:1.04;text-shadow:0 0 18px rgb(var(--wash)/.9),0 0 5px rgb(var(--wash)/.55)}
+.page.songs .name abbr{background:var(--ttl);color:rgb(var(--wash))}.page.songs .name abbr::first-letter{color:rgb(var(--wash))}
+.single .page.songs .name h3{left:26px;right:26px;bottom:14px;font-size:30px!important}
+.page.songs .reel button{left:16px;top:calc(16px - var(--pic));bottom:auto;height:40px}.single .page.songs .reel button{left:12px;top:calc(12px - var(--pic))}
+.page.songs .body.body{padding-top:18px}.single .page.songs .body.body{padding-top:14px}.page.songs .body .facts{margin-top:0}
+.page.songs .song blockquote{margin-top:auto!important;margin-bottom:auto!important}
+html:not(.single) .page.songs .song:not(:has(.style)) blockquote{font-size:26px}
+html:not(.single) #where{width:262px}
+.single .deck:has([data-ac]) .wave{visibility:hidden}
