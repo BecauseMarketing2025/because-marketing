@@ -34,7 +34,7 @@ const jsonLd = !SHOP.live ? [] : [{
 ---
 <Base title={`${line.name}: The Whole Line`} description={`Everything in the ${line.name} line from Because Marketing: ${list}. Original art, made to order, with free shipping in the contiguous US.`} path={path} crumbs={crumbs} noindex={!SHOP.live} jsonLd={jsonLd}>
   <section class="hero">
-    <div class="hero__pic"><Clip eager name={`${line.slug}-wide`} still={stills[`../../../assets/shop/video/${line.slug}-wide.webp`].default} alt={`${line.items[0].name}, on a model`} widths={[640, 960, 1280]} sizes="(max-width: 860px) 100vw, 76vw" /></div>
+    <div class="hero__pic"><Clip eager name={`${line.slug}-wide`} still={stills[`../../../assets/shop/video/${line.slug}-wide.webp`].default} alt={`${line.name}, worn by a model`} widths={[640, 960, 1280]} sizes="(max-width: 860px) 100vw, 76vw" /></div>
     <div class="hero__text">
       <Breadcrumbs items={crumbs} />
       <h1 class="h1">{line.name}</h1>
