@@ -9,7 +9,7 @@ const AUDIO = window.B41N_AUDIO || 'https://static.wixstatic.com/mp3/';
 /** Songs that are not in the Wix media library ship with the book, in audio/. */
 const src = (file) => (file.startsWith('audio/') ? file : AUDIO + file);
 /** Songs with a video name it in the catalog as "<file id>/<best size>". Phones get the lighter 480p copy. */
-const film = (s) => (window.B41N_VIDEO ? `${window.B41N_VIDEO}${s.id}.mp4` : `https://video.wixstatic.com/video/${single ? s.video.replace(/\d+p$/, '480p') : s.video}/mp4/file.mp4`);
+const film = (s) => (window.B41N_VIDEO ? `${window.B41N_VIDEO}${s.id}.mp4` : s.video.startsWith('video/') ? s.video : `https://video.wixstatic.com/video/${single ? s.video.replace(/\d+p$/, '480p') : s.video}/mp4/file.mp4`);
 const LINKS = [
   ['Spotify', 'https://open.spotify.com/artist/33MRGkT8FYfpb4xpUBDYyz'],
   ['Apple Music', 'https://music.apple.com/us/artist/b41n/1895133879'],
