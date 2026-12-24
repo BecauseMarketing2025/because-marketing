@@ -4,11 +4,11 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icon from './Icon.astro';
 import { u } from '../data/url';
-interface Props { name: string; still: ImageMetadata; alt: string; widths: number[]; sizes: string }
-const { name, still, alt, widths, sizes } = Astro.props;
+interface Props { name: string; still: ImageMetadata; alt: string; widths: number[]; sizes: string; /** For a clip at the top of a page. */ eager?: boolean }
+const { name, still, alt, widths, sizes, eager = false } = Astro.props;
 ---
 <div class="clip" data-clip>
-  <Image class="clip__pic" src={still} alt={alt} widths={widths} sizes={sizes} loading="lazy" />
+  <Image class="clip__pic" src={still} alt={alt} widths={widths} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
   <video class="clip__pic clip__video" data-src={u(`/shop-video/${name}.mp4`)} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   <button type="button" class="clip__play" aria-label="Play the video"><Icon name="play" /></button>
 </div>
