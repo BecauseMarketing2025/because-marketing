@@ -40,6 +40,11 @@ const pic = { widths: [420, 640, 848], sizes: '(max-width: 860px) 84vw, 560px', 
 <div class="gal" data-gallery>
   <div class="gal__view" data-view tabindex="0" role="region" aria-label={`Pictures of ${item.name}`}>
     {lead && <div class="gal__slide"><Image class="gal__photo" src={lead.src} alt={`${item.name}, ${lead.text}`} widths={[480, 800, 1000]} sizes="(max-width: 860px) 92vw, 620px" loading="eager" fetchpriority="high" /></div>}
+    {lead && still && (
+      <div class="gal__slide">
+        <Clip name={item.slug} still={still} alt={`${item.name}, on a model in a short video`} widths={[480, 720]} sizes="(max-width: 860px) 92vw, 620px" />
+      </div>
+    )}
     <div class:list={['gal__slide', 'stage', { 'stage--turns': item.back }]}>
       <div class:list={['item__pic', { 'item__pic--turns': item.back }]} data-cut={blank.cut}>
         <Image class="is-front" src={img(item.slug)} alt={`${item.name}, ${blank.color ?? 'black'} ${blank.kind.toLowerCase()}, front`} {...pic} fetchpriority={lead ? 'auto' : 'high'} />
@@ -47,7 +52,7 @@ const pic = { widths: [420, 640, 848], sizes: '(max-width: 860px) 84vw, 560px', 
       </div>
       {item.back && <TurnButton />}
     </div>
-    {still && (
+    {!lead && still && (
       <div class="gal__slide">
         <Clip name={item.slug} still={still} alt={`${item.name}, on a model in a short video`} widths={[480, 720]} sizes="(max-width: 860px) 92vw, 620px" />
       </div>
@@ -59,8 +64,9 @@ const pic = { widths: [420, 640, 848], sizes: '(max-width: 860px) 84vw, 560px', 
   {(looks.length > 0 || still || lead) && (
     <ul class="gal__thumbs">
       {lead && <li><button type="button" aria-label="On a model" aria-current="true"><Image src={lead.src} alt="" width={160} loading="lazy" /></button></li>}
+      {lead && still && <li><button type="button" class="is-video" aria-label="Video"><Image src={still} alt="" width={160} loading="lazy" /><Icon name="play" /></button></li>}
       <li><button type="button" class="stage" aria-label="The product" aria-current={lead ? undefined : 'true'}><Image src={img(item.slug)} alt="" width={160} loading="lazy" /></button></li>
-      {still && <li><button type="button" class="is-video" aria-label="Video"><Image src={still} alt="" width={160} loading="lazy" /><Icon name="play" /></button></li>}
+      {!lead && still && <li><button type="button" class="is-video" aria-label="Video"><Image src={still} alt="" width={160} loading="lazy" /><Icon name="play" /></button></li>}
       {looks.map((l) => <li><button type="button" aria-label={l.text[0].toUpperCase() + l.text.slice(1)}><Image src={l.src} alt="" width={160} loading="lazy" /></button></li>)}
     </ul>
   )}
