@@ -3,9 +3,10 @@ import type { ImageMetadata } from 'astro';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ShopRows from '../../components/ShopRows.astro';
+import { getImage } from 'astro:assets';
 import ItemGallery from '../../components/ItemGallery.astro';
 import Icon from '../../components/Icon.astro';
-import { BLANKS, pricesNow, pricesWas, PRODUCTS, SHIPPING, SHOP, shopVisible, type Product } from '../../data/shop';
+import { BLANKS, pricesNow, pricesWas, PRODUCTS, SHIPPING, SHOP, shopOpen, shopVisible, type Product } from '../../data/shop';
 import { SITE } from '../../data/site';
 import { u } from '../../data/url';
 import '../../styles/garment.css';
@@ -24,7 +25,7 @@ const photo = pics[Object.keys(pics).filter((k) => k.includes(`/looks/${item.slu
 
 const clientId = SHOP.wixClientId || import.meta.env.PUBLIC_SHOP_TEST_CLIENT || '';
 const productId = item.wixProductId || import.meta.env.PUBLIC_SHOP_TEST_PRODUCT || '';
-const ready = !!clientId && !!productId;
+const ready = shopOpen && !!clientId && !!productId;
 
 // Three others: the next ones in the same place (racks or shelves), wrapping round at the end.
 const hangs = (p: Product) => BLANKS[p.blank].group === 'Shirts & hoodies';
@@ -34,13 +35,15 @@ const more = [1, 2, 3].map((n) => pool[(pool.indexOf(item) + n) % pool.length]);
 const on = hangs(more[0]) ? 'rack' : more.every((p) => BLANKS[p.blank].group === 'Hats') ? 'ground' : 'shelf';
 const start = Math.max(0, blank.sizes.indexOf(blank.start ?? 'L')); // the size picked at first
 const cost = item.prices.map((_, i) => Number(pricesNow(item)[i].slice(1)));
+const flat = (pics[`../../assets/shop/real/${item.slug}.webp`] ?? pics['../../assets/shop/phoenix-snapback.webp']).default;
+const thumb = (await getImage({ src: flat, width: 200 })).src; // in the cart
 const jsonLd = !SHOP.live ? [] : [{
   '@context': 'https://schema.org', '@type': 'Product', name: item.name, description: item.text, sku: item.slug,
   image: `${SITE.canonical}${photo.src}`, brand: { '@type': 'Brand', name: 'Because Marketing' },
   offers: { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: Math.min(...cost), highPrice: Math.max(...cost), offerCount: cost.length, availability: 'https://schema.org/InStock', url: `${SITE.canonical}${path}` },
 }];
 ---
-<Base title={blank.cut && !/ Tee$/.test(item.name) ? `${item.name} ${blank.noun[0].toUpperCase() + blank.noun.slice(1)}` : item.name} description={`${item.text} ${blank.facts[0]}, made to order.`} path={path} crumbs={crumbs} noindex={!SHOP.live} jsonLd={jsonLd}>
+<Base title={blank.cut && !/ (Tee|Hoodie|Hat)$/.test(item.name) ? `${item.name} ${blank.noun[0].toUpperCase() + blank.noun.slice(1)}` : item.name} description={`${item.text} ${blank.facts[0]}, made to order.`} path={path} crumbs={crumbs} noindex={!SHOP.live} jsonLd={jsonLd}>
   <section class="item">
     <div class="wrap item__grid">
       <ItemGallery item={item} />
@@ -49,7 +52,7 @@ const jsonLd = !SHOP.live ? [] : [{
         <h1 class="h2">{item.name}</h1>
         <p class="item__kind">{blank.kind}{blank.color !== '' && `, ${blank.color ?? 'black'}`}</p>
         <p class="lead">{item.text}</p>
-        <form class="buy" data-buy data-client={clientId} data-product={productId} data-noun={blank.noun}>
+        <form class="buy" data-buy data-client={ready ? clientId : ''} data-product={productId} data-slug={item.slug} data-name={item.name} data-image={thumb} data-noun={blank.noun}>
           <p class="buy__price" data-price aria-live="polite"><s data-was={pricesWas(item).join()}>{pricesWas(item)[start]}</s> <b data-list={pricesNow(item).join()}>{pricesNow(item)[start]}</b></p>
           <p class="buy__ship"><Icon name="truck" /> <span>{SHIPPING}<small>Usually arrives in {blank.arrives} days</small></span></p>
           {blank.slow && <p class="buy__slow">{blank.slow}</p>}
@@ -67,6 +70,7 @@ const jsonLd = !SHOP.live ? [] : [{
             <input class="input" id="qty" name="qty" type="number" min="1" max="20" value="1" required inputmode="numeric" />
           </div>
           <button class="btn btn--fire" type="submit" disabled>{ready ? 'Loading sizes…' : 'Coming soon'}</button>
+          <button class="btn btn--ghost" type="button" data-to-cart disabled={ready}>Add to cart</button>
           <p class="buy__note" data-note role="status">{ready ? 'You’ll pay on our secure Wix checkout.' : `You can’t order this ${blank.noun} yet.`}</p>
         </form>
         <ul class="item__facts">{blank.facts.map((f) => <li>{f}</li>)}</ul>
@@ -136,6 +140,7 @@ const jsonLd = !SHOP.live ? [] : [{
   @media (max-width: 700px) { .more :global(.rk:nth-child(3)) { display: none; } }
 </style>
 <script>
+  import { addToCart } from '../../scripts/cart';
   import { loadVariants, checkoutUrl, type Variant } from '../../scripts/wix-store';
 
   const form = document.querySelector<HTMLFormElement>('[data-buy]');
@@ -151,6 +156,21 @@ const jsonLd = !SHOP.live ? [] : [{
     was.textContent = was.dataset.was!.split(',')[at] ?? '';
   });
 
+  // Adds the chosen size to the cart. `v` is missing in previews, where nothing can be bought.
+  const toCart = form?.querySelector<HTMLButtonElement>('[data-to-cart]')!;
+  const sized = (form?.querySelectorAll('[name="o-Size"]').length ?? 0) > 1;
+  const put = (v?: Variant) => {
+    const qty = form!.querySelector<HTMLInputElement>('[name=qty]')!;
+    if (!qty.reportValidity()) return;
+    const size = sized ? v?.choices.Size ?? form!.querySelector<HTMLInputElement>('[name="o-Size"]:checked')!.value : '';
+    const { slug, name, image } = form!.dataset as Record<string, string>;
+    addToCart({
+      key: `${slug}/${size}`, product: product!, name, size, image, href: location.pathname,
+      price: v?.amount ?? Number(listed!.textContent!.slice(1)), options: v?.cartOptions ?? {}, quantity: Number(qty.value),
+    });
+  };
+  if (form && !client) toCart.addEventListener('click', () => put());
+
   if (form && client && product) {
     const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     const price = form.querySelector<HTMLElement>('[data-list]')!;
@@ -165,7 +185,7 @@ const jsonLd = !SHOP.live ? [] : [{
       const v = chosen();
       price.textContent = v?.price ?? '';
       was.textContent = v?.was ?? '';
-      button.disabled = !v?.inStock;
+      button.disabled = toCart.disabled = !v?.inStock;
       button.textContent = !v ? 'Not available' : v.inStock ? 'Buy now' : 'Sold out';
     };
 
@@ -210,6 +230,7 @@ const jsonLd = !SHOP.live ? [] : [{
     });
 
     options.addEventListener('change', refresh);
+    toCart.addEventListener('click', () => { const v = chosen(); if (v?.inStock) put(v); });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const v = chosen();
@@ -218,7 +239,7 @@ const jsonLd = !SHOP.live ? [] : [{
       button.textContent = 'Opening checkout…';
       try {
         const quantity = Number(form.querySelector<HTMLInputElement>('[name=qty]')!.value);
-        location.assign(await checkoutUrl(client, product, v.cartOptions, quantity));
+        location.assign(await checkoutUrl(client, [{ product, options: v.cartOptions, quantity }]));
       } catch (err) {
         console.error(err);
         refresh();

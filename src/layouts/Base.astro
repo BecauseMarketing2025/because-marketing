@@ -5,10 +5,12 @@ import Footer from '../components/Footer.astro';
 import Intro from '../components/Intro.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import A11yMenu from '../components/A11yMenu.astro';
+import Cart from '../components/Cart.astro';
 import ChatWidget from '../components/ChatWidget.astro';
 import { SITE } from '../data/site';
 import { u, canonical } from '../data/url';
 import { SEO } from '../data/seo';
+import { shopVisible } from '../data/shop';
 
 interface Props {
   title: string;
@@ -143,6 +145,7 @@ const ld = [org, ...(path === '/' ? [website] : []), ...(breadcrumb ? [breadcrum
   <CookieConsent />
   <A11yMenu />
   <ChatWidget />
+  {shopVisible && <Cart />}
   <script>
     import '../scripts/app.ts';
   </script>

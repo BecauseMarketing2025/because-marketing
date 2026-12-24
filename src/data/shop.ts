@@ -7,6 +7,9 @@ export const SHOP = {
 };
 export const shopVisible = SHOP.live || import.meta.env.PUBLIC_SHOP_PREVIEW === 'true';
 
+/** Things can really be bought: the shop is live, or a test build has a product to buy. */
+export const shopOpen = SHOP.live || !!import.meta.env.PUBLIC_SHOP_TEST_PRODUCT;
+
 export type Tag = 'Most popular' | 'New' | 'On sale' | 'Staff pick';
 /** How a garment hangs on the rack (components/Garment.astro). Things without a cut stand on a shelf. */
 export type Cut = 'tee' | 'hoodie' | 'cap';
@@ -126,13 +129,13 @@ export const PRODUCTS: Product[] = [
     text: 'A phoenix rising out of its own flames. Turn it around for the tour dates, from The Spark to The Encore.' },
   { slug: 'cant-ignore-a-fire', name: 'Can’t Ignore a Fire', blank: 'tee', tag: 'New', prices: TEE_PRICES, wixProductId: '',
     text: 'One person on an empty road, and the whole horizon going up in front of them.' },
-  { slug: 'theres-smoke', name: 'There’s Smoke', blank: 'hoodie', tag: 'New', prices: [48, 48, 48, 48, 48, 51, 54, 57], wixProductId: '',
+  { slug: 'theres-smoke', name: 'There’s Smoke Hoodie', blank: 'hoodie', tag: 'New', prices: [48, 48, 48, 48, 48, 51, 54, 57], wixProductId: '',
     text: 'A phoenix made of nothing but smoke. You know what comes next.' },
   { slug: 'its-good-being-hot', name: 'It’s Good Being Hot', blank: 'tee', tag: 'New', prices: TEE_PRICES, wixProductId: '',
     text: 'A skeleton in a lawn chair, drink in hand, not one bit bothered by the flames.' },
   { slug: 'because-you-noticed', name: 'Because: You Noticed', blank: 'tee', tag: 'New', prices: TEE_PRICES, wixProductId: '',
     text: 'One wide-open eye with a phoenix in the middle of it. It works on everyone who walks by.' },
-  { slug: 'phoenix-snapback', name: 'The Phoenix', blank: 'cap', tag: 'New', prices: [30], wixProductId: '',
+  { slug: 'phoenix-snapback', name: 'The Phoenix Hat', blank: 'cap', tag: 'New', prices: [30], wixProductId: '',
     text: 'The phoenix on its own, stitched in red, orange and yellow. No words needed.' },
   { slug: 'burning-desire', name: 'Burning Desire', blank: 'tee', tag: 'New', prices: TEE_PRICES, wixProductId: '2396b4a4-2a59-4c96-9d0b-090384a30b3f',
     text: 'An old-school tattoo heart wrapped in thorns and roses, with a phoenix leaving the top of it.' },

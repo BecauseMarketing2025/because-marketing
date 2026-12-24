@@ -1,4 +1,4 @@
-// Buys one item through the Wix store: a visitor token, a cart, then Wix's own checkout page.
+// Buys through the Wix store: a visitor token, a cart, then Wix's own checkout page.
 // Payment details are only ever entered on Wix.
 const API = 'https://www.wixapis.com';
 const STORES_APP = '215238eb-22a5-4c36-9e7b-e7c08025e04e';
@@ -6,12 +6,17 @@ const STORES_APP = '215238eb-22a5-4c36-9e7b-e7c08025e04e';
 export type Variant = {
   choices: Record<string, string>;
   price: string;
+  /** The same price as a number, for the cart's subtotal. */
+  amount: number;
   /** The price before a sale; empty when it isn't on sale. */
   was: string;
   inStock: boolean;
   /** How Wix identifies this choice in a cart. */
   cartOptions: Record<string, unknown>;
 };
+
+/** "$28.00" reads as $28, like the prices printed on the pages. */
+const tidy = (price = '') => price.replace(/\.00$/, '');
 
 async function post(path: string, body: unknown, token?: string) {
   const res = await fetch(API + path, {
@@ -40,21 +45,23 @@ export async function loadVariants(clientId: string, productId: string): Promise
     .filter((v: any) => v.variant?.visible !== false)
     .map((v: any) => ({
       choices: v.choices ?? {},
-      price: v.variant?.priceData?.formatted?.discountedPrice ?? '',
-      was: v.variant?.priceData?.discountedPrice < v.variant?.priceData?.price ? v.variant.priceData.formatted?.price ?? '' : '',
+      price: tidy(v.variant?.priceData?.formatted?.discountedPrice),
+      amount: Number(v.variant?.priceData?.discountedPrice ?? v.variant?.priceData?.price ?? 0),
+      was: v.variant?.priceData?.discountedPrice < v.variant?.priceData?.price ? tidy(v.variant.priceData.formatted?.price) : '',
       inStock: v.stock?.inStock !== false,
       cartOptions: product.manageVariants ? { variantId: v.id } : { options: v.choices ?? {} },
     }));
 }
 
 /** Returns the Wix checkout address. A new visitor each time keeps an abandoned order out of the next one. */
-export async function checkoutUrl(clientId: string, productId: string, cartOptions: Variant['cartOptions'], quantity: number): Promise<string> {
+export async function checkoutUrl(clientId: string, items: { product: string; options: Variant['cartOptions']; quantity: number }[]): Promise<string> {
   const token = await visitorToken(clientId);
   const { cart } = await post('/ecom/v1/carts/current/add-to-cart', {
-    lineItems: [{ catalogReference: { catalogItemId: productId, appId: STORES_APP, options: cartOptions }, quantity }],
+    lineItems: items.map((i) => ({ catalogReference: { catalogItemId: i.product, appId: STORES_APP, options: i.options }, quantity: i.quantity })),
   }, token);
   // Wix lowers the quantity or drops the line, without an error, when there isn't enough stock.
-  if (cart?.lineItems?.[0]?.quantity !== quantity) throw new Error('Not enough stock');
+  const count = (list: { quantity: number }[] = []) => list.reduce((n, i) => n + i.quantity, 0);
+  if (count(cart?.lineItems) !== count(items)) throw new Error('Not enough stock');
   const { checkoutUrl: url } = await post(`/ecom/v2/carts/${cart.id}/get-checkout-url`, {}, token);
   if (!/^https:\/\//.test(url ?? '')) throw new Error('No checkout address');
   return url;

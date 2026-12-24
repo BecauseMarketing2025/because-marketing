@@ -42,3 +42,10 @@ canvas.turning { position: absolute; z-index: 2; max-width: none; pointer-events
 @media (hover: hover) { .rk__link:hover .rk__name { text-decoration: underline; text-underline-offset: 4px; } }
 .rk__price { display: block; margin-top: 6px; font: 700 16px/1.2 var(--display); }
 .rk__price s, .buy__price s { font-weight: 500; opacity: .72; text-decoration-thickness: 1.5px; }
+/* "Learn more" and "Add to cart" line up along the rail, whatever hangs above them. */
+.rack__track .rk { display: flex; flex-direction: column; }
+.rack__track .rk .turn { align-self: center; }
+.rk__buy { display: flex; justify-content: center; gap: 8px; margin-top: auto; padding-top: 12px; }
+.rk__buy .btn { --bh: 44px; padding: 0 clamp(12px, calc(17 * var(--u, 1px)), 18px); white-space: nowrap; }
+.rk__buy .rk__more { color: #fff3e4; background: rgba(18, 8, 5, .62); box-shadow: inset 0 0 0 1px rgba(255, 233, 210, .38); }
+.rk__buy .btn--fire { background: #fff3e4; color: #1d0a08; box-shadow: none; }

@@ -50,7 +50,7 @@ const cardPic = (label: string) => cards[`../assets/shop/cards/${label.toLowerCa
     <img class="rack__bar" src={bar.src} width="1440" height="10" alt="" />
     <div class="rack__rail" data-rack tabindex="0" role="region" aria-label="All shirts and hats">
       <ul class="rack__track">
-        {RACK.map((x) => <Garment item={x} turns />)}
+        {RACK.map((x) => <Garment item={x} turns price buy />)}
       </ul>
     </div>
     </div>
