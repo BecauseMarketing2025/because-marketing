@@ -2,6 +2,7 @@
 import Legal from '../layouts/Legal.astro';
 import { SITE } from '../data/site';
 import { u } from '../data/url';
+import { shopVisible } from '../data/shop';
 ---
 <Legal title="Privacy Policy" description="How Because Marketing collects, uses and protects information submitted through becausemarketing.net." path="/privacy" updated="December 2026">
   <p>This policy explains how Because Marketing (“we”, “us”) handles information collected through becausemarketing.net.</p>
@@ -15,6 +16,10 @@ import { u } from '../data/url';
   <p>We use your information to respond to your inquiry, provide proposals and services, send materials you requested (such as the strategy guide) and improve our website. We do not sell your personal information.</p>
   <h2>Sharing</h2>
   <p>We share information only with service providers that help us operate (for example form processing, email and scheduling tools), when required by law, or with your consent.</p>
+  {shopVisible && <>
+    <h2>Shop orders</h2>
+    <p>When you buy something from our <a href={u('/shop')}>shop</a>, you pay on a checkout page run by Wix. Wix collects your name, contact details, shipping address and payment details to process the order. We can see the order, but never your full card number. We pass your name, shipping address and order to Printful, which makes the item and ships it to you. Wix and Printful handle that information under their own privacy policies.</p>
+  </>}
   <h2>Third-party links and embeds</h2>
   <p>Our site links to third-party sites and may embed content such as YouTube videos and Calendly scheduling. Those services have their own privacy policies.</p>
   <h2>Your choices</h2>

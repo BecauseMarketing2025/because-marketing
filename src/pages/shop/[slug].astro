@@ -1,10 +1,12 @@
 ---
+import type { ImageMetadata } from 'astro';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ShopRows from '../../components/ShopRows.astro';
 import ItemGallery from '../../components/ItemGallery.astro';
 import Icon from '../../components/Icon.astro';
 import { BLANKS, pricesNow, pricesWas, PRODUCTS, SHIPPING, SHOP, shopVisible, type Product } from '../../data/shop';
+import { SITE } from '../../data/site';
 import { u } from '../../data/url';
 import '../../styles/garment.css';
 
@@ -15,6 +17,10 @@ const { item } = Astro.props as { item: Product };
 const blank = BLANKS[item.blank];
 const path = `/shop/${item.slug}`;
 const crumbs = [{ name: 'Shop', href: '/shop' }, { name: item.name, href: path }];
+
+// The picture search engines show: someone wearing or using it where there is one, else the product itself.
+const pics = import.meta.glob<{ default: ImageMetadata }>(['../../assets/shop/looks/*/*.webp', '../../assets/shop/real/*.webp', '../../assets/shop/phoenix-snapback.webp'], { eager: true });
+const photo = pics[Object.keys(pics).filter((k) => k.includes(`/looks/${item.slug}/`)).sort()[0] ?? `../../assets/shop/real/${item.slug}.webp`].default;
 
 const clientId = SHOP.wixClientId || import.meta.env.PUBLIC_SHOP_TEST_CLIENT || '';
 const productId = item.wixProductId || import.meta.env.PUBLIC_SHOP_TEST_PRODUCT || '';
@@ -27,8 +33,14 @@ const pool = near.length > 3 ? near : PRODUCTS.filter((p) => hangs(p) || p === i
 const more = [1, 2, 3].map((n) => pool[(pool.indexOf(item) + n) % pool.length]);
 const on = hangs(more[0]) ? 'rack' : more.every((p) => BLANKS[p.blank].group === 'Hats') ? 'ground' : 'shelf';
 const start = Math.max(0, blank.sizes.indexOf(blank.start ?? 'L')); // the size picked at first
+const cost = item.prices.map((_, i) => Number(pricesNow(item)[i].slice(1)));
+const jsonLd = !SHOP.live ? [] : [{
+  '@context': 'https://schema.org', '@type': 'Product', name: item.name, description: item.text, sku: item.slug,
+  image: `${SITE.canonical}${photo.src}`, brand: { '@type': 'Brand', name: 'Because Marketing' },
+  offers: { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: Math.min(...cost), highPrice: Math.max(...cost), offerCount: cost.length, availability: 'https://schema.org/InStock', url: `${SITE.canonical}${path}` },
+}];
 ---
-<Base title={blank.cut ? `${item.name} ${blank.noun[0].toUpperCase() + blank.noun.slice(1)}` : item.name} description={`${item.text} ${blank.facts[0]}, made to order.`} path={path} crumbs={crumbs} noindex={!SHOP.live}>
+<Base title={blank.cut ? `${item.name} ${blank.noun[0].toUpperCase() + blank.noun.slice(1)}` : item.name} description={`${item.text} ${blank.facts[0]}, made to order.`} path={path} crumbs={crumbs} noindex={!SHOP.live} jsonLd={jsonLd}>
   <section class="item">
     <div class="wrap item__grid">
       <ItemGallery item={item} />
@@ -158,10 +170,12 @@ const start = Math.max(0, blank.sizes.indexOf(blank.start ?? 'L')); // the size 
     };
 
     const drawOptions = () => {
+      const picked = form.querySelector<HTMLInputElement>('[name="o-Size"]:checked')?.value;
       options.replaceChildren(); // Wix's own list replaces the one in the page
-      const first = variants.find((v) => v.inStock) ?? variants[0];
+      const first = variants.find((v) => v.inStock && v.choices.Size === picked) ?? variants.find((v) => v.inStock) ?? variants[0];
       for (const name of Object.keys(first.choices)) {
         const set = document.createElement('fieldset');
+        set.hidden = name !== 'Size' && new Set(variants.map((v) => v.choices[name])).size < 2; // no point choosing black from black
         const legend = document.createElement('legend');
         legend.textContent = name;
         const row = document.createElement('div');

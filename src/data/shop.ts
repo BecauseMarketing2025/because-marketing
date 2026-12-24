@@ -167,6 +167,9 @@ export const PRODUCTS: Product[] = [
   { slug: 'burning-desire-candle', name: 'Burning Desire Candle', blank: 'candle', tag: 'New', prices: [27], wixProductId: '',
     text: 'The heart, the thorns and the roses, with a real flame on top.' },
 ];
+// Going live with a product that has no Wix ID would show a dead Buy button, so the build stops instead.
+const missing = PRODUCTS.filter((p) => !p.wixProductId).map((p) => p.slug);
+if (SHOP.live && missing.length) throw new Error(`These shop items have no wixProductId: ${missing.join(', ')}`);
 export const [FEATURED, ...others] = PRODUCTS;
 export const RACK = others.filter((p) => BLANKS[p.blank].cut);
 /** Brandon, Dec 24 2026: anything tagged "On sale" is 10% off. Put the same sale on the product in Wix, which does the charging. */
