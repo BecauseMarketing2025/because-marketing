@@ -1,0 +1,35 @@
+---
+// Garments hanging in rows, each row under its own firelit rail: the shop page, and "more on the rack" on item pages.
+import Garment from './Garment.astro';
+import bar from '../assets/shop/bar.svg';
+import type { Product } from '../data/shop';
+interface Props { items: Product[] }
+const { items } = Astro.props;
+---
+<ul class="rows wrap" style={`--bar:url("${bar.src}")`}>
+  {items.map((item) => <Garment item={item} price />)}
+</ul>
+<style>
+  .rows { --gap: clamp(10px, 2.4vw, 32px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(48px, 6vw, 88px) var(--gap); margin-block: 0; padding: 0; list-style: none; }
+  .rows :global(.rk) { position: relative; width: auto; container-type: inline-size; padding-bottom: 26px; }
+  .rows :global(.rk__link) { --u: calc(100cqi / 392); position: relative; z-index: 1; }
+  /* The first garment in each row carries the wall and the rail, which run the full width of the screen. */
+  .rows { --edge: calc((min(1240px, 100vw - 2 * var(--gutter)) - 100vw) / 2); }
+  .rows :global(.rk)::before, .rows :global(.rk)::after { position: absolute; left: var(--edge); width: 100vw; pointer-events: none; }
+  .rows :global(.rk)::before {
+    z-index: -2; top: -34px; bottom: 0;
+    background: radial-gradient(42% 60% at 50% 40%, rgba(255, 150, 50, .7), transparent 100%), linear-gradient(180deg, transparent, #b8330f 26%, #ef6a1a 58%, #a92c0d 86%, #4a1307 100%);
+  }
+  .rows :global(.rk)::after { z-index: -1; top: calc(13 * 100cqi / 392); height: max(5px, calc(10 * 100cqi / 392)); background: var(--bar) 0 0 / 100% 100%; box-shadow: 0 8px 16px #2e090976; }
+  @media (min-width: 701px) { .rows :global(.rk:nth-child(3n + 1))::before, .rows :global(.rk:nth-child(3n + 1))::after { content: ''; } }
+  @media (max-width: 700px) {
+    .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rows :global(.rk:nth-child(2n + 1))::before, .rows :global(.rk:nth-child(2n + 1))::after { content: ''; }
+    /* A garment left alone in the last row hangs in the middle. */
+    .rows :global(.rk:last-child:nth-child(odd)) { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--gap) / 2); --edge: calc(50% - 50vw); }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .rows :global(.rk__link:hover .rk__hang) { animation: sway 2.6s ease-in-out; }
+  }
+  @keyframes sway { 20% { transform: rotate(1.5deg); } 50% { transform: rotate(-1deg); } 78% { transform: rotate(.4deg); } }
+</style>

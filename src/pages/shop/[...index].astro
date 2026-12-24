@@ -1,0 +1,25 @@
+---
+// /shop: everything on the racks. A rest route, so nothing at all is built while the shop is hidden.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ShopRows from '../../components/ShopRows.astro';
+import FAQ from '../../components/FAQ.astro';
+import { PRODUCTS, SHOP, SHOP_FAQS, shopVisible } from '../../data/shop';
+
+export function getStaticPaths() {
+  return shopVisible ? [{ params: { index: undefined } }] : [];
+}
+const crumbs = [{ name: 'Shop', href: '/shop' }];
+const faqs = SHOP_FAQS.filter((f) => !SHOP.live || !f.open);
+---
+<Base title="Shop: Shirts & Hats" description="Tour-style shirts, a hoodie and a snapback from Because Marketing in Houston, TX. Original phoenix and fire art, made to order." path="/shop" crumbs={crumbs} noindex={!SHOP.live}>
+  <PageHero compact crumbs={crumbs} title="Because you’d <em>actually wear it.</em>" lead="Original fire and phoenix art on heavy black tees, a hoodie and a snapback. Each one is made when you order it.">
+    {!SHOP.live && <p class="shop__note">Preview. Nothing is for sale yet. The paper tags are samples.</p>}
+  </PageHero>
+  <section class="shop" aria-label="All shirts and hats"><ShopRows items={PRODUCTS} /></section>
+  <FAQ items={faqs} title="Before you order." />
+</Base>
+<style>
+  .shop { padding: 40px 0 0; isolation: isolate; overflow: clip; }
+  .shop__note { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+</style>

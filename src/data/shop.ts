@@ -1,46 +1,80 @@
-// Merch store. Wix takes the payment and Printful prints and ships.
-// Shirt pages are built only while SHOP.live is true, or with PUBLIC_SHOP_PREVIEW=true for a local look.
+// The shop. Wix takes the payment and Printful prints and ships.
+// The shop pages and the home page rack are built only while SHOP.live is true, or with PUBLIC_SHOP_PREVIEW=true for a local look.
 export const SHOP = {
   live: false,
   /** Public client ID of the headless (OAuth) app on the Wix site that holds the store. Safe to publish. */
   wixClientId: '6bde9aa9-ca45-457f-aab0-206ebde6783d',
 };
+export const shopVisible = SHOP.live || import.meta.env.PUBLIC_SHOP_PREVIEW === 'true';
 
-export type Shirt = {
-  slug: string;
-  /** The saying, one entry per line on the shirt. */
-  lines: string[];
-  name: string;
-  description: string;
-  /** Product ID in Wix Stores. The Buy button stays off until this and SHOP.wixClientId are set. */
-  wixProductId: string;
+export type Tag = 'Most popular' | 'New' | 'On sale' | 'Staff pick';
+export type Cut = 'tee' | 'hoodie' | 'cap';
+
+/** The blank garment behind each cut: the exact Printful product (all in black), its facts, and Printful's own measurements in inches. */
+export const BLANKS: Record<Cut, { kind: string; noun: string; blank: string; facts: string[]; sizes: string[]; fit?: string; chart?: [size: string, width: string, length: string][] }> = {
+  tee: {
+    kind: 'Heavyweight tee', noun: 'shirt', blank: 'Comfort Colors 1717',
+    facts: ['Comfort Colors heavyweight tee in black', '100% ring-spun cotton', 'Printed to order'],
+    sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
+    chart: [['S', '18¼', '26⅝'], ['M', '20¼', '28'], ['L', '22', '29⅜'], ['XL', '24', '30¾'], ['2XL', '26', '31⅝'], ['3XL', '27¾', '32½'], ['4XL', '29¾', '33½']],
+  },
+  hoodie: {
+    kind: 'Pullover hoodie', noun: 'hoodie', blank: 'Cotton Heritage M2580',
+    facts: ['Cotton Heritage premium pullover in black', '65% ring-spun cotton, 35% polyester, with an all-cotton face', 'Front pouch pocket', 'Printed to order'],
+    sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
+    fit: 'Runs small. Order one size up from your usual.',
+    chart: [['XS', '19', '26'], ['S', '20', '27'], ['M', '21', '28'], ['L', '23', '29'], ['XL', '25', '30'], ['2XL', '26½', '31'], ['3XL', '28', '32'], ['4XL', '30', '33']],
+  },
+  cap: {
+    kind: 'Embroidered snapback', noun: 'hat', blank: 'Yupoong 6089M',
+    facts: ['Yupoong classic snapback in black', '80% acrylic, 20% wool', 'Structured, six panels, flat bill, green underneath', 'Fits heads 21⅝ to 23⅝ inches around', 'Stitched to order'],
+    sizes: ['One size'],
+  },
 };
 
-export const SHIRTS: Shirt[] = [
-  { slug: 'you-matter-shirt', lines: ['You', 'matter'], name: 'You Matter Shirt', wixProductId: '',
-    description: 'A You Matter shirt that says it to everyone you pass. Printed to order.' },
-];
-
 /**
- * Home page store section (StoreRack.astro). Layout preview: the art is Brandon’s Dec 24 concepts (R2/R3).
- * The featured pair (Your Brand On Fire tee, Yupoong 6089M snapback) is set in the component.
- * `blank` is the exact Printful product, checked in Brandon's Printful catalog on Dec 24 2026, all offered in black.
- * `back` is the picture shown when a garment is turned around (stand-in art until Brandon picks the backs).
- * `tag` is the paper swing tag (Brandon's designs, src/assets/shop/tags). The ones here are samples: before going live, keep only tags that are true.
- * No prices are decided, so the section shows none.
+ * Everything in the shop. The first item is the home page's featured shirt; the rest hang on its rack.
+ * Pictures: src/assets/shop/<slug>.webp hangs on the rack, src/assets/shop/real/<slug>.webp is Printful's own picture on the item page
+ * (the hat uses one picture for both).
+ * `back` is the rack picture shown when a garment is turned around. Only `backPrint` items really have a printed back in Printful;
+ * the other backs are stand-ins until Brandon picks them, so the item pages don't show them.
+ * `tag` is the paper swing tag (Brandon's designs, src/assets/shop/tags). These are samples: before going live, keep only tags that are true.
+ * `prices` go with BLANKS sizes in order: whole dollars with US shipping built in (Brandon, Dec 24 2026; workings in project files
+ * merch-store/pricing/final-prices.csv). Wix does the charging, so give the Wix products the same prices.
+ * `wixProductId` is the product's ID in Wix Stores. The Buy button stays off until it is set.
  */
-const TEE = 'Comfort Colors 1717';
-export type Tag = 'Most popular' | 'New' | 'On sale' | 'Staff pick';
-export type RackItem = { slug: string; name: string; kind: string; blank: string; cut: 'tee' | 'hoodie' | 'cap'; back?: string; tag?: Tag };
+export type Product = { slug: string; name: string; cut: Cut; text: string; back?: string; backPrint?: boolean; tag?: Tag; prices: number[]; wixProductId: string };
+const TEE_PRICES = [26, 26, 26, 26, 29, 32, 34];
+export const PRODUCTS: Product[] = [
+  { slug: 'your-brand-on-fire', name: 'Your Brand On Fire', cut: 'tee', back: 'back-tour', backPrint: true, prices: [34, 34, 34, 34, 37, 39, 42], wixProductId: '',
+    text: 'A phoenix rising out of its own flames. Turn it around for the tour dates, from The Spark to The Encore.' },
+  { slug: 'cant-ignore-a-fire', name: 'Can’t Ignore a Fire', cut: 'tee', back: 'back-badge', tag: 'New', prices: TEE_PRICES, wixProductId: '',
+    text: 'One person on an empty road, and the whole horizon going up in front of them.' },
+  { slug: 'theres-smoke', name: 'There’s Smoke', cut: 'hoodie', back: 'back-hoodie', prices: [46, 46, 46, 46, 46, 49, 51, 54], wixProductId: '',
+    text: 'A phoenix made of nothing but smoke. You know what comes next.' },
+  { slug: 'its-good-being-hot', name: 'It’s Good Being Hot', cut: 'tee', back: 'back-badge', prices: TEE_PRICES, wixProductId: '',
+    text: 'A skeleton in a lawn chair, drink in hand, not one bit bothered by the flames.' },
+  { slug: 'because-you-noticed', name: 'Because: You Noticed', cut: 'tee', back: 'back-badge', tag: 'On sale', prices: TEE_PRICES, wixProductId: '',
+    text: 'One wide-open eye with a phoenix in the middle of it. It works on everyone who walks by.' },
+  { slug: 'phoenix-snapback', name: 'The Phoenix', cut: 'cap', tag: 'Most popular', prices: [28], wixProductId: '',
+    text: 'The phoenix on its own, stitched in red, orange and yellow. No words needed.' },
+  { slug: 'burning-desire', name: 'Burning Desire', cut: 'tee', back: 'back-badge', tag: 'Staff pick', prices: TEE_PRICES, wixProductId: '',
+    text: 'An old-school tattoo heart wrapped in thorns and roses, with a phoenix leaving the top of it.' },
+  { slug: 'too-hot-to-not', name: 'Too Hot to Not', cut: 'tee', back: 'back-badge', prices: TEE_PRICES, wixProductId: '',
+    text: 'A black hot rod tearing out of a desert sunset. Check the front plate.' },
+  { slug: 'just-ad-gas', name: 'Just Ad Gas', cut: 'tee', back: 'back-badge', prices: TEE_PRICES, wixProductId: '',
+    text: 'A gas can with wings, a lit spout and one letter missing on purpose.' },
+];
+export const [FEATURED, ...RACK] = PRODUCTS;
 /** Tent card standing beside the featured shirt and hat (src/assets/shop/cards); empty for none. */
 export const FEATURE_CARD: Tag | '' = 'Most popular';
-export const RACK: RackItem[] = [
-  { slug: 'cant-ignore-a-fire', name: 'Can’t Ignore a Fire', kind: 'Heavyweight tee', blank: TEE, cut: 'tee', back: 'back-badge', tag: 'New' },
-  { slug: 'theres-smoke', name: 'There’s Smoke', kind: 'Pullover hoodie', blank: 'Cotton Heritage M2580', cut: 'hoodie', back: 'back-hoodie' },
-  { slug: 'its-good-being-hot', name: 'It’s Good Being Hot', kind: 'Heavyweight tee', blank: TEE, cut: 'tee', back: 'back-badge' },
-  { slug: 'because-you-noticed', name: 'Because: You Noticed', kind: 'Heavyweight tee', blank: TEE, cut: 'tee', back: 'back-badge', tag: 'On sale' },
-  { slug: 'phoenix-snapback', name: 'The Phoenix', kind: 'Embroidered snapback', blank: 'Yupoong 6089M', cut: 'cap', tag: 'Most popular' },
-  { slug: 'burning-desire', name: 'Burning Desire', kind: 'Heavyweight tee', blank: TEE, cut: 'tee', back: 'back-badge', tag: 'Staff pick' },
-  { slug: 'too-hot-to-not', name: 'Too Hot to Not', kind: 'Heavyweight tee', blank: TEE, cut: 'tee', back: 'back-badge' },
-  { slug: 'just-ad-gas', name: 'Just Ad Gas', kind: 'Heavyweight tee', blank: TEE, cut: 'tee', back: 'back-badge' },
+
+/** Shop page questions. `open` ones aren't decided yet: they show in the preview only. */
+export const SHOP_FAQS: { q: string; a: string; open?: boolean }[] = [
+  { q: 'How do they fit?', a: 'The tees run from S to 4XL. The hoodie runs small, so go one size up. Every shirt and hoodie page has the measurements, so you can lay a favorite one flat and compare.' },
+  { q: 'Do you keep these in stock?', a: 'No. Yours gets printed or stitched after you order it, so nothing sits in a warehouse.' },
+  { q: 'What does shipping cost?', a: 'Nothing extra in the US. It’s already in the price.' },
+  { q: 'How long does it take to arrive?', a: 'Not decided yet. Brandon to confirm the delivery time we promise.', open: true },
+  { q: 'What if it doesn’t fit or shows up damaged?', a: 'Not decided yet. Brandon to confirm the return and exchange policy.', open: true },
+  { q: 'Can I order these for my whole team?', a: 'Not decided yet. Brandon to confirm whether we take group orders.', open: true },
 ];
