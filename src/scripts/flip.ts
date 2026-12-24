@@ -182,20 +182,10 @@ function stage(host: HTMLElement, { front, back, neck, hanger }: Parts) {
 export function flip(host: HTMLElement, button: HTMLButtonElement, parts: Parts, onTurn = () => {}) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const label = button.querySelector<HTMLElement>('[data-label]')!;
-  const tag = parts.hanger ? null : host.querySelector<HTMLElement>('.tag'); // on the rack it hangs from the hook, which stays put
   const angle = new Float32Array(RINGS), speed = new Float32Array(RINGS);
   let toBack = false, busy = false, from = 0, push = 0, start = 0, end = 0, goal = 0, clock = 0;
 
   const ready = () => Promise.all([parts.front, parts.back, parts.neck, parts.hanger].map((i) => { if (!i) return; i.loading = 'eager'; return i.decode(); }));
-
-  /** The paper tag hangs from a sleeve, so it swings round with it: behind the cloth on one half of a turn, in front on the other. */
-  const carry = (a: number) => {
-    if (!tag) return;
-    const c = Math.cos(a), away = Math.sin(a);
-    tag.style.setProperty('--c', c.toFixed(4));
-    tag.style.setProperty('--thin', Math.max(Math.abs(c), 0.05).toFixed(4));
-    tag.style.zIndex = away > 0.2 ? '1' : '';
-  };
 
   async function turn() {
     toBack = !toBack;
@@ -206,7 +196,7 @@ export function flip(host: HTMLElement, button: HTMLButtonElement, parts: Parts,
     if (busy) { goal = goal === end ? start : end; return; }
     start = angle[0]; goal = end = start + Math.PI;
     busy = true;
-    const rest = () => { host.classList.toggle('is-back', toBack); carry(toBack ? Math.PI : 0); angle.fill(toBack ? Math.PI : 0); speed.fill(0); busy = false; };
+    const rest = () => { host.classList.toggle('is-back', toBack); angle.fill(toBack ? Math.PI : 0); speed.fill(0); busy = false; };
     if (calm.matches) return rest();
     try { await ready(); } catch { return rest(); }
     const show = stage(host, parts);
@@ -238,7 +228,6 @@ export function flip(host: HTMLElement, button: HTMLButtonElement, parts: Parts,
       // Whatever goes wrong, end on the picture: a garment must never stay hidden.
       if (still || clock > 8 || !angle.every(Number.isFinite) || show.lost()) { done(); return; }
       show.draw(angle, speed);
-      carry(angle[3]);
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);

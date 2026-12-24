@@ -32,8 +32,8 @@ export const SHIRTS: Shirt[] = [
 const TEE = 'Comfort Colors 1717';
 export type Tag = 'Most popular' | 'New' | 'On sale' | 'Staff pick';
 export type RackItem = { slug: string; name: string; kind: string; blank: string; cut: 'tee' | 'hoodie' | 'cap'; back?: string; tag?: Tag };
-/** Tag on the featured tee; empty for none. */
-export const FEATURE_TAG: Tag | '' = 'Most popular';
+/** Tent card standing beside the featured shirt and hat (src/assets/shop/cards); empty for none. */
+export const FEATURE_CARD: Tag | '' = 'Most popular';
 export const RACK: RackItem[] = [
   { slug: 'cant-ignore-a-fire', name: 'Can’t Ignore a Fire', kind: 'Heavyweight tee', blank: TEE, cut: 'tee', back: 'back-badge', tag: 'New' },
   { slug: 'theres-smoke', name: 'There’s Smoke', kind: 'Pullover hoodie', blank: 'Cotton Heritage M2580', cut: 'hoodie', back: 'back-hoodie' },
