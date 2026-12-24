@@ -253,22 +253,36 @@ export const PRODUCTS: Product[] = [
     text: 'The gas can with wings, for cold garages and early starts.' },
   { slug: 'because-you-noticed-hoodie', name: 'Because: You Noticed Hoodie', blank: 'hoodie', shopOnly: true, prices: HOODIE_PRICES, wixProductId: '7c77088d-03f2-460f-ac10-73335bd42cea',
     text: 'The eye, on something warm. It still doesn’t blink.' },
+  { slug: 'your-brand-on-fire-mug', name: 'Your Brand On Fire Mug', blank: 'mug', shopOnly: true, prices: [19], wixProductId: '587414df-1111-418a-bb4e-10001a953b0a',
+    text: 'For the meeting before the meeting.' },
+  { slug: 'cant-ignore-a-fire-mug', name: 'Can’t Ignore a Fire Mug', blank: 'mug', shopOnly: true, prices: [19], wixProductId: '401a229f-71dc-477a-9f6e-dd1939d4d1d6',
+    text: 'Hold it with both hands and look into the distance.' },
+  { slug: 'its-good-being-hot-mug', name: 'It’s Good Being Hot Mug', blank: 'mug', shopOnly: true, prices: [19], wixProductId: 'fd60a9b6-1b33-44e8-89aa-a3050d8be6a8',
+    text: 'He’s on his second drink. You’re on your first coffee.' },
+  { slug: 'burning-desire-mug', name: 'Burning Desire Mug', blank: 'mug', shopOnly: true, prices: [19], wixProductId: '23dcb8f9-937b-4861-995d-da9d590dc3ab',
+    text: 'For the thing you want most at six in the morning.' },
+  { slug: 'too-hot-to-not-mug', name: 'Too Hot to Not Mug', blank: 'mug', shopOnly: true, prices: [19], wixProductId: 'f4563ddb-4308-4c20-9de1-b23aaaea4d3a',
+    text: 'Zero to awake in about four sips.' },
+  { slug: 'just-ad-gas-mug', name: 'Just Ad Gas Mug', blank: 'mug', shopOnly: true, prices: [19], wixProductId: '9a174221-62d2-4665-a717-c68817138097',
+    text: 'Just ad coffee.' },
+  { slug: 'theres-smoke-mug', name: 'There’s Smoke Mug', blank: 'mug', shopOnly: true, prices: [19], wixProductId: '3d9f829c-7dee-44c9-9d65-694d6ffd9723',
+    text: 'Pour something hot and let the steam finish the picture.' },
 ];
 // Going live with a product that has no Wix ID would show a dead Buy button, so the build stops instead.
 const missing = PRODUCTS.filter((p) => !p.wixProductId).map((p) => p.slug);
 if (SHOP.live && missing.length && import.meta.env.PUBLIC_SHOP_PREVIEW !== 'true') throw new Error(`These shop items have no wixProductId: ${missing.join(', ')}`);
 /** The same art on different things: item pages point to the others in the set. */
 export const SAME_ART = [
-  ['your-brand-on-fire', 'your-brand-on-fire-hoodie', 'your-brand-on-fire-backpack', 'sticker-your-brand-on-fire', 'poster-your-brand-on-fire'],
-  ['just-ad-gas', 'just-ad-gas-hoodie', 'just-ad-gas-tumbler', 'sticker-just-ad-gas', 'poster-just-ad-gas'],
-  ['burning-desire', 'burning-desire-hoodie', 'burning-desire-tote', 'burning-desire-candle', 'sticker-burning-desire', 'poster-burning-desire'],
+  ['your-brand-on-fire', 'your-brand-on-fire-hoodie', 'your-brand-on-fire-mug', 'your-brand-on-fire-backpack', 'sticker-your-brand-on-fire', 'poster-your-brand-on-fire'],
+  ['just-ad-gas', 'just-ad-gas-hoodie', 'just-ad-gas-mug', 'just-ad-gas-tumbler', 'sticker-just-ad-gas', 'poster-just-ad-gas'],
+  ['burning-desire', 'burning-desire-hoodie', 'burning-desire-mug', 'burning-desire-tote', 'burning-desire-candle', 'sticker-burning-desire', 'poster-burning-desire'],
   ['because-you-noticed', 'because-you-noticed-hoodie', 'you-noticed-mug', 'sticker-because-you-noticed', 'poster-because-you-noticed'],
-  ['its-good-being-hot', 'its-good-being-hot-hoodie', 'its-good-being-hot-can-cooler', 'sticker-its-good-being-hot', 'poster-its-good-being-hot'],
-  ['too-hot-to-not', 'too-hot-to-not-hoodie', 'too-hot-to-not-trucker', 'sticker-too-hot-to-not', 'poster-too-hot-to-not'],
-  ['theres-smoke-tee', 'theres-smoke', 'sticker-theres-smoke', 'poster-theres-smoke'],
+  ['its-good-being-hot', 'its-good-being-hot-hoodie', 'its-good-being-hot-mug', 'its-good-being-hot-can-cooler', 'sticker-its-good-being-hot', 'poster-its-good-being-hot'],
+  ['too-hot-to-not', 'too-hot-to-not-hoodie', 'too-hot-to-not-trucker', 'too-hot-to-not-mug', 'sticker-too-hot-to-not', 'poster-too-hot-to-not'],
+  ['theres-smoke-tee', 'theres-smoke', 'theres-smoke-mug', 'sticker-theres-smoke', 'poster-theres-smoke'],
   ['phoenix-snapback', 'phoenix-beanie', 'phoenix-fanny-pack', 'phoenix-rocks-glass'],
   ['phoenix-high-tops', 'phoenix-high-tops-womens', 'phoenix-flame-socks'],
-  ['cant-ignore-a-fire', 'cant-ignore-a-fire-hoodie', 'sticker-cant-ignore-a-fire', 'poster-cant-ignore-a-fire'],
+  ['cant-ignore-a-fire', 'cant-ignore-a-fire-hoodie', 'cant-ignore-a-fire-mug', 'sticker-cant-ignore-a-fire', 'poster-cant-ignore-a-fire'],
   ['phoenix-swimsuit', 'phoenix-leggings', 'sticker-phoenix-logo'],
 ];
 /**
