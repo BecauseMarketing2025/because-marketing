@@ -5,14 +5,23 @@ import Garment from './Garment.astro';
 import ShelfItem from './ShelfItem.astro';
 import bar from '../assets/shop/bar.svg';
 import type { Product } from '../data/shop';
-interface Props { items: Product[]; on?: 'rack' | 'shelf' | 'ground' | 'wall'; /** How many to a row on the wall. */ across?: number }
-const { items, on = 'rack', across = 3 } = Astro.props;
+interface Props { items: Product[]; on?: 'rack' | 'shelf' | 'ground' | 'wall'; /** How many to a row on the wall. */ across?: number; /** How many to show before "Show all". */ first?: number }
+const { items, on = 'rack', across = 3, first = Infinity } = Astro.props;
+const four = on !== 'wall' && (items.length % 4 === 0 || items.length > 8);
+const more = items.length > first + 4; // hiding one last row isn't worth a button
 ---
-<ul class:list={["rows wrap", `rows--${on}`, { 'rows--four': on === 'rack' && items.length % 4 === 0 }]} style={`--bar:url("${bar.src}");--across:${across}`}>
+<ul class:list={["rows wrap", `rows--${on}`, { 'rows--four': four, 'is-short': more }]} style={`--bar:url("${bar.src}");--across:${across}`}>
   {items.map((item) => on === 'rack' ? <Garment item={item} turns price /> : <ShelfItem item={item} wall={on === 'wall'} />)}
 </ul>
+{more && <p class="all wrap"><button type="button" class="btn btn--ghost" data-show-all={first}>Show all {items.length}</button></p>}
 <script>
   import { flipGarments } from '../scripts/flip';
+  document.querySelectorAll<HTMLButtonElement>('[data-show-all]').forEach((b) => b.addEventListener('click', () => {
+    const row = b.parentElement!.previousElementSibling!;
+    row.classList.remove('is-short');
+    row.children[Number(b.dataset.showAll)].querySelector('a')!.focus({ preventScroll: true });
+    b.parentElement!.remove();
+  }));
   document.querySelectorAll('.rows--rack').forEach((row) => flipGarments(row));
 </script>
 <style>
@@ -22,7 +31,7 @@ const { items, on = 'rack', across = 3 } = Astro.props;
   .rows :global(.turn) { --u: calc(100cqi / 392); }
   /* The first garment in each row carries the wall and the rail, which run the full width of the screen. */
   .rows { --edge: calc((min(1240px, 100vw - 2 * var(--gutter)) - 100vw) / 2); }
-  .rows :global(.rk)::before, .rows :global(.rk)::after { position: absolute; left: var(--edge); width: 100vw; pointer-events: none; }
+  .rows :global(.rk)::before, .rows :global(.rk)::after { position: absolute; left: calc(var(--edge) - var(--in, 0) * (100% + var(--gap)) / 2); width: 100vw; pointer-events: none; }
   .rows :global(.rk)::before {
     z-index: -2; top: -34px; bottom: 0;
     background: radial-gradient(42% 60% at 50% 40%, rgba(255, 150, 50, .7), transparent 100%), linear-gradient(180deg, transparent, #b8330f 26%, #ef6a1a 58%, #a92c0d 86%, #4a1307 100%);
@@ -49,14 +58,21 @@ const { items, on = 'rack', across = 3 } = Astro.props;
   .rows--wall :global(.shelf__pic--photo) { width: 92%; height: 100%; object-fit: cover; border-radius: var(--radius-lg); }
   .rows--wall :global(.rk__name) { text-wrap: balance; }
   @media (min-width: 701px) { .rows:not(.rows--four) :global(.rk:nth-child(3n + 1))::before, .rows:not(.rows--four) :global(.rk:nth-child(3n + 1))::after { content: ''; } }
-  /* Four, eight or twelve garments hang four to a rail, so no rail ends with a gap. */
+  /* Long sections go four to a rail or shelf, and what's left over on the last one sits in the middle. */
+  .is-short :global(.rk:nth-child(n + 9)) { display: none; }
+  .all { display: grid; justify-items: center; margin-block: 34px 0; }
   @media (min-width: 981px) {
-    .rows--four { --gap: clamp(8px, 1.4vw, 20px); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .rows--four { --gap: clamp(8px, 1.4vw, 20px); grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .rows--four :global(.rk) { grid-column: span 2; }
     .rows--four :global(.rk:nth-child(4n + 1))::before, .rows--four :global(.rk:nth-child(4n + 1))::after { content: ''; }
+    .rows--four :global(.rk:nth-child(4n + 1):nth-last-child(3)) { --in: 1; grid-column: 2 / span 2; }
+    .rows--four :global(.rk:nth-child(4n + 1):nth-last-child(2)) { --in: 2; grid-column: 3 / span 2; }
+    .rows--four :global(.rk:nth-child(4n + 1):last-child) { --in: 3; grid-column: 4 / span 2; }
   }
   @media (min-width: 701px) and (max-width: 980px) {
     .rows--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .rows--four :global(.rk:nth-child(2n + 1))::before, .rows--four :global(.rk:nth-child(2n + 1))::after { content: ''; }
+    .rows--four :global(.rk:last-child:nth-child(odd)) { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--gap) / 2); --edge: calc(50% - 50vw); }
   }
   @media (max-width: 700px) {
     .rows, .rows--wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }

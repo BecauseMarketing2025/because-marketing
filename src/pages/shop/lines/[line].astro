@@ -44,7 +44,7 @@ const jsonLd = !SHOP.live ? [] : [{
   </section>
   <section class="wrap all" aria-labelledby="all-title">
     <h2 class="h2" id="all-title">{items.length > 1 ? 'Get it on' : 'Get the shirt'}</h2>
-    <ul class="all__items" data-n={items.length}>
+    <ul class="all__items" data-n={items.length} data-over={items.length > 1 ? items.length % 3 : 0}>
       {items.map((x) => (
         <li><a href={u(`/shop/${x.item.slug}`)}>
           <span class:list={['all__pic', x.alone && 'is-alone']}><Image src={x.src} alt="" widths={[400, 640, 1000]} sizes="(max-width: 700px) 92vw, 600px" loading="lazy" /></span>
@@ -72,14 +72,8 @@ const jsonLd = !SHOP.live ? [] : [{
   .all h2, .more h2 { margin: 0 0 clamp(24px, 3vw, 38px); }
   .all__items { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(28px, 3vw, 40px) clamp(14px, 1.8vw, 26px); margin: 0; padding: 0; list-style: none; }
   .all__items li { grid-column: span 2; }
-  .all__items:is([data-n='2'], [data-n='4']) li { grid-column: span 3; }
-  /* Five: three, then two bigger ones. */
-  .all__items[data-n='5'] li:nth-child(n + 4) { grid-column: span 3; }
-  .all__items[data-n='5'] li:nth-child(n + 4) .all__pic { aspect-ratio: 3 / 2; }
-  .all__items[data-n='5'] li:nth-child(n + 4) .all__pic:not(.is-alone) :global(img) { object-position: 50% 0; }
   .all__items a { display: block; color: var(--ink); text-decoration: none; }
   .all__pic { display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-lg); background: var(--bg-2); }
-  .all__items:is([data-n='2'], [data-n='4']) .all__pic { aspect-ratio: 1 / .9; }
   .all__pic :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
   .all__pic.is-alone { display: grid; place-items: center; background: radial-gradient(circle at 50% 42%, #ff9a3c, #ef6a1a 45%, #a92c0d); }
   .all__pic.is-alone :global(img) { width: 76%; height: 80%; object-fit: contain; object-position: 50%; filter: drop-shadow(0 18px 20px rgba(30, 8, 2, .45)); }
@@ -87,8 +81,11 @@ const jsonLd = !SHOP.live ? [] : [{
   .all__items a:hover b { color: var(--fire-3); }
   .all__line { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; color: var(--ink-2); }
   .all__line :global(.rk__price) { color: var(--ink); font-weight: 700; }
-  /* One thing so far: its picture with the words beside it. */
   @media (min-width: 701px) {
+    /* Rows of three. What doesn't fill one ends in bigger pairs, so there's never a gap. */
+    .all__items[data-over='2'] li:nth-last-child(-n + 2), .all__items[data-over='1'] li:nth-last-child(-n + 4) { grid-column: span 3; }
+    .all__items[data-over='2'] li:nth-last-child(-n + 2) .all__pic, .all__items[data-over='1'] li:nth-last-child(-n + 4) .all__pic { aspect-ratio: 1 / .9; }
+    /* One thing so far: its picture with the words beside it. */
     .all__items[data-n='1'] li { grid-column: 1 / -1; }
     .all__items[data-n='1'] a { display: grid; grid-template: 1fr auto auto 1fr / 1.1fr 1fr; column-gap: clamp(28px, 5vw, 72px); }
     .all__items[data-n='1'] .all__pic { grid-row: 1 / -1; aspect-ratio: 1 / .9; }
@@ -103,7 +100,7 @@ const jsonLd = !SHOP.live ? [] : [{
     .all__items a:hover .all__pic :global(img) { transform: scale(1.03); }
   }
   @media (max-width: 860px) { .hero__text { padding: 24px var(--gutter) 0; } }
-  @media (max-width: 700px) { .all__items li, .all__items[data-n] li, .all__items[data-n='5'] li:nth-child(n + 4) { grid-column: 1 / -1; } }
+  @media (max-width: 700px) { .all__items li { grid-column: 1 / -1; } }
   /* The picture fades into the page on its right, where the words are. */
   @media (min-width: 861px) {
     .hero__pic { width: min(76%, 1480px); max-height: calc(100vh - var(--header-h)); }

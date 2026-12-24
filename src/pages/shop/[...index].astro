@@ -7,13 +7,24 @@ import ShopRows from '../../components/ShopRows.astro';
 import LineTiles from '../../components/LineTiles.astro';
 import Icon from '../../components/Icon.astro';
 import FAQ from '../../components/FAQ.astro';
-import { BLANKS, GROUPS, PRODUCTS, SHIPPING, SHOP, SHOP_FAQS, shopVisible, WALL } from '../../data/shop';
+import { BLANKS, GROUPS, PRODUCTS, SHIPPING, SHOP, SHOP_FAQS, shopVisible, WALL, type Product } from '../../data/shop';
 
 export function getStaticPaths() {
   return shopVisible ? [{ params: { index: undefined } }] : [];
 }
 const crumbs = [{ name: 'Shop', href: '/shop' }];
-const groups = GROUPS.map((name) => ({ name, id: name.toLowerCase().replace(/[^a-z]+/g, '-'), items: PRODUCTS.filter((p) => BLANKS[p.blank].group === name) })).filter((g) => g.items.length);
+/** A section with more than eight things opens with a mix of what's in it; the rest, sorted by kind, waits behind a button. */
+const FIRST = 8;
+const mix = (items: Product[]) => {
+  if (items.length <= FIRST) return items;
+  const kinds = [...new Set(items.map((p) => p.blank))].map((b) => items.filter((p) => p.blank === b));
+  const front = Array.from({ length: FIRST }, (_, i) => kinds.flatMap((k) => k[i] ?? [])).flat().slice(0, FIRST);
+  return [...front, ...kinds.flat().filter((p) => !front.includes(p))];
+};
+const groups = GROUPS.map((name) => {
+  const items = PRODUCTS.filter((p) => BLANKS[p.blank].group === name);
+  return { name, id: name.toLowerCase().replace(/[^a-z]+/g, '-'), items: WALL[name] ? items : mix(items) };
+}).filter((g) => g.items.length);
 const faqs = SHOP_FAQS.filter((f) => !SHOP.live || !f.open);
 ---
 <Base title="Shop: Shirts, Hats & Mugs" description="Tour-style shirts, hats, mugs, bags and shoes from Because Marketing in Houston, TX. Original phoenix and fire art, made to order, with free shipping in the contiguous US." path="/shop" crumbs={crumbs} noindex={!SHOP.live}>
@@ -28,7 +39,7 @@ const faqs = SHOP_FAQS.filter((f) => !SHOP.live || !f.open);
     {groups.map((g, i) => (<>
       <section class="shop__group" id={g.id} aria-labelledby={`${g.id}-title`}>
         <h2 class="h2 wrap" id={`${g.id}-title`}>{g.name}</h2>
-        <ShopRows items={g.items} on={/Shirts|Hoodies/.test(g.name) ? 'rack' : g.name === 'Hats' ? 'ground' : WALL[g.name] ? 'wall' : 'shelf'} across={WALL[g.name]} />
+        <ShopRows items={g.items} on={/Shirts|Hoodies/.test(g.name) ? 'rack' : g.name === 'Hats' ? 'ground' : WALL[g.name] ? 'wall' : 'shelf'} across={WALL[g.name]} first={WALL[g.name] ? undefined : FIRST} />
       </section>
       {i === 0 && (
         <section class="shop__lines wrap" id="lines" aria-labelledby="lines-title">
