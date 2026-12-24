@@ -182,7 +182,7 @@ function stage(host: HTMLElement, { front, back, neck, hanger }: Parts) {
 export function flip(host: HTMLElement, button: HTMLButtonElement, parts: Parts, onTurn = () => {}) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const label = button.querySelector<HTMLElement>('[data-label]')!;
-  const tag = host.querySelector<HTMLElement>('.tag');
+  const tag = parts.hanger ? null : host.querySelector<HTMLElement>('.tag'); // on the rack it hangs from the hook, which stays put
   const angle = new Float32Array(RINGS), speed = new Float32Array(RINGS);
   let toBack = false, busy = false, from = 0, push = 0, start = 0, end = 0, goal = 0, clock = 0;
 

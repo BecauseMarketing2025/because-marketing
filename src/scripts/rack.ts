@@ -5,6 +5,7 @@
 /** Swing speed in rad/s (about a 2 s swing, like a real hanger) and how quickly it dies down. */
 const SWING = 3.1, SWING_DAMP = 0.95;
 const MAX_TILT = 8, TILT_REACH = 430; // degrees; pixels of lag that approach the maximum
+const TAG_SWING = 5.6; // the paper tag hangs on a short loop, so it swings quicker than the cloth
 const GLIDE = 2.5; // friction once let go: higher stops sooner
 const MAX_THROW = 3000; // px/s
 
@@ -12,7 +13,7 @@ type Garment = {
   el: HTMLElement; hang: HTMLElement;
   swing: number; lag: number; lagV: number; // pendulum: how far the garment trails its hook
   drape: number; drapeV: number; // the fabric trails the hanger
-  tag: number; tagV: number; // the paper tag on its string, lighter and quicker than the cloth
+  tag: number; tagV: number; // the paper tag, a second pendulum looped on the same hook
   slip: number; slipV: number; stiff: number; // the hook slips a little along the rail
 };
 
@@ -86,21 +87,22 @@ export function rack(rail: HTMLElement, arrows: HTMLElement) {
         g.slip += (g.slipV - hookV) * h;
         g.lagV += (-w * w * g.lag - SWING_DAMP * (g.lagV - 0.9 * hookV)) * h;
         g.lag += (g.lagV - hookV) * h;
+        g.tagV += (-TAG_SWING * TAG_SWING * g.tag - 1.7 * (g.tagV - hookV)) * h;
+        g.tag += (g.tagV - hookV) * h;
       }
       const tilt = -MAX_TILT * Math.tanh(g.lag / TILT_REACH);
       for (let s = 0; s < steps; s++) {
         g.drapeV += (30 * (tilt - g.drape) - 4.6 * g.drapeV) * h;
         g.drape += g.drapeV * h;
-        g.tagV += (38 * (tilt * -2.2 - g.tag) - 2.4 * g.tagV) * h;
-        g.tag += g.tagV * h;
       }
+      const sway = -15 * Math.tanh(g.tag / 170);
       const slip = 15 * Math.tanh(g.slip / 30), flare = Math.max(-3.5, Math.min(3.5, (tilt - g.drape) * 1.1));
-      if (Math.abs(tilt) + Math.abs(flare) > 0.02 || Math.abs(g.lagV) > 3 || Math.abs(slip) > 0.1 || Math.abs(g.tag) + Math.abs(g.tagV) > 0.15) {
+      if (Math.abs(tilt) + Math.abs(flare) > 0.02 || Math.abs(g.lagV) > 3 || Math.abs(slip) > 0.1 || Math.abs(sway) > 0.08 || Math.abs(g.tagV) > 3) {
         awake = true;
         g.hang.style.transform = `translate3d(${slip.toFixed(2)}px,0,0) rotate(${tilt.toFixed(3)}deg)`;
         // hem trails the shoulders: shear the cloth from its top edge, so the neck stays on the hanger
         g.hang.style.setProperty('--flare', `${flare.toFixed(3)}deg`);
-        g.hang.style.setProperty('--sway', `${g.tag.toFixed(2)}deg`);
+        g.hang.style.setProperty('--sway', `${(sway - tilt).toFixed(2)}deg`);
       } else {
         g.lag = g.lagV = g.slip = g.slipV = g.drape = g.drapeV = g.tag = g.tagV = 0;
         g.hang.style.transform = '';
@@ -155,7 +157,7 @@ export function rack(rail: HTMLElement, arrows: HTMLElement) {
   rail.addEventListener('dragstart', (e) => e.preventDefault());
 
   // ---- brushing past a garment sets it swinging, and nudges the ones beside it
-  const push = (i: number, v: number) => items.forEach((g, n) => { g.lagV += v * ([1, 0.34, 0.1][Math.abs(n - i)] ?? 0); });
+  const push = (i: number, v: number) => items.forEach((g, n) => { const share = v * ([1, 0.34, 0.1][Math.abs(n - i)] ?? 0); g.lagV += share; g.tagV += share * 0.55; });
   items.forEach((g, i) => {
     g.el.addEventListener('pointerenter', (e) => {
       if (e.pointerType === 'touch' || mode === 'drag' || calm.matches) return;

@@ -26,13 +26,14 @@ export const SHIRTS: Shirt[] = [
  * The featured pair (Your Brand On Fire tee, Yupoong 6089M snapback) is set in the component.
  * `blank` is the exact Printful product, checked in Brandon's Printful catalog on Dec 24 2026, all offered in black.
  * `back` is the picture shown when a garment is turned around (stand-in art until Brandon picks the backs).
- * `tag` is the paper swing tag. The ones here are samples: before going live, keep only tags that are true.
+ * `tag` is the paper swing tag (Brandon's designs, src/assets/shop/tags). The ones here are samples: before going live, keep only tags that are true.
  * No prices are decided, so the section shows none.
  */
 const TEE = 'Comfort Colors 1717';
-export type RackItem = { slug: string; name: string; kind: string; blank: string; cut: 'tee' | 'hoodie' | 'cap'; back?: string; tag?: string };
+export type Tag = 'Most popular' | 'New' | 'On sale' | 'Staff pick';
+export type RackItem = { slug: string; name: string; kind: string; blank: string; cut: 'tee' | 'hoodie' | 'cap'; back?: string; tag?: Tag };
 /** Tag on the featured tee; empty for none. */
-export const FEATURE_TAG: string = 'Most popular';
+export const FEATURE_TAG: Tag | '' = 'Most popular';
 export const RACK: RackItem[] = [
   { slug: 'cant-ignore-a-fire', name: 'Can’t Ignore a Fire', kind: 'Heavyweight tee', blank: TEE, cut: 'tee', back: 'back-badge', tag: 'New' },
   { slug: 'theres-smoke', name: 'There’s Smoke', kind: 'Pullover hoodie', blank: 'Cotton Heritage M2580', cut: 'hoodie', back: 'back-hoodie' },
