@@ -51,23 +51,23 @@ export const BLANKS: Record<keyof typeof blanks, Blank> = blanks;
 export type Product = { slug: string; name: string; blank: keyof typeof blanks; text: string; back?: string; tag?: Tag; prices: number[]; wixProductId: string };
 const TEE_PRICES = [28, 28, 28, 28, 30, 33, 36];
 export const PRODUCTS: Product[] = [
-  { slug: 'your-brand-on-fire', name: 'Your Brand On Fire', blank: 'tee', back: 'back-tour', prices: [36, 36, 36, 36, 39, 41, 44], wixProductId: '',
+  { slug: 'your-brand-on-fire', name: 'Your Brand On Fire', blank: 'tee', tag: 'New', back: 'back-tour', prices: [36, 36, 36, 36, 39, 41, 44], wixProductId: '',
     text: 'A phoenix rising out of its own flames. Turn it around for the tour dates, from The Spark to The Encore.' },
   { slug: 'cant-ignore-a-fire', name: 'Can’t Ignore a Fire', blank: 'tee', tag: 'New', prices: TEE_PRICES, wixProductId: '',
     text: 'One person on an empty road, and the whole horizon going up in front of them.' },
-  { slug: 'theres-smoke', name: 'There’s Smoke', blank: 'hoodie', prices: [48, 48, 48, 48, 48, 51, 54, 57], wixProductId: '',
+  { slug: 'theres-smoke', name: 'There’s Smoke', blank: 'hoodie', tag: 'New', prices: [48, 48, 48, 48, 48, 51, 54, 57], wixProductId: '',
     text: 'A phoenix made of nothing but smoke. You know what comes next.' },
-  { slug: 'its-good-being-hot', name: 'It’s Good Being Hot', blank: 'tee', prices: TEE_PRICES, wixProductId: '',
+  { slug: 'its-good-being-hot', name: 'It’s Good Being Hot', blank: 'tee', tag: 'New', prices: TEE_PRICES, wixProductId: '',
     text: 'A skeleton in a lawn chair, drink in hand, not one bit bothered by the flames.' },
-  { slug: 'because-you-noticed', name: 'Because: You Noticed', blank: 'tee', tag: 'On sale', prices: TEE_PRICES, wixProductId: '',
+  { slug: 'because-you-noticed', name: 'Because: You Noticed', blank: 'tee', tag: 'New', prices: TEE_PRICES, wixProductId: '',
     text: 'One wide-open eye with a phoenix in the middle of it. It works on everyone who walks by.' },
-  { slug: 'phoenix-snapback', name: 'The Phoenix', blank: 'cap', tag: 'On sale', prices: [30], wixProductId: '',
+  { slug: 'phoenix-snapback', name: 'The Phoenix', blank: 'cap', tag: 'New', prices: [30], wixProductId: '',
     text: 'The phoenix on its own, stitched in red, orange and yellow. No words needed.' },
-  { slug: 'burning-desire', name: 'Burning Desire', blank: 'tee', tag: 'Staff pick', prices: TEE_PRICES, wixProductId: '',
+  { slug: 'burning-desire', name: 'Burning Desire', blank: 'tee', tag: 'New', prices: TEE_PRICES, wixProductId: '',
     text: 'An old-school tattoo heart wrapped in thorns and roses, with a phoenix leaving the top of it.' },
-  { slug: 'too-hot-to-not', name: 'Too Hot to Not', blank: 'tee', prices: TEE_PRICES, wixProductId: '',
+  { slug: 'too-hot-to-not', name: 'Too Hot to Not', blank: 'tee', tag: 'New', prices: TEE_PRICES, wixProductId: '',
     text: 'A black hot rod tearing out of a desert sunset. Check the front plate.' },
-  { slug: 'just-ad-gas', name: 'Just Ad Gas', blank: 'tee', prices: TEE_PRICES, wixProductId: '',
+  { slug: 'just-ad-gas', name: 'Just Ad Gas', blank: 'tee', tag: 'New', prices: TEE_PRICES, wixProductId: '',
     text: 'A gas can with wings, a lit spout and one letter missing on purpose.' },
 ];
 export const [FEATURED, ...others] = PRODUCTS;
@@ -82,14 +82,14 @@ export const pricesWas = ({ prices, tag }: Product) => (tag === 'On sale' ? pric
 /** True when bigger sizes cost more, so a list should say "From". */
 export const priceVaries = ({ prices }: Product) => new Set(prices).size > 1;
 /** Tent card standing beside the featured shirt and hat (src/assets/shop/cards); empty for none. */
-export const FEATURE_CARD: Tag | '' = 'Most popular';
+export const FEATURE_CARD: Tag | '' = 'New';
 
 /** Shop page questions. `open` ones aren't decided yet: they show in the preview only. */
 export const SHOP_FAQS: { q: string; a: string; open?: boolean }[] = [
   { q: 'How do they fit?', a: 'The tees run from S to 4XL. The hoodie runs small, so go one size up. Every shirt and hoodie page has the measurements, so you can lay a favorite one flat and compare.' },
   { q: 'Do you keep these in stock?', a: 'No. Yours gets printed or stitched after you order it, so nothing sits in a warehouse.' },
   { q: 'What does shipping cost?', a: 'Nothing. Shipping is free anywhere in the contiguous US, which is every state except Alaska and Hawaii.' },
-  { q: 'How long does it take to arrive?', a: 'Not decided yet. Brandon to confirm the delivery time we promise.', open: true },
-  { q: 'What if it doesn’t fit or shows up damaged?', a: 'Not decided yet. Brandon to confirm the return and exchange policy.', open: true },
-  { q: 'Can I order these for my whole team?', a: 'Not decided yet. Brandon to confirm whether we take group orders.', open: true },
+  { q: 'How long does it take to arrive?', a: 'Usually 5 to 9 business days. Most orders are printed or stitched in 2 to 5 business days, then take 3 or 4 more to reach you.' },
+  { q: 'What if it doesn’t fit or shows up damaged?', a: 'If it shows up damaged or misprinted, send us a photo within 30 days of getting it, and we’ll replace it or refund you. Each one is made just for you, so we can’t take it back for the wrong size or a change of mind. Check the measurements before you order.' },
+  { q: 'Can I order these for my whole team?', a: 'Yes. There’s no minimum, so you can order any mix of sizes right here. For 25 or more of the same item, call 281.940.4104 and we’ll work out a price for you.' },
 ];

@@ -51,7 +51,7 @@ const pic = { widths: [420, 640, 848], sizes: '(max-width: 860px) 84vw, 560px', 
   .gal__view::-webkit-scrollbar { display: none; }
   .gal__view:focus-visible { outline: 2px solid var(--fire-3); outline-offset: 3px; }
   .gal__slide { position: relative; flex: 0 0 100%; min-width: 0; aspect-ratio: 1 / 1.08; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; background: var(--bg-2); }
-  .gal__photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .gal__photo { width: calc(100% + 1px); height: 100%; object-fit: cover; object-position: 50% 30%; }
   .stage { background: radial-gradient(60% 52% at 50% 42%, #ff9a3c, #ef6a1a 45%, #b8330f 78%, #7a1f0a 100%); }
   .gal__slide.stage { display: grid; place-items: center; align-content: center; padding: clamp(18px, 2.6vw, 36px); }
   .gal__slide.stage--turns { padding-bottom: 76px; }
@@ -84,7 +84,7 @@ const pic = { widths: [420, 640, 848], sizes: '(max-width: 860px) 84vw, 560px', 
     const view = gal.querySelector<HTMLElement>('[data-view]')!;
     const thumbs = [...gal.querySelectorAll<HTMLButtonElement>('.gal__thumbs button')];
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
-    thumbs.forEach((b, i) => b.addEventListener('click', () => view.scrollTo({ left: i * view.clientWidth, behavior: calm.matches ? 'instant' : 'smooth' })));
+    thumbs.forEach((b, i) => b.addEventListener('click', () => view.scrollTo({ left: i * view.getBoundingClientRect().width, behavior: calm.matches ? 'instant' : 'smooth' })));
     view.addEventListener('scroll', () => {
       const at = Math.round(view.scrollLeft / view.clientWidth);
       thumbs.forEach((b, i) => { if (i === at) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
