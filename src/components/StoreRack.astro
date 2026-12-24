@@ -36,11 +36,11 @@ const cardPic = (label: string) => cards[`../assets/shop/cards/${label.toLowerCa
         </div>
       </div>
       <div class="rack__pair" data-reveal="scale">
-        <div class="rack__tee" data-flip>
+        <a class="rack__tee" data-flip href={u(`/shop/${FEATURED.slug}`)} draggable="false">
         <Image class="is-front" src={tee} alt="Black T-shirt with a fire phoenix rising over the words Your Brand On Fire" widths={[420, 720, 1032]} sizes="(max-width: 960px) 76vw, 500px" />
         <Image class="is-rear" src={teeBack} alt="The back of the shirt, printed like a tour date list: Your Brand On Fire, the World Tour of Your Market" widths={[420, 720, 1032]} sizes="(max-width: 960px) 76vw, 500px" loading="lazy" />
-        </div>
-        <Image class="rack__hat" src={hat} alt="Black snapback hat with the phoenix logo embroidered on the front" widths={[300, 600]} sizes="(max-width: 960px) 44vw, 280px" />
+        </a>
+        <a class="rack__hat" href={u('/shop/phoenix-snapback')}><Image src={hat} alt="Black snapback hat with the phoenix logo embroidered on the front" widths={[300, 600]} sizes="(max-width: 960px) 44vw, 280px" /></a>
         {FEATURE_CARD && <Image class="rack__card" src={cardPic(FEATURE_CARD)} alt={FEATURE_CARD} />}
         <TurnButton />
       </div>
@@ -105,6 +105,7 @@ const cardPic = (label: string) => cards[`../assets/shop/cards/${label.toLowerCa
   .rack__pair :global(.turn) { position: absolute; z-index: 2; right: 45%; bottom: 7%; transform: translateX(50%); }
   .rack__pair .rack__hat, .rack__pair .rack__card { position: absolute; z-index: 1; bottom: -1%; filter: drop-shadow(0 6px 5px rgba(14, 4, 0, .6)) drop-shadow(0 14px 16px rgba(14, 4, 0, .4)); }
   .rack__hat { width: 40%; left: 0; }
+  .rack__hat img { display: block; width: 100%; filter: none; }
   .rack__card { width: 29%; right: -1%; }
 
   .rack__row { --u: clamp(.76px, .0655vw, 1px); position: relative; isolation: isolate; margin-top: clamp(30px, 4vw, 56px); }
@@ -120,7 +121,7 @@ const cardPic = (label: string) => cards[`../assets/shop/cards/${label.toLowerCa
   .rack__rail:focus-visible { outline: 2px solid var(--fire-4); outline-offset: -4px; }
   /* scripts/rack.ts is running: it handles momentum itself, so no snapping */
   .rack__rail.is-live { scroll-snap-type: none; }
-  @media (hover: hover) { .rack__rail.is-live { cursor: grab; user-select: none; -webkit-user-select: none; } .rack__rail.is-live a { cursor: inherit; } }
+  @media (hover: hover) { .rack__rail.is-live { cursor: grab; user-select: none; -webkit-user-select: none; } .rack__rail.is-live a, .rack__rail.is-live button { cursor: pointer; } .rack__rail.is-grabbed a, .rack__rail.is-grabbed button { cursor: grabbing !important; } }
   .rack__rail.is-grabbed { cursor: grabbing; }
   .rack__track { display: flex; gap: calc(26 * var(--u)); width: max-content; margin: 0; padding: 0 var(--gut); list-style: none; }
   .rack__foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 20px 28px; min-height: 92px; }

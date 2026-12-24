@@ -178,7 +178,7 @@ function stage(host: HTMLElement, { front, back, neck, hanger }: Parts) {
   };
 }
 
-/** Lets a garment be turned around, by its button or by clicking the garment. `host` gets .is-back when the back faces us. */
+/** Lets a garment be turned around by its button, and by clicking the garment itself unless that's a link. `host` gets .is-back when the back faces us. */
 export function flip(host: HTMLElement, button: HTMLButtonElement, parts: Parts, onTurn = () => {}) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const label = button.querySelector<HTMLElement>('[data-label]')!;
@@ -234,6 +234,6 @@ export function flip(host: HTMLElement, button: HTMLButtonElement, parts: Parts,
   }
 
   button.addEventListener('click', turn);
-  host.addEventListener('click', (e) => { e.preventDefault(); turn(); });
+  if (!host.closest('a')) host.addEventListener('click', turn);
   host.addEventListener('pointerenter', () => { ready().catch(() => {}); }, { once: true });
 }
