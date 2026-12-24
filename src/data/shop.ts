@@ -201,7 +201,7 @@ export const PRODUCTS: Product[] = [
     text: 'The heart, the thorns and the roses, with a real flame on top.' },
   { slug: 'phoenix-swimsuit', name: 'Phoenix Swimsuit', blank: 'swimsuit', photo: true, prices: [42, 42, 42, 42, 42, 44, 47], wixProductId: '11986692-c543-46aa-a174-ca95e8469c0e',
     text: 'One big phoenix rising up your left side, from hip to chest, with a plain black back. Nobody will lose you at the beach.' },
-  { slug: 'phoenix-leggings', name: 'Phoenix Leggings', blank: 'leggings', prices: [47, 47, 47, 47, 47], wixProductId: '56d3626c-e626-4f3c-9470-093da8045100',
+  { slug: 'phoenix-leggings', name: 'Phoenix Leggings', blank: 'leggings', photo: true, prices: [47, 47, 47, 47, 47], wixProductId: '56d3626c-e626-4f3c-9470-093da8045100',
     text: 'One phoenix on your left leg, and nothing but black on the right. Leg day was going to burn anyway.' },
   { slug: 'sticker-phoenix-logo', name: 'Phoenix Logo Sticker', blank: 'sticker', prices: [9, 10], wixProductId: '92a21a36-2997-434f-9460-03325653e412',
     text: 'Our phoenix and our letters. Stick it on something fast.' },
