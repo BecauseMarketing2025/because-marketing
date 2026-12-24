@@ -10,6 +10,7 @@ import BrandonMusic from '../../components/BrandonMusic.astro';
 import CTA from '../../components/CTA.astro';
 import photo from '../../assets/brandon-bain-circle.png';
 import dance from '../../assets/brandon-daughters-dance.jpg';
+import family from '../../assets/brandon-family.jpg';
 import stephen from '../../assets/bedhead/stephen-ferguson.png';
 import { INTERVIEW } from '../../data/press';
 import { SITE } from '../../data/site';
@@ -56,7 +57,18 @@ const ld = [{
     <a href={INTERVIEW.url} target="_blank" rel="noopener">Read the interview</a> or <a href={u('/about#press')}>see his podcasts</a>.
   </PersonQuote>
 
-  <section class="section"><div class="wrap"><BrandonMusic /></div></section>
+  <section class="section" aria-labelledby="home-title">
+    <div class="wrap home">
+      <div>
+        <p class="kicker">Off the clock</p>
+        <h2 class="h2" id="home-title">Husband. Dad. <span class="fire-text">Songwriter.</span></h2>
+        <p class="lead">Brandon is married to Traci, and they have three children.</p>
+        <p class="lead">When he isn’t working, you’ll find him dancing with his daughters, playing golf or writing songs.</p>
+      </div>
+      <Image src={family} alt="Brandon Bain with his wife, Traci, and their three children" widths={[480, 760, 1100, 1650]} sizes="(max-width: 1000px) 92vw, 640px" loading="lazy" decoding="async" />
+    </div>
+    <div class="wrap"><BrandonMusic /></div>
+  </section>
   <section class="section tricks"><div class="wrap"><PersonTricks story={story} tricks={tricks}>
     <figure class="dance">
       <Image src={dance} alt="Brandon Bain with his two daughters, who are holding bouquets of flowers" widths={[480, 760, 1100, 1600]} sizes="(max-width: 860px) 92vw, 600px" loading="lazy" decoding="async" />
@@ -68,6 +80,9 @@ const ld = [{
   <CTA />
 </Base>
 <style>
+  .home { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); align-items: center; margin-bottom: clamp(56px, 8vw, 110px); }
+  .home .h2 { margin-bottom: 24px; } .home :global(img) { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); }
+  @media (max-width: 1000px) { .home { grid-template-columns: minmax(0, 1fr); } }
   .dance { margin: 0; } .dance :global(img) { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); }
   .dance figcaption { margin-top: 12px; font-size: 15px; color: var(--ink-2); }
   .tricks { background: var(--bg-2); margin-bottom: clamp(48px, 6vw, 80px); }
