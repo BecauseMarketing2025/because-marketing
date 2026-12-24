@@ -69,8 +69,10 @@ const jsonLd = !SHOP.live ? [] : [{
             <label for="qty">Quantity</label>
             <input class="input" id="qty" name="qty" type="number" min="1" max="20" value="1" required inputmode="numeric" />
           </div>
-          <button class="btn btn--fire" type="submit" disabled>{ready ? 'Loading sizes…' : 'Coming soon'}</button>
-          <button class="btn btn--ghost" type="button" data-to-cart disabled={ready}>Add to cart</button>
+          <div class="buy__go">
+            <button class="btn btn--fire" type="submit" disabled>{ready ? 'Loading sizes…' : 'Coming soon'}</button>
+            <button class="btn btn--ghost" type="button" data-to-cart disabled={ready}>Add to cart</button>
+          </div>
           <p class="buy__note" data-note role="status">{ready ? 'You’ll pay on our secure Wix checkout.' : `You can’t order this ${blank.noun} yet.`}</p>
         </form>
         <ul class="item__facts">{blank.facts.map((f) => <li>{f}</li>)}{item.back === 'back-logo' && <li>Our small phoenix logo and website below the back collar</li>}</ul>
@@ -131,11 +133,13 @@ const jsonLd = !SHOP.live ? [] : [{
   .buy :global(.buy__choices input:focus-visible + span) { outline: 2px solid var(--fire-3); outline-offset: 3px; }
   .buy__fit { margin: -6px 0 0; font-size: 15px; color: var(--fire-3); }
   .buy__qty { width: 110px; }
+  .buy__go { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 440px; }
+  .buy__go .btn { width: 100%; padding-inline: 12px; white-space: nowrap; }
   .buy .btn:disabled { opacity: .55; cursor: not-allowed; }
   .buy__note { margin: 0; font-size: 14px; color: var(--ink-2); }
   @media (max-width: 860px) {
     .item__grid { grid-template-columns: 1fr; }
-    .buy .btn { width: 100%; }
+    .buy__go { max-width: none; }
   }
   @media (max-width: 700px) { .more :global(.rk:nth-child(3)) { display: none; } }
 </style>
