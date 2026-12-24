@@ -17,10 +17,6 @@ export type Shirt = {
 };
 
 export const SHIRTS: Shirt[] = [
-  { slug: 'chaos-coordinator-shirt', lines: ['Chaos', 'Coordinator'], name: 'Chaos Coordinator Shirt', wixProductId: '',
-    description: 'A Chaos Coordinator shirt for the one who keeps it all moving. Printed to order.' },
-  { slug: 'not-today-satan-shirt', lines: ['Not today', 'Satan'], name: 'Not Today Satan Shirt', wixProductId: '',
-    description: 'A Not Today Satan shirt for days that need a firm no. Printed to order.' },
   { slug: 'you-matter-shirt', lines: ['You', 'matter'], name: 'You Matter Shirt', wixProductId: '',
     description: 'A You Matter shirt that says it to everyone you pass. Printed to order.' },
 ];
