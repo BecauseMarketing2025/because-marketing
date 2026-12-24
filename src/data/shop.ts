@@ -61,7 +61,7 @@ export const PRODUCTS: Product[] = [
     text: 'A skeleton in a lawn chair, drink in hand, not one bit bothered by the flames.' },
   { slug: 'because-you-noticed', name: 'Because: You Noticed', blank: 'tee', tag: 'On sale', prices: TEE_PRICES, wixProductId: '',
     text: 'One wide-open eye with a phoenix in the middle of it. It works on everyone who walks by.' },
-  { slug: 'phoenix-snapback', name: 'The Phoenix', blank: 'cap', tag: 'Most popular', prices: [30], wixProductId: '',
+  { slug: 'phoenix-snapback', name: 'The Phoenix', blank: 'cap', tag: 'On sale', prices: [30], wixProductId: '',
     text: 'The phoenix on its own, stitched in red, orange and yellow. No words needed.' },
   { slug: 'burning-desire', name: 'Burning Desire', blank: 'tee', tag: 'Staff pick', prices: TEE_PRICES, wixProductId: '',
     text: 'An old-school tattoo heart wrapped in thorns and roses, with a phoenix leaving the top of it.' },
@@ -72,8 +72,15 @@ export const PRODUCTS: Product[] = [
 ];
 export const [FEATURED, ...others] = PRODUCTS;
 export const RACK = others.filter((p) => BLANKS[p.blank].cut);
-/** "From $28", or "$30" when every size costs the same. */
-export const priceFrom = ({ prices }: Product) => `${Math.max(...prices) > Math.min(...prices) ? 'From ' : ''}$${Math.min(...prices)}`;
+/** Brandon, Dec 24 2026: anything tagged "On sale" is 10% off. Put the same sale on the product in Wix, which does the charging. */
+export const SALE = 0.1;
+export const SHIPPING = 'Free shipping anywhere in the contiguous US';
+const dollars = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
+/** What each size costs now, and what it cost before a sale (empty when it isn't on sale). Same order as the sizes. */
+export const pricesNow = ({ prices, tag }: Product) => prices.map((p) => dollars(tag === 'On sale' ? Math.round(p * (1 - SALE) * 100) / 100 : p));
+export const pricesWas = ({ prices, tag }: Product) => (tag === 'On sale' ? prices.map(dollars) : []);
+/** True when bigger sizes cost more, so a list should say "From". */
+export const priceVaries = ({ prices }: Product) => new Set(prices).size > 1;
 /** Tent card standing beside the featured shirt and hat (src/assets/shop/cards); empty for none. */
 export const FEATURE_CARD: Tag | '' = 'Most popular';
 
@@ -81,7 +88,7 @@ export const FEATURE_CARD: Tag | '' = 'Most popular';
 export const SHOP_FAQS: { q: string; a: string; open?: boolean }[] = [
   { q: 'How do they fit?', a: 'The tees run from S to 4XL. The hoodie runs small, so go one size up. Every shirt and hoodie page has the measurements, so you can lay a favorite one flat and compare.' },
   { q: 'Do you keep these in stock?', a: 'No. Yours gets printed or stitched after you order it, so nothing sits in a warehouse.' },
-  { q: 'What does shipping cost?', a: 'Nothing extra in the US. It’s already in the price.' },
+  { q: 'What does shipping cost?', a: 'Nothing. Shipping is free anywhere in the contiguous US, which is every state except Alaska and Hawaii.' },
   { q: 'How long does it take to arrive?', a: 'Not decided yet. Brandon to confirm the delivery time we promise.', open: true },
   { q: 'What if it doesn’t fit or shows up damaged?', a: 'Not decided yet. Brandon to confirm the return and exchange policy.', open: true },
   { q: 'Can I order these for my whole team?', a: 'Not decided yet. Brandon to confirm whether we take group orders.', open: true },

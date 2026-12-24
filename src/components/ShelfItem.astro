@@ -1,13 +1,14 @@
 ---
-// One product standing on a shelf (mugs, bags, hats, shoes…), linked to its shop page. ShopRows.astro draws the shelf.
+// One product standing on a shelf (mugs, bags, shoes…) or on the ground (hats), linked to its shop page. ShopRows.astro draws what it stands on.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { BLANKS, priceFrom, type Product } from '../data/shop';
+import Price from './Price.astro';
+import { BLANKS, type Product } from '../data/shop';
 import { u } from '../data/url';
 import '../styles/garment.css';
 
-interface Props { item: Product }
-const { item } = Astro.props;
+interface Props { item: Product; /** The tent card beside it, from its tag. */ card?: boolean }
+const { item, card = true } = Astro.props;
 const imgs = import.meta.glob<{ default: ImageMetadata }>(['../assets/shop/real/*.webp', '../assets/shop/phoenix-snapback.webp'], { eager: true });
 const cards = import.meta.glob<{ default: ImageMetadata }>('../assets/shop/cards/*.webp', { eager: true });
 const pic = (imgs[`../assets/shop/real/${item.slug}.webp`] ?? imgs[`../assets/shop/${item.slug}.webp`]).default;
@@ -17,11 +18,11 @@ const { kind } = BLANKS[item.blank];
   <a class="rk__link" href={u(`/shop/${item.slug}`)}>
     <span class="shelf">
       <Image class="shelf__pic" src={pic} alt={`${item.name}, ${kind.toLowerCase()}`} widths={[360, 720]} sizes="(max-width: 700px) 44vw, 340px" loading="lazy" />
-      {item.tag && <Image class="shelf__card" src={cards[`../assets/shop/cards/${item.tag.toLowerCase().replace(' ', '-')}.webp`].default} alt={item.tag} width={240} loading="lazy" />}
+      {card && item.tag && <Image class="shelf__card" src={cards[`../assets/shop/cards/${item.tag.toLowerCase().replace(' ', '-')}.webp`].default} alt={item.tag} width={240} loading="lazy" />}
     </span>
     <span class="rk__name">{item.name}</span>
     <span class="rk__kind">{kind}</span>
-    <span class="rk__price">{priceFrom(item)}</span>
+    <Price item={item} />
   </a>
 </li>
 <style>

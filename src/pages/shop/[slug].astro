@@ -6,7 +6,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ShopRows from '../../components/ShopRows.astro';
 import TurnButton from '../../components/TurnButton.astro';
 import Icon from '../../components/Icon.astro';
-import { BLANKS, PRODUCTS, SHOP, shopVisible, type Product } from '../../data/shop';
+import { BLANKS, pricesNow, pricesWas, PRODUCTS, SHIPPING, SHOP, shopVisible, type Product } from '../../data/shop';
 import { u } from '../../data/url';
 import '../../styles/garment.css';
 
@@ -30,7 +30,8 @@ const hangs = (p: Product) => BLANKS[p.blank].group === 'Shirts & hoodies';
 const near = PRODUCTS.filter((p) => hangs(p) === hangs(item));
 const pool = near.length > 3 ? near : PRODUCTS.filter((p) => hangs(p) || p === item);
 const more = [1, 2, 3].map((n) => pool[(pool.indexOf(item) + n) % pool.length]);
-const shelf = !hangs(more[0]);
+const on = hangs(more[0]) ? 'rack' : more.every((p) => BLANKS[p.blank].group === 'Hats') ? 'ground' : 'shelf';
+const start = Math.max(0, blank.sizes.indexOf('L')); // the size picked at first
 ---
 <Base title={`${item.name} ${blank.noun[0].toUpperCase() + blank.noun.slice(1)}`} description={`${item.text} ${blank.facts[0]}, made to order.`} path={path} crumbs={crumbs} noindex={!SHOP.live}>
   <section class="item">
@@ -48,12 +49,13 @@ const shelf = !hangs(more[0]);
         <p class="item__kind">{blank.kind}{blank.color !== '' && `, ${blank.color ?? 'black'}`}</p>
         <p class="lead">{item.text}</p>
         <form class="buy" data-buy data-client={clientId} data-product={productId} data-noun={blank.noun}>
-          <p class="buy__price" data-price aria-live="polite"><b data-list={item.prices.join()}>${item.prices[Math.max(0, blank.sizes.indexOf('L'))]}</b> <span>Free US shipping</span></p>
+          <p class="buy__price" data-price aria-live="polite"><s data-was={pricesWas(item).join()}>{pricesWas(item)[start]}</s> <b data-list={pricesNow(item).join()}>{pricesNow(item)[start]}</b></p>
+          <p class="buy__ship"><Icon name="truck" /> {SHIPPING}</p>
           <div class="buy__options" data-options>
             <fieldset>
               <legend>Size</legend>
               <div class="buy__choices">
-                {blank.sizes.map((s) => <label><input type="radio" name="o-Size" value={s} checked={s === 'L' || blank.sizes.length === 1} /><span>{s}</span></label>)}
+                {blank.sizes.map((s, i) => <label><input type="radio" name="o-Size" value={s} checked={i === start} /><span>{s}</span></label>)}
               </div>
             </fieldset>
           </div>
@@ -63,7 +65,7 @@ const shelf = !hangs(more[0]);
             <input class="input" id="qty" name="qty" type="number" min="1" max="20" value="1" required inputmode="numeric" />
           </div>
           <button class="btn btn--fire" type="submit" disabled>{ready ? 'Loading sizes…' : 'Coming soon'}</button>
-          <p class="buy__note" data-note role="status">{ready ? 'You’ll pay on our secure Wix checkout.' : `This ${blank.noun} isn’t on sale yet.`}</p>
+          <p class="buy__note" data-note role="status">{ready ? 'You’ll pay on our secure Wix checkout.' : `You can’t order this ${blank.noun} yet.`}</p>
         </form>
         <ul class="item__facts">{blank.facts.map((f) => <li>{f}</li>)}</ul>
         {blank.chart && (
@@ -81,7 +83,7 @@ const shelf = !hangs(more[0]);
   </section>
   <section class="more" aria-labelledby="more-title">
     <div class="wrap more__top"><h2 class="h2" id="more-title">More from the shop</h2><a class="link-arrow" href={u('/shop')}>See them all <Icon name="arrow" /></a></div>
-    <ShopRows items={more} shelf={shelf} />
+    <ShopRows items={more} on={on} />
   </section>
 </Base>
 <style>
@@ -117,8 +119,10 @@ const shelf = !hangs(more[0]);
   .more__top h2 { margin: 0; }
   .buy { display: grid; gap: 18px; margin-top: 26px; justify-items: start; }
   .buy__price { margin: 0; font: 800 30px/1 var(--display); }
-  .buy__price span { font: 600 16px/1.3 var(--body); color: var(--muted); }
-  .buy__price:empty { display: none; }
+  .buy__price s:empty { display: none; }
+  .buy__price s { font-size: 21px; }
+  .buy__ship { display: flex; align-items: center; gap: 10px; margin: -6px 0 0; font-weight: 600; font-size: 16px; }
+  .buy__ship :global(svg) { flex: none; width: 22px; height: 22px; color: var(--fire-3); }
   .buy__options { display: grid; gap: 18px; }
   .buy__options:empty { display: none; }
   .buy :global(fieldset) { border: 0; margin: 0; padding: 0; }
@@ -151,10 +155,13 @@ const shelf = !hangs(more[0]);
   const { client, product, noun } = form?.dataset ?? {};
   // Until Wix's own sizes and prices load, the listed price follows the chosen size.
   const listed = form?.querySelector<HTMLElement>('[data-list]');
+  const was = form?.querySelector<HTMLElement>('[data-was]')!;
   if (form && listed) form.addEventListener('change', () => {
     if (!listed.dataset.list) return;
     const sizes = [...form.querySelectorAll<HTMLInputElement>('[name="o-Size"]')];
-    listed.textContent = '$' + listed.dataset.list!.split(',')[sizes.findIndex((i) => i.checked)];
+    const at = sizes.findIndex((i) => i.checked);
+    listed.textContent = listed.dataset.list!.split(',')[at];
+    was.textContent = was.dataset.was!.split(',')[at] ?? '';
   });
 
   if (form && client && product) {
@@ -170,6 +177,7 @@ const shelf = !hangs(more[0]);
     const refresh = () => {
       const v = chosen();
       price.textContent = v?.price ?? '';
+      was.textContent = v?.was ?? '';
       button.disabled = !v?.inStock;
       button.textContent = !v ? 'Not available' : v.inStock ? 'Buy now' : 'Sold out';
     };

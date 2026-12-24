@@ -6,6 +6,8 @@ const STORES_APP = '215238eb-22a5-4c36-9e7b-e7c08025e04e';
 export type Variant = {
   choices: Record<string, string>;
   price: string;
+  /** The price before a sale; empty when it isn't on sale. */
+  was: string;
   inStock: boolean;
   /** How Wix identifies this choice in a cart. */
   cartOptions: Record<string, unknown>;
@@ -39,6 +41,7 @@ export async function loadVariants(clientId: string, productId: string): Promise
     .map((v: any) => ({
       choices: v.choices ?? {},
       price: v.variant?.priceData?.formatted?.discountedPrice ?? '',
+      was: v.variant?.priceData?.discountedPrice < v.variant?.priceData?.price ? v.variant.priceData.formatted?.price ?? '' : '',
       inStock: v.stock?.inStock !== false,
       cartOptions: product.manageVariants ? { variantId: v.id } : { options: v.choices ?? {} },
     }));

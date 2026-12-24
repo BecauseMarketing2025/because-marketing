@@ -41,3 +41,4 @@ canvas.turning { position: absolute; z-index: 2; max-width: none; pointer-events
 .rk__kind { display: block; margin-top: 4px; font-size: 14px; color: #ffe9d2; }
 @media (hover: hover) { .rk__link:hover .rk__name { text-decoration: underline; text-underline-offset: 4px; } }
 .rk__price { display: block; margin-top: 6px; font: 700 16px/1.2 var(--display); }
+.rk__price s, .buy__price s { font-weight: 500; opacity: .72; text-decoration-thickness: 1.5px; }

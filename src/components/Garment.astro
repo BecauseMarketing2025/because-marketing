@@ -5,7 +5,8 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import TurnButton from './TurnButton.astro';
-import { BLANKS, priceFrom, type Product } from '../data/shop';
+import Price from './Price.astro';
+import { BLANKS, type Product } from '../data/shop';
 import { u } from '../data/url';
 import teeNeck from '../assets/shop/tee-neck.webp';
 import hoodieNeck from '../assets/shop/hoodie-neck.webp';
@@ -37,7 +38,7 @@ const pic = { widths: [360, 720, 872], sizes: '340px', loading: 'lazy' as const 
     </span>
     <span class="rk__name">{item.name}</span>
     <span class="rk__kind">{kind}</span>
-    {price && <span class="rk__price">{priceFrom(item)}</span>}
+    {price && <Price item={item} />}
   </a>
   {back && <TurnButton label={`${item.name}: turn it around`} />}
 </li>

@@ -1,15 +1,15 @@
 ---
-// Rows of products against a firelit wall: garments under a rail, or everything else standing on a shelf.
+// Rows of products against a firelit wall: garments under a rail, or things standing on a shelf or on the ground.
 // Used by the shop page and by "more from the shop" on item pages.
 import Garment from './Garment.astro';
 import ShelfItem from './ShelfItem.astro';
 import bar from '../assets/shop/bar.svg';
 import type { Product } from '../data/shop';
-interface Props { items: Product[]; shelf?: boolean }
-const { items, shelf = false } = Astro.props;
+interface Props { items: Product[]; on?: 'rack' | 'shelf' | 'ground' }
+const { items, on = 'rack' } = Astro.props;
 ---
-<ul class:list={["rows wrap", { "rows--shelf": shelf }]} style={`--bar:url("${bar.src}")`}>
-  {items.map((item) => shelf ? <ShelfItem item={item} /> : <Garment item={item} price />)}
+<ul class:list={["rows wrap", `rows--${on}`]} style={`--bar:url("${bar.src}")`}>
+  {items.map((item) => on === 'rack' ? <Garment item={item} price /> : <ShelfItem item={item} card={on === 'shelf' || item.tag === 'On sale'} />)}
 </ul>
 <style>
   .rows { --gap: clamp(10px, 2.4vw, 32px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(48px, 6vw, 88px) var(--gap); margin-block: 0; padding: 0; list-style: none; }
@@ -27,6 +27,11 @@ const { items, shelf = false } = Astro.props;
   .rows--shelf :global(.rk)::after {
     top: calc(330 * 100cqi / 392); height: max(12px, calc(20 * 100cqi / 392)); border-radius: 0;
     background: linear-gradient(180deg, #f0b27a 0 14%, #7a4526 15%, #5b2f18 60%, #38190b); box-shadow: 0 16px 26px rgba(30, 8, 2, .55);
+  }
+  /* The ground: a dark floor meeting the wall behind the hats, catching the firelight in the middle. The prices sit on it. */
+  .rows--ground :global(.rk)::after {
+    top: calc(286 * 100cqi / 392); bottom: 0; height: auto; border-radius: 0; box-shadow: 0 -10px 30px rgba(40, 10, 2, .45);
+    background: radial-gradient(60% 90% at 50% 0, rgba(255, 128, 40, .5), transparent 75%), linear-gradient(180deg, #7d280c, #35110a 55%, #1d0a08);
   }
   @media (min-width: 701px) { .rows :global(.rk:nth-child(3n + 1))::before, .rows :global(.rk:nth-child(3n + 1))::after { content: ''; } }
   @media (max-width: 700px) {
