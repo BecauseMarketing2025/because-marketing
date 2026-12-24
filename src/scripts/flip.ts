@@ -173,6 +173,7 @@ function stage(host: HTMLElement, { front, back, neck, hanger }: Parts) {
       }
       cloth(2);
     },
+    lost: () => gl.isContextLost(),
     end() { canvas.remove(); gl.getExtension('WEBGL_lose_context')?.loseContext(); },
   };
 }
@@ -215,8 +216,11 @@ export function flip(host: HTMLElement, button: HTMLButtonElement, parts: Parts,
     host.classList.add('is-turning');
     onTurn();
     let last = performance.now();
+    const done = () => { rest(); host.classList.remove('is-turning'); show.end(); };
     const tick = (now: number) => {
-      const dt = Math.min(Math.max(now - last, 0) / 1000, 0.1), steps = Math.ceil(dt / 0.004) || 1, h = dt / steps;
+      // The first frame can carry a time from just before the click: nothing to move yet.
+      if (now <= last) { requestAnimationFrame(tick); return; }
+      const dt = Math.min((now - last) / 1000, 0.1), steps = Math.ceil(dt / 0.004), h = dt / steps;
       last = now;
       for (let s = 0; s < steps; s++) {
         clock += h;
@@ -231,7 +235,8 @@ export function flip(host: HTMLElement, button: HTMLButtonElement, parts: Parts,
         }
       }
       const still = clock >= TURN && angle.every((a, i) => Math.abs(a - goal) < 0.012 && Math.abs(speed[i]) < 0.05);
-      if (still) { rest(); host.classList.remove('is-turning'); show.end(); return; }
+      // Whatever goes wrong, end on the picture: a garment must never stay hidden.
+      if (still || clock > 8 || !angle.every(Number.isFinite) || show.lost()) { done(); return; }
       show.draw(angle, speed);
       carry(angle[3]);
       requestAnimationFrame(tick);
