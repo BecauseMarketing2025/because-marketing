@@ -47,7 +47,7 @@ const path = Astro.url.pathname;
 
     <div class="hdr__cta">
       <a class="hdr__phone" href={SITE.phoneHref}><Icon name="phone" /><span>{SITE.phone}</span></a>
-      <a class="btn btn--fire btn--sm" href={u('/project-submit-form')}>Start a project</a>
+      <a class="btn btn--fire btn--sm hdr__start" href={u('/project-submit-form')} aria-label="Start a project"><Icon name="rocket" /><span>Start a project</span></a>
       {shopVisible && <button class="hdr__cart" type="button" data-cart-open hidden><Icon name="bag" /><span data-cart-count></span></button>}
       <button class="hdr__burger" aria-expanded="false" aria-controls="mobile-menu" data-burger>
         <span class="sr-only">Menu</span><i></i><i></i><i></i>
@@ -347,5 +347,13 @@ const path = Astro.url.pathname;
     .hdr__burger { display: block; }
     :global(.menu-open) { overflow: hidden; }
   }
-  @media (max-width: 420px) { .hdr__cta .btn { display: none; } }
+  /* Phones: the project button is a round icon, the same size as the bag and the menu */
+  .hdr__start :global(svg) { display: none; }
+  @media (max-width: 700px) {
+    .hdr__start { --bh: 46px; flex: none; width: 46px; padding: 0; justify-content: center; }
+    .hdr__start span { display: none; }
+    .hdr__start :global(svg) { display: block; width: 23px; height: 23px; }
+  }
+  @media (max-width: 420px) { .hdr__cta { gap: 9px; } }
+  @media (max-width: 345px) { .hdr__start { display: none; } } /* no room; the menu has the same button */
 </style>
