@@ -18,6 +18,7 @@ const all = import.meta.glob<{ default: ImageMetadata }>('../assets/shop/looks/*
 const describe = (file: string) => {
   if (/art|stitch/.test(file)) return 'a close-up of the design';
   const back = /back/.test(file) ? ', from the back' : '';
+  if (/folded/.test(file)) return 'folded';
   return /model/.test(file) ? `worn by a model${back}` : `another view${back}`;
 };
 const looks = Object.keys(all).filter((k) => k.includes(`/looks/${item.slug}/`)).sort().map((k) => ({ src: all[k].default, text: describe(k.split('/').pop()!) }));
@@ -67,7 +68,9 @@ const pic = { widths: [420, 640, 848], sizes: '(max-width: 860px) 84vw, 560px', 
   .gal__thumbs .stage img { width: 82%; height: 82%; object-fit: contain; object-position: 50%; }
   @media (max-width: 860px) {
     .gal { position: relative; top: 0; }
-    .gal__thumbs button { width: 62px; height: 67px; }
+    .gal__thumbs { flex-wrap: nowrap; gap: 8px; }
+    .gal__thumbs li { flex: 0 1 62px; min-width: 0; }
+    .gal__thumbs button { width: 100%; height: auto; aspect-ratio: 1 / 1.08; }
   }
 </style>
 <script>
