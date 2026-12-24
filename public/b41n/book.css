@@ -500,3 +500,5 @@ html:not(.single) #where{width:262px}
 .rail .ticks{display:none}
 html .slide #where{position:absolute;left:0;bottom:calc(100% + 2px);width:max-content;max-width:calc(100vw - 24px);line-height:20px;text-align:center;pointer-events:none;overflow:visible;transform:translateX(var(--wx,0px))}
 @media(max-width:820px){.rail{height:52px}html .slide #where{bottom:100%;line-height:18px}}
+/* while the slider turns the pages, the book follows the hand directly instead of easing after it */
+#book.scrub{transition:none}.scrub .board.l,.scrub .board.r{transition:opacity .12s}.scrub .edge{transition:none}.scrub .art,.scrub .art img{transition:none;animation:none}
