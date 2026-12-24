@@ -1,6 +1,5 @@
-/* B41N song catalog. Brand: fire palette, Archivo + Inter (same files as the main site). */
+/* B41N song catalog. Brand: fire palette, set in B41N Display and Jost. */
 @font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format('woff2-variations');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-@font-face{font-family:Inter;src:url(../fonts/inter.woff2) format('woff2-variations');font-weight:100 900;font-display:swap}
 :root{--bg:#0b0a0c;--ink:#f6f2ec;--soft:#c9c2b9;--mute:#978d83;--paper:#f4ecdf;--pink:#1d1510;--pmute:#6d5d4f;
 --f1:#ff3b1f;--f2:#ff6a13;--f3:#ffae2b;--f4:#ffe08a;--fire:linear-gradient(100deg,var(--f1),var(--f2) 40%,var(--f3) 80%,var(--f4));
 --display:Archivo,Arial,sans-serif;--body:Inter,system-ui,sans-serif;--mx:.5;--my:.4;color-scheme:dark}
@@ -403,7 +402,7 @@ dialog{background:#fff;border-color:#1d1b1914;box-shadow:0 30px 90px #4a423847}d
 .brief li:nth-child(2) i{background-position:50% 42%!important}
 
 /* ---------- TYPE: Brandon's B41N font kit. Display for titles and quotes, Engraved only where it is large enough for its grooves to show.
-   One weight, tracking at zero. Small text and controls stay in Inter. ---------- */
+   One weight, tracking at zero. Reading text is Jost (sans.css). ---------- */
 @font-face{font-family:'B41N Display';src:url(type/B41N-Display.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'B41N Engraved';src:url(type/B41N-Engraved.woff2) format('woff2');font-weight:400;font-display:swap}
 :root{--display:'B41N Display',Georgia,serif;--engraved:'B41N Engraved','B41N Display',Georgia,serif;font-synthesis:none}
@@ -472,3 +471,6 @@ html:not(.single) #where{width:262px}
 :is(.pill,.txt,.mark,.deck .play,.reel :is(button,a),#lwatch,.turn,.x,.film .shut,.top nav button,.pctl button,.pmore button,#lacts button,.chips button):active{transform:translateY(1px) scale(.966);filter:brightness(.94)}
 @media(prefers-reduced-motion:reduce){:is(.pill,.txt,.mark,.deck .play,.reel :is(button,a),#lwatch,.turn,.x,.film .shut,.top nav button,.pctl button,.pmore button,#lacts button,.chips button){transition:none!important;transform:none}}
 .panel .turn{top:34%}
+/* reading text: Jost. Its small letters are short, so it is drawn 7% larger to read at the size Inter did. */
+@font-face{font-family:Jost;src:url(type/Jost.woff2) format('woff2');font-weight:100 900;font-display:swap;size-adjust:107%}
+:root{--body:Jost,system-ui,sans-serif}
