@@ -9,6 +9,8 @@ export type Industry = {
   name: string; // menu / card name
   icon: string;
   img: string; // file in src/assets/gallery
+  /** Hero picture when it should differ from the card image. */
+  heroImg?: { img: string; alt: string };
   title: string; // <title>
   description: string;
   headline: string;
@@ -487,7 +489,8 @@ export const INDUSTRIES: Industry[] = [
     slug: 'nonprofits',
     name: 'Nonprofits & Causes',
     icon: 'flame',
-    img: 'celebrate.jpg',
+    img: 'medical-bridges-home.jpg',
+    heroImg: { img: 'celebrate-logo.jpg', alt: 'Five people looking up with their arms raised, standing around the Because Marketing phoenix logo' },
     title: 'Nonprofit Marketing Agency | Websites, Fundraising & Cause Marketing',
     description: 'Nonprofit marketing that grows donors and volunteers: websites with easy giving, storytelling video, email, Google Ad Grants and cause-marketing partnerships.',
     headline: 'Turn supporters into <em>a movement.</em>',
