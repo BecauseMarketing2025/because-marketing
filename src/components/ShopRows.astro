@@ -9,7 +9,7 @@ interface Props { items: Product[]; on?: 'rack' | 'shelf' | 'ground' }
 const { items, on = 'rack' } = Astro.props;
 ---
 <ul class:list={["rows wrap", `rows--${on}`]} style={`--bar:url("${bar.src}")`}>
-  {items.map((item) => on === 'rack' ? <Garment item={item} turns price /> : <ShelfItem item={item} card={on === 'shelf' || item.tag === 'On sale'} />)}
+  {items.map((item) => on === 'rack' ? <Garment item={item} turns price /> : <ShelfItem item={item} />)}
 </ul>
 <script>
   import { flipGarments } from '../scripts/flip';

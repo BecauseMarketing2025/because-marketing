@@ -20,7 +20,7 @@ const { item, turns = false, price = false, buy = false } = Astro.props;
 const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/shop/*.webp', { eager: true });
 const tags = import.meta.glob<{ default: ImageMetadata }>('../assets/shop/tags/*.webp', { eager: true });
 const img = (name: string) => imgs[`../assets/shop/${name}.webp`].default;
-const tagPic = (label: string) => tags[`../assets/shop/tags/${label.toLowerCase().replace(' ', '-')}.webp`].default;
+const tagPic = (label: string) => tags[`../assets/shop/tags/${label.toLowerCase().replaceAll(' ', '-')}.webp`].default;
 const { kind, cut = 'tee' } = BLANKS[item.blank];
 const neck = { tee: teeNeck, hoodie: hoodieNeck, cap: null }[cut];
 const hanger = cut === 'cap' ? { src: capHook.src, width: 40, height: 124 } : { src: hangerSvg.src, width: 160, height: 92 };
