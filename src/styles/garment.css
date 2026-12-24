@@ -48,7 +48,7 @@ canvas.turning { position: absolute; z-index: 2; max-width: none; pointer-events
 .rack__track .rk__kind, .rack__track .rk__price { display: inline; font-size: 15px; }
 .rack__track .rk__kind::after { content: ' \00b7 '; }
 /* The turn button sits on the bottom of the garment. With a mouse it shows while you're over the item. */
-.rack__track .turn { position: absolute; z-index: 5; left: 50%; bottom: auto; top: calc(var(--hem, 446) * var(--u) - 44px); margin: 0; transform: translateX(-50%); background: rgba(18, 8, 5, .8); }
+.rack__track .turn { position: absolute; z-index: 5; width: max-content; left: 50%; bottom: auto; top: calc(var(--hem, 446) * var(--u) - 44px); margin: 0; transform: translateX(-50%); background: rgba(18, 8, 5, .8); }
 .rack__track .rk[data-cut='cap'] { --hem: 392; }
 @media (hover: hover) {
   .rack__track .turn { opacity: 0; transition: opacity .3s, border-color .3s, background-color .3s; }
