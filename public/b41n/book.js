@@ -253,7 +253,7 @@ function settle() {
   book.style.setProperty('--shift', single ? '0px' : cur === 0 ? `${(-W * z) / 2}px` : cur === last ? `${(W * z) / 2}px` : '0px');
   stackL.style.width = `${cur === 0 ? 0 : 2 + f * 11}px`; stackR.style.width = `${cur === last ? 0 : 2 + (1 - f) * 11}px`;
   $('#prev').disabled = cur === 0; $('#next').disabled = cur === last;
-  const rail = $('#rail'); rail.value = cur; rail.style.setProperty('--f', `${f * 100}%`);
+  const rail = $('#rail'); rail.value = cur; rail.parentNode.style.setProperty('--f', f);
   light([rightOf(cur), leftOf(cur)].map((p) => p && /\bk-([\w-]+)/.exec(p.cls)).find(Boolean)?.[1] || 'cover');
   const l = leftOf(cur), r = rightOf(cur), main = [r, l].find((p) => p && p.name) || r || l;
   const nums = [l, r].filter(Boolean).map((p) => p.i);
@@ -445,7 +445,7 @@ const release = (e) => {
 addEventListener('pointerup', release); addEventListener('pointercancel', release);
 $('#prev').onclick = () => go((queued ?? cur) - 1);
 $('#next').onclick = () => go((queued ?? cur) + 1);
-$('#rail').oninput = (e) => { const s = +e.target.value, p = [leftOf(s), rightOf(s)].find((x) => x && x.name); e.target.style.setProperty('--f', `${(s / last) * 100}%`); $('#where').textContent = p ? p.name : ''; };
+$('#rail').oninput = (e) => { const s = +e.target.value, p = [leftOf(s), rightOf(s)].find((x) => x && x.name); e.target.parentNode.style.setProperty('--f', s / last); $('#where').textContent = p ? p.name : ''; };
 $('#rail').onchange = (e) => go(+e.target.value);
 
 /* ---------- PLAYER ---------- */
