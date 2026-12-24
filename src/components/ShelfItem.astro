@@ -8,8 +8,8 @@ import { BLANKS, type Product } from '../data/shop';
 import { u } from '../data/url';
 import '../styles/garment.css';
 
-interface Props { item: Product; /** The tent card beside it, from its tag. */ card?: boolean; /** Show "Learn more" and "Add to cart". */ buy?: boolean }
-const { item, card = true, buy = false } = Astro.props;
+interface Props { item: Product; /** Show "Learn more" and "Add to cart". */ buy?: boolean }
+const { item, buy = false } = Astro.props;
 const imgs = import.meta.glob<{ default: ImageMetadata }>(['../assets/shop/real/*.webp', '../assets/shop/phoenix-snapback.webp'], { eager: true });
 const cards = import.meta.glob<{ default: ImageMetadata }>('../assets/shop/cards/*.webp', { eager: true });
 const pic = (imgs[`../assets/shop/real/${item.slug}.webp`] ?? imgs[`../assets/shop/${item.slug}.webp`]).default;
@@ -19,7 +19,7 @@ const { kind } = BLANKS[item.blank];
   <a class="rk__link" href={u(`/shop/${item.slug}`)} draggable="false">
     <span class="shelf">
       <Image class="shelf__pic" src={pic} alt={`${item.name}, ${kind.toLowerCase()}`} widths={[360, 720]} sizes="(max-width: 700px) 44vw, 340px" loading="lazy" />
-      {card && item.tag && <Image class="shelf__card" src={cards[`../assets/shop/cards/${item.tag.toLowerCase().replace(' ', '-')}.webp`].default} alt={item.tag} width={240} loading="lazy" />}
+      {item.tag && <Image class="shelf__card" src={cards[`../assets/shop/cards/${item.tag.toLowerCase().replaceAll(' ', '-')}.webp`].default} alt={item.tag} width={240} loading="lazy" />}
     </span>
     <span class="rk__name">{item.name}</span>
     <span class="rk__kind">{kind}</span>

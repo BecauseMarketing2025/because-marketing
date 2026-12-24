@@ -10,7 +10,8 @@ export const shopVisible = SHOP.live || import.meta.env.PUBLIC_SHOP_PREVIEW === 
 /** Things can really be bought: the shop is live, or a test build has a product to buy. */
 export const shopOpen = SHOP.live || !!import.meta.env.PUBLIC_SHOP_TEST_PRODUCT;
 
-export type Tag = 'Most popular' | 'New' | 'On sale' | 'Staff pick';
+/** Brandon's tag designs: a paper tag (src/assets/shop/tags) and a tent card (cards) for each. */
+export type Tag = 'Most popular' | 'New' | 'On sale' | 'Staff pick' | 'Hot' | 'Gift Idea' | 'Work Safe' | 'Kid Safe' | 'Trending' | 'Limited Run' | 'Back in Stock' | 'Last Call';
 /** How a garment hangs on the rack (components/Garment.astro). Things without a cut stand on a shelf. */
 export type Cut = 'tee' | 'hoodie' | 'cap';
 /** The shop's sections, in order. Empty ones don't show. */
@@ -118,7 +119,7 @@ export const BLANKS: Record<keyof typeof blanks, Blank> = blanks;
  * and on the shelves (the snapback uses one picture for both). Things that don't hang only need the real/ one.
  * `back` is the rack picture of a printed back, for items that have one in Printful; its item page uses real/<slug>-back.webp.
  * 'back-logo' is the small logo and website below the collar, the same picture on every front-print tee. No `back`, no turn button.
- * `tag` is the paper swing tag (Brandon's designs, src/assets/shop/tags). These are samples: before going live, keep only tags that are true.
+ * `tag` goes on a few things only: "not everything needs a tag or nothing will seem special" (Brandon, Dec 24 2026). Use one only while it's true.
  * `prices` go with BLANKS sizes in order: whole dollars with US shipping built in (Brandon, Dec 24 2026; workings in project files
  * merch-store/pricing/final-prices.csv). Wix does the charging, so give the Wix products the same prices.
  * `wixProductId` is the product's ID in Wix Stores. The Buy button stays off until it is set.
@@ -126,56 +127,68 @@ export const BLANKS: Record<keyof typeof blanks, Blank> = blanks;
 export type Product = { slug: string; name: string; blank: keyof typeof blanks; text: string; back?: string; tag?: Tag; prices: number[]; wixProductId: string };
 const TEE_PRICES = [31, 31, 31, 31, 34, 37, 39]; // with the small logo below the back collar
 export const PRODUCTS: Product[] = [
-  { slug: 'your-brand-on-fire', name: 'Your Brand On Fire', blank: 'tee', tag: 'New', back: 'back-tour', prices: [36, 36, 36, 36, 39, 41, 44], wixProductId: 'ccf49aad-4100-4031-971f-6ee4083a6d87',
+  { slug: 'your-brand-on-fire', name: 'Your Brand On Fire', blank: 'tee', back: 'back-tour', prices: [36, 36, 36, 36, 39, 41, 44], wixProductId: 'ccf49aad-4100-4031-971f-6ee4083a6d87',
     text: 'A phoenix rising out of its own flames. Turn it around for the tour dates, from The Spark to The Encore.' },
-  { slug: 'cant-ignore-a-fire', name: 'Can’t Ignore a Fire', blank: 'tee', tag: 'New', back: 'back-logo', prices: TEE_PRICES, wixProductId: '57829eff-c0eb-4b2c-8a06-82501b708125',
+  { slug: 'cant-ignore-a-fire', name: 'Can’t Ignore a Fire', blank: 'tee', back: 'back-logo', prices: TEE_PRICES, wixProductId: '57829eff-c0eb-4b2c-8a06-82501b708125',
     text: 'One person on an empty road, and the whole horizon going up in front of them.' },
-  { slug: 'theres-smoke', name: 'There’s Smoke Hoodie', blank: 'hoodie', tag: 'New', prices: [48, 48, 48, 48, 48, 51, 54, 57], wixProductId: '96f72540-bbbd-4aeb-a33c-0c11711b98b8',
+  { slug: 'theres-smoke', name: 'There’s Smoke Hoodie', blank: 'hoodie', prices: [48, 48, 48, 48, 48, 51, 54, 57], wixProductId: '96f72540-bbbd-4aeb-a33c-0c11711b98b8',
     text: 'A phoenix made of nothing but smoke. You know what comes next.' },
-  { slug: 'its-good-being-hot', name: 'It’s Good Being Hot', blank: 'tee', tag: 'New', back: 'back-logo', prices: TEE_PRICES, wixProductId: 'b903fc90-c23c-4a2f-8430-e3131cd44db3',
+  { slug: 'its-good-being-hot', name: 'It’s Good Being Hot', blank: 'tee', tag: 'Most popular', back: 'back-logo', prices: TEE_PRICES, wixProductId: 'b903fc90-c23c-4a2f-8430-e3131cd44db3',
     text: 'A skeleton in a lawn chair, drink in hand, not one bit bothered by the flames.' },
-  { slug: 'because-you-noticed', name: 'Because: You Noticed', blank: 'tee', tag: 'New', back: 'back-logo', prices: TEE_PRICES, wixProductId: '48aa1005-127b-4582-8553-dbc972b100f9',
+  { slug: 'because-you-noticed', name: 'Because: You Noticed', blank: 'tee', back: 'back-logo', prices: TEE_PRICES, wixProductId: '48aa1005-127b-4582-8553-dbc972b100f9',
     text: 'One wide-open eye with a phoenix in the middle of it. It works on everyone who walks by.' },
-  { slug: 'phoenix-snapback', name: 'The Phoenix Hat', blank: 'cap', tag: 'New', prices: [30], wixProductId: '7ed82c86-7a15-48f5-aa24-58bac3bf9155',
+  { slug: 'phoenix-snapback', name: 'The Phoenix Hat', blank: 'cap', prices: [30], wixProductId: '7ed82c86-7a15-48f5-aa24-58bac3bf9155',
     text: 'The phoenix on its own, stitched in red, orange and yellow. No words needed.' },
-  { slug: 'burning-desire', name: 'Burning Desire', blank: 'tee', tag: 'New', back: 'back-logo', prices: TEE_PRICES, wixProductId: '2396b4a4-2a59-4c96-9d0b-090384a30b3f',
+  { slug: 'burning-desire', name: 'Burning Desire', blank: 'tee', tag: 'Most popular', back: 'back-logo', prices: TEE_PRICES, wixProductId: '2396b4a4-2a59-4c96-9d0b-090384a30b3f',
     text: 'An old-school tattoo heart wrapped in thorns and roses, with a phoenix leaving the top of it.' },
-  { slug: 'too-hot-to-not', name: 'Too Hot to Not', blank: 'tee', tag: 'New', back: 'back-logo', prices: TEE_PRICES, wixProductId: '8a3d5750-982f-489d-a9b2-fb262acc185a',
+  { slug: 'too-hot-to-not', name: 'Too Hot to Not', blank: 'tee', tag: 'Hot', back: 'back-logo', prices: TEE_PRICES, wixProductId: '8a3d5750-982f-489d-a9b2-fb262acc185a',
     text: 'A black hot rod tearing out of a desert sunset. Check the front plate.' },
-  { slug: 'just-ad-gas', name: 'Just Ad Gas', blank: 'tee', tag: 'New', back: 'back-logo', prices: TEE_PRICES, wixProductId: '8c7daec4-df57-41a4-bfdb-d679037148ab',
+  { slug: 'just-ad-gas', name: 'Just Ad Gas', blank: 'tee', back: 'back-logo', prices: TEE_PRICES, wixProductId: '8c7daec4-df57-41a4-bfdb-d679037148ab',
     text: 'A gas can with wings, a lit spout and one letter missing on purpose.' },
-  { slug: 'theres-smoke-tee', name: 'There’s Smoke Tee', blank: 'tee', tag: 'New', back: 'back-logo', prices: TEE_PRICES, wixProductId: 'ae917316-db94-4c88-8cc1-cedbb50eb249',
+  { slug: 'theres-smoke-tee', name: 'There’s Smoke Tee', blank: 'tee', back: 'back-logo', prices: TEE_PRICES, wixProductId: 'ae917316-db94-4c88-8cc1-cedbb50eb249',
     text: 'The smoke phoenix, on a shirt for Houston weather.' },
-  { slug: 'too-hot-to-not-trucker', name: 'Too Hot to Not Trucker', blank: 'trucker', tag: 'New', prices: [23], wixProductId: '29ae3c86-c583-4aa7-96ba-cddfacb29cfe',
+  { slug: 'too-hot-to-not-trucker', name: 'Too Hot to Not Trucker', blank: 'trucker', prices: [23], wixProductId: '29ae3c86-c583-4aa7-96ba-cddfacb29cfe',
     text: 'The hot rod and the desert sunset, on a foam front made for the drive.' },
-  { slug: 'phoenix-beanie', name: 'Phoenix Beanie', blank: 'beanie', tag: 'New', prices: [24], wixProductId: 'a0c223f8-f92b-476a-9295-58308aaad72b',
+  { slug: 'phoenix-beanie', name: 'Phoenix Beanie', blank: 'beanie', prices: [24], wixProductId: 'a0c223f8-f92b-476a-9295-58308aaad72b',
     text: 'The phoenix stitched on the cuff, for the two cold weeks a year in Houston.' },
-  { slug: 'you-noticed-mug', name: 'You Noticed Mug', blank: 'mug', tag: 'New', prices: [19], wixProductId: '94cf0f7c-68f8-4508-83e0-b38264419469',
+  { slug: 'you-noticed-mug', name: 'You Noticed Mug', blank: 'mug', tag: 'Gift Idea', prices: [19], wixProductId: '94cf0f7c-68f8-4508-83e0-b38264419469',
     text: 'It looks back at you before you’ve had your coffee.' },
-  { slug: 'just-ad-gas-tumbler', name: 'Just Ad Gas Tumbler', blank: 'tumbler', tag: 'New', prices: [42], wixProductId: '68ba0931-adfc-4fa9-8ab4-9a69fde7cd4e',
+  { slug: 'just-ad-gas-tumbler', name: 'Just Ad Gas Tumbler', blank: 'tumbler', prices: [42], wixProductId: '68ba0931-adfc-4fa9-8ab4-9a69fde7cd4e',
     text: 'Twenty ounces of whatever keeps you running.' },
-  { slug: 'phoenix-rocks-glass', name: 'Phoenix Rocks Glass', blank: 'glass', tag: 'New', prices: [20], wixProductId: '6f7d98a4-fd9d-4751-9a2f-c642d1a6b81a',
+  { slug: 'phoenix-rocks-glass', name: 'Phoenix Rocks Glass', blank: 'glass', prices: [20], wixProductId: '6f7d98a4-fd9d-4751-9a2f-c642d1a6b81a',
     text: 'The phoenix on heavy clear glass. It looks best with something amber behind it.' },
-  { slug: 'burning-desire-tote', name: 'Burning Desire Tote', blank: 'tote', tag: 'New', prices: [28], wixProductId: '74a8268b-9959-463c-a899-dc9647f78850',
+  { slug: 'burning-desire-tote', name: 'Burning Desire Tote', blank: 'tote', prices: [28], wixProductId: '74a8268b-9959-463c-a899-dc9647f78850',
     text: 'The tattoo heart on a bag that holds up to 30 pounds. Groceries count.' },
-  { slug: 'your-brand-on-fire-backpack', name: 'Your Brand On Fire Backpack', blank: 'backpack', tag: 'New', prices: [64], wixProductId: 'c7ce01a3-5864-47cb-846d-853eb581a317',
+  { slug: 'your-brand-on-fire-backpack', name: 'Your Brand On Fire Backpack', blank: 'backpack', prices: [64], wixProductId: 'c7ce01a3-5864-47cb-846d-853eb581a317',
     text: 'The phoenix rides on your back, and your laptop rides inside.' },
-  { slug: 'phoenix-fanny-pack', name: 'Phoenix Fanny Pack', blank: 'fanny', tag: 'New', prices: [39, 39], wixProductId: '82882e60-1afc-4cbf-ad5f-b9adad04539f',
+  { slug: 'phoenix-fanny-pack', name: 'Phoenix Fanny Pack', blank: 'fanny', prices: [39, 39], wixProductId: '82882e60-1afc-4cbf-ad5f-b9adad04539f',
     text: 'Phone, keys, matches. Wear it on your hip or across your chest.' },
-  { slug: 'phoenix-high-tops', name: 'Men’s Phoenix High Tops', blank: 'hightops', tag: 'New', prices: Array(17).fill(71), wixProductId: '53179aa7-70e3-4fac-bc0b-81b167270256',
+  { slug: 'phoenix-high-tops', name: 'Men’s Phoenix High Tops', blank: 'hightops', prices: Array(17).fill(71), wixProductId: '53179aa7-70e3-4fac-bc0b-81b167270256',
     text: 'Black canvas high tops with the phoenix climbing the heels.' },
-  { slug: 'phoenix-high-tops-womens', name: 'Women’s Phoenix High Tops', blank: 'hightopsW', tag: 'New', prices: Array(15).fill(71), wixProductId: 'e63ba669-6544-4cb6-9fc6-5c5595e5142d',
+  { slug: 'phoenix-high-tops-womens', name: 'Women’s Phoenix High Tops', blank: 'hightopsW', prices: Array(15).fill(71), wixProductId: 'e63ba669-6544-4cb6-9fc6-5c5595e5142d',
     text: 'Black canvas high tops with the phoenix climbing the heels.' },
-  { slug: 'phoenix-flame-socks', name: 'Phoenix Flame Socks', blank: 'socks', tag: 'New', prices: [21, 21, 21], wixProductId: 'fe5fbecd-9fd6-4ab9-a0ca-9d83641799de',
+  { slug: 'phoenix-flame-socks', name: 'Phoenix Flame Socks', blank: 'socks', prices: [21, 21, 21], wixProductId: 'fe5fbecd-9fd6-4ab9-a0ca-9d83641799de',
     text: 'Black feet, with flames climbing up the ankles.' },
-  { slug: 'its-good-being-hot-can-cooler', name: 'It’s Good Being Hot Can Cooler', blank: 'cooler', tag: 'New', prices: [11], wixProductId: '8c0c2dbe-9234-4c5c-be7a-c1a22dd965e9',
+  { slug: 'its-good-being-hot-can-cooler', name: 'It’s Good Being Hot Can Cooler', blank: 'cooler', prices: [11], wixProductId: '8c0c2dbe-9234-4c5c-be7a-c1a22dd965e9',
     text: 'The skeleton keeps the heat, and your drink stays cold.' },
-  { slug: 'burning-desire-candle', name: 'Burning Desire Candle', blank: 'candle', tag: 'New', prices: [27], wixProductId: 'dc2e43c8-1813-463e-b5ce-64203b470cc6',
+  { slug: 'burning-desire-candle', name: 'Burning Desire Candle', blank: 'candle', tag: 'Gift Idea', prices: [27], wixProductId: 'dc2e43c8-1813-463e-b5ce-64203b470cc6',
     text: 'The heart, the thorns and the roses, with a real flame on top.' },
 ];
 // Going live with a product that has no Wix ID would show a dead Buy button, so the build stops instead.
 const missing = PRODUCTS.filter((p) => !p.wixProductId).map((p) => p.slug);
 if (SHOP.live && missing.length) throw new Error(`These shop items have no wixProductId: ${missing.join(', ')}`);
+/** The same art on different things: item pages point to the others in the set. */
+export const SAME_ART = [
+  ['your-brand-on-fire', 'your-brand-on-fire-backpack'],
+  ['just-ad-gas', 'just-ad-gas-tumbler'],
+  ['burning-desire', 'burning-desire-tote', 'burning-desire-candle'],
+  ['because-you-noticed', 'you-noticed-mug'],
+  ['its-good-being-hot', 'its-good-being-hot-can-cooler'],
+  ['too-hot-to-not', 'too-hot-to-not-trucker'],
+  ['theres-smoke', 'theres-smoke-tee'],
+  ['phoenix-snapback', 'phoenix-beanie', 'phoenix-fanny-pack', 'phoenix-rocks-glass'],
+  ['phoenix-high-tops', 'phoenix-high-tops-womens', 'phoenix-flame-socks'],
+];
 export const [FEATURED, ...others] = PRODUCTS;
 export const RACK = others.filter((p) => BLANKS[p.blank].cut);
 /** Everything that doesn't hang: the home page's shelf. */

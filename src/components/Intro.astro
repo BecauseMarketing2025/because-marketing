@@ -50,7 +50,8 @@ import Embers from './Embers.astro';
   .intro__stage { position: relative; z-index: 1; padding-inline: 5vw; display: grid; justify-items: center; gap: clamp(16px, 3vh, 32px); }
   .intro__bird { height: clamp(120px, 24vh, 240px); width: auto; clip-path: inset(100% -30% -30% -30%); filter: brightness(2.2) drop-shadow(0 0 30px rgba(255, 110, 30, .9)); animation: birdIn 1.1s .05s cubic-bezier(.2, .8, .2, 1) forwards; }
   @keyframes birdIn { 70% { clip-path: inset(-30%); } 99% { clip-path: inset(-30%); } to { clip-path: none; filter: brightness(1) drop-shadow(0 0 22px rgba(255, 80, 20, .55)); } }
-  .intro__stage :global(.tg) { font-size: clamp(38px, 10vw, 150px); justify-content: center; }
+  /* Always three lines. Left to wrap, some screen widths changed lines as BRAND ON closed up into the narrower BRANDON. */
+  .intro__stage :global(.tg) { flex-flow: column nowrap; align-items: center; font-size: clamp(38px, min(10vw, 15vh), 136px); }
   .intro__stage :global(.tg__w > span), .intro__stage :global(.tg__brand), .intro__stage :global(.tg__on) { display: inline-block; animation: rise .8s var(--ease-out) both; }
   .intro__stage :global(.tg__your > span) { animation-delay: .05s; }
   .intro__stage :global(.tg__brand) { animation: rise .8s .15s var(--ease-out) both, fireShift 3s ease-in-out infinite alternate; }

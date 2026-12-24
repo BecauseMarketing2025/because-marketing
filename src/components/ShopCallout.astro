@@ -1,6 +1,6 @@
 ---
 // "Just arrived" card that points to the shop, with a slow band of fire running around its border.
-// `strip` sits under every mega menu panel, `card` in the phone menu and `banner` on top of the footer.
+// `strip` sits in the About mega menu, `card` in the phone menu and `banner` on top of the footer.
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { SHIPPING } from '../data/shop';
@@ -62,7 +62,7 @@ const pieces = [{ src: mug, w: .62 }, { src: heart, w: .9 }, { src: fire, w: 1 }
   .callout--card .callout__text { padding-block: 14px; }
   .callout--card .callout__new, .callout--card strong { grid-column: 1 / -1; justify-self: start; }
 
-  /* Short laptop windows: a slim strip, so it stays in view under the tall Services panel. */
+  /* Short laptop windows: a slim strip, so it stays in view in the About menu. */
   @media (max-height: 760px) {
     .callout--strip { --art: 60px; } .callout--strip .callout__art { padding-top: 6px; }
     .callout--strip .callout__text { padding-block: 8px; gap: 2px 14px; } .callout--strip strong { font-size: 20px; } .callout--strip small { font-size: 13px; } .callout--strip .callout__go { padding: 10px 16px; font-size: 14px; }
