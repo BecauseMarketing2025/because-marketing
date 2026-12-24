@@ -178,6 +178,8 @@ const missing = PRODUCTS.filter((p) => !p.wixProductId).map((p) => p.slug);
 if (SHOP.live && missing.length) throw new Error(`These shop items have no wixProductId: ${missing.join(', ')}`);
 export const [FEATURED, ...others] = PRODUCTS;
 export const RACK = others.filter((p) => BLANKS[p.blank].cut);
+/** Everything that doesn't hang: the home page's shelf. */
+export const SHELF = others.filter((p) => !BLANKS[p.blank].cut);
 /** Brandon, Dec 24 2026: anything tagged "On sale" is 10% off. Put the same sale on the product in Wix, which does the charging. */
 export const SALE = 0.1;
 export const SHIPPING = 'Free shipping anywhere in the contiguous US';

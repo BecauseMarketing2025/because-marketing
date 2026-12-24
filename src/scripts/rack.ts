@@ -1,4 +1,5 @@
 // Clothes-rack physics for the store section (StoreRack.astro).
+// Also moves the shelf of mugs, bags and shoes, where nothing hangs and nothing swings.
 // The rail stays a native scroller, so touch, trackpad and keyboard work as usual. This adds mouse dragging with
 // momentum, and hangs every garment as a pendulum from its hook: whatever moves the rail, the clothes lag, swing and settle.
 
@@ -21,7 +22,7 @@ export function rack(rail: HTMLElement, arrows: HTMLElement) {
   const track = rail.querySelector<HTMLElement>('.rack__track')!;
   const btns = [...arrows.querySelectorAll<HTMLButtonElement>('button')];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const items: Garment[] = [...track.querySelectorAll<HTMLElement>('.rk')].map((el, i) => ({
+  const items: Garment[] = [...track.querySelectorAll<HTMLElement>('.rk:has(.rk__hang)')].map((el, i) => ({
     el, hang: el.querySelector<HTMLElement>('.rk__hang')!,
     // No two hangers swing in step; the cap is light and quick, the hoodie heavy and slow.
     swing: SWING * (el.dataset.cut === 'cap' ? 1.18 : el.dataset.cut === 'hoodie' ? 0.9 : 1 + 0.05 * Math.sin(i * 2.4)),

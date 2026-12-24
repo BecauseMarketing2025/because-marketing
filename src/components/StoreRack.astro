@@ -1,14 +1,16 @@
 ---
-// Home page store section: a featured tee and snapback, then the rest hanging on a rail that scrolls sideways.
+// Home page store section: a featured tee and snapback, then two tabs: the rest hanging on a rail
+// that scrolls sideways, and everything else standing on a shelf that scrolls the same way.
 // Rail, hanger and cap hook are Brandon's rack kit (BCM-Rack-v2, src/assets/shop/*.svg), used on its own grid:
 // one unit (--u) scales every part, the rail stays still and hanger + garment scroll together.
 // A garment is two pictures: <cut>-neck.webp (inside of the neck, behind the hanger) and <slug>.webp (in front of it).
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icon from './Icon.astro';
-import { FEATURED, FEATURE_CARD, RACK, SHOP } from '../data/shop';
+import { FEATURED, FEATURE_CARD, RACK, SHELF, SHOP } from '../data/shop';
 import { u } from '../data/url';
 import Garment from './Garment.astro';
+import ShelfItem from './ShelfItem.astro';
 import TurnButton from './TurnButton.astro';
 import teeBack from '../assets/shop/back-tour.webp';
 import tee from '../assets/shop/your-brand-on-fire.webp';
@@ -18,12 +20,13 @@ import '../styles/garment.css';
 
 const cards = import.meta.glob<{ default: ImageMetadata }>('../assets/shop/cards/*.webp', { eager: true });
 const cardPic = (label: string) => cards[`../assets/shop/cards/${label.toLowerCase().replace(' ', '-')}.webp`].default;
+const TABS = [{ id: 'rack', name: 'Shirts & hoodies' }, { id: 'shelf', name: 'Hats, mugs & more' }];
 ---
 <section class="rack" id="shirts" aria-labelledby="rack-title">
   <div class="rack__stage">
     <div class="wrap rack__top">
       <div class="rack__copy">
-        <p class="kicker" data-reveal>Shirts &amp; hats</p>
+        <p class="kicker" data-reveal>From the shop</p>
         <h2 class="h2" id="rack-title" data-reveal style="--d:1">Because you’d <span class="fire-text">actually wear&nbsp;it.</span></h2>
         <p class="lead" data-reveal style="--d:2">Tour-shirt art for people who’d never wear a logo tee. Heavy black cotton, printed one at a time when you order.</p>
         <div class="rack__feat" data-reveal style="--d:3">
@@ -46,30 +49,59 @@ const cardPic = (label: string) => cards[`../assets/shop/cards/${label.toLowerCa
       </div>
     </div>
 
-    <div class="rack__row">
-    <img class="rack__bar" src={bar.src} width="1440" height="10" alt="" />
-    <div class="rack__rail" data-rack tabindex="0" role="region" aria-label="All shirts and hats">
-      <ul class="rack__track">
-        {RACK.map((x) => <Garment item={x} turns price buy />)}
-      </ul>
+    <div class="rack__tabs" role="tablist" aria-label="What to look at">
+      {TABS.map((t, i) => <button type="button" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{t.name}</button>)}
     </div>
+    <div class="rack__panels">
+      <div class="rack__row is-on" id="panel-rack" role="tabpanel" aria-labelledby="tab-rack">
+        <img class="rack__bar" src={bar.src} width="1440" height="10" alt="" />
+        <div class="rack__rail" tabindex="0" role="region" aria-label="Shirts, hoodies and the phoenix hat">
+          <ul class="rack__track">{RACK.map((x) => <Garment item={x} turns price buy />)}</ul>
+        </div>
+      </div>
+      <div class="rack__row rack__row--shelf" id="panel-shelf" role="tabpanel" aria-labelledby="tab-shelf" inert>
+        <div class="rack__rail" tabindex="0" role="region" aria-label="Hats, mugs, bags, shoes and more">
+          <ul class="rack__track">{SHELF.map((x) => <ShelfItem item={x} card={x.tag === 'On sale'} buy />)}</ul>
+        </div>
+      </div>
     </div>
   </div>
   <div class="wrap rack__foot">
     <p><a class="link-arrow" href={u('/shop')}>See everything in the shop <Icon name="arrow" /></a>{!SHOP.live && <small>Preview. Nothing is for sale yet.</small>}</p>
-    <div class="rack__arrows" hidden data-rack-arrows>
-      <button type="button" data-dir="-1" aria-label="Previous shirts"><Icon name="arrow" /></button>
-      <button type="button" data-dir="1" aria-label="More shirts"><Icon name="arrow" /></button>
-    </div>
+    {TABS.map((t, i) => (
+      <div class:list={['rack__arrows', { 'is-on': i === 0 }]} hidden data-arrows={t.id}>
+        <button type="button" data-dir="-1" aria-label="Back"><Icon name="arrow" /></button>
+        <button type="button" data-dir="1" aria-label="More"><Icon name="arrow" /></button>
+      </div>
+    ))}
   </div>
 </section>
 
 <script>
   import { rack } from '../scripts/rack';
   import { flip } from '../scripts/flip';
-  const rail = document.querySelector<HTMLElement>('[data-rack]');
-  const arrows = document.querySelector<HTMLElement>('[data-rack-arrows]');
-  const nudge = rail && arrows ? rack(rail, arrows) : null;
+  const rows = [...document.querySelectorAll<HTMLElement>('.rack__row')];
+  const arrows = [...document.querySelectorAll<HTMLElement>('.rack__arrows')];
+  const [nudge] = rows.map((row, i) => rack(row.querySelector<HTMLElement>('.rack__rail')!, arrows[i]));
+
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.rack__tabs [role="tab"]')];
+  const show = (n: number) => tabs.forEach((tab, i) => {
+    tab.setAttribute('aria-selected', String(i === n));
+    tab.tabIndex = i === n ? 0 : -1;
+    rows[i].classList.toggle('is-on', i === n);
+    rows[i].inert = i !== n;
+    arrows[i].classList.toggle('is-on', i === n);
+  });
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => show(i));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const n = (i + 1) % tabs.length;
+      show(n);
+      tabs[n].focus();
+    });
+  });
+
   const pic = (el: Element, sel: string) => el.querySelector<HTMLImageElement>(sel);
   const feat = document.querySelector<HTMLElement>('.rack__tee[data-flip]');
   if (feat) flip(feat, feat.parentElement!.querySelector<HTMLButtonElement>('.turn')!, { front: pic(feat, '.is-front')!, back: pic(feat, '.is-rear')! });
@@ -108,7 +140,18 @@ const cardPic = (label: string) => cards[`../assets/shop/cards/${label.toLowerCa
   .rack__hat img { display: block; width: 100%; filter: none; }
   .rack__card { width: 29%; right: -1%; }
 
-  .rack__row { --u: clamp(.76px, .0655vw, 1px); position: relative; isolation: isolate; margin-top: clamp(30px, 4vw, 56px); }
+  .rack__tabs { display: flex; justify-content: center; gap: 4px; width: fit-content; margin: clamp(28px, 3.4vw, 48px) auto clamp(18px, 2vw, 26px); padding: 5px; border-radius: 999px; background: rgba(18, 8, 5, .62); box-shadow: inset 0 0 0 1px rgba(255, 233, 210, .22); }
+  .rack__tabs button { min-height: 44px; padding: 0 clamp(14px, 1.8vw, 24px); border: 0; border-radius: 999px; background: transparent; color: #fff3e4; font: 700 15px/1 var(--body); white-space: nowrap; cursor: pointer; transition: background-color .3s, color .3s; }
+  .rack__tabs button:hover { background: rgba(255, 233, 210, .14); }
+  .rack__tabs [aria-selected='true'], .rack__tabs [aria-selected='true']:hover { background: #fff3e4; color: #1d0a08; }
+  .rack__tabs button:focus-visible { outline: 2px solid var(--fire-4); outline-offset: 2px; }
+  /* Both panels share one space, so the page doesn't jump when you switch. */
+  .rack__panels { display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; }
+  .rack__row { --u: clamp(.7px, .056vw, .86px); grid-area: 1 / 1; position: relative; isolation: isolate; opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
+  .rack__row.is-on { opacity: 1; visibility: visible; transition: opacity .45s .1s; }
+  .rack__row--shelf { --u: clamp(.78px, .064vw, .98px); }
+  /* The shelf: a lit top edge, then the board's front face, casting a shadow down the wall. */
+  .rack__row--shelf::before { content: ''; position: absolute; z-index: 0; left: 0; right: 0; top: calc(330 * var(--u)); height: calc(20 * var(--u)); background: linear-gradient(180deg, #f0b27a 0 14%, #7a4526 15%, #5b2f18 60%, #38190b); box-shadow: 0 16px 26px rgba(30, 8, 2, .55); }
   .rack__bar {
     position: absolute; z-index: 0; left: 0; top: calc(13 * var(--u)); width: 100%; height: calc(10 * var(--u)); max-width: none;
     object-fit: fill; border-radius: 999px; pointer-events: none; box-shadow: 0 calc(8 * var(--u)) calc(16 * var(--u)) #2e090976;
@@ -128,7 +171,7 @@ const cardPic = (label: string) => cards[`../assets/shop/cards/${label.toLowerCa
   .rack__foot p { margin: 0; }
   .rack__foot small { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; }
   .rack__arrows { display: flex; gap: 10px; }
-  .rack__arrows[hidden] { display: none; }
+  .rack__arrows[hidden], .rack__arrows:not(.is-on) { display: none; }
   .rack__arrows button { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; transition: opacity .3s, border-color .3s; }
   .rack__arrows button:hover { border-color: var(--fire-3); }
   .rack__arrows button:disabled { opacity: .35; cursor: default; }
