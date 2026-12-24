@@ -1,0 +1,63 @@
+---
+// Stephen's art as a gallery wall. Each row's pieces share one height, sized by their real shape, so no work is cropped.
+// Clicking a piece opens it in the shared viewer (SiteZoom). Phones get a two-column wall instead of rows.
+// Images live in src/assets/stephen-art/; to add one, drop the file there and put it in a row below.
+import { Image, getImage } from 'astro:assets';
+import SiteZoom from './SiteZoom.astro';
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/stephen-art/*.jpg', { eager: true });
+const rows: [file: string, alt: string][][] = [
+  [['boxer-color', 'Painting of a boxer dog’s face in swirls of yellow, red and teal'], ['long-hair', 'Painting of a man with long wavy hair, chin raised, in swirling greens and reds'], ['papillon', 'Painting of a happy long-haired dog in teal, crimson and cream']],
+  [['husky', 'Bright portrait of a husky with its tongue out'], ['cosmos', 'Painting of a man with arms raised among animals, a glowing moon and planets'], ['mustache', 'Painting of a man with a mustache glancing sideways, in greens and golds']],
+  [['red-tree', 'Painting of a twisting tree with crimson leaves against a teal sky'], ['orchids', 'Painting of pink and white orchids on deep blue'], ['blossom-panel', 'Tall painted panel of a blossoming branch over blue water']],
+  [['side-eye', 'Painting of a man with tousled hair giving a sideways look'], ['boxer-watercolor', 'Painting of a brown boxer dog against blue and pink clouds of color'], ['crown-of-thorns', 'Drawing of Christ wearing the crown of thorns'], ['white-hat', 'Drawing of a bearded man in profile wearing a white knit hat']],
+  [['father-baby', 'Painting of a man nose to cheek with a laughing baby'], ['sunglasses', 'Painting of a woman looking over dark sunglasses'], ['stilts', 'Painting of two black and white stilts wading at the water’s edge'], ['figures-ink', 'Black, white and gray study of crouching figures']],
+  [['hound', 'A pale hound walking against solid black'], ['red-skull', 'Dark painting with a glowing red skull'], ['seven-faces', 'Seven pencil studies of an expressive face, mounted together']],
+  [['diptych', 'Two-panel pencil drawing of a reclining man'], ['triptych-room', 'Three-panel painting of a reclining figure, hung above a red pool table'], ['figure-framed', 'Pencil figure study in an ornate silver frame'], ['sleeping', 'Pencil figure drawing of a sleeping woman']],
+];
+const wall = await Promise.all(rows.map((row) => Promise.all(row.map(async ([file, alt]) => {
+  const src = files[`../assets/stephen-art/${file}.jpg`]?.default;
+  if (!src) throw new Error(`Art not found: src/assets/stephen-art/${file}.jpg`);
+  const big = await getImage({ src, width: Math.min(src.width, 1600), format: 'webp' });
+  return { src, alt, big: big.src, ratio: src.width / src.height };
+}))));
+---
+<section class="section art" aria-labelledby="art-title">
+  <div class="wrap">
+    <div class="art-top">
+      <h2 class="h2" id="art-title">Ferg, <span class="fire-text">the artist.</span></h2>
+      <p>Portraits, dogs, flowers and figure studies, all by Stephen’s hand. Select any piece to see it up close.</p>
+    </div>
+    <div class="art-wall">
+      {wall.map((row) => (
+        <div class="art-row">
+          {row.map((a) => (
+            <button type="button" class="art-piece" style={`--r:${a.ratio.toFixed(4)}`} data-zoom={a.big} data-name="Art by Stephen Ferguson" data-alt={a.alt} aria-label={`Enlarge: ${a.alt}`}>
+              <Image src={a.src} alt="" widths={[360, 560, 840, 1100]} sizes={`(max-width: 760px) 46vw, ${Math.round(a.ratio * 420)}px`} loading="lazy" decoding="async" />
+            </button>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+  <SiteZoom label="Stephen Ferguson’s art" item="piece" fit />
+</section>
+<style>
+  .art-top { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px clamp(24px, 5vw, 80px); align-items: end; margin-bottom: clamp(28px, 4vw, 52px); }
+  .art-top .h2, .art-top p { margin: 0; } .art-top p { color: var(--ink-2); }
+  .art-wall { --gap: clamp(8px, 1vw, 14px); display: grid; gap: var(--gap); }
+  .art-row { display: flex; gap: var(--gap); }
+  .art-piece { flex: var(--r) 1 0; min-width: 0; aspect-ratio: var(--r); padding: 0; border: 0; background: var(--bg-2); border-radius: 6px; overflow: hidden; cursor: zoom-in; transition: opacity .35s var(--ease-out), box-shadow .35s var(--ease-out); }
+  .art-piece :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .art-piece:focus-visible { outline: 3px solid var(--fire-3); outline-offset: 3px; }
+  /* Pointing at one piece dims the rest of the wall, like a spotlight. */
+  @media (hover: hover) {
+    .art-wall:has(.art-piece:hover) .art-piece:not(:hover) { opacity: .38; }
+    .art-piece:hover { box-shadow: 0 18px 60px rgba(255, 106, 19, .28); }
+  }
+  @media (max-width: 1000px) { .art-top { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) {
+    .art-wall { display: block; columns: 2; column-gap: var(--gap); } .art-row { display: contents; }
+    .art-piece { display: block; width: 100%; margin: 0 0 var(--gap); break-inside: avoid; }
+  }
+  @media (prefers-reduced-motion: reduce) { .art-piece { transition: none; } }
+</style>
