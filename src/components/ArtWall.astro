@@ -10,9 +10,9 @@ const rows: [file: string, alt: string][][] = [
   [['husky', 'Bright portrait of a husky with its tongue out'], ['cosmos', 'Painting of a man with arms raised among animals, a glowing moon and planets'], ['mustache', 'Painting of a man with a mustache glancing sideways, in greens and golds']],
   [['red-tree', 'Painting of a twisting tree with crimson leaves against a teal sky'], ['orchids', 'Painting of pink and white orchids on deep blue'], ['blossom-panel', 'Tall painted panel of a blossoming branch over blue water']],
   [['side-eye', 'Painting of a man with tousled hair giving a sideways look'], ['boxer-watercolor', 'Painting of a brown boxer dog against blue and pink clouds of color'], ['crown-of-thorns', 'Drawing of Christ wearing the crown of thorns']],
-  [['father-baby', 'Painting of a man nose to cheek with a laughing baby'], ['sunglasses', 'Painting of a woman looking over dark sunglasses'], ['stilts', 'Painting of two black and white stilts wading at the water’s edge']],
+  [['father-baby', 'Painting of a man nose to cheek with a laughing baby'], ['sunglasses', 'Painting of a woman looking over dark sunglasses'], ['stilts', 'Painting of two black and white stilts wading at the water’s edge'], ['figures-ink', 'Black, white and gray study of crouching figures']],
   [['hound', 'A pale hound walking against solid black'], ['red-skull', 'Dark painting with a glowing red skull'], ['seven-faces', 'Seven pencil studies of an expressive face, mounted together']],
-  [['diptych', 'Two-panel pencil drawing of a reclining man'], ['triptych-room', 'Three-panel painting of a reclining figure, hung above a red pool table'], ['white-hat', 'Drawing of a bearded man in profile wearing a white knit hat'], ['figures-ink', 'Black, white and gray study of crouching figures']],
+  [['diptych', 'Two-panel pencil drawing of a reclining man'], ['triptych-room', 'Three-panel painting of a reclining figure, hung above a red pool table'], ['figure-framed', 'Pencil figure study in an ornate silver frame'], ['white-hat', 'Drawing of a bearded man in profile wearing a white knit hat']],
 ];
 const wall = await Promise.all(rows.map((row) => Promise.all(row.map(async ([file, alt]) => {
   const src = files[`../assets/stephen-art/${file}.jpg`]?.default;
