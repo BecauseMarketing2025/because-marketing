@@ -37,6 +37,10 @@ const FORMS = {
   'roi-results': { label: 'ROI calculator results', subject: (f) => `Your marketing ROI results, ${f}`, calc: roi_, field: 'roi_summary', email: confirmRoi_ },
   // SEO cost calculator: same idea, seoCost_() works out the range here.
   'seo-estimate': { label: 'SEO cost calculator', subject: (f) => `Your SEO cost estimate, ${f}`, calc: seoCost_, field: 'seo_summary', email: confirmSeo_ },
+  // Short "take a look for me" forms (consulting page + post, redesign page + checklist). Until this version is
+  // deployed they still arrive, labelled "Start a project".
+  'marketing-check': { label: 'Marketing check', subject: (f) => `We've got your marketing check request, ${f}` },
+  'redesign-check': { label: 'Redesign check', subject: (f) => `We've got your redesign details, ${f}` },
   // "Build my package" (social media packages page and the marketing packages post).
   'package-request': { label: 'Package request', subject: (f) => `We've got your package, ${f}` },
 };

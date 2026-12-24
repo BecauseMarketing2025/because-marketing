@@ -59,4 +59,4 @@ faq:
 <h2>Why quality is a function of time</h2>
 <p>Budget buys time: time to plan, write, design, test and improve. A small budget can still work, but it has to be focused on fewer things done well. We wrote about that trade-off in <a href="/post/how-resources-relate-to-results">How Resources Relate to Results</a>.</p>
 <h2>Review it every quarter</h2>
-<p>Set the budget, track results by channel and revisit every quarter. Move money toward what produces customers. Our <a href="/post/how-to-calculate-marketing-roi">guide to calculating marketing ROI</a> shows exactly how to judge each channel.</p>
+<p>Set the budget, track results by channel and revisit every quarter. Move money toward what produces customers. Our <a href="/post/how-to-calculate-marketing-roi">guide to calculating marketing ROI</a> shows exactly how to judge each channel. Want a second opinion on the split? That's what our <a href="/services/marketing-consulting">marketing consulting</a> is for.</p>

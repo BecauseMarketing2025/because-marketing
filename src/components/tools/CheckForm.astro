@@ -1,0 +1,33 @@
+---
+// Short "take a look at this for me" lead forms.
+// marketing = /services/marketing-consulting and the marketing consultant post.
+// redesign = /services/website-redesign and the redesign checklist post.
+import LeadForm from '../LeadForm.astro';
+interface Props { kind: 'marketing' | 'redesign'; inPost?: boolean }
+const { kind, inPost = false } = Astro.props;
+const C = {
+  marketing: {
+    id: 'marketing-check', title: 'Get a marketing check', form: 'marketing-check', variant: 'marketing-check' as const,
+    lead: 'Not sure what’s working? Tell us where you’re stuck. We’ll look at what you send and reply within one business day with what we’d tackle first.',
+  },
+  redesign: {
+    id: 'redesign-check', title: 'Check my redesign', form: 'redesign-check', variant: 'redesign-check' as const,
+    lead: 'Send us your website and your launch date. We’ll look at what could put your Google rankings at risk and reply within one business day.',
+  },
+}[kind];
+---
+<section class:list={['cf', inPost ? 'cf--post' : 'section--tight']} id={inPost ? undefined : C.id} aria-labelledby={inPost ? C.id : `${C.id}-title`}>
+  <div class:list={['cf__in', { wrap: !inPost }]}>
+    <div class="tool-head">
+      <h2 class={inPost ? undefined : 'h2'} id={inPost ? C.id : `${C.id}-title`}>{C.title}</h2>
+      <p class="muted">{C.lead}</p>
+    </div>
+    <LeadForm name={C.form} variant={C.variant} />
+  </div>
+</section>
+<style>
+  .cf--post { margin: 2.6em 0; }
+  @media (min-width: 961px) {
+    .cf:not(.cf--post) .cf__in { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+  }
+</style>

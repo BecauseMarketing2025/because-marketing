@@ -2,6 +2,7 @@
 // "home builder marketing agency", "marketing agency for beauty brands", "book marketing agency",
 // "real estate marketing companies", "non profit marketing agency" and "ecommerce marketing agency".
 // Case studies listed here must be real ones from work.ts.
+import type { ClientItem } from '../components/rich/ClientProof.astro';
 
 export type Industry = {
   slug: string;
@@ -23,6 +24,8 @@ export type Industry = {
   tool?: { href: string; label: string };
   /** Long-form sections under the playbook. */
   sections?: { h: string; html: string }[];
+  /** Past clients in this industry without a full case study. */
+  clients?: { title: string; lead?: string; items: ClientItem[] };
   posts: string[];
   faqs: { q: string; a: string }[];
 };
@@ -484,7 +487,7 @@ export const INDUSTRIES: Industry[] = [
     slug: 'nonprofits',
     name: 'Nonprofits & Causes',
     icon: 'flame',
-    img: 'medical-bridges-home.jpg',
+    img: 'celebrate.jpg',
     title: 'Nonprofit Marketing Agency | Websites, Fundraising & Cause Marketing',
     description: 'Nonprofit marketing that grows donors and volunteers: websites with easy giving, storytelling video, email, Google Ad Grants and cause-marketing partnerships.',
     headline: 'Turn supporters into <em>a movement.</em>',
@@ -515,9 +518,37 @@ export const INDUSTRIES: Industry[] = [
     ],
     work: [],
     services: ['/websites', '/services/video-production', '/services/email-marketing'],
+    clients: {
+      title: 'Nonprofits we’ve built for',
+      items: [
+        { name: 'Medical Bridges', tag: 'Healthcare nonprofit', img: 'gallery/medical-bridges-home.jpg', text: 'Collects medical donations in the U.S. and sends them to healthcare workers around the world. We rebuilt the website with ways to donate money, donate items and request aid right at the top.', quoteFrom: 'Medical Bridges' },
+        { name: 'Native Forests', tag: 'Environmental nonprofit', img: 'sites/g13.jpg', text: 'Offsets carbon emissions and promotes natural biodiversity. The website pairs its story with a carbon calculator and a donate link in the main menu.' },
+      ],
+    },
+    sections: [
+      { h: 'Google Ad Grants, explained', html: `<p><strong>Google Ad Grants gives eligible nonprofits up to $10,000 a month in free search ads.</strong> It’s ad credit, not cash, and what you don’t use doesn’t carry over.</p>
+<p>To qualify, your organization has to be approved for Google for Nonprofits and have a website that meets Google’s policy. Government agencies, hospitals and schools generally aren’t eligible.</p>
+<p>Keeping the grant takes regular care. Google’s main account rules:</p>
+<ul>
+<li><strong>5% click-through rate</strong> across the account each month. Miss it two months in a row and the account is temporarily deactivated.</li>
+<li><strong>Conversion tracking</strong> that records at least one real action a month, such as a donation, a volunteer sign-up or a call.</li>
+<li><strong>Location targeting</strong> that matches the people you serve or raise money from.</li>
+<li><strong>At least two sitelinks</strong>, the extra links shown under an ad.</li>
+<li><strong>Conversion-based Smart Bidding</strong> on accounts created since April 22, 2019.</li>
+</ul>
+<p>Accounts that only use Smart campaigns are exempt from the click-through and bidding rules. Checked December 2026 against Google’s <a href="https://support.google.com/nonprofits/answer/117827" target="_blank" rel="noopener">account management policy</a>; rules can change, so read it before you apply.</p>` },
+      { h: 'What a nonprofit marketing agency should do', html: `<p>A good one makes it easier to give, volunteer and ask for help. That usually means:</p>
+<ol>
+<li><strong>Fix the website first.</strong> Donate, volunteer and get help should each take one tap on a phone.</li>
+<li><strong>Tell one true story at a time,</strong> with permission, in photos or short video.</li>
+<li><strong>Stay in touch.</strong> Regular <a href="/services/email-marketing">email</a> keeps donors close between campaigns.</li>
+<li><strong>Bring in business partners.</strong> See these <a href="/post/cause-marketing-examples">cause marketing examples</a> for ideas to take to local companies.</li>
+<li><strong>Report in donors and volunteers,</strong> not likes.</li>
+</ol>` },
+    ],
     posts: ['cause-marketing-examples', 'why-you-won-t-implement-cause-marketing', 'grow-your-blog-community'],
     faqs: [
-      { q: 'What is Google Ad Grants?', a: 'A Google program that gives eligible nonprofits free search advertising each month. It has rules about account quality and conversions, so it works best with a well-built site and regular management.' },
+      { q: 'What is Google Ad Grants?', a: 'A Google program that gives eligible nonprofits up to $10,000 a month in free search ads. Accounts have to follow Google’s rules, including a 5% click-through rate and working conversion tracking, so it works best with a well-built site and regular management.' },
       { q: 'Do you offer nonprofit pricing?', a: 'We scope every project to the organization’s budget and goals. Ask on a free 15-minute call and we’ll find the most efficient way to help.' },
       { q: 'How can businesses partner with nonprofits?', a: 'Through cause-marketing programs, sponsorships, round-up donations, volunteer days and co-branded campaigns. Done well, both the business and the cause grow.' },
     ],

@@ -43,4 +43,4 @@ faq:
 <p><strong>Fix:</strong> connect Google Analytics and Search Console, track form submissions and phone clicks as conversions and tag your ad links. We cover the full setup in <a href="/post/how-to-track-marketing-results">Click-2-Client tracking</a>.</p>
 <h2>How much are these leaks costing you?</h2>
 <p>Multiply your monthly visitors by the conversion rate you're missing, then by what a customer is worth. That number is usually what convinces owners to act. The <a href="/site-design-estimator">Website ROI Calculator</a> runs it in about a minute.</p>
-<p>If you'd rather have someone find the leaks for you, every site we build includes the fixes above as standard. See <a href="/site-features">what's in every website</a> or <a href="/project-submit-form">start a project</a>.</p>
+<p>If you'd rather have someone find the leaks for you, look at our <a href="/services/website-redesign">website redesign service</a>. Every site we build includes the fixes above as standard. See <a href="/site-features">what's in every website</a> or <a href="/project-submit-form">start a project</a>.</p>

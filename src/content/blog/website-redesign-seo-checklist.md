@@ -1,12 +1,12 @@
 ---
 title: "Website Redesign SEO Checklist: Relaunch Without Losing Rankings"
 date: 2026-12-19T18:25:00.000Z
-updated: 2026-12-22T15:00:00.000Z
+updated: 2026-12-24T15:00:00.000Z
 excerpt: "A redesign is the fastest way to lose years of Google rankings in a weekend. Here's the checklist we used on our own site, and use for every client, to relaunch without the drop."
 description: "Website redesign SEO checklist: keep your Google rankings when you redesign or switch platforms, with URL mapping, 301 redirects and post-launch checks."
 categories: ["marketing-cheat-codes", "marketing-strategy"]
 cover: "/blog/covers/website-redesign-seo-checklist.jpg"
-minutes: 3
+minutes: 4
 takeaways:
   - "Every old URL must either stay the same or 301 redirect to its closest new page."
   - "Carry over titles, descriptions, headings and content that already rank."
@@ -22,6 +22,9 @@ faq:
     a: "With a careful migration, many sites see little or no drop, and small fluctuations settle within a few weeks. Sites that skip redirects can take months to recover, if they recover at all."
 ---
 <p>We just rebuilt our own website and moved it off a website builder, and we tell clients the same thing we told ourselves: the design is the easy part. The hard part is keeping the Google rankings you spent years earning. Here's the checklist we follow. In a hurry? <a href="#checklist">Jump to the version you can tick off and print</a>.</p>
+<h2>How to redesign a website without losing SEO</h2>
+<p><strong>Keep your URLs the same wherever you can, redirect every one that changes to its closest new page, and carry over the copy that already ranks.</strong> Most ranking losses after a redesign come from skipping one of those three.</p>
+<p>Some movement is normal. Google's own <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" target="_blank" rel="noopener">guide to moving a site</a> says to expect temporary ranking changes, that a medium-sized site can take a few weeks or more to settle, and that redirects should stay in place for at least a year.</p>
 <h2>Before you launch</h2>
 <h3>1. Export every URL</h3>
 <p>List every page on the old site: services, blog posts, categories, portfolio items, landing pages and PDFs. Pull them from your sitemap, Google Search Console and an analytics export. Don't forget old pages that still get links.</p>
@@ -56,4 +59,4 @@ faq:
 </ul>
 <h2>Moving platforms?</h2>
 <p>The same checklist applies when moving from Wix, Squarespace or WordPress to something new. Our <a href="/post/wix-vs-squarespace-vs-custom-website">platform comparison</a> covers when a move makes sense, and <a href="/post/we-rebuilt-our-own-website">we rebuilt our own website</a> tells the story of ours.</p>
-<p>Planning a redesign? Our <a href="/websites">Houston web design team</a> handles this whole list for you. See <a href="/site-features">what's in every site we build</a>, estimate what a better site could earn with the <a href="/site-design-estimator">Website ROI Calculator</a>, or <a href="/project-submit-form">start a project</a>.</p>
+<p>Planning a redesign? Our <a href="/services/website-redesign">website redesign service</a> handles this whole list for you. See <a href="/site-features">what's in every site we build</a>, estimate what a better site could earn with the <a href="/site-design-estimator">Website ROI Calculator</a>, or <a href="/project-submit-form">start a project</a>.</p>

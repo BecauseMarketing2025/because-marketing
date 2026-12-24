@@ -8,6 +8,7 @@ import QuickAnswer from '../../components/rich/QuickAnswer.astro';
 import Steps from '../../components/rich/Steps.astro';
 import Sections from '../../components/rich/Sections.astro';
 import RelatedPosts from '../../components/rich/RelatedPosts.astro';
+import ClientProof from '../../components/rich/ClientProof.astro';
 import WorkCards from '../../components/rich/WorkCards.astro';
 import ChannelMix from '../../components/tools/ChannelMix.astro';
 import { INDUSTRIES, type Industry } from '../../data/industries';
@@ -58,6 +59,7 @@ const ld = [
 
   <ChannelMix items={[it]} />
   <Steps kicker="The playbook" title={`The ${it.name.toLowerCase()} playbook`} lead="Five moves, in the order that usually pays off fastest." steps={it.playbook} />
+  {it.clients && <ClientProof {...it.clients} />}
   {it.sections && <Sections sections={it.sections} />}
   <WorkCards slugs={it.work} />
 

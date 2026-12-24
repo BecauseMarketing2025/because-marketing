@@ -51,4 +51,4 @@ faq:
 <li>Submit the new sitemap in Google Search Console and watch for crawl errors.</li>
 </ol>
 <h2>Our recommendation</h2>
-<p>Start with the platform you can keep fresh, then upgrade when the site starts limiting the business. If you're not sure where you are on that curve, see <a href="/site-features">what's in every site we build</a> or run your numbers through the <a href="/site-design-estimator">Website ROI Calculator</a>. Then <a href="/websites">look at the sites we've built</a> on every platform and pick what fits.</p>
+<p>Start with the platform you can keep fresh, then upgrade when the site starts limiting the business. If you're not sure where you are on that curve, see <a href="/site-features">what's in every site we build</a> or run your numbers through the <a href="/site-design-estimator">Website ROI Calculator</a>. Then <a href="/websites">look at the sites we've built</a> on every platform and pick what fits. Switching from an old site? Our <a href="/services/website-redesign">website redesign service</a> plans the redirects too.</p>

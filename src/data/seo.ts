@@ -62,6 +62,10 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
   '/aeo-readiness-score': { description: 'Free AEO readiness score: see how likely ChatGPT, Google AI Overviews and Perplexity are to cite your business, with your top fixes.' },
   '/local-map-pack-calculator': { description: 'Free local map pack calculator: the calls and revenue a top 3 Google Maps spot brings, and the reviews it takes to get there.' },
   '/spend-calculator': { title: 'Marketing Budget Calculator: How Much to Spend on Marketing', description: 'How much should you spend on marketing? Estimate a budget from revenue, growth goals, competition and business age, with a suggested channel split.' },
+  '/post/what-does-a-marketing-consultant-do': {
+    title: 'Marketing Consultant: What They Do, Cost & When to Hire',
+    description: 'What a marketing consultant does, what one costs, the questions to ask before you hire and when you don’t need one. A plain guide for small business owners.',
+  },
   '/post/website-redesign-seo-checklist': {
     title: 'Website Redesign SEO Checklist (Free & Printable)',
     description: 'Free website redesign SEO checklist you can tick off and print: URL mapping, 301 redirects, content, launch day and the first month, so you keep your Google rankings.',

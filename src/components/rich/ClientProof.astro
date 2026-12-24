@@ -1,0 +1,37 @@
+---
+// Past clients without a full case study: site screenshot, what they do and, when we have one, their quote.
+import { Image } from 'astro:assets';
+import { TESTIMONIALS } from '../../data/site';
+export interface ClientItem { name: string; tag: string; img: string; text: string; quoteFrom?: string }
+interface Props { title: string; lead?: string; items: ClientItem[] }
+const { title, lead, items } = Astro.props;
+const imgs = import.meta.glob<{ default: ImageMetadata }>(['../../assets/gallery/*.jpg', '../../assets/sites/*.jpg'], { eager: true });
+const cards = items.map((c) => ({ ...c, src: imgs[`../../assets/${c.img}`].default, quote: TESTIMONIALS.find((t) => t.company === c.quoteFrom) }));
+---
+<section class="section--tight">
+  <div class="wrap">
+    <div class="tool-head"><h2 class="h2">{title}</h2>{lead && <p class="muted">{lead}</p>}</div>
+    <div class="cp">
+      {cards.map((c, i) => (
+        <article class="card cp__c" data-reveal style={`--d:${i}`}>
+          <span class="cp__img"><Image src={c.src} alt={`${c.name} website`} widths={[420, 800]} sizes="(max-width: 860px) 92vw, 600px" loading="lazy" decoding="async" /></span>
+          <p class="kicker">{c.tag}</p>
+          <h3 class="h3">{c.name}</h3>
+          <p class="muted">{c.text}</p>
+          {c.quote && <figure class="cp__q"><blockquote>“{c.quote.quote}”</blockquote><figcaption>{c.quote.name}, {c.quote.role}, {c.quote.company}</figcaption></figure>}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .cp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .cp__c { display: grid; gap: 10px; align-content: start; }
+  .cp__c p, .cp__c .h3 { margin: 0; }
+  .cp__img { display: block; aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 8px; }
+  .cp__img :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .cp__q { margin: 10px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+  .cp__q blockquote { margin: 0 0 8px; font-size: 18px; line-height: 1.45; color: var(--ink); }
+  .cp__q figcaption { font-size: 14px; color: var(--muted); }
+  @media (max-width: 860px) { .cp { grid-template-columns: minmax(0, 1fr); } }
+</style>
