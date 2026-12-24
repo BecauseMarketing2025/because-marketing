@@ -28,7 +28,7 @@ const productId = item.wixProductId || import.meta.env.PUBLIC_SHOP_TEST_PRODUCT 
 const ready = shopOpen && !!clientId && !!productId;
 
 // Three others: the next ones in the same place (racks, shelves or a section on the wall), wrapping round at the end.
-const hangs = (p: Product) => BLANKS[p.blank].group === 'Shirts & hoodies';
+const hangs = (p: Product) => ['tee', 'hoodie'].includes(p.blank);
 const place = (p: Product) => { const g = BLANKS[p.blank].group; return hangs(p) ? 'rack' : WALL[g] ? g : 'shelf'; };
 const near = PRODUCTS.filter((p) => place(p) === place(item));
 const pool = near.length > 3 ? near : PRODUCTS.filter((p) => hangs(p) || p === item);

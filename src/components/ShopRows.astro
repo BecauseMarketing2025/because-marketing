@@ -8,7 +8,7 @@ import type { Product } from '../data/shop';
 interface Props { items: Product[]; on?: 'rack' | 'shelf' | 'ground' | 'wall'; /** How many to a row on the wall. */ across?: number }
 const { items, on = 'rack', across = 3 } = Astro.props;
 ---
-<ul class:list={["rows wrap", `rows--${on}`]} style={`--bar:url("${bar.src}");--across:${across}`}>
+<ul class:list={["rows wrap", `rows--${on}`, { 'rows--four': on === 'rack' && items.length % 4 === 0 }]} style={`--bar:url("${bar.src}");--across:${across}`}>
   {items.map((item) => on === 'rack' ? <Garment item={item} turns price /> : <ShelfItem item={item} wall={on === 'wall'} />)}
 </ul>
 <script>
@@ -48,7 +48,16 @@ const { items, on = 'rack', across = 3 } = Astro.props;
   .rows--wall :global(.shelf__pic) { max-width: 92%; max-height: 100%; filter: drop-shadow(0 8px 10px rgba(30, 8, 2, .5)); }
   .rows--wall :global(.shelf__pic--photo) { width: 92%; height: 100%; object-fit: cover; border-radius: var(--radius-lg); }
   .rows--wall :global(.rk__name) { text-wrap: balance; }
-  @media (min-width: 701px) { .rows :global(.rk:nth-child(3n + 1))::before, .rows :global(.rk:nth-child(3n + 1))::after { content: ''; } }
+  @media (min-width: 701px) { .rows:not(.rows--four) :global(.rk:nth-child(3n + 1))::before, .rows:not(.rows--four) :global(.rk:nth-child(3n + 1))::after { content: ''; } }
+  /* Four, eight or twelve garments hang four to a rail, so no rail ends with a gap. */
+  @media (min-width: 981px) {
+    .rows--four { --gap: clamp(8px, 1.4vw, 20px); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .rows--four :global(.rk:nth-child(4n + 1))::before, .rows--four :global(.rk:nth-child(4n + 1))::after { content: ''; }
+  }
+  @media (min-width: 701px) and (max-width: 980px) {
+    .rows--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rows--four :global(.rk:nth-child(2n + 1))::before, .rows--four :global(.rk:nth-child(2n + 1))::after { content: ''; }
+  }
   @media (max-width: 700px) {
     .rows, .rows--wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     /* Two small shirts to a row: the turn button is just its arrow. */

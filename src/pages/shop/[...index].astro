@@ -28,7 +28,7 @@ const faqs = SHOP_FAQS.filter((f) => !SHOP.live || !f.open);
     {groups.map((g, i) => (<>
       <section class="shop__group" id={g.id} aria-labelledby={`${g.id}-title`}>
         <h2 class="h2 wrap" id={`${g.id}-title`}>{g.name}</h2>
-        <ShopRows items={g.items} on={i === 0 ? 'rack' : g.name === 'Hats' ? 'ground' : WALL[g.name] ? 'wall' : 'shelf'} across={WALL[g.name]} />
+        <ShopRows items={g.items} on={/Shirts|Hoodies/.test(g.name) ? 'rack' : g.name === 'Hats' ? 'ground' : WALL[g.name] ? 'wall' : 'shelf'} across={WALL[g.name]} />
       </section>
       {i === 0 && (
         <section class="shop__lines wrap" id="lines" aria-labelledby="lines-title">
