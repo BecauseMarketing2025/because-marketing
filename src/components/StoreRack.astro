@@ -79,7 +79,7 @@ const TABS = [{ id: 'rack', name: 'Shirts & hoodies' }, { id: 'shelf', name: 'Ha
 
 <script>
   import { rack } from '../scripts/rack';
-  import { flip } from '../scripts/flip';
+  import { flip, flipGarments } from '../scripts/flip';
   const rows = [...document.querySelectorAll<HTMLElement>('.rack__row')];
   const arrows = [...document.querySelectorAll<HTMLElement>('.rack__arrows')];
   const [nudge] = rows.map((row, i) => rack(row.querySelector<HTMLElement>('.rack__rail')!, arrows[i]));
@@ -105,11 +105,7 @@ const TABS = [{ id: 'rack', name: 'Shirts & hoodies' }, { id: 'shelf', name: 'Ha
   const pic = (el: Element, sel: string) => el.querySelector<HTMLImageElement>(sel);
   const feat = document.querySelector<HTMLElement>('.rack__tee[data-flip]');
   if (feat) flip(feat, feat.parentElement!.querySelector<HTMLButtonElement>('.turn')!, { front: pic(feat, '.is-front')!, back: pic(feat, '.is-rear')! });
-  document.querySelectorAll<HTMLElement>('.rk').forEach((el) => {
-    const button = el.querySelector<HTMLButtonElement>('.turn');
-    if (button) flip(el.querySelector<HTMLElement>('.rk__hang')!, button,
-      { front: pic(el, '.is-front')!, back: pic(el, '.is-rear')!, neck: pic(el, '.rk__neck'), hanger: pic(el, '.rk__hanger') }, () => nudge?.(el, 170));
-  });
+  flipGarments(document, (el) => nudge?.(el, 170));
 </script>
 
 <style>
