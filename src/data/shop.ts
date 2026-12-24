@@ -15,7 +15,7 @@ export type Tag = 'Most popular' | 'New' | 'On sale' | 'Staff pick' | 'Hot' | 'G
 /** How a garment hangs on the rack (components/Garment.astro). Things without a cut stand on a shelf. */
 export type Cut = 'tee' | 'hoodie' | 'cap';
 /** The shop's sections, in order. Empty ones don't show. */
-export const GROUPS = ['Shirts', 'Hoodies', 'Hats', 'Swim & leggings', 'Mugs & drinkware', 'Bags', 'Shoes & socks', 'Stickers', 'Posters', 'Extras'] as const;
+export const GROUPS = ['Shirts', 'Hoodies', 'Hats', 'Swim & leggings', 'Mugs & drinkware', 'Bags', 'Shoes & socks', 'Stickers', 'Posters', 'Can coolers & candles'] as const;
 export type Group = (typeof GROUPS)[number];
 /** Sections that go up on the wall instead of on a rail or a shelf, with how many to a row. */
 export const WALL: Partial<Record<Group, number>> = { 'Swim & leggings': 2, Stickers: 5, Posters: 4 };
@@ -127,12 +127,12 @@ const blanks = {
     sizes: ['M', 'L', 'XL'],
   },
   cooler: {
-    group: 'Extras', kind: 'Can cooler', noun: 'can cooler', blank: 'Can Cooler, regular 12 oz', arrives: '7 to 10',
+    group: 'Can coolers & candles', kind: 'Can cooler', noun: 'can cooler', blank: 'Can Cooler, regular 12 oz', arrives: '7 to 10',
     facts: ['Black neoprene', 'Fits a regular 12 oz can', 'Printed on both sides, to order'],
     sizes: ['12 oz'],
   },
   candle: {
-    group: 'Extras', kind: 'Soy candle', noun: 'candle', blank: 'Glass Jar Soy Wax Candle', arrives: '8 to 10', color: '',
+    group: 'Can coolers & candles', kind: 'Soy candle', noun: 'candle', blank: 'Glass Jar Soy Wax Candle', arrives: '8 to 10', color: '',
     facts: ['Soy wax in a glass jar', 'Unscented', 'Printed to order'],
     sizes: ['One size'],
   },
@@ -267,22 +267,64 @@ export const PRODUCTS: Product[] = [
     text: 'Just ad coffee.' },
   { slug: 'theres-smoke-mug', name: 'There’s Smoke Mug', blank: 'mug', shopOnly: true, prices: [19], wixProductId: '3d9f829c-7dee-44c9-9d65-694d6ffd9723',
     text: 'Pour something hot and let the steam finish the picture.' },
+  { slug: 'your-brand-on-fire-tumbler', name: 'Your Brand On Fire Tumbler', blank: 'tumbler', shopOnly: true, prices: [42], wixProductId: '5e4979ce-6e27-4cb8-a8fc-7dcc8495506e',
+    text: 'Leave it on the conference table and let it do the talking.' },
+  { slug: 'cant-ignore-a-fire-tumbler', name: 'Can’t Ignore a Fire Tumbler', blank: 'tumbler', shopOnly: true, prices: [42], wixProductId: '804f78f7-d575-431e-b06b-61660e6a55be',
+    text: 'Something to drink while the horizon does its thing.' },
+  { slug: 'its-good-being-hot-tumbler', name: 'It’s Good Being Hot Tumbler', blank: 'tumbler', shopOnly: true, prices: [42], wixProductId: 'f6081745-c305-471e-aa47-10783b79672f',
+    text: 'Comes with a straw. The lawn chair is up to you.' },
+  { slug: 'burning-desire-tumbler', name: 'Burning Desire Tumbler', blank: 'tumbler', shopOnly: true, prices: [42], wixProductId: '2e734e24-285e-48d0-bfa5-897db77c8cee',
+    text: 'The tattoo heart, wrapped around twenty ounces of motivation.' },
+  { slug: 'too-hot-to-not-tumbler', name: 'Too Hot to Not Tumbler', blank: 'tumbler', shopOnly: true, prices: [42], wixProductId: '555ae5ee-f37e-444f-ab02-b44aff283c37',
+    text: 'Twenty ounces of fuel for you. The hot rod brings its own.' },
+  { slug: 'theres-smoke-tumbler', name: 'There’s Smoke Tumbler', blank: 'tumbler', shopOnly: true, prices: [42], wixProductId: 'fa9907f6-0aa1-4545-a2d0-14862134cbbd',
+    text: 'Smoke on the outside. What’s inside is your business.' },
+  { slug: 'because-you-noticed-tumbler', name: 'Because: You Noticed Tumbler', blank: 'tumbler', shopOnly: true, prices: [42], wixProductId: '670ff1da-ef04-420b-a1e6-fe5f2ae5c48c',
+    text: 'Twenty ounces, and it watches you drink every one.' },
+  { slug: 'your-brand-on-fire-can-cooler', name: 'Your Brand On Fire Can Cooler', blank: 'cooler', shopOnly: true, prices: [11], wixProductId: 'bc0bddd7-d380-412b-8e7b-022be0aecbb6',
+    text: 'For the part of launch day when the laptops close.' },
+  { slug: 'cant-ignore-a-fire-can-cooler', name: 'Can’t Ignore a Fire Can Cooler', blank: 'cooler', shopOnly: true, prices: [11], wixProductId: 'bdc1d439-2eb5-473e-882b-f0c69db6cf0b',
+    text: 'The one part of this picture that stays cold.' },
+  { slug: 'burning-desire-can-cooler', name: 'Burning Desire Can Cooler', blank: 'cooler', shopOnly: true, prices: [11], wixProductId: 'e995aac7-08ed-42bf-9616-7855281739c9',
+    text: 'A flaming heart in charge of a cold drink. It’s complicated.' },
+  { slug: 'too-hot-to-not-can-cooler', name: 'Too Hot to Not Can Cooler', blank: 'cooler', shopOnly: true, prices: [11], wixProductId: '6c0be7f1-0482-4697-9819-80330f176247',
+    text: 'Hot rod outside, cold drink inside. Save it for after the drive.' },
+  { slug: 'just-ad-gas-can-cooler', name: 'Just Ad Gas Can Cooler', blank: 'cooler', shopOnly: true, prices: [11], wixProductId: 'bdb2695a-cdce-4fe9-b86d-7d9921b69687',
+    text: 'A gas can, wrapped around a can. We’re very proud of this one.' },
+  { slug: 'theres-smoke-can-cooler', name: 'There’s Smoke Can Cooler', blank: 'cooler', shopOnly: true, prices: [11], wixProductId: '2303e2a2-698d-41fe-bd4a-331d20a380bf',
+    text: 'Plenty of smoke. Your drink stays cold anyway.' },
+  { slug: 'because-you-noticed-can-cooler', name: 'Because: You Noticed Can Cooler', blank: 'cooler', shopOnly: true, prices: [11], wixProductId: 'dec7564a-fb0e-4b0a-ba02-2f19a13ef197',
+    text: 'Keeps an eye on your drink so nobody else picks it up.' },
+  { slug: 'your-brand-on-fire-trucker', name: 'Your Brand On Fire Trucker', blank: 'trucker', shopOnly: true, prices: [23], wixProductId: 'e6deaeef-b2f9-4edc-8a84-010aea32502f',
+    text: 'The phoenix on a foam front. People will read it before they read you.' },
+  { slug: 'cant-ignore-a-fire-trucker', name: 'Can’t Ignore a Fire Trucker', blank: 'trucker', shopOnly: true, prices: [23], wixProductId: '85ff6c76-432a-4de0-bb52-0075bfdca78d',
+    text: 'The whole horizon is burning, just above your eyebrows.' },
+  { slug: 'its-good-being-hot-trucker', name: 'It’s Good Being Hot Trucker', blank: 'trucker', shopOnly: true, prices: [23], wixProductId: '26ee3925-138f-48ff-8c5a-94c66d02ef7f',
+    text: 'He has a sun hat. Now you do too.' },
+  { slug: 'burning-desire-trucker', name: 'Burning Desire Trucker', blank: 'trucker', shopOnly: true, prices: [23], wixProductId: '5c4f0677-3753-4217-bd00-467d04181481',
+    text: 'The heart and its thorns, right up front where your head usually wins.' },
+  { slug: 'just-ad-gas-trucker', name: 'Just Ad Gas Trucker', blank: 'trucker', shopOnly: true, prices: [23], wixProductId: 'a36005e7-00c7-4998-a8b7-7466623f426c',
+    text: 'A gas can on a trucker hat. It was always going to happen.' },
+  { slug: 'theres-smoke-trucker', name: 'There’s Smoke Trucker', blank: 'trucker', shopOnly: true, prices: [23], wixProductId: '51628b04-0c34-4f70-8762-9025213ea42e',
+    text: 'The smoke phoenix, rising straight off your head.' },
+  { slug: 'because-you-noticed-trucker', name: 'Because: You Noticed Trucker', blank: 'trucker', shopOnly: true, prices: [23], wixProductId: '58b093bf-c2e7-4ba6-8c84-4009d33c26e0',
+    text: 'An eye on your forehead. Good luck holding a normal conversation.' },
 ];
 // Going live with a product that has no Wix ID would show a dead Buy button, so the build stops instead.
 const missing = PRODUCTS.filter((p) => !p.wixProductId).map((p) => p.slug);
 if (SHOP.live && missing.length && import.meta.env.PUBLIC_SHOP_PREVIEW !== 'true') throw new Error(`These shop items have no wixProductId: ${missing.join(', ')}`);
 /** The same art on different things: item pages point to the others in the set. */
 export const SAME_ART = [
-  ['your-brand-on-fire', 'your-brand-on-fire-hoodie', 'your-brand-on-fire-mug', 'your-brand-on-fire-backpack', 'sticker-your-brand-on-fire', 'poster-your-brand-on-fire'],
-  ['just-ad-gas', 'just-ad-gas-hoodie', 'just-ad-gas-mug', 'just-ad-gas-tumbler', 'sticker-just-ad-gas', 'poster-just-ad-gas'],
-  ['burning-desire', 'burning-desire-hoodie', 'burning-desire-mug', 'burning-desire-tote', 'burning-desire-candle', 'sticker-burning-desire', 'poster-burning-desire'],
-  ['because-you-noticed', 'because-you-noticed-hoodie', 'you-noticed-mug', 'sticker-because-you-noticed', 'poster-because-you-noticed'],
-  ['its-good-being-hot', 'its-good-being-hot-hoodie', 'its-good-being-hot-mug', 'its-good-being-hot-can-cooler', 'sticker-its-good-being-hot', 'poster-its-good-being-hot'],
-  ['too-hot-to-not', 'too-hot-to-not-hoodie', 'too-hot-to-not-trucker', 'too-hot-to-not-mug', 'sticker-too-hot-to-not', 'poster-too-hot-to-not'],
-  ['theres-smoke-tee', 'theres-smoke', 'theres-smoke-mug', 'sticker-theres-smoke', 'poster-theres-smoke'],
+  ['your-brand-on-fire', 'your-brand-on-fire-hoodie', 'your-brand-on-fire-trucker', 'your-brand-on-fire-mug', 'your-brand-on-fire-tumbler', 'your-brand-on-fire-can-cooler', 'your-brand-on-fire-backpack', 'sticker-your-brand-on-fire', 'poster-your-brand-on-fire'],
+  ['just-ad-gas', 'just-ad-gas-hoodie', 'just-ad-gas-trucker', 'just-ad-gas-mug', 'just-ad-gas-tumbler', 'just-ad-gas-can-cooler', 'sticker-just-ad-gas', 'poster-just-ad-gas'],
+  ['burning-desire', 'burning-desire-hoodie', 'burning-desire-trucker', 'burning-desire-mug', 'burning-desire-tumbler', 'burning-desire-can-cooler', 'burning-desire-tote', 'burning-desire-candle', 'sticker-burning-desire', 'poster-burning-desire'],
+  ['because-you-noticed', 'because-you-noticed-hoodie', 'because-you-noticed-trucker', 'you-noticed-mug', 'because-you-noticed-tumbler', 'because-you-noticed-can-cooler', 'sticker-because-you-noticed', 'poster-because-you-noticed'],
+  ['its-good-being-hot', 'its-good-being-hot-hoodie', 'its-good-being-hot-trucker', 'its-good-being-hot-mug', 'its-good-being-hot-tumbler', 'its-good-being-hot-can-cooler', 'sticker-its-good-being-hot', 'poster-its-good-being-hot'],
+  ['too-hot-to-not', 'too-hot-to-not-hoodie', 'too-hot-to-not-trucker', 'too-hot-to-not-mug', 'too-hot-to-not-tumbler', 'too-hot-to-not-can-cooler', 'sticker-too-hot-to-not', 'poster-too-hot-to-not'],
+  ['theres-smoke-tee', 'theres-smoke', 'theres-smoke-trucker', 'theres-smoke-mug', 'theres-smoke-tumbler', 'theres-smoke-can-cooler', 'sticker-theres-smoke', 'poster-theres-smoke'],
   ['phoenix-snapback', 'phoenix-beanie', 'phoenix-fanny-pack', 'phoenix-rocks-glass'],
   ['phoenix-high-tops', 'phoenix-high-tops-womens', 'phoenix-flame-socks'],
-  ['cant-ignore-a-fire', 'cant-ignore-a-fire-hoodie', 'cant-ignore-a-fire-mug', 'sticker-cant-ignore-a-fire', 'poster-cant-ignore-a-fire'],
+  ['cant-ignore-a-fire', 'cant-ignore-a-fire-hoodie', 'cant-ignore-a-fire-trucker', 'cant-ignore-a-fire-mug', 'cant-ignore-a-fire-tumbler', 'cant-ignore-a-fire-can-cooler', 'sticker-cant-ignore-a-fire', 'poster-cant-ignore-a-fire'],
   ['phoenix-swimsuit', 'phoenix-leggings', 'sticker-phoenix-logo'],
 ];
 /**
@@ -322,7 +364,7 @@ export const SHOP_FAQS: { q: string; a: string; open?: boolean }[] = [
   { q: 'How do they fit?', a: 'The tees run from S to 4XL. The hoodies run small, so go one size up. Every shirt, hoodie, swimsuit and leggings page has the measurements, so you can check yours before you order. The high tops come in men’s and women’s US sizes.' },
   { q: 'Do you keep these in stock?', a: 'No. Yours gets printed or stitched after you order it, so nothing sits in a warehouse.' },
   { q: 'What does shipping cost?', a: 'Nothing. Shipping is free anywhere in the contiguous US, which is every state except Alaska and Hawaii.' },
-  { q: 'How long does it take to arrive?', a: 'Every item page shows its own estimate. Most things arrive 3 to 10 days after you order, shirts in 5 to 15, and high tops in 9 to 12. Hoodies and the trucker hat can take up to 4 weeks.' },
+  { q: 'How long does it take to arrive?', a: 'Every item page shows its own estimate. Most things arrive 3 to 10 days after you order, shirts in 5 to 15, and high tops in 9 to 12. Hoodies and trucker hats can take up to 4 weeks.' },
   { q: 'What if it doesn’t fit or shows up damaged?', a: 'If it shows up damaged or misprinted, send us a photo within 30 days of getting it. We’ll have a new one made and shipped to you free, and you keep the first one. Each one is made just for you, so we can’t take it back for the wrong size or a change of mind. Check the measurements before you order.' },
   { q: 'Can I order these for my whole team?', a: 'Yes. There’s no minimum, so you can order any mix of sizes right here. For 25 or more of the same item, call 281.940.4104 and we’ll work out a price for you.' },
 ];
