@@ -6,6 +6,7 @@ import CTA from '../components/CTA.astro';
 import Icon from '../components/Icon.astro';
 import BedheadSister from '../components/BedheadSister.astro';
 import PersonCard from '../components/PersonCard.astro';
+import BrandonMusic from '../components/BrandonMusic.astro';
 import brandon from '../assets/brandon-bain-circle.png';
 import stephen from '../assets/bedhead/stephen-ferguson.png';
 import Press from '../components/Press.astro';
@@ -57,6 +58,7 @@ const ld = [{
         <p>That background shapes how we work. Marketing isn’t decoration; it’s the front half of your sales process. Because Marketing was selected for the Fort Bend County Entrepreneur Accelerator and became a Wix Legend Partner, Wix’s highest partner tier.</p>
         <p>In 2022 he co-founded our sister company, <a href="#bedhead">Bedhead Marketing</a>, with Stephen. And our name? Brandon believes the most important asset a company has isn’t its product or service. It’s its <strong>BECAUSE</strong>.</p>
       </PersonCard>
+      <BrandonMusic />
       <PersonCard id="stephen-ferguson" label="Partner" name={SITE.partner.name} role="Sales & Business Strategist" photo={stephen}
         alt="Stephen Ferguson, co-founder and president of Bedhead Marketing" linkedin={SITE.partner.linkedin}
         stats={[{ n: '7', t: 'businesses owned' }, { n: '21+', t: 'years in business' }, { n: '$1B+', t: 'in annual buying managed' }, { n: '40K+', t: 'salespeople trained' }]}>
