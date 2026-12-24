@@ -150,7 +150,7 @@ export const BLANKS: Record<keyof typeof blanks, Blank> = blanks;
  * merch-store/pricing/final-prices.csv). Wix does the charging, so give the Wix products the same prices.
  * `wixProductId` is the product's ID in Wix Stores. The Buy button stays off until it is set.
  */
-export type Product = { slug: string; name: string; blank: keyof typeof blanks; text: string; back?: string; tag?: Tag; prices: number[]; wixProductId: string };
+export type Product = { slug: string; name: string; blank: keyof typeof blanks; text: string; back?: string; tag?: Tag; /** Lead with the photo of it being worn, on its page and on the wall. */ photo?: true; prices: number[]; wixProductId: string };
 const TEE_PRICES = [31, 31, 31, 31, 34, 37, 39]; // with the small logo below the back collar
 export const PRODUCTS: Product[] = [
   { slug: 'your-brand-on-fire', name: 'Your Brand On Fire', blank: 'tee', back: 'back-tour', prices: [36, 36, 36, 36, 39, 41, 44], wixProductId: 'ccf49aad-4100-4031-971f-6ee4083a6d87',
@@ -199,7 +199,7 @@ export const PRODUCTS: Product[] = [
     text: 'The skeleton keeps the heat, and your drink stays cold.' },
   { slug: 'burning-desire-candle', name: 'Burning Desire Candle', blank: 'candle', tag: 'Gift Idea', prices: [27], wixProductId: 'dc2e43c8-1813-463e-b5ce-64203b470cc6',
     text: 'The heart, the thorns and the roses, with a real flame on top.' },
-  { slug: 'phoenix-swimsuit', name: 'Phoenix Swimsuit', blank: 'swimsuit', prices: [42, 42, 42, 42, 42, 44, 47], wixProductId: '11986692-c543-46aa-a174-ca95e8469c0e',
+  { slug: 'phoenix-swimsuit', name: 'Phoenix Swimsuit', blank: 'swimsuit', photo: true, prices: [42, 42, 42, 42, 42, 44, 47], wixProductId: '11986692-c543-46aa-a174-ca95e8469c0e',
     text: 'One big phoenix rising up your left side, from hip to chest, with a plain black back. Nobody will lose you at the beach.' },
   { slug: 'phoenix-leggings', name: 'Phoenix Leggings', blank: 'leggings', prices: [47, 47, 47, 47, 47], wixProductId: '56d3626c-e626-4f3c-9470-093da8045100',
     text: 'One phoenix on your left leg, and nothing but black on the right. Leg day was going to burn anyway.' },

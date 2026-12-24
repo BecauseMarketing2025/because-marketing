@@ -34,13 +34,15 @@ const describe = (file: string) => {
 };
 const looks = Object.keys(all).filter((k) => k.includes(`/looks/${item.slug}/`) || (item.back === 'back-logo' && k.includes('/looks/back-logo/')))
   .sort((a, b) => a.split('/').pop()!.localeCompare(b.split('/').pop()!)).map((k) => ({ src: all[k].default, text: describe(k.split('/').pop()!) }));
+const lead = item.photo && looks.shift(); // the photo comes before the product on its own
 const pic = { widths: [420, 640, 848], sizes: '(max-width: 860px) 84vw, 560px', loading: 'eager' as const };
 ---
 <div class="gal" data-gallery>
   <div class="gal__view" data-view tabindex="0" role="region" aria-label={`Pictures of ${item.name}`}>
+    {lead && <div class="gal__slide"><Image class="gal__photo" src={lead.src} alt={`${item.name}, ${lead.text}`} widths={[480, 800, 1000]} sizes="(max-width: 860px) 92vw, 620px" loading="eager" fetchpriority="high" /></div>}
     <div class:list={['gal__slide', 'stage', { 'stage--turns': item.back }]}>
       <div class:list={['item__pic', { 'item__pic--turns': item.back }]} data-cut={blank.cut}>
-        <Image class="is-front" src={img(item.slug)} alt={`${item.name}, ${blank.color ?? 'black'} ${blank.kind.toLowerCase()}, front`} {...pic} fetchpriority="high" />
+        <Image class="is-front" src={img(item.slug)} alt={`${item.name}, ${blank.color ?? 'black'} ${blank.kind.toLowerCase()}, front`} {...pic} fetchpriority={lead ? 'auto' : 'high'} />
         {item.back && <Image class="is-rear" src={img(item.back === 'back-logo' ? item.back : `${item.slug}-back`)} alt={`${item.name}, the back`} {...pic} />}
       </div>
       {item.back && <TurnButton />}
@@ -54,9 +56,10 @@ const pic = { widths: [420, 640, 848], sizes: '(max-width: 860px) 84vw, 560px', 
       <div class="gal__slide"><Image class="gal__photo" src={l.src} alt={`${item.name}, ${l.text}`} widths={[480, 800, 1000]} sizes="(max-width: 860px) 92vw, 620px" loading="lazy" /></div>
     ))}
   </div>
-  {(looks.length > 0 || still) && (
+  {(looks.length > 0 || still || lead) && (
     <ul class="gal__thumbs">
-      <li><button type="button" class="stage" aria-label="The product" aria-current="true"><Image src={img(item.slug)} alt="" width={160} loading="lazy" /></button></li>
+      {lead && <li><button type="button" aria-label="On a model" aria-current="true"><Image src={lead.src} alt="" width={160} loading="lazy" /></button></li>}
+      <li><button type="button" class="stage" aria-label="The product" aria-current={lead ? undefined : 'true'}><Image src={img(item.slug)} alt="" width={160} loading="lazy" /></button></li>
       {still && <li><button type="button" class="is-video" aria-label="Video"><Image src={still} alt="" width={160} loading="lazy" /><Icon name="play" /></button></li>}
       {looks.map((l) => <li><button type="button" aria-label={l.text[0].toUpperCase() + l.text.slice(1)}><Image src={l.src} alt="" width={160} loading="lazy" /></button></li>)}
     </ul>
