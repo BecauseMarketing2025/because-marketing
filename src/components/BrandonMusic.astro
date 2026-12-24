@@ -1,0 +1,75 @@
+---
+// About page, right under Brandon's card: his songwriting as B41N, with a way into the song book at /b41n.
+// The art is his own B41N wordmark with its letters spelled out underneath, so the 4 and 1 read as A and I.
+// The song count and the sound wave come from the book's own catalog (public/b41n/catalog.json).
+import { readFileSync } from 'node:fs';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+import { u } from '../data/url';
+import logo from '../assets/b41n/b41n-gold.png';
+
+type Song = { id: string; title: string; wave: string };
+const songs: Song[] = JSON.parse(readFileSync('public/b41n/catalog.json', 'utf8')).flatMap((c: { songs: Song[] }) => c.songs);
+const art = import.meta.glob<{ default: ImageMetadata }>('../assets/b41n/*.webp', { eager: true });
+const BOOK = `${u('/b41n')}/`; // the slash matters: the book loads its files relative to its folder
+const PICKS = ['hard-times', 'jose-cuervo-was-a-friend-of-mine', 'someone-else-on-the-beach', 'interlocking-hearts', 'haunted-house', 'she-makes-miracles', 'retrospective-song', 'hero-out-of-me'];
+const picks = PICKS.map((id) => ({ id, title: songs.find((s) => s.id === id)!.title, img: art[`../assets/b41n/${id}.webp`].default }));
+// One character per bar, 0-9 then a-z.
+const wave = [...songs.find((s) => s.id === 'hard-times')!.wave].map((c) => Math.max(0.06, parseInt(c, 36) / 35));
+---
+<article class="music card" id="music" aria-labelledby="music-title">
+  <div class="music-top">
+    <div class="music-copy">
+      <p class="kicker">Brandon’s music</p>
+      <h2 class="music-title" id="music-title">There’s AI in the middle of <span class="fire-text">his name.</span></h2>
+      <p>Music is Brandon’s other passion. He plays piano and guitar, and he writes songs as <strong>B41N</strong>: modern country, folk, pop and whatever else the story calls for.</p>
+      <p>Look at the name again. It’s Bain, with a 4 for the A and a 1 for the I. That’s a nod to the AI he uses to develop his demo tracks, so a song can be heard the way he imagined it.</p>
+      <p>His catalog is a book you can flip through, with {songs.length} songs to play.</p>
+      <a class="btn btn--fire" href={BOOK}>Open the song book <Icon name="arrow" /></a>
+    </div>
+    <div class="music-art" role="img" aria-label="The gold B41N logo with the letters B, A, I, N spelled out below it. The A and I are lit up under the 4 and the 1.">
+      <div class="music-mark">
+        <Image src={logo} alt="" widths={[480, 800, 1400]} sizes="(max-width: 960px) 84vw, 560px" loading="lazy" decoding="async" />
+        <div class="music-key" aria-hidden="true"><span style="--x:14%">B</span><b style="--x:41.5%">A</b><b style="--x:58.8%">I</b><span style="--x:82%">N</span></div>
+      </div>
+      <svg class="music-wave" viewBox={`0 0 ${wave.length * 10} 100`} preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="music-fire" x1="0" x2="1"><stop stop-color="#ff3b1f" /><stop offset=".4" stop-color="#ff6a13" /><stop offset=".8" stop-color="#ffae2b" /><stop offset="1" stop-color="#ffe08a" /></linearGradient></defs>
+        <path fill="url(#music-fire)" d={wave.map((v, i) => `M${i * 10 + 2.5} ${50 - v * 50}h5v${v * 100}h-5z`).join('')} />
+      </svg>
+    </div>
+  </div>
+  <ul class="music-songs" aria-label="A few of Brandon’s songs">
+    {picks.map((s) => <li><a href={`${BOOK}?song=${s.id}`}><Image src={s.img} alt="" width={400} loading="lazy" decoding="async" /><span>{s.title}</span></a></li>)}
+  </ul>
+</article>
+
+<style>
+  .music { padding: 0; overflow: hidden; scroll-margin-top: calc(var(--header-h) + 24px); }
+  .music-top { display: grid; grid-template-columns: 1fr 1.1fr; }
+  .music-copy { padding: clamp(24px, 4vw, 52px); align-self: center; }
+  .music-copy > p:not(.kicker) { color: var(--ink-2); line-height: 1.6; margin: 0 0 14px; }
+  .music-copy strong { color: var(--ink); }
+  .music-copy .btn { margin-top: 12px; }
+  .music-title { font: 850 clamp(28px, 3.4vw, 46px)/1.02 var(--display); text-transform: uppercase; margin: 0 0 20px; text-wrap: balance; }
+  .music-art { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(28px, 3.4vw, 44px); padding: clamp(36px, 4.4vw, 60px) clamp(24px, 3.4vw, 48px);
+    background: radial-gradient(46% 46% at 50% 42%, rgba(255,120,30,.42), rgba(255,59,31,.14) 60%, transparent), linear-gradient(180deg, #1a0f0c, #2a120a); }
+  .music-mark { position: relative; width: 100%; max-width: 560px; }
+  .music-mark :global(img) { display: block; width: 100%; height: auto; }
+  .music-key { position: relative; height: clamp(44px, 4.6vw, 62px); margin-top: 14px; font: 800 clamp(24px, 2.7vw, 36px)/1 var(--display); }
+  .music-key > * { position: absolute; left: var(--x); bottom: 0; transform: translateX(-50%); }
+  .music-key span { color: var(--muted); }
+  .music-key b { font-weight: 900; color: var(--fire-3); text-shadow: 0 0 22px rgba(255,120,30,.9); }
+  .music-key b::before { content: ''; position: absolute; left: 50%; bottom: calc(100% + 6px); width: 2px; height: 12px; margin-left: -1px; border-radius: 2px; background: var(--fire-2); }
+  .music-wave { display: block; width: 100%; max-width: 560px; height: clamp(44px, 5vw, 64px); }
+  .music-songs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); border-top: 1px solid var(--line); }
+  .music-songs a { position: relative; display: block; overflow: hidden; aspect-ratio: 1; color: #fff; text-decoration: none; }
+  .music-songs :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out); }
+  .music-songs span { position: absolute; inset: auto 0 0; padding: 34px 10px 10px; font-size: 13px; font-weight: 700; line-height: 1.2; background: linear-gradient(transparent, rgba(10,6,4,.88) 62%); }
+  .music-songs a:hover :global(img) { transform: scale(1.06); }
+  .music-songs a:focus-visible { outline: 3px solid var(--fire-4); outline-offset: -3px; }
+  @media (max-width: 1100px) { .music-songs { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 960px) { .music-top { grid-template-columns: 1fr; } .music-art { order: -1; } }
+  @media (max-width: 520px) { .music-songs { grid-template-columns: repeat(2, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .music-songs :global(img) { transition: none; } }
+</style>
