@@ -32,12 +32,12 @@ const more = [1, 2, 3].map((n) => PRODUCTS[(at + n) % PRODUCTS.length]);
 <Base title={`${item.name} ${blank.noun === 'hat' ? 'Snapback' : blank.noun === 'hoodie' ? 'Hoodie' : 'Shirt'}`} description={`${item.text} ${blank.facts[0]}, made to order.`} path={path} crumbs={crumbs} noindex={!SHOP.live}>
   <section class="item">
     <div class="wrap item__grid">
-      <div class:list={['item__stage', { 'item__stage--turns': item.backPrint }]}>
-        <div class:list={['item__pic', { 'item__pic--turns': item.backPrint }]} data-cut={item.cut}>
+      <div class:list={['item__stage', { 'item__stage--turns': item.back }]}>
+        <div class:list={['item__pic', { 'item__pic--turns': item.back }]} data-cut={item.cut}>
           <Image class="is-front" src={img(item.slug)} alt={`${item.name}, black ${blank.kind.toLowerCase()}, front`} {...pic} fetchpriority="high" />
-          {item.backPrint && <Image class="is-rear" src={img(`${item.slug}-back`)} alt={`${item.name}, the back`} {...pic} />}
+          {item.back && <Image class="is-rear" src={img(`${item.slug}-back`)} alt={`${item.name}, the back`} {...pic} />}
         </div>
-        {item.backPrint && <TurnButton />}
+        {item.back && <TurnButton />}
       </div>
       <div class="item__copy">
         <Breadcrumbs items={crumbs} />

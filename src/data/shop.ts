@@ -36,33 +36,32 @@ export const BLANKS: Record<Cut, { kind: string; noun: string; blank: string; fa
  * Everything in the shop. The first item is the home page's featured shirt; the rest hang on its rack.
  * Pictures: src/assets/shop/<slug>.webp hangs on the rack, src/assets/shop/real/<slug>.webp is Printful's own picture on the item page
  * (the hat uses one picture for both).
- * `back` is the rack picture shown when a garment is turned around. Only `backPrint` items really have a printed back in Printful;
- * the other backs are stand-ins until Brandon picks them, so the item pages don't show them.
+ * `back` is the rack picture of a printed back, for items that have one in Printful; its item page uses real/<slug>-back.webp. No `back`, no turn button.
  * `tag` is the paper swing tag (Brandon's designs, src/assets/shop/tags). These are samples: before going live, keep only tags that are true.
  * `prices` go with BLANKS sizes in order: whole dollars with US shipping built in (Brandon, Dec 24 2026; workings in project files
  * merch-store/pricing/final-prices.csv). Wix does the charging, so give the Wix products the same prices.
  * `wixProductId` is the product's ID in Wix Stores. The Buy button stays off until it is set.
  */
-export type Product = { slug: string; name: string; cut: Cut; text: string; back?: string; backPrint?: boolean; tag?: Tag; prices: number[]; wixProductId: string };
-const TEE_PRICES = [26, 26, 26, 26, 29, 32, 34];
+export type Product = { slug: string; name: string; cut: Cut; text: string; back?: string; tag?: Tag; prices: number[]; wixProductId: string };
+const TEE_PRICES = [28, 28, 28, 28, 30, 33, 36];
 export const PRODUCTS: Product[] = [
-  { slug: 'your-brand-on-fire', name: 'Your Brand On Fire', cut: 'tee', back: 'back-tour', backPrint: true, prices: [34, 34, 34, 34, 37, 39, 42], wixProductId: '',
+  { slug: 'your-brand-on-fire', name: 'Your Brand On Fire', cut: 'tee', back: 'back-tour', prices: [36, 36, 36, 36, 39, 41, 44], wixProductId: '',
     text: 'A phoenix rising out of its own flames. Turn it around for the tour dates, from The Spark to The Encore.' },
-  { slug: 'cant-ignore-a-fire', name: 'Can’t Ignore a Fire', cut: 'tee', back: 'back-badge', tag: 'New', prices: TEE_PRICES, wixProductId: '',
+  { slug: 'cant-ignore-a-fire', name: 'Can’t Ignore a Fire', cut: 'tee', tag: 'New', prices: TEE_PRICES, wixProductId: '',
     text: 'One person on an empty road, and the whole horizon going up in front of them.' },
-  { slug: 'theres-smoke', name: 'There’s Smoke', cut: 'hoodie', back: 'back-hoodie', prices: [46, 46, 46, 46, 46, 49, 51, 54], wixProductId: '',
+  { slug: 'theres-smoke', name: 'There’s Smoke', cut: 'hoodie', prices: [48, 48, 48, 48, 48, 51, 54, 57], wixProductId: '',
     text: 'A phoenix made of nothing but smoke. You know what comes next.' },
-  { slug: 'its-good-being-hot', name: 'It’s Good Being Hot', cut: 'tee', back: 'back-badge', prices: TEE_PRICES, wixProductId: '',
+  { slug: 'its-good-being-hot', name: 'It’s Good Being Hot', cut: 'tee', prices: TEE_PRICES, wixProductId: '',
     text: 'A skeleton in a lawn chair, drink in hand, not one bit bothered by the flames.' },
-  { slug: 'because-you-noticed', name: 'Because: You Noticed', cut: 'tee', back: 'back-badge', tag: 'On sale', prices: TEE_PRICES, wixProductId: '',
+  { slug: 'because-you-noticed', name: 'Because: You Noticed', cut: 'tee', tag: 'On sale', prices: TEE_PRICES, wixProductId: '',
     text: 'One wide-open eye with a phoenix in the middle of it. It works on everyone who walks by.' },
-  { slug: 'phoenix-snapback', name: 'The Phoenix', cut: 'cap', tag: 'Most popular', prices: [28], wixProductId: '',
+  { slug: 'phoenix-snapback', name: 'The Phoenix', cut: 'cap', tag: 'Most popular', prices: [30], wixProductId: '',
     text: 'The phoenix on its own, stitched in red, orange and yellow. No words needed.' },
-  { slug: 'burning-desire', name: 'Burning Desire', cut: 'tee', back: 'back-badge', tag: 'Staff pick', prices: TEE_PRICES, wixProductId: '',
+  { slug: 'burning-desire', name: 'Burning Desire', cut: 'tee', tag: 'Staff pick', prices: TEE_PRICES, wixProductId: '',
     text: 'An old-school tattoo heart wrapped in thorns and roses, with a phoenix leaving the top of it.' },
-  { slug: 'too-hot-to-not', name: 'Too Hot to Not', cut: 'tee', back: 'back-badge', prices: TEE_PRICES, wixProductId: '',
+  { slug: 'too-hot-to-not', name: 'Too Hot to Not', cut: 'tee', prices: TEE_PRICES, wixProductId: '',
     text: 'A black hot rod tearing out of a desert sunset. Check the front plate.' },
-  { slug: 'just-ad-gas', name: 'Just Ad Gas', cut: 'tee', back: 'back-badge', prices: TEE_PRICES, wixProductId: '',
+  { slug: 'just-ad-gas', name: 'Just Ad Gas', cut: 'tee', prices: TEE_PRICES, wixProductId: '',
     text: 'A gas can with wings, a lit spout and one letter missing on purpose.' },
 ];
 export const [FEATURED, ...RACK] = PRODUCTS;
