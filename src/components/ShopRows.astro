@@ -9,7 +9,7 @@ interface Props { items: Product[]; on?: 'rack' | 'shelf' | 'ground' | 'wall'; /
 const { items, on = 'rack', across = 3 } = Astro.props;
 ---
 <ul class:list={["rows wrap", `rows--${on}`]} style={`--bar:url("${bar.src}");--across:${across}`}>
-  {items.map((item) => on === 'rack' ? <Garment item={item} turns price /> : <ShelfItem item={item} />)}
+  {items.map((item) => on === 'rack' ? <Garment item={item} turns price /> : <ShelfItem item={item} wall={on === 'wall'} />)}
 </ul>
 <script>
   import { flipGarments } from '../scripts/flip';
@@ -46,6 +46,7 @@ const { items, on = 'rack', across = 3 } = Astro.props;
   .rows--wall :global(.shelf) { height: auto; aspect-ratio: 1 / 1.16; align-items: center; margin-bottom: 14px; }
   .rows--wall :global(.shelf)::after { display: none; }
   .rows--wall :global(.shelf__pic) { max-width: 92%; max-height: 100%; filter: drop-shadow(0 8px 10px rgba(30, 8, 2, .5)); }
+  .rows--wall :global(.shelf__pic--photo) { width: 92%; height: 100%; object-fit: cover; border-radius: var(--radius-lg); }
   .rows--wall :global(.rk__name) { text-wrap: balance; }
   @media (min-width: 701px) { .rows :global(.rk:nth-child(3n + 1))::before, .rows :global(.rk:nth-child(3n + 1))::after { content: ''; } }
   @media (max-width: 700px) {

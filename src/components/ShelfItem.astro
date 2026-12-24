@@ -8,17 +8,19 @@ import { BLANKS, type Product } from '../data/shop';
 import { u } from '../data/url';
 import '../styles/garment.css';
 
-interface Props { item: Product; /** Show "Learn more" and "Add to cart". */ buy?: boolean }
-const { item, buy = false } = Astro.props;
+interface Props { item: Product; /** Show "Learn more" and "Add to cart". */ buy?: boolean; /** Up on the wall, where a photo can stand in for the product. */ wall?: boolean }
+const { item, buy = false, wall = false } = Astro.props;
 const imgs = import.meta.glob<{ default: ImageMetadata }>(['../assets/shop/real/*.webp', '../assets/shop/phoenix-snapback.webp'], { eager: true });
 const cards = import.meta.glob<{ default: ImageMetadata }>('../assets/shop/cards/*.webp', { eager: true });
 const pic = (imgs[`../assets/shop/real/${item.slug}.webp`] ?? imgs[`../assets/shop/${item.slug}.webp`]).default;
+const looks = import.meta.glob<{ default: ImageMetadata }>('../assets/shop/looks/*/1-lifestyle.webp', { eager: true });
+const photo = wall && item.photo ? looks[`../assets/shop/looks/${item.slug}/1-lifestyle.webp`].default : null;
 const { kind } = BLANKS[item.blank];
 ---
 <li class="rk">
   <a class="rk__link" href={u(`/shop/${item.slug}`)} draggable="false">
     <span class="shelf">
-      <Image class="shelf__pic" src={pic} alt={`${item.name}, ${kind.toLowerCase()}`} widths={[360, 720]} sizes="(max-width: 700px) 44vw, 340px" loading="lazy" />
+      <Image class:list={['shelf__pic', { 'shelf__pic--photo': photo }]} src={photo ?? pic} alt={`${item.name}, ${kind.toLowerCase()}${photo ? ', on a model' : ''}`} widths={[360, 720]} sizes="(max-width: 700px) 44vw, 340px" loading="lazy" />
       {item.tag && <Image class="shelf__card" src={cards[`../assets/shop/cards/${item.tag.toLowerCase().replaceAll(' ', '-')}.webp`].default} alt={item.tag} width={240} loading="lazy" />}
     </span>
     <span class="rk__name">{item.name}</span>
