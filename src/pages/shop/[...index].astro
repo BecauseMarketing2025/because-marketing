@@ -14,7 +14,7 @@ const groups = GROUPS.map((name) => ({ name, id: name.toLowerCase().replace(/[^a
 const faqs = SHOP_FAQS.filter((f) => !SHOP.live || !f.open);
 ---
 <Base title="Shop: Shirts & Hats" description="Tour-style shirts, a hoodie and a snapback from Because Marketing in Houston, TX. Original phoenix and fire art, made to order." path="/shop" crumbs={crumbs} noindex={!SHOP.live}>
-  <PageHero compact logo crumbs={crumbs} title="Wear the <em>fire.</em>" lead="Original fire and phoenix art on heavy black tees, a hoodie and a snapback. Each one is made when you order it.">
+  <PageHero compact logo crumbs={crumbs} title="<em>Fire</em> merch." lead="Original phoenix and flame art on things you’ll actually use. Each one is made when you order it.">
     {!SHOP.live && <p class="shop__note">Preview. Nothing is for sale yet. The paper tags are samples.</p>}
   </PageHero>
   <div class="shop">
