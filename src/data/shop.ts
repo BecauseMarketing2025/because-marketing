@@ -177,6 +177,18 @@ export const PRODUCTS: Product[] = [
 // Going live with a product that has no Wix ID would show a dead Buy button, so the build stops instead.
 const missing = PRODUCTS.filter((p) => !p.wixProductId).map((p) => p.slug);
 if (SHOP.live && missing.length) throw new Error(`These shop items have no wixProductId: ${missing.join(', ')}`);
+/** The same art on different things: item pages point to the others in the set. */
+export const SAME_ART = [
+  ['your-brand-on-fire', 'your-brand-on-fire-backpack'],
+  ['just-ad-gas', 'just-ad-gas-tumbler'],
+  ['burning-desire', 'burning-desire-tote', 'burning-desire-candle'],
+  ['because-you-noticed', 'you-noticed-mug'],
+  ['its-good-being-hot', 'its-good-being-hot-can-cooler'],
+  ['too-hot-to-not', 'too-hot-to-not-trucker'],
+  ['theres-smoke', 'theres-smoke-tee'],
+  ['phoenix-snapback', 'phoenix-beanie', 'phoenix-fanny-pack', 'phoenix-rocks-glass'],
+  ['phoenix-high-tops', 'phoenix-high-tops-womens', 'phoenix-flame-socks'],
+];
 export const [FEATURED, ...others] = PRODUCTS;
 export const RACK = others.filter((p) => BLANKS[p.blank].cut);
 /** Everything that doesn't hang: the home page's shelf. */
