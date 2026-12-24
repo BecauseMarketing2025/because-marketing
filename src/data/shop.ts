@@ -15,7 +15,7 @@ export type Tag = 'Most popular' | 'New' | 'On sale' | 'Staff pick' | 'Hot' | 'G
 /** How a garment hangs on the rack (components/Garment.astro). Things without a cut stand on a shelf. */
 export type Cut = 'tee' | 'hoodie' | 'cap';
 /** The shop's sections, in order. Empty ones don't show. */
-export const GROUPS = ['Shirts & hoodies', 'Hats', 'Swim & leggings', 'Mugs & drinkware', 'Bags', 'Shoes & socks', 'Stickers', 'Posters', 'Extras'] as const;
+export const GROUPS = ['Shirts', 'Hoodies', 'Hats', 'Swim & leggings', 'Mugs & drinkware', 'Bags', 'Shoes & socks', 'Stickers', 'Posters', 'Extras'] as const;
 export type Group = (typeof GROUPS)[number];
 /** Sections that go up on the wall instead of on a rail or a shelf, with how many to a row. */
 export const WALL: Partial<Record<Group, number>> = { 'Swim & leggings': 2, Stickers: 5, Posters: 4 };
@@ -28,13 +28,13 @@ export const WALL: Partial<Record<Group, number>> = { 'Swim & leggings': 2, Stic
 export type Blank = { group: Group; cut?: Cut; kind: string; noun: string; blank: string; color?: string; facts: string[]; sizes: string[]; start?: string; arrives: string; slow?: string; fit?: string; chart?: string[][]; /** For charts that aren't a garment's width and length: their column names, and what they measure. */ chartOf?: { heads: string[]; note: string } };
 const blanks = {
   tee: {
-    group: 'Shirts & hoodies', cut: 'tee', kind: 'Heavyweight tee', noun: 'shirt', blank: 'Comfort Colors 1717', arrives: '5 to 15', slow: 'Shirts can take longer than the rest of the shop, up to 15 days. Order early if you need one by a certain day.',
+    group: 'Shirts', cut: 'tee', kind: 'Heavyweight tee', noun: 'shirt', blank: 'Comfort Colors 1717', arrives: '5 to 15', slow: 'Shirts can take longer than the rest of the shop, up to 15 days. Order early if you need one by a certain day.',
     facts: ['Comfort Colors heavyweight tee in black', '100% ring-spun cotton', 'Printed to order'],
     sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
     chart: [['S', '18¼', '26⅝'], ['M', '20¼', '28'], ['L', '22', '29⅜'], ['XL', '24', '30¾'], ['2XL', '26', '31⅝'], ['3XL', '27¾', '32½'], ['4XL', '29¾', '33½']],
   },
   hoodie: {
-    group: 'Shirts & hoodies', cut: 'hoodie', kind: 'Pullover hoodie', noun: 'hoodie', blank: 'Cotton Heritage M2580', arrives: '5 to 29', slow: 'This hoodie can take longer than the rest of the shop, up to 4 weeks. Order early if you need it by a certain day.',
+    group: 'Hoodies', cut: 'hoodie', kind: 'Pullover hoodie', noun: 'hoodie', blank: 'Cotton Heritage M2580', arrives: '5 to 29', slow: 'This hoodie can take longer than the rest of the shop, up to 4 weeks. Order early if you need it by a certain day.',
     facts: ['Cotton Heritage premium pullover in black', '65% ring-spun cotton, 35% polyester, with an all-cotton face', 'Front pouch pocket', 'Printed to order'],
     sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
     fit: 'Runs small. Order one size up from your usual.',
@@ -150,14 +150,15 @@ export const BLANKS: Record<keyof typeof blanks, Blank> = blanks;
  * merch-store/pricing/final-prices.csv). Wix does the charging, so give the Wix products the same prices.
  * `wixProductId` is the product's ID in Wix Stores. The Buy button stays off until it is set.
  */
-export type Product = { slug: string; name: string; blank: keyof typeof blanks; text: string; back?: string; tag?: Tag; /** Lead with the photo of it being worn, on its page and on the wall. */ photo?: true; prices: number[]; wixProductId: string };
+export type Product = { slug: string; name: string; blank: keyof typeof blanks; text: string; back?: string; tag?: Tag; /** Left off the home page strip, which has one or two things from each line. */ shopOnly?: true; /** Lead with the photo of it being worn, on its page and on the wall. */ photo?: true; prices: number[]; wixProductId: string };
+const HOODIE_PRICES = [48, 48, 48, 48, 48, 51, 54, 57];
 const TEE_PRICES = [31, 31, 31, 31, 34, 37, 39]; // with the small logo below the back collar
 export const PRODUCTS: Product[] = [
   { slug: 'your-brand-on-fire', name: 'Your Brand On Fire', blank: 'tee', back: 'back-tour', prices: [36, 36, 36, 36, 39, 41, 44], wixProductId: 'ccf49aad-4100-4031-971f-6ee4083a6d87',
     text: 'A phoenix rising out of its own flames. Turn it around for the tour dates, from The Spark to The Encore.' },
   { slug: 'cant-ignore-a-fire', name: 'Can’t Ignore a Fire', blank: 'tee', back: 'back-logo', prices: TEE_PRICES, wixProductId: '57829eff-c0eb-4b2c-8a06-82501b708125',
     text: 'One person on an empty road, and the whole horizon going up in front of them.' },
-  { slug: 'theres-smoke', name: 'There’s Smoke Hoodie', blank: 'hoodie', prices: [48, 48, 48, 48, 48, 51, 54, 57], wixProductId: '96f72540-bbbd-4aeb-a33c-0c11711b98b8',
+  { slug: 'theres-smoke', name: 'There’s Smoke Hoodie', blank: 'hoodie', prices: HOODIE_PRICES, wixProductId: '96f72540-bbbd-4aeb-a33c-0c11711b98b8',
     text: 'A phoenix made of nothing but smoke. You know what comes next.' },
   { slug: 'its-good-being-hot', name: 'It’s Good Being Hot', blank: 'tee', tag: 'Most popular', back: 'back-logo', prices: TEE_PRICES, wixProductId: 'b903fc90-c23c-4a2f-8430-e3131cd44db3',
     text: 'A skeleton in a lawn chair, drink in hand, not one bit bothered by the flames.' },
@@ -237,22 +238,37 @@ export const PRODUCTS: Product[] = [
     text: 'The skeleton has a drink, a lawn chair and no plans to move.' },
   { slug: 'poster-theres-smoke', name: 'There’s Smoke Poster', blank: 'poster', prices: [22, 24], wixProductId: '7ee77ded-a88c-4560-a69d-383650143450',
     text: 'A phoenix made of smoke. The fire is up to you.' },
+  // The same hoodie in every line
+  { slug: 'your-brand-on-fire-hoodie', name: 'Your Brand On Fire Hoodie', blank: 'hoodie', shopOnly: true, prices: HOODIE_PRICES, wixProductId: 'a491a905-4696-47ea-aff3-00a102a28d3d',
+    text: 'The phoenix coming up through its own flames, right across the chest.' },
+  { slug: 'cant-ignore-a-fire-hoodie', name: 'Can’t Ignore a Fire Hoodie', blank: 'hoodie', shopOnly: true, prices: HOODIE_PRICES, wixProductId: '15b936bb-b174-43c1-b153-c7ef6e406e5c',
+    text: 'The road, the fire and somebody who isn’t backing up.' },
+  { slug: 'its-good-being-hot-hoodie', name: 'It’s Good Being Hot Hoodie', blank: 'hoodie', shopOnly: true, prices: HOODIE_PRICES, wixProductId: 'f481ca89-6854-44e7-a51f-c519174ce59c',
+    text: 'The skeleton never needed a hoodie. You might.' },
+  { slug: 'burning-desire-hoodie', name: 'Burning Desire Hoodie', blank: 'hoodie', shopOnly: true, prices: HOODIE_PRICES, wixProductId: '1fc20a1c-e180-4439-8219-442cb8a18a90',
+    text: 'The tattoo heart, thorns and roses, for people who run warm anyway.' },
+  { slug: 'too-hot-to-not-hoodie', name: 'Too Hot to Not Hoodie', blank: 'hoodie', shopOnly: true, prices: HOODIE_PRICES, wixProductId: 'f86cc819-919f-4fae-a626-5bd0bf8f301f',
+    text: 'The hot rod, the sunset and a pocket for your keys.' },
+  { slug: 'just-ad-gas-hoodie', name: 'Just Ad Gas Hoodie', blank: 'hoodie', shopOnly: true, prices: HOODIE_PRICES, wixProductId: '2fdb06dd-b250-4d8f-abaf-80dfb0bfda6f',
+    text: 'The gas can with wings, for cold garages and early starts.' },
+  { slug: 'because-you-noticed-hoodie', name: 'Because: You Noticed Hoodie', blank: 'hoodie', shopOnly: true, prices: HOODIE_PRICES, wixProductId: '7c77088d-03f2-460f-ac10-73335bd42cea',
+    text: 'The eye, on something warm. It still doesn’t blink.' },
 ];
 // Going live with a product that has no Wix ID would show a dead Buy button, so the build stops instead.
 const missing = PRODUCTS.filter((p) => !p.wixProductId).map((p) => p.slug);
 if (SHOP.live && missing.length && import.meta.env.PUBLIC_SHOP_PREVIEW !== 'true') throw new Error(`These shop items have no wixProductId: ${missing.join(', ')}`);
 /** The same art on different things: item pages point to the others in the set. */
 export const SAME_ART = [
-  ['your-brand-on-fire', 'your-brand-on-fire-backpack', 'sticker-your-brand-on-fire', 'poster-your-brand-on-fire'],
-  ['just-ad-gas', 'just-ad-gas-tumbler', 'sticker-just-ad-gas', 'poster-just-ad-gas'],
-  ['burning-desire', 'burning-desire-tote', 'burning-desire-candle', 'sticker-burning-desire', 'poster-burning-desire'],
-  ['because-you-noticed', 'you-noticed-mug', 'sticker-because-you-noticed', 'poster-because-you-noticed'],
-  ['its-good-being-hot', 'its-good-being-hot-can-cooler', 'sticker-its-good-being-hot', 'poster-its-good-being-hot'],
-  ['too-hot-to-not', 'too-hot-to-not-trucker', 'sticker-too-hot-to-not', 'poster-too-hot-to-not'],
-  ['theres-smoke', 'theres-smoke-tee', 'sticker-theres-smoke', 'poster-theres-smoke'],
+  ['your-brand-on-fire', 'your-brand-on-fire-hoodie', 'your-brand-on-fire-backpack', 'sticker-your-brand-on-fire', 'poster-your-brand-on-fire'],
+  ['just-ad-gas', 'just-ad-gas-hoodie', 'just-ad-gas-tumbler', 'sticker-just-ad-gas', 'poster-just-ad-gas'],
+  ['burning-desire', 'burning-desire-hoodie', 'burning-desire-tote', 'burning-desire-candle', 'sticker-burning-desire', 'poster-burning-desire'],
+  ['because-you-noticed', 'because-you-noticed-hoodie', 'you-noticed-mug', 'sticker-because-you-noticed', 'poster-because-you-noticed'],
+  ['its-good-being-hot', 'its-good-being-hot-hoodie', 'its-good-being-hot-can-cooler', 'sticker-its-good-being-hot', 'poster-its-good-being-hot'],
+  ['too-hot-to-not', 'too-hot-to-not-hoodie', 'too-hot-to-not-trucker', 'sticker-too-hot-to-not', 'poster-too-hot-to-not'],
+  ['theres-smoke-tee', 'theres-smoke', 'sticker-theres-smoke', 'poster-theres-smoke'],
   ['phoenix-snapback', 'phoenix-beanie', 'phoenix-fanny-pack', 'phoenix-rocks-glass'],
   ['phoenix-high-tops', 'phoenix-high-tops-womens', 'phoenix-flame-socks'],
-  ['cant-ignore-a-fire', 'sticker-cant-ignore-a-fire', 'poster-cant-ignore-a-fire'],
+  ['cant-ignore-a-fire', 'cant-ignore-a-fire-hoodie', 'sticker-cant-ignore-a-fire', 'poster-cant-ignore-a-fire'],
   ['phoenix-swimsuit', 'phoenix-leggings', 'sticker-phoenix-logo'],
 ];
 /**
@@ -272,9 +288,9 @@ const lines: { slug: string; name: string; text: string }[] = [
 export const LINES = lines.map((l) => ({ ...l, items: (SAME_ART.find((set) => set.includes(l.slug)) ?? [l.slug]).map((s) => PRODUCTS.find((p) => p.slug === s)!) }));
 export type Line = (typeof LINES)[number];
 export const [FEATURED, ...others] = PRODUCTS;
-export const RACK = others.filter((p) => BLANKS[p.blank].cut);
+export const RACK = others.filter((p) => BLANKS[p.blank].cut && !p.shopOnly);
 /** Everything that stands on a shelf: the home page's second tab. */
-export const SHELF = others.filter((p) => !BLANKS[p.blank].cut && !WALL[BLANKS[p.blank].group]);
+export const SHELF = others.filter((p) => !p.shopOnly && !BLANKS[p.blank].cut && !WALL[BLANKS[p.blank].group]);
 /** Brandon, Dec 24 2026: anything tagged "On sale" is 10% off. Put the same sale on the product in Wix, which does the charging. */
 export const SALE = 0.1;
 export const SHIPPING = 'Free shipping anywhere in the contiguous US';
@@ -289,10 +305,10 @@ export const FEATURE_CARD: Tag | '' = 'New';
 
 /** Shop page questions. `open` ones aren't decided yet: they show in the preview only. */
 export const SHOP_FAQS: { q: string; a: string; open?: boolean }[] = [
-  { q: 'How do they fit?', a: 'The tees run from S to 4XL. The hoodie runs small, so go one size up. Every shirt, hoodie, swimsuit and leggings page has the measurements, so you can check yours before you order. The high tops come in men’s and women’s US sizes.' },
+  { q: 'How do they fit?', a: 'The tees run from S to 4XL. The hoodies run small, so go one size up. Every shirt, hoodie, swimsuit and leggings page has the measurements, so you can check yours before you order. The high tops come in men’s and women’s US sizes.' },
   { q: 'Do you keep these in stock?', a: 'No. Yours gets printed or stitched after you order it, so nothing sits in a warehouse.' },
   { q: 'What does shipping cost?', a: 'Nothing. Shipping is free anywhere in the contiguous US, which is every state except Alaska and Hawaii.' },
-  { q: 'How long does it take to arrive?', a: 'Every item page shows its own estimate. Most things arrive 3 to 10 days after you order, shirts in 5 to 15, and high tops in 9 to 12. The hoodie and the trucker hat can take up to 4 weeks.' },
+  { q: 'How long does it take to arrive?', a: 'Every item page shows its own estimate. Most things arrive 3 to 10 days after you order, shirts in 5 to 15, and high tops in 9 to 12. Hoodies and the trucker hat can take up to 4 weeks.' },
   { q: 'What if it doesn’t fit or shows up damaged?', a: 'If it shows up damaged or misprinted, send us a photo within 30 days of getting it. We’ll have a new one made and shipped to you free, and you keep the first one. Each one is made just for you, so we can’t take it back for the wrong size or a change of mind. Check the measurements before you order.' },
   { q: 'Can I order these for my whole team?', a: 'Yes. There’s no minimum, so you can order any mix of sizes right here. For 25 or more of the same item, call 281.940.4104 and we’ll work out a price for you.' },
 ];
