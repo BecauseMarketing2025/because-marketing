@@ -20,6 +20,9 @@ const describe = (file: string) => {
   const back = /back/.test(file) ? ', from the back' : '';
   if (/folded/.test(file)) return 'folded';
   if (/hanger/.test(file)) return 'on a hanger';
+  if (/scene/.test(file)) return 'in use';
+  if (/hand/.test(file)) return 'held in the hand';
+  if (/worn/.test(file)) return 'being worn';
   return /model/.test(file) ? `worn by a model${back}` : `another view${back}`;
 };
 const looks = Object.keys(all).filter((k) => k.includes(`/looks/${item.slug}/`)).sort().map((k) => ({ src: all[k].default, text: describe(k.split('/').pop()!) }));
@@ -47,7 +50,7 @@ const pic = { widths: [420, 640, 848], sizes: '(max-width: 860px) 84vw, 560px', 
 </div>
 <style>
   .gal { position: sticky; top: calc(var(--header-h) + 20px); min-width: 0; }
-  .gal__view { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--radius-lg); }
+  .gal__view { container-type: inline-size; display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--radius-lg); }
   .gal__view::-webkit-scrollbar { display: none; }
   .gal__view:focus-visible { outline: 2px solid var(--fire-3); outline-offset: 3px; }
   .gal__slide { position: relative; flex: 0 0 100%; min-width: 0; aspect-ratio: 1 / 1.08; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; background: var(--bg-2); }
@@ -58,11 +61,13 @@ const pic = { widths: [420, 640, 848], sizes: '(max-width: 860px) 84vw, 560px', 
   .item__pic { position: relative; width: 100%; }
   .item__pic[data-cut='hoodie'] { width: 82%; }
   .item__pic :global(img) { width: 100%; filter: drop-shadow(0 26px 28px rgba(30, 8, 2, .45)); }
+  .item__pic:not([data-cut]) { display: grid; place-items: center; }
+  .item__pic:not([data-cut]) :global(img) { width: auto; max-width: 88%; height: auto; max-height: 86cqi; }
   .item__pic--turns { width: 83%; cursor: pointer; }
   .item__pic :global(.is-rear) { position: absolute; inset: 0; }
   .gal__slide :global(.turn) { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 3; }
   .gal__thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
-  .gal__thumbs button { display: grid; place-items: center; width: 76px; height: 82px; padding: 0; border: 2px solid transparent; border-radius: 14px; overflow: hidden; background-color: var(--bg-2); opacity: .7; transition: opacity .3s, border-color .3s; }
+  .gal__thumbs button { display: grid; grid-template: 100% / 100%; place-items: center; width: 76px; height: 82px; padding: 0; border: 2px solid transparent; border-radius: 14px; overflow: hidden; background-color: var(--bg-2); opacity: .7; transition: opacity .3s, border-color .3s; }
   .gal__thumbs button:hover, .gal__thumbs [aria-current='true'] { opacity: 1; }
   .gal__thumbs [aria-current='true'] { border-color: var(--fire-3); }
   .gal__thumbs img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }

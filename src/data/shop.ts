@@ -35,13 +35,64 @@ const blanks = {
     facts: ['Yupoong classic snapback in black', '80% acrylic, 20% wool', 'Structured, six panels, flat bill, green underneath', 'Fits heads 21⅝ to 23⅝ inches around', 'Stitched to order'],
     sizes: ['One size'],
   },
+  trucker: {
+    group: 'Hats', kind: 'Foam trucker hat', noun: 'hat', blank: 'Otto Cap 39-165',
+    facts: ['Foam trucker hat in black', 'Polyester and foam', 'Adjustable snap', 'Printed in full color to order'],
+    sizes: ['One size'],
+  },
+  beanie: {
+    group: 'Hats', kind: 'Embroidered beanie', noun: 'beanie', blank: 'Yupoong 1501KC',
+    facts: ['Yupoong cuffed beanie in black', '100% acrylic', 'Wash it by hand', 'Stitched to order'],
+    sizes: ['One size'],
+  },
+  mug: {
+    group: 'Mugs & drinkware', kind: 'Glossy mug', noun: 'mug', blank: 'Black Glossy Mug, 11 oz',
+    facts: ['Glossy black ceramic', 'No lead or BPA', 'Safe in the dishwasher and microwave', 'Printed to order'],
+    sizes: ['11 oz'],
+  },
+  tumbler: {
+    group: 'Mugs & drinkware', kind: 'Steel tumbler', noun: 'tumbler', blank: 'Stainless Steel Tumbler, 20 oz',
+    facts: ['Stainless steel in black', 'Comes with a lid and a metal straw', 'Wash it by hand', 'Printed to order'],
+    sizes: ['20 oz'],
+  },
+  glass: {
+    group: 'Mugs & drinkware', kind: 'Rocks glass', noun: 'glass', blank: 'Rocks Glass, 10.5 oz', color: '',
+    facts: ['Sturdy clear glass, 3.4 inches tall', 'Wash it by hand', 'Printed to order'],
+    sizes: ['10.5 oz'],
+  },
+  tote: {
+    group: 'Bags', kind: 'Tote bag', noun: 'tote', blank: 'Econscious EC8000',
+    facts: ['100% certified organic cotton in black', '16 x 14½ x 5 inches', 'Holds up to 30 lb', 'Printed to order'],
+    sizes: ['One size'],
+  },
+  hightops: {
+    group: 'Shoes & socks', kind: 'Men’s canvas shoes', noun: 'pair', blank: 'Men’s High Top Canvas Shoes',
+    facts: ['Black canvas with a padded collar', 'Rubber outsole', 'Breathable lining and a soft insole', 'Made to order, so allow 6 to 11 business days'],
+    sizes: ['5', '5.5', '6', '6.5', '7', '7.5', '8', '8.5', '9', '9.5', '10', '10.5', '11', '11.5', '12', '12.5', '13'],
+    fit: 'US men’s sizes.',
+  },
+  socks: {
+    group: 'Shoes & socks', kind: 'Crew socks', noun: 'pair', blank: 'Black Foot Sublimated Socks',
+    facts: ['60% nylon, 22% cotton, 18% spandex', 'Cushioned bottom', 'Ribbed leg', 'Printed to order'],
+    sizes: ['M', 'L', 'XL'],
+  },
+  cooler: {
+    group: 'Extras', kind: 'Can cooler', noun: 'can cooler', blank: 'Can Cooler, regular 12 oz',
+    facts: ['Black neoprene', 'Fits a regular 12 oz can', 'Printed on both sides, to order'],
+    sizes: ['12 oz'],
+  },
+  candle: {
+    group: 'Extras', kind: 'Soy candle', noun: 'candle', blank: 'Glass Jar Soy Wax Candle', color: '',
+    facts: ['Soy wax in a glass jar', 'Unscented', 'Printed to order'],
+    sizes: ['One size'],
+  },
 } satisfies Record<string, Blank>;
 export const BLANKS: Record<keyof typeof blanks, Blank> = blanks;
 
 /**
  * Everything in the shop. The first item is the home page's featured shirt; the other hanging ones fill its rack.
  * Pictures: src/assets/shop/<slug>.webp hangs on the rack, src/assets/shop/real/<slug>.webp is Printful's own picture, on the item page
- * and on the shelves (the snapback uses one picture for both).
+ * and on the shelves (the snapback uses one picture for both). Things that don't hang only need the real/ one.
  * `back` is the rack picture of a printed back, for items that have one in Printful; its item page uses real/<slug>-back.webp. No `back`, no turn button.
  * `tag` is the paper swing tag (Brandon's designs, src/assets/shop/tags). These are samples: before going live, keep only tags that are true.
  * `prices` go with BLANKS sizes in order: whole dollars with US shipping built in (Brandon, Dec 24 2026; workings in project files
@@ -69,6 +120,26 @@ export const PRODUCTS: Product[] = [
     text: 'A black hot rod tearing out of a desert sunset. Check the front plate.' },
   { slug: 'just-ad-gas', name: 'Just Ad Gas', blank: 'tee', tag: 'New', prices: TEE_PRICES, wixProductId: '',
     text: 'A gas can with wings, a lit spout and one letter missing on purpose.' },
+  { slug: 'too-hot-to-not-trucker', name: 'Too Hot to Not Trucker', blank: 'trucker', tag: 'New', prices: [23], wixProductId: '',
+    text: 'The hot rod and the desert sunset, on a foam front made for the drive.' },
+  { slug: 'phoenix-beanie', name: 'Phoenix Beanie', blank: 'beanie', tag: 'New', prices: [24], wixProductId: '',
+    text: 'The phoenix stitched on the cuff, for the two cold weeks a year in Houston.' },
+  { slug: 'you-noticed-mug', name: 'You Noticed Mug', blank: 'mug', tag: 'New', prices: [19], wixProductId: '',
+    text: 'It looks back at you before you’ve had your coffee.' },
+  { slug: 'just-ad-gas-tumbler', name: 'Just Ad Gas Tumbler', blank: 'tumbler', tag: 'New', prices: [42], wixProductId: '',
+    text: 'Twenty ounces of whatever keeps you running.' },
+  { slug: 'phoenix-rocks-glass', name: 'Phoenix Rocks Glass', blank: 'glass', tag: 'New', prices: [20], wixProductId: '',
+    text: 'The phoenix on heavy clear glass. It looks best with something amber behind it.' },
+  { slug: 'burning-desire-tote', name: 'Burning Desire Tote', blank: 'tote', tag: 'New', prices: [28], wixProductId: '',
+    text: 'The tattoo heart on a bag that holds up to 30 pounds. Groceries count.' },
+  { slug: 'phoenix-high-tops', name: 'Phoenix High Tops', blank: 'hightops', tag: 'New', prices: Array(17).fill(71), wixProductId: '',
+    text: 'Black canvas high tops with the phoenix climbing the heels.' },
+  { slug: 'phoenix-flame-socks', name: 'Phoenix Flame Socks', blank: 'socks', tag: 'New', prices: [21, 21, 21], wixProductId: '',
+    text: 'Black feet, with flames climbing up the ankles.' },
+  { slug: 'its-good-being-hot-can-cooler', name: 'It’s Good Being Hot Can Cooler', blank: 'cooler', tag: 'New', prices: [11], wixProductId: '',
+    text: 'The skeleton keeps the heat, and your drink stays cold.' },
+  { slug: 'burning-desire-candle', name: 'Burning Desire Candle', blank: 'candle', tag: 'New', prices: [27], wixProductId: '',
+    text: 'The heart, the thorns and the roses, with a real flame on top.' },
 ];
 export const [FEATURED, ...others] = PRODUCTS;
 export const RACK = others.filter((p) => BLANKS[p.blank].cut);
@@ -86,10 +157,10 @@ export const FEATURE_CARD: Tag | '' = 'New';
 
 /** Shop page questions. `open` ones aren't decided yet: they show in the preview only. */
 export const SHOP_FAQS: { q: string; a: string; open?: boolean }[] = [
-  { q: 'How do they fit?', a: 'The tees run from S to 4XL. The hoodie runs small, so go one size up. Every shirt and hoodie page has the measurements, so you can lay a favorite one flat and compare.' },
+  { q: 'How do they fit?', a: 'The tees run from S to 4XL. The hoodie runs small, so go one size up. Every shirt and hoodie page has the measurements, so you can lay a favorite one flat and compare. The high tops come in men’s sizes only.' },
   { q: 'Do you keep these in stock?', a: 'No. Yours gets printed or stitched after you order it, so nothing sits in a warehouse.' },
   { q: 'What does shipping cost?', a: 'Nothing. Shipping is free anywhere in the contiguous US, which is every state except Alaska and Hawaii.' },
-  { q: 'How long does it take to arrive?', a: 'Usually 5 to 9 business days. Most orders are printed or stitched in 2 to 5 business days, then take 3 or 4 more to reach you.' },
+  { q: 'How long does it take to arrive?', a: 'Usually 5 to 9 business days. Most orders are printed or stitched in 2 to 5 business days, then take 3 or 4 more to reach you. The high tops take longer, usually 6 to 11 business days.' },
   { q: 'What if it doesn’t fit or shows up damaged?', a: 'If it shows up damaged or misprinted, send us a photo within 30 days of getting it, and we’ll replace it or refund you. Each one is made just for you, so we can’t take it back for the wrong size or a change of mind. Check the measurements before you order.' },
   { q: 'Can I order these for my whole team?', a: 'Yes. There’s no minimum, so you can order any mix of sizes right here. For 25 or more of the same item, call 281.940.4104 and we’ll work out a price for you.' },
 ];
