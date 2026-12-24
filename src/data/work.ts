@@ -24,6 +24,8 @@ export type CaseStudy = {
   mobileImage?: ImageMetadata;
   video?: boolean; // has /work/<slug>.webm + .mp4 hover preview
   categories: Category[];
+  /** Extra footer dropdowns for work that has started but isn't part of the case study yet. Doesn't tag the case study or the /portfolio filters. */
+  footerAlso?: Category[];
   palette: [string, string, string]; // bg, accent, ink for the typographic cover when no screenshot
   mark: string; // big letterform for the typographic cover
   headline: string;
@@ -207,6 +209,7 @@ export const WORK: CaseStudy[] = [
   {
     slug: 'school-safety-solutions',
     categories: ['Website Design'],
+    footerAlso: ['SEO'], // SEO engagement just started (Dec 2026): no results to claim yet
     image: shot('school-safety-solutions'),
     mobileImage: shot('school-safety-solutions-mobile'),
     video: true,

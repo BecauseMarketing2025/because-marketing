@@ -26,9 +26,9 @@ const tools = TOOLS.map((t) => ({ href: t.href, name: 'short' in t ? t.short : t
 const calculators = tools.filter((t) => t.name.endsWith('Calculator'));
 const otherTools = tools.filter((t) => !t.name.endsWith('Calculator'));
 
-// Client names stay inside dropdowns, grouped by the same categories as the filters on /portfolio.
+// Client names stay inside dropdowns, grouped by the /portfolio categories (plus `footerAlso`).
 const workLabels = { 'Website Design': 'Websites', 'Application Development': 'Apps', SEO: 'SEO' } as const;
-const workGroups = CATEGORIES.map((c) => ({ label: workLabels[c], items: WORK.filter((w) => w.categories.includes(c)) })).filter((g) => g.items.length);
+const workGroups = CATEGORIES.map((c) => ({ label: workLabels[c], items: WORK.filter((w) => [...w.categories, ...(w.footerAlso ?? [])].includes(c)) })).filter((g) => g.items.length);
 ---
 <footer class="ftr">
   <div class="ftr__big wrap" aria-hidden="true">
