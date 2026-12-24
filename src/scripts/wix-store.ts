@@ -18,6 +18,10 @@ export type Variant = {
 /** "$28.00" reads as $28, like the prices printed on the pages. */
 const tidy = (price = '') => price.replace(/\.00$/, '');
 
+/** Printful names sticker and poster sizes "4x4" and "12×16"; the pages say "4 × 4 in". Sizes here must match BLANKS in data/shop.ts. */
+const readable = (choices: Record<string, string> = {}) =>
+  Object.fromEntries(Object.entries(choices).map(([k, v]) => [k, v.replace(/^([\d.]+)[x×]([\d.]+)$/, '$1 × $2 in')]));
+
 async function post(path: string, body: unknown, token?: string) {
   const res = await fetch(API + path, {
     method: 'POST',
@@ -44,7 +48,7 @@ export async function loadVariants(clientId: string, productId: string): Promise
   return (product.variants ?? [])
     .filter((v: any) => v.variant?.visible !== false)
     .map((v: any) => ({
-      choices: v.choices ?? {},
+      choices: readable(v.choices),
       price: tidy(v.variant?.priceData?.formatted?.discountedPrice),
       amount: Number(v.variant?.priceData?.discountedPrice ?? v.variant?.priceData?.price ?? 0),
       was: v.variant?.priceData?.discountedPrice < v.variant?.priceData?.price ? tidy(v.variant.priceData.formatted?.price) : '',
