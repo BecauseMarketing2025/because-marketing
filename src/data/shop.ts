@@ -28,13 +28,14 @@ export const SHIRTS: Shirt[] = [
  * No prices are decided, so the section shows none.
  */
 const TEE = 'Comfort Colors 1717';
-export type RackItem = { slug: string; name: string; kind: string; blank: string };
+export type RackItem = { slug: string; name: string; kind: string; blank: string; cut: 'tee' | 'hoodie' | 'cap' };
 export const RACK: RackItem[] = [
-  { slug: 'cant-ignore-a-fire', name: 'Can’t Ignore a Fire', kind: 'Heavyweight tee', blank: TEE },
-  { slug: 'theres-smoke', name: 'There’s Smoke', kind: 'Pullover hoodie', blank: 'Cotton Heritage M2580' },
-  { slug: 'its-good-being-hot', name: 'It’s Good Being Hot', kind: 'Heavyweight tee', blank: TEE },
-  { slug: 'because-you-noticed', name: 'Because: You Noticed', kind: 'Heavyweight tee', blank: TEE },
-  { slug: 'burning-desire', name: 'Burning Desire', kind: 'Heavyweight tee', blank: TEE },
-  { slug: 'too-hot-to-not', name: 'Too Hot to Not', kind: 'Heavyweight tee', blank: TEE },
-  { slug: 'just-ad-gas', name: 'Just Ad Gas', kind: 'Heavyweight tee', blank: TEE },
+  { slug: 'cant-ignore-a-fire', name: 'Can’t Ignore a Fire', kind: 'Heavyweight tee', blank: TEE, cut: 'tee' },
+  { slug: 'theres-smoke', name: 'There’s Smoke', kind: 'Pullover hoodie', blank: 'Cotton Heritage M2580', cut: 'hoodie' },
+  { slug: 'its-good-being-hot', name: 'It’s Good Being Hot', kind: 'Heavyweight tee', blank: TEE, cut: 'tee' },
+  { slug: 'because-you-noticed', name: 'Because: You Noticed', kind: 'Heavyweight tee', blank: TEE, cut: 'tee' },
+  { slug: 'phoenix-snapback', name: 'The Phoenix', kind: 'Embroidered snapback', blank: 'Yupoong 6089M', cut: 'cap' },
+  { slug: 'burning-desire', name: 'Burning Desire', kind: 'Heavyweight tee', blank: TEE, cut: 'tee' },
+  { slug: 'too-hot-to-not', name: 'Too Hot to Not', kind: 'Heavyweight tee', blank: TEE, cut: 'tee' },
+  { slug: 'just-ad-gas', name: 'Just Ad Gas', kind: 'Heavyweight tee', blank: TEE, cut: 'tee' },
 ];

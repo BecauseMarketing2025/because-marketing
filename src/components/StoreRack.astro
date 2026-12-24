@@ -1,15 +1,22 @@
 ---
 // Home page store section: a featured tee and snapback, then the rest hanging on a rail that scrolls sideways.
-// Garment pictures live in src/assets/shop/<slug>.webp (transparent). Rail garments have
-// their hanger drawn into the picture, inside the neck opening, so it can never show through the fabric.
+// Rail, hanger and cap hook are Brandon's rack kit (BCM-Rack-v2, src/assets/shop/*.svg), used on its own grid:
+// one unit (--u) scales every part, the rail stays still and hanger + garment scroll together.
+// A garment is two pictures: <cut>-neck.webp (inside of the neck, behind the hanger) and <slug>.webp (in front of it).
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icon from './Icon.astro';
 import { RACK, SHOP } from '../data/shop';
 import tee from '../assets/shop/your-brand-on-fire.webp';
 import hat from '../assets/shop/phoenix-snapback.webp';
+import teeNeck from '../assets/shop/tee-neck.webp';
+import hoodieNeck from '../assets/shop/hoodie-neck.webp';
+import bar from '../assets/shop/bar.svg';
+import hanger from '../assets/shop/hanger.svg';
+import capHook from '../assets/shop/cap-hook.svg';
 
 const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/shop/*.webp', { eager: true });
+const NECK = { tee: teeNeck, hoodie: hoodieNeck, cap: null };
 const img = (slug: string) => imgs[`../assets/shop/${slug}.webp`].default;
 ---
 <section class="rack" id="shirts" aria-labelledby="rack-title">
@@ -34,13 +41,17 @@ const img = (slug: string) => imgs[`../assets/shop/${slug}.webp`].default;
       </div>
     </div>
 
+    <div class="rack__row">
+    <img class="rack__bar" src={bar.src} width="1440" height="10" alt="" />
     <div class="rack__rail" data-rack tabindex="0" role="region" aria-label="All shirts and hats">
       <ul class="rack__track">
         {RACK.map((x) => (
-          <li class="rk">
+          <li class="rk" data-cut={x.cut}>
             <a class="rk__link" href="#shirts">
               <span class="rk__hang">
-                <Image class="rk__img" src={img(x.slug)} alt={`${x.name}, black ${x.kind.toLowerCase()}`} widths={[320, 640, 860]} sizes="(max-width: 435px) 62vw, 270px" loading="lazy" />
+                {NECK[x.cut] && <Image class="rk__neck" src={NECK[x.cut]!} alt="" widths={[360, 720]} sizes="340px" loading="lazy" />}
+                <img class="rk__hanger" src={(x.cut === 'cap' ? capHook : hanger).src} width={x.cut === 'cap' ? 40 : 160} height={x.cut === 'cap' ? 124 : 92} alt="" />
+                <Image class="rk__img" src={img(x.slug)} alt={`${x.name}, black ${x.kind.toLowerCase()}`} widths={[360, 720, 872]} sizes="340px" loading="lazy" />
               </span>
               <span class="rk__name">{x.name}</span>
               <span class="rk__kind">{x.kind}</span>
@@ -48,6 +59,7 @@ const img = (slug: string) => imgs[`../assets/shop/${slug}.webp`].default;
           </li>
         ))}
       </ul>
+    </div>
     </div>
   </div>
   <div class="wrap rack__foot">
@@ -100,20 +112,30 @@ const img = (slug: string) => imgs[`../assets/shop/${slug}.webp`].default;
   .rack__tee { width: 74%; right: 0; top: 0; }
   .rack__hat { width: 42%; left: 0; bottom: 0; transform: rotate(-5deg); }
 
+  .rack__row { --u: clamp(.76px, .0655vw, 1px); position: relative; isolation: isolate; margin-top: clamp(30px, 4vw, 56px); }
+  .rack__bar {
+    position: absolute; z-index: 0; left: 0; top: calc(13 * var(--u)); width: 100%; height: calc(10 * var(--u)); max-width: none;
+    object-fit: fill; border-radius: 999px; pointer-events: none; box-shadow: 0 calc(8 * var(--u)) calc(16 * var(--u)) #2e090976;
+  }
   .rack__rail {
-    margin-top: clamp(30px, 4vw, 56px); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity;
+    position: relative; z-index: 1; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x proximity;
     scroll-padding-inline: var(--gut); --gut: max(20px, calc((100vw - 1240px) / 2));
   }
   .rack__rail::-webkit-scrollbar { display: none; }
   .rack__rail:focus-visible { outline: 2px solid var(--fire-4); outline-offset: -4px; }
-  .rack__track { position: relative; display: flex; gap: clamp(14px, 1.6vw, 26px); width: max-content; margin: 0; padding: 0 var(--gut); list-style: none; }
-  /* the steel rail */
-  .rack__track::before { content: ''; position: absolute; left: 0; right: 0; top: 6px; height: 7px; border-radius: 4px; background: linear-gradient(180deg, #f4e6d6, #8d7a6c 45%, #2b211d); box-shadow: 0 8px 12px rgba(30, 5, 0, .35); }
-  .rk { flex: none; width: clamp(214px, 62vw, 270px); scroll-snap-align: start; }
-  .rk__link { display: block; color: var(--ink); text-decoration: none; }
-  .rk__hang { position: relative; display: block; transform-origin: 47% 10px; transition: transform .9s var(--ease-out); }
-  .rk__img { position: relative; display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 18px rgba(40, 8, 0, .42)); }
-  .rk__name { display: block; margin-top: 16px; font: 800 17px/1.25 var(--display); }
+  .rack__track { display: flex; gap: calc(26 * var(--u)); width: max-content; margin: 0; padding: 0 var(--gut); list-style: none; }
+  .rk { flex: none; width: calc(330 * var(--u)); scroll-snap-align: start; --top: 58; --w: 320; --x: -1; }
+  .rk[data-cut='hoodie'] { width: calc(372 * var(--u)); --top: 33; --w: 374; --x: -3; }
+  .rk[data-cut='cap'] { width: calc(290 * var(--u)); --top: 113; --w: 250; --x: 0; }
+  .rk__link { display: block; color: var(--ink); text-decoration: none; text-align: center; }
+  .rk__hang { position: relative; display: block; height: calc(474 * var(--u)); transform-origin: 50% calc(13 * var(--u)); transition: transform .9s var(--ease-out); }
+  .rk__hang img { position: absolute; display: block; max-width: none; height: auto; margin: 0; transform: translateX(-50%); }
+  .rk__hang .rk__hanger { z-index: 1; top: 0; left: 50%; width: calc(160 * var(--u)); pointer-events: none; }
+  .rk[data-cut='cap'] .rk__hanger { width: calc(40 * var(--u)); }
+  .rk__hang .rk__neck, .rk__hang .rk__img { top: calc(var(--top) * var(--u)); left: calc(50% + var(--x) * var(--u)); width: calc(var(--w) * var(--u)); }
+  .rk__hang .rk__neck { z-index: 0; }
+  .rk__hang .rk__img { z-index: 2; filter: drop-shadow(0 calc(20 * var(--u)) calc(16 * var(--u)) #300c0766); }
+  .rk__name { display: block; margin-top: 10px; font: 800 17px/1.25 var(--display); }
   .rk__kind { display: block; margin-top: 4px; font-size: 14px; color: #ffe9d2; }
   @media (hover: hover) { .rk__link:hover .rk__hang { transform: rotate(-1.6deg); } .rk__link:hover .rk__name { text-decoration: underline; text-underline-offset: 4px; } }
 
