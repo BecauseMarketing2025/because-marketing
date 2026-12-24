@@ -19,6 +19,7 @@ const describe = (file: string) => {
   if (/art|stitch/.test(file)) return 'a close-up of the design';
   const back = /back/.test(file) ? ', from the back' : '';
   if (/folded/.test(file)) return 'folded';
+  if (/hanger/.test(file)) return 'on a hanger';
   return /model/.test(file) ? `worn by a model${back}` : `another view${back}`;
 };
 const looks = Object.keys(all).filter((k) => k.includes(`/looks/${item.slug}/`)).sort().map((k) => ({ src: all[k].default, text: describe(k.split('/').pop()!) }));
