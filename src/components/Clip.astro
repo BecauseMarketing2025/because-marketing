@@ -35,6 +35,6 @@ const { name, still, alt, widths, sizes, eager = false } = Astro.props;
     video.addEventListener('playing', () => { video.classList.add('is-ready'); label(); });
     video.addEventListener('pause', label);
     button.addEventListener('click', () => { wanted = video.paused; if (wanted) play(); else video.pause(); });
-    new IntersectionObserver(([e]) => { if (e.isIntersecting && wanted) play(); else video.pause(); }, { threshold: .5 }).observe(video);
+    new IntersectionObserver((seen) => { if (seen.at(-1)!.isIntersecting && wanted) play(); else video.pause(); }, { threshold: .5 }).observe(video);
   });
 </script>
