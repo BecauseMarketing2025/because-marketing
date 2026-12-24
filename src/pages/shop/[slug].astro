@@ -40,7 +40,7 @@ const jsonLd = !SHOP.live ? [] : [{
   offers: { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: Math.min(...cost), highPrice: Math.max(...cost), offerCount: cost.length, availability: 'https://schema.org/InStock', url: `${SITE.canonical}${path}` },
 }];
 ---
-<Base title={blank.cut ? `${item.name} ${blank.noun[0].toUpperCase() + blank.noun.slice(1)}` : item.name} description={`${item.text} ${blank.facts[0]}, made to order.`} path={path} crumbs={crumbs} noindex={!SHOP.live} jsonLd={jsonLd}>
+<Base title={blank.cut && !/ Tee$/.test(item.name) ? `${item.name} ${blank.noun[0].toUpperCase() + blank.noun.slice(1)}` : item.name} description={`${item.text} ${blank.facts[0]}, made to order.`} path={path} crumbs={crumbs} noindex={!SHOP.live} jsonLd={jsonLd}>
   <section class="item">
     <div class="wrap item__grid">
       <ItemGallery item={item} />

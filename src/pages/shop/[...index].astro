@@ -14,10 +14,10 @@ const crumbs = [{ name: 'Shop', href: '/shop' }];
 const groups = GROUPS.map((name) => ({ name, id: name.toLowerCase().replace(/[^a-z]+/g, '-'), items: PRODUCTS.filter((p) => BLANKS[p.blank].group === name) })).filter((g) => g.items.length);
 const faqs = SHOP_FAQS.filter((f) => !SHOP.live || !f.open);
 ---
-<Base title="Shop: Shirts, Hats & Mugs" description="Tour-style shirts, hats, mugs, bags and shoes from Because Marketing in Houston, TX. Original phoenix and fire art, made to order, with free US shipping." path="/shop" crumbs={crumbs} noindex={!SHOP.live}>
+<Base title="Shop: Shirts, Hats & Mugs" description="Tour-style shirts, hats, mugs, bags and shoes from Because Marketing in Houston, TX. Original phoenix and fire art, made to order, with free shipping in the contiguous US." path="/shop" crumbs={crumbs} noindex={!SHOP.live}>
   <PageHero compact logo crumbs={crumbs} title="<em>Fire</em> merch." lead="Original phoenix and flame art on things you’ll actually use. Each one is made when you order it.">
-    <p class="shop__ship"><Icon name="truck" /> {SHIPPING}</p>
-    {!SHOP.live && <p class="shop__note">Preview. Nothing is for sale yet. The paper tags are samples.</p>}
+    <p class="shop__ship"><Icon name="truck" /> Free shipping</p>
+    <p class="shop__note">{SHIPPING}.</p>
   </PageHero>
   <div class="shop">
     {groups.length > 1 && (
@@ -41,5 +41,5 @@ const faqs = SHOP_FAQS.filter((f) => !SHOP.live || !f.open);
   .shop__group h2 { margin-block: 0 clamp(40px, 4vw, 56px); }
   .shop__ship { display: inline-flex; align-items: center; gap: 12px; margin: 24px 0 0; padding: 11px 20px 11px 16px; border-radius: 999px; border: 1px solid rgba(255, 174, 43, .45); background: rgba(255, 106, 19, .12); font-weight: 700; }
   .shop__ship :global(svg) { flex: none; width: 24px; height: 24px; color: var(--fire-3); }
-  .shop__note { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+  .shop__note { margin: 18px 0 0; font-size: 15px; color: var(--ink-2); }
 </style>

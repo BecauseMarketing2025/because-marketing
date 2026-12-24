@@ -140,6 +140,8 @@ export const PRODUCTS: Product[] = [
     text: 'A black hot rod tearing out of a desert sunset. Check the front plate.' },
   { slug: 'just-ad-gas', name: 'Just Ad Gas', blank: 'tee', tag: 'New', prices: TEE_PRICES, wixProductId: '',
     text: 'A gas can with wings, a lit spout and one letter missing on purpose.' },
+  { slug: 'theres-smoke-tee', name: 'There’s Smoke Tee', blank: 'tee', tag: 'New', prices: TEE_PRICES, wixProductId: '',
+    text: 'The smoke phoenix, on a shirt for Houston weather.' },
   { slug: 'too-hot-to-not-trucker', name: 'Too Hot to Not Trucker', blank: 'trucker', tag: 'New', prices: [23], wixProductId: '',
     text: 'The hot rod and the desert sunset, on a foam front made for the drive.' },
   { slug: 'phoenix-beanie', name: 'Phoenix Beanie', blank: 'beanie', tag: 'New', prices: [24], wixProductId: '',
