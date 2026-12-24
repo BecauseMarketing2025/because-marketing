@@ -3,7 +3,7 @@
 export const SHOP = {
   live: false,
   /** Public client ID of the headless (OAuth) app on the Wix site that holds the store. Safe to publish. */
-  wixClientId: '',
+  wixClientId: '6bde9aa9-ca45-457f-aab0-206ebde6783d',
 };
 
 export type Shirt = {

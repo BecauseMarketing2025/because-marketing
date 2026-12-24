@@ -137,7 +137,7 @@ const ready = !!clientId && !!productId;
       button.textContent = 'Opening checkout…';
       try {
         const quantity = Number(form.querySelector<HTMLInputElement>('[name=qty]')!.value);
-        location.assign(await checkoutUrl(client, product, v.id, quantity));
+        location.assign(await checkoutUrl(client, product, v.cartOptions, quantity));
       } catch (err) {
         console.error(err);
         refresh();
