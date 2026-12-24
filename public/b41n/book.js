@@ -155,7 +155,7 @@ function buildPages() {
   if (!single) P.push({ ...poster(byId['breaking-through'].col, byId['breaking-through']), key: 'p-shortlist', name: 'Shortlist' });
   P.push(page('contact', 'paper contact', `${wide(sky('singles', 1))}<div class="mid"><h2>Let’s get a song cut</h2><a class="pill" href="mailto:${EMAIL}?subject=B41N%20song%20catalog"><span>Email Brandon</span></a><p class="mail">${EMAIL}</p></div><div class="links">${LINKS.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div><p class="fine">© ${new Date().getFullYear()} B41N. All rights reserved.</p>`, 'Contact'));
   if (!single) P.push(page('end2', 'paper hard end', mosaic));
-  P.push(page('back', 'cover hard back', `<div class="full" style="background-image:url(img/form/back-p.webp)"></div>${foilLogo}<p class="by">becausemarketing.net</p>`, 'Back cover'));
+  P.push(page('back', 'cover hard back', `<div class="full" style="background-image:url(img/form/back-p.webp)"></div>${foilLogo}<p class="by web">becausemarketing.net/b41n</p>`, 'Back cover'));
 
   pages = P; at = {};
   P.forEach((p, i) => { p.i = i; at[p.key] = i; (p.ids || []).forEach((id) => { at[id] = i; }); });

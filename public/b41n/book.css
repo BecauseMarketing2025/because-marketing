@@ -419,6 +419,7 @@ dialog{background:#fff;border-color:#1d1b1914;box-shadow:0 30px 90px #4a423847}d
 .tracks .play em{font-size:17px!important}.tracks time,#results time{font-size:16px!important}.deck time{font-size:16.5px!important}.page>footer b{font-size:17px;line-height:1}
 .pbar time{font-size:16px;min-width:36px}#where{font-size:16px}
 .single .deck time{font-size:15px!important}
+.by.web{font-variant-ligatures:none}
 /* song pages: every picture is one size and carries its title, light on deep color or dark on pale */
 .page.songs{--pic:446px;--wash:42 19 7;--ttl:#fff8ec}.single .page.songs{--pic:clamp(218px,calc(var(--h) - 366px),360px)}
 .page.songs.k-blood-and-bones{--wash:52 14 8}.page.songs.k-lipstick-letters{--wash:48 4 16}.page.songs.k-neon-vibes{--wash:22 12 74}.page.songs.k-retrospective{--wash:12 32 44}
