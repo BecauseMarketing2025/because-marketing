@@ -55,3 +55,4 @@ faq:
 <li>Conversions tracked (see <a href="/post/how-to-track-marketing-results">Click-2-Client tracking</a>).</li>
 </ul>
 <p>Want to see what better conversion could be worth? Try the <a href="/site-design-estimator">Website ROI Calculator</a>. We build offer-specific landing pages as part of our <a href="/services/lead-generation">Lead Generation and SEO service</a>, and pair them with ads tested the way we describe in <a href="/post/google-ads-vs-facebook-ads-for-small-business">Google Ads vs. Facebook Ads</a>.</p>
+<p>Want the whole site working this hard? Read <a href="/post/brochure-website-vs-lead-generation-website">brochure website vs. lead generation website</a>.</p>

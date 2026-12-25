@@ -40,3 +40,4 @@ faq:
 <p>You can't improve what you don't track. Record when each lead arrives and when the first real contact happens. Review the average weekly. Then compare close rates for fast and slow responses. The difference usually convinces the whole team.</p>
 <h2>What is a faster response worth?</h2>
 <p>If faster follow-up turns even one or two more leads a month into customers, what does that add up to over a year? Run it through the <a href="/marketing-roi-calculator">Marketing ROI Calculator</a>. Then let our <a href="/services/marketing-automation">marketing automation team</a> build the routing, texts and follow-up for you.</p>
+<p>After the first reply, keep going: <a href="/post/how-to-follow-up-with-leads">a simple follow-up plan</a> and <a href="/post/follow-up-email-after-no-response">follow-up email templates for when leads go quiet</a>.</p>

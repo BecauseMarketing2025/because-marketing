@@ -56,3 +56,4 @@ faq:
 <h2>Beyond investors</h2>
 <p>The same storytelling structure works for sales decks, partner pitches and proposals: problem, solution, proof, plan, ask. If you're pitching customers rather than investors, focus traction on results for clients like them.</p>
 <p>Need a deck that raises the money or wins the contract? See our <a href="/services/pitch-decks-sales-materials">pitch decks and sales materials service</a>, and grab the free <a href="/strategy-guide">Marketing Strategy Guide</a> for how we think about selling.</p>
+<p>More on decks: <a href="/post/power-of-a-great-pitch-deck">the power of a great pitch deck (and how to design one)</a> and <a href="/post/sales-deck-vs-pitch-deck">sales deck vs. pitch deck</a>.</p>

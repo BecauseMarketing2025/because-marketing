@@ -19,6 +19,8 @@ const blog = defineCollection({
     // Free tool promoted at the end of the post (a calculator path from TOOLS in data/blog.ts).
     tool: z.string().optional(),
     // Questions answered at the end of the post, also published as FAQPage structured data.
+    // Search phrases the post targets, published as BlogPosting keywords.
+    keywords: z.array(z.string()).default([]),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     // Interactive block (see src/components/tools). Shown where the post has <!--widget-->, otherwise after the body.
     widget: z.enum(['ideas', 'redesign-checklist', 'seo-cost', 'package-builder', 'marketing-check']).optional(),
