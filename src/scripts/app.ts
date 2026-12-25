@@ -2,6 +2,7 @@
 // readable and navigable without it. Work is deferred, passive and paused when off-screen.
 
 import { sparks } from './spark';
+import { dropdowns } from './drop';
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('a11y-motion');
 const $ = <T extends Element = HTMLElement>(s: string, el: ParentNode = document) => el.querySelector<T>(s);
@@ -1043,7 +1044,7 @@ function calcSteps() {
       next.hidden = cur === n - 1;
       // On the last step, phones get a jump down to the results (on wide screens they sit right beside the form).
       res.hidden = cur !== n - 1;
-      if (focus) steps[cur].querySelector<HTMLElement>('input, select, textarea')?.focus({ preventScroll: true });
+      if (focus) $$('input, select, textarea', steps[cur]).find((el) => el.getClientRects().length)?.focus({ preventScroll: true });
       // If the top of the form scrolled away, bring it back so the new questions start in view.
       const top = form.getBoundingClientRect().top;
       if (focus && top < 70) scrollTo({ top: scrollY + top - 100, behavior: reduced ? 'auto' : 'smooth' });
@@ -1055,6 +1056,7 @@ function calcSteps() {
   });
 }
 
+dropdowns(); // before the steps, so each step can focus its first visible field
 calcSteps();
 sparks();
 intro();

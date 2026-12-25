@@ -29,7 +29,7 @@ const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social me
   </div>
   {variant === 'project' && <>
     <fieldset class="lf__fs"><legend>What can we help with?</legend>
-      <div class="seg">{services.map((s, i) => <><input type="checkbox" name="services" id={`${name}-s${i}`} value={s} /><label for={`${name}-s${i}`}>{s}</label></>)}</div>
+      <div class="seg" data-drop>{services.map((s, i) => <><input type="checkbox" name="services" id={`${name}-s${i}`} value={s} /><label for={`${name}-s${i}`}>{s}</label></>)}</div>
     </fieldset>
     <div class="lf__grid">
       <div class="field"><label for={`${name}-budget`}>Budget</label>
@@ -70,14 +70,14 @@ const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social me
     <div class="field"><label for={`${name}-q4`}>Three websites you love (and why)</label><textarea class="textarea" id={`${name}-q4`} name="inspiration"></textarea></div>
     <div class="field"><label for={`${name}-q5`}>Who are your top competitors?</label><input class="input" id={`${name}-q5`} name="competitors" /></div>
     <fieldset class="lf__fs"><legend>What do you already have?</legend>
-      <div class="seg">{['Logo', 'Brand colors & fonts', 'Photos', 'Written copy', 'Domain name', 'Hosting'].map((s, i) => <><input type="checkbox" name="assets" id={`${name}-a${i}`} value={s} /><label for={`${name}-a${i}`}>{s}</label></>)}</div>
+      <div class="seg" data-drop>{['Logo', 'Brand colors & fonts', 'Photos', 'Written copy', 'Domain name', 'Hosting'].map((s, i) => <><input type="checkbox" name="assets" id={`${name}-a${i}`} value={s} /><label for={`${name}-a${i}`}>{s}</label></>)}</div>
     </fieldset>
     <div class="field"><label for={`${name}-q6`}>Features you need</label><input class="input" id={`${name}-q6`} name="features" placeholder="Booking, store, blog, portal, calculators…" /></div>
     <div class="field"><label for={`${name}-q7`}>Launch date and budget</label><input class="input" id={`${name}-q7`} name="timing_budget" /></div>
   </>}
   <fieldset class="lf__fs lf__spark" data-spark>
     <legend>Quick human check: finish our tagline. <span class="lf__tag">Your Brand On <span data-blank>____</span></span> *</legend>
-    <div class="seg">{sparks.map(([v, e, l]) => <><input type="radio" name="spark" id={`${name}-k-${v}`} value={v} required /><label for={`${name}-k-${v}`}><span aria-hidden="true">{e}</span> {l}</label></>)}</div>
+    <div class="seg" data-drop>{sparks.map(([v, e, l]) => <><input type="radio" name="spark" id={`${name}-k-${v}`} value={v} required /><label for={`${name}-k-${v}`}><span aria-hidden="true">{e}</span> {l}</label></>)}</div>
     <input type="hidden" name="t" value="" data-t />
   </fieldset>
   {variant === 'guide'
@@ -157,6 +157,7 @@ const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social me
   .lf__tag { display: inline-block; margin-left: 4px; font: 800 14px/1 var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); }
   .lf__spark.is-lit .lf__tag { background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .lf__spark.is-wrong .seg input:checked + label { background: transparent; color: var(--ink-2); border-color: #a33; }
+  .lf__spark.is-wrong .select { border-color: #a33; }
   .lf__fine { margin: -8px 0 0; font-size: 13px; }
   .lf__alt { margin: 0; font-size: 14px; } .lf__alt a { color: var(--ink); }
   .lf__status { margin: 0; min-height: 1em; color: var(--fire-3); font-weight: 600; } .lf__status :global(a) { color: var(--ink); }

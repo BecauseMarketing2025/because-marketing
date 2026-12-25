@@ -1,6 +1,7 @@
 ---
 // "What kind of marketing help do I need?" A four-question picker that recommends consultant, agency,
 // hybrid (fractional) or DIY, with the reasoning shown.
+import { drop } from '../../data/drop';
 import { u } from '../../data/url';
 const qs = [
   { id: 'need', q: 'What do you need most right now?', opts: [['plan', 'A plan and direction'], ['do', 'Someone to do the work'], ['both', 'Both']] },
@@ -15,7 +16,7 @@ const qs = [
     <div class="calc" data-hp>
       <form class="calc__form card" onsubmit="return false">
         {qs.map((q, k) => (
-          <fieldset><legend>{q.q}</legend><div class="seg">{q.opts.map(([v, l], j) => <><input type="radio" name={`hp-${q.id}`} id={`hp-${q.id}-${v}`} value={v} checked={j === (k === 0 ? 2 : 1)} /><label for={`hp-${q.id}-${v}`}>{l}</label></>)}</div></fieldset>
+          <fieldset><legend>{q.q}</legend><div class="seg" data-drop={drop(q.opts.map((o) => o[1]))}>{q.opts.map(([v, l], j) => <><input type="radio" name={`hp-${q.id}`} id={`hp-${q.id}-${v}`} value={v} checked={j === (k === 0 ? 2 : 1)} /><label for={`hp-${q.id}-${v}`}>{l}</label></>)}</div></fieldset>
         ))}
       </form>
       <div class="calc__res" aria-live="polite">

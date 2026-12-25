@@ -62,7 +62,7 @@ const ld = [{
         <span class="btn btn--fire btn--sm">Build my plan <Icon name="arrow" /></span>
       </a>
       <div class="grp-head" style="margin-top:56px"><h2 class="h2">By industry</h2><p class="muted">Every industry buys differently.</p></div>
-      <ul class="inds">{INDUSTRIES.map((it) => <li><a class="pill" href={u(`/industries/${it.slug}`)}><Icon name={it.icon} />{it.name}</a></li>)}</ul>
+      <ul class="inds" aria-label="Services by industry" data-drop="Choose an industry">{INDUSTRIES.map((it) => <li><a class="pill" href={u(`/industries/${it.slug}`)}><Icon name={it.icon} />{it.name}</a></li>)}</ul>
     </div>
   </section>
 

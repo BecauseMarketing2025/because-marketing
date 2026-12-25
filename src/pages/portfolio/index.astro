@@ -16,9 +16,9 @@ const ld = [{
   <PageHero kicker="Case studies" title="Work that’s<br/><em>on fire.</em>" lead="A few of the brands we’ve helped light up. Every project starts with the same question: what does winning look like for you?" crumbs={[{ name: 'Work', href: '/portfolio' }]} />
   <section class="section--tight">
     <div class="wrap">
-      <div class="filters" role="group" aria-label="Filter case studies" data-filters hidden>
-        <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All work <span>{WORK.length}</span></button>
-        {CATEGORIES.map((c) => <button type="button" class="chip" data-filter={c} aria-pressed="false">{c} <span>{WORK.filter((w) => w.categories.includes(c)).length}</span></button>)}
+      <div class="filters" role="group" aria-label="Filter case studies" data-filters data-drop hidden>
+        <button type="button" class="chip is-on" data-filter="all" data-label={`All work (${WORK.length})`} aria-pressed="true">All work <span>{WORK.length}</span></button>
+        {CATEGORIES.map((c) => <button type="button" class="chip" data-filter={c} data-label={`${c} (${WORK.filter((w) => w.categories.includes(c)).length})`} aria-pressed="false">{c} <span>{WORK.filter((w) => w.categories.includes(c)).length}</span></button>)}
       </div>
     </div>
     <div class="wrap work-grid" data-work-grid>
@@ -66,6 +66,7 @@ const ld = [{
 </script>
 <style>
   .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: clamp(24px, 3vw, 40px); }
+  :global(.drop):has(+ .filters) { margin-bottom: 24px; }
   .chip { display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); font: 600 14px/1 var(--body); cursor: pointer; transition: all .3s var(--ease-out); }
   .chip span { font-size: 12px; color: var(--muted); }
   .chip:hover { border-color: var(--fire-3); color: var(--ink); }

@@ -78,7 +78,7 @@ const ld = [
   <section class="section--tight">
     <div class="wrap">
       <h2 class="h3">Other industries we serve</h2>
-      <ul class="oth">{others.map((o) => <li><a class="pill" href={u(`/industries/${o.slug}`)}>{o.name}</a></li>)}</ul>
+      <ul class="oth" aria-label="Other industries we serve" data-drop="Choose an industry">{others.map((o) => <li><a class="pill" href={u(`/industries/${o.slug}`)}>{o.name}</a></li>)}</ul>
     </div>
   </section>
   <CTA />

@@ -18,8 +18,8 @@ const ld = [{
 ---
 <Base title="Marketing Blog: Marketing Cheat Codes" description="Marketing Cheat Codes: plain-talk marketing strategy, sales psychology, reviews, social media and cause marketing advice for small business from Because Marketing founder Brandon Bain." path="/blog" crumbs={[{ name: 'Blog', href: '/blog' }]} jsonLd={ld}>
   <PageHero kicker="The blog" title="Marketing<br/><em>cheat codes.</em>" lead="Plain-talk strategy from the field. Steal it, use it, tell us how it went." crumbs={[{ name: 'Blog', href: '/blog' }]}>
-    <nav class="cats" aria-label="Blog categories" data-reveal style="--d:3">
-      <a class="pill pill--fire" href={u('/blog')} aria-current="page">All</a>
+    <nav class="cats" aria-label="Blog categories" data-drop data-reveal style="--d:3">
+      <a class="pill pill--fire" href={u('/blog')} aria-current="page" data-label="All articles">All</a>
       {CATEGORIES.filter((c) => used.has(c.slug)).map((c) => <a class="pill" href={u(`/blog/categories/${c.slug}`)}>{c.label}</a>)}
     </nav>
   </PageHero>

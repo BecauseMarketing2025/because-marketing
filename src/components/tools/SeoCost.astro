@@ -1,6 +1,7 @@
 ---
 // SEO cost calculator for /post/how-much-does-seo-cost: five choices -> a typical market price range.
 // Prices are market averages (SEO_COST in data/calculators.ts), never our own.
+import { drop } from '../../data/drop';
 import { u } from '../../data/url';
 import { SEO_COST } from '../../data/calculators';
 import EmailResults from '../calc/EmailResults.astro';
@@ -18,7 +19,7 @@ const qs = [
   <div class="calc sc__calc" data-sc data-m={JSON.stringify(SEO_COST)}>
     <form class="calc__form card" onsubmit="return false">
       {qs.map((f) => (
-        <fieldset><legend>{f.q}</legend><div class="seg">
+        <fieldset><legend>{f.q}</legend><div class="seg" data-drop={drop(f.o.map((o) => o[1]))}>
           {f.o.map(([v, l]) => <><input type="radio" name={`sc-${f.k}`} id={`sc-${f.k}-${v}`} value={v} data-i={f.k} checked={v === f.on} /><label for={`sc-${f.k}-${v}`}>{l}</label></>)}
         </div></fieldset>
       ))}
