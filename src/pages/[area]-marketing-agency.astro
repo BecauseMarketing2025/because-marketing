@@ -111,6 +111,7 @@ const ld = [
   .ah { position: relative; min-height: min(92svh, 860px); display: flex; align-items: flex-end; overflow: hidden; padding: calc(var(--header-h) + 40px) 0 clamp(28px, 4vw, 48px); isolation: isolate; }
   .ah :global(.ah__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
   .ah__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--bg) 0%, rgba(11, 10, 12, .78) 38%, rgba(11, 10, 12, .25) 72%, rgba(11, 10, 12, .6) 100%), linear-gradient(90deg, rgba(11, 10, 12, .72), transparent 70%); }
+  @media (max-width: 720px) { .ah__shade { background: linear-gradient(to top, var(--bg) 0%, rgba(11, 10, 12, .8) 40%, rgba(11, 10, 12, .55) 75%, rgba(11, 10, 12, .72) 100%); } }
   .ah__in { flex: none; }
   .ah__t { max-width: 15ch; }
   .ah__t :global(em) { font-style: normal; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }

@@ -695,4 +695,8 @@ export const KATY = { slug: 'katy', name: 'Katy', county: 'West of Houston', lat
 
 /** Real photos of each place, all free to reuse. Files are in src/assets/areas/<slug>.jpg; credit is required by most licenses. */
 export type AreaPhoto = { alt: string; caption: string; author: string; license: string; licenseUrl?: string; source: string; pos?: string };
-export const AREA_PHOTOS: Record<string, AreaPhoto> = {};
+export const AREA_PHOTOS: Record<string, AreaPhoto> = {
+  'pearland': { alt: 'Red Southern Pacific caboose beside the restored railroad depot in Pearland, Texas', caption: 'Pearland’s old railroad depot.', author: 'Patrick Feller', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0', source: 'https://commons.wikimedia.org/wiki/File:GCSF_depot_Pearland_Texas.jpg', pos: '60% 55%' },
+  'sugar-land': { alt: 'The Imperial Sugar silos and brick Char House in Sugar Land, Texas', caption: 'The Imperial Sugar refinery, where Sugar Land got its name.', author: 'Jim Evans', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:The_Sugar_Land_Refinery.jpg', pos: '58% 50%' },
+  'conroe': { alt: 'Lake Conroe at sunset, seen from a boat', caption: 'Lake Conroe on the Fourth of July.', author: 'Trey Perry', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0', source: 'https://commons.wikimedia.org/wiki/File:Lake_Conroe_on_July_4th.jpg', pos: '50% 45%' },
+};
