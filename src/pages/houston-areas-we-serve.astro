@@ -1,0 +1,46 @@
+---
+// Hub that links every Greater Houston service-area page, so Google can reach them without a menu or footer link.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+import AreaLocator from '../components/areas/AreaLocator.astro';
+import { AREAS, AREAS_HUB, AREA_PHOTOS, KATY, areaHref } from '../data/areas';
+import { SITE } from '../data/site';
+import { u, canonical } from '../data/url';
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/areas/*.jpg', { eager: true });
+const crumbs = [{ name: 'Areas we serve', href: AREAS_HUB }];
+const plain = (s: string) => s.replace(/<[^>]+>/g, '');
+const list = [...AREAS.map((a) => ({ slug: a.slug, name: a.name, text: plain(a.headline) })), { slug: KATY.slug, name: KATY.name, text: 'Cinco Ranch, Fulshear, Brookshire and the I-10 west corridor.' }];
+const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Houston areas served by Because Marketing', itemListElement: list.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: `${a.name} marketing agency`, url: canonical(areaHref(a.slug)) })) }];
+---
+<Base title="Houston Areas We Serve | Local Marketing Agency" description={`Because Marketing is based in Houston and serves ${AREAS.length + 1} areas across the region, from River Oaks and the Heights to Conroe, Sugar Land and Baytown. Find yours.`} path={AREAS_HUB} crumbs={crumbs} jsonLd={ld}>
+  <PageHero compact kicker="Greater Houston" title="One city. <em>Many hometowns.</em>" lead="A plan that works in Montrose can fall flat in Tomball. Pick your part of Houston to see what makes it different and how we help businesses there." crumbs={crumbs} />
+  <section class="section--tight"><div class="wrap hm"><AreaLocator /></div></section>
+  <section class="section--tight">
+    <div class="wrap">
+      <h2 class="h2">Find your area</h2>
+      <div class="grid hg">
+        {list.map((a) => {
+          const img = files[`../assets/areas/${a.slug}.jpg`]?.default;
+          return (
+            <a class="card card--glow hg__c" href={u(areaHref(a.slug))}>
+              {img && <Image src={img} alt={AREA_PHOTOS[a.slug]?.alt ?? ''} widths={[400, 700]} sizes="(max-width: 700px) 92vw, 380px" loading="lazy" decoding="async" style={AREA_PHOTOS[a.slug]?.pos ? `object-position:${AREA_PHOTOS[a.slug].pos}` : undefined} />}
+              <strong>{a.name}</strong><span class="muted">{a.text}</span>
+            </a>
+          );
+        })}
+      </div>
+      <p class="muted hg__n">Because Marketing is based in {SITE.city}, Texas. We serve businesses in all of these areas and clients across the country. Photo credits are on each area’s page.</p>
+    </div>
+  </section>
+  <CTA />
+</Base>
+<style>
+  .hm { max-width: 980px; }
+  .hg { margin-top: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
+  .hg__c { display: grid; gap: 8px; align-content: start; text-decoration: none; }
+  .hg__c :global(img) { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; margin-bottom: 8px; }
+  .hg__c strong { font: 850 21px/1.15 var(--display); }
+  .hg__n { margin-top: 28px; }
+</style>

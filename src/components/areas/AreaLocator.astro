@@ -1,0 +1,59 @@
+---
+// Map of Greater Houston with every service-area page as a pin. Real relative positions, simplified roads.
+// Pins are plain links, so the map also connects the pages to each other for visitors and for Google.
+import { AREAS, KATY, areaHref } from '../../data/areas';
+import { u } from '../../data/url';
+interface Props { current?: string; near?: string[] }
+const { current, near = [] } = Astro.props;
+const W = 760, H = 720, C = { lat: 29.76, lng: -95.37 }, S = 800;
+const xy = (lat: number, lng: number) => ({ x: 390 + (lng - C.lng) * S * 0.868, y: 485 - (lat - C.lat) * S });
+const pts = [...AREAS, KATY].map((a) => ({ ...a, ...xy(a.lat, a.lng), label: ('pin' in a && a.pin) || a.name, href: u(areaHref(a.slug)) }));
+// Label side, chosen by hand where neighbors are close together.
+const side: Record<string, 'l' | 'r' | 't' | 'b'> = { 'river-oaks': 't', montrose: 'b', 'galleria-uptown': 'l', 'bellaire-west-university': 'b', 'houston-heights': 't', memorial: 'b', 'energy-corridor': 't', 'downtown-midtown': 'r', katy: 't', 'sugar-land': 'b', 'missouri-city': 'r', 'clear-lake': 'r', 'league-city': 'r', friendswood: 'l', pearland: 'l', spring: 'r', 'richmond-rosenberg': 'b', baytown: 't' };
+const mid = xy(C.lat, C.lng);
+---
+<nav class:list={['al card', { 'al--all': !current }]} aria-label="Map of Houston areas we serve">
+  <svg viewBox={`0 0 ${W} ${H}`}>
+    <defs><radialGradient id="alGlow"><stop offset="0" stop-color="#ff6a13" stop-opacity=".34" /><stop offset="1" stop-color="#ff6a13" stop-opacity="0" /></radialGradient></defs>
+    <circle cx={mid.x} cy={mid.y} r="300" fill="url(#alGlow)" />
+    <g class="al__roads" aria-hidden="true">
+      <ellipse cx={mid.x - 20} cy={mid.y} rx="66" ry="58" /><ellipse cx={mid.x - 14} cy={mid.y - 2} rx="160" ry="142" /><ellipse cx={mid.x - 14} cy={mid.y - 4} rx="300" ry="270" stroke-dasharray="7 8" />
+      <path d={`M0 ${mid.y - 8} L${mid.x} ${mid.y - 4} L${W} ${mid.y - 14}`} />
+      <path d={`M${mid.x - 66} 0 L${mid.x} ${mid.y} L${mid.x + 330} ${H}`} />
+      <path d={`M${mid.x + 175} 0 L${mid.x} ${mid.y} L20 ${mid.y + 175}`} />
+      <path d={`M40 ${mid.y - 250} L${mid.x - 60} ${mid.y - 40}`} />
+      <path d={`M${mid.x} ${mid.y} L${mid.x + 20} ${H}`} />
+    </g>
+    {pts.map((p) => {
+      const s = side[p.slug] ?? 'r', on = p.slug === current;
+      const t = { r: { x: p.x + 13, y: p.y + 5, a: 'start' }, l: { x: p.x - 13, y: p.y + 5, a: 'end' }, t: { x: p.x, y: p.y - 13, a: 'middle' }, b: { x: p.x, y: p.y + 25, a: 'middle' } }[s];
+      if (p.slug === 'galleria-uptown') t.y += 10; // clears the Memorial label
+      return (
+        <a href={p.href} class:list={['al__p', { 'is-on': on, 'is-near': near.includes(p.slug) }]} aria-current={on ? 'page' : undefined} aria-label={`${p.name} marketing`}>
+          <circle class="al__hit" cx={p.x} cy={p.y} r="17" />
+          {on && <circle class="al__pulse" cx={p.x} cy={p.y} r="12" />}
+          <circle class="al__dot" cx={p.x} cy={p.y} r={on ? 9 : 6} />
+          <text x={t.x} y={t.y} text-anchor={t.a}>{p.label}</text>
+        </a>
+      );
+    })}
+  </svg>
+</nav>
+<style>
+  .al { padding: 0; overflow: hidden; background: var(--bg-2); }
+  .al svg { display: block; width: 100%; height: auto; }
+  .al__roads { fill: none; stroke: rgba(246, 242, 236, .13); stroke-width: 2; }
+  .al__p { text-decoration: none; }
+  .al__hit { fill: transparent; }
+  .al__dot { fill: var(--fire-3); transition: r .2s; }
+  .al__p text { fill: var(--ink-2); font: 600 14.5px/1 var(--body); paint-order: stroke; stroke: var(--bg-2); stroke-width: 4px; stroke-linejoin: round; }
+  .al__p:hover text, .al__p:focus-visible text { fill: var(--fire-3); }
+  .al__p:hover .al__dot, .al__p:focus-visible .al__dot { r: 9; }
+  .al__p.is-near text { fill: var(--ink); }
+  .al__p.is-on .al__dot { fill: #fff6d6; stroke: var(--fire-2); stroke-width: 4; }
+  .al__p.is-on text { fill: var(--fire-3); font-weight: 800; font-size: 19px; }
+  .al__pulse { fill: none; stroke: var(--fire-2); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: alPulse 2.4s ease-out infinite; }
+  @keyframes alPulse { from { transform: scale(.8); opacity: .9; } to { transform: scale(2.6); opacity: 0; } }
+  @media (max-width: 640px) { .al__p text { font-size: 19px; } .al__p.is-on text { font-size: 25px; } .al:not(.al--all) .al__p:not(.is-on):not(.is-near) text { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .al__pulse { animation: none; } }
+</style>
