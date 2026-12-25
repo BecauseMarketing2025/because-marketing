@@ -66,6 +66,10 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
     title: 'Marketing Consultant: What They Do, Cost & When to Hire',
     description: 'What a marketing consultant does, what one costs, the questions to ask before you hire and when you don’t need one. A plain guide for small business owners.',
   },
+  '/post/small-business-marketing-packages': {
+    title: 'Marketing Package Pricing: What Small Businesses Pay For',
+    description: 'How small business marketing packages are priced, what each level usually includes, what to ask before you sign and the red flags to avoid.',
+  },
   '/post/website-redesign-seo-checklist': {
     title: 'Website Redesign SEO Checklist (Free & Printable)',
     description: 'Free website redesign SEO checklist you can tick off and print: URL mapping, 301 redirects, content, launch day and the first month, so you keep your Google rankings.',
