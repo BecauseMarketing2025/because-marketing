@@ -30,7 +30,7 @@ const describe = (file: string) => {
   if (/on-/.test(file)) return file.replace(/^\d-|\.\w+$/g, '').replace('on-', 'on a ');
   if (/flat/.test(file)) return 'laid flat';
   if (/model/.test(file)) return `on a model${back}`;
-  if (/lifestyle/.test(file)) return /Mugs|candles/.test(blank.group) ? 'in use' : 'on a model';
+  if (/lifestyle/.test(file)) return /Mugs|candles/.test(blank.group) ? 'in use' : `on a model${back}`;
   return `another view${back}`;
 };
 const looks = Object.keys(all).filter((k) => k.includes(`/looks/${item.slug}/`) || (item.back === 'back-logo' && k.includes('/looks/back-logo/')))
