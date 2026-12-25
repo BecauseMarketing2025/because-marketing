@@ -378,7 +378,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
   {
     slug: 'small-business-marketing',
     name: 'Small Business Marketing',
-    title: 'Small Business Marketing Services & Packages | Because Marketing',
+    title: 'Small Business Marketing Company | Because Marketing',
     description:
       'Full-service small business marketing: website, brand, Google, SEO, ads, social and email, planned and run by one team. Houston-based small business marketing company serving the U.S.',
     kicker: 'Small Business Marketing',
@@ -409,7 +409,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
 <tr><td><strong>Growth</strong></td><td>Local SEO and content, Google Ads, review system, email follow-up</td><td>The basics are solid and you want more leads</td></tr>
 <tr><td><strong>Full stack</strong></td><td>Everything above plus social, video and a fractional CMO</td><td>You want one team to run all of marketing</td></tr>
 </tbody></table>
-<p>We price each plan after a free call, based on what you need. Only need social? <a href="/services/social-media-packages">Build a social media package</a>. Read <a href="/post/small-business-marketing-packages">what’s in a small business marketing package and what it costs</a>.</p>`,
+<p><a href="/services/marketing-packages">Compare the marketing packages and build your own</a>. We price each one around what you choose. Only need social? <a href="/services/social-media-packages">Build a social media package</a>. Read <a href="/post/small-business-marketing-packages">what’s in a small business marketing package and what it costs</a>.</p>`,
       },
       {
         h: 'How much should a small business spend on marketing?',
@@ -448,6 +448,92 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
     posts: ['marketing-ideas-for-small-business', 'small-business-marketing-packages', 'how-much-should-a-small-business-spend-on-marketing'],
   },
   {
+    slug: 'marketing-packages',
+    name: 'Marketing Packages',
+    title: 'Marketing Packages for Small Business | Because Marketing',
+    description:
+      'Compare small business marketing packages side by side: Foundation, Growth and Full-service. Pick what you need, build your package and get a price for exactly that.',
+    kicker: 'Marketing Packages',
+    headline: 'Marketing packages <em>built around you.</em>',
+    intro:
+      'Three starting points, one team. See what each package covers, swap in what you need and leave out what you don’t. Then send it over and we’ll price that exact package.',
+    answer: {
+      q: 'What is included in a small business marketing package?',
+      a: 'A small business marketing package bundles the services you need at your stage. A Foundation package usually covers your brand, website, Google Business Profile and tracking. A Growth package adds SEO, content, reviews and email follow-up. A Full-service package adds social media, video and ongoing strategy, so one team runs all of it.',
+      points: ['Compare three packages side by side', 'Swap services in or out', 'Priced around your choices', 'One team, one monthly report'],
+    },
+    widget: 'packages',
+    compare: {
+      title: 'Compare the three packages',
+      lead: 'Use these as a starting point. The builder below lets you mix them.',
+      cols: ['Foundation', 'Growth', 'Full-service'],
+      rows: [
+        { label: 'Good fit when', cells: ['You’re new, or your website is holding you back', 'The basics are solid and you want more leads', 'You want one team to run all of your marketing'] },
+        { label: 'Brand and website', cells: ['Logo or brand refresh and a website', 'Landing pages and website improvements', 'Ongoing design and website updates'] },
+        { label: 'Google and local search', cells: ['Google Business Profile set up', 'Local SEO and a review system', 'Local SEO, reviews and AI search'] },
+        { label: 'Content', cells: ['Your main website pages', 'Regular articles and service pages', 'Articles, social media and video'] },
+        { label: 'Lead follow-up', cells: ['Forms that reach you right away', 'Email follow-up', 'Email, text and CRM automation'] },
+        { label: 'Reporting', cells: ['Call and form tracking', 'Monthly report', 'Monthly report and strategy call'] },
+        { label: 'How it’s usually billed', cells: ['One-time project', 'Monthly', 'Monthly, plus projects'] },
+      ],
+    },
+    deliverables: [
+      { name: 'Brand & website', text: 'A look people remember and a site built to turn visitors into calls.' },
+      { name: 'Google Business Profile & reviews', text: 'A complete profile and a steady way to ask happy customers for reviews.' },
+      { name: 'SEO & content', text: 'Service pages, local pages and articles that answer what your buyers search.' },
+      { name: 'Social media & video', text: 'On-brand posts and short video for the platforms your buyers use.' },
+      { name: 'Email & automation', text: 'Fast replies to new leads and follow-up that doesn’t depend on your memory.' },
+      { name: 'Tracking & reporting', text: 'Calls, forms and leads by source, in a report written in plain English.' },
+    ],
+    outcomes: ['A clear plan', 'No services you won’t use', 'One team accountable'],
+    sections: [
+      {
+        h: 'How much do marketing packages cost?',
+        html: `<p>It depends on what’s inside, so we price the package you build instead of posting a number that won’t fit. These move the price most:</p>
+<ul>
+<li><strong>How many services you choose.</strong> Fewer done well beats many done thinly.</li>
+<li><strong>How much is new.</strong> A new brand and website is a bigger start than improving what you have.</li>
+<li><strong>How competitive your market is.</strong> More rivals means more content and SEO work.</li>
+<li><strong>How hands-on we are.</strong> We can set it up for you, run it with you or run all of it.</li>
+</ul>
+<p>Websites can be paid with a 50% deposit and the rest on delivery, or over 12 months at 0% interest. If you add ads, the ad spend is separate and goes straight to the platform.</p>
+<p>Want a budget first? Try the <a href="/spend-calculator">marketing budget calculator</a>, or read <a href="/post/small-business-marketing-packages">how marketing packages are priced</a>.</p>`,
+      },
+      {
+        h: 'Which package should you start with?',
+        html: `<ul>
+<li><strong>People can’t find you, or your site looks dated.</strong> Start with Foundation. Sending traffic to a weak website wastes money.</li>
+<li><strong>Your site is good but the phone is quiet.</strong> Choose Growth. SEO, reviews and follow-up build on what you have.</li>
+<li><strong>You’re doing marketing at night and on weekends.</strong> Look at Full-service, and hand over the whole list.</li>
+</ul>
+<p>Still not sure? The <a href="/marketing-channel-finder">marketing channel finder</a> shows which channels suit your business in nine quick questions.</p>`,
+      },
+      {
+        h: 'Only need one part?',
+        html: `<p>You don’t have to buy a bundle. Start with <a href="/services/social-media-packages">social media packages</a>, <a href="/websites">website design</a>, <a href="/services/seo">SEO</a> or <a href="/brand">branding</a>, and add more later.</p>`,
+      },
+    ],
+    process: {
+      title: 'From pick list to plan',
+      steps: [
+        { name: 'Build it', text: 'Choose your services in the builder and send it to us.' },
+        { name: 'Talk it through', text: 'We reply within one business day and ask about your goals.' },
+        { name: 'Get your price', text: 'One quote for your exact package, with the scope in writing.' },
+        { name: 'Start', text: 'We begin with the pieces everything else depends on.' },
+      ],
+    },
+    faqs: [
+      { q: 'How much does a marketing package cost for a small business?', a: 'It depends on the services, your market and how much we run for you. Build your package on this page and we’ll send a price for that exact list. There’s no charge for the quote.' },
+      { q: 'Can I customize a marketing package?', a: 'Yes. Foundation, Growth and Full-service are starting points. Add or remove any service in the package builder.' },
+      { q: 'What is the best marketing package for a new business?', a: 'Usually Foundation: a clear brand, a website that turns visitors into calls, a complete Google Business Profile and tracking. Add growth services once those are working.' },
+      { q: 'Am I locked into a contract?', a: 'You can end a service contract early under our Happiness Guarantee by paying half of what’s left. That payment is held for 12 months as a credit toward another 12-month service.' },
+      { q: 'Do you work with businesses outside Houston?', a: 'Yes. We’re based in Houston, TX and work with businesses across the United States.' },
+    ],
+    tool: { href: '/services/marketing-packages#package-builder', label: 'Build my package' },
+    work: ['truly-guided-plumbing', 'rohmtek', 'bedhead-marketing'],
+    posts: ['small-business-marketing-packages', 'how-much-should-a-small-business-spend-on-marketing', 'marketing-agency-vs-freelancer-vs-in-house'],
+  },
+  {
     slug: 'social-media-packages',
     name: 'Social Media Packages',
     title: 'Social Media Marketing Packages for Small Business',
@@ -480,7 +566,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
 <tr><td><strong>Growth</strong></td><td>More frequent posting, short video or replies handled, and offers planned around your seasons</td><td>You have the basics and want social to bring in leads</td></tr>
 <tr><td><strong>Full service</strong></td><td>Several platforms, regular video, community management and paid ads</td><td>You want one team to run all of it</td></tr>
 </tbody></table>
-<p>These are starting points. The builder above lets you mix them.</p>`,
+<p>These are starting points. The builder above lets you mix them. Need more than social? See our <a href="/services/marketing-packages">small business marketing packages</a>.</p>`,
       },
       {
         h: 'How much do social media packages cost?',

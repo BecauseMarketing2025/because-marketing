@@ -1,7 +1,7 @@
 ---
 title: "Small Business Marketing Packages: What's Included and What They Cost"
 date: 2026-12-20T13:40:00.000Z
-updated: 2026-12-23T12:00:00.000Z
+updated: 2026-12-25T12:00:00.000Z
 excerpt: "What's actually in a small business marketing package? Here's how packages are usually structured, what each level includes, how pricing works and how to avoid paying for things you don't need."
 description: "Small business marketing packages explained: foundation, growth and full-service levels, what's included, how agencies price them, what to budget and how to pick the right package."
 categories: ["getting-started"]
@@ -31,7 +31,7 @@ faq:
 <tr><td><strong>Full-service</strong></td><td>Everything above plus social media, video, strategy and a dedicated lead</td><td>Owners who want one team to run all of marketing</td></tr>
 </tbody>
 </table>
-<p>See how we build these on our <a href="/services/small-business-marketing">small business marketing</a> page, including a plan builder that puts the steps in order for you. Only need social? See our <a href="/services/social-media-packages">social media packages for small business</a>.</p>
+<p>Ready to compare? See our <a href="/services/marketing-packages">small business marketing packages</a> side by side, or use the <a href="/services/small-business-marketing">small business marketing</a> plan builder to put the steps in order. Only need social? See our <a href="/services/social-media-packages">social media packages for small business</a>.</p>
 <!--widget-->
 <h2>How marketing packages are priced</h2>
 <ul>

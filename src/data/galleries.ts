@@ -138,5 +138,6 @@ export const HERO_IMAGES: Record<string, { img: string; caption?: string }> = {
   'website-redesign': { img: 'etx-mock.jpg', caption: 'East Texas Truck & Tire: one site on every screen' },
   'marketing-consulting': { img: 'guide-know-buyer.jpg' },
   'small-business-marketing': { img: 'logos-wall.jpg' },
+  'marketing-packages': { img: 'truly-guided-plumbing-home.jpg', caption: 'Truly Guided Plumbing: website by Because Marketing' },
   'social-media-packages': { img: 'fb-page-imac.jpg' },
 };

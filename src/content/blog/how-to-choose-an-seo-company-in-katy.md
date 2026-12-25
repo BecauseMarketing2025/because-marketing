@@ -56,4 +56,4 @@ faq:
 </ul>
 <h2>Best SEO company, or best fit?</h2>
 <p>The "best SEO company in Katy" is the one whose plan you understand, whose reporting you trust and whose results you can verify. Price matters too. Our guide to <a href="/post/how-much-does-seo-cost">what SEO costs</a> gives realistic ranges so you can spot a quote that's too good, or too much.</p>
-<p>We're a Katy marketing agency, so yes, we'd love the call. But use these questions on us too. See our <a href="/services/seo">SEO services</a> and <a href="/katy-marketing-agency">what we do for Katy businesses</a>, or start with <a href="/post/what-is-seo-small-business-guide">what SEO is</a> if you're new to it.</p>
+<p>We're a Katy marketing agency, so yes, we'd love the call. But use these questions on us too. See our <a href="/services/seo">SEO services</a> and <a href="/katy-marketing-agency">our Katy SEO and marketing work</a>, or start with <a href="/post/what-is-seo-small-business-guide">what SEO is</a> if you're new to it.</p>
