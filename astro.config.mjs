@@ -51,7 +51,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => {
-        if (/\/(404|thank-you|hero-match|services-story)(\/|$)/.test(page)) return false;
+        if (/\/(404|thank-you|order-received|hero-match|services-story)(\/|$)/.test(page)) return false;
         const cat = page.match(/\/blog\/categories\/([^/]+)/);
         return !cat || usedCategories.has(cat[1]);
       },

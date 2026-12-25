@@ -19,7 +19,7 @@ const KEY = 'bcm-cart', SENT = 'bcm-cart-sent';
 const DONE = 30 * 60 * 1000;
 let lines: Line[] = [];
 
-// Wix doesn't tell this site when an order is paid, so a cart that went to checkout over half an hour ago is let go.
+// An order empties its cart (orderPlaced). If the shopper never comes back from checkout, the cart is let go after half an hour.
 try {
   if (Date.now() - Number(localStorage.getItem(SENT) ?? Infinity) > DONE) { localStorage.removeItem(KEY); localStorage.removeItem(SENT); }
   const kept = JSON.parse(localStorage.getItem(KEY) ?? '[]');
@@ -53,4 +53,12 @@ export function setQuantity(key: string, quantity: number) {
 }
 export function markSent() {
   try { localStorage.setItem(SENT, String(Date.now())); } catch { /* as above */ }
+}
+/** Empties a cart that went to checkout once its order is in. A cart that wasn't part of the order stays. */
+export function orderPlaced(products: string[]) {
+  let sent = null;
+  try { sent = localStorage.getItem(SENT); } catch { /* as above */ }
+  if (!sent || !lines.some((l) => products.includes(l.product))) return;
+  lines = [];
+  save();
 }
