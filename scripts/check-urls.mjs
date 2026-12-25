@@ -68,3 +68,12 @@ const problems = [
 ];
 if (problems.length) { console.error('SITEMAP:\n  ' + problems.join('\n  ')); process.exit(1); }
 console.log('Every indexable page and post is in the sitemap.');
+
+// Site search: every page in the sitemap must be searchable, and nothing else (no noindex pages).
+const searchable = new Set(JSON.parse(readFileSync('dist/search/index.json', 'utf8')).map((p) => p.u));
+const searchProblems = [
+  ...[...listed].filter((p) => !searchable.has(p)).map((p) => `${p} is missing from the site search`),
+  ...[...searchable].filter((p) => !listed.has(p)).map((p) => `${p} is in the site search but not in the sitemap`),
+];
+if (searchProblems.length) { console.error('SEARCH:\n  ' + searchProblems.join('\n  ')); process.exit(1); }
+console.log(`Site search: ${searchable.size} pages.`);

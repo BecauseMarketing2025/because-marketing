@@ -48,6 +48,7 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path); // the guide has i
     </nav>
 
     <div class="hdr__cta">
+      <button class="hdr__search" type="button" data-search-open aria-haspopup="dialog" aria-label="Search the site" title="Search"><Icon name="search" /></button>
       <a class="hdr__phone" href={SITE.phoneHref}><Icon name="phone" /><span>{SITE.phone}</span></a>
       <a class="btn btn--fire btn--sm hdr__start" href={u('/project-submit-form')} aria-label="Start a project"><Icon name="rocket" /><span>Start a project</span></a>
       {shopVisible && <button class="hdr__cart" type="button" data-cart-open hidden><Icon name="bag" /><span data-cart-count></span></button>}
@@ -187,6 +188,7 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path); // the guide has i
   <!-- ===== Mobile menu ===== -->
   <div class="mm" id="mobile-menu" data-mobile hidden style={`--mark:url(${u('/brand/phoenix-mark.png')})`}>
     <nav class="mm__inner" aria-label="Mobile">
+      <button class="mm__search" type="button" data-search-open aria-haspopup="dialog"><Icon name="search" /> Search the site</button>
       {shopVisible && <ShopCallout variant="card" />}
       <details class="mm__group">
         <summary>Services</summary>
@@ -246,6 +248,9 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path); // the guide has i
   .hdr__cta { display: flex; align-items: center; gap: 14px; }
   .hdr__phone { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; color: var(--ink-2); text-decoration: none; }
   .hdr__phone :global(svg) { width: 16px; height: 16px; color: var(--fire-3); }
+  .hdr__search { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); color: var(--ink); transition: background .2s, border-color .2s; }
+  .hdr__search:hover { background: rgba(255,255,255,.09); border-color: rgba(255,106,19,.6); }
+  .hdr__search :global(svg) { width: 20px; height: 20px; }
   .hdr__cart { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); color: var(--ink); cursor: pointer; }
   .hdr__cart[hidden] { display: none; }
   .hdr__cart :global(svg) { width: 21px; height: 21px; }
@@ -332,6 +337,8 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path); // the guide has i
   @keyframes mmIn { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .mm__group[open] li { animation: none; } }
   .mm__inner { padding: 12px var(--gutter) 40px; display: grid; gap: 4px; }
+  .mm__search { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; margin-bottom: 14px; padding: 0 18px; border: 1px solid var(--line-2); border-radius: 999px; background: rgba(255,255,255,.05); color: var(--ink-2); font-weight: 600; text-align: left; }
+  .mm__search :global(svg) { width: 20px; height: 20px; color: var(--fire-3); }
   .mm__group { border-bottom: 1px solid var(--line); }
   .mm__group summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 18px 0; font: 850 28px/1 var(--display); font-stretch: 108%; text-transform: uppercase; }
   .mm__group summary::-webkit-details-marker { display: none; }
@@ -346,7 +353,8 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path); // the guide has i
   .mm__phone { display: inline-flex; gap: 8px; align-items: center; justify-content: center; padding: 12px; color: var(--ink-2); text-decoration: none; font-weight: 600; }
   .mm__phone :global(svg) { width: 16px; }
 
-  @media (max-width: 1100px) { .hdr__phone { display: none; } }
+  @media (max-width: 1160px) { .hdr__phone { display: none; } }
+  @media (max-width: 1020px) { .hdr__trigger { padding: 0 12px; } .hdr__cta { gap: 9px; } }
   @media (max-width: 960px) {
     .hdr__nav, .mega, .hdr-blur { display: none !important; }
     .hdr__burger { display: block; }
@@ -359,6 +367,8 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path); // the guide has i
     .hdr__start span { display: none; }
     .hdr__start :global(svg) { display: block; width: 23px; height: 23px; }
   }
-  @media (max-width: 420px) { .hdr__cta { gap: 9px; } }
-  @media (max-width: 345px) { .hdr__start { display: none; } } /* no room; the menu has the same button */
+  @media (max-width: 440px) { .hdr__bar { gap: 12px; } }
+  /* No room for four buttons on a small phone: while the bag shows, search is at the top of the menu instead. */
+  @media (max-width: 410px) { .hdr__search:has(~ .hdr__cart:not([hidden])) { display: none; } }
+  @media (max-width: 355px) { .hdr__start { display: none; } } /* no room; the menu has the same button */
 </style>

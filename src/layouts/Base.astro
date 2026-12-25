@@ -6,6 +6,7 @@ import Intro from '../components/Intro.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import A11yMenu from '../components/A11yMenu.astro';
 import Cart from '../components/Cart.astro';
+import Search from '../components/Search.astro';
 import ChatWidget from '../components/ChatWidget.astro';
 import { SITE } from '../data/site';
 import { u, canonical } from '../data/url';
@@ -147,6 +148,7 @@ const ld = [org, ...(path === '/' ? [website] : []), ...(breadcrumb ? [breadcrum
   <CookieConsent />
   <A11yMenu />
   <ChatWidget />
+  <Search />
   {shopVisible && <Cart />}
   <script>
     import '../scripts/app.ts';

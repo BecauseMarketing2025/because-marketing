@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { readdirSync, readFileSync } from 'node:fs';
+import searchIndex from './src/integrations/search-index.mjs';
 import { legacyRedirects } from './src/data/redirects.mjs';
 
 // Blog categories with no posts are noindexed, so keep them out of the sitemap too.
@@ -67,5 +68,6 @@ export default defineConfig({
         return item;
       },
     }),
+    searchIndex(),
   ],
 });
