@@ -108,7 +108,7 @@ const ld = [org, ...(path === '/' ? [website] : []), ...(breadcrumb ? [breadcrum
   <meta name="twitter:image" content={ogImage} />
   <meta property="fb:admins" content="because.marketing" />
 
-  <script is:inline set:html={`/* Accessibility menu settings (A11yMenu.astro), applied before first paint. */try{var a=JSON.parse(localStorage.getItem('bm-a11y')||'{}'),h=document.documentElement;if(a.size)h.classList.add('a11y-t'+a.size);(a.on||[]).forEach(function(k){h.classList.add('a11y-'+k)});if(localStorage.getItem('bm-a11y-min'))h.classList.add('bm-a11y-min')}catch(e){}`} />
+  <script is:inline set:html={`/* Accessibility menu settings (A11yMenu.astro), applied before first paint. */try{var a=JSON.parse(localStorage.getItem('bm-a11y')||'{}'),h=document.documentElement;if(a.size)h.classList.add('a11y-t'+a.size);(a.on||[]).forEach(function(k){h.classList.add('a11y-'+k)});}catch(e){}`} />
   <script is:inline set:html={`document.documentElement.classList.add('js');/* Logo intro plays on every entry from outside the site and on reload, not on clicks between pages. */try{var r=document.referrer,s=false;try{s=!!r&&new URL(r).origin===location.origin}catch(e){}var n=performance.getEntriesByType('navigation')[0],t=n&&n.type;if((t==='reload'||(!s&&t!=='back_forward'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.documentElement.classList.contains('a11y-motion')){document.documentElement.classList.add('intro')}}catch(e){}`} />
   {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
   {SITE.ga4 && (

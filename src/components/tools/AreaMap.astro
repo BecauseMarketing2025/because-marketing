@@ -25,7 +25,7 @@ const { areas } = Astro.props;
   </div>
   <div class="am__pins" role="tablist" aria-label="Areas we serve around Katy">
     {areas.map((a, i) => (
-      <button class:list={['am__pin', { 'is-on': i === 0 }]} style={`left:${a.x}%;top:${a.y}%`} data-area={a.id} role="tab" aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`am-${a.id}`} type="button"><i></i><span>{a.name}</span></button>
+      <button class:list={['am__pin', { 'is-on': i === 0, 'am__pin--w': a.x < 15, 'am__pin--e': a.x > 78 }]} style={`left:${a.x}%;top:${a.y}%`} data-area={a.id} role="tab" aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`am-${a.id}`} type="button"><i></i><span>{a.name}</span></button>
     ))}
   </div>
   <div class="am__info">
@@ -54,9 +54,9 @@ const { areas } = Astro.props;
   .am__map svg { width: 100%; height: auto; }
   .am__rd { fill: var(--muted); font: 700 13px/1 var(--body); letter-spacing: .06em; }
   .am__pins { grid-column: 1; grid-row: 1; position: relative; align-self: stretch; }
-  .am__pin { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(14,12,16,.85); color: var(--ink); font: 700 13px/1 var(--body); white-space: nowrap; transition: background .2s, border-color .2s, transform .3s var(--ease-out); }
+  .am__pin { position: absolute; transform: translate(var(--tx, -50%), -50%); display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(14,12,16,.85); color: var(--ink); font: 700 13px/1 var(--body); white-space: nowrap; transition: background .2s, border-color .2s, transform .3s var(--ease-out); }
   .am__pin i { width: 12px; height: 12px; border-radius: 50%; background: var(--fire-3); box-shadow: 0 0 0 4px rgba(255,174,43,.2); }
-  .am__pin:hover { transform: translate(-50%, -50%) scale(1.06); border-color: var(--fire-2); }
+  .am__pin:hover { transform: translate(var(--tx, -50%), -50%) scale(1.06); border-color: var(--fire-2); }
   .am__pin.is-on { background: var(--fire); color: #140700; border-color: transparent; }
   .am__pin.is-on i { background: #fff6d6; box-shadow: 0 0 0 4px rgba(255,255,255,.35), 0 0 18px #fff; animation: amPulse 1.6s ease-in-out infinite; }
   @keyframes amPulse { 50% { box-shadow: 0 0 0 8px rgba(255,255,255,.15), 0 0 24px #fff; } }
@@ -66,6 +66,7 @@ const { areas } = Astro.props;
   .am__card p:last-child { margin: 0; }
   @media (max-width: 860px) {
     .am { grid-template-columns: 1fr; }
+    .am__pin--w { --tx: -14px; } .am__pin--e { --tx: -60%; } /* labels near an edge open inward, so none is cut off */
     .am__pin span { font-size: 11px; }
     .am__pin { padding: 5px 9px 5px 6px; }
     .am__info { grid-row: 2; }

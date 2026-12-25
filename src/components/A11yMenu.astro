@@ -1,6 +1,6 @@
 ---
-// Accessibility menu (icon: the International Symbol of Access, the wheelchair user): a round button fixed to the bottom-left corner (the chat widget owns bottom-right).
-// It opens a panel of display settings. Each one is a class on <html> (html.a11y-<key>), saved in
+// Accessibility settings: a panel under the header, opened by any [data-a11y-open] button (header on wide screens,
+// menu on phones; Brandon wanted no floating buttons). Each one is a class on <html> (html.a11y-<key>), saved in
 // localStorage under "bm-a11y" and re-applied by a tiny inline script in Base.astro's <head> before first
 // paint, so a choice carries across pages with no flash. These settings help visitors; they don't replace
 // the site's own accessible markup (alt text, labels, contrast, keyboard support).
@@ -14,16 +14,6 @@ const OPTIONS = [
 ];
 ---
 <div class="a11y" data-a11y>
-  <button class="a11y__btn" type="button" aria-expanded="false" aria-controls="a11y-panel" data-a11y-toggle>
-    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="9" cy="3.6" r="2.1" fill="currentColor"/><path d="M9 7.6v5.6h5.6l2.7 6.3h2.2M9 10h4.6M5.4 11.6a5.7 5.7 0 1 0 8.1 7.6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span class="sr-only">Accessibility settings</span>
-  </button>
-  <button class="a11y__min" type="button" data-a11y-min aria-label="Shrink the accessibility button" title="Shrink">
-    <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 2.5l7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-  </button>
-  <button class="a11y__pill" type="button" data-a11y-restore aria-label="Show the accessibility button" title="Accessibility">
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="9" cy="3.6" r="2.1" fill="currentColor"/><path d="M9 7.6v5.6h5.6l2.7 6.3h2.2M9 10h4.6M5.4 11.6a5.7 5.7 0 1 0 8.1 7.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </button>
   <div class="a11y__panel" id="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-title" hidden>
     <div class="a11y__head">
       <h2 id="a11y-title">Accessibility</h2>
@@ -55,12 +45,7 @@ const OPTIONS = [
 </div>
 
 <style>
-  .a11y { position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: calc(max(16px, env(safe-area-inset-bottom)) + var(--cc-h, 0px)); z-index: 99; transition: bottom .3s var(--ease-out); }
-  :global(html.intro) .a11y { visibility: hidden; }
-  .a11y__btn { display: grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 50%; color: #140700; background: var(--fire); box-shadow: 0 10px 30px -8px rgba(255, 90, 20, .7), 0 0 0 2px rgba(11, 10, 12, .8); transition: transform .2s var(--ease-out); }
-  .a11y__btn:hover { transform: scale(1.06); }
-  .a11y__btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 50%; }
-  .a11y__panel { position: absolute; left: 0; bottom: 64px; width: min(340px, calc(100vw - 32px)); max-height: calc(100dvh - 170px - var(--cc-h, 0px)); overflow: auto; padding: 18px; border-radius: var(--radius); background: var(--bg-2); border: 1px solid var(--line-2); box-shadow: var(--shadow); color: var(--ink); font: 400 15px/1.4 var(--body); }
+  .a11y__panel { position: fixed; z-index: 105; top: calc(var(--header-h) * var(--a11y-iz, 1) + 8px); right: max(16px, env(safe-area-inset-right)); width: min(340px, calc(100vw * var(--a11y-iz, 1) - 32px)); max-height: calc((100dvh - var(--header-h)) * var(--a11y-iz, 1) - 24px - var(--cc-h, 0px)); overflow: auto; padding: 18px; border-radius: var(--radius); background: var(--bg-2); border: 1px solid var(--line-2); box-shadow: var(--shadow); color: var(--ink); font: 400 15px/1.4 var(--body); }
   .a11y__panel[hidden] { display: none; }
   .a11y__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
   .a11y__head h2 { font: 800 20px/1 var(--display); margin: 0; }
@@ -80,28 +65,14 @@ const OPTIONS = [
   .a11y__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; font-size: 14px; }
   .a11y__reset { border: 1px solid var(--line-2); background: transparent; border-radius: 999px; padding: 8px 16px; font-weight: 600; }
   .a11y__foot a { color: var(--ink-2); }
-  @media (max-width: 600px) { .a11y__btn { width: 46px; height: 46px; } .a11y__panel { bottom: 58px; } }
-
-  /* × badge on the button's top-right corner. The visible dot is small; ::before widens the tap area. */
-  .a11y__min { position: absolute; top: -6px; right: -6px; display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1.5px solid var(--line-2); background: var(--bg-2); color: var(--ink); box-shadow: 0 2px 8px rgba(0, 0, 0, .5); opacity: .9; transition: transform .2s var(--ease-out), opacity .2s; }
-  .a11y__min::before { content: ''; position: absolute; inset: -9px; }
-  .a11y__min:hover { opacity: 1; transform: scale(1.12); }
-  .a11y__min:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-  .a11y__pill { display: none; }
-
-  /* Tucked away: only a slim fire pill on the left edge shows; it slides out a little on hover. */
-  :global(html.bm-a11y-min) .a11y { left: 0; }
-  :global(html.bm-a11y-min) :is(.a11y__btn, .a11y__min, .a11y__panel) { display: none; }
-  :global(html.bm-a11y-min) .a11y__pill { display: grid; place-items: center; width: 30px; height: 44px; padding: 0 2px 0 0; border: 0; border-radius: 0 999px 999px 0; color: #140700; background: var(--fire); box-shadow: 0 6px 18px -6px rgba(255, 90, 20, .7), 0 0 0 1.5px rgba(11, 10, 12, .8); opacity: .85; transform: translateX(-4px); transition: transform .2s var(--ease-out), opacity .2s; }
-  :global(html.bm-a11y-min) .a11y__pill:hover { opacity: 1; transform: translateX(0); }
-  :global(html.bm-a11y-min) .a11y__pill:focus-visible { opacity: 1; transform: translateX(0); outline: 3px solid var(--ink); outline-offset: 2px; }
-
   /* ---------- The settings themselves (classes on <html>) ---------- */
   /* Text size: every font size on the site is in px, so scaling is done with zoom on the page body. */
-  :global(html.a11y-t1 body) { zoom: 1.12; }
-  :global(html.a11y-t2 body) { zoom: 1.25; }
-  :global(html.a11y-t3 body) { zoom: 1.4; }
-  :global(html.a11y-t-1 body) { zoom: .92; }
+  :global(html.a11y-t1) { --a11y-z: 1.12; --a11y-iz: .892857; }
+  :global(html.a11y-t2) { --a11y-z: 1.25; --a11y-iz: .8; }
+  :global(html.a11y-t3) { --a11y-z: 1.4; --a11y-iz: .714286; }
+  :global(html.a11y-t-1) { --a11y-z: .92; --a11y-iz: 1.086957; }
+  :global(body) { zoom: var(--a11y-z, 1); }
+  /* The header bar keeps its own size (--a11y-iz undoes the zoom), so the menu and these settings can never be pushed off screen. */
 
   /* High contrast: pure black and white, and the fire gradient (used for buttons and gradient headline words)
      becomes one solid bright yellow, so gradient text turns into solid, readable text. */
@@ -127,11 +98,11 @@ const OPTIONS = [
 </style>
 
 <script>
+  import { openers } from '../scripts/opener';
   const KEY = 'bm-a11y';
   const root = document.documentElement;
   const box = document.querySelector<HTMLElement>('[data-a11y]');
   if (box) {
-    const btn = box.querySelector<HTMLButtonElement>('[data-a11y-toggle]')!;
     const panel = box.querySelector<HTMLElement>('#a11y-panel')!;
     const out = box.querySelector<HTMLOutputElement>('[data-a11y-size-out]')!;
     const SIZES = [-1, 0, 1, 2, 3];
@@ -154,21 +125,12 @@ const OPTIONS = [
     apply();
     const open = (yes: boolean) => {
       panel.hidden = !yes;
-      btn.setAttribute('aria-expanded', String(yes));
+      buttons.set(yes);
       if (yes) panel.querySelector<HTMLElement>('[data-a11y-size="1"]')?.focus();
     };
-    btn.addEventListener('click', () => open(panel.hidden));
-    // Shrink to the pill tab and back. Separate from the settings (apply() clears a11y-* classes only).
-    const MIN = 'bm-a11y-min';
-    const minimize = (yes: boolean) => {
-      if (yes) open(false);
-      root.classList.toggle(MIN, yes);
-      try { if (yes) localStorage.setItem(MIN, '1'); else localStorage.removeItem(MIN); } catch {}
-      box.querySelector<HTMLElement>(yes ? '[data-a11y-restore]' : '[data-a11y-toggle]')?.focus();
-    };
-    box.querySelector('[data-a11y-min]')!.addEventListener('click', (e) => { e.stopPropagation(); minimize(true); });
-    box.querySelector('[data-a11y-restore]')!.addEventListener('click', (e) => { e.stopPropagation(); minimize(false); });
-    box.querySelector('[data-a11y-close]')!.addEventListener('click', () => { open(false); btn.focus(); });
+    const buttons = openers('[data-a11y-open]', () => open(panel.hidden));
+    const close = () => { open(false); buttons.focus(); };
+    box.querySelector('[data-a11y-close]')!.addEventListener('click', close);
     box.querySelectorAll<HTMLButtonElement>('[data-a11y-size]').forEach((b) => b.addEventListener('click', () => {
       const i = SIZES.indexOf(state.size) + Number(b.dataset.a11ySize);
       state.size = SIZES[Math.max(0, Math.min(SIZES.length - 1, i))];
@@ -180,7 +142,7 @@ const OPTIONS = [
       apply();
     }));
     box.querySelector('[data-a11y-reset]')!.addEventListener('click', () => { state = { size: 0, on: [] }; apply(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { open(false); btn.focus(); } });
-    document.addEventListener('click', (e) => { if (!panel.hidden && !box.contains(e.target as Node)) open(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) close(); });
+    document.addEventListener('click', (e) => { if (!panel.hidden && !buttons.has(e.target) && !box.contains(e.target as Node)) open(false); });
   }
 </script>
