@@ -1,0 +1,211 @@
+---
+// Search-value chart whose line burns on like a fuse: a hot ember tip draws it, sparks lift off, and the
+// finished line keeps smoldering. The month figure follows the line, then the yearly pace lights up.
+// Data: Shop Mattress Lab's estimated monthly SEO click value (SpyFu, Jan 2025 to Dec 2026), traced from
+// src/assets/gallery/seo-growth-sml.jpg. x = 0..1 across the chart, y = $k a month. To update: trace a new
+// screenshot, then change POINTS, MONTH and the labels together.
+interface Props { alt: string; caption: string }
+const { alt, caption } = Astro.props;
+const POINTS = [[0, .16], [.0534, .16], [.1141, .66], [.1384, .66], [.1675, .27], [.2112, .38], [.2622, .81], [.2938, 1.66], [.3035, 1.7], [.3156, 1.66], [.3375, 1.23], [.3909, 1.23], [.4249, 1.77], [.4444, 1.8], [.4978, .95], [.5124, .81], [.5245, .84], [.5294, 1.2], [.5318, 1.52], [.5342, 1.88], [.5391, 2.98], [.5464, 5.05], [.5561, 8.16], [.5731, 12.55], [.5901, 17.84], [.5949, 18.98], [.5998, 19.8], [.6022, 20.09], [.6071, 20.37], [.6168, 20.37], [.6386, 19.94], [.6532, 19.84], [.6629, 20.16], [.6726, 20.94], [.6824, 22.09], [.6945, 23.23], [.6994, 23.51], [.7164, 25.01], [.7261, 25.66], [.7406, 25.94], [.7479, 25.44], [.7528, 24.8], [.7601, 23.41], [.7649, 22.34], [.7698, 21.51], [.7746, 20.84], [.7819, 20.44], [.7989, 20.69], [.8184, 21.51], [.8596, 22.94], [.8718, 22.98], [.8766, 22.91], [.8839, 22.55], [.9082, 20.62], [.9349, 19.26], [.9446, 18.94], [.9568, 18.8], [.9641, 18.94], [.9762, 19.66], [.9884, 20.66], [1, 21.9]];
+const MONTH = 21.9; // $k, the latest month
+const YEAR = Math.round(MONTH * 12); // $k: a yearly pace, not a total already earned
+const MAX = 28; // top of the plot, $k
+const d = POINTS.map(([x, y], i) => `${i ? 'L' : 'M'}${(x * 1000).toFixed(1)} ${(100 - (y / MAX) * 100).toFixed(2)}`).join('');
+---
+<div class="ec" data-ember-chart data-points={JSON.stringify(POINTS)} data-max={MAX} data-month={MONTH} data-year={YEAR}>
+  <p class="sr-only">{alt}</p>
+  <div class="ec__copy" aria-hidden="true">
+    <p class="ec__k">Shop Mattress Lab</p>
+    <p class="ec__row"><b class="ec__n" data-month-out>${MONTH.toFixed(1)}k</b><span>a month</span></p>
+    <p class="ec__row ec__row--yr"><i>× 12 =</i><b class="ec__n" data-year-out>${YEAR}k</b><span>a year</span></p>
+    <p class="ec__t">in Google clicks they don’t pay ads for</p>
+  </div>
+  <div class="ec__plot" aria-hidden="true">
+    {[0, 10, 20].map((v) => <span class="ec__grid" style={`bottom:${(v / MAX) * 100}%`}><em>${v}{v ? 'k' : ''}</em></span>)}
+    <svg class="ec__svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
+      <path class="ec__area" d={`${d}L1000 100L0 100Z`} />
+      <path class="ec__line" d={d} vector-effect="non-scaling-stroke" />
+    </svg>
+    <canvas class="ec__cv"></canvas>
+  </div>
+  <div class="ec__x" aria-hidden="true"><span>Jan 2025</span><span>Jan 2026</span><span>Dec 2026</span></div>
+  <p class="ec__cap" aria-hidden="true">{caption}</p>
+</div>
+
+<script>
+  type P = { x: number; y: number };
+  type Spark = P & { vx: number; vy: number; age: number; life: number; r: number; s: number };
+  const PAD = 60; // the canvas reaches past the plot so glow and sparks aren't cut off (matches .ec__cv)
+  const BURN = 4200; // ms for the fuse to burn across
+  const clamp = (v: number) => Math.max(0, Math.min(1, v));
+
+  // Same heat colours as the burn edge in Embers.astro: deep red, orange, amber, near white.
+  const RAMP: [number, number[]][] = [[0, [110, 14, 2]], [.35, [226, 52, 8]], [.6, [255, 122, 24]], [.82, [255, 188, 70]], [1, [255, 244, 205]]];
+  const COLORS = Array.from({ length: 64 }, (_, i) => {
+    const h = i / 63;
+    const k = Math.max(1, RAMP.findIndex(([t]) => t >= h));
+    const [a, ca] = RAMP[k - 1], [b, cb] = RAMP[k];
+    return `rgb(${ca.map((c, n) => Math.round(c + (cb[n] - c) * ((h - a) / (b - a)))).join(',')})`;
+  });
+  const hash = (n: number) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
+  const noise = (x: number) => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return hash(i) * (1 - u) + hash(i + 1) * u; };
+
+  function start(root: HTMLElement) {
+    const cv = root.querySelector('canvas')!;
+    const g = cv.getContext('2d');
+    if (!g) return; // the plain SVG line stays
+    const plot = cv.parentElement!;
+    const data: number[][] = JSON.parse(root.dataset.points!);
+    const max = +root.dataset.max!, month = +root.dataset.month!, year = +root.dataset.year!;
+    const outM = root.querySelector<HTMLElement>('[data-month-out]')!, outY = root.querySelector<HTMLElement>('[data-year-out]')!;
+    let W = 0, H = 0, pts: P[] = [], sparks: Spark[] = [], area: CanvasGradient;
+    let burn = 0, yearAt = -1, last = 0, raf = 0, seen = false;
+
+    function size() {
+      const r = plot.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+      // offset sizes ignore the reveal's scale transform
+      W = plot.offsetWidth || r.width; H = plot.offsetHeight || r.height;
+      cv.width = Math.round((W + PAD * 2) * dpr); cv.height = Math.round((H + PAD * 2) * dpr);
+      g!.setTransform(dpr, 0, 0, dpr, PAD * dpr, PAD * dpr);
+      const raw = data.map(([x, y]) => ({ x: x * W, y: H - (y / max) * H }));
+      pts = [raw[0]]; // even steps along the line, so the fuse burns at a steady pace on the climb too
+      const step = 3.5;
+      let left = step;
+      for (let i = 1; i < raw.length; i++) {
+        let a = raw[i - 1]; const b = raw[i];
+        let len = Math.hypot(b.x - a.x, b.y - a.y);
+        while (len >= left) { const t = left / len; a = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }; pts.push(a); len -= left; left = step; }
+        left -= len;
+      }
+      pts.push(raw[raw.length - 1]);
+      area = g!.createLinearGradient(0, 0, 0, H);
+      area.addColorStop(0, 'rgba(255,110,28,.5)'); area.addColorStop(1, 'rgba(255,59,31,.02)');
+    }
+
+    const emit = (p: P, power: number) => {
+      if (sparks.length > 90) return;
+      sparks.push({ x: p.x, y: p.y, vx: (Math.random() - .5) * 60 * power, vy: -(18 + Math.random() * 70) * power, age: 0, life: .7 + Math.random() * 1.3, r: .6 + Math.random() * 1.3, s: Math.random() * 9 });
+    };
+
+    function valueAt(x: number) {
+      const f = x / W;
+      for (let i = 1; i < data.length; i++) if (data[i][0] >= f) { const [a, b] = [data[i - 1], data[i]]; return a[1] + (b[1] - a[1]) * ((f - a[0]) / (b[0] - a[0] || 1)); }
+      return month;
+    }
+
+    function draw(t: number, dt: number) {
+      const c = g!, n = Math.max(2, Math.floor(1 + burn * (pts.length - 1))), tip = pts[n - 1], burning = burn < 1;
+      c.clearRect(-PAD, -PAD, W + PAD * 2, H + PAD * 2);
+      c.lineCap = c.lineJoin = 'round';
+
+      const line = new Path2D(); line.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < n; i++) line.lineTo(pts[i].x, pts[i].y);
+      const under = new Path2D(line); under.lineTo(tip.x, H); under.lineTo(pts[0].x, H);
+      c.fillStyle = area; c.fill(under);
+      // heat haze, then a charred core for the embers to glow inside
+      c.strokeStyle = 'rgba(255,84,18,.13)'; c.lineWidth = 18; c.stroke(line);
+      c.strokeStyle = 'rgba(255,100,24,.22)'; c.lineWidth = 9; c.stroke(line);
+      c.strokeStyle = '#1c0805'; c.lineWidth = 5.5; c.stroke(line);
+
+      c.globalCompositeOperation = 'lighter';
+      c.lineCap = 'butt'; // round ends would overlap and add up to bright beads
+      for (let i = 1; i < n; i++) {
+        const a = pts[i - 1], b = pts[i];
+        const behind = Math.exp(-(n - i) / 26) * (burning ? 1 : .55);
+        const heat = clamp(.14 + .42 * noise(i * .19 - t * .5) + .3 * noise(i * .61 + t * 1.3) * noise(t * .8 + i * .05) + behind * .7);
+        c.strokeStyle = COLORS[Math.round(heat * 63)];
+        c.lineWidth = 1.6 + heat * 3 + noise(i * .9) * 1.1;
+        c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke();
+      }
+
+      // the burning tip
+      const flick = .82 + .18 * noise(t * 13) + (burning ? .12 : -.12), R = (burning ? 42 : 27) * flick;
+      const glow = c.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, R);
+      glow.addColorStop(0, 'rgba(255,240,200,.95)'); glow.addColorStop(.14, 'rgba(255,186,76,.75)'); glow.addColorStop(.42, 'rgba(255,96,20,.26)'); glow.addColorStop(1, 'rgba(255,60,10,0)');
+      c.fillStyle = glow; c.beginPath(); c.arc(tip.x, tip.y, R, 0, 7); c.fill();
+
+      // sparks: thrown off the tip while it burns, then the odd one off the smoldering line
+      if (dt) {
+        if (burning) for (let k = 0; k < 3; k++) { if (Math.random() < dt * 34) emit(tip, 1.25); }
+        else { if (Math.random() < dt * 5) emit(tip, .7); if (Math.random() < dt * 7) emit(pts[Math.floor(Math.random() * n)], .55); }
+      }
+      sparks = sparks.filter((s) => (s.age += dt) < s.life);
+      c.lineCap = 'round';
+      for (const s of sparks) {
+        s.vx += Math.sin(t * 5 + s.s) * 60 * dt; s.vy -= 14 * dt;
+        s.x += s.vx * dt; s.y += s.vy * dt;
+        const k = 1 - s.age / s.life;
+        c.globalAlpha = Math.min(1, k * 1.6); c.strokeStyle = COLORS[Math.round((.35 + k * .6) * 63)]; c.lineWidth = s.r * (1 + k);
+        c.beginPath(); c.moveTo(s.x, s.y); c.lineTo(s.x - s.vx * .035, s.y - s.vy * .035); c.stroke();
+      }
+      c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+    }
+
+    function frame(now: number) {
+      raf = requestAnimationFrame(frame);
+      const ms = now - last;
+      if (burn >= 1 && yearAt === 0 && ms < 30) return; // settled: about 30 frames a second is plenty
+      last = now;
+      const dt = Math.min(.05, ms / 1000);
+      if (burn < 1) {
+        burn = Math.min(1, burn + (dt * 1000) / BURN);
+        const at = pts[Math.floor(burn * (pts.length - 1))];
+        outM.textContent = `$${(burn < 1 ? valueAt(at.x) : month).toFixed(1)}k`;
+        if (burn === 1) { yearAt = now; root.classList.add('is-year'); for (let i = 0; i < 26; i++) emit(pts[pts.length - 1], 1.7); }
+      } else if (yearAt > 0) {
+        const k = clamp((now - yearAt) / 1100), e = 1 - (1 - k) ** 3;
+        outY.textContent = `$${Math.round(month + (year - month) * e)}k`;
+        if (k === 1) yearAt = 0;
+      }
+      draw(now / 1000, dt);
+    }
+
+    size();
+    root.classList.add('is-live');
+    outM.textContent = `$${data[0][1].toFixed(1)}k`;
+    new ResizeObserver(() => { if (plot.offsetWidth !== W || plot.offsetHeight !== H) { size(); if (seen) draw(performance.now() / 1000, 0); } }).observe(plot);
+    new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(raf); raf = 0;
+      if (e.isIntersecting && (seen || e.intersectionRatio >= .45)) { seen = true; last = performance.now(); raf = requestAnimationFrame(frame); }
+    }, { threshold: [0, .45] }).observe(root);
+  }
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-motion');
+  if (!still && 'IntersectionObserver' in window) {
+    document.querySelectorAll<HTMLElement>('[data-ember-chart]').forEach(start);
+  }
+</script>
+
+<style>
+  .ec { position: absolute; inset: 0; container-type: size; overflow: hidden; background: radial-gradient(60% 90% at 90% 10%, rgba(255, 90, 20, .3), transparent 70%), #0e0b0d; }
+  .ec p { margin: 0; }
+  .ec__copy { position: absolute; z-index: 2; left: 3.4cqw; top: 6.4cqh; pointer-events: none; }
+  .ec__k { font: 700 clamp(10px, 1.6cqw, 14px)/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--fire-3); }
+  .ec__row { display: flex; align-items: baseline; gap: .8cqw; margin-top: 1.6cqh !important; color: #f6f2ec; font: 600 clamp(12px, 2cqw, 17px)/1 var(--body); white-space: nowrap; }
+  .ec__row i { font-style: normal; color: #c9c2b8; }
+  .ec__n { display: inline-block; font: 900 clamp(32px, 7.4cqw, 64px)/1 var(--display); font-stretch: 110%; letter-spacing: -.02em; font-variant-numeric: tabular-nums; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ec__row--yr { transition: opacity .5s var(--ease-out), transform .6s var(--ease-out); }
+  .is-live .ec__row--yr { opacity: 0; transform: translateY(10px); }
+  .is-live.is-year .ec__row--yr { opacity: 1; transform: none; }
+  .is-year .ec__row--yr .ec__n { animation: ecFlare 1.5s ease-out; }
+  @keyframes ecFlare { 0% { filter: brightness(2) drop-shadow(0 0 22px rgba(255, 140, 40, .95)); } 100% { filter: none; } }
+  .ec__t { margin-top: 1.8cqh !important; font: 600 clamp(12px, 1.9cqw, 16px)/1.3 var(--body); color: #c9c2b8; }
+  .ec__plot { position: absolute; left: 3.4cqw; right: clamp(40px, 7.5cqw, 64px); top: 16cqh; bottom: 58px; }
+  .ec__grid { position: absolute; left: 0; right: 0; height: 1px; background: rgba(255, 255, 255, .1); }
+  .ec__grid em { position: absolute; left: calc(100% + 12px); top: -.5em; font: 500 clamp(10px, 1.5cqw, 12px)/1 var(--body); color: #a69c92; }
+  .ec__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .ec__area { fill: rgba(255, 106, 19, .2); }
+  .ec__line { fill: none; stroke: var(--fire-2); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+  .is-live .ec__svg { display: none; }
+  .ec__cv { position: absolute; left: -60px; top: -60px; width: calc(100% + 120px); max-width: none; height: calc(100% + 120px); pointer-events: none; }
+  .ec__x { position: absolute; left: 3.4cqw; right: clamp(40px, 7.5cqw, 64px); bottom: 38px; display: flex; justify-content: space-between; font: 500 clamp(10px, 1.5cqw, 12px)/1 var(--body); color: #a69c92; }
+  .ec__cap { position: absolute; left: 3.4cqw; right: 3.4cqw; bottom: 12px; font: 600 clamp(10.5px, 1.6cqw, 13px)/1.3 var(--body); color: #fff; }
+  /* Phones: the tile is close to square, so the copy sits above the chart. */
+  @container (max-width: 520px) {
+    .ec__copy { left: 16px; top: 18px; }
+    .ec__row { gap: 7px; margin-top: 9px !important; }
+    .ec__plot { left: 16px; top: 46cqh; }
+    .ec__x { left: 16px; }
+    .ec__cap { left: 16px; right: 16px; }
+  }
+</style>
