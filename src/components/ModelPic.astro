@@ -1,0 +1,43 @@
+---
+// The "Model" side of the shop page's Product / Model switch: one item being worn or used, with its clip on hover.
+// ViewSwitch.astro turns it on. An item without a photo keeps its own picture, on a firelit card of the same size.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { BLANKS, type Product } from '../data/shop';
+import { u } from '../data/url';
+interface Props { item: Product; /** The product on its own. */ pic: ImageMetadata }
+const { item, pic } = Astro.props;
+const looks = import.meta.glob<{ default: ImageMetadata }>(['../assets/shop/looks/*/1-lifestyle.webp', '../assets/shop/looks/*/*-{scene,on-laptop,on-wall}.webp'], { eager: true });
+const clips = import.meta.glob('../assets/shop/video/*.webp');
+const look = Object.keys(looks).sort().find((k) => k.includes(`/looks/${item.slug}/`));
+const where = { Stickers: 'on a laptop', Posters: 'on a wall' }[BLANKS[item.blank].group as string] ?? (look?.includes('scene') ? 'in use' : 'with a model');
+const clip = clips[`../assets/shop/video/${item.slug}.webp`] && u(`/shop-video/${item.slug}.mp4`);
+---
+<span class:list={['mdl', { 'mdl--alone': !look }]}>
+  <Image class="mdl__pic" src={look ? looks[look].default : pic} alt={`${item.name}${look ? `, ${where}` : ''}`} widths={[360, 720, 1000]} sizes={BLANKS[item.blank].group === 'Swim & leggings' ? '(max-width: 700px) 46vw, 604px' : '(max-width: 700px) 46vw, 392px'} loading="lazy" />
+  {clip && <video class="mdl__pic mdl__clip" data-src={clip} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>}
+  {item.tag && <span class="mdl__tag">{item.tag}</span>}
+</span>
+<style is:global>
+  .mdl, .mdl__play { display: none; }
+  [data-view='model'] .mdl { position: relative; display: block; aspect-ratio: 1 / 1.08; overflow: hidden; border-radius: var(--radius); background: var(--bg-2); }
+  .mdl__pic { display: block; width: calc(100% + 1px); max-width: none; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .mdl--alone { background: radial-gradient(60% 52% at 50% 42%, #ff9a3c, #ef6a1a 45%, #b8330f 78%, #7a1f0a 100%) !important; }
+  .mdl--alone .mdl__pic { padding: 11%; object-fit: contain; object-position: 50%; filter: drop-shadow(0 14px 16px rgba(30, 8, 2, .45)); }
+  .mdl__clip { position: absolute; inset: 0; opacity: 0; transition: opacity .35s; }
+  .mdl__clip.is-on { opacity: 1; }
+  .mdl__tag { position: absolute; top: 12px; left: 12px; padding: 7px 12px; border-radius: 999px; background: #fff3e4; color: #1d0a08; font: 700 13px/1 var(--display); }
+  /* The rail, the shelves, the ground and the lit wall belong to the products. */
+  [data-view='model'] .rk::before, [data-view='model'] .rk::after, [data-view='model'] .rows::before { display: none; }
+  [data-view='model'] .rk .rk__hang, [data-view='model'] .rk .shelf, [data-view='model'] .rk .turn { display: none; }
+  [data-view='model'] .rows { row-gap: clamp(30px, 3.4vw, 48px); padding-block: 0 20px; }
+  [data-view='model'] .rows .rk { padding-bottom: 0; }
+  [data-view='model'] .shop__group h2 { margin-bottom: clamp(24px, 3vw, 36px); }
+  [data-view='model'] .rk__name { margin-top: 14px; }
+  /* Beside the link, over the picture's corner: a button can't sit inside a link. */
+  [data-view='model'] .mdl__play { position: absolute; z-index: 2; right: 10px; top: calc(100cqi * 1.08 - 54px); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(255, 233, 210, .3); border-radius: 50%; background: rgba(18, 8, 5, .7); color: #fff3e4; cursor: pointer; }
+  .mdl__play:hover { border-color: var(--fire-3); }
+  .mdl__play svg { width: 20px; height: 20px; }
+  .mdl__play.is-playing svg { display: none; }
+  .mdl__play.is-playing::before { content: ''; width: 12px; height: 15px; border: solid currentColor; border-width: 0 4px; }
+</style>

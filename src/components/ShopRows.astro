@@ -5,13 +5,13 @@ import Garment from './Garment.astro';
 import ShelfItem from './ShelfItem.astro';
 import bar from '../assets/shop/bar.svg';
 import type { Product } from '../data/shop';
-interface Props { items: Product[]; on?: 'rack' | 'shelf' | 'ground' | 'wall'; /** How many to a row on the wall. */ across?: number; /** How many to show before "Show all". */ first?: number }
-const { items, on = 'rack', across = 3, first = Infinity } = Astro.props;
+interface Props { items: Product[]; on?: 'rack' | 'shelf' | 'ground' | 'wall'; /** How many to a row on the wall. */ across?: number; /** How many to show before "Show all". */ first?: number; /** Can switch to photos of everything being worn or used (ViewSwitch.astro). */ models?: boolean }
+const { items, on = 'rack', across = 3, first = Infinity, models = false } = Astro.props;
 const four = on !== 'wall' && (items.length % 4 === 0 || items.length > 8);
 const more = items.length > first + 4; // hiding one last row isn't worth a button
 ---
 <ul class:list={["rows wrap", `rows--${on}`, { 'rows--four': four, 'is-short': more }]} style={`--bar:url("${bar.src}");--across:${across}`}>
-  {items.map((item) => on === 'rack' ? <Garment item={item} turns price /> : <ShelfItem item={item} wall={on === 'wall'} />)}
+  {items.map((item) => on === 'rack' ? <Garment item={item} turns price models={models} /> : <ShelfItem item={item} wall={on === 'wall'} models={models} />)}
 </ul>
 {more && <p class="all wrap"><button type="button" class="btn btn--ghost" data-show-all={first}>Show all {items.length}</button></p>}
 <script>
