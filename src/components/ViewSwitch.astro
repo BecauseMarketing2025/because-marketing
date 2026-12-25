@@ -1,0 +1,60 @@
+---
+// Switches the shop page between the products on their racks and shelves and the same things on a model (ModelPic.astro).
+// It sets data-view on the nearest [data-view]. The choice lasts for the visit, so coming back from an item keeps it.
+---
+<div class="vs" role="group" aria-label="Show everything as">
+  <button type="button" data-show="product" aria-pressed="true">Product</button>
+  <button type="button" data-show="model" aria-pressed="false">Model</button>
+</div>
+<script is:inline>
+  // Before the first paint, so the page never flips in front of someone
+  try { if (sessionStorage.getItem('bm-shop-view') === 'model') document.currentScript.closest('[data-view]').dataset.view = 'model'; } catch {}
+</script>
+<script>
+  const shop = document.querySelector<HTMLElement>('.vs')!.closest<HTMLElement>('[data-view]')!;
+  const buttons = [...shop.querySelectorAll<HTMLButtonElement>('.vs button')];
+  const press = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === shop.dataset.view)));
+  press();
+
+  let playing: (() => void) | null = null; // stops the clip that's on
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    if (shop.dataset.view === b.dataset.show) return;
+    playing?.();
+    // Racks and photos differ in height: hold on to the first item in view so the page stays where it was.
+    const top = shop.querySelector('.vs')!.getBoundingClientRect().bottom;
+    const seen = [...shop.querySelectorAll('.rk')].find((el) => el.getBoundingClientRect().bottom > top + 80);
+    const was = seen?.getBoundingClientRect().top ?? 0;
+    shop.dataset.view = b.dataset.show;
+    press();
+    if (seen && was < innerHeight) scrollBy({ top: seen.getBoundingClientRect().top - was, behavior: 'instant' });
+    try { sessionStorage.setItem('bm-shop-view', b.dataset.show!); } catch {}
+  }));
+
+  // One clip at a time: while the mouse is over its item, or from its button (the way on a phone).
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  shop.querySelectorAll<HTMLButtonElement>('.mdl__play').forEach((button) => {
+    const item = button.closest<HTMLElement>('.rk')!;
+    const video = item.querySelector<HTMLVideoElement>('.mdl__clip')!;
+    const label = (on: boolean) => { button.classList.toggle('is-playing', on); button.setAttribute('aria-label', button.dataset[on ? 'pause' : 'play']!); };
+    const stop = () => { video.pause(); video.classList.remove('is-on'); label(false); if (playing === stop) playing = null; };
+    const play = () => {
+      if (playing !== stop) playing?.();
+      playing = stop;
+      if (!video.src) video.src = video.dataset.src!;
+      label(true);
+      video.play().catch(() => { if (playing === stop) stop(); });
+    };
+    video.addEventListener('playing', () => { if (playing === stop) video.classList.add('is-on'); });
+    button.addEventListener('click', () => (playing === stop ? stop() : play()));
+    item.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch' && shop.dataset.view === 'model' && !calm.matches) play(); });
+    item.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') stop(); });
+    new IntersectionObserver((s) => { if (!s.at(-1)!.isIntersecting && playing === stop) stop(); }).observe(item);
+  });
+</script>
+<style>
+  .vs { flex: none; display: flex; gap: 2px; padding: 3px; border: 1px solid rgba(255, 174, 43, .45); border-radius: 999px; background: var(--bg-2); }
+  .vs button { min-height: 44px; padding: 0 15px; border: 0; border-radius: 999px; background: none; color: var(--ink-2); font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; transition: color .2s, background-color .2s; }
+  .vs button:hover { color: var(--ink); }
+  .vs button[aria-pressed='true'] { background: #fff3e4; color: #1d0a08; }
+  @media (max-width: 700px) { .vs button { padding: 0 12px; font-size: 14px; } }
+</style>

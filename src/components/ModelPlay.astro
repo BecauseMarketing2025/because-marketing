@@ -1,0 +1,10 @@
+---
+// The play button for an item's clip in the shop's Model view. ViewSwitch.astro makes it work; styles are in ModelPic.astro.
+import Icon from './Icon.astro';
+import type { Product } from '../data/shop';
+interface Props { item: Product }
+const { item } = Astro.props;
+const clips = import.meta.glob('../assets/shop/video/*.webp');
+const play = `Play the ${item.name} video`, pause = `Pause the ${item.name} video`;
+---
+{clips[`../assets/shop/video/${item.slug}.webp`] && <button type="button" class="mdl__play" aria-label={play} data-play={play} data-pause={pause}><Icon name="play" /></button>}
