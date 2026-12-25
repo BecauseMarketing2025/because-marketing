@@ -2,6 +2,7 @@
 // Free website grader. Google's PageSpeed Insights does the check, src/data/grader.ts turns it into plain English.
 import Icon from '../Icon.astro';
 import EmailResults from './EmailResults.astro';
+import GraderHow from './GraderHow.astro';
 import { AREAS } from '../../data/grader';
 import { SITE } from '../../data/site';
 import { u } from '../../data/url';
@@ -17,6 +18,7 @@ const key = import.meta.env.PUBLIC_PAGESPEED_KEY || SITE.pageSpeedKey;
       <p class="wg__err" id="wg-err" role="alert" data-o="err"></p>
       <button class="btn btn--fire" type="submit" data-go><span data-o="go">Grade my website</span> <Icon name="arrow" /></button>
       <p class="calc__hint" id="wg-hint">Free, no email needed. It takes about 30 seconds.</p>
+      <GraderHow />
     </form>
     <figure class="wg__phone" data-phone hidden><img alt="" data-shot /><figcaption>What Google saw on a phone</figcaption></figure>
   </div>
@@ -182,8 +184,8 @@ const key = import.meta.env.PUBLIC_PAGESPEED_KEY || SITE.pageSpeedKey;
   .wg__side { display: grid; gap: 24px; min-width: 0; }
   .wg__form { display: grid; gap: 14px; }
   .wg__form .field label { font-size: 15px; font-weight: 700; color: var(--ink); }
-  .wg__form .btn { width: 100%; }
-  .wg__form .btn:disabled { opacity: .6; cursor: progress; }
+  .wg__form > .btn { width: 100%; }
+  .wg__form > .btn:disabled { opacity: .6; cursor: progress; }
   .wg__form .calc__hint { margin: 0; }
   .wg__err { margin: 0; color: var(--fire-3); font-weight: 600; font-size: 14.5px; }
   .wg__err:empty { display: none; }

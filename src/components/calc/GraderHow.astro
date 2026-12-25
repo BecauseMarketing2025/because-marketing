@@ -1,0 +1,122 @@
+---
+// "How it works" on the website grader: a button that opens a pop-up with a short silent video and the four steps.
+// The video is a cut of the launch video, graded on our own site. /website-grader#how-it-works opens it from a link.
+import Icon from '../Icon.astro';
+import { u } from '../../data/url';
+// `at` is the second in the video where each step starts.
+const STEPS = [
+  { at: 0, t: 'Type in your web address', d: 'Any public page works. No email or sign-up.' },
+  { at: 3.7, t: 'Google tests it on a phone', d: 'It loads your page, times it and checks what search can read.' },
+  { at: 7.8, t: 'Get your grade', d: 'One letter, plus scores for speed, search, ease of use and security.' },
+  { at: 11.8, t: 'See what to fix first', d: 'A short list in plain English, biggest problems at the top.' },
+];
+---
+<button class="btn btn--ghost how__open" type="button" data-how-open aria-haspopup="dialog"><Icon name="play" /> How it works</button>
+<dialog class="how" data-how aria-labelledby="how-title">
+  <button type="button" class="how__x" data-how-close aria-label="Close">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+  </button>
+  <div class="how__grid">
+    <div class="how__stage">
+      <video data-how-vid muted loop playsinline preload="none" width="720" height="960" poster={u('/grader/how-it-works.webp')} src={u('/grader/how-it-works.mp4')} aria-label="The website grader checking becausemarketing.net, which gets an A, 95 out of 100"></video>
+      <div class="how__cap">
+        <p>The example is our own site, checked December 25, 2026.</p>
+        <button type="button" class="how__pp" data-how-pp aria-label="Play video">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="how__play" d="M8 5v14l11-7z" /><path class="how__pause" d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+        </button>
+      </div>
+    </div>
+    <div class="how__side">
+      <h2 class="how__h" id="how-title">How it works</h2>
+      <ol class="how__steps">
+        {STEPS.map((s, i) => (
+          <li><button type="button" data-how-step={s.at}><b aria-hidden="true">{i + 1}</b><span><strong>{s.t}</strong><small>{s.d}</small></span></button></li>
+        ))}
+      </ol>
+      <button type="button" class="btn btn--fire" data-how-go>Grade my website <Icon name="arrow" /></button>
+    </div>
+  </div>
+</dialog>
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('[data-how]')!;
+  const vid = dlg.querySelector<HTMLVideoElement>('[data-how-vid]')!;
+  const pp = dlg.querySelector<HTMLButtonElement>('[data-how-pp]')!;
+  const opener = document.querySelector<HTMLButtonElement>('[data-how-open]')!;
+  const steps = [...dlg.querySelectorAll<HTMLButtonElement>('[data-how-step]')];
+  const at = (b: HTMLElement) => Number(b.dataset.howStep);
+  const HASH = '#how-it-works';
+  const mark = () => {
+    const now = steps.filter((b) => at(b) <= vid.currentTime + 0.05).pop();
+    steps.forEach((b) => (b === now ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+  };
+  const state = () => { pp.classList.toggle('is-on', !vid.paused); pp.setAttribute('aria-label', vid.paused ? 'Play video' : 'Pause video'); };
+  const play = () => vid.play().catch(() => {});
+  const open = () => {
+    if (dlg.open) return;
+    dlg.showModal();
+    document.documentElement.classList.add('how-lock');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play();
+    (window as any).gtag?.('event', 'grader_how_it_works');
+  };
+  let typing = false; // closed with "Grade my website": go to the address box, not back to the opener
+  opener.addEventListener('click', open);
+  dlg.querySelector('[data-how-close]')!.addEventListener('click', () => dlg.close());
+  dlg.querySelector('[data-how-go]')!.addEventListener('click', () => { typing = true; dlg.close(); });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => {
+    vid.pause();
+    document.documentElement.classList.remove('how-lock');
+    if (location.hash === HASH) history.replaceState(null, '', location.pathname + location.search);
+    if (typing) document.querySelector<HTMLInputElement>('#wg-url')?.focus();
+    else opener.focus({ preventScroll: true });
+    typing = false;
+  });
+  pp.addEventListener('click', () => (vid.paused ? play() : vid.pause()));
+  ['play', 'pause'].forEach((n) => vid.addEventListener(n, state));
+  ['timeupdate', 'seeked'].forEach((n) => vid.addEventListener(n, mark));
+  steps.forEach((b) => b.addEventListener('click', () => {
+    const go = () => { vid.currentTime = at(b); play(); };
+    if (vid.readyState) go(); else { vid.addEventListener('loadedmetadata', go, { once: true }); vid.load(); }
+  }));
+  const fromLink = () => { if (location.hash === HASH) open(); };
+  addEventListener('hashchange', fromLink);
+  fromLink();
+</script>
+<style>
+  .how__open { width: 100%; }
+  .how { width: min(900px, 100vw - 32px); max-width: none; max-height: calc(100dvh - 32px); padding: clamp(18px, 3vw, 32px); border: 1px solid var(--line-2); border-radius: 24px; background: var(--bg-2); color: var(--ink); overflow: auto; overscroll-behavior: contain; box-shadow: 0 40px 120px -30px rgba(0, 0, 0, .9); }
+  .how::backdrop { background: rgba(6, 5, 7, .88); backdrop-filter: blur(6px); }
+  .how[open] { animation: howIn .35s var(--ease-out); }
+  @keyframes howIn { from { opacity: 0; transform: scale(.96); } }
+  .how__grid { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); align-items: center; }
+  .how__cap { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 10px; }
+  .how__cap p { margin: 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+  .how__stage video { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); background: #0a0809; }
+  .how__x, .how__pp { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(18, 16, 20, .85); color: var(--ink); cursor: pointer; }
+  .how__x { position: absolute; top: 14px; right: 14px; z-index: 2; }
+  .how__pp { flex: none; }
+  .how__x:hover, .how__pp:hover { border-color: var(--fire-2); }
+  .how button:focus-visible { outline: 2px solid var(--fire-3); outline-offset: 3px; }
+  .how__x svg, .how__pp svg { width: 20px; height: 20px; }
+  .how__pause, .how__pp.is-on .how__play { display: none; }
+  .how__pp.is-on .how__pause { display: block; }
+  .how__side { display: grid; gap: 16px; min-width: 0; }
+  .how__h { font: 800 clamp(24px, 3vw, 34px)/1.1 var(--display); margin: 0; padding-right: 48px; }
+  .how__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .how__steps button { width: 100%; display: grid; grid-template-columns: 34px 1fr; gap: 14px; padding: 12px; border: 1px solid transparent; border-radius: 14px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background .25s, border-color .25s; }
+  .how__steps button:hover { background: rgba(255, 255, 255, .04); }
+  .how__steps [aria-current] { background: rgba(255, 106, 19, .1); border-color: rgba(255, 106, 19, .4); }
+  .how__steps b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-2); font: 800 15px/1 var(--display); }
+  .how__steps [aria-current] b { background: var(--fire); border-color: transparent; color: #140700; }
+  .how__steps strong { display: block; font-size: 16px; line-height: 1.3; }
+  .how__steps small { display: block; margin-top: 3px; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+  :global(html.how-lock) { overflow: hidden; }
+  @media (max-width: 700px) {
+    .how__grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .how__stage video { width: min(100% - 96px, 32dvh); margin: 0 auto; }
+    .how__side { gap: 12px; }
+    .how__h { font-size: 24px; padding: 0; text-align: center; }
+    .how__steps button { padding: 9px 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .how[open] { animation: none; } }
+</style>
