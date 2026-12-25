@@ -2,18 +2,21 @@
 import { Image } from 'astro:assets';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { SERVICES, TOOLS, RESOURCES, SITE } from '../data/site';
+import { SERVICES, TOOLS, GRADER, RESOURCES, SITE } from '../data/site';
 import { LISTED as WORK } from '../data/work';
 import { u } from '../data/url';
 import ShopCallout from './ShopCallout.astro';
 import GuideCallout from './GuideCallout.astro';
+import GraderCallout from './GraderCallout.astro';
 import { shopVisible, GUIDE } from '../data/shop';
 
 const groups = ['Build', 'Grow', 'Sell'] as const;
 const featured = WORK.filter((w) => w.image).slice(0, 4);
 const newClient = WORK.find((w) => w.isNew);
 const path = Astro.url.pathname;
-const learn = RESOURCES.filter((r) => r.href !== GUIDE.path); // the guide has its own card under Free tools
+// The grader and the strategy guide have their own cards, on top of these lists.
+const tools = TOOLS.filter((t) => t.href !== GRADER);
+const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
 ---
 <!-- Softly blurs the page while a mega menu is open. Outside the header, whose transform would trap a fixed layer. -->
 <div class="hdr-blur" aria-hidden="true"></div>
@@ -120,9 +123,9 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path); // the guide has i
       </section>
 
       <section class="mega__panel" id="mega-tools" data-panel="tools" aria-label="Free tools">
-        <GuideCallout variant="strip" />
+        <GraderCallout variant="strip" />
         <div class="mega__tools">
-          {TOOLS.map((t, i) => (
+          {tools.map((t, i) => (
             <a class="mega__tool" href={u(t.href)} style={`--i:${i}`}>
               <span class="icon"><Icon name={t.icon} /></span>
               <strong>{t.name}</strong>
@@ -134,6 +137,7 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path); // the guide has i
       </section>
 
       <section class="mega__panel" id="mega-learn" data-panel="learn" aria-label="Learn">
+        <GuideCallout variant="strip" />
         <div class="mega__learn">
           <ul>
             {learn.map((r) => (
@@ -206,11 +210,12 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path); // the guide has i
       </details>
       <details class="mm__group">
         <summary>Free tools</summary>
-        <GuideCallout variant="card" />
-        <ul>{TOOLS.map((t) => <li><a href={u(t.href)}>{t.name}</a></li>)}</ul>
+        <GraderCallout variant="card" />
+        <ul>{tools.map((t) => <li><a href={u(t.href)}>{t.name}</a></li>)}</ul>
       </details>
       <details class="mm__group">
         <summary>Learn</summary>
+        <GuideCallout variant="card" />
         <ul>{learn.map((r) => <li><a href={u(r.href)}>{r.name}</a></li>)}</ul>
       </details>
       <a class="mm__link" href={u('/industries')}>Industries</a>
@@ -308,9 +313,7 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path); // the guide has i
   .mega__more:hover { background: rgba(255,255,255,.05); border-color: var(--line-2); }
   .mega__more :global(svg) { width: 18px; color: var(--fire-3); }
   #mega-tools.is-active, #mega-learn.is-active { grid-template-columns: 1fr; }
-  /* Nine tools: the first takes two columns, so both rows are full. */
-  .mega__tools { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
-  .mega__tool:first-child:nth-last-child(9) { grid-column: span 2; }
+  .mega__tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
   .mega__tool { display: grid; gap: 10px; align-content: start; padding: 20px; border-radius: var(--radius); border: 1px solid var(--line); text-decoration: none; background: var(--bg-2); transition: transform .4s var(--ease-out), border-color .3s; animation: megaIn .5s var(--ease-out) both; animation-delay: calc(var(--i) * 50ms); }
   .mega__tool:hover { transform: translateY(-4px); border-color: rgba(255,106,19,.5); }
   .mega__tool strong { font: 800 18px/1.15 var(--display); }

@@ -10,7 +10,7 @@ takeaways:
   - "SEO (search engine optimization) is the work of helping Google understand, trust and rank your website."
   - "It has three parts: what's on your pages, the technical health of your site and your reputation across the web."
   - "For most small businesses, the fastest wins are a Google Business Profile, a page per service and reviews."
-tool: "/marketing-channel-finder"
+tool: "/website-grader"
 faq:
   - q: "What does SEO stand for?"
     a: "SEO stands for search engine optimization: improving your website and online presence so search engines like Google show it to more people searching for what you offer."

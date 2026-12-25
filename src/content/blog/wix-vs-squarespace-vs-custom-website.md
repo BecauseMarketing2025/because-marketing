@@ -10,7 +10,7 @@ takeaways:
   - "Builders like Wix and Squarespace are great for speed and easy edits; custom code wins on performance, flexibility and unique experiences."
   - "Every major platform can rank in Google. Content, structure and speed matter more than the logo on the platform."
   - "Pick the platform you can keep updated, and make sure you own the domain and the content."
-tool: "/site-design-estimator"
+tool: "/website-grader"
 faq:
   - q: "Is Wix or Squarespace better for SEO?"
     a: "Both can rank well. Wix gives you more SEO controls and apps out of the box, and Squarespace has clean templates with solid basics. What matters most is the content, page structure, speed and local signals you put on top of either platform."

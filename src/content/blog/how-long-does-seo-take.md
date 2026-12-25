@@ -10,7 +10,7 @@ takeaways:
   - "Expect early signs in weeks, meaningful traffic in a few months and strong results over six to twelve months or more."
   - "Competition, your site's history and how much content you publish change the timeline more than anything."
   - "Watch impressions and rankings first; calls and sales follow."
-tool: "/marketing-roi-calculator"
+tool: "/website-grader"
 faq:
   - q: "How long does it take for SEO to show results?"
     a: "Many small businesses see early movement within a few weeks of fixing technical and on-page issues, noticeable traffic gains in three to six months and their strongest results after six to twelve months of steady work. Competitive markets take longer."

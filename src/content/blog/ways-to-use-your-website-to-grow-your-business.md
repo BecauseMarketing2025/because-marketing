@@ -11,7 +11,7 @@ takeaways:
   - "Your website can be your hardest-working employee: booking, qualifying, answering, collecting payments and following up around the clock."
   - "Start with the jobs that save the most time or capture the most revenue, usually booking, quote forms and instant follow-up."
   - "Every feature should connect to tracking so you can see which ones pay for themselves."
-tool: "/site-design-estimator"
+tool: "/website-grader"
 faq:
   - q: "How can a small business use its website to grow?"
     a: "Beyond showing information, a website can book appointments, qualify leads with smart forms, answer common questions, take payments and deposits, collect reviews, recruit employees, onboard new clients, capture emails with a free resource, and track which marketing brings in customers."

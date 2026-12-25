@@ -11,6 +11,8 @@ export type ServicePage = {
   outcomes: string[];
   faqs: { q: string; a: string }[];
   tool?: { href: string; label: string };
+  /** Shows the "Grade my website" form, with its headline and line of text. */
+  grader?: { title: string; text: string };
   work?: string[]; // case study slugs to show under "Recent work"
   /** Case studies shown as large cards right under the hero (replaces "Recent work"). Can include unlisted case studies. */
   showcase?: { title: string; lead: string; slugs: string[] };
@@ -65,6 +67,7 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: 'lead-generation',
+    grader: { title: 'Is your website losing leads?', text: 'Slow, hard-to-use pages send people away before they call. Get a grade and your top fixes in about 30 seconds.' },
     name: 'Lead Generation',
     title: 'Lead Generation Services in Houston | Ads, Landing Pages & Tracking',
     description:
@@ -91,6 +94,7 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: 'seo',
+    grader: { title: 'Can Google read your website?', text: 'Check your search basics, phone speed and ease of use. You’ll get a grade and your top fixes in about 30 seconds.' },
     name: 'SEO Services',
     title: 'SEO Company in Houston | Local SEO & AI Search | Because Marketing',
     description:

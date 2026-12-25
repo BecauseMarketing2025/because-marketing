@@ -26,6 +26,7 @@ import EmailRevenue from '../../components/tools/EmailRevenue.astro';
 import HelpPicker from '../../components/tools/HelpPicker.astro';
 import PlanBuilder from '../../components/tools/PlanBuilder.astro';
 import CheckForm from '../../components/tools/CheckForm.astro';
+import GraderForm from '../../components/GraderForm.astro';
 import PackageBuilder from '../../components/tools/PackageBuilder.astro';
 
 export function getStaticPaths() {
@@ -75,6 +76,7 @@ const ld = [
 
   {s.answer && <QuickAnswer {...s.answer} />}
 
+  {s.grader && <GraderForm {...s.grader} />}
   {s.widget === 'content' && <ContentPlanner />}
   {s.widget === 'ads' && <AdsBudget />}
   {s.widget === 'email' && <EmailRevenue />}

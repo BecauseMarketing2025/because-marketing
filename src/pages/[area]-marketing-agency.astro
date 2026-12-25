@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import CTA from '../components/CTA.astro';
 import FAQ from '../components/FAQ.astro';
 import Icon from '../components/Icon.astro';
+import GraderForm from '../components/GraderForm.astro';
 import QuickAnswer from '../components/rich/QuickAnswer.astro';
 import Sections from '../components/rich/Sections.astro';
 import WorkCards from '../components/rich/WorkCards.astro';
@@ -85,6 +86,8 @@ const ld = [
       </div>
     </div>
   </section>
+
+  <GraderForm title={`Grade your ${a.name} website`} text={`See how your site works for ${a.name} customers on their phones. You’ll get a grade and your top fixes in about 30 seconds.`} />
 
   <WorkCards slugs={a.work} title="See our work" />
   <FAQ items={a.faqs} title={`${a.name} questions, answered.`} />

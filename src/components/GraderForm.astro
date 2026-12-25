@@ -1,0 +1,41 @@
+---
+// "Grade my website" on service and Houston area pages. Sends the address to /website-grader, which starts the check.
+import Icon from './Icon.astro';
+import GraderArt from './GraderArt.astro';
+import { GRADER } from '../data/site';
+import { u } from '../data/url';
+
+interface Props { title?: string; text?: string }
+const { title = 'What grade does your website get?', text = 'Get a grade, four scores and your top fixes in about 30 seconds.' } = Astro.props;
+---
+<section class="section--tight" aria-labelledby="gf-title">
+  <div class="wrap">
+    <div class="gf card" data-reveal>
+      <div class="gf__art"><GraderArt id="form" /></div>
+      <div class="gf__copy">
+        <p class="kicker">Free website grader</p>
+        <h2 class="h2" id="gf-title">{title}</h2>
+        <p class="muted">{text}</p>
+      </div>
+      <form class="gf__form" action={u(GRADER)} method="get">
+        <label for="gf-url">Your website address</label>
+        <input class="input" id="gf-url" name="site" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourbusiness.com" required />
+        <input type="hidden" name="go" value="1" />
+        <button class="btn btn--fire" type="submit">Grade my website <Icon name="arrow" /></button>
+        <p>Free. No email needed.</p>
+      </form>
+    </div>
+  </div>
+</section>
+<style>
+  .gf { display: grid; grid-template-columns: 210px minmax(0, 1fr) minmax(260px, 340px); gap: clamp(24px, 3.5vw, 52px); align-items: center; padding: clamp(24px, 3vw, 40px); background: radial-gradient(60% 130% at 0% 50%, rgba(255, 90, 20, .24), transparent 65%), var(--bg-2); border-color: var(--line-2); }
+  .gf__art :global(svg) { display: block; width: 100%; height: auto; }
+  .gf__copy .h2 { margin: 0 0 10px; font-size: clamp(26px, 2.8vw, 40px); text-wrap: balance; }
+  .gf__copy .muted { margin: 0; }
+  .gf__form { display: grid; gap: 10px; }
+  .gf__form label { font-size: 15px; font-weight: 700; }
+  .gf__form .btn { width: 100%; }
+  .gf__form p { margin: 0; font-size: 13.5px; color: var(--muted); text-align: center; }
+  @media (max-width: 1020px) { .gf { grid-template-columns: 170px minmax(0, 1fr); } .gf__form { grid-column: 1 / -1; } }
+  @media (max-width: 600px) { .gf { grid-template-columns: minmax(0, 1fr); } .gf__art { max-width: 190px; } }
+</style>

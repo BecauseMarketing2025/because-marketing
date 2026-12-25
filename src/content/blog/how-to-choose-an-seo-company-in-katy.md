@@ -10,7 +10,7 @@ takeaways:
   - "The best Katy SEO company for you is the one that can explain its plan, show local results and tie rankings to calls."
   - "Google itself warns against guaranteed rankings, secret methods and spammy link schemes."
   - "Local SEO in Katy lives on your Google Business Profile, reviews and service-area pages as much as your website."
-tool: "/marketing-roi-calculator"
+tool: "/website-grader"
 faq:
   - q: "How much does an SEO company in Katy cost?"
     a: "Most small-business SEO in the Houston area runs from a few hundred to a few thousand dollars a month, depending on competition and how much content and technical work is needed. We break down the ranges in our guide to SEO pricing."

@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import CTA from '../components/CTA.astro';
 import FAQ from '../components/FAQ.astro';
 import Icon from '../components/Icon.astro';
+import GraderForm from '../components/GraderForm.astro';
 import { LISTED as WORK } from '../data/work';
 import { Image, getImage } from 'astro:assets';
 import sitesImg from '../assets/services/websites.jpg';
@@ -91,6 +92,8 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houst
       </div>
     </div>
   </section>
+
+  <GraderForm title="How does your current website score?" />
 
   <section class="section">
     <div class="wrap">
