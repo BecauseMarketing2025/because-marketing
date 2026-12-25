@@ -42,7 +42,7 @@ const ld = [
 ---
 <Base title={a.title} description={a.description} path={path} crumbs={crumbs} jsonLd={ld} image={og}>
   <section class="ah">
-    <Image class="ah__img" src={img ?? fallback} alt={photo?.alt ?? ''} widths={[640, 1000, 1600, 2000]} sizes="100vw" quality={72} loading="eager" fetchpriority="high" decoding="async" style={photo?.pos ? `object-position:${photo.pos}` : undefined} />
+    <Image class="ah__img" src={img ?? fallback} alt={photo?.alt ?? ''} widths={[640, 1000, 1600, 2000]} sizes="(max-width: 860px) 100vw, 60vw" quality={76} loading="eager" fetchpriority="high" decoding="async" style={photo?.pos ? `object-position:${photo.pos}` : undefined} />
     <div class="ah__shade" aria-hidden="true"></div>
     <div class="wrap ah__in">
       <Breadcrumbs items={crumbs} />
@@ -108,14 +108,21 @@ const ld = [
   <CTA />
 </Base>
 <style>
-  .ah { position: relative; min-height: min(92svh, 860px); display: flex; align-items: flex-end; overflow: hidden; padding: calc(var(--header-h) + 40px) 0 clamp(28px, 4vw, 48px); isolation: isolate; }
-  .ah :global(.ah__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-  .ah__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--bg) 0%, rgba(11, 10, 12, .78) 38%, rgba(11, 10, 12, .25) 72%, rgba(11, 10, 12, .6) 100%), linear-gradient(90deg, rgba(11, 10, 12, .72), transparent 70%); }
-  @media (max-width: 720px) { .ah__shade { background: linear-gradient(to top, var(--bg) 0%, rgba(11, 10, 12, .8) 40%, rgba(11, 10, 12, .55) 75%, rgba(11, 10, 12, .72) 100%); } }
+  /* Photo sits clear of the words: beside them on wide screens, above them on phones. */
+  .ah { position: relative; min-height: min(92svh, 820px); display: flex; align-items: center; overflow: hidden; padding: calc(var(--header-h) + 32px) 0 clamp(28px, 4vw, 48px); isolation: isolate; }
+  .ah :global(.ah__img) { position: absolute; top: 0; right: 0; width: 60%; height: 100%; object-fit: cover; z-index: -2; }
+  .ah__shade { position: absolute; top: 0; right: 0; width: 60.2%; height: 100%; z-index: -1; background: linear-gradient(90deg, var(--bg) 0%, rgba(11, 10, 12, .55) 16%, transparent 38%), linear-gradient(to bottom, rgba(11, 10, 12, .82) 0, rgba(11, 10, 12, .35) 90px, transparent 170px), linear-gradient(to top, var(--bg) 0, transparent 22%); }
   .ah__in { flex: none; }
-  .ah__t { max-width: 15ch; }
+  .ah__in > * { max-width: 44%; }
+  .ah__t { font-size: clamp(36px, 4.4vw, 66px); }
+  @media (max-width: 860px) {
+    .ah { min-height: 0; padding-top: calc(var(--header-h) + min(62vw, 400px)); }
+    .ah :global(.ah__img), .ah__shade { width: 100%; height: calc(var(--header-h) + min(62vw, 400px) + 20px); }
+    .ah__shade { background: linear-gradient(to bottom, rgba(11, 10, 12, .8) 0, rgba(11, 10, 12, .3) 72px, transparent 120px), linear-gradient(to top, var(--bg) 0, rgba(11, 10, 12, .6) 40px, transparent 110px); }
+    .ah__in > * { max-width: none; }
+  }
   .ah__t :global(em) { font-style: normal; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .ah .lead { max-width: 52ch; color: var(--ink); }
+  .ah .lead { color: var(--ink); }
   .ah__cap { margin: clamp(24px, 3vw, 40px) 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
   .ah__cap a { color: inherit; }
   .ap { margin-top: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
