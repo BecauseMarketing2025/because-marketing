@@ -14,6 +14,7 @@ import ChannelMix from '../../components/tools/ChannelMix.astro';
 import { INDUSTRIES, type Industry } from '../../data/industries';
 import { SERVICES, SITE } from '../../data/site';
 import { MORE_SERVICE_PAGES } from '../../data/services-more';
+import { sharePicture } from '../../lib/og';
 import { u, canonical } from '../../data/url';
 const galImgs = import.meta.glob<{ default: ImageMetadata }>('../../assets/gallery/*.jpg', { eager: true });
 
@@ -33,7 +34,7 @@ const ld = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ q: it.answer.q, a: it.answer.a }, ...it.faqs].map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 ---
-<Base title={it.title} description={it.description} path={path} crumbs={crumbs} jsonLd={ld}>
+<Base title={it.title} description={it.description} path={path} crumbs={crumbs} jsonLd={ld} image={await sharePicture(img)}>
   <PageHero kicker={`Industries · ${it.name}`} title={it.headline} lead={it.intro} crumbs={crumbs} image={img} imageAlt={it.heroImg?.alt ?? it.name}>
     <div class="btn-row" data-reveal style="--d:3">
       <a class="btn btn--fire" href={u('/project-submit-form')}>Get a plan <Icon name="arrow" /></a>
