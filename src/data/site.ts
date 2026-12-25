@@ -26,7 +26,8 @@ export const SITE = {
   wixPartner: 'https://www.wix.com/marketplace',
   social: {
     facebook: 'https://www.facebook.com/because.marketing',
-    linkedin: 'https://www.linkedin.com/company/because.marketing',
+    // The page's real address ends in a period; without it LinkedIn says the page doesn't exist.
+    linkedin: 'https://www.linkedin.com/company/because.marketing./',
     youtube: 'https://www.youtube.com/@BecauseMarketing',
     instagram: 'https://www.instagram.com/becausemarketing/',
     tiktok: 'https://www.tiktok.com/@because.marketing',
