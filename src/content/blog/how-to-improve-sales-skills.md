@@ -26,7 +26,7 @@ faq:
 <figure><img src="/blog/img/how-to-improve-sales-skills/skills-grid.jpg" alt="Eight core sales skills from prospecting and discovery to closing and follow-up" width="1800" height="1079" loading="lazy" decoding="async"><figcaption>The eight skills behind almost every sale.</figcaption></figure>
 <h2>Why should owners work on sales skills first?</h2>
 <p>Because it's the cheapest growth lever you have. If you close 3 of every 10 qualified leads and get to 4 of 10, that's a third more customers without spending another dollar on advertising. Our strategy guide calls this "raise the close rate before you buy more leads."</p>
-<figure class="tall"><img src="/blog/img/how-to-improve-sales-skills/guide-sales-tools.jpg" alt="Strategy guide page titled Raise the close rate before you buy more leads, with a sales toolkit list" width="935" height="1210" loading="lazy" decoding="async"><figcaption>From our free <a href="/strategy-guide">Marketing Strategy Guide</a>: fix the close rate before buying more leads.</figcaption></figure>
+<figure class="tall"><img src="/blog/img/how-to-improve-sales-skills/guide-sales-tools.jpg" alt="Strategy guide page titled Raise the close rate before you buy more leads, with a sales toolkit list" width="935" height="1210" loading="lazy" decoding="async"><figcaption>From our free <a href="/shop/marketing-strategy-guide">Marketing Strategy Guide</a>: fix the close rate before buying more leads.</figcaption></figure>
 <h2>What are the 8 sales skills that matter most?</h2>
 <h3>1. Prospecting: knowing who to talk to</h3>
 <p>Get specific about your best customer: industry, size, problem, budget and trigger events. Time spent with a perfect-fit prospect is worth far more than time with anyone who'll listen.</p>
