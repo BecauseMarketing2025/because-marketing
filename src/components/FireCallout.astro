@@ -1,0 +1,68 @@
+---
+// Card with a slow band of fire running around its border. ShopCallout and GuideCallout fill it in.
+// `strip` sits in a mega menu, `card` in the phone menu and `banner` on top of the footer.
+// The `art` slot holds the pictures; --w on an <img> is its share of the art size.
+import Icon from './Icon.astro';
+import { u } from '../data/url';
+
+interface Props { variant: 'strip' | 'card' | 'banner'; href: string; tag: string; title: string; text: string; go: string; class?: string }
+const { variant, href, tag, title, text, go, class: cls } = Astro.props;
+---
+<a class:list={['callout', `callout--${variant}`, cls]} href={u(href)}>
+  <span class="callout__art" aria-hidden="true"><slot name="art" /></span>
+  <span class="callout__text">
+    <span class="callout__new">{tag}</span>
+    <strong>{title}</strong>
+    <small>{text}</small>
+  </span>
+  <span class="callout__go">{go} <Icon name="arrow" /></span>
+</a>
+
+<style>
+  @property --callout-turn { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+  .callout { --art: 96px; position: relative; display: flex; align-items: center; gap: 26px; padding: 0 26px 0 22px; border: 2px solid transparent; border-radius: var(--radius); text-decoration: none; color: var(--ink);
+    background:
+      radial-gradient(60% 170% at 14% 60%, rgba(255, 106, 19, .5), rgba(255, 90, 20, .12) 62%, transparent) padding-box,
+      linear-gradient(#17110f, #17110f) padding-box,
+      conic-gradient(from var(--callout-turn), rgba(255, 106, 19, .28) 0 52%, #ff3b1f 66%, #ff6a13 76%, #ffae2b 86%, #ffe08a 92%, rgba(255, 106, 19, .28) 100%) border-box;
+    box-shadow: 0 0 26px rgba(255, 90, 20, .16); transition: box-shadow .4s; animation: calloutTurn 7s linear infinite; }
+  .callout:hover, .callout:focus-visible { box-shadow: 0 0 40px rgba(255, 90, 20, .42); }
+  @keyframes calloutTurn { to { --callout-turn: 360deg; } }
+
+  .callout__art { flex: none; display: flex; align-items: flex-end; justify-content: center; padding-top: 12px; }
+  .callout__art :global(img) { width: calc(var(--art) * var(--w)); height: auto; margin-inline: calc(var(--art) * -.09); filter: drop-shadow(0 0 5px rgba(255, 140, 50, .55)); }
+  .callout__art :global(img:nth-child(3)) { position: relative; z-index: 1; }
+
+  .callout__text { flex: 1; min-width: 0; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px 14px; padding-block: 16px; }
+  .callout__new { padding: 7px 11px; border-radius: 999px; background: var(--fire); color: #140700; font: 800 11px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+  .callout strong { font: 850 26px/1.05 var(--display); font-stretch: 105%; text-transform: uppercase; text-wrap: balance; }
+  .callout small { grid-column: 1 / -1; color: var(--ink-2); font-size: 14px; line-height: 1.4; }
+  .callout__go { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 999px; background: var(--fire); color: #140700; font: 700 15px/1 var(--body); }
+  .callout__go :global(svg) { width: 16px; height: 16px; transition: transform .3s var(--ease-out); }
+  .callout:hover .callout__go :global(svg) { transform: translateX(4px); }
+
+  .callout--banner { --art: 158px; gap: 40px; padding-inline: 30px 40px; }
+  .callout--banner .callout__text { gap: 12px 14px; }
+  .callout--banner .callout__new { grid-column: 1 / -1; justify-self: start; }
+  .callout--banner strong { grid-column: 1 / -1; font-size: clamp(30px, 3.4vw, 48px); }
+  .callout--banner small { font-size: 16px; }
+
+  .callout--card { display: grid; justify-items: start; gap: 0; padding: 0 20px 20px; }
+  .callout--card .callout__art { justify-self: center; }
+  .callout--card .callout__text { padding-block: 14px; }
+  .callout--card .callout__new, .callout--card strong { grid-column: 1 / -1; justify-self: start; }
+
+  /* Short laptop windows: a slim strip, so it stays in view in the About menu. */
+  @media (max-height: 760px) {
+    .callout--strip { --art: 60px; } .callout--strip .callout__art { padding-top: 6px; }
+    .callout--strip .callout__text { padding-block: 8px; gap: 2px 14px; } .callout--strip strong { font-size: 20px; } .callout--strip small { font-size: 13px; } .callout--strip .callout__go { padding: 10px 16px; font-size: 14px; }
+  }
+  @media (max-width: 1100px) { .callout--banner { --art: 116px; gap: 26px; } }
+  @media (max-width: 760px) {
+    .callout--banner { --art: min(96px, 25vw); display: grid; justify-items: start; gap: 0; padding: 0 20px 22px; }
+    .callout--banner .callout__art { justify-self: center; }
+    .callout--banner .callout__text { padding-block: 16px; }
+  }
+  @media (max-width: 760px) { .callout__go { justify-self: stretch; justify-content: center; } }
+  @media (prefers-reduced-motion: reduce) { .callout { animation: none; --callout-turn: 200deg; } }
+</style>

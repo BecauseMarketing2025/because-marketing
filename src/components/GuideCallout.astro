@@ -1,0 +1,25 @@
+---
+// The free strategy guide's card in the Free tools menu, desktop and phone.
+import FireCallout from './FireCallout.astro';
+import { GUIDE } from '../data/shop';
+import { u } from '../data/url';
+
+interface Props { variant: 'strip' | 'card' }
+const { variant } = Astro.props;
+const pages = ['p15', 'cover', 'p42'];
+---
+<FireCallout class="guide-callout" variant={variant} href={GUIDE.path} tag={`$${GUIDE.price} value, free`} title={GUIDE.name} text={`45 pages and 11 fillable worksheets. Free with code ${GUIDE.code}.`} go="Get it free">
+  <Fragment slot="art">
+    {pages.map((p) => <img src={u(`/guides/strategy-guide-${p}.webp`)} alt="" width="440" height="569" loading="lazy" decoding="async" />)}
+  </Fragment>
+</FireCallout>
+
+<style is:global>
+  /* The cover with a page fanned out on each side. */
+  .guide-callout.callout { --w: .78; }
+  .guide-callout .callout__art { padding-block: 14px 12px; }
+  .guide-callout .callout__art img { margin-inline: calc(var(--art) * -.13); border-radius: 4px; transform: rotate(-9deg) translateY(4px); }
+  .guide-callout .callout__art img:nth-child(2) { position: relative; z-index: 1; transform: scale(1.08); }
+  .guide-callout .callout__art img:nth-child(3) { z-index: 0; transform: rotate(9deg) translateY(4px); }
+  .guide-callout.callout--card { --art: 112px; }
+</style>
