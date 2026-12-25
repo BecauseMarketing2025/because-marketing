@@ -146,12 +146,12 @@ function mobileMenu() {
       const b = btn.getBoundingClientRect(), mr = menu.getBoundingClientRect();
       const at = `${Math.round(b.left + b.width / 2)}px ${Math.round(b.top + b.height / 2 - mr.top)}px`;
       menu.animate([{ clipPath: `circle(0px at ${at})` }, { clipPath: `circle(150% at ${at})` }], { duration: 620, easing: 'cubic-bezier(.65,0,.35,1)' });
-      $$('.mm__group, .mm__link, .mm__cta', menu).forEach((el, i) =>
+      $$('.mm__quick, .mm__group, .mm__link, .mm__cta', menu).forEach((el, i) =>
         el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 160 + i * 60, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
     }
   };
   btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
-  menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) set(false); });
+  menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a, [data-chat-open], [data-a11y-open]')) set(false); });
   // One group open at a time. Done here rather than with <details name>, which older iPhones ignore.
   const groups = $$<HTMLDetailsElement>('.mm__group', menu);
   groups.forEach((g) => {

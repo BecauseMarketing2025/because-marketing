@@ -194,7 +194,6 @@ const jsonLd = SHOP.live ? [productSchema(item)] : [];
     .bar b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
     .bar span { font-size: 15px; color: var(--ink-2); }
     .bar .btn { flex: none; }
-    :global(html.has-bar .a11y), :global(html.has-bar .bmc:not(.is-open)) { margin-bottom: 72px; }
   }
   @media (max-width: 700px) { .more :global(.rk:nth-child(3)) { display: none; } }
 </style>
@@ -256,7 +255,6 @@ const jsonLd = SHOP.live ? [productSchema(item)] : [];
       const on = !e.isIntersecting;
       bar.classList.toggle('is-on', on);
       bar.inert = !on;
-      document.documentElement.classList.toggle('has-bar', on);
     }).observe(form.querySelector('.buy__go')!);
   }
 
