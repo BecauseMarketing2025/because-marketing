@@ -20,10 +20,12 @@ const sub = (t: (typeof TESTIMONIALS)[number]) => [t.role, t.company].filter(Boo
       <h2 class="h2" id="tst-title" data-reveal style="--d:1">Don’t take our word for it.</h2>
       <a class="tst__all" href={SITE.google} target="_blank" rel="noopener" data-reveal style="--d:2">Read every review on Google <Icon name="arrow" /></a>
     </div>
-    <!-- Alignable's own badge, unaltered. Not linked: the profile there shows a phone number we keep off the site. -->
+    <!-- Alignable's own badge, unaltered. -->
     <figure class="tst__badge" data-reveal style="--d:2">
-      <Image src={alignable} alt="We’re Highly Recommended by Locals on Alignable" width={190} densities={[1, 2]} loading="lazy" decoding="async" />
-      <figcaption>18 recommendations on Alignable</figcaption>
+      <a href={SITE.alignable} target="_blank" rel="noopener">
+        <Image src={alignable} alt="We’re Highly Recommended by Locals on Alignable" width={190} densities={[1, 2]} loading="lazy" decoding="async" />
+      </a>
+      <figcaption><a href={SITE.alignable} target="_blank" rel="noopener">18 recommendations on Alignable</a></figcaption>
     </figure>
   </div>
   {rows.map((row, r) => (
@@ -58,6 +60,7 @@ const sub = (t: (typeof TESTIMONIALS)[number]) => [t.role, t.company].filter(Boo
   .tst__head { margin-bottom: 40px; display: flex; align-items: center; justify-content: space-between; gap: 28px 40px; }
   .tst__badge { flex: none; margin: 0; display: grid; justify-items: center; gap: 10px; }
   .tst__badge :global(img) { width: 190px; height: auto; }
+  .tst__badge figcaption a { color: inherit; text-underline-offset: 4px; }
   .tst__badge figcaption { font-size: 14px; font-weight: 600; color: #6b625a; }
   .tst__all { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 4px; }
   .tst__all :global(svg) { width: 16px; height: 16px; }
