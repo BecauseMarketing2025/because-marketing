@@ -3,11 +3,12 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CTA from '../components/CTA.astro';
 import { u } from '../data/url';
+import { sharePicture } from '../lib/og';
 import happyImg from '../assets/gallery/celebrate-logo.jpg';
 import QuickAnswer from '../components/rich/QuickAnswer.astro';
 import { SITE } from '../data/site';
 ---
-<Base title="Happiness Guarantee | Yes, We Do That" description="Paid a 50% deposit on your website? Walk away after the concept and owe nothing more. End a service contract early by paying half the remaining term, held 12 months as credit toward a new service." path="/happiness-guarantee" crumbs={[{ name: 'Happiness Guarantee', href: '/happiness-guarantee' }]}>
+<Base title="Happiness Guarantee | Yes, We Do That" description="Paid a 50% deposit on your website? Walk away after the concept and owe nothing more. End a service contract early by paying half the remaining term, held 12 months as credit toward a new service." path="/happiness-guarantee" crumbs={[{ name: 'Happiness Guarantee', href: '/happiness-guarantee' }]} image={await sharePicture(happyImg)}>
   <PageHero kicker="Happiness Guarantee" title="Yes. We<br/><em>do that.</em>" lead="Needs change. Here’s exactly how we make it right, in plain English. No hostage contracts, no hard feelings." crumbs={[{ name: 'Happiness Guarantee', href: '/happiness-guarantee' }]} image={happyImg} imageAlt="Five happy people looking up with their arms raised, standing around the Because Marketing phoenix logo" />
   <QuickAnswer
     q="What is a happiness guarantee?"

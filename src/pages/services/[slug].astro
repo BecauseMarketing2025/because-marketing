@@ -13,6 +13,7 @@ import Gallery from '../../components/Gallery.astro';
 import { GALLERIES, HERO_IMAGES } from '../../data/galleries';
 const galImgs = import.meta.glob<{ default: ImageMetadata }>('../../assets/gallery/*.jpg', { eager: true });
 const svcImgs = import.meta.glob<{ default: ImageMetadata }>('../../assets/services/*.jpg', { eager: true });
+import { sharePicture } from '../../lib/og';
 import { u, canonical } from '../../data/url';
 import QuickAnswer from '../../components/rich/QuickAnswer.astro';
 import Sections from '../../components/rich/Sections.astro';
@@ -40,6 +41,9 @@ const picked = (s.work ?? []).map((slug) => WORK.find((w) => w.slug === slug)).f
 const work = [...picked, ...LISTED.filter((w) => !picked.includes(w))].slice(0, 3);
 const heroOverride = HERO_IMAGES[s.slug];
 const heroImg = heroOverride ? galImgs[`../../assets/gallery/${heroOverride.img}`]?.default : svcImgs[`../../assets/services/${s.slug}.jpg`]?.default;
+// Shared links show the hero picture, except these: they're screenshots and charts whose words get cut off in the wide crop.
+const CUT_OFF = ['ai-search-optimization', 'app-development', 'content-marketing', 'email-marketing', 'marketing-automation', 'marketing-consulting'];
+const share = CUT_OFF.includes(s.slug) ? undefined : await sharePicture(heroImg);
 const gallery = GALLERIES[s.slug];
 const showcase = (s.showcase?.slugs ?? []).map((slug) => WORK.find((w) => w.slug === slug)).filter((w) => !!w);
 const ld = [
@@ -59,7 +63,7 @@ const ld = [
   },
 ];
 ---
-<Base title={s.title} description={s.description} path={path} crumbs={crumbs} jsonLd={ld}>
+<Base title={s.title} description={s.description} path={path} crumbs={crumbs} jsonLd={ld} image={share}>
   <PageHero kicker={s.kicker} title={s.headline} lead={s.intro} crumbs={crumbs} image={heroImg} imageAlt={s.name} imageCaption={heroOverride?.caption}>
     <div class="btn-row" data-reveal style="--d:3">
       {s.check

@@ -8,6 +8,7 @@ import { SITE } from '../data/site';
 import { u, canonical } from '../data/url';
 import Gallery from '../components/Gallery.astro';
 import { GALLERIES } from '../data/galleries';
+import { sharePicture } from '../lib/og';
 import brandImg from '../assets/services/brand.jpg';
 import QuickAnswer from '../components/rich/QuickAnswer.astro';
 import RelatedPosts from '../components/rich/RelatedPosts.astro';
@@ -36,7 +37,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houst
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Branding services', itemListElement: offers.map((o) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: o.t, description: o.d } })) } },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
 ---
-<Base title="Houston Branding Agency & Logo Design | Because Marketing" description="Because Marketing is a Houston branding agency: brand strategy, logo design and logo refreshes, brand guidelines and rollout to your website, signage and sales materials. Houston, TX, serving the US." path="/brand" crumbs={[{ name: 'Brand', href: '/brand' }]} jsonLd={ld}>
+<Base title="Houston Branding Agency & Logo Design | Because Marketing" description="Because Marketing is a Houston branding agency: brand strategy, logo design and logo refreshes, brand guidelines and rollout to your website, signage and sales materials. Houston, TX, serving the US." path="/brand" crumbs={[{ name: 'Brand', href: '/brand' }]} jsonLd={ld} image={await sharePicture(brandImg)}>
   <PageHero kicker="Houston branding agency" title="Get<br/><em>brand(ed).</em>" lead="Design a brand or re-design one. Your logo, tone, colors, tagline and iconography should make a first impression people can’t un-see, and stay consistent everywhere they meet you." crumbs={[{ name: 'Brand', href: '/brand' }]} image={brandImg} imageAlt="Hackler Knives logo on a cap and badge" imageCaption="Hackler Knives: logo and merch">
     <div class="btn-row" data-reveal style="--d:3"><a class="btn btn--fire" href={u('/project-submit-form')}>Start my brand <Icon name="arrow" /></a></div>
   </PageHero>

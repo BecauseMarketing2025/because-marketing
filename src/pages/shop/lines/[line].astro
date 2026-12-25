@@ -9,6 +9,7 @@ import LineTiles from '../../../components/LineTiles.astro';
 import Price from '../../../components/Price.astro';
 import { BLANKS, LINES, PLAIN_VIEW, SHIPPING, SHOP, shopVisible, type Line } from '../../../data/shop';
 import { SITE } from '../../../data/site';
+import { sharePicture } from '../../../lib/og';
 import { u } from '../../../data/url';
 
 export function getStaticPaths() {
@@ -26,14 +27,12 @@ const items = line.items.map((item) => {
   const look = item.blank === 'socks' && !/^(burning-desire|because-you-noticed|its-good-being-hot)-/.test(item.slug) ? undefined : keys.find((k) => k.includes(`/looks/${item.slug}/`) && !PLAIN_VIEW.test(k));
   return { item, kind: BLANKS[item.blank].kind, alone: !look, src: pics[look ?? `../../../assets/shop/real/${item.slug}.webp`].default };
 });
-const kinds = items.map((x) => x.kind.toLowerCase());
-const list = kinds.length > 1 ? `${kinds.slice(0, -1).join(', ')} and ${kinds.at(-1)}` : kinds[0];
 const jsonLd = !SHOP.live ? [] : [{
   '@context': 'https://schema.org', '@type': 'CollectionPage', name: line.name, url: `${SITE.canonical}${path}`,
   mainEntity: { '@type': 'ItemList', itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.item.name, url: `${SITE.canonical}/shop/${x.item.slug}` })) },
 }];
 ---
-<Base title={`${line.name}: The Whole Line`} description={`Everything in the ${line.name} line from Because Marketing: ${list}. Original art, made to order, with free shipping in the contiguous US.`} path={path} crumbs={crumbs} noindex={!SHOP.live} jsonLd={jsonLd}>
+<Base title={`${line.name}: The Whole Line`} description={`Shop ${line.name}: original art on ${items.length} things, from tees, hoodies and hats to mugs and bags. Made to order, free shipping in the contiguous US.`} path={path} crumbs={crumbs} noindex={!SHOP.live} jsonLd={jsonLd} image={await sharePicture(stills[`../../../assets/shop/video/${line.slug}-wide.webp`].default)}>
   <section class="hero">
     <div class="hero__pic"><Clip eager name={`${line.slug}-wide`} still={stills[`../../../assets/shop/video/${line.slug}-wide.webp`].default} alt={`${line.name}, worn by a model`} widths={[640, 960, 1280]} sizes="(max-width: 860px) 100vw, 76vw" /></div>
     <div class="hero__text">
