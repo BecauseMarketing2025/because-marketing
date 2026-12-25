@@ -29,7 +29,7 @@ const groups = GROUPS.map((name) => {
 }).filter((g) => g.items.length);
 const faqs = SHOP_FAQS.filter((f) => !SHOP.live || !f.open);
 ---
-<Base title="Shop: Shirts, Hats & Mugs" description="Tour-style shirts, hats, mugs, bags and shoes from Because Marketing in Houston, TX. Original phoenix and fire art, made to order, with free shipping in the contiguous US." path="/shop" crumbs={crumbs} noindex={!SHOP.live}>
+<Base title="Shop: Shirts, Hats & Mugs" description="Tour-style shirts, hats, mugs, bags and shoes from Because Marketing in Houston, TX. Original phoenix and fire art, made to order, with free shipping in the contiguous US." path="/shop" crumbs={crumbs} noindex={!SHOP.live} image="/og/shop.jpg">
   <PageHero compact art={heroGroup} artAlt="Our shirts, hoodie, hats, bags, shoes, mug, tumbler, candle and can cooler grouped in front of the glowing phoenix logo" crumbs={crumbs} title="<em>Fire</em> merch." lead="Original phoenix and flame art on things you’ll actually use. Each one is made when you order it.">
     <p class="shop__ship"><Icon name="truck" /> Free shipping</p>
     <p class="shop__note">{SHIPPING}.</p>

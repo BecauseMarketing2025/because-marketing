@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import CTA from '../components/CTA.astro';
 import Icon from '../components/Icon.astro';
 import { u } from '../data/url';
+import { sharePicture } from '../lib/og';
 import sitesImg from '../assets/services/websites.jpg';
 const features = [
   { icon: 'spark', t: 'Customized', d: 'Built from the ground up for your business. Every element is checked against your website goals, never dropped in from a template.' },
@@ -14,7 +15,7 @@ const features = [
   { icon: 'magnet', t: 'Effective', d: 'Every site is built around a lead generation or online sales goal, with tracking so the results are measurable.' },
 ];
 ---
-<Base title="What’s in Every Website" description="Learn about what goes into every website from Because Marketing: customized, interactive, fast loading, high ranking, beautiful and effective, at 30–40% less than competitors on average." path="/site-features" crumbs={[{ name: 'Websites', href: '/websites' }, { name: 'Site features', href: '/site-features' }]}>
+<Base title="What’s in Every Website" description="Learn about what goes into every website from Because Marketing: customized, interactive, fast loading, high ranking, beautiful and effective, at 30–40% less than competitors on average." path="/site-features" crumbs={[{ name: 'Websites', href: '/websites' }, { name: 'Site features', href: '/site-features' }]} image={await sharePicture(sitesImg)}>
   <PageHero kicker="Website features" title="Standard on<br/><em>every build.</em>" lead="The things other agencies upsell are table stakes for us." crumbs={[{ name: 'Websites', href: '/websites' }, { name: 'Site features', href: '/site-features' }]} image={sitesImg} imageAlt="Xtreme Living website on desktop, tablet and phone" imageCaption="Xtreme Living: one site, every screen" />
   <section class="section--tight">
     <div class="wrap feats">

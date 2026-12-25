@@ -14,7 +14,7 @@ const photo = AREA_PHOTOS[slug];
 const img = files[`../../assets/areas/${slug}.jpg`]?.default;
 ---
 <section class="ah">
-  <Image class="ah__img" src={img ?? fallback} alt={photo?.alt ?? ''} widths={[640, 1000, 1600, 2000]} sizes="(max-width: 860px) 100vw, 60vw" quality={76} loading="eager" fetchpriority="high" decoding="async" style={photo?.pos ? `object-position:${photo.pos}` : undefined} />
+  <Image class="ah__img" src={img ?? fallback} alt={photo?.alt ?? ''} widths={[640, 800, 1000, 1200, 1600, 2000]} sizes="(max-width: 860px) 75vw, 60vw" quality={62} loading="eager" fetchpriority="high" decoding="async" style={photo?.pos ? `object-position:${photo.pos}` : undefined} />
   <div class="ah__shade" aria-hidden="true"></div>
   <div class="wrap ah__in">
     <Breadcrumbs items={crumbs} />

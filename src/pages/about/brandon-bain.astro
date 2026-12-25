@@ -33,6 +33,11 @@ const tricks = [
   { t: 'Three instruments', d: 'Piano, guitar and alto saxophone.' },
   { t: 'Mid-80s golfer', d: 'That’s his score, not the decade.' },
 ];
+const VIDEO = {
+  '@context': 'https://schema.org', '@type': 'VideoObject', name: 'Brandon Bain at the 2023 father-daughter dance',
+  description: 'Brandon Bain dancing with his two daughters at their 2023 father-daughter dance.',
+  thumbnailUrl: canonical('/about/brandon-dance-poster.webp'), contentUrl: canonical('/about/brandon-dance.mp4'), uploadDate: '2026-12-24T14:55:06-06:00', duration: 'PT32S',
+};
 const ld = [{
   '@context': 'https://schema.org', '@type': 'ProfilePage', url: canonical(path),
   mainEntity: {
@@ -40,9 +45,9 @@ const ld = [{
     sameAs: [SITE.founder.linkedin], worksFor: { '@id': `${SITE.canonical}/#org` },
     knowsAbout: ['Marketing strategy', 'Sales optimization', 'Brand management', 'Cause marketing', 'Website design', 'Songwriting'],
   },
-}];
+}, VIDEO];
 ---
-<Base title="Brandon Bain, Founder & CEO" description="Brandon Bain founded Because Marketing in Houston, TX and co-founded Bedhead Marketing. Read his story, and hear the songs he writes as B41N." path={path} crumbs={[{ name: 'About', href: '/about' }, { name: SITE.founder.name, href: path }]} jsonLd={ld}>
+<Base title="Brandon Bain, Founder & CEO" description="Brandon Bain founded Because Marketing in Houston, TX and co-founded Bedhead Marketing. Read his story, and hear the songs he writes as B41N." path={path} crumbs={[{ name: 'About', href: '/about' }, { name: SITE.founder.name, href: path }]} jsonLd={ld} image="/og/brandon-bain.jpg">
   <PersonHero label={SITE.founder.title} first="Brandon" last="Bain" role="Marketing & Technology Expert" path={path} photo={photo}
     alt="Brandon Bain, founder and CEO of Because Marketing" linkedin={SITE.founder.linkedin}
     lead="A sales strategist first. Brandon treats marketing as the front half of your sales process, not decoration."

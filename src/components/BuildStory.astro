@@ -254,7 +254,7 @@ const SWATCH = [['#FF3B1F', 'Ember'], ['#FF6A13', 'Flame'], ['#FFAE2B', 'Blaze']
           <h3>{s.name}</h3>
           <p>{s.line}</p>
           <ul class="bs__list">{s.bullets.map((b) => <li><Icon name="check" />{b}</li>)}</ul>
-          <a class="link-arrow" href={u(s.href)}>Learn more <Icon name="arrow" /></a>
+          <a class="link-arrow" href={u(s.href)}>Learn more about {s.more} <Icon name="arrow" /></a>
         </li>
       ))}
       <li class="bs-static__item bs-static__cta">

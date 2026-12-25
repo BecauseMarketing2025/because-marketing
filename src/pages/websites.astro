@@ -6,6 +6,8 @@ import FAQ from '../components/FAQ.astro';
 import Icon from '../components/Icon.astro';
 import { LISTED as WORK } from '../data/work';
 import { Image, getImage } from 'astro:assets';
+import sitesImg from '../assets/services/websites.jpg';
+import { sharePicture } from '../lib/og';
 import SiteWall from '../components/SiteWall.astro';
 import SiteZoom from '../components/SiteZoom.astro';
 import { galleryFor } from '../data/gallery';
@@ -54,7 +56,7 @@ const faqs = [
 const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houston web design', alternateName: 'Website design and development', serviceType: 'Web design', description: 'Custom small business websites and online stores on Wix, Wix Studio, WordPress and Shopify, built to rank on Google and convert visitors into calls.', url: canonical('/websites'), provider: { '@id': `${SITE.canonical}/#org` }, areaServed: SITE.areaServed.map((name) => ({ '@type': 'Place', name })) },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
 ---
-<Base title="Website Design Houston | Wix, WordPress & Shopify Websites" description="Your website is your marketing hub. Because Marketing designs and builds professional websites and e-commerce stores that rank, build prospect confidence and set up the sale. Wix Legend Partner, 200+ sites." path="/websites" crumbs={[{ name: 'Websites', href: '/websites' }]} jsonLd={ld}>
+<Base title="Website Design Houston | Wix, WordPress & Shopify Websites" description="Your website is your marketing hub. Because Marketing designs and builds professional websites and e-commerce stores that rank, build prospect confidence and set up the sale. Wix Legend Partner, 200+ sites." path="/websites" crumbs={[{ name: 'Websites', href: '/websites' }]} jsonLd={ld} image={await sharePicture(sitesImg)}>
   <PageHero kicker="Houston web design" title="Blazin’ &amp; amazin’<br/><em>websites.</em>" lead="Your website is the marketing hub of your business: it shapes your sales proposition and builds prospect confidence before you ever pick up the phone. We imagine, design and build sites that get results." crumbs={[{ name: 'Websites', href: '/websites' }]}>
     <div class="btn-row" data-reveal style="--d:3"><a class="btn btn--fire" href={u('/site-design-estimator')}>What’s my site worth? <Icon name="arrow" /></a><a class="btn btn--ghost" href={u('/site-features')}>What’s in every site</a></div>
   </PageHero>

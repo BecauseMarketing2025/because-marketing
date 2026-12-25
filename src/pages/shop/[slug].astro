@@ -42,9 +42,15 @@ const MANY = 8; // more sizes than this (shoes, phone cases) are a dropdown on p
 const start = Math.max(0, blank.sizes.indexOf(blank.start ?? 'L')); // the size picked at first
 const flat = (pics[`../../assets/shop/real/${item.slug}.webp`] ?? pics['../../assets/shop/phoenix-snapback.webp']).default;
 const thumb = (await getImage({ src: flat, width: 200 })).src; // in the cart
+// The search description: about 160 characters is all Google shows, so the last sentences of a long text are left out of it.
+const facts = `${blank.facts[0]}, made to order.`;
+const says = item.text.split(/(?<=[.!?]) /);
+while (says.length > 1 && `${says.join(' ')} ${facts}`.length > 160) says.pop();
+const short = `${says.join(' ')} ${item.blank === 'hightopsW' && !says.join(' ').includes('ankle') ? 'Women’s sizes. ' : ''}${facts}`;
+const description = short.length < 70 ? `${short} ${SHIPPING}.` : short;
 const jsonLd = SHOP.live ? [productSchema(item)] : [];
 ---
-<Base title={fullName(item)} description={`${item.text} ${blank.facts[0]}, made to order.`} path={path} crumbs={crumbs} noindex={!SHOP.live} jsonLd={jsonLd}>
+<Base title={fullName(item)} description={description} path={path} crumbs={crumbs} noindex={!SHOP.live} jsonLd={jsonLd} image={`/og/shop/${item.slug}.jpg`}>
   <section class="item">
     <div class="wrap item__grid">
       <ItemGallery item={item} />
