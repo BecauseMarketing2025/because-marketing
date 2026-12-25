@@ -2,7 +2,10 @@
 // Images live in src/assets/gallery/, videos (short, silent loops) in public/gallery/.
 // Only real work: never invent clients or results. Work made with our sister company is credited to Bedhead Marketing.
 export type GalleryItem = {
-  img: string;
+  /** File in src/assets/gallery/. Leave out only for an animated chart tile. */
+  img?: string;
+  /** Animated chart in place of an image (EmberChart.astro holds the data). */
+  chart?: 'search-value';
   alt: string;
   caption: string;
   /** File in public/gallery/, played muted on loop once the tile is on screen. */
@@ -67,7 +70,7 @@ export const GALLERIES: Record<string, Gallery> = {
     lead: 'Get found on Google, land on a page that sells, get the alert, know what it earned. Here is each step.',
     credit: BEDHEAD,
     items: [
-      { img: 'lead-gen-search-growth.jpg', size: 'wide', alt: 'Chart of Shop Mattress Lab’s monthly Google click value rising from near zero in early 2025 to $21.9k in December 2026', caption: 'Estimated monthly click value (SpyFu)' },
+      { chart: 'search-value', size: 'wide', alt: 'Chart of Shop Mattress Lab’s estimated monthly Google click value rising from near zero in early 2025 to $21.9k in December 2026, a pace of about $263k a year', caption: 'SpyFu estimate. Yearly = latest month × 12.' },
       { img: 'lead-gen-google-profile.jpg', alt: 'Because Marketing’s Google rating and a client review on a phone', caption: 'Found: 4.9 stars on Google' },
       { img: 'lead-gen-landing-page.jpg', alt: 'Truly Guided Plumbing website on a phone with Schedule Service and Get Emergency Plumbing Help buttons', caption: 'Clicked: Truly Guided Plumbing' },
       { img: 'lead-gen-alert-email.jpg', alt: 'New lead alert email with sample contact details', caption: 'Alerted: new-lead email (sample)' },

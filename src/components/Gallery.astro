@@ -3,6 +3,7 @@
 // Videos have no src until the tile scrolls into view, then play muted; they pause off-screen.
 import { Image } from 'astro:assets';
 import { u } from '../data/url';
+import EmberChart from './EmberChart.astro';
 import type { GalleryItem } from '../data/galleries';
 
 interface Props { title: string; lead?: string; credit?: string; items: GalleryItem[]; note?: { title: string; text: string }; kicker?: string; id?: string }
@@ -11,7 +12,7 @@ const { title, lead, credit, note, items: all, kicker = 'The work', id = 'galler
 const full = all.filter((it) => it.size === 'full');
 const items = all.filter((it) => it.size !== 'full');
 const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/gallery/*.{jpg,png}', { eager: true });
-const img = (f: string) => {
+const img = (f = '') => {
   const m = imgs[`../assets/gallery/${f}`];
   if (!m) throw new Error(`Gallery image not found: src/assets/gallery/${f}`);
   return m.default;
@@ -49,13 +50,13 @@ const img = (f: string) => {
     )}
     {items.length > 0 && <div class="gal__grid">
       {items.map((it, i) => (
-        <figure class:list={['gal__item', `gal__item--${it.size ?? 'std'}`, { 'gal__item--contain': it.fit === 'contain', 'gal__item--top': it.fit === 'top', 'gal__item--mfull': it.mobile === 'full' }]} data-reveal="scale" style={`--d:${i % 3}`}>
-          <Image src={img(it.img)} alt={it.alt} widths={[480, 800, 1200]} sizes={it.size === 'wide' || it.size === 'big' ? '(max-width: 760px) 92vw, 760px' : '(max-width: 760px) 46vw, 400px'} loading="lazy" decoding="async" />
+        <figure class:list={['gal__item', `gal__item--${it.size ?? 'std'}`, { 'gal__item--contain': it.fit === 'contain', 'gal__item--top': it.fit === 'top', 'gal__item--mfull': it.mobile === 'full', 'gal__item--chart': !!it.chart }]} data-reveal="scale" style={`--d:${i % 3}`}>
+          {it.chart ? <EmberChart alt={it.alt} caption={it.caption} /> : <Image src={img(it.img)} alt={it.alt} widths={[480, 800, 1200]} sizes={it.size === 'wide' || it.size === 'big' ? '(max-width: 760px) 92vw, 760px' : '(max-width: 760px) 46vw, 400px'} loading="lazy" decoding="async" />}
           {it.video && (
             <video class="gal__vid" data-gal-video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src={u(`/gallery/${it.video}`)}></video>
           )}
           {it.video && <span class="gal__play" aria-hidden="true"><i></i>Video</span>}
-          <figcaption>{it.caption}</figcaption>
+          {!it.chart && <figcaption>{it.caption}</figcaption>}
         </figure>
       ))}
     </div>}
@@ -109,7 +110,7 @@ const img = (f: string) => {
     .gal__item { grid-column: span 1; grid-row: span 1; }
     .gal__item--wide, .gal__item--big { grid-column: span 2; grid-row: span 1; }
     .gal__item--big { grid-row: span 2; }
-    .gal__item--tall { grid-row: span 2; }
+    .gal__item--tall, .gal__item--chart { grid-row: span 2; }
     .gal__item--mfull { grid-column: span 2; grid-row: span 1; }
     .gal__item figcaption { padding: 28px 10px 9px; font-size: 11.5px; }
   }
