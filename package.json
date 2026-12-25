@@ -21,7 +21,8 @@
   "homepage": "https://github.com/BecauseMarketing2025/because-marketing#readme",
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "astro": "^7.5.2"
+    "astro": "^7.5.2",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0"
