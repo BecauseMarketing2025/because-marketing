@@ -19,7 +19,7 @@ export const SITE = {
   // Website forms backend (Google Apps Script web app, source in /forms/Code.gs).
   formEndpoint: 'https://script.google.com/macros/s/AKfycbzMBXNmfBXpiHGrgygEZfaaIUDGdD6QzT1gNIICfLbRBy6zYol6D9GZ_9gx-VZfhi2V/exec',
   // Google PageSpeed Insights key for /website-grader. Public by design: Google only accepts it from our own site and for that one service.
-  pageSpeedKey: '',
+  pageSpeedKey: 'AIzaSyCq9HCQPV7OmrvrUB_6as2aRyRDqR5qMHI',
   founder: { name: 'Brandon Bain', title: 'Founder & CEO', linkedin: 'https://www.linkedin.com/in/brandonbain/',
     stats: [{ n: '3', t: 'companies founded' }, { n: '10+', t: 'years in marketing strategy' }, { n: '200+', t: 'websites launched' }, { n: '$20MM+', t: 'raised by clients' }] },
   sister: { name: 'Bedhead Marketing', url: 'https://www.bedheadmarketing.com' },
