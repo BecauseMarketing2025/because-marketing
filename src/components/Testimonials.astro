@@ -4,6 +4,7 @@ import Icon from './Icon.astro';
 import { u } from '../data/url';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import alignable from '../assets/alignable-highly-recommended.png';
 const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/people/*.jpg', { eager: true });
 const photo = (name: string) => photos[`../assets/people/${name.toLowerCase().replace(/[^a-z]+/g, '-')}.jpg`]?.default;
 const half = Math.ceil(TESTIMONIALS.length / 2);
@@ -14,9 +15,18 @@ const sub = (t: (typeof TESTIMONIALS)[number]) => [t.role, t.company].filter(Boo
 ---
 <section class="section section--cream tst" id="reviews" aria-labelledby="tst-title">
   <div class="wrap tst__head">
-    <p class="kicker" data-reveal>Happy clients</p>
-    <h2 class="h2" id="tst-title" data-reveal style="--d:1">Don’t take our word for it.</h2>
-    <a class="tst__all" href={SITE.google} target="_blank" rel="noopener" data-reveal style="--d:2">Read every review on Google <Icon name="arrow" /></a>
+    <div>
+      <p class="kicker" data-reveal>Happy clients</p>
+      <h2 class="h2" id="tst-title" data-reveal style="--d:1">Don’t take our word for it.</h2>
+      <a class="tst__all" href={SITE.google} target="_blank" rel="noopener" data-reveal style="--d:2">Read every review on Google <Icon name="arrow" /></a>
+    </div>
+    <!-- Alignable's own badge, unaltered. -->
+    <figure class="tst__badge" data-reveal style="--d:2">
+      <a href={SITE.alignable} target="_blank" rel="noopener">
+        <Image src={alignable} alt="We’re Highly Recommended by Locals on Alignable" width={190} densities={[1, 2]} loading="lazy" decoding="async" />
+      </a>
+      <figcaption><a href={SITE.alignable} target="_blank" rel="noopener">18 recommendations on Alignable</a></figcaption>
+    </figure>
   </div>
   {rows.map((row, r) => (
     <div class:list={['tst__row', { 'tst__row--rev': r === 1 }]} style={`--dur:${row.length * 17 + r * 10}s`}>
@@ -47,7 +57,11 @@ const sub = (t: (typeof TESTIMONIALS)[number]) => [t.role, t.company].filter(Boo
 </section>
 <style>
   .tst { overflow: hidden; }
-  .tst__head { margin-bottom: 40px; }
+  .tst__head { margin-bottom: 40px; display: flex; align-items: center; justify-content: space-between; gap: 28px 40px; }
+  .tst__badge { flex: none; margin: 0; display: grid; justify-items: center; gap: 10px; }
+  .tst__badge :global(img) { width: 190px; height: auto; }
+  .tst__badge figcaption a { color: inherit; text-underline-offset: 4px; }
+  .tst__badge figcaption { font-size: 14px; font-weight: 600; color: #6b625a; }
   .tst__all { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 4px; }
   .tst__all :global(svg) { width: 16px; height: 16px; }
   .tst__row { overflow: hidden; padding-block: 10px; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
@@ -66,6 +80,12 @@ const sub = (t: (typeof TESTIMONIALS)[number]) => [t.role, t.company].filter(Boo
   .tst__who span { color: #6b625a; }
   .tst__card :global(.tst__ph) { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(255,106,19,.45); }
   .tst__foot { margin-top: 36px; display: flex; justify-content: center; }
+  @media (max-width: 760px) {
+    .tst__head { flex-direction: column; align-items: flex-start; }
+    .tst__badge { grid-template-columns: auto 1fr; align-items: center; justify-items: start; gap: 16px; }
+    .tst__badge :global(img) { width: 132px; }
+    .tst__badge figcaption { max-width: 16ch; }
+  }
   @media (max-width: 600px) {
     .tst__track { align-items: flex-start; }
     .tst__card { padding: 22px; gap: 14px; }

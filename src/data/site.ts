@@ -36,6 +36,8 @@ export const SITE = {
   },
   // Clutch directory profile. In the schema only: the page lists competing agencies, so it isn't linked for visitors.
   clutch: 'https://clutch.co/profile/because-marketing',
+  // Alignable profile, linked from the badge in the home page reviews.
+  alignable: 'https://www.alignable.com/katy-tx/because-marketing',
   // Google Business Profile on Maps (the reviews live here).
   google: 'https://maps.google.com/?cid=4331968590461886594',
   logo: '/logo.svg',
