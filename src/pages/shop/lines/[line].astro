@@ -49,7 +49,7 @@ const jsonLd = !SHOP.live ? [] : [{
     <ul class:list={["all__items", { "is-long": items.length > 6 }]} data-n={items.length} data-over={items.length > 1 ? items.length % 3 : 0}>
       {items.map((x) => (
         <li><a href={u(`/shop/${x.item.slug}`)}>
-          <span class:list={['all__pic', x.alone && 'is-alone', BLANKS[x.item.blank].group === 'Hats' && 'is-hat']}><Image src={x.src} alt="" widths={[400, 640, 1000]} sizes="(max-width: 700px) 92vw, 600px" loading="lazy" /></span>
+          <span class:list={['all__pic', x.alone && 'is-alone']}><Image src={x.src} alt="" widths={[400, 640, 1000]} sizes="(max-width: 700px) 92vw, 600px" loading="lazy" /></span>
           <b>{x.item.name}</b>
           {items.length === 1 && <span class="all__text">{x.item.text}</span>}
           <span class="all__line">{x.kind}<Price item={x.item} /></span>
@@ -75,9 +75,8 @@ const jsonLd = !SHOP.live ? [] : [{
   .all__items { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(28px, 3vw, 40px) clamp(14px, 1.8vw, 26px); margin: 0; padding: 0; list-style: none; }
   .all__items li { grid-column: span 2; }
   .all__items a { display: block; color: var(--ink); text-decoration: none; }
-  .all__pic { display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-lg); background: var(--bg-2); }
+  .all__pic { display: block; aspect-ratio: 1 / 1.08; /* the photos' own shape, so no art is cut off */ overflow: hidden; border-radius: var(--radius-lg); background: var(--bg-2); }
   .all__pic :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-  .all__pic.is-hat:not(.is-alone) :global(img) { object-position: 50% 0; } /* the art is near the top */
   .all__pic.is-alone { display: grid; place-items: center; background: radial-gradient(circle at 50% 42%, #ff9a3c, #ef6a1a 45%, #a92c0d); }
   .all__pic.is-alone :global(img) { width: 76%; height: 80%; object-fit: contain; object-position: 50%; filter: drop-shadow(0 18px 20px rgba(30, 8, 2, .45)); }
   .all__items b { display: block; margin-top: 16px; font-size: 19px; line-height: 1.3; }
