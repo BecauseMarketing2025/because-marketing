@@ -1,0 +1,139 @@
+---
+// One page per Greater Houston area (data and rules in src/data/areas.ts). Left out of the menu and footer on purpose.
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CTA from '../components/CTA.astro';
+import FAQ from '../components/FAQ.astro';
+import Icon from '../components/Icon.astro';
+import QuickAnswer from '../components/rich/QuickAnswer.astro';
+import Sections from '../components/rich/Sections.astro';
+import WorkCards from '../components/rich/WorkCards.astro';
+import RelatedPosts from '../components/rich/RelatedPosts.astro';
+import AreaLocator from '../components/areas/AreaLocator.astro';
+import { AREAS, AREAS_HUB, AREA_PHOTOS, areaHref, type AreaPage } from '../data/areas';
+import { INDUSTRIES } from '../data/industries';
+import { SITE } from '../data/site';
+import { u, canonical } from '../data/url';
+import fallback from '../assets/gallery/gbp-phone.jpg';
+
+export function getStaticPaths() {
+  return AREAS.map((a) => ({ params: { area: a.slug }, props: { a } }));
+}
+const { a } = Astro.props as { a: AreaPage };
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/areas/*.jpg', { eager: true });
+const photo = AREA_PHOTOS[a.slug];
+const img = files[`../assets/areas/${a.slug}.jpg`]?.default;
+const path = areaHref(a.slug);
+const crumbs = [{ name: 'Areas we serve', href: AREAS_HUB }, { name: a.name, href: path }];
+const og = img ? (await getImage({ src: img, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src : undefined;
+const inds = a.industries.map((s) => INDUSTRIES.find((i) => i.slug === s)).filter((i) => !!i);
+const near = a.near.map((s) => AREAS.find((x) => x.slug === s)).filter((x) => !!x);
+const ld = [
+  {
+    '@context': 'https://schema.org', '@type': 'Service', name: `Marketing services in ${a.name}, TX`, serviceType: 'Marketing agency', url: canonical(path), description: a.description,
+    provider: { '@id': `${SITE.canonical}/#org` },
+    areaServed: [{ '@type': 'Place', name: `${a.name}, TX`, geo: { '@type': 'GeoCoordinates', latitude: a.lat, longitude: a.lng } }, ...a.zips.map((z) => ({ '@type': 'PostalCodeSpecification', postalCodeBegin: z, postalCodeEnd: z, addressCountry: 'US' }))],
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: `Marketing services in ${a.name}`, itemListElement: a.plays.map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.name, description: p.text } })) },
+  },
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: a.title, url: canonical(path), speakable: { '@type': 'SpeakableSpecification', cssSelector: ['[data-speakable]', 'h1'] } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: a.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title={a.title} description={a.description} path={path} crumbs={crumbs} jsonLd={ld} image={og}>
+  <section class="ah">
+    <Image class="ah__img" src={img ?? fallback} alt={photo?.alt ?? ''} widths={[640, 1000, 1600, 2000]} sizes="100vw" quality={72} loading="eager" fetchpriority="high" decoding="async" style={photo?.pos ? `object-position:${photo.pos}` : undefined} />
+    <div class="ah__shade" aria-hidden="true"></div>
+    <div class="wrap ah__in">
+      <Breadcrumbs items={crumbs} />
+      <p class="kicker">{a.name} · {a.county}</p>
+      <h1 class="h1 ah__t" set:html={a.headline} />
+      <p class="lead">{a.lead}</p>
+      <div class="btn-row">
+        <a class="btn btn--fire" href={u('/contact')}>Book a free 15-minute call <Icon name="arrow" /></a>
+        <a class="btn btn--ghost" href={SITE.phoneHref}><Icon name="phone" /> {SITE.phone}</a>
+      </div>
+      {photo && <p class="ah__cap">{photo.caption} Photo: <a href={photo.source} target="_blank" rel="noopener nofollow">{photo.author}</a>, {photo.licenseUrl ? <a href={photo.licenseUrl} target="_blank" rel="noopener nofollow license">{photo.license}</a> : photo.license}. Cropped.</p>}
+    </div>
+  </section>
+
+  <QuickAnswer q={`Who does marketing for ${a.name} businesses?`} a={a.answer} />
+  <Sections sections={a.local} />
+
+  <section class="section--tight">
+    <div class="wrap">
+      <p class="kicker">How we help</p>
+      <h2 class="h2">What we do for {a.name} businesses</h2>
+      <div class="grid ap">
+        {a.plays.map((p, i) => (
+          <a class="card card--glow ap__c" href={u(p.href)} data-reveal style={`--d:${i}`}>
+            <h3>{p.name}</h3><span class="muted">{p.text}</span><span class="link-arrow">See the service <Icon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="ai card" data-reveal>
+        <div><p class="kicker">A campaign made for {a.name}</p><h2 class="h2">{a.idea.name}</h2><p class="lead">{a.idea.text}</p><a class="link-arrow" href={u('/contact')}>Want help running it? Talk to us <Icon name="arrow" /></a></div>
+        <ol>{a.idea.steps.map((s) => <li>{s}</li>)}</ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap as">
+      <div>
+        <p class="kicker">Local search</p>
+        <h2 class="h2">Searches worth showing up for</h2>
+        <p class="muted">Examples of what a customer near you might type. On your first call, we’ll look up the real ones for your business.</p>
+        <ul class="as__q">{a.searches.map((s) => <li><Icon name="search" /> {s}</li>)}</ul>
+        <h3 class="as__h">Zip codes we cover here</h3>
+        <p class="as__z">{a.zips.map((z) => <span class="pill">{z}</span>)}</p>
+        <h3 class="as__h">Often a fit for</h3>
+        <p class="as__z">{inds.map((i) => <a class="pill" href={u(`/industries/${i.slug}`)}>{i.name}</a>)}</p>
+      </div>
+      <div>
+        <AreaLocator current={a.slug} near={a.near} />
+        <p class="as__near muted">Nearby: {near.map((n, i) => <>{i > 0 && ', '}<a href={u(areaHref(n.slug))}>{n.name}</a></>)}. <a href={u(AREAS_HUB)}>See every area</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <WorkCards slugs={a.work} title="See our work" />
+  <FAQ items={a.faqs} title={`${a.name} questions, answered.`} />
+  <RelatedPosts slugs={a.posts} />
+  <CTA />
+</Base>
+<style>
+  .ah { position: relative; min-height: min(92svh, 860px); display: flex; align-items: flex-end; overflow: hidden; padding: calc(var(--header-h) + 40px) 0 clamp(28px, 4vw, 48px); isolation: isolate; }
+  .ah :global(.ah__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .ah__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--bg) 0%, rgba(11, 10, 12, .78) 38%, rgba(11, 10, 12, .25) 72%, rgba(11, 10, 12, .6) 100%), linear-gradient(90deg, rgba(11, 10, 12, .72), transparent 70%); }
+  .ah__in { flex: none; }
+  .ah__t { max-width: 15ch; }
+  .ah__t :global(em) { font-style: normal; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ah .lead { max-width: 52ch; color: var(--ink); }
+  .ah__cap { margin: clamp(24px, 3vw, 40px) 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+  .ah__cap a { color: inherit; }
+  .ap { margin-top: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  .ap__c { display: grid; gap: 10px; align-content: start; text-decoration: none; }
+  .ap__c h3 { margin: 0; font: 800 20px/1.2 var(--display); text-transform: none; }
+  .ap__c .link-arrow { margin-top: 4px; font-size: 14px; }
+  .ai { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 72px); padding: clamp(26px, 4vw, 56px); background: radial-gradient(70% 120% at 0% 0%, rgba(255, 90, 20, .22), transparent 60%), var(--bg-2); border-color: var(--line-2); }
+  .ai .h2 { margin: 0 0 14px; } .ai .lead { font-size: 18px; }
+  .ai ol { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; align-content: center; }
+  .ai li { counter-increment: s; position: relative; padding: 18px 0 18px 58px; border-bottom: 1px solid var(--line); color: var(--ink); line-height: 1.55; }
+  .ai li:last-child { border-bottom: 0; }
+  .ai li::before { content: counter(s); position: absolute; left: 0; top: 14px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: var(--fire); color: #140700; font: 900 16px/1 var(--display); }
+  .as { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .as .h2 { margin: 0 0 12px; }
+  .as__q { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; }
+  .as__q li { display: flex; align-items: center; gap: 12px; padding: 13px 18px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink); }
+  .as__q :global(svg) { width: 18px; height: 18px; flex: none; color: var(--fire-3); }
+  .as__h { font: 700 15px/1.3 var(--body); margin: 26px 0 10px; text-transform: none; }
+  .as__z { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; } .as__z a { text-decoration: none; } .as__z a:hover { border-color: var(--fire-2); }
+  .as__near { margin: 14px 0 0; font-size: 15px; } .as__near a { color: var(--fire-3); }
+  @media (max-width: 860px) { .ai, .as { grid-template-columns: minmax(0, 1fr); } .ah { min-height: 84svh; } }
+</style>
