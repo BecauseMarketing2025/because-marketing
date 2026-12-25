@@ -1,14 +1,12 @@
 ---
 import Tagline from './Tagline.astro';
 import { u } from '../data/url';
-import Embers from './Embers.astro';
 // Plays on every entry to the site (arriving from outside, or a reload), on any page.
 // A tiny inline script in <head> adds html.intro before first paint only when it should play
 // (not on clicks between pages, not with reduced motion), so no-JS visitors never see a flash.
 ---
-<div class="intro" data-intro aria-hidden="true" style={`--burn-mask:url(${u('/brand/burn-mask-intro.svg')})`}>
+<div class="intro" data-intro aria-hidden="true" style={`--burn-line:url(${u('/brand/burn-line.webp')});--burn-hot:url(${u('/brand/burn-line-hot.webp')})`}>
   <div class="intro__rider">
-    <div class="intro__shade"><i></i></div>
     <div class="intro__sheet">
       <div class="intro__hold">
         <div class="intro__glow"></div>
@@ -21,7 +19,7 @@ import Embers from './Embers.astro';
         <button class="intro__skip" type="button" data-intro-skip tabindex="-1">Skip intro</button>
       </div>
     </div>
-    <Embers id="intro-embers" class="intro__embers" />
+    <div class="intro__edge"><i></i></div>
   </div>
 </div>
 <style>
@@ -31,17 +29,16 @@ import Embers from './Embers.astro';
   @media (max-width: 1000px) { :global(html) { --intro-out: 1.9s; --intro-burn: 1.5s; } }
   .intro { display: none; }
   :global(html.intro) .intro { display: block; position: fixed; inset: 0; z-index: 1000; overflow: hidden; }
-  /* Exit: the screen burns away from the bottom up, revealing the site. The rider is three screens tall and holds the
-     burn edge halfway down it (so half a screen below the fold at rest). It carries the sheet, the shadow and the ember
-     line up together, while the logo inside it (hold) moves down by the same amount and so stays still.
-     Only transforms animate. Animating mask-position instead redraws the whole screen every frame on the main thread:
-     when the hero woke up at the same moment, the burn froze and first showed well above the bottom of the screen. */
-  .intro__rider { position: absolute; inset: 0 0 auto; height: 300%; will-change: transform; animation: burnUp var(--intro-burn) var(--intro-out) linear forwards; }
-  .intro__hold { position: absolute; inset: 0 0 auto; height: calc(100% / 3); overflow: hidden; display: grid; place-items: center; will-change: transform; animation: holdStill var(--intro-burn) var(--intro-out) linear forwards; }
-  @keyframes burnUp { to { transform: translateY(calc(-200% / 3)); } }
+  /* Exit: the screen burns away from the bottom up, revealing the site. The rider is a screen and a half tall, with the
+     burn edge along its bottom (so half a screen below the fold at rest). It slides up and cuts the sheet off as it goes,
+     while the logo inside it (hold) moves down by the same amount and so stays still.
+     Kept to plain clipping, pictures and transforms on purpose. Animating a mask froze the burn at its start, and a
+     fixed mask over moving layers broke in Safari: the logo stayed whole below the edge and the embers went missing. */
+  .intro__rider { position: absolute; inset: 0 0 auto; height: 150%; will-change: transform; animation: burnUp var(--intro-burn) var(--intro-out) linear forwards; }
+  .intro__sheet { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+  .intro__hold { position: absolute; inset: 0 0 auto; height: calc(100% / 1.5); overflow: hidden; display: grid; place-items: center; will-change: transform; animation: holdStill var(--intro-burn) var(--intro-out) linear forwards; }
+  @keyframes burnUp { to { transform: translateY(calc(-200% / 1.5)); } }
   @keyframes holdStill { to { transform: translateY(200%); } }
-  /* The mask is a tall image: opaque on top, transparent below, with a ragged (turbulence-displaced) edge between them. */
-  .intro__sheet { position: absolute; inset: 0; background: var(--bg); -webkit-mask: var(--burn-mask) 0 0 / 100% 100% no-repeat; mask: var(--burn-mask) 0 0 / 100% 100% no-repeat; }
   :global(html.intro) body { overflow: hidden; }
   /* The phoenix logo again, big and faint behind everything, dead centre of the screen. */
   .intro__bgbird { position: absolute; top: 50%; left: 50%; height: min(92vh, 128vw); width: auto; max-width: none; transform: translate(-50%, -50%) scale(.92); opacity: 0; pointer-events: none; animation: bgBirdIn 1.6s .2s var(--ease-out) forwards; }
@@ -71,11 +68,10 @@ import Embers from './Embers.astro';
   @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
   @keyframes glowUp { to { opacity: 1; transform: translateY(-10vh); } }
   @keyframes spark { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(calc((var(--i) - 7) * 6px), -70vh) scale(.3); } }
-  /* The smoldering ember line sits on the burn edge (the line is 75% down its canvas: 44% + .75 * 8% = 50%). */
-  :global(.intro__embers) { top: 44%; height: 8%; }
-  /* Soft shadow under the jagged burn edge, so the intro reads as a sheet lying on top of the page.
-     Same mask (just the band around the edge), nudged down, blurred by the wrapper (a filter on the masked element
-     itself would be clipped). */
-  .intro__shade { position: absolute; inset: 40% 0; filter: blur(16px); opacity: .85; }
-  .intro__shade i { position: absolute; inset: 0; transform: translateY(22px); background: #000; -webkit-mask: var(--burn-mask) 50% 50% / 100% 500% no-repeat; mask: var(--burn-mask) 50% 50% / 100% 500% no-repeat; }
+  /* The charred, smoldering edge, drawn by scripts/make-burn-line.py: it hides the sheet's straight cut, 90px down the
+     picture. The second set of embers breathes in and out on top. */
+  .intro__edge, .intro__edge i { background: var(--burn-line) 50% 0 / 1200px 220px repeat-x; }
+  .intro__edge { position: absolute; inset: calc(100% - 90px) 0 auto; height: 220px; pointer-events: none; }
+  .intro__edge i { position: absolute; inset: 0; background-image: var(--burn-hot); animation: smolder .55s ease-in-out infinite alternate; }
+  @keyframes smolder { from { opacity: .05; } to { opacity: .9; } }
 </style>
