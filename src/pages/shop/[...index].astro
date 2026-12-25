@@ -8,7 +8,7 @@ import LineTiles from '../../components/LineTiles.astro';
 import ViewSwitch from '../../components/ViewSwitch.astro';
 import Icon from '../../components/Icon.astro';
 import FAQ from '../../components/FAQ.astro';
-import { BLANKS, GROUPS, PRODUCTS, SHIPPING, SHOP, SHOP_FAQS, shopVisible, WALL, type Product } from '../../data/shop';
+import { BLANKS, GROUPS, MENU, PRODUCTS, SHIPPING, SHOP, SHOP_FAQS, shopVisible, WALL, type Product } from '../../data/shop';
 
 export function getStaticPaths() {
   return shopVisible ? [{ params: { index: undefined } }] : [];
@@ -24,7 +24,7 @@ const mix = (items: Product[]) => {
 };
 const groups = GROUPS.map((name) => {
   const items = PRODUCTS.filter((p) => BLANKS[p.blank].group === name);
-  return { name, id: name.toLowerCase().replace(/[^a-z]+/g, '-'), items: WALL[name] ? items : mix(items) };
+  return { name, id: name.toLowerCase().replace(/[^a-z]+/g, '-'), items: mix(items) };
 }).filter((g) => g.items.length);
 const faqs = SHOP_FAQS.filter((f) => !SHOP.live || !f.open);
 ---
@@ -35,13 +35,13 @@ const faqs = SHOP_FAQS.filter((f) => !SHOP.live || !f.open);
   </PageHero>
   <div class="shop" data-view="product">
     <div class="shop__nav"><div class="wrap">
-      <nav aria-label="Shop sections"><ul>{groups.map((g, i) => <><li><a href={`#${g.id}`}>{g.name}</a></li>{i === 0 && <li><a href="#lines">Shop by line</a></li>}</>)}</ul></nav>
+      <nav aria-label="Shop sections"><ul>{groups.map((g, i) => <><li><a href={`#${g.id}`}>{MENU[g.name] ?? g.name}</a></li>{i === 0 && <li><a href="#lines">Lines</a></li>}</>)}</ul></nav>
       <ViewSwitch />
     </div></div>
     {groups.map((g, i) => (<>
       <section class="shop__group" id={g.id} aria-labelledby={`${g.id}-title`}>
         <h2 class="h2 wrap" id={`${g.id}-title`}>{g.name}</h2>
-        <ShopRows items={g.items} on={/Shirts|Hoodies/.test(g.name) ? 'rack' : g.name === 'Hats' ? 'ground' : WALL[g.name] ? 'wall' : 'shelf'} across={WALL[g.name]} first={WALL[g.name] ? undefined : FIRST} models />
+        <ShopRows items={g.items} on={/Shirts|Hoodies/.test(g.name) ? 'rack' : g.name === 'Hats' ? 'ground' : WALL[g.name] ? 'wall' : 'shelf'} across={WALL[g.name]} first={FIRST} models />
       </section>
       {i === 0 && (
         <section class="shop__lines wrap" id="lines" aria-labelledby="lines-title">
@@ -62,7 +62,7 @@ const faqs = SHOP_FAQS.filter((f) => !SHOP.live || !f.open);
   .shop__nav a { display: grid; place-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; font-weight: 600; font-size: 15px; white-space: nowrap; color: var(--ink-2); text-decoration: none; transition: color .2s, background-color .2s; }
   .shop__nav a:hover { color: var(--ink); background: var(--bg-3); }
   /* Beside the switch, every section still fits on a laptop. */
-  @media (min-width: 1280px) { .shop__nav ul { gap: 0; padding-right: 0; mask-image: none; } .shop__nav a { padding: 0 8px; font-size: 14px; } }
+  @media (min-width: 1280px) { .shop__nav ul { gap: 0; padding-right: 0; mask-image: none; } .shop__nav a { padding: 0 6px; font-size: 14px; } }
   .shop__group { isolation: isolate; overflow: clip; padding-top: clamp(44px, 5vw, 72px); scroll-margin-top: 30px; }
   .shop__group h2 { margin-block: 0 clamp(40px, 4vw, 56px); }
   .shop__lines { padding-block: clamp(56px, 6vw, 88px) clamp(20px, 3vw, 40px); scroll-margin-top: 60px; }
