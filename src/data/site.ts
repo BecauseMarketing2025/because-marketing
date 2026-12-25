@@ -28,12 +28,26 @@ export const SITE = {
     facebook: 'https://www.facebook.com/because.marketing',
     linkedin: 'https://www.linkedin.com/company/because.marketing',
     youtube: 'https://www.youtube.com/@BecauseMarketing',
+    instagram: 'https://www.instagram.com/becausemarketing/',
+    tiktok: 'https://www.tiktok.com/@because.marketing',
   },
+  // Clutch directory profile. In the schema only: the page lists competing agencies, so it isn't linked for visitors.
+  clutch: 'https://clutch.co/profile/because-marketing',
   // Google Business Profile on Maps (the reviews live here).
   google: 'https://maps.google.com/?cid=4331968590461886594',
   logo: '/logo.svg',
   ogImage: '/og/default.png',
 };
+
+// Every public profile, in display order. Used by the footer, /about and /contact.
+export const PROFILES = [
+  { icon: 'google', name: 'Google reviews', note: 'See what clients say.', href: SITE.google, label: 'Because Marketing reviews on Google' },
+  { icon: 'linkedin', name: 'LinkedIn', note: 'Because Marketing', href: SITE.social.linkedin, label: 'Because Marketing on LinkedIn' },
+  { icon: 'facebook', name: 'Facebook', note: '@because.marketing', href: SITE.social.facebook, label: 'Because Marketing on Facebook' },
+  { icon: 'instagram', name: 'Instagram', note: '@becausemarketing', href: SITE.social.instagram, label: 'Because Marketing on Instagram' },
+  { icon: 'tiktok', name: 'TikTok', note: '@because.marketing', href: SITE.social.tiktok, label: 'Because Marketing on TikTok' },
+  { icon: 'youtube', name: 'YouTube', note: '@BecauseMarketing', href: SITE.social.youtube, label: 'Because Marketing on YouTube' },
+];
 
 export const STATS = [
   { value: 200, suffix: '+', label: 'websites launched', note: 'Wix, WordPress and Shopify' },

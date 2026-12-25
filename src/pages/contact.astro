@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import LeadForm from '../components/LeadForm.astro';
 import Icon from '../components/Icon.astro';
-import { SITE } from '../data/site';
+import { SITE, PROFILES } from '../data/site';
 import { u } from '../data/url';
 // Calendly inline embed as a plain iframe: no widget script, colors matched to the site.
 const cal = `${SITE.calendly}?embed_type=Inline&embed_domain=www.becausemarketing.net&hide_gdpr_banner=1&background_color=121014&text_color=f6f2ec&primary_color=ff6a13`;
@@ -42,18 +42,14 @@ const crumbs = [{ name: 'Contact', href: '/contact' }];
     <div class="wrap ct__online">
       <h2 class="h3">Follow along</h2>
       <p class="muted ct__sub">New work, free tools and marketing tips. Based in Houston, TX, serving clients nationwide.</p>
-      <div class="ct__ways ct__ways--4">
-        <a class="card card--glow ct__way" href={SITE.social.facebook} target="_blank" rel="noopener"><span class="icon"><Icon name="facebook" /></span><strong>Facebook</strong><span class="muted">@because.marketing</span></a>
-        <a class="card card--glow ct__way" href={SITE.social.linkedin} target="_blank" rel="noopener"><span class="icon"><Icon name="linkedin" /></span><strong>LinkedIn</strong><span class="muted">Because Marketing</span></a>
-        <a class="card card--glow ct__way" href={SITE.social.youtube} target="_blank" rel="noopener"><span class="icon"><Icon name="youtube" /></span><strong>YouTube</strong><span class="muted">@BecauseMarketing</span></a>
-        <a class="card card--glow ct__way" href={SITE.google} target="_blank" rel="noopener"><span class="icon"><Icon name="google" /></span><strong>Google reviews</strong><span class="muted">See what clients say.</span></a>
+      <div class="ct__ways ct__ways--social">
+        {PROFILES.map((p) => <a class="card card--glow ct__way" href={p.href} target="_blank" rel="noopener"><span class="icon"><Icon name={p.icon} /></span><strong>{p.name}</strong><span class="muted">{p.note}</span></a>)}
       </div>
     </div>
   </section>
 </Base>
 <style>
   .ct__ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .ct__ways--4 { grid-template-columns: repeat(4, 1fr); } .ct__ways--4 .ct__way { align-content: start; }
   .ct__way { display: grid; gap: 8px; text-decoration: none; } .ct__way strong { font-size: 18px; }
   .ct__mail { overflow-wrap: anywhere; }
   .ct { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
@@ -62,7 +58,7 @@ const crumbs = [{ name: 'Contact', href: '/contact' }];
   .ct__cal { padding: 0; overflow: hidden; }
   .ct__cal iframe { display: block; width: 100%; height: 700px; border: 0; }
   .ct__fallback { margin-top: 10px; font-size: 14px; }
-  @media (max-width: 1100px) { .ct__ways--4 { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 900px) { .ct, .ct__ways:not(.ct__ways--4) { grid-template-columns: 1fr; } }
-  @media (max-width: 600px) { .ct__ways--4 { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .ct, .ct__ways { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .ct__ways--social { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ct__ways--social .card { padding: 16px; } .ct__ways--social .muted { font-size: 14px; overflow-wrap: anywhere; } }
+  @media (max-width: 480px) { .ct__ways--social .muted { display: none; } }
 </style>

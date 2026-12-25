@@ -52,7 +52,7 @@ const org = {
   address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: SITE.country },
   areaServed: SITE.areaServed.map((name) => ({ '@type': 'Place', name })),
   founder: { '@type': 'Person', '@id': `${SITE.canonical}/about#brandon`, name: SITE.founder.name, jobTitle: SITE.founder.title },
-  sameAs: [SITE.social.facebook, SITE.social.linkedin, SITE.social.youtube, SITE.google, SITE.sister.url],
+  sameAs: [...Object.values(SITE.social), SITE.clutch, SITE.google, SITE.sister.url],
   email: SITE.email,
   knowsAbout: ['Website design', 'Branding', 'Logo design', 'Search engine optimization', 'Lead generation', 'Social media marketing', 'Marketing automation', 'Pitch decks', 'Wix'],
   award: 'Wix Legend Partner',
