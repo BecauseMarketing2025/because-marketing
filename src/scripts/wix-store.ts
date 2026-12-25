@@ -22,11 +22,11 @@ const tidy = (price = '') => price.replace(/\.00$/, '');
 const readable = (choices: Record<string, string> = {}) =>
   Object.fromEntries(Object.entries(choices).map(([k, v]) => [k, v.replace(/^([\d.]+)[x×]([\d.]+)$/, '$1 × $2 in')]));
 
-async function call(method: 'POST' | 'PATCH', path: string, body: unknown, token?: string) {
+async function call(method: 'GET' | 'POST' | 'PATCH', path: string, body?: unknown, token?: string) {
   const res = await fetch(API + path, {
     method,
     headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: token } : {}) },
-    body: JSON.stringify(body),
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
   if (!res.ok) throw new Error(`Wix ${path} returned ${res.status}`);
   return res.json();
@@ -69,7 +69,46 @@ export async function checkoutUrl(clientId: string, items: { product: string; op
   if (count(cart?.lineItems) !== count(items)) throw new Error('Not enough stock');
   // Without the code the checkout still opens, and the visitor can type it there.
   if (coupon) await call('PATCH', '/ecom/v1/carts/current', { couponCode: coupon }, token).catch(console.error);
-  const { checkoutUrl: url } = await post(`/ecom/v2/carts/${cart.id}/get-checkout-url`, {}, token);
+  return returningCheckout(token).catch(async (err) => {
+    // Checkout still opens this way, but it ends on Wix's own thank-you page.
+    console.error(err);
+    const { checkoutUrl: url } = await post(`/ecom/v2/carts/${cart.id}/get-checkout-url`, {}, token);
+    return secure(url);
+  });
+}
+
+function secure(url?: string): string {
   if (!/^https:\/\//.test(url ?? '')) throw new Error('No checkout address');
-  return url;
+  return url!;
+}
+
+/** Wix's checkout, ending on this site's thank-you page. Wix only comes back to the domains allowed in its headless settings. */
+async function returningCheckout(token: string): Promise<string> {
+  const { checkoutId } = await post('/ecom/v1/carts/current/create-checkout', { channelType: 'WEB' }, token);
+  const shop = `${location.origin}/shop`;
+  const { redirectSession } = await post('/headless/v1/redirect-session', {
+    ecomCheckout: { checkoutId },
+    callbacks: { thankYouPageUrl: `${shop}/order-received`, cartPageUrl: shop, postFlowUrl: shop },
+  }, token);
+  return secure(redirectSession?.fullUrl);
+}
+
+export type Order = { number: string; total: string; items: { product: string; name: string; choice: string; quantity: number; price: string; image: string; download: boolean }[] };
+
+/** What was bought, by the order ID Wix adds to the thank-you page's address. Wix leaves out who bought it. */
+export async function loadOrder(clientId: string, orderId: string): Promise<Order> {
+  const { order } = await call('GET', `/ecom/v1/orders/${encodeURIComponent(orderId)}`, undefined, await visitorToken(clientId));
+  return {
+    number: String(order.number ?? ''),
+    total: tidy(order.priceSummary?.total?.formattedAmount),
+    items: (order.lineItems ?? []).map((i: any) => ({
+      product: i.catalogReference?.catalogItemId ?? '',
+      name: i.productName?.original ?? '',
+      choice: (i.descriptionLines ?? []).map((d: any) => d.plainText?.original ?? d.colorInfo?.original ?? '').filter(Boolean).join(', '),
+      quantity: i.quantity ?? 1,
+      price: tidy(i.totalPriceAfterTax?.formattedAmount),
+      image: i.image?.url ?? '',
+      download: i.itemType?.preset === 'DIGITAL',
+    })),
+  };
 }

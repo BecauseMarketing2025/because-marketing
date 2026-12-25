@@ -1,0 +1,87 @@
+---
+// Where Wix's checkout sends people after an order (wix-store.ts), with ?orderId= in the address.
+// Without an order ID, or if Wix doesn't answer, the page still reads as a plain thank-you.
+import Base from '../../layouts/Base.astro';
+import CTA from '../../components/CTA.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../data/site';
+import { SHOP } from '../../data/shop';
+import { u } from '../../data/url';
+---
+<Base title="Order Received" description="Thanks for your order from the Because Marketing shop." path="/shop/order-received" noindex>
+  <section class="or">
+    <div class="wrap or__inner" data-order data-client={SHOP.wixClientId}>
+      <div class="or__copy">
+        <h1 class="h1 or__title">Thank you.<br /><em>Your order is in.</em></h1>
+        <p class="lead">Your confirmation is on its way to your email.</p>
+        <ul class="or__next">
+          <li data-download hidden><Icon name="mail" /><span><b>Your download link is in your email.</b> It’s in its own message and works for 30 days. If you don’t see it in a few minutes, check your spam folder.</span></li>
+          <li data-printed hidden><Icon name="bag" /><span><b>Your order is printed just for you.</b> The delivery estimate is on each item’s page.</span></li>
+          <li><Icon name="phone" /><span><b>Questions?</b> Call or text <a href={SITE.phoneHref}>{SITE.phone}</a>.</span></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn--fire" href={u('/shop')}>Keep shopping</a>
+          <a class="btn btn--ghost" href={u('/free-resources')}>Try our free tools</a>
+        </div>
+      </div>
+      <div class="or__card" data-card hidden>
+        <h2 class="h3" data-number></h2>
+        <ul class="or__items" data-items></ul>
+        <p class="or__total"><span>Total</span><b data-total></b></p>
+      </div>
+    </div>
+  </section>
+  <CTA />
+</Base>
+
+<style>
+  .or { padding: calc(var(--header-h) + clamp(48px, 7vw, 100px)) 0 clamp(48px, 7vw, 96px); background: radial-gradient(55% 70% at 88% 10%, rgba(255, 90, 20, .26), transparent 68%); }
+  .or__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+  .or__inner:has(.or__card:not([hidden])) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .or__title { font-size: clamp(36px, 4.4vw, 64px); text-wrap: balance; }
+  .or__title em { font-style: normal; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .or__next { display: grid; gap: 16px; max-width: 56ch; margin: 28px 0 32px; padding: 0; list-style: none; color: var(--ink-2); }
+  .or__next li:not([hidden]) { display: flex; gap: 14px; }
+  .or__next b { color: var(--ink); }
+  .or__next a { color: var(--fire-3); white-space: nowrap; }
+  .or__next :global(svg) { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--fire-3); }
+  .or__card { padding: clamp(22px, 3vw, 36px); border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--bg-2); }
+  .or__card h2 { margin: 0 0 8px; }
+  .or__items { margin: 0; padding: 0; list-style: none; }
+  .or__items :global(li) { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .or__items :global(img) { width: 84px; height: 100px; object-fit: contain; border-radius: 8px; }
+  .or__items :global(strong) { display: block; line-height: 1.3; }
+  .or__items :global(small) { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
+  .or__total { display: flex; justify-content: space-between; margin: 20px 0 0; font: 800 22px/1.2 var(--display); }
+  @media (max-width: 860px) { .or__inner:has(.or__card:not([hidden])) { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 420px) { .or__items :global(li) { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; } .or__items :global(img) { width: 64px; height: 78px; } }
+</style>
+
+<script>
+  import { loadOrder } from '../../scripts/wix-store';
+  import { orderPlaced } from '../../scripts/cart';
+
+  const box = document.querySelector<HTMLElement>('[data-order]')!;
+  const el = (name: string) => box.querySelector<HTMLElement>(`[data-${name}]`)!;
+  const id = new URLSearchParams(location.search).get('orderId');
+  const make = (tag: string, text: string) => Object.assign(document.createElement(tag), { textContent: text });
+
+  if (id) loadOrder(box.dataset.client!, id).then(({ number, total, items }) => {
+    orderPlaced(items.map((i) => i.product));
+    el('download').hidden = !items.some((i) => i.download);
+    el('printed').hidden = items.every((i) => i.download);
+    if (!items.length) return;
+    el('number').textContent = number ? `Order ${number}` : 'Your order';
+    el('total').textContent = total;
+    el('items').replaceChildren(...items.map((i) => {
+      const row = document.createElement('li'), words = document.createElement('span');
+      const picture = i.image.startsWith('https://') ? Object.assign(new Image(), { src: i.image, alt: '' }) : document.createElement('span');
+      words.append(make('strong', i.name));
+      const more = [i.choice, i.quantity > 1 ? `Quantity ${i.quantity}` : ''].filter(Boolean).join(', ');
+      if (more) words.append(make('small', more));
+      row.append(picture, words, make('span', i.price));
+      return row;
+    }));
+    el('card').hidden = false;
+  }).catch(console.error);
+</script>
