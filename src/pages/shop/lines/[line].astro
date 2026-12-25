@@ -76,7 +76,7 @@ const jsonLd = !SHOP.live ? [] : [{
   .all__items a { display: block; color: var(--ink); text-decoration: none; }
   .all__pic { display: block; aspect-ratio: 1 / 1.08; /* the photos' own shape, so no art is cut off */ overflow: hidden; border-radius: var(--radius-lg); background: var(--bg-2); }
   .all__pic :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-  .all__pic.is-alone { display: grid; place-items: center; background: radial-gradient(circle at 50% 42%, #ff9a3c, #ef6a1a 45%, #a92c0d); }
+  .all__pic.is-alone { display: grid; grid-template: 100% / 100%; place-items: center; background: radial-gradient(circle at 50% 42%, #ff9a3c, #ef6a1a 45%, #a92c0d); }
   .all__pic.is-alone :global(img) { width: 76%; height: 80%; object-fit: contain; object-position: 50%; filter: drop-shadow(0 18px 20px rgba(30, 8, 2, .45)); }
   .all__items b { display: block; margin-top: 16px; font-size: 19px; line-height: 1.3; }
   .all__items a:hover b { color: var(--fire-3); }
