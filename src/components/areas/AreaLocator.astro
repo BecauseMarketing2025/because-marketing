@@ -9,7 +9,7 @@ const W = 760, H = 720, C = { lat: 29.76, lng: -95.37 }, S = 800;
 const xy = (lat: number, lng: number) => ({ x: 390 + (lng - C.lng) * S * 0.868, y: 485 - (lat - C.lat) * S });
 const pts = [...AREAS, KATY].map((a) => ({ ...a, ...xy(a.lat, a.lng), label: ('pin' in a && a.pin) || a.name, href: u(areaHref(a.slug)) }));
 // Label side, chosen by hand where neighbors are close together.
-const side: Record<string, 'l' | 'r' | 't' | 'b'> = { 'river-oaks': 't', montrose: 'b', 'galleria-uptown': 'l', 'bellaire-west-university': 'l', 'houston-heights': 't', memorial: 'b', 'energy-corridor': 't', 'downtown-midtown': 'r', katy: 't', 'sugar-land': 'b', 'missouri-city': 'r', 'clear-lake': 'r', 'league-city': 'r', friendswood: 'l', pearland: 'l', spring: 'r', 'richmond-rosenberg': 'b', baytown: 't' };
+const side: Record<string, 'l' | 'r' | 't' | 'b'> = { 'river-oaks': 't', montrose: 'b', 'galleria-uptown': 'l', 'bellaire-west-university': 'b', 'houston-heights': 't', memorial: 'b', 'energy-corridor': 't', 'downtown-midtown': 'r', katy: 't', 'sugar-land': 'b', 'missouri-city': 'r', 'clear-lake': 'r', 'league-city': 'r', friendswood: 'l', pearland: 'l', spring: 'r', 'richmond-rosenberg': 'b', baytown: 't' };
 const mid = xy(C.lat, C.lng);
 ---
 <nav class:list={['al card', { 'al--all': !current }]} aria-label="Map of Houston areas we serve">
@@ -27,6 +27,7 @@ const mid = xy(C.lat, C.lng);
     {pts.map((p) => {
       const s = side[p.slug] ?? 'r', on = p.slug === current;
       const t = { r: { x: p.x + 13, y: p.y + 5, a: 'start' }, l: { x: p.x - 13, y: p.y + 5, a: 'end' }, t: { x: p.x, y: p.y - 13, a: 'middle' }, b: { x: p.x, y: p.y + 25, a: 'middle' } }[s];
+      if (p.slug === 'galleria-uptown') t.y += 10; // clears the Memorial label
       return (
         <a href={p.href} class:list={['al__p', { 'is-on': on, 'is-near': near.includes(p.slug) }]} aria-current={on ? 'page' : undefined} aria-label={`${p.name} marketing`}>
           <circle class="al__hit" cx={p.x} cy={p.y} r="17" />

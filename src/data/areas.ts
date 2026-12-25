@@ -60,7 +60,7 @@ export const AREAS: AreaPage[] = [
     searches: ['orthodontist shadow creek ranch', 'ac repair pearland tx', 'restaurants on broadway pearland', 'pediatrician 77584'],
     faqs: [
       { q: 'Do you serve both east and west Pearland?', a: 'Yes. We work with businesses across 77581 and 77584, including Shadow Creek Ranch, Silverlake and the area around the original townsite, plus neighbors in Friendswood, Manvel and south Houston.' },
-      { q: 'Can a Pearland business rank in Houston searches too?', a: 'Often, for the south side of Houston. Google weighs distance heavily in map results, so we usually win Pearland first, then build service pages for the nearby areas you actually travel to.' },
+      { q: 'Can a Pearland business rank in Houston searches too?', a: 'Often, for the south side of Houston. Google weighs distance heavily in map results, so we would start with Pearland itself, then build service pages for the nearby areas you actually travel to.' },
       { q: 'Do you work with medical practices in Pearland?', a: 'Yes. We build healthcare websites and local SEO with clear service pages, provider profiles and online booking, and we keep patient information out of marketing tools that shouldn’t have it.' },
     ],
     near: ['friendswood', 'league-city', 'missouri-city', 'pasadena'], industries: ['therapists-healthcare', 'home-services', 'b2b-industrial'],
