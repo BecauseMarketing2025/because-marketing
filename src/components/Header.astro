@@ -6,12 +6,14 @@ import { SERVICES, TOOLS, RESOURCES, SITE } from '../data/site';
 import { LISTED as WORK } from '../data/work';
 import { u } from '../data/url';
 import ShopCallout from './ShopCallout.astro';
-import { shopVisible } from '../data/shop';
+import GuideCallout from './GuideCallout.astro';
+import { shopVisible, GUIDE } from '../data/shop';
 
 const groups = ['Build', 'Grow', 'Sell'] as const;
 const featured = WORK.filter((w) => w.image).slice(0, 4);
 const newClient = WORK.find((w) => w.isNew);
 const path = Astro.url.pathname;
+const learn = RESOURCES.filter((r) => r.href !== GUIDE.path); // the guide has its own card under Free tools
 ---
 <!-- Softly blurs the page while a mega menu is open. Outside the header, whose transform would trap a fixed layer. -->
 <div class="hdr-blur" aria-hidden="true"></div>
@@ -116,6 +118,7 @@ const path = Astro.url.pathname;
       </section>
 
       <section class="mega__panel" id="mega-tools" data-panel="tools" aria-label="Free tools">
+        <GuideCallout variant="strip" />
         <div class="mega__tools">
           {TOOLS.map((t, i) => (
             <a class="mega__tool" href={u(t.href)} style={`--i:${i}`}>
@@ -131,7 +134,7 @@ const path = Astro.url.pathname;
       <section class="mega__panel" id="mega-learn" data-panel="learn" aria-label="Learn">
         <div class="mega__learn">
           <ul>
-            {RESOURCES.map((r) => (
+            {learn.map((r) => (
               <li><a class="mega__res" href={u(r.href)}><strong>{r.name}</strong><small>{r.blurb}</small></a></li>
             ))}
           </ul>
@@ -197,11 +200,12 @@ const path = Astro.url.pathname;
       </details>
       <details class="mm__group">
         <summary>Free tools</summary>
+        <GuideCallout variant="card" />
         <ul>{TOOLS.map((t) => <li><a href={u(t.href)}>{t.name}</a></li>)}</ul>
       </details>
       <details class="mm__group">
         <summary>Learn</summary>
-        <ul>{RESOURCES.map((r) => <li><a href={u(r.href)}>{r.name}</a></li>)}</ul>
+        <ul>{learn.map((r) => <li><a href={u(r.href)}>{r.name}</a></li>)}</ul>
       </details>
       <a class="mm__link" href={u('/industries')}>Industries</a>
       <details class="mm__group">
@@ -342,6 +346,7 @@ const path = Astro.url.pathname;
   .mm__group[open] summary::after { transform: rotate(45deg); }
   .mm__group ul { list-style: none; margin: 0; padding: 0 0 16px; display: grid; gap: 2px; }
   .mm__group a { display: flex; align-items: center; gap: 12px; padding: 10px 0; text-decoration: none; color: var(--ink-2); font-weight: 600; }
+  .mm__group > :global(.callout) { margin: 4px 0 14px; color: var(--ink); }
   .mm__group .icon { width: 34px; height: 34px; }
   .mm__link { display: block; padding: 18px 0; font: 850 28px/1 var(--display); font-stretch: 108%; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--line); }
   .mm__cta { display: grid; gap: 12px; margin-top: 28px; }
