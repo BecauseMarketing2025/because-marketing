@@ -6,7 +6,7 @@ import ShopRows from '../../components/ShopRows.astro';
 import { getImage, Image } from 'astro:assets';
 import ItemGallery from '../../components/ItemGallery.astro';
 import Icon from '../../components/Icon.astro';
-import { BLANKS, LINES, pricesNow, pricesWas, priceVaries, PRODUCTS, SAME_ART, SHIPPING, SHOP, shopOpen, shopVisible, WALL, type Product } from '../../data/shop';
+import { BLANKS, LINES, PLAIN_VIEW, pricesNow, pricesWas, priceVaries, PRODUCTS, SAME_ART, SHIPPING, SHOP, shopOpen, shopVisible, WALL, type Product } from '../../data/shop';
 import { SITE } from '../../data/site';
 import { u } from '../../data/url';
 import '../../styles/garment.css';
@@ -21,7 +21,7 @@ const crumbs = [{ name: 'Shop', href: '/shop' }, { name: item.name, href: path }
 
 // The picture search engines show: someone wearing or using it where there is one, else the product itself.
 const pics = import.meta.glob<{ default: ImageMetadata }>(['../../assets/shop/looks/*/*.webp', '../../assets/shop/real/*.webp', '../../assets/shop/phoenix-snapback.webp'], { eager: true });
-const photo = pics[Object.keys(pics).filter((k) => k.includes(`/looks/${item.slug}/`) && !/\/(9-|\d-(back|angle|other-side|on-can))/.test(k)).sort()[0] ?? `../../assets/shop/real/${item.slug}.webp`].default;
+const photo = pics[Object.keys(pics).filter((k) => k.includes(`/looks/${item.slug}/`) && !PLAIN_VIEW.test(k)).sort()[0] ?? `../../assets/shop/real/${item.slug}.webp`].default;
 
 const clientId = SHOP.wixClientId || import.meta.env.PUBLIC_SHOP_TEST_CLIENT || '';
 const productId = item.wixProductId || import.meta.env.PUBLIC_SHOP_TEST_PRODUCT || '';
@@ -34,9 +34,10 @@ const near = PRODUCTS.filter((p) => place(p) === place(item));
 const pool = near.length > 3 ? near : PRODUCTS.filter((p) => hangs(p) || p === item);
 const more = [1, 2, 3].map((n) => pool[(pool.indexOf(item) + n) % pool.length]);
 const on = hangs(more[0]) ? 'rack' : WALL[BLANKS[more[0].blank].group] ? 'wall' : more.every((p) => BLANKS[p.blank].group === 'Hats') ? 'ground' : 'shelf';
-// The same art on other things
-const sameArt = (SAME_ART.find((set) => set.includes(item.slug)) ?? []).filter((s) => s !== item.slug).slice(0, 4)
+// The same art on other things, the closest ones first: pajama shorts under the pajama top
+const sameArt = (SAME_ART.find((set) => set.includes(item.slug)) ?? []).filter((s) => s !== item.slug)
   .map((s) => PRODUCTS.find((p) => p.slug === s)!)
+  .sort((a, b) => Number(BLANKS[b.blank].group === blank.group) - Number(BLANKS[a.blank].group === blank.group)).slice(0, 4)
   .map((p) => ({ item: p, src: (pics[`../../assets/shop/real/${p.slug}.webp`] ?? pics['../../assets/shop/phoenix-snapback.webp']).default }));
 const line = LINES.find((l) => l.items.includes(item));
 const start = Math.max(0, blank.sizes.indexOf(blank.start ?? 'L')); // the size picked at first
@@ -58,14 +59,14 @@ const jsonLd = !SHOP.live ? [] : [{
         <h1 class="h2">{item.name}</h1>
         <p class="item__kind">{blank.kind}{blank.color !== '' && `, ${blank.color ?? 'black'}`}</p>
         <p class="lead">{item.text}</p>
-        <form class="buy" data-buy data-client={ready ? clientId : ''} data-product={productId} data-slug={item.slug} data-name={item.name} data-image={thumb} data-noun={blank.noun}>
+        <form class="buy" data-buy data-client={ready ? clientId : ''} data-product={productId} data-slug={item.slug} data-name={item.name} data-image={thumb} data-noun={blank.noun} data-ask={blank.ask}>
           <p class="buy__price" data-price aria-live="polite"><s data-was={pricesWas(item).join()}>{pricesWas(item)[start]}</s> <b data-list={pricesNow(item).join()}>{pricesNow(item)[start]}</b></p>
           <p class="buy__ship"><Icon name="truck" /> <span>{SHIPPING}<small>Usually arrives in {blank.arrives} days</small></span></p>
           <div class="buy__options" data-options>
             <fieldset>
-              <legend>{blank.sizes.length > 1 ? 'Pick your size' : 'Size'}</legend>
+              <legend>{blank.ask ?? (blank.sizes.length > 1 ? 'Pick your size' : 'Size')}</legend>
               <div class="buy__choices">
-                {blank.sizes.map((s, i) => <label><input type="radio" name="o-Size" value={s} checked={i === start} /><span>{s}</span></label>)}
+                {blank.sizes.map((s, i) => <label><input type="radio" name="o-Size" value={s} checked={!blank.ask && i === start} /><span>{s}</span></label>)}
               </div>
             </fieldset>
           </div>
@@ -207,7 +208,7 @@ const jsonLd = !SHOP.live ? [] : [{
   import { loadVariants, checkoutUrl, type Variant } from '../../scripts/wix-store';
 
   const form = document.querySelector<HTMLFormElement>('[data-buy]');
-  const { client, product, noun } = form?.dataset ?? {};
+  const { client, product, noun, ask } = form?.dataset ?? {};
   // Until Wix's own sizes and prices load, the listed price follows the chosen size.
   const listed = form?.querySelector<HTMLElement>('[data-list]');
   const was = form?.querySelector<HTMLElement>('[data-was]')!;
@@ -215,6 +216,7 @@ const jsonLd = !SHOP.live ? [] : [{
     if (!listed.dataset.list) return;
     const sizes = [...form.querySelectorAll<HTMLInputElement>('[name="o-Size"]')];
     const at = sizes.findIndex((i) => i.checked);
+    if (at < 0) return;
     listed.textContent = listed.dataset.list!.split(',')[at];
     was.textContent = was.dataset.was!.split(',')[at] ?? '';
   });
@@ -272,6 +274,11 @@ const jsonLd = !SHOP.live ? [] : [{
 
     const refresh = () => {
       const v = chosen();
+      if (!v && ask && !form.querySelector('[name="o-Size"]:checked')) { // nothing picked yet
+        button.disabled = toCart.disabled = true;
+        button.textContent = ask;
+        return;
+      }
       price.textContent = v?.price ?? '';
       was.textContent = v?.was ?? '';
       button.disabled = toCart.disabled = !v?.inStock;
@@ -286,7 +293,7 @@ const jsonLd = !SHOP.live ? [] : [{
         const set = document.createElement('fieldset');
         set.hidden = name !== 'Size' && new Set(variants.map((v) => v.choices[name])).size < 2; // no point choosing black from black
         const legend = document.createElement('legend');
-        legend.textContent = name;
+        legend.textContent = name === 'Size' && ask ? ask : name;
         const row = document.createElement('div');
         row.className = 'buy__choices';
         for (const value of new Set(variants.map((v) => v.choices[name]))) {
@@ -296,7 +303,7 @@ const jsonLd = !SHOP.live ? [] : [{
           input.type = 'radio';
           input.name = 'o-' + name;
           input.value = value;
-          input.checked = value === first.choices[name];
+          input.checked = value === (ask && name === 'Size' ? picked : first.choices[name]);
           text.textContent = value;
           label.append(input, text);
           row.append(label);

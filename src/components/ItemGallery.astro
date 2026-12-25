@@ -27,8 +27,13 @@ const describe = (file: string) => {
   if (/folded/.test(file)) return 'folded';
   if (/scene/.test(file)) return 'in use';
   if (/other-side/.test(file)) return 'from the other side';
-  if (/on-/.test(file)) return file.replace(/^\d-|\.\w+$/g, '').replace('on-', 'on a ');
-  if (/flat/.test(file)) return 'laid flat';
+  if (/near/.test(file)) return 'the print up close';
+  if (/larger/.test(file)) return 'the 40 oz size';
+  if (/sides/.test(file)) return 'the back and both sides';
+  if (/duo/.test(file)) return 'the iPhone Duo version';
+  if (/end/.test(file)) return 'from the end';
+  if (/on-/.test(file)) return file.replace(/^\d-|\.\w+$/g, '').replace('on-', 'on a ').replaceAll('-', ' ');
+  if (/flat|spread/.test(file)) return 'laid flat';
   if (/model/.test(file)) return `on a model${back}`;
   if (/lifestyle/.test(file)) return /Mugs|candles/.test(blank.group) ? 'in use' : `on a model${back}`;
   return `another view${back}`;
