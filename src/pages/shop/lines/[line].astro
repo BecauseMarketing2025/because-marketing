@@ -23,8 +23,8 @@ const keys = Object.keys(pics).sort();
 const PLAIN = /\/(9-|\d-(back|angle|other-side|on-can))/; // other views of the product on white
 // Someone using it where there's a picture of that, else the thing on its own
 const items = line.items.map((item) => {
-  // The socks print smaller than in their photo, so the real pair goes first
-  const look = item.blank === 'socks' ? undefined : keys.find((k) => k.includes(`/looks/${item.slug}/`) && !PLAIN.test(k));
+  // Socks print smaller than in most of their photos, so the real pair goes first. The Burning Desire photo is true to size.
+  const look = item.blank === 'socks' && item.slug !== 'burning-desire-socks' ? undefined : keys.find((k) => k.includes(`/looks/${item.slug}/`) && !PLAIN.test(k));
   return { item, kind: BLANKS[item.blank].kind, alone: !look, src: pics[look ?? `../../../assets/shop/real/${item.slug}.webp`].default };
 });
 const kinds = items.map((x) => x.kind.toLowerCase());
