@@ -6,7 +6,7 @@ import Icon from '../Icon.astro';
 import { AREA_PHOTOS } from '../../data/areas';
 import { SITE } from '../../data/site';
 import { u } from '../../data/url';
-import fallback from '../../assets/gallery/gbp-phone.jpg';
+import fallback from '../../assets/services/seo.jpg';
 interface Props { slug: string; kicker: string; title: string; lead: string; crumbs: { name: string; href: string }[] }
 const { slug, kicker, title, lead, crumbs } = Astro.props;
 const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/areas/*.jpg', { eager: true });

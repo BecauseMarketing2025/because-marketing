@@ -64,13 +64,14 @@ export const GALLERIES: Record<string, Gallery> = {
   },
   'lead-generation': {
     title: 'Found first',
-    lead: 'Search results, Google Business Profiles and SEO reporting from real campaigns, including our own.',
+    lead: 'Get found on Google, land on a page that sells, get the alert, know what it earned. Here is each step.',
+    credit: BEDHEAD,
     items: [
-      { img: 'seo-overview.jpg', size: 'wide', fit: 'contain', alt: 'SEO overview report showing organic keywords rising', caption: 'SEO reporting for a client site' },
-      { img: 'gbp-phone.jpg', fit: 'top', alt: 'A complete Google Business Profile on a phone', caption: 'A complete Google Business Profile: call, directions, reviews' },
-      { img: 'google-search.jpg', fit: 'contain', alt: 'Google search results with a knowledge panel', caption: 'Owning the search page: site, profile and reviews' },
-      { img: 'search-phone.jpg', fit: 'top', alt: 'Mobile search results for a marketing agency', caption: 'Mobile search, where most local leads start' },
-      { img: 'seo-chart.jpg', alt: 'Chart of organic search traffic rising', caption: 'Search growth, tracked and reported monthly' },
+      { img: 'lead-gen-search-growth.jpg', size: 'wide', alt: 'Chart of Shop Mattress Lab’s monthly Google click value rising from near zero in early 2025 to $21.9k in December 2026', caption: 'Estimated monthly click value (SpyFu)' },
+      { img: 'lead-gen-google-profile.jpg', alt: 'Because Marketing’s Google rating and a client review on a phone', caption: 'Found: 4.9 stars on Google' },
+      { img: 'lead-gen-landing-page.jpg', alt: 'Truly Guided Plumbing website on a phone with Schedule Service and Get Emergency Plumbing Help buttons', caption: 'Clicked: Truly Guided Plumbing' },
+      { img: 'lead-gen-alert-email.jpg', alt: 'New lead alert email with sample contact details', caption: 'Alerted: new-lead email (sample)' },
+      { img: 'lead-gen-roi.jpg', alt: 'Because Marketing ROI calculator showing $3.80 back for every $1 spent, using sample numbers', caption: 'Measured: ROI calculator (sample)' },
     ],
   },
   'marketing-automation': {
@@ -130,7 +131,7 @@ export const GALLERIES: Record<string, Gallery> = {
 export const HERO_IMAGES: Record<string, { img: string; caption?: string }> = {
   'video-production': { img: 'showroom-render.jpg', caption: 'Elvaé: 3D showroom render' },
   'sales-training': { img: 'retail-floor.jpg' },
-  'ai-search-optimization': { img: 'seo-overview.jpg', caption: 'Search reporting for a client site' },
+  'ai-search-optimization': { img: 'search-growth-hero.jpg', caption: 'Shop Mattress Lab: estimated monthly value of its free Google clicks (SpyFu)' },
   'content-marketing': { img: 'seo-growth-stack.jpg', caption: 'Click value (what the same Google traffic would cost in ads) climbing for Shop Mattress Lab, Suave and Bedhead Marketing (SpyFu)' },
   'paid-advertising': { img: 'fb-ads.jpg' },
   'email-marketing': { img: 'email-confirmation.jpg' },
