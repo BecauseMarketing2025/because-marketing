@@ -1,14 +1,19 @@
 ---
 // Short "take a look at this for me" lead forms.
 // marketing = /services/marketing-consulting and the marketing consultant post.
+// katy = /katy-marketing-agency. Sends the marketing-check form, so the forms backend needs no change.
 // redesign = /services/website-redesign and the redesign checklist post.
 import LeadForm from '../LeadForm.astro';
-interface Props { kind: 'marketing' | 'redesign'; inPost?: boolean }
+interface Props { kind: 'marketing' | 'katy' | 'redesign'; inPost?: boolean }
 const { kind, inPost = false } = Astro.props;
 const C = {
   marketing: {
     id: 'marketing-check', title: 'Get a marketing check', form: 'marketing-check', variant: 'marketing-check' as const,
     lead: 'Not sure what’s working? Tell us where you’re stuck. We’ll look at what you send and reply within one business day with what we’d tackle first.',
+  },
+  katy: {
+    id: 'katy-check', title: 'Get a Katy SEO check', form: 'marketing-check', variant: 'marketing-check' as const,
+    lead: 'Tell us where you’re stuck and which parts of Katy you want calls from. We’ll look at your website and Google presence and reply within one business day with what we’d fix first.',
   },
   redesign: {
     id: 'redesign-check', title: 'Check my redesign', form: 'redesign-check', variant: 'redesign-check' as const,
