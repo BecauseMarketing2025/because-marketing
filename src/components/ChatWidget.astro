@@ -24,7 +24,7 @@ const pages: Record<string, string> = {
   '/': 'Home', '/services': 'All services', '/websites': 'Website design', '/brand': 'Brand & logo design', '/portfolio': 'Our work',
   '/about': 'About us', '/contact': 'Contact us', '/project-submit-form': 'Start a project', '/questionnaire': 'Website questionnaire',
   '/happiness-guarantee': 'Happiness Guarantee', '/site-features': 'What’s in every website', '/blog': 'Read the blog',
-  '/free-resources': 'Free resources', '/strategy-guide': 'Free strategy guide',
+  '/free-resources': 'Free resources', '/shop/marketing-strategy-guide': 'Free strategy guide',
 };
 SERVICES.forEach((s) => (pages[s.href] = s.name));
 [...TOOLS, ...RESOURCES].forEach((t) => (pages[t.href] ??= t.name));

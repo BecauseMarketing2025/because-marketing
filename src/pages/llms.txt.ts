@@ -27,7 +27,7 @@ export async function GET() {
   AREAS.forEach((a) => L.push(`- [${a.name}, TX marketing](${canonical(areaHref(a.slug))}): ${a.answer}`));
   L.push('', '## Free tools');
   TOOLS.forEach((t) => L.push(`- [${t.name}](${canonical(t.href)}): ${t.blurb}`));
-  L.push(`- [Free marketing strategy guide](${canonical('/strategy-guide')})`);
+  L.push(`- [Free marketing strategy guide](${canonical('/shop/marketing-strategy-guide')})`);
   L.push('', '## Case studies');
   LISTED.forEach((w) => L.push(`- [${w.client}](${canonical(`/portfolio/${w.slug}`)}): ${w.industry}${w.prototype ? ' (prototype build)' : ''}. ${w.summary}`));
   L.push('', '## Articles');

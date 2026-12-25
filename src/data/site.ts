@@ -93,7 +93,7 @@ export const SERVICES: Service[] = [
   { slug: 'marketing-automation', tag: 'Follow-up on autopilot', href: '/services/marketing-automation', name: 'Marketing Automation', short: 'Automation', icon: 'bolt', group: 'Build',
     blurb: 'Follow-up that never forgets. Email drips, CRM flows and reporting on autopilot.', more: { href: '/marketing-channel-finder', label: 'Find your best channels' } },
   { slug: 'pitch-decks-sales-materials', tag: 'Behind $20MM+ raised', href: '/services/pitch-decks-sales-materials', name: 'Pitch Decks & Sales Materials', short: 'Pitch Decks', icon: 'rocket', group: 'Sell',
-    blurb: 'Investor decks, brochures and collateral behind $20MM+ raised and $10MM in closed contracts.', more: { href: '/strategy-guide', label: 'Get the free strategy guide' } },
+    blurb: 'Investor decks, brochures and collateral behind $20MM+ raised and $10MM in closed contracts.', more: { href: '/shop/marketing-strategy-guide', label: 'Get the free strategy guide' } },
   { slug: 'sales-training', tag: 'Close more of your leads', href: '/services/sales-training', name: 'Sales Training', short: 'Sales Training', icon: 'handshake', group: 'Sell',
     blurb: 'Scripts, process and coaching that help your team turn more leads into closed deals.', more: { href: '/marketing-roi-calculator', label: 'What a better close rate is worth' } },
   { slug: 'marketing-consulting', tag: 'Audits, plans, fractional CMO', href: '/services/marketing-consulting', name: 'Marketing Consulting', short: 'Consulting', icon: 'team', group: 'Sell',
@@ -115,7 +115,7 @@ export const TOOLS = [
 
 export const RESOURCES = [
   { href: '/blog', name: 'Marketing Cheat Codes (Blog)', blurb: 'Plain-talk marketing strategy from the field.' },
-  { href: '/strategy-guide', name: 'Free Marketing Strategy Guide', blurb: 'Our playbook. Free.' },
+  { href: '/shop/marketing-strategy-guide', name: 'Free Marketing Strategy Guide', blurb: 'Our playbook. Free.' },
   { href: '/free-resources', name: 'Free Resources', blurb: 'Every free tool in one place.' },
   { href: '/happiness-guarantee', name: 'Happiness Guarantee', blurb: 'Love the concept or walk away.' },
   { href: '/site-features', name: 'What’s in Every Website', blurb: 'Speed, SEO, interactivity: standard.' },

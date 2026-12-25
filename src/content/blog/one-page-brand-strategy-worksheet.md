@@ -45,4 +45,4 @@ faq:
 <h2>Test it</h2>
 <p>Read your page to three good customers and ask what's missing or wrong. Then use their words. The best brand strategies are discovered as much as written.</p>
 <h2>Want the full playbook?</h2>
-<p>Our free <a href="/strategy-guide">Marketing Strategy Guide</a> goes deeper on knowing your buyer, building your brand world and choosing the tools that sell. When you're ready to turn the strategy into a logo, colors and standards, see <a href="/brand">Brand and Logo Design</a>, and read <a href="/post/brand-identity-more-than-a-logo">why a brand is more than a logo</a>.</p>
+<p>Our free <a href="/shop/marketing-strategy-guide">Marketing Strategy Guide</a> goes deeper on knowing your buyer, building your brand world and choosing the tools that sell. When you're ready to turn the strategy into a logo, colors and standards, see <a href="/brand">Brand and Logo Design</a>, and read <a href="/post/brand-identity-more-than-a-logo">why a brand is more than a logo</a>.</p>

@@ -1,0 +1,30 @@
+---
+// The free strategy guide on the shop page. It's a download, so it doesn't stand on a shelf with the things we print.
+import Icon from './Icon.astro';
+import { GUIDE } from '../data/shop';
+import { u } from '../data/url';
+---
+<a class="gc" href={u(GUIDE.path)}>
+  <img src={u('/guides/strategy-guide-cover.webp')} width="640" height="828" alt="Cover of The Marketing Strategy Guide" loading="lazy" />
+  <span class="gc__text">
+    <span class="gc__kind">PDF download</span>
+    <strong class="h2">{GUIDE.name}</strong>
+    <span class="gc__blurb">The seven-stage system we use with clients, with 11 fillable worksheets and a 90-day plan.</span>
+    <span class="gc__price"><s>${GUIDE.price}</s> <b>Free with code {GUIDE.code}</b></span>
+    <span class="btn btn--fire">Get the guide <Icon name="arrow" /></span>
+  </span>
+</a>
+<style>
+  .gc { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(28px, 6vw, 84px); align-items: center; padding: clamp(24px, 4vw, 52px); border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: radial-gradient(60% 120% at 20% 50%, rgba(255, 106, 19, .34), transparent), var(--bg-2); color: var(--ink); text-decoration: none; transition: border-color .3s; }
+  .gc:hover { border-color: var(--fire-3); }
+  .gc img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8); transform: rotate(-2deg); transition: transform .4s var(--ease); }
+  .gc:hover img { transform: none; }
+  .gc__text { display: grid; gap: 14px; justify-items: start; }
+  .gc strong { font-family: var(--display); }
+  .gc__kind { color: var(--fire-3); font-weight: 600; }
+  .gc__blurb { max-width: 46ch; font-size: 18px; color: var(--ink-2); }
+  .gc__price { font: 800 22px/1.2 var(--display); }
+  .gc__price s { margin-right: 6px; font-weight: 500; color: var(--muted); }
+  .gc .btn { margin-top: 8px; }
+  @media (max-width: 700px) { .gc { grid-template-columns: 1fr; } .gc img { max-width: 210px; } }
+</style>

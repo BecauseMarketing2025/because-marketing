@@ -683,6 +683,12 @@ export const SHELF = others.filter((p) => !p.shopOnly && !BLANKS[p.blank].cut &&
 /** Brandon, Dec 24 2026: anything tagged "On sale" is 10% off. Put the same sale on the product in Wix, which does the charging. */
 export const SALE = 0.1;
 export const SHIPPING = 'Free shipping anywhere in the contiguous US';
+/**
+ * The free strategy guide: a $200 digital download that the code makes free (Brandon, Dec 25 2026). Wix emails the download link after checkout.
+ * It isn't in PRODUCTS, because nothing is printed or shipped: that also keeps it out of the Google Shopping feed.
+ * The code works on the guide only. Both the price and the code are set in Wix (the product, and Marketing > Coupons), so change them there too.
+ */
+export const GUIDE = { path: '/shop/marketing-strategy-guide', name: 'The Marketing Strategy Guide', price: 200, code: 'FIRE100', wixProductId: '127d0a62-308b-eede-4564-d6fda0c13a74' };
 const dollars = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
 /** What each size costs now, and what it cost before a sale (empty when it isn't on sale). Same order as the sizes. */
 export const pricesNow = ({ prices, tag }: Product) => prices.map((p) => dollars(tag === 'On sale' ? Math.round(p * (1 - SALE) * 100) / 100 : p));

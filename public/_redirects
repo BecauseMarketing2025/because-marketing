@@ -6,7 +6,8 @@
 /brandon-bain-music  /about/brandon-bain  301!
 /online-reputation  /services/lead-generation  301!
 /home  /  301!
-/strategyguide  /strategy-guide  301!
+/strategyguide  /shop/marketing-strategy-guide  301!
+/strategy-guide  /shop/marketing-strategy-guide  301!
 /recon  https://pages.becausemarketing.net/recon  301!
 /golf  https://pages.becausemarketing.net/golf  301!
 /golf-log  https://pages.becausemarketing.net/golf-log  301!
@@ -18,3 +19,4 @@
 /blog/hashtags/*  /blog  301
 /blog/author/*  /about/brandon-bain  301
 /profile/*  /about  301
+/guides/because-marketing-strategy-guide.pdf  /shop/marketing-strategy-guide  301
