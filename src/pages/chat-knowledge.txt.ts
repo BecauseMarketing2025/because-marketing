@@ -17,7 +17,7 @@ export function GET() {
     SITE.description,
     `Based in ${SITE.city}, ${SITE.region}. Serves in person: ${SITE.areaServed.slice(0, 5).join(', ')}; works remotely anywhere in the United States.`,
     `Phone: ${SITE.phone}. Email: ${SITE.email}. Free 15-minute call: ${SITE.calendly}.`,
-    `Follow us: Facebook ${SITE.social.facebook}, LinkedIn ${SITE.social.linkedin}.`,
+    `Follow us: Facebook ${SITE.social.facebook}, LinkedIn ${SITE.social.linkedin}, YouTube ${SITE.social.youtube}.`,
     `Founder: ${SITE.founder.name}, ${SITE.founder.title}. Sister agency for the bedding industry: ${SITE.sister.name} (${SITE.sister.url}), co-founded in 2022 by ${SITE.founder.name} and ${SITE.partner.name}. ${SITE.partner.name} is a Because Marketing partner, the ${SITE.partner.title} of ${SITE.sister.name}, and an entrepreneur and investor who owns seven businesses. ${SITE.founder.name} is the founder of Because Marketing.`,
     `Proof points: ${STATS.map((s) => s.text ? `${s.label} (${s.note})` : `${s.prefix ?? ''}${s.value}${s.suffix} ${s.label} (${s.note})`).join('; ')}.`,
     `Selected clients: ${CLIENT_NAMES.join(', ')}.`,
