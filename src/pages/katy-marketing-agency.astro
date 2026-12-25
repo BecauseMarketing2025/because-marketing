@@ -3,7 +3,8 @@
 // (and zip-code searches such as "content marketing 77450"), with no page that targets them.
 // Because Marketing's location stays "Houston, TX" site-wide; this page is a service-area page, not a new address.
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
+import { getImage } from 'astro:assets';
+import AreaHero from '../components/areas/AreaHero.astro';
 import CTA from '../components/CTA.astro';
 import FAQ from '../components/FAQ.astro';
 import Icon from '../components/Icon.astro';
@@ -13,11 +14,12 @@ import Steps from '../components/rich/Steps.astro';
 import WorkCards from '../components/rich/WorkCards.astro';
 import RelatedPosts from '../components/rich/RelatedPosts.astro';
 import AreaMap, { type Area } from '../components/tools/AreaMap.astro';
-import { SITE, SERVICES } from '../data/site';
+import { SITE } from '../data/site';
 import { u, canonical } from '../data/url';
-import heroImg from '../assets/gallery/gbp-phone.jpg';
+import katyPhoto from '../assets/areas/katy.jpg';
 
 const path = '/katy-marketing-agency';
+const og = (await getImage({ src: katyPhoto, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src;
 const crumbs = [{ name: 'Katy, TX', href: path }];
 const areas: Area[] = [
   { id: 'katy', name: 'Katy', zips: ['77493', '77494', '77491', '77492'], x: 33, y: 36, note: 'Old Town Katy, the I-10 corridor and the neighborhoods around it. Local SEO, websites and Google Business work for shops, restaurants, trades and professional offices.' },
@@ -92,13 +94,8 @@ ${areas.map((a) => `<tr><td>${a.name}</td><td>${a.zips.join(', ')}</td></tr>`).j
   },
 ];
 ---
-<Base title="Katy Marketing Agency | SEO, Websites & Digital Marketing in Katy, TX" description="Marketing agency serving Katy, TX: local SEO, website design, Google Ads, content and social media for Katy, Cinco Ranch, Fulshear and Fort Bend businesses. Free 15-minute call." path={path} crumbs={crumbs} jsonLd={ld}>
-  <PageHero kicker="Katy, TX" title="Katy’s marketing agency. <em>Your brand on fire.</em>" lead="SEO, websites, ads and content for Katy, Cinco Ranch, Fulshear and the rest of west Houston, from a Houston team that’s built 200+ sites and knows west Houston." crumbs={crumbs} image={heroImg} imageAlt="Google Business Profile on a phone">
-    <div class="btn-row" data-reveal style="--d:3">
-      <a class="btn btn--fire" href={u('/contact')}>Book a free 15-minute call <Icon name="arrow" /></a>
-      <a class="btn btn--ghost" href={SITE.phoneHref}><Icon name="phone" /> {SITE.phone}</a>
-    </div>
-  </PageHero>
+<Base title="Katy Marketing Agency | SEO, Websites & Digital Marketing in Katy, TX" description="Marketing agency serving Katy, TX: local SEO, website design, Google Ads, content and social media for Katy, Cinco Ranch, Fulshear and Fort Bend businesses. Free 15-minute call." path={path} crumbs={crumbs} jsonLd={ld} image={og}>
+  <AreaHero slug="katy" kicker="Katy, TX" title="Katy’s marketing agency. <em>Your brand on fire.</em>" lead="SEO, websites, ads and content for Katy, Cinco Ranch, Fulshear and the rest of west Houston, from a Houston team that’s built 200+ sites and knows west Houston." crumbs={crumbs} />
 
   <QuickAnswer
     q="Who is the best marketing agency in Katy, TX?"
