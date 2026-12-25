@@ -17,7 +17,7 @@ export type ServicePage = {
   /** Answer-first summary under the hero, written to be quoted by Google AI Overviews and AI assistants. */
   answer?: { q: string; a: string; points?: string[] };
   /** Interactive tool shown under the short answer. */
-  widget?: 'content' | 'ads' | 'email' | 'consult' | 'plan' | 'social-packages';
+  widget?: 'content' | 'ads' | 'email' | 'consult' | 'plan' | 'social-packages' | 'packages';
   /** Long-form, answer-first sections (HTML). */
   sections?: { h: string; html: string }[];
   process?: { title?: string; lead?: string; steps: { name: string; text: string }[] };
@@ -114,6 +114,12 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: 'What is the difference between SEO, local SEO and AEO?', a: 'SEO gets your pages ranking in Google’s regular results. Local SEO gets you into the Google Maps 3-pack for searches near your customers. AEO, answer engine optimization, makes your business the source that AI tools like ChatGPT and Google AI Overviews quote and recommend.' },
       { q: 'How do I know SEO is working?', a: 'We track rankings, search impressions and clicks in Google Search Console, and calls, forms and booked appointments back to their source, then report what moved and what we are doing next.' },
       { q: 'Do you require long contracts?', a: 'No. Our Happiness Guarantee lets you end a service contract early by paying half of the remaining term, and that payment is held for 12 months as a credit toward another 12-month service contract.' },
+    ],
+    sections: [
+      {
+        h: 'Local SEO around Houston',
+        html: `<p>Local searches change from one side of town to the other, so we plan them by area. See how we approach <a href="/katy-marketing-agency#katy-seo">SEO in Katy, TX</a>, or find your part of town in the <a href="/houston-areas-we-serve">Houston areas we serve</a>.</p>`,
+      },
     ],
     tool: { href: '/marketing-roi-calculator', label: 'What new leads are worth' },
     work: ['know-your-worth-counseling', 'truly-guided-plumbing', 'rohmtek'],
