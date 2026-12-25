@@ -27,6 +27,7 @@ export const SITE = {
   social: {
     facebook: 'https://www.facebook.com/because.marketing',
     linkedin: 'https://www.linkedin.com/company/because.marketing',
+    youtube: 'https://www.youtube.com/@BecauseMarketing',
   },
   // Google Business Profile on Maps (the reviews live here).
   google: 'https://maps.google.com/?cid=4331968590461886594',
