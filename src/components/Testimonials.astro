@@ -9,7 +9,7 @@ const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/people/*.
 const photo = (name: string) => photos[`../assets/people/${name.toLowerCase().replace(/[^a-z]+/g, '-')}.jpg`]?.default;
 const half = Math.ceil(TESTIMONIALS.length / 2);
 const rows = [TESTIMONIALS.slice(0, half), TESTIMONIALS.slice(half)];
-const SOURCE: Record<string, string> = { google: 'Google review', linkedin: 'LinkedIn recommendation', facebook: 'Facebook recommendation' };
+const SOURCE: Record<string, string> = { google: 'Google review', linkedin: 'LinkedIn recommendation', facebook: 'Facebook recommendation', alignable: 'Alignable recommendation' };
 const initials = (name: string) => name.split(/\s+/).filter((w) => /^[A-Za-z]/.test(w)).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
 const sub = (t: (typeof TESTIMONIALS)[number]) => [t.role, t.company].filter(Boolean).join(', ');
 ---
@@ -41,8 +41,8 @@ const sub = (t: (typeof TESTIMONIALS)[number]) => [t.role, t.company].filter(Boo
             </div>
             <blockquote>“{t.quote}”</blockquote>
             <figcaption>
-              {photo(t.name)
-                ? <Image class="tst__ph" src={photo(t.name)!} alt={dup === 1 ? '' : t.name} width={56} height={56} densities={[1, 2]} loading="lazy" decoding="async" />
+              {photo(t.photo ?? t.name)
+                ? <Image class="tst__ph" src={photo(t.photo ?? t.name)!} alt={dup === 1 ? '' : t.name} width={56} height={56} densities={[1, 2]} loading="lazy" decoding="async" />
                 : <span class="tst__ph tst__ph--init" aria-hidden="true">{initials(t.name)}</span>}
               <span class="tst__who"><strong>{t.name}</strong>{sub(t) && <span>{sub(t)}</span>}</span>
             </figcaption>
