@@ -1,6 +1,7 @@
 ---
 // "Build my package": pick what you need, see the package shape, send it to us for a quote. No prices on purpose.
 // mode "social" = /services/social-media-packages, "full" = /services/marketing-packages and the small business marketing packages post.
+import { drop } from '../../data/drop';
 import LeadForm from '../LeadForm.astro';
 interface Props { mode: 'social' | 'full'; inPost?: boolean }
 const { mode, inPost = false } = Astro.props;
@@ -39,7 +40,7 @@ const form = 'package-request';
     <div class="calc" data-pk data-kind={mode === 'social' ? 'Social media package' : 'Marketing package'} data-levels={JSON.stringify(levels)}>
       <form class="calc__form card" onsubmit="return false">
         {groups.map((g, n) => (
-          <fieldset data-g={g.k}><legend>{g.q}{g.type === 'checkbox' && <small> Pick any</small>}</legend><div class="seg">
+          <fieldset data-g={g.k}><legend>{g.q}{g.type === 'checkbox' && <small> Pick any</small>}</legend><div class="seg" data-drop={drop(g.o)}>
             {g.o.map((x, i) => <><input type={g.type} name={`pk-${n}`} id={`pk-${n}-${i}`} value={x} data-pts={g.pts[i] ?? 0} checked={g.on.includes(x)} /><label for={`pk-${n}-${i}`}>{x}</label></>)}
           </div></fieldset>
         ))}

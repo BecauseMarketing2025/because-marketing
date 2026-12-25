@@ -38,6 +38,7 @@ const sameArt = (SAME_ART.find((set) => set.includes(item.slug)) ?? []).filter((
   .sort((a, b) => Number(BLANKS[b.blank].group === blank.group) - Number(BLANKS[a.blank].group === blank.group)).slice(0, 4)
   .map((p) => ({ item: p, src: (pics[`../../assets/shop/real/${p.slug}.webp`] ?? pics['../../assets/shop/phoenix-snapback.webp']).default }));
 const line = LINES.find((l) => l.items.includes(item));
+const MANY = 8; // more sizes than this (shoes, phone cases) are a dropdown on phones
 const start = Math.max(0, blank.sizes.indexOf(blank.start ?? 'L')); // the size picked at first
 const flat = (pics[`../../assets/shop/real/${item.slug}.webp`] ?? pics['../../assets/shop/phoenix-snapback.webp']).default;
 const thumb = (await getImage({ src: flat, width: 200 })).src; // in the cart
@@ -52,13 +53,13 @@ const jsonLd = SHOP.live ? [productSchema(item)] : [];
         <h1 class="h2">{item.name}</h1>
         <p class="item__kind">{blank.kind}{blank.color !== '' && `, ${blank.color ?? 'black'}`}</p>
         <p class="lead">{item.text}</p>
-        <form class="buy" data-buy data-client={ready ? clientId : ''} data-product={productId} data-slug={item.slug} data-name={item.name} data-image={thumb} data-noun={blank.noun} data-ask={blank.ask}>
+        <form class="buy" data-buy data-client={ready ? clientId : ''} data-product={productId} data-slug={item.slug} data-name={item.name} data-image={thumb} data-noun={blank.noun} data-ask={blank.ask} data-many={MANY}>
           <p class="buy__price" data-price aria-live="polite"><s data-was={pricesWas(item).join()}>{pricesWas(item)[start]}</s> <b data-list={pricesNow(item).join()}>{pricesNow(item)[start]}</b></p>
           <p class="buy__ship"><Icon name="truck" /> <span>{SHIPPING}<small>Usually arrives in {blank.arrives} days</small></span></p>
           <div class="buy__options" data-options>
             <fieldset>
               <legend>{blank.ask ?? (blank.sizes.length > 1 ? 'Pick your size' : 'Size')}</legend>
-              <div class="buy__choices">
+              <div class="buy__choices" data-drop={blank.sizes.length > MANY ? blank.ask ?? '' : undefined}>
                 {blank.sizes.map((s, i) => <label><input type="radio" name="o-Size" value={s} checked={!blank.ask && i === start} /><span>{s}</span></label>)}
               </div>
             </fieldset>
@@ -145,6 +146,7 @@ const jsonLd = SHOP.live ? [productSchema(item)] : [];
   .buy__ship :global(svg) { flex: none; width: 22px; height: 22px; color: var(--fire-3); }
   .buy__options { display: grid; gap: 18px; }
   .buy__options:empty { display: none; }
+  @media (max-width: 640px) { .buy__options { width: 100%; } }
   .buy :global(fieldset) { border: 0; margin: 0; padding: 0; }
   .buy :global(legend) { padding: 0; margin-bottom: 8px; font-weight: 700; font-size: 14px; }
   .buy :global(.buy__choices) { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -197,6 +199,7 @@ const jsonLd = SHOP.live ? [productSchema(item)] : [];
   @media (max-width: 700px) { .more :global(.rk:nth-child(3)) { display: none; } }
 </style>
 <script>
+  import { dropdown } from '../../scripts/drop';
   import { addToCart } from '../../scripts/cart';
   import { loadVariants, checkoutUrl, type Variant } from '../../scripts/wix-store';
 
@@ -308,6 +311,7 @@ const jsonLd = SHOP.live ? [productSchema(item)] : [];
         }
         set.append(legend, row);
         options.append(set);
+        if (row.children.length > Number(form.dataset.many)) { row.dataset.drop = (name === 'Size' && ask) || ''; dropdown(row); }
       }
     };
 

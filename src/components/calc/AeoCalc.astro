@@ -1,5 +1,6 @@
 ---
 import { AEO, AEO_GROUPS } from '../../data/calculators';
+import { drop } from '../../data/drop';
 import { u } from '../../data/url';
 // One kicker per group, so app.ts calcSteps() turns each group into a step.
 ---
@@ -11,7 +12,7 @@ import { u } from '../../data/url';
         {AEO.filter((q) => q.group === grp).map((q) => (
           <fieldset>
             <legend><span class="fq">{AEO.indexOf(q) + 1}</span>{q.q}</legend>
-            <div class="seg">{q.options.map((op, i) => <><input type="radio" name={`aeo-${q.id}`} id={`aeo-${q.id}-${i}`} value={i} checked={i === 1} /><label for={`aeo-${q.id}-${i}`}>{op}</label></>)}</div>
+            <div class="seg" data-drop={drop(q.options)}>{q.options.map((op, i) => <><input type="radio" name={`aeo-${q.id}`} id={`aeo-${q.id}-${i}`} value={i} checked={i === 1} /><label for={`aeo-${q.id}-${i}`}>{op}</label></>)}</div>
           </fieldset>
         ))}
       </>

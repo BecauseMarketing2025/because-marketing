@@ -1,5 +1,6 @@
 ---
 import { FINDER } from '../../data/calculators';
+import { drop } from '../../data/drop';
 import { u } from '../../data/url';
 const defaults: Record<string, number> = { site: 1, budget: 1, base: 1 };
 ---
@@ -8,7 +9,7 @@ const defaults: Record<string, number> = { site: 1, budget: 1, base: 1 };
     {FINDER.map((q, qi) => (
       <fieldset>
         <legend><span class="fq">{qi + 1}</span>{q.q}</legend>
-        <div class="seg">{q.options.map((op, i) => <><input type="radio" name={q.id} id={`${q.id}-${i}`} value={i} checked={i === (defaults[q.id] ?? 0)} /><label for={`${q.id}-${i}`}>{op.label}</label></>)}</div>
+        <div class="seg" data-drop={drop(q.options.map((op) => op.label))}>{q.options.map((op, i) => <><input type="radio" name={q.id} id={`${q.id}-${i}`} value={i} checked={i === (defaults[q.id] ?? 0)} /><label for={`${q.id}-${i}`}>{op.label}</label></>)}</div>
       </fieldset>
     ))}
   </form>

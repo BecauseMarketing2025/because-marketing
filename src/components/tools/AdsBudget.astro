@@ -13,7 +13,7 @@ const presets = [
     <div class="tool-head"><p class="kicker">Interactive calculator</p><h2 class="h2" id="ab-title">What would your ad budget buy?</h2><p class="muted">Pick a starting point, then change any number to match your business. You’ll see clicks, leads, customers and the return on every ad dollar.</p></div>
     <div class="calc" data-ab data-presets={JSON.stringify(presets)}>
       <form class="calc__form card" onsubmit="return false">
-        <fieldset><legend>Start from</legend><div class="seg">{presets.map((p, i) => <><input type="radio" name="ab-p" id={`ab-${p.id}`} value={p.id} checked={i === 0} /><label for={`ab-${p.id}`}>{p.label}</label></>)}</div></fieldset>
+        <fieldset><legend>Start from</legend><div class="seg" data-drop>{presets.map((p, i) => <><input type="radio" name="ab-p" id={`ab-${p.id}`} value={p.id} checked={i === 0} /><label for={`ab-${p.id}`}>{p.label}</label></>)}</div></fieldset>
         <div class="field"><label for="ab-b">Monthly ad budget <output data-o="b">$2,500</output></label><input class="range" id="ab-b" type="range" min="500" max="25000" step="250" value="2500" data-i="b" /></div>
         <div class="field"><label for="ab-cpc">Average cost per click <output data-o="cpc">$6.00</output></label><input class="range" id="ab-cpc" type="range" min="0.5" max="25" step="0.1" value="6" data-i="cpc" /></div>
         <div class="field"><label for="ab-conv">Clicks that become leads <output data-o="conv">8%</output></label><input class="range" id="ab-conv" type="range" min="1" max="20" step="0.5" value="8" data-i="conv" /><p class="calc__hint">This is mostly your landing page. A focused page can double it.</p></div>

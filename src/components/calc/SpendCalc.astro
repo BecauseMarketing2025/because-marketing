@@ -1,5 +1,6 @@
 ---
 import { SPEND } from '../../data/calculators';
+import { drop } from '../../data/drop';
 import { u } from '../../data/url';
 ---
 <div class="calc" data-spend>
@@ -14,13 +15,13 @@ import { u } from '../../data/url';
       <input class="range" id="growth" type="range" min="0" max="100" step="5" value="20" data-i="growth" />
     </div>
     <fieldset><legend>How crowded is your market?</legend>
-      <div class="seg">{SPEND.saturation.map((a, i) => <><input type="radio" name="sat" id={`sat-${a.id}`} value={a.id} checked={i === 1} /><label for={`sat-${a.id}`}>{a.label}</label></>)}</div>
+      <div class="seg" data-drop={drop(SPEND.saturation.map((a) => a.label))}>{SPEND.saturation.map((a, i) => <><input type="radio" name="sat" id={`sat-${a.id}`} value={a.id} checked={i === 1} /><label for={`sat-${a.id}`}>{a.label}</label></>)}</div>
     </fieldset>
     <fieldset><legend>How long have you been in business?</legend>
-      <div class="seg">{SPEND.ages.map((a, i) => <><input type="radio" name="age" id={`age-${a.id}`} value={a.id} checked={i === 1} /><label for={`age-${a.id}`}>{a.label}</label></>)}</div>
+      <div class="seg" data-drop={drop(SPEND.ages.map((a) => a.label))}>{SPEND.ages.map((a, i) => <><input type="radio" name="age" id={`age-${a.id}`} value={a.id} checked={i === 1} /><label for={`age-${a.id}`}>{a.label}</label></>)}</div>
     </fieldset>
     <fieldset><legend>How much business comes from word of mouth?</legend>
-      <div class="seg">{SPEND.wordOfMouth.map((a, i) => <><input type="radio" name="wom" id={`wom-${a.id}`} value={a.id} checked={i === 1} /><label for={`wom-${a.id}`}>{a.label}</label></>)}</div>
+      <div class="seg" data-drop={drop(SPEND.wordOfMouth.map((a) => a.label))}>{SPEND.wordOfMouth.map((a, i) => <><input type="radio" name="wom" id={`wom-${a.id}`} value={a.id} checked={i === 1} /><label for={`wom-${a.id}`}>{a.label}</label></>)}</div>
     </fieldset>
   </form>
   <div class="calc__res" aria-live="polite">
