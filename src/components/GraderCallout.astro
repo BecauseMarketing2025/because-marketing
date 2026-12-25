@@ -1,0 +1,20 @@
+---
+// The website grader's card in the Free tools menu, desktop and phone. Same style as the strategy guide's card in Learn.
+import FireCallout from './FireCallout.astro';
+import GraderArt from './GraderArt.astro';
+import { GRADER } from '../data/site';
+
+interface Props { variant: 'strip' | 'card' }
+const { variant } = Astro.props;
+---
+<FireCallout class="grader-callout" variant={variant} href={GRADER} tag="Free, no email needed" title="What grade does your website get?" text="Enter your web address. In about 30 seconds you’ll see your grade and what to fix first." go="Grade my website">
+  <GraderArt slot="art" id={variant} />
+</FireCallout>
+
+<style is:global>
+  .grader-callout .callout__art { padding-block: 14px; }
+  .grader-callout .gart { display: block; width: calc(var(--art) * 1.65); height: auto; filter: drop-shadow(0 0 7px rgba(255, 140, 50, .4)); }
+  .grader-callout.callout--card .gart { width: 190px; }
+  .grader-callout.callout--card .callout__art { padding-top: 20px; }
+  @media (max-height: 760px) { .grader-callout.callout--strip .callout__art { padding-block: 7px; } }
+</style>

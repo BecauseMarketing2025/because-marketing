@@ -10,7 +10,7 @@ takeaways:
   - "One page, one offer, one action. Remove anything that doesn't help someone say yes."
   - "Match the headline to the ad or search that brought the visitor there."
   - "Put proof and a clear call to action near the top, and keep the form short."
-tool: "/site-design-estimator"
+tool: "/website-grader"
 faq:
   - q: "What is a landing page?"
     a: "A landing page is a standalone web page built for a single offer or campaign, usually the page people land on after clicking an ad or email. Unlike a home page, it has one goal: getting the visitor to take one action."

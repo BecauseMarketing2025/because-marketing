@@ -8,6 +8,7 @@ import AreaHero from '../components/areas/AreaHero.astro';
 import CTA from '../components/CTA.astro';
 import FAQ from '../components/FAQ.astro';
 import Icon from '../components/Icon.astro';
+import GraderForm from '../components/GraderForm.astro';
 import QuickAnswer from '../components/rich/QuickAnswer.astro';
 import Sections from '../components/rich/Sections.astro';
 import Steps from '../components/rich/Steps.astro';
@@ -136,6 +137,8 @@ ${areas.map((a) => `<tr><td>${a.name}</td><td>${a.zips.join(', ')}</td></tr>`).j
       </div>
     </div>
   </section>
+
+  <GraderForm title="Grade your Katy website" text="See how your site works for Katy customers on their phones. You’ll get a grade and your top fixes in about 30 seconds." />
 
   <div id="katy-seo" class="kseo"><Sections sections={sections} /></div>
   <CheckForm kind="katy" />

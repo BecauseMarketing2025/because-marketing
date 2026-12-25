@@ -10,7 +10,7 @@ takeaways:
   - "We moved from a website builder to a fast, custom-coded site so every page loads quickly and shows our work the way we wanted."
   - "Every old URL was kept or redirected, so years of search history carried over."
   - "Free calculators, case studies and plain-talk blog posts do more selling than any slogan."
-tool: "/site-design-estimator"
+tool: "/website-grader"
 faq:
   - q: "Why did Because Marketing rebuild its website?"
     a: "Our old site no longer showed the kind of work we do for clients. We wanted faster pages, room for interactive case studies and free tools, and a site that tells the Because Marketing story the way we tell it in person."

@@ -165,9 +165,17 @@ const key = import.meta.env.PUBLIC_PAGESPEED_KEY || SITE.pageSpeedKey;
       go.disabled = false; o('go').textContent = 'Grade my website';
     }
   });
-  // Links can fill in the address: /website-grader?site=yourbusiness.com
-  const pre = new URLSearchParams(location.search).get('site');
-  if (pre && cleanUrl(pre)) input.value = pre;
+  // Links can fill in the address: /website-grader?site=yourbusiness.com. The form on other pages adds go=1 to start the check.
+  const params = new URLSearchParams(location.search);
+  const pre = params.get('site');
+  if (pre) {
+    input.value = pre;
+    if (params.has('go')) {
+      params.delete('go'); // so a refresh or the back button doesn't run it again
+      history.replaceState(null, '', `${location.pathname}?${params}`);
+      root.querySelector<HTMLFormElement>('[data-form]')!.requestSubmit();
+    }
+  }
 </script>
 <style>
   .wg [hidden] { display: none; }
