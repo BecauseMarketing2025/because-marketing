@@ -18,6 +18,11 @@
       "permanent": true
     },
     {
+      "source": "/site-remodels",
+      "destination": "/websites",
+      "permanent": true
+    },
+    {
       "source": "/etj",
       "destination": "/portfolio",
       "permanent": true

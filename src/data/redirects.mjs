@@ -14,6 +14,7 @@ export const legacyRedirects = {
   '/blank-1': '/',
   '/v-commerce': '/websites',
   '/v-commerce2': '/websites',
+  '/site-remodels': '/websites', // the Wix partner profile still links here
   '/etj': '/portfolio',
   '/brandon-bain-music': '/about/brandon-bain',
   '/online-reputation': '/services/lead-generation',
