@@ -251,6 +251,8 @@ lite-yt iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: var(
 .calc__legend li span:last-child { grid-column: 2; }
 .calc__legend b { width: 12px; height: 12px; border-radius: 3px; }
 .calc__legend span:last-child { font-weight: 700; font-variant-numeric: tabular-nums; }
+.calc__why { margin: -8px 0 24px; padding: 14px 16px; border-left: 3px solid var(--fire-2, #ff6a13); border-radius: 0 12px 12px 0; background: rgba(255, 106, 19, .07); color: var(--ink-2); font-size: 15px; line-height: 1.55; }
+.calc__why strong { color: var(--ink); }
 .calc__note { font-size: 13px; color: var(--muted); margin: 16px 0 0; }
 .calc__pop { animation: pop .45s var(--ease-out); }
 @keyframes pop { 0% { transform: scale(.96); opacity: .6; } 100% { transform: none; opacity: 1; } }

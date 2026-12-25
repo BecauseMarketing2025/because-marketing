@@ -16,6 +16,7 @@ const defaults: Record<string, number> = { site: 1, budget: 1, base: 1 };
     <p class="kicker">Your best bet</p>
     <p class="calc__big calc__big--sm" data-o="top"></p>
     <p class="calc__sub" data-o="topwhat"></p>
+    <p class="calc__why" data-o="why"></p>
     <p class="kicker">Your ranked plan</p>
     <ol class="rank" data-o="list"></ol>
     <p class="kicker">Skip for now</p>
@@ -30,6 +31,14 @@ const defaults: Record<string, number> = { site: 1, budget: 1, base: 1 };
   const root = document.querySelector<HTMLElement>('[data-finder]')!;
   const o = (s: string) => root.querySelector<HTMLElement>(`[data-o="${s}"]`)!;
   const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  // Plain-words summary of the plan, built from the visitor's own answers.
+  const SAY: Record<string, string[]> = {
+    sell: ['you sell a local service', 'you run a storefront or restaurant', 'you sell to other businesses', 'you run an online store', 'you sell big-ticket projects'],
+    area: ['to customers a few miles around you', 'across the metro', 'across your state or region', 'nationwide'],
+    speed: ['need results this month', 'want results this quarter', 'are building for the long run'],
+  };
+  const pick = (id: string) => Number(root.querySelector<HTMLInputElement>(`input[name="${id}"]:checked`)!.value);
+  const money = (n: number) => `$${(Math.round(n / 50) * 50).toLocaleString()}`;
   const calc = () => {
     const score: Record<string, number> = Object.fromEntries(Object.keys(CHANNELS).map((k) => [k, 2]));
     const why: Record<string, { w: number; t: string }> = {};
@@ -54,6 +63,15 @@ const defaults: Record<string, number> = { site: 1, budget: 1, base: 1 };
       const dollars = Math.round((budget * share) / 50) * 50;
       return `<li><div class="rank__h"><strong>${esc(CHANNELS[ch].name)}</strong><span>${Math.round(share * 100)}% · $${dollars.toLocaleString()}/mo</span></div><div class="rank__bar fuse"><i style="width:${(s / max) * 100}%">${sparkHTML(8)}</i></div><p>${esc(why[ch]?.t ?? CHANNELS[ch].what)}</p></li>`;
     }).join('');
+    const budgetLabel = FINDER.find((q) => q.id === 'budget')!.options[pick('budget')].label;
+    const share = (ch: string) => (budget * score[ch]) / sum;
+    const names = top.map(([ch]) => CHANNELS[ch].name);
+    let story = `Because ${SAY.sell[pick('sell')]} ${SAY.area[pick('area')]} and ${SAY.speed[pick('speed')]}, <strong>${esc(names[0])}</strong> leads your plan.`;
+    story += ` With a budget of ${esc(budgetLabel.charAt(0).toLowerCase() + budgetLabel.slice(1))} a month, put about <strong>${money(share(top[0][0]))}</strong> there`;
+    story += top.length > 1 ? ` and about <strong>${money(share(top[1][0]))}</strong> into ${esc(names[1])}` : '';
+    story += top.length > 2 ? `, then spread the rest across ${esc(names.slice(2).join(', ').replace(/, ([^,]*)$/, ' and $1'))}.` : '.';
+    if (top.some(([ch]) => ch === 'website')) story += ' Fix the website early: every other channel sends people there.';
+    o('why').innerHTML = story;
     o('skip').textContent = ranked.slice(-3).map(([ch]) => CHANNELS[ch].name).join(', ') + '. Low fit for your answers right now.';
     o('top').classList.remove('calc__pop'); void o('top').offsetWidth; o('top').classList.add('calc__pop');
   };

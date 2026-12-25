@@ -81,6 +81,8 @@ const ld = [org, ...(path === '/' ? [website] : []), ...(breadcrumb ? [breadcrum
   <link rel="canonical" href={canon} />
   {noindex && <meta name="robots" content="noindex, nofollow" />}
   <meta name="theme-color" content="#0b0a0c" />
+  {/* Proves to Google Merchant Center that the shop is ours. Removing it takes the products off Google Shopping. */}
+  {path === '/' && <meta name="google-site-verification" content="eMCN5mqxUEs4FhelbEGrp71V6BQ2kEfk-j0M9tbtQ9A" />}
   <link rel="icon" href={u('/favicon.ico?v=3')} sizes="any" />
   <link rel="icon" href={u('/favicon-48.png?v=3')} type="image/png" sizes="48x48" />
   <link rel="icon" href={u('/favicon-32.png?v=3')} type="image/png" sizes="32x32" />
