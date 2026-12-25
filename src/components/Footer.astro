@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { SITE, SERVICES, TOOLS } from '../data/site';
+import { SITE, PROFILES, SERVICES, TOOLS } from '../data/site';
 import { LISTED as WORK, CATEGORIES } from '../data/work';
 import { u } from '../data/url';
 import ShopCallout from './ShopCallout.astro';
@@ -48,10 +48,7 @@ const workGroups = CATEGORIES.map((c) => ({ label: workLabels[c], items: WORK.fi
         <a class="pill" href={u('/happiness-guarantee')}><Icon name="shield" /> Happiness Guarantee</a>
       </div>
       <ul class="ftr__social" aria-label="Find us online">
-        <li><a href={SITE.google} target="_blank" rel="noopener" aria-label="Because Marketing reviews on Google"><Icon name="google" /></a></li>
-        <li><a href={SITE.social.linkedin} target="_blank" rel="noopener" aria-label="Because Marketing on LinkedIn"><Icon name="linkedin" /></a></li>
-        <li><a href={SITE.social.facebook} target="_blank" rel="noopener" aria-label="Because Marketing on Facebook"><Icon name="facebook" /></a></li>
-        <li><a href={SITE.social.youtube} target="_blank" rel="noopener" aria-label="Because Marketing on YouTube"><Icon name="youtube" /></a></li>
+        {PROFILES.map((p) => <li><a href={p.href} target="_blank" rel="noopener" aria-label={p.label}><Icon name={p.icon} /></a></li>)}
       </ul>
     </div>
     <nav class="ftr__fold" aria-label="Services">
@@ -125,8 +122,8 @@ const workGroups = CATEGORIES.map((c) => ({ label: workLabels[c], items: WORK.fi
   .ftr__brand p { margin: 18px 0; font-size: 15px; max-width: 34ch; }
   .ftr__badges { display: flex; flex-wrap: wrap; gap: 8px; }
   .ftr__badges a { text-decoration: none; } .ftr__badges :global(svg) { width: 14px; height: 14px; color: var(--fire-3); }
-  .ftr ul.ftr__social { display: flex; gap: 10px; margin-top: 18px; }
-  .ftr__social a { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink-2); transition: color .2s, border-color .2s; }
+  .ftr ul.ftr__social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .ftr__social a { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink-2); transition: color .2s, border-color .2s; }
   .ftr__social a:hover { color: var(--fire-3); border-color: var(--fire-3); }
   .ftr__social :global(svg) { width: 18px; height: 18px; }
   .ftr__h { font: 700 12px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
