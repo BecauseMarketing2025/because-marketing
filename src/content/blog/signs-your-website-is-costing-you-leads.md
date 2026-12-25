@@ -10,7 +10,7 @@ takeaways:
   - "Most lost leads come from friction: slow pages, unclear offers and contact options that are hard to find on a phone."
   - "If you can't see where leads come from, you can't tell which fixes work."
   - "Small fixes to speed, headlines and calls to action often beat a full redesign."
-tool: "/site-design-estimator"
+tool: "/website-grader"
 faq:
   - q: "Why is my website not getting leads?"
     a: "The most common causes are too little of the right traffic, a slow or confusing mobile experience, a headline that doesn't say what you do and for whom, and calls to action that are hard to find. Check traffic in Google Analytics and Search Console first, then walk through your own site on a phone."

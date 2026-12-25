@@ -15,8 +15,10 @@ interface Props {
   answer?: { q: string; a: string; points?: string[] };
   /** How-to / formula sections under the calculator. */
   sections?: { h: string; html: string }[];
+  /** Closing call to action, when the default one about estimates doesn't fit. */
+  cta?: { title: string; text: string };
 }
-const { title, seoTitle, description, path, kicker, lead, faqs, answer, sections } = Astro.props;
+const { title, seoTitle, description, path, kicker, lead, faqs, answer, sections, cta = { title: 'Want the official number?', text: 'Calculators give a ballpark. A free 15-minute call gets you a real plan and a real quote.' } } = Astro.props;
 const crumbs = [{ name: 'Free tools', href: '/free-resources' }, { name: seoTitle, href: path }];
 const others = TOOLS.filter((t) => t.href !== path);
 const ld = [
@@ -38,6 +40,6 @@ const ld = [
       </div>
     </div>
   </section>
-  <CTA title="Want the official number?" text="Calculators give a ballpark. A free 15-minute call gets you a real plan and a real quote." />
+  <CTA {...cta} />
 </Base>
 <style>.tl { display: grid; gap: 10px; text-decoration: none; align-content: start; }</style>

@@ -59,6 +59,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
     description: 'See how many hours a month your business spends on social media and what that time really costs, based on platforms, posting and your hourly value.',
   },
   '/seo-traffic-value-calculator': { description: 'Free SEO calculator: see the visitors, leads and revenue a higher Google ranking brings, adjusted for AI Overviews, and what it would cost in ads.' },
+  '/website-grader': { title: 'Free Website Grader: Check Speed, SEO & Ease of Use', description: 'Free website grader for small businesses: enter your web address and get a grade for phone speed, search basics and ease of use, plus what to fix first.' },
   '/aeo-readiness-score': { description: 'Free AEO readiness score: see how likely ChatGPT, Google AI Overviews and Perplexity are to cite your business, with your top fixes.' },
   '/local-map-pack-calculator': { description: 'Free local map pack calculator: the calls and revenue a top 3 Google Maps spot brings, and the reviews it takes to get there.' },
   '/spend-calculator': { title: 'Marketing Budget Calculator: How Much to Spend on Marketing', description: 'How much should you spend on marketing? Estimate a budget from revenue, growth goals, competition and business age, with a suggested channel split.' },

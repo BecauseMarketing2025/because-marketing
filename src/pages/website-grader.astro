@@ -1,0 +1,19 @@
+---
+import CalcPage from '../components/CalcPage.astro';
+import WebsiteGrader from '../components/calc/WebsiteGrader.astro';
+const faqs = [
+  { q: 'Is the website grader really free?', a: 'Yes. Enter your web address and you’ll see your grade and top fixes right away. You only give us an email if you want the full report sent to you.' },
+  { q: 'Where do the scores come from?', a: 'Google PageSpeed Insights, the free tool Google gives website owners. It opens your page on a test phone and checks it. We turn its technical report into four scores, one grade and fixes in plain English.' },
+  { q: 'Why is my speed score lower than the others?', a: 'Google tests on a mid-range phone with an average connection, which is slower than most office computers. Big pictures, video backgrounds, chat boxes and unused plugins are the usual causes.' },
+  { q: 'Why did my grade change when I ran it again?', a: 'Load times vary with your web host and the connection, so a few points up or down is normal. Look at the fixes more than the exact number.' },
+  { q: 'Will a better grade make me rank higher on Google?', a: 'It helps, but it isn’t the whole story. Google weighs how useful your content is, who links to you and, for local searches, your Business Profile and reviews. A slow page or one Google can’t read holds all of that back.' },
+  { q: 'Can I grade any page?', a: 'Any public page. Start with your home page, then try the page you most want customers to land on. Pages behind a login can’t be checked.' },
+];
+const sections = [
+  { h: 'How the grade works', html: '<p>Your grade is out of 100. Speed on phones counts for 35 points, search basics for 30, ease of use for 20 and trust and security for 15. 90 and up is an A, 80 a B, 70 a C and 60 a D.</p>' },
+  { h: 'What to do with your grade', html: '<p>Work down the list from the top, since the biggest problems come first. Many fixes are small enough for whoever looks after your website. If the list is long or the page isn’t built for phones, a <a href="/services/website-redesign">website redesign</a> may make more sense than patching it. The <a href="/site-design-estimator">Website ROI Calculator</a> shows what a better site could bring in.</p><p>A grade can’t tell you whether your page makes people want to call. For that, read <a href="/post/signs-your-website-is-costing-you-leads">the signs your website is costing you leads</a>.</p>' },
+];
+---
+<CalcPage title="How does your <em>website score?</em>" seoTitle="Free Website Grader" path="/website-grader" kicker="Website grader" lead="Enter your web address. In about 30 seconds you’ll see a grade for speed, search and ease of use, and what to fix first." description="Free website grader for small businesses: enter your web address and get a grade for phone speed, search basics, ease of use and security, plus what to fix first." faqs={faqs} sections={sections} cta={{ title: 'Want help with that list?', text: 'Bring your grade to a free 15-minute call. We’ll tell you which fixes matter most for your business.' }}>
+  <WebsiteGrader />
+</CalcPage>

@@ -37,6 +37,8 @@ const FORMS = {
   'roi-results': { label: 'ROI calculator results', subject: (f) => `Your marketing ROI results, ${f}`, calc: roi_, field: 'roi_summary', email: confirmRoi_ },
   // SEO cost calculator: same idea, seoCost_() works out the range here.
   'seo-estimate': { label: 'SEO cost calculator', subject: (f) => `Your SEO cost estimate, ${f}`, calc: seoCost_, field: 'seo_summary', email: confirmSeo_ },
+  // Website grader: the page posts its four scores and the ids of the fixes, grade_() rebuilds the report here.
+  'website-grade': { label: 'Website grader', subject: (f) => `Your website report, ${f}`, calc: grade_, field: 'grade_summary', email: confirmGrade_ },
   // Short "take a look for me" forms (consulting page + post, redesign page + checklist). Until this version is
   // deployed they still arrive, labelled "Start a project".
   'marketing-check': { label: 'Marketing check', subject: (f) => `We've got your marketing check request, ${f}` },
@@ -53,6 +55,7 @@ const FIELDS = [
   ['inspiration', 'Sites they love'], ['competitors', 'Competitors'], ['assets', 'Already has'],
   ['features', 'Features needed'], ['timing_budget', 'Launch date & budget'], ['chat_history', 'Asked the chat'],
   ['roi_summary', 'ROI calculator'], ['seo_summary', 'SEO cost calculator'], ['package', 'Package'],
+  ['grade_summary', 'Website grader'],
 ];
 // ROI calculator sliders: [min, max], same as src/components/calc/RoiCalc.astro.
 const ROI_RANGES = { spend: [250, 50000], ticket: [25, 50000], margin: [5, 95], cpl: [5, 1000], close: [1, 80], repeat: [0, 90], times: [1, 30], refer: [0, 50] };
@@ -92,6 +95,7 @@ function doPost(e) {
       // Keep only what we worked out ourselves; nothing else typed into the request reaches an email.
       Object.keys(data).forEach((k) => { if (k !== 'name' && k !== 'email') delete data[k]; });
       data.name = data.name.slice(0, 60);
+      if (result.website) data.website = result.website; // for our lead email only, never the visitor's
       data[FORMS[formName].field] = result.rows.map((r) => `${r[0]}: ${r[1]}`).join('\n');
     }
 
@@ -276,6 +280,97 @@ function seoCost_(data) {
       ['Website', pick.site],
     ],
   };
+}
+
+// Copy of GRADE_FIXES in src/data/grader.ts, most important first. Change both together.
+const GRADE_FIXES = {
+  'is-crawlable': ['Google is blocked from this page', 'A setting tells search engines to skip it. Turn that off or the page won’t show up in search.'],
+  'is-on-https': ['The page isn’t fully secure', 'Browsers warn visitors when a site isn’t secure. Install an SSL certificate and load everything over https.'],
+  'viewport-insight': ['The page isn’t set up for phones', 'It loads like a shrunken desktop page. Most sites need a responsive redesign to fix this properly.'],
+  'largest-contentful-paint': ['Your main content is slow to appear', 'Aim for 2.5 seconds or less on a phone. Lighter pictures and fewer add-ons usually help most.'],
+  'document-title': ['The page has no title', 'The title is the headline Google shows. Write one that says what you do and where.'],
+  'meta-description': ['There’s no search description', 'Add one or two sentences that tell searchers why to click your page.'],
+  'http-status-code': ['The page returns an error', 'Google may drop pages that answer with an error code. Have your web host or developer fix it.'],
+  'total-blocking-time': ['Taps feel stuck while it loads', 'Scripts are keeping the phone busy. Remove chat boxes, trackers and plugins you don’t use.'],
+  'cumulative-layout-shift': ['The page jumps around as it loads', 'Save space for pictures and banners so people don’t tap the wrong thing.'],
+  'image-delivery-insight': ['Pictures are heavier than they need to be', 'Resize them to fit the page and save them as WebP or AVIF.'],
+  'render-blocking-insight': ['Files are holding up the first view', 'Load styles and scripts that aren’t needed right away after the page appears.'],
+  'server-response-time': ['Your web host is slow to answer', 'Turn on caching or move to a faster host.'],
+  'unused-javascript': ['The page loads code it doesn’t use', 'Old plugins and themes are common causes. Remove what you don’t need.'],
+  'color-contrast': ['Some text is hard to read', 'Make the text darker or the background lighter so it reads in bright sun.'],
+  'target-size': ['Buttons or links are too small to tap', 'Make them bigger and leave space between them.'],
+  'label': ['Form boxes are missing labels', 'Label each box so people, screen readers and autofill know what goes in it.'],
+  'image-alt': ['Pictures are missing descriptions', 'Add short alt text. It helps Google Images and people who use screen readers.'],
+  'link-text': ['Links say things like “click here”', 'Say where each link goes, so Google and visitors know what’s behind it.'],
+  'crawlable-anchors': ['Google can’t follow some links', 'Rebuild those links as normal web links so Google can find the pages behind them.'],
+  'robots-txt': ['Your robots.txt file has errors', 'This file tells search engines where they can go. Fix it so they don’t guess.'],
+  'canonical': ['The page points Google to the wrong address', 'Fix the canonical tag so Google lists the page you want.'],
+  'link-name': ['Some links have no name', 'Icon links need hidden text that says where they go, like “Facebook”.'],
+  'button-name': ['Some buttons have no name', 'Icon buttons need hidden text that says what they do, like “Open menu”.'],
+  'meta-viewport': ['Visitors can’t zoom in', 'The page blocks pinch to zoom. Allow it, so people can enlarge small text.'],
+  'html-has-lang': ['The page doesn’t say what language it’s in', 'It’s a one-word fix in the page’s code that helps screen readers and translators.'],
+  'heading-order': ['Headings are out of order', 'Use headings like an outline, so screen readers can follow along.'],
+  'errors-in-console': ['Something on the page is failing', 'The browser logged errors. A form, map or tracker may be broken, so have a developer look.'],
+  'third-party-cookies': ['Outside companies are setting cookies', 'Check which add-ons track your visitors and remove the ones you don’t need.'],
+  'deprecations': ['The page uses outdated code', 'Browsers will stop supporting it. Update your theme and plugins.'],
+  'image-aspect-ratio': ['Some pictures look stretched', 'Upload them in the shape they’re shown in.'],
+  'image-size-responsive': ['Some pictures look blurry', 'Upload sharper versions for today’s phone screens.'],
+};
+
+/** Same math as grade() in src/data/grader.ts. Returns null unless all four scores are 0 to 100. */
+function grade_(data) {
+  const areas = [['speed', 'Speed on phones', 35], ['search', 'Search basics', 30], ['ease', 'Ease of use', 20], ['trust', 'Trust & security', 15]];
+  let sum = 0;
+  const rows = [];
+  for (let i = 0; i < areas.length; i++) {
+    const raw = String(data['grade_' + areas[i][0]] || '');
+    if (!/^\d{1,3}$/.test(raw) || Number(raw) > 100) return null;
+    sum += Number(raw) * areas[i][2];
+    rows.push([areas[i][1], `${Number(raw)} out of 100`]);
+  }
+  const score = Math.round(sum / 100);
+  const letter = score >= 90 ? 'A' : score >= 80 ? 'B' : score >= 70 ? 'C' : score >= 60 ? 'D' : 'F';
+  const sent = String(data.grade_fixes || '').split(/,\s*/);
+  const fixes = Object.keys(GRADE_FIXES).filter((k) => sent.indexOf(k) > -1).map((k) => GRADE_FIXES[k]);
+  const site = String(data.grade_site || '');
+  return {
+    score, letter, fixes,
+    website: /^https?:\/\/([a-z0-9-]+\.)+[a-z][a-z0-9-]+(\/[^\s<>"']*)?$/i.test(site) ? site.slice(0, 300) : '',
+    link: `${CONFIG.SITE}/website-grader`,
+    scores: rows,
+    rows: [['Grade', `${letter} (${score} out of 100)`]].concat(rows, fixes.length ? [['To fix', fixes.map((f) => f[0]).join('; ')]] : []),
+  };
+}
+
+function confirmGrade_(form, data, first, r) {
+  const list = r.fixes.map((f) => [f[0], f[1]]);
+  const small = 'margin:28px 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a837b;font-weight:700';
+  const html = shell_({
+    preheader: `Your website scored ${r.score} out of 100.`,
+    kicker: 'Your website report',
+    title: `Grade: ${r.letter}<br><span style="color:#FF6A13">${r.score} out of 100.</span>`,
+    body:
+      `<p style="margin:0 0 16px">Hi ${esc_(first)},</p>` +
+      `<p style="margin:0 0 18px">Here’s the full report for the page you checked. Google PageSpeed Insights ran the test.</p>` + table_(r.scores) +
+      (list.length
+        ? `<p style="${small}">What to fix, most important first</p>` + table_(list)
+        : `<p style="margin:18px 0 0">We didn’t find anything major to fix. Nice work.</p>`),
+    cta: { href: CONFIG.CALENDLY, label: 'Help me fix it' },
+    after:
+      `<p style="margin:26px 0 0">Forward this to whoever looks after your website, then <a href="${r.link}" style="color:#FFAE2B">check it again</a> once they’re done. Scores can move a few points between checks.</p>` +
+      `<p style="margin:18px 0 0">Talk soon,<br><strong style="color:#F6F2EC">The Because Marketing team</strong></p>`,
+    footer: true,
+  });
+  MailApp.sendEmail({
+    to: data.email,
+    replyTo: CONFIG.NOTIFY_TO,
+    name: CONFIG.FROM_NAME,
+    subject: form.subject(first),
+    htmlBody: html,
+    body: `Hi ${first},\n\nYour website grade: ${r.letter} (${r.score} out of 100)\n\n${r.scores.map((x) => `${x[0]}: ${x[1]}`).join('\n')}\n\n` +
+      (list.length ? `What to fix, most important first:\n\n${list.map((x, i) => `${i + 1}. ${x[0]}. ${x[1]}`).join('\n')}\n\n` : '') +
+      `Want help? Book a free 15-minute call: ${CONFIG.CALENDLY}\nCheck again: ${r.link}\n\nThe Because Marketing team\n${CONFIG.SITE}`,
+  });
 }
 
 /** Same math as src/components/calc/RoiCalc.astro. Returns null unless every slider value is a number. */
