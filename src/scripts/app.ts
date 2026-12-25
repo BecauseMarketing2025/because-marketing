@@ -151,6 +151,18 @@ function mobileMenu() {
   };
   btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
   menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) set(false); });
+  // One group open at a time. Done here rather than with <details name>, which older iPhones ignore.
+  const groups = $$<HTMLDetailsElement>('.mm__group', menu);
+  groups.forEach((g) => {
+    const head = $('summary', g);
+    head?.addEventListener('click', () => {
+      if (g.open) return; // this tap is closing it
+      const top = head.getBoundingClientRect().top;
+      groups.forEach((o) => { if (o !== g) o.open = false; });
+      // A group closing above would pull the tapped heading up, maybe off screen: hold it where it was.
+      menu.scrollTop += head.getBoundingClientRect().top - top;
+    });
+  });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
   matchMedia('(min-width: 961px)').addEventListener('change', (e) => e.matches && set(false));
 }
