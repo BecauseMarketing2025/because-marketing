@@ -676,7 +676,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
       { q: 'My traffic dropped after a redesign. Can you help?', a: 'Yes. Send us the site with the form above. We’ll look for missing redirects, blocked pages and lost content first, because those are common causes.' },
       { q: 'What if I don’t like the new design?', a: 'With the 50% deposit option, our Happiness Guarantee lets you walk away after the design concept and owe nothing more. It doesn’t apply to 12-month installment plans.' },
     ],
-    tool: { href: '/post/website-redesign-seo-checklist', label: 'Get the free checklist' },
+    tool: { href: '/website-grader', label: 'Grade your current site' },
     posts: ['website-redesign-seo-checklist', 'signs-your-website-is-costing-you-leads', 'how-much-does-a-website-cost-in-houston'],
   },
 ];

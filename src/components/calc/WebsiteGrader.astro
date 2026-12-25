@@ -1,0 +1,210 @@
+---
+// Free website grader. Google's PageSpeed Insights does the check, src/data/grader.ts turns it into plain English.
+import Icon from '../Icon.astro';
+import EmailResults from './EmailResults.astro';
+import { AREAS } from '../../data/grader';
+import { SITE } from '../../data/site';
+import { u } from '../../data/url';
+const key = import.meta.env.PUBLIC_PAGESPEED_KEY || SITE.pageSpeedKey;
+---
+<div class="calc wg" data-grader data-key={key}>
+  <div class="wg__side">
+    <form class="card wg__form" data-form novalidate>
+      <div class="field">
+        <label for="wg-url">Your website address</label>
+        <input class="input" id="wg-url" name="site" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourbusiness.com" aria-describedby="wg-err wg-hint" required />
+      </div>
+      <p class="wg__err" id="wg-err" role="alert" data-o="err"></p>
+      <button class="btn btn--fire" type="submit" data-go><span data-o="go">Grade my website</span> <Icon name="arrow" /></button>
+      <p class="calc__hint" id="wg-hint">Free, no email needed. It takes about 30 seconds.</p>
+    </form>
+    <figure class="wg__phone" data-phone hidden><img alt="" data-shot /><figcaption>What Google saw on a phone</figcaption></figure>
+  </div>
+  <div class="calc__res wg__res">
+    <div data-view="start">
+      <p class="kicker">What you’ll get</p>
+      <p class="wg__h">A grade, four scores and your top fixes.</p>
+      <ul class="wg__what">
+        {AREAS.map((a) => <li><Icon name="check" /><span><strong>{a.label}</strong>{a.about}</span></li>)}
+      </ul>
+      <p class="calc__note">The check is run by Google PageSpeed Insights, on the one page you enter.</p>
+    </div>
+    <div data-view="wait" hidden>
+      <p class="kicker">Checking your site</p>
+      <p class="wg__h" data-o="step" role="status"></p>
+      <i class="wg__bar fuse"><i data-o="bar" data-spark></i></i>
+      <p class="calc__note">Google is opening your page on a test phone with an average connection.</p>
+    </div>
+    <div data-view="done" hidden tabindex="-1">
+      <p class="kicker">Your website grade</p>
+      <p class="wg__top"><span class="calc__big" data-o="grade"></span><span class="wg__score"><b data-o="score"></b> out of 100<br /><span data-o="host"></span></span></p>
+      <p class="wg__h" data-o="label"></p>
+      <p class="calc__sub"><span data-o="note"></span> <span data-o="lcp"></span></p>
+      <ul class="wg__areas">
+        {AREAS.map((a) => <li><div><span>{a.label}</span><b data-o={`s-${a.id}`}></b></div><i class="wg__bar fuse"><i data-o={`b-${a.id}`} data-spark></i></i></li>)}
+      </ul>
+      <p class="kicker" data-o="fixhead"></p>
+      <ol class="wg__fixes" data-o="fixes"></ol>
+      <p class="calc__sub" data-o="more"></p>
+      <a class="btn btn--fire" href={SITE.calendly} target="_blank" rel="noopener">Help me fix it <Icon name="arrow" /></a>
+      <p class="calc__note">Scores can move a few points between checks. This grades one page and can’t see your rankings, reviews or how well the page sells.</p>
+    </div>
+  </div>
+  {['site', 'speed', 'search', 'ease', 'trust', 'fixes'].map((k) => <input type="hidden" data-i={k} />)}
+</div>
+<div data-grader-email hidden>
+  <EmailResults name="website-grade" from="[data-grader]" prefix="grade_" title="Email me the full report" note="Your scores and every fix we found, to keep or send to your web person. Optional." />
+</div>
+<script>
+  import { cleanUrl, grade, gradeFor, type Lighthouse } from '../../data/grader';
+  const root = document.querySelector<HTMLElement>('[data-grader]')!;
+  const email = document.querySelector<HTMLElement>('[data-grader-email]')!;
+  const o = (s: string) => root.querySelector<HTMLElement>(`[data-o="${s}"]`)!;
+  const field = (s: string) => root.querySelector<HTMLInputElement>(`[data-i="${s}"]`)!;
+  const input = root.querySelector<HTMLInputElement>('#wg-url')!;
+  const go = root.querySelector<HTMLButtonElement>('[data-go]')!;
+  const phone = root.querySelector<HTMLElement>('[data-phone]')!;
+  const views = root.querySelectorAll<HTMLElement>('[data-view]');
+  const show = (v: string) => views.forEach((el) => { el.hidden = el.dataset.view !== v; });
+  const STEPS = ['Opening your page on a phone…', 'Timing how fast it loads…', 'Checking what Google can read…', 'Testing buttons, text and forms…', 'Adding up your grade…'];
+
+  class Problem extends Error {}
+  const CANT_OPEN = 'Google couldn’t open that page. Check the spelling, or try your home page.';
+  const BUSY = 'The checker is busy right now. Please try again in a few minutes.';
+
+  async function check(url: string): Promise<Lighthouse> {
+    const q = new URLSearchParams({ url, strategy: 'mobile' });
+    ['performance', 'seo', 'accessibility', 'best-practices'].forEach((c) => q.append('category', c));
+    if (root.dataset.key) q.set('key', root.dataset.key);
+    const res = await fetch(`https://www.googleapis.com/pagespeedonline/v5/runPagespeed?${q}`, { signal: AbortSignal.timeout(100000) });
+    const out = await res.json().catch(() => null);
+    const lh = out?.lighthouseResult as Lighthouse | undefined;
+    if (res.ok && lh && !lh.runtimeError) return lh;
+    if (res.status === 429 || res.status === 403) throw new Problem(BUSY);
+    throw new Problem(CANT_OPEN);
+  }
+
+  function render(url: string, r: NonNullable<ReturnType<typeof grade>>) {
+    const g = gradeFor(r.score);
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    o('grade').textContent = g.g;
+    o('score').textContent = String(r.score);
+    o('host').textContent = host;
+    o('label').textContent = g.label;
+    o('note').textContent = g.note;
+    o('lcp').textContent = r.lcp ? `Your main content took ${(r.lcp / 1000).toFixed(1)} seconds to show up.` : '';
+    r.areas.forEach((a) => {
+      o(`s-${a.id}`).textContent = String(a.score);
+      o(`b-${a.id}`).style.width = `${Math.max(a.score, 3)}%`;
+      field(a.id).value = String(a.score);
+    });
+    field('site').value = url;
+    field('fixes').value = r.fixes.map((f) => f.id).join(',');
+    const top = r.fixes.slice(0, 5);
+    o('fixhead').textContent = top.length ? (top.length > 1 ? 'Fix these first' : 'Fix this first') : 'Nothing major to fix';
+    o('fixes').replaceChildren(...top.map((f) => {
+      const li = document.createElement('li'), t = document.createElement('strong'), d = document.createElement('p');
+      t.textContent = f.t; d.textContent = f.d;
+      li.append(t, d);
+      return li;
+    }));
+    const rest = r.fixes.length - top.length;
+    o('more').textContent = rest > 0 ? `Plus ${rest} smaller ${rest === 1 ? 'fix' : 'fixes'} in the full report.` : '';
+    phone.hidden = !r.shot;
+    const img = root.querySelector<HTMLImageElement>('[data-shot]')!;
+    if (r.shot) { img.src = r.shot; img.alt = `${host} on a phone`; }
+    email.hidden = false;
+    show('done');
+    o('grade').classList.remove('calc__pop'); void o('grade').offsetWidth; o('grade').classList.add('calc__pop');
+    const done = root.querySelector<HTMLElement>('[data-view="done"]')!;
+    done.focus({ preventScroll: true });
+    done.closest('.wg__res')!.scrollIntoView({ block: innerWidth <= 900 ? 'start' : 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+
+  let running = false;
+  root.querySelector('[data-form]')!.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (running) return;
+    const url = cleanUrl(input.value);
+    o('err').textContent = url ? '' : 'Please enter a web address, like yourbusiness.com.';
+    input.setAttribute('aria-invalid', String(!url));
+    if (!url) { input.focus(); return; }
+    running = true;
+    go.disabled = true; o('go').textContent = 'Checking…';
+    phone.hidden = true; email.hidden = true;
+    show('wait');
+    if (innerWidth <= 900) root.querySelector('.wg__res')!.scrollIntoView({ block: 'center' });
+    // The bar slows as it nears the end, since Google doesn't report progress.
+    const t0 = Date.now();
+    const tick = () => {
+      const s = (Date.now() - t0) / 1000;
+      o('bar').style.width = `${Math.min(95, 100 * (1 - Math.exp(-s / 14)))}%`;
+      const step = STEPS[Math.min(STEPS.length - 1, Math.floor(s / 6))];
+      if (o('step').textContent !== step) o('step').textContent = step;
+    };
+    tick();
+    const timer = setInterval(tick, 400);
+    try {
+      // People leave off "https://", so a site without it gets a second try on plain http.
+      const lh = await check(url).catch((err) => {
+        if (err instanceof Problem && err.message === CANT_OPEN && !/^https?:/i.test(input.value.trim())) return check(url.replace('https:', 'http:'));
+        throw err;
+      });
+      const r = grade(lh);
+      if (!r) throw new Problem(CANT_OPEN);
+      render(url, r);
+      (window as any).gtag?.('event', 'website_grade', { grade: gradeFor(r.score).g });
+    } catch (err) {
+      show('start');
+      const late = err instanceof DOMException && err.name === 'TimeoutError';
+      o('err').textContent = err instanceof Problem ? err.message : late ? 'That page took too long to check. Please try again.' : 'We couldn’t reach the checker. Check your connection and try again.';
+      input.focus();
+    } finally {
+      clearInterval(timer);
+      running = false;
+      go.disabled = false; o('go').textContent = 'Grade my website';
+    }
+  });
+  // Links can fill in the address: /website-grader?site=yourbusiness.com
+  const pre = new URLSearchParams(location.search).get('site');
+  if (pre && cleanUrl(pre)) input.value = pre;
+</script>
+<style>
+  .wg [hidden] { display: none; }
+  .wg__side { display: grid; gap: 24px; min-width: 0; }
+  .wg__form { display: grid; gap: 14px; }
+  .wg__form .field label { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .wg__form .btn { width: 100%; }
+  .wg__form .btn:disabled { opacity: .6; cursor: progress; }
+  .wg__form .calc__hint { margin: 0; }
+  .wg__err { margin: 0; color: var(--fire-3); font-weight: 600; font-size: 14.5px; }
+  .wg__err:empty { display: none; }
+  .wg__phone { margin: 0 auto; width: min(230px, 70%); text-align: center; }
+  .wg__phone img { display: block; width: 100%; height: auto; border: 8px solid #26222a; border-radius: 28px; box-shadow: var(--shadow); }
+  .wg__phone figcaption { margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .wg__res > div:focus { outline: none; }
+  .wg__h { font: 800 clamp(20px, 2vw, 26px)/1.15 var(--display); margin: 4px 0 12px; }
+  .wg__what { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 16px; }
+  .wg__what li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; font-size: 14.5px; color: var(--ink-2); }
+  .wg__what :global(svg) { width: 20px; color: var(--fire-3); }
+  .wg__what strong { display: block; color: var(--ink); font-size: 16px; }
+  .wg__bar { display: block; height: 8px; border-radius: 6px; }
+  .wg__bar i { display: block; height: 100%; border-radius: 6px; background: var(--fire); transition: width .6s var(--ease-out); }
+  .wg__top { display: flex; align-items: center; gap: 20px; margin: 0 0 10px; }
+  .wg__top .calc__big { margin: 0; font-size: clamp(84px, 9vw, 128px); line-height: .9; }
+  .wg__score { font-size: 15px; line-height: 1.5; color: var(--ink-2); min-width: 0; overflow-wrap: anywhere; }
+  .wg__score b { font: 800 24px/1 var(--display); color: var(--ink); }
+  .wg__areas { list-style: none; padding: 0; margin: 0 0 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 22px; }
+  .wg__areas div { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+  .wg__areas b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .wg__fixes { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 12px; counter-reset: f; }
+  .wg__fixes:empty { display: none; }
+  .wg__fixes :global(li) { counter-increment: f; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, .025); }
+  .wg__fixes :global(strong) { font-size: 15.5px; }
+  .wg__fixes :global(strong)::before { content: counter(f) '. '; color: var(--fire-3); }
+  .wg__fixes :global(p) { margin: 4px 0 0; font-size: 14px; color: var(--ink-2); }
+  .wg__res { scroll-margin-top: calc(var(--header-h) + 16px); }
+  /* Phones: the grade comes before the picture. */
+  @media (max-width: 900px) { .wg__side { display: contents; } .wg__phone { order: 1; } }
+  @media (max-width: 420px) { .wg__areas { grid-template-columns: 1fr; } }
+</style>

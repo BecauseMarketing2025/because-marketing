@@ -75,7 +75,7 @@ const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social me
     <div class="field"><label for={`${name}-q6`}>Features you need</label><input class="input" id={`${name}-q6`} name="features" placeholder="Booking, store, blog, portal, calculators…" /></div>
     <div class="field"><label for={`${name}-q7`}>Launch date and budget</label><input class="input" id={`${name}-q7`} name="timing_budget" /></div>
   </>}
-  <fieldset class="lf__fs lf__spark" data-spark>
+  <fieldset class="lf__fs lf__spark" data-human>
     <legend>Quick human check: finish our tagline. <span class="lf__tag">Your Brand On <span data-blank>____</span></span> *</legend>
     <div class="seg" data-drop>{sparks.map(([v, e, l]) => <><input type="radio" name="spark" id={`${name}-k-${v}`} value={v} required /><label for={`${name}-k-${v}`}><span aria-hidden="true">{e}</span> {l}</label></>)}</div>
     <input type="hidden" name="t" value="" data-t />
@@ -94,7 +94,7 @@ const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social me
 <script>
   document.querySelectorAll<HTMLFormElement>('[data-lead-form]').forEach((form) => {
     const born = Date.now();
-    const spark = form.querySelector<HTMLElement>('[data-spark]');
+    const spark = form.querySelector<HTMLElement>('[data-human]');
     spark?.addEventListener('change', (ev) => {
       const v = (ev.target as HTMLInputElement).value;
       spark.classList.toggle('is-lit', v === 'fire');

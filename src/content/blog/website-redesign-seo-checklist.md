@@ -11,7 +11,7 @@ takeaways:
   - "Every old URL must either stay the same or 301 redirect to its closest new page."
   - "Carry over titles, descriptions, headings and content that already rank."
   - "After launch, resubmit the sitemap and watch Search Console closely for a few weeks."
-tool: "/site-design-estimator"
+tool: "/website-grader"
 widget: "redesign-checklist"
 faq:
   - q: "Will a website redesign hurt my SEO?"

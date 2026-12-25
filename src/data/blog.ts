@@ -10,6 +10,7 @@ export const CATEGORIES = [
 
 // Free tools a post can promote with `tool:` in its front matter.
 export const TOOLS: Record<string, { name: string; blurb: string; cta: string }> = {
+  '/website-grader': { name: 'Website Grader', blurb: 'Enter your web address and get a grade for phone speed, search basics and ease of use, plus what to fix first.', cta: 'Grade my website' },
   '/spend-calculator': { name: 'Marketing Spend Calculator', blurb: 'Estimate how much to spend on marketing from your revenue, growth goals and market, with a suggested channel split.', cta: 'Find your budget' },
   '/marketing-roi-calculator': { name: 'Marketing ROI Calculator', blurb: 'See your true return using margin, average ticket, repeat customers and referrals. Get break-even, ROAS and lifetime value.', cta: 'Run your numbers' },
   '/marketing-channel-finder': { name: 'Marketing Channel Finder', blurb: 'Answer nine quick questions and get a ranked list of the channels that fit your business best.', cta: 'Find your channels' },

@@ -18,6 +18,8 @@ export const SITE = {
   ga4: 'G-P09F569B10',
   // Website forms backend (Google Apps Script web app, source in /forms/Code.gs).
   formEndpoint: 'https://script.google.com/macros/s/AKfycbzMBXNmfBXpiHGrgygEZfaaIUDGdD6QzT1gNIICfLbRBy6zYol6D9GZ_9gx-VZfhi2V/exec',
+  // Google PageSpeed Insights key for /website-grader. Public by design: Google only accepts it from our own site and for that one service.
+  pageSpeedKey: '',
   founder: { name: 'Brandon Bain', title: 'Founder & CEO', linkedin: 'https://www.linkedin.com/in/brandonbain/',
     stats: [{ n: '3', t: 'companies founded' }, { n: '10+', t: 'years in marketing strategy' }, { n: '200+', t: 'websites launched' }, { n: '$20MM+', t: 'raised by clients' }] },
   sister: { name: 'Bedhead Marketing', url: 'https://www.bedheadmarketing.com' },
@@ -104,6 +106,7 @@ export const SERVICES: Service[] = [
 ];
 
 export const TOOLS = [
+  { href: '/website-grader', name: 'Website Grader', blurb: 'Enter your web address. Get a grade and your top fixes.', icon: 'bolt' },
   { href: '/marketing-roi-calculator', name: 'Marketing ROI Calculator', blurb: 'True return with margin, repeat buyers and referrals.', icon: 'chart' },
   { href: '/spend-calculator', name: 'Marketing Spend Calculator', blurb: 'How much should you invest? Get a budget range.', icon: 'dial' },
   { href: '/marketing-channel-finder', name: 'Marketing Channel Finder', blurb: 'SEO, ads, social, mail or billboards? Find your best bet.', icon: 'magnet' },
