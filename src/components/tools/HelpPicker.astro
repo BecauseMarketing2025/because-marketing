@@ -40,6 +40,7 @@ const qs = [
       agency: { t: 'An agency', why: 'The plan is clear enough; you need skilled hands and steady output. An agency gives you a full team for less than one senior hire.', list: ['Defined monthly deliverables', 'Designers, writers and ad specialists on call', 'Monthly reporting on leads and cost'] },
       diy: { t: 'DIY, with a plan', why: 'With a tight budget, the best move is a clear one-page plan and a few free tools, then bring in help as revenue grows.', list: ['Start with the free strategy guide', 'Set up your Google Business Profile', 'Use our free calculators to set a budget'] },
     } as const;
+    const home = (o('cta') as HTMLAnchorElement).href.replace(/\/[^/]*$/, ''); // the site's root, also in previews
     const calc = () => {
       const need = v('need'), team = v('team'), budget = v('budget'), speed = v('speed');
       let pick: keyof typeof R = 'hybrid';
@@ -52,8 +53,8 @@ const qs = [
       o('pick').textContent = r.t; o('why').textContent = r.why;
       o('list').innerHTML = r.list.map((x) => `<li>${x}</li>`).join('');
       const cta = o('cta') as HTMLAnchorElement;
-      if (pick === 'diy') { cta.textContent = 'Get the free strategy guide'; cta.href = cta.href.replace(/\/[^/]*$/, '/strategy-guide'); }
-      else { cta.textContent = 'Book a free 15-minute call'; cta.href = cta.href.replace(/\/[^/]*$/, '/contact'); }
+      if (pick === 'diy') { cta.textContent = 'Get the free strategy guide'; cta.href = home + '/shop/marketing-strategy-guide'; }
+      else { cta.textContent = 'Book a free 15-minute call'; cta.href = home + '/contact'; }
       o('pick').classList.remove('calc__pop'); void o('pick').offsetWidth; o('pick').classList.add('calc__pop');
     };
     root.addEventListener('change', calc); calc();

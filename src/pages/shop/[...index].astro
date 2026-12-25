@@ -7,6 +7,7 @@ import ShopRows from '../../components/ShopRows.astro';
 import LineTiles from '../../components/LineTiles.astro';
 import ViewSwitch from '../../components/ViewSwitch.astro';
 import Icon from '../../components/Icon.astro';
+import GuideCard from '../../components/GuideCard.astro';
 import FAQ from '../../components/FAQ.astro';
 import { BLANKS, GROUPS, MENU, PRODUCTS, SHIPPING, SHOP, SHOP_FAQS, shopVisible, WALL, type Product } from '../../data/shop';
 
@@ -35,7 +36,7 @@ const faqs = SHOP_FAQS.filter((f) => !SHOP.live || !f.open);
   </PageHero>
   <div class="shop" data-view="product">
     <div class="shop__nav"><div class="wrap">
-      <nav aria-label="Shop sections"><ul>{groups.map((g, i) => <><li><a href={`#${g.id}`}>{MENU[g.name] ?? g.name}</a></li>{i === 0 && <li><a href="#lines">Lines</a></li>}</>)}</ul></nav>
+      <nav aria-label="Shop sections"><ul>{groups.map((g, i) => <><li><a href={`#${g.id}`}>{MENU[g.name] ?? g.name}</a></li>{i === 0 && <li><a href="#lines">Lines</a></li>}</>)}<li><a href="#guide">Guide</a></li></ul></nav>
       <ViewSwitch />
     </div></div>
     {groups.map((g, i) => (<>
@@ -51,6 +52,7 @@ const faqs = SHOP_FAQS.filter((f) => !SHOP.live || !f.open);
         </section>
       )}
     </>))}
+    <section class="shop__group shop__guide wrap" id="guide" aria-label="Free download"><GuideCard /></section>
   </div>
   <FAQ items={faqs} title="Before you order." />
 </Base>
@@ -65,6 +67,7 @@ const faqs = SHOP_FAQS.filter((f) => !SHOP.live || !f.open);
   @media (min-width: 1280px) { .shop__nav ul { gap: 0; padding-right: 0; mask-image: none; } .shop__nav a { padding: 0 6px; font-size: 14px; } }
   .shop__group { isolation: isolate; overflow: clip; padding-top: clamp(44px, 5vw, 72px); scroll-margin-top: 30px; }
   .shop__group h2 { margin-block: 0 clamp(40px, 4vw, 56px); }
+  .shop__guide { padding-bottom: clamp(44px, 5vw, 72px); }
   .shop__lines { padding-block: clamp(56px, 6vw, 88px) clamp(20px, 3vw, 40px); scroll-margin-top: 60px; }
   .shop__lines h2 { margin: 0; }
   .shop__lines p { margin: 14px 0 32px; color: var(--ink-2); }

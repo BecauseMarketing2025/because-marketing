@@ -6,13 +6,13 @@ import Icon from '../components/Icon.astro';
 import { TOOLS, SITE } from '../data/site';
 import { u } from '../data/url';
 const extra = [
-  { href: '/strategy-guide', name: 'Marketing Strategy Guide', blurb: 'Our full playbook, free.', icon: 'book' },
+  { href: '/shop/marketing-strategy-guide', name: 'Marketing Strategy Guide', blurb: 'Our full playbook, free.', icon: 'book' },
   { href: SITE.calendly, name: 'Free 15-minute consultation', blurb: 'Talk to a strategist. No pitch.', icon: 'calendar', ext: true },
   { href: '/blog', name: 'Marketing Cheat Codes', blurb: 'Tactics you can use this week.', icon: 'spark' },
 ];
 ---
 <Base title="Free Marketing Tools & Resources" description="Free marketing tools from Because Marketing: marketing spend calculator, ROI calculator, marketing channel finder, website ROI calculator, social media time calculator, SEO traffic value calculator, AEO readiness score, local map pack calculator, a free strategy guide and a free 15-minute consultation." path="/free-resources" crumbs={[{ name: 'Free resources', href: '/free-resources' }]}>
-  <PageHero kicker="Free resources" title="Free tools.<br/><em>Real answers.</em>" lead="We give first. Use these to plan, price and prove your marketing, no email required." crumbs={[{ name: 'Free resources', href: '/free-resources' }]} />
+  <PageHero kicker="Free resources" title="Free tools.<br/><em>Real answers.</em>" lead="We give first. Use these to plan, price and prove your marketing. The calculators don’t ask for your email." crumbs={[{ name: 'Free resources', href: '/free-resources' }]} />
   <section class="section--tight">
     <div class="wrap grid grid-2">
       {[...TOOLS, ...extra].map((t, i) => (

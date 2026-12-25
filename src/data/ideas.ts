@@ -24,7 +24,7 @@ export const IDEAS: Idea[] = [
   { t: 'Sponsor a local team or school event', d: 'Cheap visibility with the families in your area, and a reason to post.', budget: 'low', time: 'project', goal: 'aware', href: '/post/cause-marketing-examples' },
   { t: 'Run a cause-marketing month', d: 'Give a portion of sales to a local cause and tell the story. Customers like buying from businesses that give back.', budget: 'low', time: 'project', goal: 'aware', href: '/post/why-you-won-t-implement-cause-marketing' },
   { t: 'Host a free workshop or class', d: 'Teach what you know: a home-care clinic, a marketing lunch-and-learn, a product demo.', budget: 'low', time: 'project', goal: 'trust' },
-  { t: 'Create a free guide or checklist', d: 'A one-page download in exchange for an email. It grows your list while you sleep.', budget: 'low', time: 'project', goal: 'leads', href: '/strategy-guide' },
+  { t: 'Create a free guide or checklist', d: 'A one-page download in exchange for an email. It grows your list while you sleep.', budget: 'low', time: 'project', goal: 'leads', href: '/shop/marketing-strategy-guide' },
   { t: 'Put a QR code on everything you hand out', d: 'Invoices, trucks, yard signs and receipts, pointing to a review page or an offer.', budget: 'low', time: 'quick', goal: 'trust' },
   { t: 'Wrap your truck or brand your storefront', d: 'A rolling or standing billboard you only pay for once.', budget: 'invest', time: 'project', goal: 'aware', href: '/brand' },
   { t: 'Send handwritten thank-you notes', d: 'Rare enough to be remembered, and they get passed around.', budget: 'low', time: 'ongoing', goal: 'repeat' },

@@ -22,15 +22,16 @@ const tidy = (price = '') => price.replace(/\.00$/, '');
 const readable = (choices: Record<string, string> = {}) =>
   Object.fromEntries(Object.entries(choices).map(([k, v]) => [k, v.replace(/^([\d.]+)[x×]([\d.]+)$/, '$1 × $2 in')]));
 
-async function post(path: string, body: unknown, token?: string) {
+async function call(method: 'POST' | 'PATCH', path: string, body: unknown, token?: string) {
   const res = await fetch(API + path, {
-    method: 'POST',
+    method,
     headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: token } : {}) },
     body: JSON.stringify(body),
   });
   if (!res.ok) throw new Error(`Wix ${path} returned ${res.status}`);
   return res.json();
 }
+const post = (path: string, body: unknown, token?: string) => call('POST', path, body, token);
 
 async function visitorToken(clientId: string): Promise<string> {
   return (await post('/oauth2/token', { clientId, grantType: 'anonymous' })).access_token;
@@ -58,7 +59,7 @@ export async function loadVariants(clientId: string, productId: string): Promise
 }
 
 /** Returns the Wix checkout address. A new visitor each time keeps an abandoned order out of the next one. */
-export async function checkoutUrl(clientId: string, items: { product: string; options: Variant['cartOptions']; quantity: number }[]): Promise<string> {
+export async function checkoutUrl(clientId: string, items: { product: string; options: Variant['cartOptions']; quantity: number }[], coupon = ''): Promise<string> {
   const token = await visitorToken(clientId);
   const { cart } = await post('/ecom/v1/carts/current/add-to-cart', {
     lineItems: items.map((i) => ({ catalogReference: { catalogItemId: i.product, appId: STORES_APP, options: i.options }, quantity: i.quantity })),
@@ -66,6 +67,8 @@ export async function checkoutUrl(clientId: string, items: { product: string; op
   // Wix lowers the quantity or drops the line, without an error, when there isn't enough stock.
   const count = (list: { quantity: number }[] = []) => list.reduce((n, i) => n + i.quantity, 0);
   if (count(cart?.lineItems) !== count(items)) throw new Error('Not enough stock');
+  // Without the code the checkout still opens, and the visitor can type it there.
+  if (coupon) await call('PATCH', '/ecom/v1/carts/current', { couponCode: coupon }, token).catch(console.error);
   const { checkoutUrl: url } = await post(`/ecom/v2/carts/${cart.id}/get-checkout-url`, {}, token);
   if (!/^https:\/\//.test(url ?? '')) throw new Error('No checkout address');
   return url;

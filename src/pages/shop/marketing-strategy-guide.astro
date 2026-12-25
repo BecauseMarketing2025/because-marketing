@@ -1,0 +1,123 @@
+---
+// The free strategy guide, sold as a $200 download that the code makes free. Wix emails the link after checkout.
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { GUIDE, SHOP } from '../../data/shop';
+import { u } from '../../data/url';
+
+const crumbs = [{ name: 'Shop', href: '/shop' }, { name: 'Strategy guide', href: GUIDE.path }];
+const stages = [
+  ['01', 'Purpose & Goals', 'Your “because,” your numbers and a budget you can defend.'],
+  ['02', 'Customer & Positioning', 'Who you serve, the job they hire you for and why you win.'],
+  ['03', 'Brand Identity', 'A look, voice and set of assets people recognize.'],
+  ['04', 'Sales Tools', 'Materials and process that close the leads you already get.'],
+  ['05', 'Marketing Infrastructure', 'Website, Google profile, CRM and reviews: plug the leaks.'],
+  ['06', 'Demand Generation', 'Channels, offers and creative that fill the bucket.'],
+  ['07', 'Measure & Grow', 'The numbers that matter and loyalty that compounds.'],
+];
+const pages = [
+  ['p04', 'The seven-stage system'],
+  ['p15', 'Worksheet: positioning & message'],
+  ['p28', 'Case study: Truly Guided Plumbing'],
+  ['p42', '200+ client websites'],
+];
+---
+<Base title="Free Marketing Strategy Guide (PDF)" description="Get the Because Marketing strategy guide free: a seven-stage system for small businesses, from purpose and positioning to channels and ROI, with 11 fillable worksheets and a 90-day plan." path={GUIDE.path} crumbs={crumbs}>
+  <section class="item">
+    <div class="wrap item__grid">
+      <div class="item__art"><img src={u('/guides/strategy-guide-cover.webp')} width="640" height="828" alt="Cover of The Marketing Strategy Guide by Because Marketing" loading="eager" /></div>
+      <div>
+        <Breadcrumbs items={crumbs} />
+        <h1 class="h2">{GUIDE.name}</h1>
+        <p class="item__kind">PDF download, 2027 edition</p>
+        <p class="lead">The seven-stage system we use with clients, with 11 fillable worksheets and a 90-day action plan.</p>
+        <form class="get" data-guide data-client={SHOP.wixClientId} data-product={GUIDE.wixProductId} data-code={GUIDE.code}>
+          <p class="get__price"><s>${GUIDE.price}</s> <b>$0</b> <span>with code <strong>{GUIDE.code}</strong></span></p>
+          <button class="btn btn--fire" type="submit">Get it free <Icon name="arrow" /></button>
+          <p class="get__note" data-note role="status"></p>
+          <ul class="get__how">
+            <li><Icon name="check" /><span><b>No card needed.</b> The code is already in at checkout. If you don’t see $0, type {GUIDE.code} in the promo code box.</span></li>
+            <li><Icon name="mail" /><span><b>We’ll email you the download link</b> as soon as you check out. It works for 30 days.</span></li>
+          </ul>
+        </form>
+        <ul class="item__facts"><li>45 pages, 6.4 MB</li><li>Type into the worksheets or print them</li><li>Case studies from recent client work</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <h2 class="h3">What’s inside</h2>
+      <ol class="sg__stages">
+        {stages.map(([n, t, d]) => <li><span class="sg__n">{n}</span><div><strong>{t}</strong><p>{d}</p></div></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <h2 class="h3">A look inside</h2>
+      <div class="sg__pages">
+        {pages.map(([f, c]) => <figure><img src={u(`/guides/strategy-guide-${f}.webp`)} width="440" height="569" alt={c} loading="lazy" /><figcaption>{c}</figcaption></figure>)}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .item { padding: calc(var(--header-h) + clamp(20px, 3vw, 48px)) 0 clamp(30px, 4vw, 56px); }
+  .item__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+  .item__art { display: grid; place-items: center; padding: clamp(28px, 5vw, 64px); border-radius: var(--radius-lg); background: radial-gradient(circle at 50% 42%, #ff9a3c, #ef6a1a 45%, #a92c0d); }
+  .item__art img { display: block; width: min(100%, 400px); height: auto; border-radius: 8px; box-shadow: 0 30px 60px -16px rgba(30, 8, 2, .85); transform: rotate(-2deg); }
+  .item__kind { margin: 0 0 14px; font-weight: 600; color: var(--fire-3); }
+  .item__facts { margin: 30px 0 0; padding: 22px 0 0 18px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 16px; line-height: 1.75; }
+  .item__facts li::marker { color: var(--fire-2); }
+  .get { display: grid; gap: 18px; margin-top: 26px; justify-items: start; }
+  .get__price { margin: 0; font: 800 30px/1.1 var(--display); }
+  .get__price s { font-size: 21px; font-weight: 500; color: var(--muted); }
+  .get__price span { font: 500 17px/1.3 var(--body); color: var(--ink-2); }
+  .get__price strong { color: var(--fire-3); letter-spacing: .04em; }
+  .get .btn { min-width: min(100%, 260px); justify-content: center; }
+  .get .btn:disabled { opacity: .55; cursor: wait; }
+  .get__note { margin: 0; font-size: 15px; color: var(--ink-2); }
+  .get__note:empty { display: none; }
+  .get__how { display: grid; gap: 12px; width: 100%; margin: 4px 0 0; padding: 18px 20px; list-style: none; border-radius: 18px; background: var(--bg-2); border: 1px solid var(--line); font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+  .get__how li { display: flex; gap: 12px; }
+  .get__how b { color: var(--ink); }
+  .get__how :global(svg) { flex: none; width: 20px; height: 20px; margin-top: 1px; color: var(--fire-3); }
+  .sg__stages { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 14px; }
+  .sg__stages li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: baseline; }
+  .sg__n { font: 900 22px/1 var(--display); background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sg__stages strong { font-family: var(--display); font-size: 18px; }
+  .sg__stages p { margin: 2px 0 0; color: var(--ink-2); font-size: 15px; }
+  .sg__pages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 18px; }
+  .sg__pages figure { margin: 0; }
+  .sg__pages img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+  .sg__pages figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .sg__stages { margin-top: 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px clamp(28px, 5vw, 72px); }
+  @media (max-width: 860px) { .item__grid { grid-template-columns: 1fr; } .item__art img { max-width: 260px; } .sg__stages { grid-template-columns: 1fr; } .sg__pages { grid-template-columns: repeat(2, 1fr); } }
+</style>
+<script>
+  import { checkoutUrl } from '../../scripts/wix-store';
+
+  const form = document.querySelector<HTMLFormElement>('[data-guide]')!;
+  const button = form.querySelector<HTMLButtonElement>('button')!, note = form.querySelector<HTMLElement>('[data-note]')!;
+  const label = button.innerHTML;
+  const ready = () => { button.disabled = false; button.innerHTML = label; };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const { client, product, code } = form.dataset as Record<string, string>;
+    button.disabled = true;
+    button.textContent = 'Opening checkout…';
+    note.textContent = '';
+    try {
+      location.assign(await checkoutUrl(client, [{ product, options: {}, quantity: 1 }], code));
+    } catch (err) {
+      console.error(err);
+      ready();
+      note.textContent = 'Checkout didn’t open. Please try again, or call 281.940.4104 and we’ll send you the guide.';
+    }
+  });
+  // Coming back from checkout with the browser's Back button restores the page as it was left.
+  addEventListener('pageshow', (e) => { if (e.persisted) ready(); });
+</script>

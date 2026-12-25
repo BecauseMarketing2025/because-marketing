@@ -18,7 +18,8 @@ export const legacyRedirects = {
   '/brandon-bain-music': '/about/brandon-bain',
   '/online-reputation': '/services/lead-generation',
   '/home': '/',
-  '/strategyguide': '/strategy-guide',
+  '/strategyguide': '/shop/marketing-strategy-guide',
+  '/strategy-guide': '/shop/marketing-strategy-guide', // the guide is a shop download since Dec 25 2026
   ...Object.fromEntries(wixPaths.map((p) => [p, WIX_HOST + p])),
 };
 
@@ -32,4 +33,6 @@ export const wildcardRedirects = [
   ['/blog/hashtags/*', '/blog'],
   ['/blog/author/*', '/about/brandon-bain'],
   ['/profile/*', '/about'],
+  // Links to the guide's PDF in older emails: it's a shop download now.
+  ['/guides/because-marketing-strategy-guide.pdf', '/shop/marketing-strategy-guide'],
 ];

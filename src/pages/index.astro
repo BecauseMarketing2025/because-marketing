@@ -43,7 +43,7 @@ const svcImg = (slug: string) => svcImgs[`../assets/services/${slug}.jpg`]?.defa
 const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 // Store section: stays off the live site until SHOP.live; PUBLIC_SHOP_PREVIEW=true shows it in a local build.
 const USPS = [
-  { icon: 'target', t: 'Find your edge', d: 'Strategy first: what sets you apart and who needs to hear it.', cta: 'Get the strategy guide', href: '/strategy-guide' },
+  { icon: 'target', t: 'Find your edge', d: 'Strategy first: what sets you apart and who needs to hear it.', cta: 'Get the strategy guide', href: '/shop/marketing-strategy-guide' },
   { icon: 'bolt', t: 'Build the systems', d: 'Websites and automations that catch every lead.', cta: 'See the systems', href: '/services/marketing-automation' },
   { icon: 'flame', t: 'Ignite the brand', d: 'A bold identity people stop for and remember.', cta: 'See brand work', href: '/brand' },
   { icon: 'rocket', t: 'Grow the business', d: 'Lead gen and sales tools that fill the pipeline.', cta: 'Grow your leads', href: '/services/lead-generation' },

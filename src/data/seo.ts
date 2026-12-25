@@ -74,7 +74,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
     title: 'Website Redesign SEO Checklist (Free & Printable)',
     description: 'Free website redesign SEO checklist you can tick off and print: URL mapping, 301 redirects, content, launch day and the first month, so you keep your Google rankings.',
   },
-  '/strategy-guide': { description: 'Get the free Because Marketing strategy guide: how we plan budgets, pick channels, build websites that sell and measure marketing ROI.' },
+  '/shop/marketing-strategy-guide': { description: 'Get the free Because Marketing strategy guide: how we plan budgets, pick channels, build websites that sell and measure marketing ROI.' },
   '/websites': {
     title: 'Houston Web Design Company | Small Business Websites | Because Marketing',
     description: 'Houston web design for small businesses: custom Wix, WordPress and Shopify websites that rank on Google and turn visitors into calls. Wix Legend Partner, 200+ sites launched.',

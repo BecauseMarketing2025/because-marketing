@@ -196,5 +196,5 @@ export const CHAT_FAQ: ChatFaq[] = [
   { id: 'free-resources', topic: 'work', q: 'Do you have any free resources?',
     a: 'Plenty. There’s our free marketing strategy guide, eight free calculators (including SEO, AEO and Google Maps tools), and our Marketing Cheat Codes blog with plain-talk strategy from the field.',
     keys: 'free guide download blog tools calculators',
-    links: [{ label: 'Free resources', href: '/free-resources' }, { label: 'Get the strategy guide', href: '/strategy-guide' }], next: ['budget', 'which-service'] },
+    links: [{ label: 'Free resources', href: '/free-resources' }, { label: 'Get the strategy guide', href: '/shop/marketing-strategy-guide' }], next: ['budget', 'which-service'] },
 ];
