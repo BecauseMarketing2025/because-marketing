@@ -47,3 +47,4 @@ faq:
 <h2>Give first</h2>
 <p>The most powerful sales tool I know is generosity: useful advice, an honest recommendation, even when it means sending someone elsewhere. We wrote about it in <a href="/post/reciprocal-selling-as-a-cost-of-client-acquisition">reciprocal selling</a>.</p>
 <p>What would a few more points of close rate be worth to you? Plug it into the <a href="/marketing-roi-calculator">Marketing ROI Calculator</a>. If you'd like help building the process, scripts and coaching for your team, see our <a href="/services/sales-training">sales training service</a>.</p>
+<p>Sharpen each step: <a href="/post/how-to-improve-sales-skills">how to improve your sales skills</a>, <a href="/post/how-to-handle-sales-objections">how to handle sales objections</a> and <a href="/post/how-to-follow-up-with-leads">how to follow up with leads</a>.</p>

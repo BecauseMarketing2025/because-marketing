@@ -48,3 +48,4 @@ faq:
 <p>Automation works best when it's tied to your CRM, so emails trigger from real events (form submitted, quote sent, job closed) and stop when someone replies or buys. Pair it with fast first contact, as we explain in <a href="/post/speed-to-lead-lead-response-time">speed to lead</a>.</p>
 <h2>What's it worth?</h2>
 <p>If these five emails win back a handful of quotes and repeat customers each month, they pay for themselves quickly. Put your numbers into the <a href="/marketing-roi-calculator">Marketing ROI Calculator</a> to see. When you're ready to set it up, our <a href="/services/marketing-automation">marketing automation service</a> builds the sequences, CRM workflows and reporting for you.</p>
+<p>For the emails you write yourself, see <a href="/post/follow-up-email-after-no-response">how to write a follow-up email after no response</a>.</p>

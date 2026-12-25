@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "node scripts/check-urls.mjs",
-    "covers": "node scripts/make-post-covers.cjs"
+    "covers": "node scripts/make-post-covers.cjs",
+    "graphics": "node scripts/make-post-graphics.cjs"
   },
   "repository": {
     "type": "git",

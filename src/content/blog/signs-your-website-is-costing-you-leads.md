@@ -44,3 +44,4 @@ faq:
 <h2>How much are these leaks costing you?</h2>
 <p>Multiply your monthly visitors by the conversion rate you're missing, then by what a customer is worth. That number is usually what convinces owners to act. The <a href="/site-design-estimator">Website ROI Calculator</a> runs it in about a minute.</p>
 <p>If you'd rather have someone find the leaks for you, look at our <a href="/services/website-redesign">website redesign service</a>. Every site we build includes the fixes above as standard. See <a href="/site-features">what's in every website</a> or <a href="/project-submit-form">start a project</a>.</p>
+<p>Next, read <a href="/post/brochure-website-vs-lead-generation-website">brochure website vs. lead generation website</a> and <a href="/post/ways-to-use-your-website-to-grow-your-business">12 ways to use your website to grow your business</a>.</p>
