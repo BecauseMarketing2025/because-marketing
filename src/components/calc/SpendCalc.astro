@@ -27,6 +27,7 @@ import { u } from '../../data/url';
     <p class="kicker">Recommended annual budget</p>
     <p class="calc__big" data-o="range" style="font-size:clamp(40px,4.6vw,72px);white-space:nowrap"></p>
     <p class="calc__sub">About <strong data-o="monthly"></strong> a month, or <strong data-o="pct"></strong> of revenue.</p>
+    <p class="calc__why" data-o="why"></p>
     <ul class="calc__rows">
       <li><span>New revenue you’re aiming for</span><span data-o="target"></span></li>
       <li><span>Marketing cost per $1 of new revenue</span><span data-o="per"></span></li>
@@ -70,7 +71,31 @@ import { u } from '../../data/url';
     if (sat.id === 'low') { split['Brand & website'] -= 4; split['Search (SEO + Google)'] += 4; }
     o('bar').innerHTML = Object.values(split).map((p, i) => `<i style="width:${p}%;background:${colors[i]}"></i>`).join('');
     o('legend').innerHTML = Object.entries(split).map(([n, p], i) => `<li><b style="background:${colors[i]}"></b><span>${n}</span><span>${k((mid * p) / 100)}/yr</span></li>`).join('');
+    o('why').innerHTML = why(rev, gr, age.id, sat.id, val('wom'), mid, split, pHi >= SPEND.maxPct);
     o('range').classList.remove('calc__pop'); void o('range').offsetWidth; o('range').classList.add('calc__pop');
+  };
+  // A few plain sentences that explain the number using the visitor's own answers.
+  const why = (rev: number, gr: number, age: string, sat: string, wom: string, mid: number, split: Record<string, number>, capped: boolean) => {
+    if (!rev) return 'Enter your annual revenue to see a budget built from your answers.';
+    const mo = `<strong>$${Math.round(mid / 12).toLocaleString()} a month</strong>`;
+    const goal = gr === 0 ? 'holding steady' : gr <= 10 ? `a modest ${gr}% growth goal` : gr < 40 ? `a ${gr}% growth goal` : `a big ${gr}% growth goal`;
+    const market = { low: 'a wide-open market', medium: 'a competitive market', high: 'a saturated market' }[sat];
+    const stage = { startup: 'a newer business', growing: 'a business in its growth years', established: 'an established business' }[age];
+    const out: string[] = [];
+    out.push(gr === 0
+      ? `To hold your ground in ${market} as ${stage}, plan on about ${mo}. That keeps you visible without chasing growth.`
+      : `With ${goal} in ${market}, ${stage} like yours should plan on about ${mo} to reach ${k((rev * gr) / 100)} in new revenue.`);
+    if (sat === 'high') out.push('Crowded markets cost more to break through, so the budget runs higher than average.');
+    if (sat === 'low') out.push('Fewer competitors means each dollar goes further, so we trimmed the budget.');
+    if (wom === 'most') out.push('Because most of your business comes from word of mouth, happy customers do some of the selling for you, which lowers what you need to spend.');
+    if (wom === 'little') out.push('With little word of mouth, marketing has to bring in nearly every new customer, so we added to the budget.');
+    if (capped) out.push(`That goal pushes past ${SPEND.maxPct}% of revenue, so we capped it there. A longer timeline may be more realistic.`);
+    const [top, topP] = Object.entries(split).sort((a, b) => b[1] - a[1])[0];
+    const reason = top === 'Brand & website'
+      ? (sat === 'high' ? 'you need to stand out from everyone else first' : 'people check you out online before they ever call')
+      : top === 'Search (SEO + Google)' ? 'it reaches people already searching for what you sell' : 'it puts your offer in front of new buyers fast';
+    out.push(`The biggest share, ${topP}%, goes to ${top} because ${reason}.`);
+    return out.join(' ');
   };
   const paint = () => range.style.setProperty('--p', `${((Number(range.value) - Number(range.min)) / (Number(range.max) - Number(range.min))) * 100}%`);
   range.addEventListener('input', () => { num.value = range.value; calc(); });

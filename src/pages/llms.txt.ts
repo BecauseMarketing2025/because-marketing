@@ -5,6 +5,7 @@ import { SITE, SERVICES, TOOLS } from '../data/site';
 import { SERVICE_PAGES } from '../data/services';
 import { INDUSTRIES } from '../data/industries';
 import { LISTED } from '../data/work';
+import { AREAS, areaHref } from '../data/areas';
 import { canonical } from '../data/url';
 
 export async function GET() {
@@ -23,6 +24,7 @@ export async function GET() {
   L.push(`- [${SITE.founder.name}](${canonical('/about/brandon-bain')}): ${SITE.founder.title} of ${SITE.name}.`, `- [${SITE.partner.name}](${canonical('/about/stephen-ferguson')}): ${SITE.name} partner, ${SITE.partner.title} of ${SITE.sister.name}.`);
   L.push('', '## Locations');
   L.push(`- [Katy, TX marketing agency](${canonical('/katy-marketing-agency')}): SEO, websites, ads and content for Katy, Cinco Ranch, Fulshear, Brookshire, Richmond, Cypress and Sugar Land (zip codes 77449, 77450, 77491, 77492, 77493, 77494, 77441, 77423, 77406).`);
+  AREAS.forEach((a) => L.push(`- [${a.name}, TX marketing](${canonical(areaHref(a.slug))}): ${a.answer}`));
   L.push('', '## Free tools');
   TOOLS.forEach((t) => L.push(`- [${t.name}](${canonical(t.href)}): ${t.blurb}`));
   L.push(`- [Free marketing strategy guide](${canonical('/strategy-guide')})`);

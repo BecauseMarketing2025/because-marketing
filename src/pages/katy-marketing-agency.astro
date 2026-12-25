@@ -108,7 +108,7 @@ ${areas.map((a) => `<tr><td>${a.name}</td><td>${a.zips.join(', ')}</td></tr>`).j
 
   <section class="section--tight" aria-labelledby="area-title">
     <div class="wrap">
-      <div class="tool-head"><p class="kicker">Interactive map</p><h2 class="h2" id="area-title">Where we work around Katy</h2><p class="muted">Tap an area to see its zip codes and how we help businesses there. Stylized, not to scale.</p></div>
+      <div class="tool-head"><p class="kicker">Interactive map</p><h2 class="h2" id="area-title">Where we work around Katy</h2><p class="muted">Tap an area to see its zip codes and how we help businesses there. Stylized, not to scale. Somewhere else? See <a href={u('/houston-areas-we-serve')}>every Houston area we serve</a>.</p></div>
       <AreaMap areas={areas} />
     </div>
   </section>
