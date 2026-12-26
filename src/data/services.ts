@@ -24,6 +24,8 @@ export type ServicePage = {
   sections?: { h: string; html: string }[];
   process?: { title?: string; lead?: string; steps: { name: string; text: string }[] };
   compare?: { title: string; lead?: string; cols: string[]; rows: { label: string; cells: string[] }[]; pick?: number };
+  /** Services shown under "Related services" (defaults to others in the same menu group). */
+  related?: string[];
   /** Blog post slugs shown as related reading. */
   posts?: string[];
   /** Short lead form after "What you get"; also becomes the main hero button. */
@@ -359,6 +361,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     tool: { href: '#program', label: 'See how it works' },
     work: ['elvae-sleep', 'bedhead-marketing', 'cowboy-jack'],
+    related: ['social-media-marketing', 'video-production', 'paid-advertising'],
     posts: ['short-form-video-for-small-business', 'video-marketing-for-small-business', 'best-social-media-platforms-for-small-business'],
   },
   ...MORE_SERVICE_PAGES,
