@@ -1,7 +1,7 @@
 import type { ImageMetadata } from 'astro';
 
 // Screenshots are captured from the live sites after the hero has fully loaded (1440x900 desktop, 390x844 @2x mobile).
-// Hover videos live in public/work/<slug>.webm|.mp4 (960x600, 10 s slow scroll, muted).
+// Hover videos live in public/work/<slug>.webm|.mp4 (960x600, 10 s slow scroll, muted; elvae-sleep runs 20% slower, 12.5 s).
 const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/work/*.jpg', { eager: true });
 const shot = (name: string) => shots[`../assets/work/${name}.jpg`]?.default;
 
