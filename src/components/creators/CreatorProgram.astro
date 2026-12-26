@@ -1,0 +1,189 @@
+---
+// Influencer marketing page: why programs stall, a task counter, the ten-step program and the Suave creator reels.
+// Suave content comes from the case study on BedheadMarketing.com. It lists no results, so none are claimed here.
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { u } from '../../data/url';
+import { PAINS, PHASES, REELS, SUAVE_SCOPE } from '../../data/creators';
+
+const imgs = import.meta.glob<{ default: ImageMetadata }>('../../assets/creators/*.jpg', { eager: true });
+const reels = REELS.map((r) => ({ ...r, src: imgs[`../../assets/creators/${r.img}`].default }));
+const starts = PHASES.map((_, i) => PHASES.slice(0, i).reduce((n, p) => n + p.steps.length, 0));
+---
+<section class="section--tight" aria-labelledby="cr-why">
+  <div class="wrap">
+    <div class="cr-head">
+      <div><p class="kicker">Why programs stall</p><h2 class="h2" id="cr-why">Posting is easy.<br />Running creators isn’t.</h2></div>
+      <p class="muted">You already have a business to run. A creator program adds a second one: recruiting, contracts, payments, production and reporting, with people who don’t work for you.</p>
+    </div>
+    <div class="cr-pains">
+      {PAINS.map((p, i) => (
+        <article class="card cr-pain" data-reveal style={`--d:${i % 3}`}>
+          <h3 class="h3">{p.t}</h3>
+          <p class="muted">{p.d}</p>
+          <p class="cr-fix"><Icon name="check" /><span>{p.fix}</span></p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section--tight" id="creator-workload" aria-labelledby="cr-load">
+  <div class="wrap">
+    <div class="tool-head"><p class="kicker">Count the work</p><h2 class="h2" id="cr-load">What’s on your plate if you run it yourself?</h2><p class="muted">Pick how many creators you want and how many videos each one makes. We’ll count what somebody has to do.</p></div>
+    <div class="calc" data-creator-load>
+      <form class="calc__form card" onsubmit="return false">
+        <div class="field"><label for="cr-n">Creators <output data-o="n">10</output></label><input class="range" id="cr-n" type="range" min="1" max="40" step="1" value="10" data-i="n" /></div>
+        <div class="field"><label for="cr-v">Videos from each creator <output data-o="v">3</output></label><input class="range" id="cr-v" type="range" min="1" max="8" step="1" value="3" data-i="v" /></div>
+        <p class="calc__hint">One task per creator: contract, product shipment, payment. One task per video: brief, review, disclosure check, scheduling, results.</p>
+      </form>
+      <div class="calc__res" aria-live="polite">
+        <p class="kicker">Tasks to track</p>
+        <p class="calc__big" data-o="total">180</p>
+        <p class="calc__sub">to get <strong data-o="videos">30 videos</strong> live. With us, your part is choosing creators and approving videos.</p>
+        <ul class="calc__rows">
+          <li><span>Contracts, shipments and payments</span><span data-o="per">30</span></li>
+          <li><span>Briefs and video reviews</span><span data-o="rev">60</span></li>
+          <li><span>Disclosure checks, posts and reports</span><span data-o="pub">90</span></li>
+        </ul>
+        <a class="btn btn--fire" href={u('/project-submit-form')}>Hand it to us <Icon name="arrow" /></a>
+        <p class="calc__note">A simple count, before outreach, follow-ups, revisions or late videos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section--tight" id="program" aria-labelledby="cr-prog">
+  <div class="wrap">
+    <div class="cr-head">
+      <div><p class="kicker">The program</p><h2 class="h2" id="cr-prog">Ten jobs. One team.</h2></div>
+      <p class="muted">We build the program, recruit the creators, handle the paperwork and the money, and manage every video through to the report.</p>
+    </div>
+    <ol class="cr-phases">
+      {PHASES.map((p, i) => (
+        <li class="cr-phase" data-reveal>
+          <div class="cr-phase__h"><span class="icon"><Icon name={p.icon} /></span><h3 class="h3">{p.name}</h3><p class="muted">{p.line}</p></div>
+          <ol class="cr-steps" start={starts[i] + 1}>
+            {p.steps.map((s, k) => (
+              <li><span class="cr-n" aria-hidden="true">{String(starts[i] + k + 1).padStart(2, '0')}</span><div><h4>{s.name}</h4><p class="muted">{s.text}</p></div></li>
+            ))}
+          </ol>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="section--tight cr-suave" id="suave" aria-labelledby="cr-suave">
+  <div class="wrap">
+    <div class="cr-head">
+      <div><p class="kicker">Case study: Suave</p><h2 class="h2" id="cr-suave">Real sleepers.<br /><span class="fire-text">Real bedrooms.</span></h2></div>
+      <div>
+        <p class="muted">Suave is a mattress brand that speaks to its customers in English and Spanish. It needed one look and one story on the sales floor, online, on TV and in the feed. So Texas lifestyle creators filmed the bed at home, in both languages and in their own words: the box, the setup, the first flop onto the mattress. Their reels run on the Instagram account we manage and on Suave’s own website.</p>
+        <p class="cr-credit">Made with our sister company, Bedhead Marketing.</p>
+      </div>
+    </div>
+    <ul class="cr-reels" tabindex="0" aria-label="Suave creator reels">
+      {reels.map((r) => (
+        <li>
+          <figure class="cr-reel">
+            <span class="cr-reel__v">
+              <Image src={r.src} alt={r.alt} widths={[280, 480, 640]} sizes="(max-width: 760px) 66vw, 190px" loading="lazy" decoding="async" />
+              <video data-cr-video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src={u(`/creators/${r.video}`)}></video>
+            </span>
+            <figcaption><q>{r.quote}</q><cite><strong>{r.name}</strong><br />{r.place}</cite></figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+    <div class="cr-scope">
+      <p><strong>Around the creators:</strong> {SUAVE_SCOPE}</p>
+      <a class="link-arrow" href="https://www.bedheadmarketing.com/case-studies/suave-case-study" target="_blank" rel="noopener">Read the Suave case study <Icon name="arrow-up-right" /></a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-creator-load]');
+  if (root) {
+    const val = (k: string) => +root.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+    const set = (k: string, v: string | number) => { root.querySelector<HTMLElement>(`[data-o="${k}"]`)!.textContent = typeof v === 'number' ? v.toLocaleString() : v; };
+    const count = () => {
+      const n = val('n'), v = val('v'), videos = n * v;
+      set('n', n); set('v', v);
+      set('videos', `${videos.toLocaleString()} ${videos === 1 ? 'video' : 'videos'}`);
+      set('per', n * 3); set('rev', videos * 2); set('pub', videos * 3); set('total', n * 3 + videos * 5);
+    };
+    root.addEventListener('input', count);
+    count();
+  }
+
+  // Reels load and play only while on screen, and never with reduced motion.
+  const vids = document.querySelectorAll<HTMLVideoElement>('[data-cr-video]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-motion');
+  if (vids.length && !still && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) {
+          if (!v.src) v.src = v.dataset.src!;
+          v.play().then(() => v.classList.add('is-on')).catch(() => {});
+        } else if (v.src) v.pause();
+      }
+    }, { threshold: 0.35 });
+    vids.forEach((v) => io.observe(v));
+  }
+</script>
+
+<style>
+  .cr-head { display: grid; grid-template-columns: 1fr minmax(0, 480px); gap: 20px 48px; align-items: end; margin-bottom: clamp(28px, 4vw, 48px); }
+  .cr-head .h2, .cr-head p { margin: 0; }
+  .cr-head .kicker { margin-bottom: 12px; }
+  .cr-credit { margin-top: 12px !important; font-size: 13px; color: var(--fire-3); }
+
+  .cr-pains { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .cr-pain { display: grid; grid-template-rows: auto 1fr auto; gap: 10px; }
+  .cr-pain .h3, .cr-pain p { margin: 0; }
+  .cr-fix { display: flex; gap: 10px; padding-top: 16px; margin-top: 8px !important; border-top: 1px solid var(--line); color: var(--ink); font-weight: 600; font-size: 15.5px; line-height: 1.45; }
+  .cr-fix :global(svg) { width: 18px; height: 18px; margin-top: 2px; color: var(--fire-2); flex: none; }
+
+  .cr-phases, .cr-steps { list-style: none; margin: 0; padding: 0; }
+  .cr-phases { display: grid; gap: clamp(18px, 2vw, 24px); }
+  .cr-phase { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 24px clamp(28px, 5vw, 72px); padding: clamp(24px, 3vw, 40px); border-radius: var(--radius-lg); border: 1px solid var(--line); background: radial-gradient(60% 120% at 0% 0%, rgba(255, 90, 20, .13), transparent 60%), var(--bg-2); }
+  .cr-phase__h { display: grid; gap: 12px; align-content: start; }
+  .cr-phase__h .h3, .cr-phase__h p { margin: 0; }
+  .cr-phase__h .h3 { font-size: clamp(24px, 2.4vw, 34px); }
+  .cr-steps { display: grid; gap: 22px; }
+  .cr-steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; }
+  .cr-n { font: 900 20px/1.3 var(--display); color: var(--fire-3); }
+  .cr-steps h4 { margin: 0 0 4px; font: 800 19px/1.3 var(--body); color: var(--ink); }
+  .cr-steps p { margin: 0; }
+
+  .cr-reels { list-style: none; margin: 0; padding: 4px 0 18px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(12px, 1.3vw, 18px); }
+  .cr-reel { margin: 0; }
+  .cr-reel__v { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: clamp(20px, 2vw, 28px); overflow: hidden; border: 5px solid #1c191e; background: #1c191e; box-shadow: 0 0 0 1px var(--line-2), 0 40px 70px -40px rgba(255, 90, 20, .5); }
+  .cr-reel__v :global(img), .cr-reel__v video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cr-reel__v video { opacity: 0; transition: opacity .5s var(--ease-out); }
+  .cr-reel__v video.is-on { opacity: 1; }
+  .cr-reel figcaption { margin-top: 16px; display: grid; gap: 8px; }
+  .cr-reel q { font-size: 15.5px; line-height: 1.45; color: var(--ink); quotes: '“' '”'; }
+  .cr-reel cite { font-style: normal; font-size: 14px; color: var(--muted); }
+  .cr-scope { display: flex; justify-content: space-between; align-items: end; gap: 16px 40px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .cr-scope p { margin: 0; max-width: 70ch; color: var(--ink-2); }
+  .cr-scope strong { color: var(--ink); }
+  .cr-scope a { flex: none; }
+
+  @media (max-width: 960px) {
+    .cr-head { grid-template-columns: minmax(0, 1fr); }
+    .cr-pains { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cr-phase { grid-template-columns: minmax(0, 1fr); }
+    .cr-reels { grid-auto-columns: 220px; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .cr-reels li { scroll-snap-align: start; }
+    .cr-scope { display: grid; justify-items: start; }
+  }
+  @media (max-width: 640px) {
+    .cr-pains { grid-template-columns: minmax(0, 1fr); }
+    .cr-reels { grid-auto-columns: 64vw; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); }
+  }
+  @media (prefers-reduced-motion: reduce) { .cr-reel__v video { display: none; } }
+</style>

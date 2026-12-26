@@ -19,7 +19,7 @@ export type ServicePage = {
   /** Answer-first summary under the hero, written to be quoted by Google AI Overviews and AI assistants. */
   answer?: { q: string; a: string; points?: string[] };
   /** Interactive tool shown under the short answer. */
-  widget?: 'content' | 'ads' | 'email' | 'consult' | 'plan' | 'social-packages' | 'packages';
+  widget?: 'content' | 'ads' | 'email' | 'consult' | 'plan' | 'social-packages' | 'packages' | 'creators';
   /** Long-form, answer-first sections (HTML). */
   sections?: { h: string; html: string }[];
   process?: { title?: string; lead?: string; steps: { name: string; text: string }[] };
@@ -31,6 +31,7 @@ export type ServicePage = {
 };
 
 import { MORE_SERVICE_PAGES } from './services-more';
+import { PHASES } from './creators';
 
 export const SERVICE_PAGES: ServicePage[] = [
   {
@@ -257,7 +258,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         h: 'Video production in Houston, TX',
         html: `<p>We are a Houston video production team built for marketing, not just filming. Every project starts with where the video will run and what it needs to do (get the call, sell the product or build trust), then we plan the shoot, direct it, edit it and cut versions for your website, YouTube, Meta, TikTok, connected TV and your Google Business Profile.</p>
 <p>Our product films, social campaigns and 3D animations have been made for brands like Suave, Skechers and Spring Air, many of them with our sister company, Bedhead Marketing. You can see that work in the gallery on this page.</p>
-<p>We shoot across Greater Houston, including Katy, Sugar Land, Cypress and Fort Bend County, and direct remote shoots for clients across the US. Pair video with <a href="/services/content-marketing">content marketing</a> so every clip keeps working after launch, or put it in front of buyers with <a href="/services/paid-advertising">paid ads</a>.</p>`,
+<p>We shoot across Greater Houston, including Katy, Sugar Land, Cypress and Fort Bend County, and direct remote shoots for clients across the US. Pair video with <a href="/services/content-marketing">content marketing</a> so every clip keeps working after launch, or put it in front of buyers with <a href="/services/paid-advertising">paid ads</a>. Want real people on camera instead? See <a href="/services/influencer-marketing">influencer marketing</a>.</p>`,
       },
       {
         h: 'Video marketing that earns its keep',
@@ -284,6 +285,81 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: 'Can you make video for social media regularly?', a: 'Yes. We batch-shoot and edit a month or more of short video at a time, so you always have on-brand content ready to post.' },
     ],
     posts: ['video-marketing-for-small-business', 'short-form-video-for-small-business', 'how-to-plan-a-brand-video-on-a-budget'],
+  },
+  {
+    slug: 'influencer-marketing',
+    name: 'Influencer Marketing',
+    title: 'Influencer Marketing Agency in Houston | Because Marketing',
+    description:
+      'We build and run your influencer marketing program: marketing kits, creator search, outreach, contracts, payments, video, scheduling and reporting.',
+    kicker: 'Influencer Marketing',
+    headline: 'Get the right people <em>talking.</em>',
+    intro:
+      'People trust people more than they trust ads. We build your content creator program and run it from the first message to the final report, so you get real videos from the right creators without taking on another full-time job.',
+    answer: {
+      q: 'What does an influencer marketing agency do?',
+      a: 'An influencer marketing agency plans your content creator program and manages the people in it. Because Marketing develops the program, creates the marketing kits, identifies the right creators, performs the outreach, negotiates the engagement, presents contracts, oversees the transaction, manages the video content, schedules the releases, and monitors and reports on the results.',
+      points: ['Creators matched to your buyers', 'Contracts and payments handled', 'Every video reviewed before it posts', 'Results reported by creator'],
+    },
+    widget: 'creators',
+    // Shown by CreatorProgram.astro (which adds the phases) and listed in this page's Service schema.
+    deliverables: PHASES.flatMap((p) => p.steps),
+    outcomes: ['Trust you can’t buy in an ad', 'Video you can use everywhere', 'Your time back'],
+    sections: [
+      {
+        h: 'Why influencer marketing is worth doing right',
+        html: `<p>A creator brings two things an ad can’t: an audience that chose to listen, and a real person using your product. Shoppers get to see it in a real home, in real hands, explained the way a friend would.</p>
+<p>Bigger brands have already moved. The Interactive Advertising Bureau (IAB) projected U.S. creator ad spending at <strong>$37 billion for 2025, up 26% in a year</strong>, and 48% of the ad buyers it surveyed called creators a “must buy.” The top challenge they named was <strong>finding the right creators</strong>. <a href="https://www.iab.com/insights/2025-creator-economy-ad-spend-strategy-report" target="_blank" rel="noopener">See the IAB report</a>.</p>
+<p>That’s the opening for a smaller company. You don’t need a celebrity. You need a handful of people your buyers believe, a clear plan and somebody making sure it all happens.</p>`,
+      },
+      {
+        h: 'One video, many jobs',
+        html: `<p>A creator’s post is only the first use. When the contract includes the right to reuse it, the same video can work across your marketing:</p>
+<ul>
+<li><strong>On your website:</strong> product pages, landing pages and reviews.</li>
+<li><strong>In your ads:</strong> creator video as <a href="/services/paid-advertising">Meta, TikTok and YouTube ad creative</a>.</li>
+<li><strong>In your feed:</strong> weeks of posts for your own <a href="/services/social-media-marketing">social media</a>.</li>
+<li><strong>In your inbox:</strong> <a href="/services/email-marketing">email campaigns</a> and sales follow-up.</li>
+</ul>
+<p class="callout"><strong>Settle it before filming:</strong> where you can use the video, for how long and whether you can run it as an ad. Asking afterward usually costs more.</p>`,
+      },
+      {
+        h: 'Which creators fit your business?',
+        html: `<table><thead><tr><th>Creator</th><th>Good for</th><th>Watch for</th></tr></thead><tbody>
+<tr><td><strong>Your customers</strong></td><td>Honest stories and reviews from people who already bought</td><td>They need simple direction on filming</td></tr>
+<tr><td><strong>Local creators</strong></td><td>Showrooms, restaurants, events and home services</td><td>Followers who live outside your area</td></tr>
+<tr><td><strong>Niche experts</strong></td><td>Products that need explaining</td><td>Deals with your competitors</td></tr>
+<tr><td><strong>Video makers</strong></td><td>Content for your own ads and pages, with no post on their account</td><td>Usage rights and editing limits</td></tr>
+<tr><td><strong>Large influencers</strong></td><td>Launches that need reach quickly</td><td>Higher fees and less personal engagement</td></tr>
+</tbody></table>
+<p>Most programs mix two or three of these. We recommend the mix after we know your buyer, your margins and what you want to happen next.</p>`,
+      },
+    ],
+    compare: {
+      title: 'Three ways to run a creator program',
+      cols: ['Because Marketing', 'Do it yourself', 'Influencer software'],
+      pick: 0,
+      rows: [
+        { label: 'Finding creators', cells: ['Shortlisted and vetted for you', 'Your nights and weekends', 'A database you search'] },
+        { label: 'Outreach and rates', cells: ['We contact, follow up and negotiate', 'You message and haggle', 'Tools to send messages. You still negotiate'] },
+        { label: 'Contracts and payments', cells: ['Prepared, presented and tracked', 'You write and chase them', 'Often included. You run them'] },
+        { label: 'Video quality', cells: ['Kits, briefs and review on every video', 'Depends on your eye and your time', 'Usually up to you'] },
+        { label: 'Your time', cells: ['Choose creators, approve videos', 'All of it', 'Less, but someone has to run it'] },
+      ],
+    },
+    faqs: [
+      { q: 'How much does influencer marketing cost?', a: 'There are two costs: what creators are paid (fees, free product or both) and what it takes to run the program. Creator fees depend on audience size, the number of videos and how you want to reuse them. We set a budget with you first, then recruit to fit it. You get a clear quote before we contact anyone.' },
+      { q: 'What is a content creator program?', a: 'It’s a repeatable system for working with creators rather than a one-off post. It covers who you work with, what they receive, what they make, how they’re paid, when videos go live and how results are measured.' },
+      { q: 'Does influencer marketing work for small and local businesses?', a: 'It can. A local creator whose followers live near you may be a better fit than a national name. Starting with a small group lets you see which people and messages work before you spend more.' },
+      { q: 'What is a creator marketing kit?', a: 'A short package that tells creators what they need to represent you well: your brand story, product facts, talking points, what not to say, visual examples, required disclosures, links and discount codes.' },
+      { q: 'Do influencers have to say they were paid?', a: 'Yes, when the connection would matter to viewers and isn’t obvious. Payment and free product both count. The FTC says disclosures must be clear and easy to notice, and that brands should give creators guidance and monitor what they post. We build disclosure into the brief, the contract and our review. This is general information, not legal advice.' },
+      { q: 'Who owns the videos?', a: 'It depends on the contract, so we settle it up front. The agreement spells out who owns the video, where you can use it, for how long and whether you can run it as an ad.' },
+      { q: 'How do you measure results?', a: 'We choose the measures before launch. That usually means reach, engagement, link clicks, discount code sales and cost per video, reported by creator so you know who to work with again. Some sales can’t be traced to a single post, and we’ll tell you that too.' },
+      { q: 'Have you run creator content for a real brand?', a: 'Yes. With our sister company, Bedhead Marketing, we run the Instagram account for Suave, a mattress brand, and its creator reels feature six Texas lifestyle influencers filming the bed at home, in English and Spanish. You can see them on this page.' },
+    ],
+    tool: { href: '#program', label: 'See how it works' },
+    work: ['elvae-sleep', 'bedhead-marketing', 'cowboy-jack'],
+    posts: ['short-form-video-for-small-business', 'video-marketing-for-small-business', 'best-social-media-platforms-for-small-business'],
   },
   ...MORE_SERVICE_PAGES,
 ];
