@@ -105,6 +105,8 @@ export const SERVICES: Service[] = [
     blurb: 'Audits, 90-day plans and fractional CMO leadership before you spend another dollar.', more: { href: '/services/marketing-consulting#help-picker', label: 'Consultant or agency?' } },
   { slug: 'video-production', tag: 'Visuals that stop the scroll', href: '/services/video-production', name: 'Video, 3D & Graphic Design', short: 'Video & 3D', icon: 'play', group: 'Sell',
     blurb: 'Video production, 3D product renderings and graphics that stop the scroll.', more: { href: '/portfolio', label: 'See our work' } },
+  { slug: 'influencer-marketing', tag: 'Creators found and managed', href: '/services/influencer-marketing', name: 'Influencer Marketing', short: 'Influencers', icon: 'star', group: 'Sell',
+    blurb: 'A content creator program built and run for you, from outreach and contracts to video and reports.', more: { href: '/services/influencer-marketing#suave', label: 'See the Suave creator reels' } },
 ];
 
 /** The website grader has its own card in the menu, so the header leaves it out of the tool list. */

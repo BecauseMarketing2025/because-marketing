@@ -27,6 +27,7 @@ import HelpPicker from '../../components/tools/HelpPicker.astro';
 import PlanBuilder from '../../components/tools/PlanBuilder.astro';
 import CheckForm from '../../components/tools/CheckForm.astro';
 import GraderForm from '../../components/GraderForm.astro';
+import CreatorProgram from '../../components/creators/CreatorProgram.astro';
 import PackageBuilder from '../../components/tools/PackageBuilder.astro';
 
 export function getStaticPaths() {
@@ -37,7 +38,8 @@ const path = `/services/${s.slug}`;
 const crumbs = [{ name: 'Services', href: '/services' }, { name: s.name, href: path }];
 const myGroup = SERVICES.find((y) => y.slug === s.slug)?.group ?? 'Grow';
 const others = SERVICES.filter((x) => x.slug !== s.slug);
-const related = [...others.filter((x) => x.group === myGroup), ...others.filter((x) => x.group !== myGroup)].slice(0, 3);
+const relatedPicks = others.filter((x) => s.related?.includes(x.slug));
+const related = [...relatedPicks, ...others.filter((x) => x.group === myGroup), ...others.filter((x) => x.group !== myGroup)].filter((x, i, all) => all.indexOf(x) === i).slice(0, 3);
 const picked = (s.work ?? []).map((slug) => WORK.find((w) => w.slug === slug)).filter((w) => !!w);
 const work = [...picked, ...LISTED.filter((w) => !picked.includes(w))].slice(0, 3);
 const heroOverride = HERO_IMAGES[s.slug];
@@ -70,7 +72,7 @@ const ld = [
       {s.check
         ? <a class="btn btn--fire" href={`#${s.check}-check`}>{s.check === 'marketing' ? 'Get a marketing check' : 'Check my redesign'} <Icon name="arrow" /></a>
         : <a class="btn btn--fire" href={u('/project-submit-form')}>Get a plan <Icon name="arrow" /></a>}
-      {s.tool && <a class="btn btn--ghost" href={u(s.tool.href)}>{s.tool.label}</a>}
+      {s.tool && <a class="btn btn--ghost" href={s.tool.href.startsWith('#') ? s.tool.href : u(s.tool.href)}>{s.tool.label}</a>}
     </div>
   </PageHero>
 
@@ -83,6 +85,7 @@ const ld = [
   {s.widget === 'consult' && <HelpPicker />}
   {s.widget === 'plan' && <PlanBuilder />}
   {s.widget === 'packages' && <>{s.compare && <CompareTable {...s.compare} />}<PackageBuilder mode="full" /></>}
+  {s.widget === 'creators' && <CreatorProgram />}
   {s.widget === 'social-packages' && <PackageBuilder mode="social" />}
 
   {s.showcase && showcase.length > 0 && (
@@ -121,20 +124,22 @@ const ld = [
 
   {gallery && <Gallery {...gallery} />}
 
-  <section class="section--tight">
-    <div class="wrap">
-      <h2 class="h2">What you get</h2>
-      <div class="grid grid-3 dl">
-        {s.deliverables.map((d, i) => (
-          <div class="card card--glow" data-reveal style={`--d:${i % 3}`}>
-            <span class="dl__n">{String(i + 1).padStart(2, '0')}</span>
-            <h3 class="h3">{d.name}</h3>
-            <p class="muted">{d.text}</p>
-          </div>
-        ))}
+  {s.widget !== 'creators' && (
+    <section class="section--tight">
+      <div class="wrap">
+        <h2 class="h2">What you get</h2>
+        <div class="grid grid-3 dl">
+          {s.deliverables.map((d, i) => (
+            <div class="card card--glow" data-reveal style={`--d:${i % 3}`}>
+              <span class="dl__n">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="h3">{d.name}</h3>
+              <p class="muted">{d.text}</p>
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 
   {s.check && <CheckForm kind={s.check} />}
   {s.sections && <Sections sections={s.sections} />}
