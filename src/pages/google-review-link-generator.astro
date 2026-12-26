@@ -1,0 +1,24 @@
+---
+import CalcPage from '../components/CalcPage.astro';
+import ReviewLink from '../components/calc/ReviewLink.astro';
+const answer = {
+  q: 'How do I get a Google review link for my business?',
+  a: 'Open Google Maps on a computer, click your business and copy the address from the top of your browser. Paste it into the generator above and it makes a link that opens your Google review form, plus a QR code. If you manage your Google Business Profile, you can also copy a link there: choose Read reviews, then Get more reviews.',
+  points: ['Opens the review form directly', 'Works on phones and computers', 'QR code included', 'Free, no sign-up'],
+};
+const faqs = [
+  { q: 'Is this Google review link generator free?', a: 'Yes. The link, QR code, counter card and messages are free, with no sign-up. You only give us an email if you want the kit sent to you.' },
+  { q: 'Does the QR code expire?', a: 'No. The code holds your review link itself, with no tracking or middleman, so it works as long as Google keeps your review page at that link. If you ever move to a new Google Business Profile, make a new one.' },
+  { q: 'Can I make a link that leaves a 5-star review?', a: 'No, and you shouldn’t try. Customers choose their own rating. Ask for an honest review and make it easy to leave one.' },
+  { q: 'Can I offer a discount for a review?', a: 'No. Google doesn’t allow discounts, gifts or anything else in return for a review, for changing one or for taking one down.' },
+  { q: 'Can I ask only my happy customers?', a: 'No. Google’s rules don’t allow asking only the customers you expect to be positive, or steering unhappy ones away. Ask everyone the same way.' },
+  { q: 'Does my customer need a Google account?', a: 'Yes. Google asks people to sign in before they can post a review. Most people with a Gmail address or an Android phone already have an account.' },
+];
+const sections = [
+  { h: 'Where to use your review link', html: '<ul><li><strong>In a text, right after the job.</strong> The experience is fresh and the phone is already in their hand.</li><li><strong>On invoices and receipts.</strong> Add the QR code near the total or your thank-you line.</li><li><strong>At the front counter.</strong> Print the card and stand it where people pay.</li><li><strong>In your email signature.</strong> A short “How did we do?” with the link.</li><li><strong>On the truck or in the leave-behind folder.</strong> Handy for home service crews.</li></ul>' },
+  { h: 'How to get more reviews without breaking Google’s rules', html: '<p>Ask every customer, ask soon and reply to every review you get. Don’t pay for reviews, don’t write your own and don’t send only happy customers to Google. For more, read <a href="/post/get-reviews-like-now">how to get reviews like now</a> and the <a href="/post/google-business-profile-checklist">Google Business Profile checklist</a>.</p><p>Curious what more reviews could be worth? The <a href="/local-map-pack-calculator">map pack calculator</a> estimates the calls a top 3 spot on Google Maps brings in. Want it handled for you? Reviews are part of our <a href="/services/seo">local SEO services</a>.</p>' },
+];
+---
+<CalcPage title="Get your Google <em>review link.</em>" seoTitle="Google Review Link Generator" path="/google-review-link-generator" kicker="Google review link generator" lead="Paste your Google Maps address. Get a link that opens your review form, a QR code, a card to print and messages to send." description="Free Google review link generator for small businesses: a direct review link, a QR code, a counter card to print and messages to send." answer={answer} faqs={faqs} sections={sections} cta={{ title: 'Want reviews on autopilot?', text: 'We can set up a review request that goes out after every job. Book a free 15-minute call and we’ll talk it through.' }}>
+  <ReviewLink />
+</CalcPage>

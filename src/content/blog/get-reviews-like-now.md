@@ -1,17 +1,17 @@
 ---
 title: "Get Reviews...like NOW!"
 date: 2019-12-31T16:56:08.682Z
-updated: 2026-12-19T12:00:00.000Z
+updated: 2026-12-26T19:00:00.000Z
 excerpt: "TLDR; Care deeply about your online reputation and take action! Social proof produces one of the highest levels of conversion."
-description: "Social proof converts. Five ways to build your online reputation and get more Google and Yelp reviews from happy customers, without gaming the system."
+description: "Social proof converts. Five ways to build your online reputation and get more Google and Yelp reviews from your customers, without gaming the system."
 categories: ["marketing-cheat-codes"]
 minutes: 3
 cover: "/blog/covers/get-reviews-like-now.jpg"
 takeaways:
   - "Buyers lean on reviews to avoid a buying mistake, so reputation drives conversion."
-  - "Make it easy for happy clients to review you and give unhappy ones a private way to vent."
+  - "Ask every client for a review, make it easy, and give everyone a direct way to reach you when something goes wrong."
   - "Reply to every review and collect video testimonials."
-tool: "/marketing-roi-calculator"
+tool: "/google-review-link-generator"
 faq:
   - q: "How do I get more Google reviews?"
     a: "Ask every customer right after a good experience, send a direct review link by text or email, make it take less than a minute and reply to every review you receive."
@@ -33,11 +33,11 @@ faq:
 <li><em>Buyers rely on the opinions of others to feel more comfortable with making a purchasing decision (80% say they trust an online review as much as a personal referral).</em></li>
 </ul>
 <p><em>We are also starting to learn just how deeply a negative review can deter a shopper. One study found that a medical practice could lose up to 360 patients a year with one poor review!</em></p>
-<blockquote><p>If you accept that our online reputation is of critical importance to your digital growth (and you should), there's a few things you can do to improve it. I preface this by saying that we should not practice manipulation of review systems, rather <strong>take an active role in making sure our happy clients get their voices heard</strong>!</p></blockquote>
+<blockquote><p>If you accept that our online reputation is of critical importance to your digital growth (and you should), there's a few things you can do to improve it. I preface this by saying that we should not practice manipulation of review systems, rather <strong>take an active role in asking every client to share an honest opinion</strong>!</p></blockquote>
 <h2>5 ways to get more reviews</h2>
 <p><strong>1) Claim your Google Business &amp; Yelp Business pages and develop them out.</strong> You'd be surprised how many fail to do this first step. Google will often list your business online without your awareness!</p>
-<p><strong>2) Install mechanisms that give unsatisfied clients a means to provide feedback - i.e. "vent".</strong> Unhappy clients usually feel helpless and turn to leaving bad (and detailed) reviews at a much higher rate than happy clients will leave a good one! Give them a way to voice their opinion without making a public display. Most just want to be heard. Bonus: Provide a pathway to address issues had by unsatisfied customers and they may turn out to be your best clients.</p>
-<p><strong>3) Create a system that fast-tracks your happy clients to review your business by making it easy!</strong> Most customers are silently satisfied, which means their expectations were met or exceeded in the buying process, yet are not compelled to discuss it publicly. We need to provide both a reason and an easy method for these people to express this as it's the most accurate representation of our client experience.</p>
+<p><strong>2) Give every client an easy way to reach you when something goes wrong.</strong> Unhappy clients usually feel helpless, and a public review can look like their only option. Put a direct phone number or email on every invoice and follow-up message, and answer it. Offer this to everyone, next to your review link and never in place of it. Google doesn't allow businesses to steer unhappy customers away from leaving a review. Bonus: when you fix the problem well, those customers may turn out to be your best clients.</p>
+<p><strong>3) Ask every client, and make it easy.</strong> Most customers are silently satisfied. Their expectations were met or exceeded, but nothing prompts them to say so publicly. So ask all of them, right after the job, with a link that opens your review form. Asking only the ones you expect to be happy breaks Google's rules. Our <a href="/google-review-link-generator">free Google review link generator</a> makes the link, a QR code, a counter card and a message to send.</p>
 <p><strong>4) Be active with your reviewers, positive or negative.</strong> Responding authentically and professionally helps humanize your organization, show that you listen to clients that had a poor experience and have gratitude for those that had a positive one.</p>
 <p><strong>5) Get video testimonials.</strong> A written testimonial on your website is fine, but isn't enough. Most understand that text on your website is not a "verified system" and can be manipulated. A genuine video testimonial from a satisfied customer is one of the most powerful forces in marketing.</p>
 <h2>Your next step</h2>

@@ -55,7 +55,7 @@ faq:
 <p>That last one is common. Many "marketing problems" are really follow-up problems. A good consultant looks at the whole path from first click to signed deal, including your <a href="/post/small-business-sales-process">sales process</a>.</p>
 <h2>When you don't need one</h2>
 <ul>
-<li><strong>You haven't done the basics.</strong> Claim your Google Business Profile, make your website clear and ask happy customers for reviews. Our <a href="/post/how-to-start-marketing-a-new-business">guide to marketing a new business</a> covers the order.</li>
+<li><strong>You haven't done the basics.</strong> Claim your Google Business Profile, make your website clear and ask every customer for a review. Our <a href="/post/how-to-start-marketing-a-new-business">guide to marketing a new business</a> covers the order.</li>
 <li><strong>You already know the plan.</strong> If you only need hands to carry it out, hire a specialist or an agency.</li>
 <li><strong>Nobody has time to act on it.</strong> A plan no one runs is money wasted. Free up a person, or a budget, first.</li>
 </ul>

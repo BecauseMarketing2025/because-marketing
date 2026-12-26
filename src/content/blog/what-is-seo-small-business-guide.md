@@ -43,7 +43,7 @@ faq:
 <li>Claim and complete your Google Business Profile.</li>
 <li>Give each core service its own page with a clear title and helpful answers.</li>
 <li>Make sure your site is fast and easy to use on a phone.</li>
-<li>Ask every happy customer for a review.</li>
+<li>Ask every customer for a review.</li>
 <li>Connect Google Search Console so you can see which searches find you.</li>
 <li>Publish helpful articles that answer real customer questions, then link them to your service pages.</li>
 </ol>

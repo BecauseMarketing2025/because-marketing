@@ -36,7 +36,7 @@ faq:
 <h3>4. Take payments and deposits</h3>
 <p>Online deposits secure bookings. Online invoices get paid faster. Product and gift card sales open a new revenue stream.</p>
 <h3>5. Collect reviews</h3>
-<p>A simple "review us" page with direct links makes it easy for happy customers to post on Google. See <a href="/post/get-reviews-like-now">how to get reviews like now</a>.</p>
+<p>A simple "review us" page with direct links makes it easy for customers to post on Google. See <a href="/post/get-reviews-like-now">how to get reviews like now</a>.</p>
 <figure><img src="/blog/img/ways-to-use-your-website-to-grow-your-business/reputation-dashboard.jpg" alt="Online reputation dashboard showing an overall rating, review count and recent activity" width="751" height="798" loading="lazy" decoding="async"><figcaption>Review collection and reporting can run alongside your website, so your reputation grows on autopilot.</figcaption></figure>
 <h3>6. Recruit great people</h3>
 <p>A careers page that shows your culture, benefits and open roles attracts better applicants than a job board listing alone.</p>

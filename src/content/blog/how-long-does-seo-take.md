@@ -49,7 +49,7 @@ faq:
 <li>Fix technical issues first, because everything else depends on them.</li>
 <li>Target specific, lower-competition searches before broad ones.</li>
 <li>Build a page for every core service, and articles that answer real questions.</li>
-<li>Ask every happy customer for a review.</li>
+<li>Ask every customer for a review.</li>
 <li>Run Google Ads in parallel so leads come in while SEO builds. See <a href="/post/google-ads-vs-facebook-ads-for-small-business">Google Ads vs. Facebook Ads</a>.</li>
 </ul>
 <h2>A warning about guarantees</h2>

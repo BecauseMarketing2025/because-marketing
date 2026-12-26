@@ -35,7 +35,7 @@ faq:
 </ul>
 <p>Keep your name, address and phone number identical everywhere they appear online, from Yelp to industry directories. Consistency builds trust with Google.</p>
 <h2>Step 3: Choose categories carefully</h2>
-<p>Your primary category is the strongest signal you control. Pick the most specific category that describes your main business ("Emergency plumber" or "Marketing agency" rather than a broad parent category). Then add secondary categories for other real services. Look at the top three competitors on the map to see which categories they use.</p>
+<p>Your primary category is the strongest signal you control. Pick the most specific category that describes your main business ("Emergency plumber" or "Marketing agency" rather than a broad parent category). Then add secondary categories for other real services. Look at the top three competitors on the map to see which categories they use. Plumbers, we go further in our guide to <a href="/industries/plumbers">SEO for plumbers</a>.</p>
 <h2>Step 4: Fill out every section</h2>
 <ul>
 <li><strong>Services:</strong> list each service with a short description in the words customers use.</li>
@@ -48,7 +48,7 @@ faq:
 <h2>Step 6: Build a review engine</h2>
 <p>Reviews influence both your ranking and whether someone calls. The goal is a steady stream, not a burst.</p>
 <ol>
-<li>Ask every customer, right after a job well done, with a direct review link.</li>
+<li>Ask every customer, right after a job well done, with a direct review link. Our <a href="/google-review-link-generator">free review link maker</a> gives you one, plus a QR code.</li>
 <li>Send the link by text, because that's where people actually respond.</li>
 <li>Reply to every review, good or bad, within a few days.</li>
 <li>Never offer discounts or gifts for reviews, and never ask only the customers you expect to be happy. Both break Google's policies.</li>

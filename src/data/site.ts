@@ -114,7 +114,7 @@ export const SERVICES: Service[] = [
 
 /** The website grader has its own card in the menu, so the header leaves it out of the tool list. */
 export const GRADER = '/website-grader';
-// The Tools menu's columns, two each; every tool below except the grader (it has the banner) names its `group`.
+// The Tools menu's columns, two or three each; every tool below except the grader (it has the banner) names its `group`.
 export const TOOL_GROUPS = ['Budget', 'Channels', 'Website & SEO', 'Maps & AI search'] as const;
 export const TOOLS = [
   { href: GRADER, name: 'Website Grader', blurb: 'Enter your web address. Get a grade and your top fixes.', icon: 'bolt' },
@@ -125,6 +125,7 @@ export const TOOLS = [
   { href: '/social-media-management-estimator', name: 'Social Media Time Calculator', short: 'Social Media Calculator', blurb: 'What DIY social really costs you.', icon: 'chat', group: 'Channels' },
   { href: '/seo-traffic-value-calculator', name: 'SEO Traffic Value Calculator', short: 'SEO Calculator', blurb: 'What ranking higher on Google is worth.', icon: 'search', group: 'Website & SEO' },
   { href: '/aeo-readiness-score', name: 'AEO Readiness Score', blurb: 'Will ChatGPT and Google’s AI recommend you?', icon: 'ai', group: 'Maps & AI search' },
+  { href: '/google-review-link-generator', name: 'Google Review Link Generator', short: 'Google Review Link', blurb: 'A review link, QR code and counter card in seconds.', icon: 'star', group: 'Maps & AI search' },
   { href: '/local-map-pack-calculator', name: 'Local Map Pack Calculator', short: 'Map Pack Calculator', blurb: 'What a top 3 spot on Google Maps brings in.', icon: 'pin', group: 'Maps & AI search' },
 ];
 

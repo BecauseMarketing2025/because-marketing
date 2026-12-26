@@ -81,7 +81,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       'If you can’t get someone’s attention, you’ve got nothing. We build lead systems that get you found, get you clicked and get your phone ringing, and we measure every step so you know exactly what each lead costs.',
     deliverables: [
       { name: 'Local & technical SEO', text: 'On-page SEO checklists, schema markup, site speed and Google Search Console set up right.' },
-      { name: 'Google Business & reviews', text: 'Claim, build out and grow your profile, with a system that fast-tracks happy clients to leave reviews.' },
+      { name: 'Google Business & reviews', text: 'Claim, build out and grow your profile, with a simple system that asks every client for a review.' },
       { name: 'Paid ads', text: 'Google and Meta campaigns with split testing: small bake-off budgets first, then scale the winner.' },
       { name: 'Landing pages', text: 'Offer-specific pages built to convert, not just to look good.' },
       { name: 'Retargeting', text: 'Bring back the people who clicked but didn’t call.' },
@@ -125,7 +125,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     sections: [
       {
         h: 'Local SEO around Houston',
-        html: `<p>Local searches change from one side of town to the other, so we plan them by area. See how we approach <a href="/katy-marketing-agency#katy-seo">SEO in Katy, TX</a>, or find your part of town in the <a href="/houston-areas-we-serve">Houston areas we serve</a>.</p>`,
+        html: `<p>Local searches change from one side of town to the other, so we plan them by area. See how we approach <a href="/katy-marketing-agency#katy-seo">SEO in Katy, TX</a>, or find your part of town in the <a href="/houston-areas-we-serve">Houston areas we serve</a>. Run a plumbing company? See our <a href="/industries/plumbers">SEO for plumbers</a>.</p>`,
       },
     ],
     tool: { href: '/marketing-roi-calculator', label: 'What new leads are worth' },

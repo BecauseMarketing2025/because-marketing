@@ -1,0 +1,218 @@
+---
+// Google review link generator: link, QR code, printable counter card and messages. The logic is in src/data/review-link.ts.
+import Icon from '../Icon.astro';
+import EmailResults from './EmailResults.astro';
+---
+<div class="calc rl" data-review>
+  <form class="card rl__form" data-form novalidate>
+    <div class="field">
+      <label for="rl-biz">Business name</label>
+      <input class="input" id="rl-biz" autocomplete="organization" maxlength="60" placeholder="Your Business" />
+    </div>
+    <div class="field">
+      <label for="rl-src">Your Google Maps address or review link</label>
+      <input class="input" id="rl-src" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="https://www.google.com/maps/place/…" aria-describedby="rl-err rl-how" required />
+    </div>
+    <p class="rl__err" id="rl-err" role="alert" data-o="err"></p>
+    <button class="btn btn--fire" type="submit">Make my review link <Icon name="arrow" /></button>
+    <div class="rl__how" id="rl-how">
+      <p><strong>Where to find it</strong></p>
+      <ol>
+        <li>On a computer, open <a href="https://www.google.com/maps" target="_blank" rel="noopener">Google Maps</a> and search for your business.</li>
+        <li>Click your business so its panel opens.</li>
+        <li>Copy the whole address from the top of your browser and paste it here.</li>
+      </ol>
+      <p>Already have a g.page review link or a Place ID? Those work too.</p>
+    </div>
+  </form>
+  <div class="calc__res rl__res">
+    <div data-view="start">
+      <p class="kicker">What you’ll get</p>
+      <p class="rl__h">Everything you need to ask for a review.</p>
+      <ul class="rl__what">
+        <li><Icon name="check" /><span><strong>A direct link</strong>Opens your Google review form in one tap.</span></li>
+        <li><Icon name="check" /><span><strong>A QR code</strong>For receipts, invoices, trucks and front counters.</span></li>
+        <li><Icon name="check" /><span><strong>A counter card</strong>With your business name, ready to print.</span></li>
+        <li><Icon name="check" /><span><strong>Messages to send</strong>A text and an email, already written.</span></li>
+      </ul>
+      <p class="calc__note">Free, no email needed. What you paste stays in your browser.</p>
+    </div>
+    <div data-view="done" hidden tabindex="-1">
+      <p class="kicker">Your review link</p>
+      <p class="rl__link" data-o="link"></p>
+      <div class="btn-row">
+        <button class="btn btn--fire btn--sm" type="button" data-copy="link">Copy link</button>
+        <a class="btn btn--ghost btn--sm" data-o="open" target="_blank" rel="noopener">Test it</a>
+      </div>
+      <p class="calc__note">Test it before you print anything. Check that your business name shows on the review form.</p>
+      <div class="rl__qr">
+        <div class="rl__code" data-o="qr" role="img" aria-label="QR code for your review link"></div>
+        <div>
+          <p class="rl__h">QR code and counter card</p>
+          <div class="btn-row">
+            <button class="btn btn--ghost btn--sm" type="button" data-png>Download QR code</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-print>Print counter card</button>
+          </div>
+        </div>
+      </div>
+      {[['text', 'Text message'], ['email', 'Email']].map(([k, l]) => (
+        <div class="rl__msg">
+          <div><p class="rl__h">{l}</p><button class="btn btn--ghost btn--sm" type="button" data-copy={k}>Copy</button></div>
+          <p data-o={k}></p>
+        </div>
+      ))}
+      <p class="calc__note">Send it to every customer, not just the happy ones, and never offer anything in return. Google doesn’t allow either.</p>
+    </div>
+  </div>
+  <input type="hidden" data-i="link" />
+</div>
+<div data-review-email hidden>
+  <EmailResults name="review-kit" from="[data-review]" prefix="review_" title="Email me my review kit" note="Your link, both messages and a way back to your QR code and card. Optional." />
+</div>
+<script>
+  import qrcode from 'qrcode-generator';
+  import { reviewLink, linkKey, fromKey, MESSAGES } from '../../data/review-link';
+  const root = document.querySelector<HTMLElement>('[data-review]')!;
+  const o = (s: string) => root.querySelector<HTMLElement>(`[data-o="${s}"]`)!;
+  const biz = root.querySelector<HTMLInputElement>('#rl-biz')!;
+  const src = root.querySelector<HTMLInputElement>('#rl-src')!;
+  const ERR = {
+    empty: 'Paste your Google Maps address or review link first.',
+    short: 'That’s a short share link, and we can’t see where it goes. Open it on a computer, then copy the full address from the top of your browser.',
+    search: 'We couldn’t find a business in that address. In Google Maps, click your business so its panel opens, then copy the address again.',
+    unknown: 'That doesn’t look like a Google Maps address or review link. Follow the steps below and try again.',
+  };
+  let link = '';
+  const name = () => biz.value.trim() || 'our business';
+  const track = (action: string) => (window as any).gtag?.('event', 'review_link', { action });
+
+  function code() {
+    const q = qrcode(0, 'M');
+    q.addData(link);
+    q.make();
+    return q;
+  }
+  // Drawn as one path so it stays sharp at any print size.
+  function svg() {
+    const q = code(), n = q.getModuleCount(), m = 4;
+    let d = '';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x + m} ${y + m}h1v1h-1z`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n + m * 2} ${n + m * 2}" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${n + m * 2}v${n + m * 2}H0z"/><path d="${d}"/></svg>`;
+  }
+  function messages() {
+    if (!link) return;
+    o('text').textContent = MESSAGES.text(name(), link);
+    o('email').textContent = MESSAGES.email(name(), link);
+  }
+  function show(url: string, move = true) {
+    link = url;
+    o('link').textContent = url;
+    (o('open') as HTMLAnchorElement).href = url;
+    o('qr').innerHTML = svg();
+    messages();
+    root.querySelector<HTMLInputElement>('[data-i="link"]')!.value = url;
+    root.querySelector<HTMLElement>('[data-view="start"]')!.hidden = true;
+    const done = root.querySelector<HTMLElement>('[data-view="done"]')!;
+    done.hidden = false;
+    document.querySelector<HTMLElement>('[data-review-email]')!.hidden = false;
+    if (!move) return;
+    done.focus({ preventScroll: true });
+    done.closest('.rl__res')!.scrollIntoView({ block: innerWidth <= 900 ? 'start' : 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+
+  root.querySelector('[data-form]')!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const r = reviewLink(src.value);
+    const bad = 'error' in r;
+    o('err').textContent = bad ? ERR[r.error] : '';
+    src.setAttribute('aria-invalid', String(bad));
+    if (bad) { src.focus(); return; }
+    show(r.link);
+    track('make');
+  });
+  biz.addEventListener('input', messages);
+
+  root.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
+    const label = b.textContent;
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(o(b.dataset.copy!).textContent!); b.textContent = 'Copied!'; } catch { b.textContent = 'Select and copy it'; }
+      setTimeout(() => { b.textContent = label; }, 1800);
+    });
+  });
+
+  root.querySelector('[data-png]')!.addEventListener('click', () => {
+    const q = code(), n = q.getModuleCount(), m = 4, cell = Math.ceil(1200 / (n + m * 2)), size = (n + m * 2) * cell;
+    const c = document.createElement('canvas');
+    c.width = c.height = size;
+    const g = c.getContext('2d')!;
+    g.fillStyle = '#fff'; g.fillRect(0, 0, size, size);
+    g.fillStyle = '#000';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) g.fillRect((x + m) * cell, (y + m) * cell, cell, cell);
+    const a = document.createElement('a');
+    a.href = c.toDataURL('image/png');
+    a.download = 'google-review-qr-code.png';
+    a.click();
+    track('qr');
+  });
+
+  // The card prints from its own hidden frame, so the rest of the page never reaches the printer.
+  root.querySelector('[data-print]')!.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.title = 'Counter card';
+    f.style.cssText = 'position:fixed;width:0;height:0;border:0;visibility:hidden';
+    document.body.append(f);
+    const d = f.contentDocument!;
+    d.title = 'Google review card';
+    const st = d.createElement('style');
+    st.textContent = `@page{margin:.5in}*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#111;text-align:center}
+      .card{width:4in;height:6in;margin:0 auto;padding:.4in .35in;border:1px dashed #bbb;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+      h1{font-size:30pt;line-height:1.05;margin:0}.biz{font-size:15pt;font-weight:700;margin:0;overflow-wrap:anywhere}.qr{width:2.7in}.qr svg{display:block;width:100%}p{font-size:13pt;line-height:1.35;margin:0}`;
+    d.head.append(st);
+    const card = d.createElement('div');
+    card.className = 'card';
+    const add = (tag: string, cls: string, text = '') => { const el = d.createElement(tag); el.className = cls; el.textContent = text; card.append(el); return el; };
+    add('p', 'biz', biz.value.trim());
+    add('h1', '', 'How did we do?');
+    add('div', 'qr').innerHTML = svg();
+    add('p', '', 'Point your phone’s camera at the code to leave us a Google review.');
+    d.body.append(card);
+    const w = f.contentWindow!;
+    w.addEventListener('afterprint', () => f.remove());
+    w.focus();
+    w.print();
+    track('card');
+  });
+
+  // The emailed kit links back here: ?place=<Place ID or g.page id>.
+  const key = new URLSearchParams(location.search).get('place');
+  const saved = key && fromKey(key);
+  if (saved) { src.value = saved; show(saved, false); }
+</script>
+<style>
+  .rl [hidden] { display: none; }
+  .rl__form { display: grid; gap: 16px; }
+  .rl__form .field label { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .rl__form > .btn { width: 100%; }
+  .rl__err { margin: 0; color: var(--fire-3); font-weight: 600; font-size: 14.5px; }
+  .rl__err:empty { display: none; }
+  .rl__how { padding-top: 16px; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+  .rl__how p { margin: 0; } .rl__how strong { color: var(--ink); }
+  .rl__how ol { margin: 10px 0 14px; padding-left: 20px; display: grid; gap: 8px; }
+  .rl__how a { color: var(--fire-3); }
+  .rl__res { min-width: 0; }
+  .rl__res > div:focus { outline: none; }
+  .rl__h { font: 800 clamp(18px, 1.6vw, 22px)/1.15 var(--display); margin: 0 0 12px; }
+  .rl__what { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 16px; }
+  .rl__what li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; font-size: 14.5px; color: var(--ink-2); }
+  .rl__what :global(svg) { width: 20px; color: var(--fire-3); }
+  .rl__what strong { display: block; color: var(--ink); font-size: 16px; }
+  .rl__link { margin: 0 0 16px; padding: 14px 16px; border: 1px solid var(--line-2); border-radius: 14px; background: rgba(0, 0, 0, .25); color: var(--ink); font-weight: 600; overflow-wrap: anywhere; user-select: all; }
+  .rl__qr { display: grid; grid-template-columns: 150px 1fr; gap: 22px; align-items: center; margin: 26px 0; padding: 22px 0; border-block: 1px solid var(--line); }
+  .rl__code { background: #fff; border-radius: 12px; overflow: hidden; }
+  .rl__code :global(svg) { display: block; width: 100%; height: auto; }
+  .rl__msg + .rl__msg { margin-top: 20px; }
+  .rl__msg > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .rl__msg .rl__h { margin: 0; }
+  .rl__msg > p { margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, .025); font-size: 14.5px; line-height: 1.5; color: var(--ink-2); white-space: pre-line; overflow-wrap: anywhere; }
+  @media (max-width: 420px) { .rl__qr { grid-template-columns: 1fr; } .rl__code { width: 170px; } }
+</style>

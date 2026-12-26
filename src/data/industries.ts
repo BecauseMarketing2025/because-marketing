@@ -29,6 +29,8 @@ export type Industry = {
   /** Past clients in this industry without a full case study. */
   clients?: { title: string; lead?: string; items: ClientItem[] };
   posts: string[];
+  /** Short lead form above the FAQ, also the first hero button. */
+  check?: 'plumber';
   faqs: { q: string; a: string }[];
 };
 
@@ -62,7 +64,7 @@ export const INDUSTRIES: Industry[] = [
     ],
     playbook: [
       { name: 'Fix the profile', text: 'Complete every Google Business field, categories and service areas, plus real job photos.' },
-      { name: 'Turn on reviews', text: 'An automatic text or email asking every happy customer for a Google review.' },
+      { name: 'Turn on reviews', text: 'An automatic text or email asking every customer for a Google review.' },
       { name: 'Build service-city pages', text: 'Water heater repair in Katy, drain cleaning in Cypress, and so on.' },
       { name: 'Add pay-per-lead ads', text: 'Local Services Ads and tight Google Search campaigns.' },
       { name: 'Answer in minutes', text: 'Call tracking, instant text-back and a simple follow-up script.' },
@@ -141,6 +143,7 @@ export const INDUSTRIES: Industry[] = [
     work: ['truly-guided-plumbing'],
     services: ['/services/seo', '/services/paid-advertising', '/websites'],
     tool: { href: '/local-map-pack-calculator', label: 'What’s a map spot worth?' },
+    check: 'plumber',
     posts: ['local-seo-for-plumbers-and-home-service-businesses', 'google-business-profile-checklist', 'speed-to-lead-lead-response-time'],
     faqs: [
       { q: 'How much does SEO for plumbers cost?', a: 'It depends on your market, how many services and areas you want to rank for and the shape your website is in today. We quote after a free 15-minute call, so you pay for the work you need. As a check, compare the monthly cost to the profit on the extra jobs you’d need to cover it.' },

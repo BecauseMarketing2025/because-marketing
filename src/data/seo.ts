@@ -60,6 +60,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
     description: 'See how many hours a month your business spends on social media and what that time really costs, based on platforms, posting and your hourly value.',
   },
   '/seo-traffic-value-calculator': { description: 'Free SEO calculator: see the visitors, leads and revenue a higher Google ranking brings, adjusted for AI Overviews, and what it would cost in ads.' },
+  '/google-review-link-generator': { title: 'Free Google Review Link Generator + QR Code', description: 'Make a Google review link for your business, plus a QR code, a counter card to print and a message to send customers. Free, with no sign-up.' },
   '/website-grader': { title: 'Free Website Grader: Check Speed, SEO & Ease of Use', description: 'Free website grader for small businesses: enter your web address and get a grade for phone speed, search basics and ease of use, plus what to fix first.' },
   '/aeo-readiness-score': { description: 'Free AEO readiness score: see how likely ChatGPT, Google AI Overviews and Perplexity are to cite your business, with your top fixes.' },
   '/local-map-pack-calculator': { description: 'Free local map pack calculator: the calls and revenue a top 3 Google Maps spot brings, and the reviews it takes to get there.' },
@@ -101,7 +102,14 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
   '/post/how-to-choose-an-seo-company-in-katy': { description: 'How to choose the best SEO company in Katy, TX: ten questions to ask any agency or consultant, red flags to avoid and what local SEO should include.' },
   '/post/how-to-start-marketing-a-new-business': { description: 'How to start marketing a new business: a practical 90-day plan for your customer, brand, website, Google Business Profile, reviews and first campaigns.' },
   '/post/how-to-track-traffic-from-ai-search': { description: 'How to track traffic from ChatGPT, Perplexity, Gemini and AI Overviews: the GA4 AI Assistant channel, Search Console’s AI report and lead tracking.' },
-  '/post/marketing-ideas-for-small-business': { description: '52 practical marketing ideas for small businesses, from free Google tricks to local campaigns. Filter by budget, time and goal to build this month’s plan.' },
+  '/post/local-seo-for-plumbers-and-home-service-businesses': {
+    title: 'Local SEO for Plumbers: A Houston Agency’s Playbook',
+    description: 'Local SEO for plumbers, step by step: Google Maps, service and area pages, reviews and call tracking, with Houston examples and a job-value calculation.',
+  },
+  '/post/marketing-ideas-for-small-business': {
+    title: 'Small Business Marketing: 52 Ideas and a Simple Plan',
+    description: 'How to market a small business in six steps, plus 52 marketing ideas you can filter by budget, time and goal. Start with the free ones this week.',
+  },
   '/post/video-marketing-for-small-business': { description: 'Video marketing for small business: the types that work, where to post them, phone vs. professional production, ideal length and how to measure results.' },
   '/post/what-does-a-branding-agency-do': { description: 'What does a branding agency do? Strategy, naming, logo, visual identity and guidelines explained, plus agency vs. graphic designer and what to ask first.' },
   '/post/what-is-a-happiness-guarantee': { description: 'What is a happiness guarantee? How they work, why companies offer them, what to look for in the fine print and how the Because Marketing one works.' },

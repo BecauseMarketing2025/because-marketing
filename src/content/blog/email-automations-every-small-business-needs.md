@@ -32,7 +32,7 @@ faq:
 <p><strong>Job:</strong> keep the conversation going. A short check-in a couple of days later ("Any questions on the quote?"), a second with a review or project photo a few days after that, and a final friendly note before the quote expires. Stop the moment they reply. Many jobs are won simply because you were the one who followed up.</p>
 <h2>4. The review request</h2>
 <p><strong>Trigger:</strong> a job is completed or an order is delivered.</p>
-<p><strong>Job:</strong> make it easy for happy customers to say so. Thank them, then include a direct link to your Google review page. Send a reminder a few days later if they haven't left one. Pair this with a text message for the best response. See <a href="/post/get-reviews-like-now">Get Reviews...like NOW!</a> for more.</p>
+<p><strong>Job:</strong> make it easy for customers to share their experience. Thank them, then include a direct link to your Google review page. Send a reminder a few days later if they haven't left one. Pair this with a text message for the best response. See <a href="/post/get-reviews-like-now">Get Reviews...like NOW!</a> for more.</p>
 <h2>5. The win-back email</h2>
 <p><strong>Trigger:</strong> a customer hasn't bought or booked in a while.</p>
 <p><strong>Job:</strong> bring them back. Remind them of seasonal needs ("It's been a year since your AC tune-up"), share what's new or offer a returning-customer perk. Past customers already trust you, which makes them the cheapest sale you'll ever make.</p>

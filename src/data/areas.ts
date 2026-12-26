@@ -215,7 +215,7 @@ export const AREAS: AreaPage[] = [
     plays: [
       { name: 'Community-by-community SEO', text: 'Useful pages for the master-planned neighborhoods you serve, not one vague “Houston area” page.', href: seo },
       { name: 'Family-friendly websites', text: 'Prices, hours, age ranges and booking where a busy parent can find them.', href: web },
-      { name: 'Review habits', text: 'A simple text after each visit that turns happy families into public proof.', href: leads },
+      { name: 'Review habits', text: 'A simple text after each visit that invites every family to leave a review.', href: leads },
       { name: 'Local social', text: 'Posts about schools, seasons and people in Cy-Fair, not generic stock tips.', href: social },
     ],
     idea: { name: 'The school-calendar plan', text: 'Life in Cy-Fair runs on the school year. Your marketing can run on it too.', steps: ['Mark back-to-school, breaks, sports seasons and summer on one calendar.', 'Match an offer to each: checkups in July, tutoring in October, camps in February.', 'Schedule the posts, emails and ads a month ahead of each date.'] },
@@ -276,7 +276,7 @@ export const AREAS: AreaPage[] = [
     searches: ['tree trimming kingwood tx', 'kingwood family law attorney', 'generator installation 77345', 'best breakfast kingwood'],
     faqs: [
       { q: 'Should my business say Kingwood or Houston?', a: 'Lead with Kingwood. It’s how locals search and speak. We mention Houston as well, because your address and some searches use it.' },
-      { q: 'How do I get more reviews in a small community?', a: 'Ask every happy customer the same day, with a direct link, and reply to each review by name. Never pay for reviews or write your own.' },
+      { q: 'How do I get more reviews in a small community?', a: 'Ask every customer the same day, with a direct link, and reply to each review by name. Never pay for reviews or write your own.' },
       { q: 'Will a redesign hurt my Google rankings?', a: 'It can if pages disappear or addresses change without redirects. We keep a full list of your current pages and redirect every one, then check them after launch.' },
     ],
     near: ['humble-atascocita', 'spring', 'conroe', 'baytown'], industries: ['home-services', 'real-estate', 'therapists-healthcare'],

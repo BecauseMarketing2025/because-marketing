@@ -39,6 +39,8 @@ const FORMS = {
   'seo-estimate': { label: 'SEO cost calculator', subject: (f) => `Your SEO cost estimate, ${f}`, calc: seoCost_, field: 'seo_summary', email: confirmSeo_ },
   // Website grader: the page posts its four scores and the ids of the fixes, grade_() rebuilds the report here.
   'website-grade': { label: 'Website grader', subject: (f) => `Your website report, ${f}`, calc: grade_, field: 'grade_summary', email: confirmGrade_ },
+  // Google review link generator: the page posts only the link, reviewKit_() checks it and writes the messages here.
+  'review-kit': { label: 'Google review kit', subject: (f) => `Your Google review kit, ${f}`, calc: reviewKit_, field: 'review_summary', email: confirmReviewKit_ },
   // Short "take a look for me" forms (consulting page + post, redesign page + checklist). Until this version is
   // deployed they still arrive, labelled "Start a project".
   'marketing-check': { label: 'Marketing check', subject: (f) => `We've got your marketing check request, ${f}` },
@@ -55,7 +57,7 @@ const FIELDS = [
   ['inspiration', 'Sites they love'], ['competitors', 'Competitors'], ['assets', 'Already has'],
   ['features', 'Features needed'], ['timing_budget', 'Launch date & budget'], ['chat_history', 'Asked the chat'],
   ['roi_summary', 'ROI calculator'], ['seo_summary', 'SEO cost calculator'], ['package', 'Package'],
-  ['grade_summary', 'Website grader'],
+  ['grade_summary', 'Website grader'], ['review_summary', 'Google review link'],
 ];
 // ROI calculator sliders: [min, max], same as src/components/calc/RoiCalc.astro.
 const ROI_RANGES = { spend: [250, 50000], ticket: [25, 50000], margin: [5, 95], cpl: [5, 1000], close: [1, 80], repeat: [0, 90], times: [1, 30], refer: [0, 50] };
@@ -370,6 +372,43 @@ function confirmGrade_(form, data, first, r) {
     body: `Hi ${first},\n\nYour website grade: ${r.letter} (${r.score} out of 100)\n\n${r.scores.map((x) => `${x[0]}: ${x[1]}`).join('\n')}\n\n` +
       (list.length ? `What to fix, most important first:\n\n${list.map((x, i) => `${i + 1}. ${x[0]}. ${x[1]}`).join('\n')}\n\n` : '') +
       `Want help? Book a free 15-minute call: ${CONFIG.CALENDLY}\nCheck again: ${r.link}\n\nThe Because Marketing team\n${CONFIG.SITE}`,
+  });
+}
+
+/** Accepts only the two link shapes src/data/review-link.ts makes. Returns null for anything else. */
+function reviewKit_(data) {
+  const link = String(data.review_link || '');
+  const m = link.match(/^https:\/\/search\.google\.com\/local\/writereview\?placeid=(ChIJ[\w-]{23})$/) || link.match(/^https:\/\/g\.page\/r\/([\w-]{10,40})\/review$/);
+  if (!m) return null;
+  return { link, tool: `${CONFIG.SITE}/google-review-link-generator?place=${m[1]}`, rows: [['Review link', link]] };
+}
+
+function confirmReviewKit_(form, data, first, kit) {
+  // Same wording as MESSAGES in src/data/review-link.ts.
+  const text = `Hi, thanks for choosing us. Would you share how it went in a quick Google review? It takes about a minute: ${kit.link}`;
+  const mail = `Hi,\n\nThank you for choosing us. We’d like to hear how it went, good or bad. Would you leave us a short Google review?\n\n${kit.link}\n\nIf anything wasn’t right, reply to this email and we’ll look into it.\n\nThank you`;
+  const html = shell_({
+    preheader: 'Your review link, plus a text and an email to send.',
+    kicker: 'Your Google review kit',
+    title: 'Ask every<br><span style="color:#FF6A13">customer.</span>',
+    body:
+      `<p style="margin:0 0 16px">Hi ${esc_(first)},</p>` +
+      `<p style="margin:0 0 18px">Here’s your Google review link and two messages you can copy. Open the link once to check that it shows your business.</p>` +
+      table_([['Review link', kit.link], ['Text message', text], ['Email', mail]]),
+    cta: { href: kit.tool, label: 'Get my QR code and card' },
+    after:
+      `<p style="margin:26px 0 0">Send it to everyone, not only the customers you expect to be happy, and never offer anything in return. Google doesn’t allow either.</p>` +
+      `<p style="margin:18px 0 0">Want this sent for you after every job? <a href="${CONFIG.CALENDLY}" style="color:#FFAE2B">Book a free 15-minute call</a>.</p>` +
+      `<p style="margin:18px 0 0">Talk soon,<br><strong style="color:#F6F2EC">The Because Marketing team</strong></p>`,
+    footer: true,
+  });
+  MailApp.sendEmail({
+    to: data.email,
+    replyTo: CONFIG.NOTIFY_TO,
+    name: CONFIG.FROM_NAME,
+    subject: form.subject(first),
+    htmlBody: html,
+    body: `Hi ${first},\n\nYour Google review link: ${kit.link}\n\nText message:\n${text}\n\nEmail:\n${mail}\n\nQR code and counter card: ${kit.tool}\n\nThe Because Marketing team\n${CONFIG.SITE}`,
   });
 }
 
