@@ -82,6 +82,17 @@ function mega() {
     triggers.forEach((t) => t.setAttribute('aria-expanded', String(t.dataset.mega === key)));
     panels.forEach((p) => p.classList.toggle('is-active', p.dataset.panel === key));
     const inner = $('.mega__inner', megaRoot)!;
+    // Services show their detail line on hover: keep room for the tallest one, so the panel holds its height.
+    const cols = $('[data-mega-cols]', megaRoot);
+    if (cols && key === 'services') {
+      cols.style.minHeight = '';
+      const grows = $$('.mega__svc', cols).map((a) => {
+        const [name, detail] = [$('strong', a)!, $('.mega__tag small', a)!];
+        const pad = parseFloat(getComputedStyle(a).paddingTop) * 2;
+        return pad + name.offsetHeight + detail.scrollHeight - a.offsetHeight;
+      });
+      cols.style.minHeight = `${cols.offsetHeight + Math.max(0, ...grows)}px`;
+    }
     requestAnimationFrame(() => megaRoot.style.setProperty('--mh', inner.offsetHeight + 'px'));
   };
   const close = () => {

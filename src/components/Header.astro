@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { SERVICES, TOOLS, GRADER, RESOURCES, SITE } from '../data/site';
+import { SERVICES, SERVICE_GROUPS as groups, TOOLS, GRADER, RESOURCES, SITE } from '../data/site';
 import { LISTED as WORK } from '../data/work';
 import { u } from '../data/url';
 import ShopCallout from './ShopCallout.astro';
@@ -10,7 +10,6 @@ import GuideCallout from './GuideCallout.astro';
 import GraderCallout from './GraderCallout.astro';
 import { shopVisible, GUIDE } from '../data/shop';
 
-const groups = ['Build', 'Grow', 'Sell'] as const;
 const featured = WORK.filter((w) => w.image).slice(0, 4);
 const newClient = WORK.find((w) => w.isNew);
 const path = Astro.url.pathname;
@@ -65,7 +64,7 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
   <div class="mega" data-mega-root hidden>
     <div class="mega__inner wrap">
       <section class="mega__panel mega__panel--services" id="mega-services" data-panel="services" aria-label="Services">
-        <div class="mega__cols" style={`--rows:${Math.max(...groups.map((g) => SERVICES.filter((s) => s.group === g).length)) + 1}`}>
+        <div class="mega__cols" data-mega-cols>
           {groups.map((g) => (
             <div class="mega__col">
               <p class="mega__label">{g}</p>
@@ -74,7 +73,7 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
                   <li>
                     <a class="mega__svc" href={u(s.href)} data-preview={s.slug} data-title={s.name} data-blurb={s.blurb} data-href={u(s.href)} data-short={s.short} data-more-href={u(s.more.href)} data-more-label={s.more.label}>
                       <span class="icon"><Icon name={s.icon} /></span>
-                      <span><strong>{s.name}</strong><small>{s.tag}</small></span>
+                      <span class="mega__txt"><strong>{s.name}</strong><span class="mega__tag"><small>{s.tag}</small></span></span>
                     </a>
                   </li>
                 ))}
@@ -83,8 +82,10 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
           ))}
         </div>
         <aside class="mega__feature" data-preview-card>
-          <p class="mega__label">Spotlight</p>
-          <p class="mega__ft-title" data-pv-title>Websites that work as hard as you do.</p>
+          <div>
+            <p class="mega__label">Spotlight</p>
+            <p class="mega__ft-title" data-pv-title>Websites that work as hard as you do.</p>
+          </div>
           <p class="mega__ft-text" data-pv-text>200+ sites launched. Every one fast, interactive and built to rank.</p>
           <div class="btn-row">
             <a class="btn btn--fire btn--sm" href={u('/services')} data-pv-go>All services</a>
@@ -200,7 +201,7 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
       {shopVisible && <ShopCallout variant="card" />}
       <details class="mm__group">
         <summary>Services</summary>
-        <ul>{SERVICES.map((s) => <li><a href={u(s.href)}><span class="icon"><Icon name={s.icon} /></span>{s.name}</a></li>)}<li><a href={u('/services')}>All services →</a></li></ul>
+        <ul>{groups.flatMap((g) => SERVICES.filter((s) => s.group === g)).map((s) => <li><a href={u(s.href)}><span class="icon"><Icon name={s.icon} /></span>{s.name}</a></li>)}<li><a href={u('/services')}>All services →</a></li></ul>
       </details>
       <details class="mm__group">
         <summary>Work</summary>
@@ -280,20 +281,46 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
   .mm__inner > :global(.callout) { margin-bottom: 14px; }
   @keyframes megaIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
   .mega__label { font: 700 11px/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
-  /* Build, Grow and Sell share one row grid (subgrid), so the items in each row line up at the top. */
-  .mega__cols { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: auto; column-gap: 20px; }
-  .mega__cols > .mega__col { display: grid; grid-row: span var(--rows, 4); grid-template-rows: subgrid; align-content: start; }
-  .mega__cols > .mega__col ul { display: grid; grid-row: span calc(var(--rows, 4) - 1); grid-template-rows: subgrid; align-items: start; list-style: none; margin: 0; padding: 0; }
+  /* Names only; the hovered (or keyboard-focused) service opens its line of detail, one at a time. app.ts keeps
+     room for that line, so the panel never changes height. */
+  .mega__cols { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; align-items: start; align-self: start; column-gap: 26px; }
   .mega ul { list-style: none; margin: 0; padding: 0; }
-  .mega__svc { display: flex; gap: 14px; padding: 12px; margin: 0 -12px; border-radius: 14px; text-decoration: none; transition: background .2s; }
+  .mega__svc { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 7px 12px 7px 10px; margin: 0 -10px; border-radius: 14px; text-decoration: none; transition: background .2s; }
   .mega__svc:hover, .mega__svc:focus-visible { background: rgba(255,255,255,.05); }
-  .mega__svc .icon { width: 38px; height: 38px; flex: none; transition: transform .3s var(--ease-out), background .3s; }
+  .mega__svc .icon { width: 36px; height: 36px; flex: none; transition: transform .3s var(--ease-out), background .3s; }
   .mega__svc:hover .icon { transform: rotate(-8deg) scale(1.08); background: var(--fire); color: #140700; }
-  .mega__svc strong { display: block; font-size: 15px; }
-  .mega__svc small { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; margin-top: 2px; }
+  .mega__svc strong { display: block; font-size: 15px; line-height: 1.3; }
+  /* The detail never widens its column (width 0, stretched back), so nothing shifts sideways as it opens. */
+  .mega__tag { display: grid; grid-template-rows: 0fr; width: 0; min-width: 100%; opacity: 0; transition: grid-template-rows .28s var(--ease-out), opacity .2s; }
+  .mega__tag small { min-height: 0; overflow: hidden; }
+  .mega__svc:hover .mega__tag, .mega__cols:not(:has(.mega__svc:hover)) .mega__svc:focus-visible .mega__tag { grid-template-rows: 1fr; opacity: 1; }
+  @media (hover: none) { .mega__svc .mega__tag { grid-template-rows: 1fr; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .mega__tag { transition: none; } }
+  .mega__svc small { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; }
   .mega__feature { position: relative; overflow: hidden; border-radius: var(--radius); padding: 26px; background: radial-gradient(120% 90% at 100% 100%, rgba(255,90,20,.35), transparent 60%), var(--bg-3); border: 1px solid var(--line); display: flex; flex-direction: column; }
   .mega__ft-title { font: 850 26px/1.05 var(--display); font-stretch: 105%; text-transform: uppercase; margin: 0 0 10px; }
   .mega__ft-text { color: var(--ink-2); font-size: 14px; margin-bottom: 20px; flex: 1; }
+  /* Services: four even columns beside the spotlight; on smaller laptops the spotlight becomes a strip underneath. */
+  .mega__panel--services { grid-template-columns: minmax(0, 1fr) 250px; gap: 26px; }
+  .mega__panel--services .mega__feature { padding: 18px 20px; min-height: 300px; } /* fits the longest service, so it never jumps */
+  .mega__panel--services .mega__ft-title { font-size: 20px; }
+  .mega__panel--services .mega__ft-text { margin-bottom: 14px; font-size: 13.5px; line-height: 1.42; }
+  .mega__panel--services .btn-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .mega__panel--services .link-arrow { font-size: 13px; white-space: normal; }
+  .mega__panel--services .mega__embers { position: absolute; inset: 0; pointer-events: none; }
+  @media (min-width: 1341px) { /* tight enough that every name stays on one line beside the spotlight */
+    .mega__cols { column-gap: 14px; }
+    .mega__svc { gap: 10px; }
+    .mega__svc .icon { width: 32px; height: 32px; }
+    .mega__svc strong { font-size: 14.5px; }
+  }
+  @media (max-width: 1340px) {
+    .mega__panel--services { grid-template-columns: 1fr; gap: 14px; }
+    .mega__cols { column-gap: 20px; }
+    .mega__panel--services .mega__feature { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 256px; align-items: center; gap: 24px; min-height: 104px; padding: 16px 22px; }
+    .mega__panel--services :is(.mega__ft-title, .mega__ft-text) { margin: 0; }
+  }
+  @media (max-width: 1100px) { .mega__cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .mega__embers span { position: absolute; bottom: -10px; width: 6px; height: 6px; border-radius: 50%; background: var(--fire-3); box-shadow: 0 0 12px var(--fire-2); animation: ember 4s linear infinite; opacity: 0; }
   .mega__embers span:nth-child(1) { right: 20%; animation-delay: 0s; } .mega__embers span:nth-child(2) { right: 40%; animation-delay: 1.2s; } .mega__embers span:nth-child(3) { right: 12%; animation-delay: 2.1s; } .mega__embers span:nth-child(4) { right: 30%; animation-delay: 2.9s; } .mega__embers span:nth-child(5) { right: 55%; animation-delay: 3.4s; }
   @keyframes ember { 0% { transform: translate(0,0) scale(1); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(-30px,-220px) scale(.2); opacity: 0; } }

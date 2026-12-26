@@ -61,6 +61,9 @@ export const STATS = [
   { value: 1, suffix: '', label: 'Wix Legend Partner', note: "Wix's highest partner tier", text: 'Legend' },
 ];
 
+/** The job each service does for a client, in the order it happens. Four services in each (Brandon, Dec 26 2026: keep them even). */
+export const SERVICE_GROUPS = ['Build', 'Get found', 'Get leads', 'Sell'] as const;
+export type ServiceGroup = (typeof SERVICE_GROUPS)[number];
 export type Service = {
   slug: string;
   /** One short line shown under the name in the Services menu (full blurb shows in the menu's spotlight card). */
@@ -70,7 +73,7 @@ export type Service = {
   short: string;
   icon: string;
   blurb: string;
-  group: 'Build' | 'Grow' | 'Sell';
+  group: ServiceGroup;
   more: { href: string; label: string }; // the menu spotlight's second link for this service
 };
 
@@ -81,21 +84,21 @@ export const SERVICES: Service[] = [
     blurb: 'Logos, refreshes and brand standards that make a first impression you can’t un-see.', more: { href: '/portfolio', label: 'See the brands we’ve built' } },
   { slug: 'app-development', tag: 'Portals, dashboards and web apps', href: '/services/app-development', name: 'App Development', short: 'Apps', icon: 'code', group: 'Build',
     blurb: 'Custom web apps, member portals and dashboards, designed and built in-house.', more: { href: '/portfolio/bednet', label: 'See the BedNet case study' } },
-  { slug: 'lead-generation', tag: 'Funnels that make the phone ring', href: '/services/lead-generation', name: 'Lead Generation', short: 'Lead Gen', icon: 'magnet', group: 'Grow',
+  { slug: 'lead-generation', tag: 'Funnels that make the phone ring', href: '/services/lead-generation', name: 'Lead Generation', short: 'Lead Gen', icon: 'magnet', group: 'Get leads',
     blurb: 'Get found, get clicked, get calls. Measurable, scalable online lead systems.', more: { href: '/seo-traffic-value-calculator', label: 'What ranking higher is worth' } },
-  { slug: 'seo', tag: 'Rank in Google, Maps and AI', href: '/services/seo', name: 'SEO Services', short: 'SEO', icon: 'search', group: 'Grow',
+  { slug: 'seo', tag: 'Rank in Google, Maps and AI', href: '/services/seo', name: 'SEO Services', short: 'SEO', icon: 'search', group: 'Get found',
     blurb: 'Page one, the map pack and AI answers. Local and national SEO that brings calls.', more: { href: '/portfolio/know-your-worth-counseling', label: 'See an SEO case study' } },
-  { slug: 'ai-search-optimization', tag: 'Get recommended by ChatGPT', href: '/services/ai-search-optimization', name: 'AI Search Optimization', short: 'AI Search', icon: 'ai', group: 'Grow',
+  { slug: 'ai-search-optimization', tag: 'Get recommended by ChatGPT', href: '/services/ai-search-optimization', name: 'AI Search Optimization', short: 'AI Search', icon: 'ai', group: 'Get found',
     blurb: 'AEO and GEO so ChatGPT, Google AI Overviews and Perplexity quote and recommend you.', more: { href: '/aeo-readiness-score', label: 'Get your AEO score' } },
-  { slug: 'social-media-marketing', tag: 'Content and community that pays', href: '/services/social-media-marketing', name: 'Social Media Marketing', short: 'Social', icon: 'chat', group: 'Grow',
+  { slug: 'social-media-marketing', tag: 'Content and community that pays', href: '/services/social-media-marketing', name: 'Social Media Marketing', short: 'Social', icon: 'chat', group: 'Get found',
     blurb: 'Consistent, on-brand content and community that actually pays off.', more: { href: '/social-media-management-estimator', label: 'What DIY social really costs' } },
-  { slug: 'content-marketing', tag: 'Articles and video that rank', href: '/services/content-marketing', name: 'Content Marketing', short: 'Content', icon: 'book', group: 'Grow',
+  { slug: 'content-marketing', tag: 'Articles and video that rank', href: '/services/content-marketing', name: 'Content Marketing', short: 'Content', icon: 'book', group: 'Get found',
     blurb: 'Articles, pages and video that rank in Google, get quoted by AI and keep bringing leads.', more: { href: '/services/content-marketing#planner', label: 'Plan your content growth' } },
-  { slug: 'paid-advertising', tag: 'Google and Meta ads, tracked', href: '/services/paid-advertising', name: 'Paid Ads & PPC', short: 'Paid Ads', icon: 'target', group: 'Grow',
+  { slug: 'paid-advertising', tag: 'Google and Meta ads, tracked', href: '/services/paid-advertising', name: 'Paid Ads & PPC', short: 'Paid Ads', icon: 'target', group: 'Get leads',
     blurb: 'Google Ads, Local Services Ads and Meta campaigns tracked to the sale.', more: { href: '/services/paid-advertising#ad-calculator', label: 'What your ad budget buys' } },
-  { slug: 'email-marketing', tag: 'Lists that drive repeat sales', href: '/services/email-marketing', name: 'Email Marketing', short: 'Email', icon: 'mail', group: 'Grow',
+  { slug: 'email-marketing', tag: 'Lists that drive repeat sales', href: '/services/email-marketing', name: 'Email Marketing', short: 'Email', icon: 'mail', group: 'Get leads',
     blurb: 'Newsletters and automated follow-up that turn your list into repeat sales.', more: { href: '/services/email-marketing#email-calculator', label: 'What your list is worth' } },
-  { slug: 'marketing-automation', tag: 'Follow-up on autopilot', href: '/services/marketing-automation', name: 'Marketing Automation', short: 'Automation', icon: 'bolt', group: 'Build',
+  { slug: 'marketing-automation', tag: 'Follow-up on autopilot', href: '/services/marketing-automation', name: 'Marketing Automation', short: 'Automation', icon: 'bolt', group: 'Get leads',
     blurb: 'Follow-up that never forgets. Email drips, CRM flows and reporting on autopilot.', more: { href: '/marketing-channel-finder', label: 'Find your best channels' } },
   { slug: 'pitch-decks-sales-materials', tag: 'Behind $20MM+ raised', href: '/services/pitch-decks-sales-materials', name: 'Pitch Decks & Sales Materials', short: 'Pitch Decks', icon: 'rocket', group: 'Sell',
     blurb: 'Investor decks, brochures and collateral behind $20MM+ raised and $10MM in closed contracts.', more: { href: '/shop/marketing-strategy-guide', label: 'Get the free strategy guide' } },
@@ -103,7 +106,7 @@ export const SERVICES: Service[] = [
     blurb: 'Scripts, process and coaching that help your team turn more leads into closed deals.', more: { href: '/marketing-roi-calculator', label: 'What a better close rate is worth' } },
   { slug: 'marketing-consulting', tag: 'Audits, plans, fractional CMO', href: '/services/marketing-consulting', name: 'Marketing Consulting', short: 'Consulting', icon: 'team', group: 'Sell',
     blurb: 'Audits, 90-day plans and fractional CMO leadership before you spend another dollar.', more: { href: '/services/marketing-consulting#help-picker', label: 'Consultant or agency?' } },
-  { slug: 'video-production', tag: 'Visuals that stop the scroll', href: '/services/video-production', name: 'Video, 3D & Graphic Design', short: 'Video & 3D', icon: 'play', group: 'Sell',
+  { slug: 'video-production', tag: 'Visuals that stop the scroll', href: '/services/video-production', name: 'Video, 3D & Graphic Design', short: 'Video & 3D', icon: 'play', group: 'Build',
     blurb: 'Video production, 3D product renderings and graphics that stop the scroll.', more: { href: '/portfolio', label: 'See our work' } },
   { slug: 'influencer-marketing', tag: 'Creators found and managed', href: '/services/influencer-marketing', name: 'Influencer Marketing', short: 'Influencers', icon: 'star', group: 'Sell',
     blurb: 'A content creator program built and run for you, from outreach and contracts to video and reports.', more: { href: '/services/influencer-marketing#suave', label: 'See the Suave creator reels' } },

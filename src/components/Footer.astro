@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { SITE, PROFILES, SERVICES, TOOLS } from '../data/site';
+import { SITE, PROFILES, SERVICES, SERVICE_GROUPS, type ServiceGroup, TOOLS } from '../data/site';
 import { LISTED as WORK, CATEGORIES } from '../data/work';
 import { u } from '../data/url';
 import ShopCallout from './ShopCallout.astro';
@@ -10,14 +10,12 @@ import { shopVisible } from '../data/shop';
 const inShop = /\/shop(\/|\.html|$)/.test(Astro.url.pathname);
 const year = new Date().getFullYear();
 
-// Services fold into the same Build / Grow / Sell groups as the main menu, plus "Who we help" for the landing pages.
+// Services fold into the same groups as the main menu, plus "Who we help" for the landing pages.
 // Native <details>, so every link is in the HTML (search engines follow them) and it opens without JavaScript.
 type FooterLink = { href: string; name: string };
-const inGroup = (g: 'Build' | 'Grow' | 'Sell'): FooterLink[] => SERVICES.filter((s) => s.group === g);
+const inGroup = (g: ServiceGroup): FooterLink[] => SERVICES.filter((s) => s.group === g);
 const serviceGroups: { label: string; links: FooterLink[] }[] = [
-  { label: 'Build', links: [...inGroup('Build'), { href: '/services/website-redesign', name: 'Website Redesign' }] },
-  { label: 'Grow', links: inGroup('Grow') },
-  { label: 'Sell', links: inGroup('Sell') },
+  ...SERVICE_GROUPS.map((g) => ({ label: g, links: g === 'Build' ? [...inGroup(g), { href: '/services/website-redesign', name: 'Website Redesign' }] : inGroup(g) })),
   { label: 'Who we help', links: [
     { href: '/services/small-business-marketing', name: 'Small Business Marketing' },
     { href: '/services/marketing-packages', name: 'Marketing Packages' },
