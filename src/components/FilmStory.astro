@@ -1,0 +1,151 @@
+---
+// The "11:47 PM" film on the home page: a wide still from the film with the hook on its dark side. A press on
+// play loads the video with sound (nothing downloads before that), and the words step aside. When it ends, the
+// still comes back with the next step. Beside it (under it on tablets and phones), the seven stages link to their
+// service pages, each with the late-night thought it takes away (shown on hover on desktop). On desktop the whole section fits one screen.
+// The film lives at public/film/1147pm.mp4, its captions in 1147pm.vtt; swap both for a new cut and raise FILM_VERSION.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { STAGES } from '../data/stages';
+import { SITE } from '../data/site';
+import { u } from '../data/url';
+import still from '../assets/film/office.jpg';
+const FILM_VERSION = 1;
+// The thought that keeps an owner up, by stage name.
+const THOUGHTS: Record<string, string> = {
+  'Brand strategy': 'What makes us different, anyway?',
+  'Brand identity': 'That logo has to go.',
+  'Sales materials': 'The proposal is due at 8 AM.',
+  'Sales training': 'Why aren’t we closing these?',
+  'Website': 'I’ll fix it this weekend.',
+  'Demand generation': 'Where will the next job come from?',
+  'Automation & growth': 'Did anyone call them back?',
+};
+const src = `${u('/film/1147pm.mp4')}?v=${FILM_VERSION}`;
+---
+<section class="film" id="build" aria-labelledby="film-title" data-film>
+  <div class="wrap film__grid">
+    <div class="film__frame">
+      <Image class="film__still" src={still} alt="A business owner alone at his desk late at night, under a sign that reads Busy doing what?" widths={[640, 1000, 1456]} sizes="(max-width: 1000px) 100vw, 62vw" loading="lazy" decoding="async" />
+      <video class="film__vid" data-film-video data-src={src} playsinline preload="none" tabindex="-1" aria-label="11:47 PM, a short film by Because Marketing"><track kind="captions" srclang="en" label="English" src={u('/film/1147pm.vtt')} /></video>
+      <div class="film__copy" data-film-copy>
+        <h2 class="h2 film__h" id="film-title">It’s 11:47 PM.<br /><span class="fire-text">You’re still<br class="film__br" /> working.</span></h2>
+        <p class="film__p">You built the business to have a life. See what changes when someone you trust takes care of the marketing.</p>
+        <button type="button" class="film__play" data-film-play>
+          <span class="film__tri" aria-hidden="true"></span><span>Watch the film <small>One minute, with sound</small></span>
+        </button>
+      </div>
+      <div class="film__end" data-film-end hidden>
+        <p class="h2">Get your evenings back.</p>
+        <div class="film__acts">
+          <a class="btn btn--fire" href={SITE.calendly} target="_blank" rel="noopener">Book a 15-min Zoom <Icon name="arrow" /></a>
+          <button type="button" class="btn btn--ghost" data-film-play>Watch again</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="film__side">
+      <h3 class="film__sub">You’re burned out.<br /><span class="fire-text">Put these down.</span></h3>
+      <ul class="film__stages">
+        {STAGES.map((s) => (
+          <li><a href={u(s.href)}><strong>{s.name}</strong><span class="film__say"><span>“{THOUGHTS[s.name]}”</span></span></a></li>
+        ))}
+        <li><a href={u('/project-submit-form')}><strong>Not sure where to start?</strong><span class="film__say"><span>Tell us what’s keeping you up.</span></span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .film { padding: clamp(80px, 10vw, 120px) 0; }
+  /* Desktop: film and list side by side, centred in the space under the fixed header, so it all fits one screen. */
+  @media (min-width: 1001px) {
+    .film { display: grid; align-items: center; min-height: 100svh; padding: 92px 0 28px; }
+    .film__grid { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(280px, 1fr); align-items: center; gap: clamp(32px, 3.6vw, 64px); }
+  }
+  /* Big monitors: wider than the page column, so the film gets the room. */
+  @media (min-width: 1500px) { .film__grid { width: min(1580px, 100vw - 160px); } }
+  .film__frame { container-type: inline-size; position: relative; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; background: #000; border: 1px solid var(--line-2); box-shadow: 0 50px 120px -50px rgba(255, 90, 20, .5); }
+  .film__frame :global(.film__still), .film__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .film__vid { opacity: 0; pointer-events: none; transition: opacity .6s; background: #000; }
+  .film__copy, .film__end { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(24px, 6cqw, 76px); transition: opacity .4s, visibility .4s; }
+  .film__copy { background: linear-gradient(90deg, rgba(6, 5, 7, .92) 0%, rgba(6, 5, 7, .74) 34%, transparent 62%); }
+  .film__h { margin: 0 0 18px; font-size: clamp(28px, 4.3cqw, 54px); }
+  .film__p { margin: 0 0 26px; max-width: 25ch; color: var(--ink-2); font-size: clamp(16px, 1.3vw, 19px); line-height: 1.55; }
+  .film__play { display: inline-flex; align-items: center; gap: 16px; padding: 0; border: 0; background: none; color: var(--ink); font: 700 18px/1.25 var(--display); text-align: left; cursor: pointer; }
+  .film__play small { display: block; margin-top: 3px; font: 400 14px/1.3 var(--body); color: var(--muted); }
+  .film__tri { flex: none; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--fire); box-shadow: 0 0 0 10px rgba(255, 106, 19, .16), 0 14px 40px -8px rgba(255, 90, 20, .8); transition: transform .35s var(--ease-out), box-shadow .35s; }
+  .film__tri::after { content: ''; margin-left: 5px; border-left: 20px solid #140700; border-block: 12px solid transparent; }
+  .film__play:hover .film__tri { transform: scale(1.07); box-shadow: 0 0 0 14px rgba(255, 106, 19, .2), 0 18px 50px -8px rgba(255, 90, 20, .95); }
+  .film__play:focus-visible { outline: 2px solid var(--fire-3); outline-offset: 10px; border-radius: 12px; }
+  .film__end { align-items: center; text-align: center; background: rgba(6, 5, 7, .82); }
+  .film__end[hidden] { display: none; }
+  .film__end .h2 { margin: 0 0 24px; }
+  .film__acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .film.is-playing .film__vid { opacity: 1; pointer-events: auto; }
+  .film.is-playing .film__copy { opacity: 0; visibility: hidden; }
+
+  .film__sub { margin: 0 0 clamp(10px, 1.8vh, 22px); font: 800 clamp(26px, 2.3vw, 40px)/1.08 var(--display); }
+  .film__stages { list-style: none; margin: 0; padding: 0; }
+  .film__stages a { display: block; padding: clamp(5px, 1vh, 11px) 0; border-top: 1px solid var(--line-2); color: var(--ink); text-decoration: none; transition: border-color .3s, transform .35s var(--ease-out); }
+  .film__stages strong { display: block; font: 700 16px/1.3 var(--display); transition: color .3s; }
+  .film__say { display: grid; color: var(--muted); font-size: 14px; line-height: 20px; }
+  .film__say > span { min-height: 0; overflow: hidden; }
+  /* With a mouse beside the film: names only, and the pointed-at (or keyboard-focused) one opens its thought. The
+     list holds back one line of space and gives it up as a thought opens, so nothing around it moves. */
+  @media (min-width: 1001px) and (hover: hover) {
+    .film__stages { padding-bottom: 20px; transition: padding-bottom .28s var(--ease-out); }
+    .film__stages:has(a:hover, a:focus-visible) { padding-bottom: 0; }
+    .film__stages a { padding-block: clamp(9px, 1.55vh, 16px); }
+    .film__stages strong { font-size: 18px; }
+    .film__say { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .28s var(--ease-out), opacity .2s; }
+    .film__stages a:hover .film__say, .film__stages:not(:has(a:hover)) a:focus-visible .film__say { grid-template-rows: 1fr; opacity: 1; }
+  }
+  .film__stages a:hover, .film__stages a:focus-visible { border-color: var(--fire-2); transform: translateX(6px); }
+  .film__stages a:hover strong, .film__stages a:focus-visible strong { color: var(--fire-3); }
+
+  @media (max-width: 1000px) {
+    .film__side { margin-top: 44px; }
+    .film__stages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+    .film__stages a { height: 100%; padding: 14px 0 16px; }
+  }
+  /* Phones: the still on top, words under it, so neither gets squeezed. The film then plays in the still's place. */
+  @media (max-width: 760px) {
+    .film__frame { aspect-ratio: auto; border-radius: 22px; background: #0d0a0c; }
+    .film__frame :global(.film__still), .film__vid { inset: 0 0 auto; height: auto; aspect-ratio: 16 / 9; }
+    .film__frame :global(.film__still) { position: static; object-position: 78% 50%; aspect-ratio: 4 / 3; }
+    .film__copy { position: static; padding: 24px 22px 28px; background: none; }
+    .film__p { margin-bottom: 24px; max-width: none; } .film__br { display: none; }
+    .film__tri { width: 64px; height: 64px; }
+    .film.is-playing .film__frame { aspect-ratio: 16 / 9; background: #000; }
+    .film.is-playing .film__copy, .film.is-playing :global(.film__still) { display: none; }
+    .film__end { padding: 16px; } .film__end .h2 { font-size: 22px; margin-bottom: 14px; }
+    .film__stages { column-gap: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .film__vid, .film__copy, .film__tri, .film__stages, .film__say { transition: none; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-film]');
+  const vid = root?.querySelector<HTMLVideoElement>('[data-film-video]');
+  const end = root?.querySelector<HTMLElement>('[data-film-end]');
+  if (root && vid && end) {
+    const play = async () => {
+      if (!vid.src) vid.src = vid.dataset.src!;
+      end.hidden = true;
+      root.classList.add('is-playing');
+      vid.controls = true;
+      vid.tabIndex = 0;
+      vid.currentTime = 0;
+      try { await vid.play(); vid.focus({ preventScroll: true }); } catch { /* the controls stay up, so it can still be started */ }
+    };
+    root.querySelectorAll('[data-film-play]').forEach((b) => b.addEventListener('click', play));
+    vid.addEventListener('ended', () => {
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      vid.controls = false;
+      end.hidden = false;
+    });
+    // Scrolled well past it: stop the sound.
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting && !vid.paused) vid.pause(); }).observe(root);
+  }
+</script>
