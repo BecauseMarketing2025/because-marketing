@@ -84,6 +84,39 @@ export const WORK: CaseStudy[] = [
     featured: true,
   },
   {
+    slug: 'lakeside',
+    prototype: true,
+    categories: ['Website Design'],
+    image: shot('lakeside'),
+    mobileImage: shot('lakeside-mobile'),
+    video: true,
+    client: 'Lakeside Floors To Go',
+    title: 'Lakeside Floors To Go Website Case Study',
+    description:
+      'How Because Marketing rebuilt the homepage for Lakeside Floors To Go, a family-owned Huffman, TX flooring showroom, with a cinematic hero, live sale countdown and commercial sector pages.',
+    industry: 'Flooring retail & commercial installs',
+    location: 'Huffman, TX',
+    year: '2026',
+    url: 'https://becausemarketing2025.github.io/lakeside-floors/',
+    urlLabel: 'View the homepage concept',
+    palette: ['#14181f', '#d1222f', '#f6f1ea'],
+    mark: 'L',
+    headline: 'Floors for the way you live.',
+    summary:
+      'A family-owned showroom since 2000 deserved a homepage that feels like walking into the store: warm rooms, real people and a clear path to a free in-home measure.',
+    challenge:
+      'Homeowners shop flooring online long before they visit. Lakeside needed to compete with big-box retailers on first impression while making their local, family-run service the reason to choose them, and they needed to speak to builders, schools and property managers on the same site.',
+    approach: [
+      'Cinematic full-bleed hero with rotating stories: shop floors, visit the showroom, easy financing.',
+      'Live sale countdown bar that turns seasonal promotions into urgency without discount clutter.',
+      'Proof up front: years serving neighbors, product categories and five-star service in one glance.',
+      'Commercial sector entry points for builders, education, government, healthcare, multifamily, office and retail.',
+    ],
+    features: ['Free in-home measure booking', 'Financing calculator path', 'Partner (builder) login', 'Sale countdown', 'Sector landing hooks'],
+    services: ['Website design', 'Copywriting', 'Local SEO', 'Photography direction'],
+    featured: true,
+  },
+  {
     slug: 'cowboy-jack',
     prototype: true,
     categories: ['Website Design'],
@@ -429,41 +462,6 @@ export const WORK: CaseStudy[] = [
     ],
     features: ['Verified score submission', 'Discipline-specific handicaps', 'Global Handicap', 'Leaderboard & handicap calculator', 'Training courses & trainers', 'Member profiles & meet-ups', 'Events calendar', 'Admin control center', 'Free & Premium memberships'],
     services: ['Product strategy', 'Web app design', 'Application development', 'Prototype & demo mode'],
-  },
-  {
-    slug: 'lakeside',
-    prototype: true,
-    // Brandon, Dec 26 2026: Elvaé Sleep takes its place up front. The page and its /portfolio card stay, so the old address keeps working.
-    unlisted: true,
-    inPortfolio: true,
-    categories: ['Website Design'],
-    image: shot('lakeside'),
-    mobileImage: shot('lakeside-mobile'),
-    video: true,
-    client: 'Lakeside Floors To Go',
-    title: 'Lakeside Floors To Go Website Case Study',
-    description:
-      'How Because Marketing rebuilt the homepage for Lakeside Floors To Go, a family-owned Huffman, TX flooring showroom, with a cinematic hero, live sale countdown and commercial sector pages.',
-    industry: 'Flooring retail & commercial installs',
-    location: 'Huffman, TX',
-    year: '2026',
-    url: 'https://becausemarketing2025.github.io/lakeside-floors/',
-    urlLabel: 'View the homepage concept',
-    palette: ['#14181f', '#d1222f', '#f6f1ea'],
-    mark: 'L',
-    headline: 'Floors for the way you live.',
-    summary:
-      'A family-owned showroom since 2000 deserved a homepage that feels like walking into the store: warm rooms, real people and a clear path to a free in-home measure.',
-    challenge:
-      'Homeowners shop flooring online long before they visit. Lakeside needed to compete with big-box retailers on first impression while making their local, family-run service the reason to choose them, and they needed to speak to builders, schools and property managers on the same site.',
-    approach: [
-      'Cinematic full-bleed hero with rotating stories: shop floors, visit the showroom, easy financing.',
-      'Live sale countdown bar that turns seasonal promotions into urgency without discount clutter.',
-      'Proof up front: years serving neighbors, product categories and five-star service in one glance.',
-      'Commercial sector entry points for builders, education, government, healthcare, multifamily, office and retail.',
-    ],
-    features: ['Free in-home measure booking', 'Financing calculator path', 'Partner (builder) login', 'Sale countdown', 'Sector landing hooks'],
-    services: ['Website design', 'Copywriting', 'Local SEO', 'Photography direction'],
   },
 ];
 
