@@ -150,6 +150,7 @@ export const CASE_GALLERIES: Record<string, Gallery> = {
 /** Hero visual for a service page when it should differ from its card image in src/assets/services/. */
 export const HERO_IMAGES: Record<string, { img: string; caption?: string }> = {
   'video-production': { img: 'showroom-render.jpg', caption: 'Elvaé: 3D showroom render' },
+  'influencer-marketing': { img: 'influencer-reels.jpg', caption: 'Creator reels for Suave' },
   'sales-training': { img: 'retail-floor.jpg' },
   'ai-search-optimization': { img: 'search-growth-hero.jpg', caption: 'Shop Mattress Lab: estimated monthly value of its free Google clicks (SpyFu)' },
   'content-marketing': { img: 'seo-growth-stack.jpg', caption: 'Click value (what the same Google traffic would cost in ads) climbing for Shop Mattress Lab, Suave and Bedhead Marketing (SpyFu)' },
