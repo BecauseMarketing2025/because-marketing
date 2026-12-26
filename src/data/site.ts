@@ -114,16 +114,18 @@ export const SERVICES: Service[] = [
 
 /** The website grader has its own card in the menu, so the header leaves it out of the tool list. */
 export const GRADER = '/website-grader';
+// The Tools menu's columns, two each; every tool below except the grader (it has the banner) names its `group`.
+export const TOOL_GROUPS = ['Budget', 'Channels', 'Website & SEO', 'Maps & AI search'] as const;
 export const TOOLS = [
   { href: GRADER, name: 'Website Grader', blurb: 'Enter your web address. Get a grade and your top fixes.', icon: 'bolt' },
-  { href: '/marketing-roi-calculator', name: 'Marketing ROI Calculator', blurb: 'True return with margin, repeat buyers and referrals.', icon: 'chart' },
-  { href: '/spend-calculator', name: 'Marketing Spend Calculator', blurb: 'How much should you invest? Get a budget range.', icon: 'dial' },
-  { href: '/marketing-channel-finder', name: 'Marketing Channel Finder', blurb: 'SEO, ads, social, mail or billboards? Find your best bet.', icon: 'magnet' },
-  { href: '/site-design-estimator', name: 'Website ROI Calculator', blurb: 'See what your website is leaving on the table.', icon: 'browser' },
-  { href: '/social-media-management-estimator', name: 'Social Media Time Calculator', short: 'Social Media Calculator', blurb: 'What DIY social really costs you.', icon: 'chat' },
-  { href: '/seo-traffic-value-calculator', name: 'SEO Traffic Value Calculator', short: 'SEO Calculator', blurb: 'What ranking higher on Google is worth.', icon: 'search' },
-  { href: '/aeo-readiness-score', name: 'AEO Readiness Score', blurb: 'Will ChatGPT and Google’s AI recommend you?', icon: 'ai' },
-  { href: '/local-map-pack-calculator', name: 'Local Map Pack Calculator', short: 'Map Pack Calculator', blurb: 'What a top 3 spot on Google Maps brings in.', icon: 'pin' },
+  { href: '/marketing-roi-calculator', name: 'Marketing ROI Calculator', blurb: 'True return with margin, repeat buyers and referrals.', icon: 'chart', group: 'Budget' },
+  { href: '/spend-calculator', name: 'Marketing Spend Calculator', blurb: 'How much should you invest? Get a budget range.', icon: 'dial', group: 'Budget' },
+  { href: '/marketing-channel-finder', name: 'Marketing Channel Finder', blurb: 'SEO, ads, social, mail or billboards? Find your best bet.', icon: 'magnet', group: 'Channels' },
+  { href: '/site-design-estimator', name: 'Website ROI Calculator', blurb: 'See what your website is leaving on the table.', icon: 'browser', group: 'Website & SEO' },
+  { href: '/social-media-management-estimator', name: 'Social Media Time Calculator', short: 'Social Media Calculator', blurb: 'What DIY social really costs you.', icon: 'chat', group: 'Channels' },
+  { href: '/seo-traffic-value-calculator', name: 'SEO Traffic Value Calculator', short: 'SEO Calculator', blurb: 'What ranking higher on Google is worth.', icon: 'search', group: 'Website & SEO' },
+  { href: '/aeo-readiness-score', name: 'AEO Readiness Score', blurb: 'Will ChatGPT and Google’s AI recommend you?', icon: 'ai', group: 'Maps & AI search' },
+  { href: '/local-map-pack-calculator', name: 'Local Map Pack Calculator', short: 'Map Pack Calculator', blurb: 'What a top 3 spot on Google Maps brings in.', icon: 'pin', group: 'Maps & AI search' },
 ];
 
 export const RESOURCES = [

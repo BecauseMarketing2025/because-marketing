@@ -488,6 +488,7 @@ const PHOENIX_VIDEO = true;
         if (!onScreen) return;
         requestAnimationFrame(tick);
         if (now - last < 32) return;
+        if (root.classList.contains('mega-open')) { lastFuse = 0; return; } // the scene holds still behind an open menu
         last = now;
         // Timer: a long gap (tab in the background, hero off screen) doesn't count as burn time.
         if (fuseStep) fuseStep(lastFuse ? Math.min(100, now - lastFuse) : 0);
