@@ -123,6 +123,7 @@ export const TOOLS = [
 
 export const RESOURCES = [
   { href: '/blog', name: 'Marketing Cheat Codes (Blog)', blurb: 'Plain-talk marketing strategy from the field.' },
+  { href: '/videos', name: 'Videos', blurb: 'Podcast clips, interviews and client films.' },
   { href: '/shop/marketing-strategy-guide', name: 'Free Marketing Strategy Guide', blurb: 'Our playbook. Free.' },
   { href: '/free-resources', name: 'Free Resources', blurb: 'Every free tool in one place.' },
   { href: '/happiness-guarantee', name: 'Happiness Guarantee', blurb: 'Love the concept or walk away.' },

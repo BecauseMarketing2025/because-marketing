@@ -1,6 +1,7 @@
 // /llms.txt: a plain-text map of the site for AI assistants and answer engines (llmstxt.org format).
 // Built from the same data files as the pages, so it stays current on every deploy.
 import { getCollection } from 'astro:content';
+import { VIDEOS } from '../data/videos';
 import { SITE, SERVICES, TOOLS } from '../data/site';
 import { SERVICE_PAGES } from '../data/services';
 import { INDUSTRIES } from '../data/industries';
@@ -30,6 +31,8 @@ export async function GET() {
   L.push(`- [Free marketing strategy guide](${canonical('/shop/marketing-strategy-guide')})`);
   L.push('', '## Case studies');
   LISTED.forEach((w) => L.push(`- [${w.client}](${canonical(`/portfolio/${w.slug}`)}): ${w.industry}${w.prototype ? ' (prototype build)' : ''}. ${w.summary}`));
+  L.push('', '## Videos', `- [All videos](${canonical('/videos')}): podcast clips, full interviews and client films`);
+  VIDEOS.forEach((v) => L.push(`- [${v.title}](${canonical(`/videos/${v.slug}`)}): ${v.summary}`));
   L.push('', '## Articles');
   posts.forEach((p) => L.push(`- [${p.data.title}](${canonical(`/post/${p.id}`)}): ${p.data.description}`));
   L.push('', '## Contact', `- [Contact and booking](${canonical('/contact')})`, `- [Start a project](${canonical('/project-submit-form')})`, '');
