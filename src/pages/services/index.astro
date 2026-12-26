@@ -4,7 +4,7 @@ import PageHero from '../../components/PageHero.astro';
 import CTA from '../../components/CTA.astro';
 import Icon from '../../components/Icon.astro';
 import Comparison from '../../components/Comparison.astro';
-import { SERVICES } from '../../data/site';
+import { SERVICES, SERVICE_GROUPS as groups } from '../../data/site';
 import { u, canonical } from '../../data/url';
 import { Image } from 'astro:assets';
 import { sharePicture } from '../../lib/og';
@@ -23,8 +23,7 @@ const extras = [
   { name: '3D Renderings', text: '3D graphics and illustrations for product makers.' },
   { name: 'Management Service', text: 'Ongoing site management, live edits, hosting, security and backups.' },
 ];
-const groups = ['Build', 'Grow', 'Sell'] as const;
-const groupCopy = { Build: 'The foundation: how you look and where you live online.', Grow: 'Get found, get followed, get leads.', Sell: 'Close the deal and raise the round.' };
+const groupCopy = { Build: 'The foundation: how you look and where you live online.', 'Get found': 'Be there when people search, ask and scroll.', 'Get leads': 'Turn attention into calls, and keep every one warm.', Sell: 'Close the deal, raise the round and move the product.' };
 const ld = [{
   '@context': 'https://schema.org', '@type': 'ItemList', name: 'Because Marketing services',
   itemListElement: SERVICES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: canonical(s.href), name: s.name })),
@@ -39,10 +38,10 @@ const ld = [{
     <section class="section--tight">
       <div class="wrap">
         <div class="grp-head"><h2 class="h2">{g}</h2><p class="muted">{groupCopy[g]}</p></div>
-        <div class="grid grid-3">
+        <div class="grid grid-4">
           {SERVICES.filter((s) => s.group === g).map((s, i) => (
             <a class="card card--glow svc-card" href={u(s.href)} data-reveal style={`--d:${i}`}>
-              {svcImg(s.slug) && <span class="svc-card__img" aria-hidden="true"><Image src={svcImg(s.slug)!} alt="" widths={[400, 640, 900]} sizes="(max-width: 760px) 92vw, 400px" loading="lazy" decoding="async" /></span>}
+              {svcImg(s.slug) && <span class="svc-card__img" aria-hidden="true"><Image src={svcImg(s.slug)!} alt="" widths={[400, 640, 900]} sizes="(max-width: 760px) 92vw, 300px" loading="lazy" decoding="async" /></span>}
               <span class="icon"><Icon name={s.icon} /></span>
               <h3 class="h3">{s.name}</h3>
               <p class="muted">{s.blurb}</p>
