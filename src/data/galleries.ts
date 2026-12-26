@@ -130,6 +130,23 @@ export const GALLERIES: Record<string, Gallery> = {
   },
 };
 
+/** Extra pictures on a case study page (/portfolio/<slug>), under the write-up. */
+export const CASE_GALLERIES: Record<string, Gallery> = {
+  'elvae-sleep': {
+    title: 'One brand, every touchpoint',
+    lead: 'From the quilted “e” on the cover to the lookbook, the showroom and the screen.',
+    credit: 'Made with our sister company, Bedhead Marketing.',
+    items: [
+      { img: 'showroom-render.jpg', size: 'big', alt: '3D render of an Elvaé showroom with branded beds, headboard panels and wall pattern', caption: 'Showroom concept in 3D' },
+      { img: 'elvae-latex.jpg', size: 'tall', alt: 'Close-up of natural latex foam on the Elvaé website', caption: 'Website: inside every layer' },
+      { img: 'elvae-lineup.jpg', alt: 'Elvaé e4.2, e3.2 and e3.1 collections with their nine comforts', caption: 'Collection lineup and naming' },
+      { img: 'retail-toolkit.jpg', size: 'wide', alt: 'Elvaé retail toolkit with displays, lookbook and spec cards', caption: 'Complete retail toolkit' },
+      { img: 'lookbook-art-of-rest.jpg', size: 'wide', alt: 'Elvaé lookbook spread titled The Art of Rest', caption: 'The Art of Rest lookbook' },
+      { img: 'elvae-3d-bed.jpg', alt: 'Elvaé e4.2 mattress in the 3D viewer on elvaesleep.com', caption: 'Website: 3D bed viewer' },
+    ],
+  },
+};
+
 /** Hero visual for a service page when it should differ from its card image in src/assets/services/. */
 export const HERO_IMAGES: Record<string, { img: string; caption?: string }> = {
   'video-production': { img: 'showroom-render.jpg', caption: 'Elvaé: 3D showroom render' },

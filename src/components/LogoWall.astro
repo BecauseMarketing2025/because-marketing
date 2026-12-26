@@ -6,12 +6,12 @@ import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/logos/*.png', { eager: true });
 const NAMES: Record<string, string> = {
-  chrysler: 'Chrysler', lakeside: 'Lakeside Floors To Go', tpf: 'Texas Pro Fleet', rohmtek: 'RohmTek', xl: 'Xtreme Luxury Living',
+  chrysler: 'Chrysler', elvae: 'Elvaé Sleep', lakeside: 'Lakeside Floors To Go', tpf: 'Texas Pro Fleet', rohmtek: 'RohmTek', xl: 'Xtreme Luxury Living',
   cowboy: 'Cowboy Jack', sss: 'School Safety Solutions', bednet: 'Bedhead Network', lonestar: 'Lone Star Industrial Materials',
   medicalbridges: 'Medical Bridges', spink: 'Spink & Co', kyw: 'Know Your Worth Counseling', rjclifton: 'R.J. Clifton Designs',
   dpd: 'Dynamic Performance Development', belle: 'Belle Lundon', hackler: 'Hackler Knives',
 };
-const ORDER = ['chrysler', 'lakeside', 'tpf', 'rohmtek', 'xl', 'cowboy', 'sss', 'lonestar', 'medicalbridges', 'spink', 'bednet', 'kyw', 'rjclifton', 'dpd', 'belle', 'hackler'];
+const ORDER = ['chrysler', 'elvae', 'tpf', 'rohmtek', 'xl', 'cowboy', 'sss', 'lonestar', 'medicalbridges', 'spink', 'bednet', 'lakeside', 'kyw', 'rjclifton', 'dpd', 'belle', 'hackler'];
 const AREA = 5600; // px² at desktop size
 const logos = await Promise.all(ORDER.map(async (k) => {
   const img = files[`../assets/logos/${k}.png`].default;

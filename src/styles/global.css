@@ -294,7 +294,7 @@ lite-yt iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: var(
 @media (min-width: 901px) { .cstep__nav [data-results] { display: none; } }
 @media (prefers-reduced-motion: reduce) { .cstep.is-in { animation: none; } }
 
-/* Story -> case study rail hand-off (app.ts flight()): the Lakeside browser frame flies down and lands as the first card. */
+/* Story -> case study rail hand-off (app.ts flight()): the Elvaé Sleep browser frame flies down and lands as the first card. */
 .flyer { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; display: none; flex-direction: column; overflow: hidden; background: #1a171c; border: 1px solid var(--line-2); transform-origin: 0 0; will-change: transform, width, height; }
 .flyer.is-on { display: flex; }
 .flyer__chrome { flex: none; display: flex; align-items: center; gap: 6px; padding: 0 12px; overflow: hidden; border-bottom: 1px solid var(--line); }
