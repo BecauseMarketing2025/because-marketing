@@ -2,10 +2,12 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Gallery from '../../components/Gallery.astro';
 import CTA from '../../components/CTA.astro';
 import CaseMedia from '../../components/CaseMedia.astro';
 import Icon from '../../components/Icon.astro';
 import { WORK, LISTED, type CaseStudy } from '../../data/work';
+import { CASE_GALLERIES } from '../../data/galleries';
 import { SITE } from '../../data/site';
 import { sharePicture } from '../../lib/og';
 import { u, canonical } from '../../data/url';
@@ -20,6 +22,7 @@ export function getStaticPaths() {
   return WORK.map((w) => ({ params: { slug: w.slug }, props: { w, next: nextOf(w) } }));
 }
 const { w, next } = Astro.props as { w: CaseStudy; next: CaseStudy };
+const gallery = CASE_GALLERIES[w.slug];
 const path = `/portfolio/${w.slug}`;
 const crumbs = [{ name: 'Work', href: '/portfolio' }, { name: w.client, href: path }];
 const ld = [{
@@ -88,6 +91,8 @@ const ld = [{
       </div>
     </section>
   </article>
+
+  {gallery && <Gallery {...gallery} />}
 
   <section class="section--tight">
     <div class="wrap">

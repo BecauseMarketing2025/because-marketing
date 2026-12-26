@@ -18,7 +18,7 @@ const built = w.categories.some((c) => c !== 'SEO');
 const alt = built ? `${w.client} ${w.categories.includes('Application Development') && !w.categories.includes('Website Design') ? 'web app' : 'website'} by Because Marketing` : `${w.client} website`;
 ---
 {w.image
-  ? <Image src={w.image} alt={alt} widths={widths} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
+  ? <Image src={w.image} alt={alt} widths={widths} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" style={w.focus && `object-position:${w.focus}`} />
   : <CaseCover w={w} large={large} />}
 {w.video && (
   <video class="case-vid" data-case-video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"

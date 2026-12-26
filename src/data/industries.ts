@@ -310,7 +310,7 @@ export const INDUSTRIES: Industry[] = [
       { name: 'Email past buyers', text: 'Before every sale, with a reason to come in.' },
       { name: 'Match the floor', text: 'In-store signage and displays that carry the same message.' },
     ],
-    work: ['lakeside'],
+    work: ['elvae-sleep', 'lakeside'],
     services: ['/websites', '/services/paid-advertising', '/services/email-marketing'],
     posts: ['google-business-profile-checklist', 'get-reviews-like-now', 'email-marketing-for-small-business'],
     faqs: [
