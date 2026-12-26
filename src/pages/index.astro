@@ -14,6 +14,7 @@ import HeroReel from '../components/HeroReel.astro';
 import HeroMatch from '../components/HeroMatch.astro';
 import StoryScroll from '../components/StoryScroll.astro';
 import BuildStory from '../components/BuildStory.astro';
+import FilmStory from '../components/FilmStory.astro';
 import StoreRack from '../components/StoreRack.astro';
 import PostCard from '../components/PostCard.astro';
 import RoiCalc from '../components/calc/RoiCalc.astro';
@@ -36,8 +37,9 @@ const bhPoster = await getImage({ src: bhDesk, width: 1100, format: 'webp' });
 // 'phoenix' keeps the earlier phoenix reel available. `preview` pages are noindexed.
 // `services`: 'list' is the live services list; 'build' swaps in the "Watch us build Because Marketing" scroll story
 // Brandon picked the story for the live home page (Dec 18); 'list' keeps the old services list available.
-interface Props { variant?: 'phoenix' | 'match'; preview?: string; services?: 'list' | 'build' }
-const { variant = 'match', preview, services = 'build' } = Astro.props;
+// 'film' is the "11:47 PM" film with links to the seven stages. Brandon chose it over the story in the same spot (Dec 26).
+interface Props { variant?: 'phoenix' | 'match'; preview?: string; services?: 'list' | 'build' | 'film' }
+const { variant = 'match', preview, services = 'film' } = Astro.props;
 const svcImgs = import.meta.glob<{ default: ImageMetadata }>('../assets/services/*.jpg', { eager: true });
 const svcImg = (slug: string) => svcImgs[`../assets/services/${slug}.jpg`]?.default;
 const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
@@ -235,7 +237,7 @@ const process = [
   </section>
 
   <!-- ================= SERVICES ================= -->
-  {services === 'build' ? <BuildStory /> : (
+  {services === 'film' ? <FilmStory /> : services === 'build' ? <BuildStory /> : (
   <section class="section services" aria-labelledby="svc-title">
     <div class="wrap">
       <div class="sec-head">
