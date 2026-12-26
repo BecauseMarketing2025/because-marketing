@@ -721,34 +721,70 @@ function magnetic() {
   });
 }
 
-// Case study cards: play a 10-second scroll-through of the site while the pointer is over the card.
-// Desktop pointers only; the video file is only requested on the first hover.
+// Case study cards: play a scroll-through of the site while the pointer is over the card. In the home page rail,
+// the leading card (the leftmost one in full view) also plays on its own once it has landed, and hovering another
+// card hands the turn to that one, so only one clip runs at a time.
+// Desktop pointers only; each video file is only requested the first time its card plays.
 function caseVideos() {
   if (reduced || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   if ((navigator as any).connection?.saveData) return;
+  const timers = new WeakMap<HTMLVideoElement, number>();
+  const load = (v: HTMLVideoElement) => {
+    if (v.dataset.loaded) return;
+    v.dataset.loaded = '1';
+    const webm = v.canPlayType('video/webm; codecs="vp9"') ? v.dataset.webm : '';
+    v.src = webm || v.dataset.mp4 || '';
+  };
+  const start = (v: HTMLVideoElement) => {
+    load(v);
+    clearTimeout(timers.get(v));
+    v.currentTime = 0;
+    const p = v.play();
+    const on = () => { if (!v.paused) v.classList.add('is-on'); };
+    if (v.readyState >= 2) on(); else v.addEventListener('playing', on, { once: true });
+    p?.catch(() => {});
+  };
+  const stop = (v: HTMLVideoElement) => {
+    v.classList.remove('is-on');
+    clearTimeout(timers.get(v));
+    timers.set(v, window.setTimeout(() => v.pause(), 450));
+  };
+  const rail = $('[data-hscroll]');
+  const railCards = rail ? $$('.wc', rail) : [];
+  let hovered: HTMLVideoElement | null = null; // rail card under the pointer
+  let current: HTMLVideoElement | null = null; // rail card playing now
+  let raf = 0;
+  const pick = () => {
+    raf = 0;
+    let next: HTMLVideoElement | null = null;
+    const r = rail!.getBoundingClientRect();
+    // Wait for the story's hand-off to land the first card, and stop once the rail is mostly off screen.
+    const ready = !rail!.classList.contains('fly-wait') && r.top < innerHeight * 0.4 && r.bottom > innerHeight * 0.6
+      && !document.documentElement.classList.contains('a11y-motion');
+    if (ready) {
+      const lead = railCards.find((c) => { const b = c.getBoundingClientRect(); return b.left > -b.width * 0.35; });
+      const b = lead?.getBoundingClientRect();
+      const auto = b && b.right <= innerWidth + 1 && b.top < innerHeight * 0.75 && b.bottom > innerHeight * 0.25
+        ? $<HTMLVideoElement>('[data-case-video]', lead) : null;
+      next = hovered || auto;
+    }
+    if (next === current) return;
+    if (current) stop(current);
+    current = next;
+    if (current) start(current);
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(pick); };
   $$<HTMLVideoElement>('[data-case-video]').forEach((v) => {
-    const card = v.closest('a, [data-case]') || v.parentElement!;
-    let timer = 0;
-    const load = () => {
-      if (v.dataset.loaded) return;
-      v.dataset.loaded = '1';
-      const webm = v.canPlayType('video/webm; codecs="vp9"') ? v.dataset.webm : '';
-      v.src = webm || v.dataset.mp4 || '';
-    };
-    card.addEventListener('pointerenter', () => {
-      load();
-      clearTimeout(timer);
-      v.currentTime = 0;
-      const p = v.play();
-      const on = () => v.classList.add('is-on');
-      if (v.readyState >= 2) on(); else v.addEventListener('playing', on, { once: true });
-      p?.catch(() => {});
-    });
-    card.addEventListener('pointerleave', () => {
-      v.classList.remove('is-on');
-      timer = window.setTimeout(() => v.pause(), 450);
-    });
+    const card = v.closest<HTMLElement>('a, [data-case]') || v.parentElement!;
+    const inRail = !!rail?.contains(v);
+    card.addEventListener('pointerenter', () => { if (inRail) { hovered = v; kick(); } else start(v); });
+    card.addEventListener('pointerleave', () => { if (inRail) { if (hovered === v) hovered = null; kick(); } else stop(v); });
   });
+  if (rail) {
+    addEventListener('scroll', kick, { passive: true });
+    addEventListener('resize', kick);
+    kick();
+  }
 }
 
 // Client logo wall: one random slot at a time cross-fades to a logo that isn't showing. Runs only on screen.
