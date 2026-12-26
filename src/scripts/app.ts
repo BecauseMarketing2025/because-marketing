@@ -73,18 +73,36 @@ function mega() {
   let current: string | null = null;
   let closeTimer = 0;
   const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const inner = $('.mega__inner', megaRoot)!;
+  const roomFor = new Map<string, number>(); // panel key -> the window width its room was measured at
+
+  // The page behind holds still while the menu is open (its videos here, its light effects via .mega-open), so the
+  // browser spends its time on the menu alone.
+  let held: HTMLVideoElement[] = [];
+  const holdPage = (on: boolean) => {
+    if (on) {
+      held = $$<HTMLVideoElement>('video').filter((v) => !v.paused && v.muted);
+      held.forEach((v) => v.pause());
+    } else {
+      // Only what is still on screen: the rest starts again by itself when scrolled to.
+      held.forEach((v) => { const r = v.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) v.play().catch(() => {}); });
+      held = [];
+    }
+  };
 
   const open = (key: string) => {
     clearTimeout(closeTimer);
+    if (current === key) return;
+    if (!current) holdPage(true);
     megaRoot.hidden = false;
     current = key;
     root.classList.add('mega-open');
     triggers.forEach((t) => t.setAttribute('aria-expanded', String(t.dataset.mega === key)));
     panels.forEach((p) => p.classList.toggle('is-active', p.dataset.panel === key));
-    const inner = $('.mega__inner', megaRoot)!;
-    // Services show their detail line on hover: keep room for the tallest one, so the panel holds its height.
-    const cols = $('[data-mega-cols]', megaRoot);
-    if (cols && key === 'services') {
+    // Services and Tools show their detail line on hover: keep room for the tallest one, so the panel holds its height.
+    const cols = $('.is-active [data-mega-cols]', megaRoot);
+    if (cols && roomFor.get(key) !== innerWidth) {
+      roomFor.set(key, innerWidth);
       cols.style.minHeight = '';
       const grows = $$('.mega__svc', cols).map((a) => {
         const [name, detail] = [$('strong', a)!, $('.mega__tag small', a)!];
@@ -93,27 +111,30 @@ function mega() {
       });
       cols.style.minHeight = `${cols.offsetHeight + Math.max(0, ...grows)}px`;
     }
-    requestAnimationFrame(() => megaRoot.style.setProperty('--mh', inner.offsetHeight + 'px'));
+    requestAnimationFrame(() => { if (current) megaRoot.style.height = `${inner.offsetHeight}px`; });
   };
   const close = () => {
+    if (current) holdPage(false);
     current = null;
     root.classList.remove('mega-open');
     triggers.forEach((t) => t.setAttribute('aria-expanded', 'false'));
-    megaRoot.style.setProperty('--mh', '0px');
-    closeTimer = window.setTimeout(() => { if (!current) { megaRoot.hidden = true; panels.forEach((p) => p.classList.remove('is-active')); } }, 450);
+    megaRoot.style.height = '0px';
+    closeTimer = window.setTimeout(() => { if (!current) { megaRoot.hidden = true; panels.forEach((p) => p.classList.remove('is-active')); } }, 280);
   };
   triggers.forEach((t) => {
     t.addEventListener('click', () => (current === t.dataset.mega ? close() : open(t.dataset.mega!)));
     if (canHover) {
       let hoverTimer = 0;
-      t.addEventListener('pointerenter', () => { hoverTimer = window.setTimeout(() => open(t.dataset.mega!), current ? 0 : 90); });
+      t.addEventListener('pointerenter', () => { hoverTimer = window.setTimeout(() => open(t.dataset.mega!), current ? 0 : 50); });
       t.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
     }
   });
   const hdr = $('[data-header]')!;
   if (canHover) {
     hdr.addEventListener('pointerleave', () => { closeTimer = window.setTimeout(close, 220); });
-    hdr.addEventListener('pointerenter', () => clearTimeout(closeTimer));
+    hdr.addEventListener('pointerenter', () => { if (current) clearTimeout(closeTimer); });
+    // Fetch the menu's pictures as the pointer nears it, so the Work panel opens with them in place.
+    hdr.addEventListener('pointerenter', () => $$<HTMLImageElement>('img[loading=lazy]', megaRoot).forEach((i) => { i.loading = 'eager'; }), { once: true });
   }
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && current) { const t = triggers.find((x) => x.dataset.mega === current); close(); t?.focus(); }
@@ -662,6 +683,7 @@ function phoenix() {
   const t0 = performance.now();
   const tick = (now: number) => {
     raf = 0;
+    if (root.classList.contains('mega-open')) { raf = requestAnimationFrame(tick); return; } // hold still behind the menu
     if (!pointer) {
       const t = (now - t0) / 1000;
       tx = 50 + Math.sin(t * 0.33) * 42; ty = 40 + Math.sin(t * 0.21 + 1.2) * 30;
@@ -845,9 +867,6 @@ function navTab() {
   const path = svg.querySelector<SVGPathElement>('.hdr__tab-fill')!;
   const edge = svg.querySelector<SVGPathElement>('.hdr__tab-edge')!;
   const clip = svg.querySelector<SVGPathElement>('.hdr__tab-clip')!;
-  // The fill's gradient drifts gently while the tab shows; it holds still for reduced motion.
-  if (reduced) svg.querySelector('animateTransform')?.remove();
-  svg.pauseAnimations();
   const items = $$('.hdr__trigger, .hdr__link', nav);
   nav.classList.add('has-tab');
   const OFF = 40; // the svg starts 40px left of the nav
@@ -896,10 +915,10 @@ function navTab() {
   const showAt = (el: HTMLElement) => {
     target(el);
     mark(el);
-    if (!shown) { x = tx; w = tw; v = 0; wob = 0; shown = true; draw(); svg.classList.add('is-on'); svg.unpauseAnimations(); }
+    if (!shown) { x = tx; w = tw; v = 0; wob = 0; shown = true; draw(); svg.classList.add('is-on'); }
     kick();
   };
-  const hide = () => { shown = false; svg.classList.remove('is-on'); svg.pauseAnimations(); mark(null); };
+  const hide = () => { shown = false; svg.classList.remove('is-on'); mark(null); };
   const expanded = () => items.find((t) => t.getAttribute('aria-expanded') === 'true');
   items.forEach((el) => {
     el.addEventListener('pointerenter', () => showAt(el));

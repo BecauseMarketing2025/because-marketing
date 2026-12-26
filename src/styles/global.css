@@ -334,3 +334,6 @@ lite-yt iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: var(
 .vcard__img i { position: absolute; right: 8px; bottom: 8px; font: 700 12px/1 var(--body); font-style: normal; padding: 5px 7px; border-radius: 6px; background: rgba(11, 10, 12, .85); color: #fff; }
 .vcard small { font: 700 11px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--fire-3); margin-top: 6px; }
 .vcard strong { font-size: 16px; line-height: 1.35; }
+
+/* An open menu holds the page behind it still (see mega() in app.ts), so nothing competes with the menu for frames. */
+.mega-open :is(.hero__bird, .bmc__fab, .bmc__halo, .bmc__bird, .bmc__embers i) { animation-play-state: paused; }

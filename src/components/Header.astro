@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { SERVICES, SERVICE_GROUPS as groups, TOOLS, GRADER, RESOURCES, SITE } from '../data/site';
+import { SERVICES, SERVICE_GROUPS as groups, TOOLS, TOOL_GROUPS, GRADER, RESOURCES, SITE } from '../data/site';
 import { LISTED as WORK } from '../data/work';
 import { u } from '../data/url';
 import ShopCallout from './ShopCallout.astro';
@@ -17,7 +17,7 @@ const path = Astro.url.pathname;
 const tools = TOOLS.filter((t) => t.href !== GRADER);
 const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
 ---
-<!-- Softly blurs the page while a mega menu is open. Outside the header, whose transform would trap a fixed layer. -->
+<!-- Dims the page while a mega menu is open. Outside the header, whose transform would trap a fixed layer. -->
 <div class="hdr-blur" aria-hidden="true"></div>
 <header class="hdr" data-header>
   <div class="hdr__bar wrap">
@@ -29,10 +29,9 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
         <defs>
           <linearGradient id="hdr-tab-edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff3b1f" /><stop offset=".5" stop-color="#ff6a13" /><stop offset="1" stop-color="#ffae2b" /></linearGradient>
           <clipPath id="hdr-tab-clip"><path class="hdr__tab-clip" d="" /></clipPath>
-          <!-- The logo's fire gradient, wider than the tab so it can drift slowly back and forth inside it. -->
+          <!-- The logo's fire gradient, wider than the tab. -->
           <linearGradient id="hdr-tab-burn" x1="0" y1=".18" x2="1.6" y2="0">
             <stop offset="0" stop-color="#ff3b1f" /><stop offset=".3" stop-color="#ff6a13" /><stop offset=".62" stop-color="#ffae2b" /><stop offset="1" stop-color="#ffe08a" />
-            <animateTransform attributeName="gradientTransform" type="translate" values="0 0; -.6 0; 0 0" keyTimes="0; .5; 1" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1" dur="9s" repeatCount="indefinite" />
           </linearGradient>
         </defs>
         <g clip-path="url(#hdr-tab-clip)">
@@ -123,14 +122,21 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
 
       <section class="mega__panel" id="mega-tools" data-panel="tools" aria-label="Free tools">
         <GraderCallout variant="strip" />
-        <div class="mega__tools">
-          {tools.map((t, i) => (
-            <a class="mega__tool" href={u(t.href)} style={`--i:${i}`}>
-              <span class="icon"><Icon name={t.icon} /></span>
-              <strong>{t.name}</strong>
-              <small>{t.blurb}</small>
-              <span class="mega__tool-go">Try it free <Icon name="arrow" /></span>
-            </a>
+        <div class="mega__cols mega__cols--tools" data-mega-cols>
+          {TOOL_GROUPS.map((g) => (
+            <div class="mega__col">
+              <p class="mega__label">{g}</p>
+              <ul>
+                {tools.filter((t) => t.group === g).map((t) => (
+                  <li>
+                    <a class="mega__svc" href={u(t.href)}>
+                      <span class="icon"><Icon name={t.icon} /></span>
+                      <span class="mega__txt"><strong>{t.name}</strong><span class="mega__tag"><small>{t.blurb}</small></span></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
       </section>
@@ -232,7 +238,8 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
 </header>
 
 <style>
-  .hdr-blur { position: fixed; inset: 0; z-index: 99; visibility: hidden; opacity: 0; background: rgba(8, 7, 9, .28); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); transition: opacity .35s var(--ease-out), visibility 0s .35s; }
+  /* A plain dim, not a blur: blurring the whole window had to be redone on every frame of the menu's motion. */
+  .hdr-blur { position: fixed; inset: 0; z-index: 99; visibility: hidden; opacity: 0; background: rgba(8, 7, 9, .62); transition: opacity .2s var(--ease-out), visibility 0s .2s; }
   :global(.mega-open) .hdr-blur { visibility: visible; opacity: 1; transition-delay: 0s; }
   .hdr { position: fixed; inset: 0 0 auto; z-index: 100; transition: transform .45s var(--ease-out); }
   .hdr::before { content: ''; position: absolute; inset: 0; background: rgba(11,10,12,.72); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--line); opacity: 0; transition: opacity .3s; }
@@ -242,14 +249,14 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
   .hdr__list { position: relative; z-index: 1; display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
   .hdr__nav { position: relative; }
   /* The tab spans from just above the item to the header's bottom edge, 40px wider each side for the flares. */
-  .hdr__tab { position: absolute; left: -40px; top: -5px; width: calc(100% + 80px); height: calc(var(--header-h) - 11px); overflow: visible; pointer-events: none; transform-origin: 50% 100%; transform: scaleY(0); opacity: 0; transition: transform .45s cubic-bezier(.3, 1.2, .5, 1), opacity .25s; }
+  .hdr__tab { position: absolute; left: -40px; top: -5px; width: calc(100% + 80px); height: calc(var(--header-h) - 11px); overflow: visible; pointer-events: none; transform-origin: 50% 100%; transform: scaleY(0); opacity: 0; transition: transform .28s cubic-bezier(.3, 1.2, .5, 1), opacity .15s; }
   .hdr__tab.is-on { transform: none; opacity: 1; }
   .hdr__tab-fill { fill: url(#hdr-tab-burn); }
   .hdr__tab-edge { fill: none; stroke: url(#hdr-tab-edge); stroke-width: 1.5; stroke-linecap: round; }
   /* The item the tab sits on reads in black on the fire fill. */
   :global(.has-tab) .is-tab, :global(.has-tab) .is-tab:hover { color: #140700; }
   /* While a dropdown is open, the header's bottom rule gives way so the tab flows straight into it. */
-  :global(.mega-open) .hdr::before { border-bottom-color: transparent; background: rgba(14, 12, 16, .96); }
+  :global(.mega-open) .hdr::before { border-bottom-color: transparent; background: #0e0c10; -webkit-backdrop-filter: none; backdrop-filter: none; }
   :global(.has-tab) .hdr__trigger:hover, :global(.has-tab) .hdr__link:hover, :global(.has-tab) .hdr__trigger[aria-expanded='true'] { background: none; }
   .hdr__trigger, .hdr__link { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 999px; border: 0; background: none; font-weight: 600; font-size: 15px; color: var(--ink-2); text-decoration: none; transition: color .2s, background .2s; }
   .hdr__trigger:hover, .hdr__link:hover, .hdr__trigger[aria-expanded='true'] { color: var(--ink); background: rgba(255,255,255,.06); }
@@ -273,9 +280,9 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
   .hdr__burger[aria-expanded='true'] i:nth-of-type(3) { transform: translateY(-6px) rotate(-45deg); }
 
   /* Mega */
-  .mega { position: absolute; left: 0; right: 0; top: 100%; background: #0e0c10; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; height: var(--mh, 0px); transition: height .45s var(--ease-out); }
+  .mega { position: absolute; left: 0; right: 0; top: 100%; background: #0e0c10; border-bottom: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; height: 0; transition: height .26s var(--ease-out); }
   .mega__inner { position: relative; padding-block: 28px 34px; }
-  .mega__panel { display: none; gap: 28px; grid-template-columns: 1fr 340px; animation: megaIn .45s var(--ease-out); }
+  .mega__panel { display: none; gap: 28px; grid-template-columns: 1fr 340px; animation: megaIn .22s var(--ease-out); }
   .mega__panel.is-active { display: grid; }
   .mega__shop { grid-column: 1 / -1; margin-top: -16px; }
   .mm__inner > :global(.callout) { margin-bottom: 14px; }
@@ -338,13 +345,7 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
   .mega__more:hover { background: rgba(255,255,255,.05); border-color: var(--line-2); }
   .mega__more :global(svg) { width: 18px; color: var(--fire-3); }
   #mega-tools.is-active, #mega-learn.is-active { grid-template-columns: 1fr; }
-  .mega__tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  .mega__tool { display: grid; gap: 10px; align-content: start; padding: 20px; border-radius: var(--radius); border: 1px solid var(--line); text-decoration: none; background: var(--bg-2); transition: transform .4s var(--ease-out), border-color .3s; animation: megaIn .5s var(--ease-out) both; animation-delay: calc(var(--i) * 50ms); }
-  .mega__tool:hover { transform: translateY(-4px); border-color: rgba(255,106,19,.5); }
-  .mega__tool strong { font: 800 18px/1.15 var(--display); }
-  .mega__tool small { color: var(--muted); font-size: 13px; }
-  .mega__tool-go { display: inline-flex; gap: 6px; align-items: center; color: var(--fire-3); font-weight: 700; font-size: 13px; }
-  .mega__tool-go :global(svg) { width: 14px; }
+  .mega__cols--tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .mega__learn { display: grid; grid-template-columns: 1fr 360px; gap: 28px; }
   .mega__about { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr 420px; gap: 40px; align-items: start; }
   .mega__about ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }

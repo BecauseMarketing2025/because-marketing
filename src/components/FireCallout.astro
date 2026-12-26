@@ -19,15 +19,15 @@ const { variant, href, tag, title, text, go, class: cls } = Astro.props;
 </a>
 
 <style>
-  @property --callout-turn { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-  .callout { --art: 96px; position: relative; display: flex; align-items: center; gap: 26px; padding: 0 26px 0 22px; border: 2px solid transparent; border-radius: var(--radius); text-decoration: none; color: var(--ink);
-    background:
-      radial-gradient(60% 170% at 14% 60%, rgba(255, 106, 19, .5), rgba(255, 90, 20, .12) 62%, transparent) padding-box,
-      linear-gradient(#17110f, #17110f) padding-box,
-      conic-gradient(from var(--callout-turn), rgba(255, 106, 19, .28) 0 52%, #ff3b1f 66%, #ff6a13 76%, #ffae2b 86%, #ffe08a 92%, rgba(255, 106, 19, .28) 100%) border-box;
-    box-shadow: 0 0 26px rgba(255, 90, 20, .16); transition: box-shadow .4s; animation: calloutTurn 7s linear infinite; }
+  .callout { --art: 96px; position: relative; display: flex; align-items: center; gap: 26px; padding: 2px 28px 2px 24px; isolation: isolate; overflow: hidden; border-radius: var(--radius); text-decoration: none; color: var(--ink); background: #17110f; box-shadow: 0 0 26px rgba(255, 90, 20, .16); transition: box-shadow .4s; }
+  /* The band of fire is a wheel turning behind the card, seen only in the 2px rim. Turning it is work for the
+     graphics chip; repainting a gradient border every frame slowed the menu down. */
+  .callout::before { content: ''; position: absolute; z-index: -2; left: 50%; top: 50%; width: 104%; aspect-ratio: 1; translate: -50% -50%;
+    background: conic-gradient(rgba(255, 106, 19, .28) 0 52%, #ff3b1f 66%, #ff6a13 76%, #ffae2b 86%, #ffe08a 92%, rgba(255, 106, 19, .28) 100%); animation: calloutTurn 7s linear infinite; }
+  .callout::after { content: ''; position: absolute; z-index: -1; inset: 2px; border-radius: calc(var(--radius) - 2px);
+    background: radial-gradient(60% 170% at 14% 60%, rgba(255, 106, 19, .5), rgba(255, 90, 20, .12) 62%, transparent), #17110f; }
   .callout:hover, .callout:focus-visible { box-shadow: 0 0 40px rgba(255, 90, 20, .42); }
-  @keyframes calloutTurn { to { --callout-turn: 360deg; } }
+  @keyframes calloutTurn { to { rotate: 360deg; } }
 
   .callout__art { flex: none; display: flex; align-items: flex-end; justify-content: center; padding-top: 12px; }
   .callout__art :global(img) { width: calc(var(--art) * var(--w)); height: auto; margin-inline: calc(var(--art) * -.09); filter: drop-shadow(0 0 5px rgba(255, 140, 50, .55)); }
@@ -41,13 +41,14 @@ const { variant, href, tag, title, text, go, class: cls } = Astro.props;
   .callout__go :global(svg) { width: 16px; height: 16px; transition: transform .3s var(--ease-out); }
   .callout:hover .callout__go :global(svg) { transform: translateX(4px); }
 
-  .callout--banner { --art: 158px; gap: 40px; padding-inline: 30px 40px; }
+  .callout--banner { --art: 158px; gap: 40px; padding-inline: 32px 42px; }
   .callout--banner .callout__text { gap: 12px 14px; }
   .callout--banner .callout__new { grid-column: 1 / -1; justify-self: start; }
   .callout--banner strong { grid-column: 1 / -1; font-size: clamp(30px, 3.4vw, 48px); }
   .callout--banner small { font-size: 16px; }
 
-  .callout--card { display: grid; justify-items: start; gap: 0; padding: 0 20px 20px; }
+  .callout--card { display: grid; justify-items: start; gap: 0; padding: 2px 22px 22px; }
+  .callout--card::before { width: 190%; } /* taller than wide, so the wheel must reach the corners */
   .callout--card .callout__art { justify-self: center; }
   .callout--card .callout__text { padding-block: 14px; }
   .callout--card .callout__new, .callout--card strong { grid-column: 1 / -1; justify-self: start; }
@@ -59,10 +60,11 @@ const { variant, href, tag, title, text, go, class: cls } = Astro.props;
   }
   @media (max-width: 1100px) { .callout--banner { --art: 116px; gap: 26px; } }
   @media (max-width: 760px) {
-    .callout--banner { --art: min(96px, 25vw); display: grid; justify-items: start; gap: 0; padding: 0 20px 22px; }
+    .callout--banner { --art: min(96px, 25vw); display: grid; justify-items: start; gap: 0; padding: 2px 22px 24px; }
+    .callout--banner::before { width: 220%; }
     .callout--banner .callout__art { justify-self: center; }
     .callout--banner .callout__text { padding-block: 16px; }
   }
   @media (max-width: 760px) { .callout__go { justify-self: stretch; justify-content: center; } }
-  @media (prefers-reduced-motion: reduce) { .callout { animation: none; --callout-turn: 200deg; } }
+  @media (prefers-reduced-motion: reduce) { .callout::before { animation: none; rotate: 200deg; } }
 </style>
