@@ -46,8 +46,14 @@ const WIDGETS = {
   'package-builder': { slug: 'package-builder', text: 'Build my package' },
   'marketing-check': { slug: 'marketing-check', text: 'Get a marketing check' },
 };
+const CHECKS = {
+  marketing: { slug: 'marketing-check', text: 'Get a marketing check' },
+  plumber: { slug: 'plumber-check', text: 'Get a plumber SEO check' },
+};
 const [before, after = ''] = html.split('<!--widget-->');
-if (p.data.widget) headings.splice((before.match(/<h[23] /g) ?? []).length, 0, { depth: 2, ...WIDGETS[p.data.widget] });
+const at = (before.match(/<h[23] /g) ?? []).length;
+if (p.data.widget) headings.splice(at, 0, { depth: 2, ...WIDGETS[p.data.widget] });
+if (p.data.check) headings.splice(at, 0, { depth: 2, ...CHECKS[p.data.check] });
 if (p.data.widget === 'redesign-checklist') headings.push({ depth: 2, slug: 'redesign-check', text: 'Check my redesign' });
 if (faq.length) headings.push({ depth: 2, slug: 'faq', text: 'Frequently asked questions' });
 const path = `/post/${p.id}`;
@@ -130,6 +136,7 @@ const ld = [{
         )}
         <div class="prose" data-prose>
           <Fragment set:html={before} />
+          {p.data.check && <CheckForm kind={p.data.check} inPost />}
           {p.data.widget === 'ideas' && <IdeaPicker />}
           {p.data.widget === 'redesign-checklist' && <><RedesignChecklist /><CheckForm kind="redesign" inPost /></>}
           {p.data.widget === 'marketing-check' && <CheckForm kind="marketing" inPost />}

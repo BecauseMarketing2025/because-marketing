@@ -6,8 +6,8 @@
 import Icon from './Icon.astro';
 import { SITE } from '../data/site';
 import { u } from '../data/url';
-interface Props { name: string; variant?: 'project' | 'questionnaire' | 'guide' | 'contact' | 'results' | 'package' | 'marketing-check' | 'redesign-check' }
-const { name, variant = 'project' } = Astro.props;
+interface Props { name: string; variant?: 'project' | 'questionnaire' | 'guide' | 'contact' | 'results' | 'package' | 'marketing-check' | 'redesign-check'; /** marketing-check only: a different question and example. */ ask?: string; hint?: string }
+const { name, variant = 'project', ask = 'Where are you stuck? *', hint = 'Not enough leads, ads that don’t pay off, no clear plan…' } = Astro.props;
 // Short forms: name and email only, stay on the page after sending.
 const short = variant === 'guide' || variant === 'results';
 const done = variant === 'guide' ? 'Sent! Check your inbox for the guide.' : 'Sent! Check your inbox for your results.';
@@ -48,7 +48,7 @@ const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social me
   </>}
   {variant === 'marketing-check' && <>
     <div class="field"><label for={`${name}-site`}>Website (if you have one)</label><input class="input" id={`${name}-site`} name="website" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" /></div>
-    <div class="field"><label for={`${name}-msg`}>Where are you stuck? *</label><textarea class="textarea" id={`${name}-msg`} name="message" rows="4" required placeholder="Not enough leads, ads that don’t pay off, no clear plan…"></textarea></div>
+    <div class="field"><label for={`${name}-msg`}>{ask}</label><textarea class="textarea" id={`${name}-msg`} name="message" rows="4" required placeholder={hint}></textarea></div>
   </>}
   {variant === 'redesign-check' && <>
     <div class="lf__grid">

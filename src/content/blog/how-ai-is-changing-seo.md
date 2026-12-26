@@ -45,7 +45,7 @@ faq:
 <h3>Answer real questions clearly</h3>
 <p>Put the direct answer in the first two sentences, then go deeper. Use the customer's own words as headings. Add a short FAQ to key service pages. This helps people and machines at the same time.</p>
 <h3>Build your reputation off-site</h3>
-<p>Keep your <a href="/post/google-business-profile-checklist">Google Business Profile</a> complete, ask every happy customer for a review, and make sure your name, services and location read the same on every directory and partner site.</p>
+<p>Keep your <a href="/post/google-business-profile-checklist">Google Business Profile</a> complete, ask every customer for a review, and make sure your name, services and location read the same on every directory and partner site.</p>
 <h3>Help machines understand you</h3>
 <p>Structured data won't get you into AI answers on its own, but it removes guesswork about who you are and what you offer. See <a href="/post/schema-markup-for-ai-search">schema markup for AI search</a>.</p>
 <h3>Measure leads, not just traffic</h3>

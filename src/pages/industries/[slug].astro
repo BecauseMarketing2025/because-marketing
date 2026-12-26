@@ -10,6 +10,7 @@ import Sections from '../../components/rich/Sections.astro';
 import RelatedPosts from '../../components/rich/RelatedPosts.astro';
 import ClientProof from '../../components/rich/ClientProof.astro';
 import WorkCards from '../../components/rich/WorkCards.astro';
+import CheckForm from '../../components/tools/CheckForm.astro';
 import ChannelMix from '../../components/tools/ChannelMix.astro';
 import { INDUSTRIES, type Industry } from '../../data/industries';
 import { SERVICES, SITE } from '../../data/site';
@@ -37,7 +38,9 @@ const ld = [
 <Base title={it.title} description={it.description} path={path} crumbs={crumbs} jsonLd={ld} image={await sharePicture(img)}>
   <PageHero kicker={`Industries · ${it.name}`} title={it.headline} lead={it.intro} crumbs={crumbs} image={img} imageAlt={it.heroImg?.alt ?? it.name}>
     <div class="btn-row" data-reveal style="--d:3">
-      <a class="btn btn--fire" href={u('/project-submit-form')}>Get a plan <Icon name="arrow" /></a>
+      {it.check
+        ? <a class="btn btn--fire" href={`#${it.check}-check`}>Get a plumber SEO check <Icon name="arrow" /></a>
+        : <a class="btn btn--fire" href={u('/project-submit-form')}>Get a plan <Icon name="arrow" /></a>}
       <a class="btn btn--ghost" href={u(it.tool?.href ?? '/spend-calculator')}>{it.tool?.label ?? 'Find your budget'}</a>
     </div>
   </PageHero>
@@ -73,6 +76,7 @@ const ld = [
     </div>
   </section>
 
+  {it.check && <CheckForm kind={it.check} />}
   <FAQ items={it.faqs} />
   <RelatedPosts slugs={it.posts} />
 

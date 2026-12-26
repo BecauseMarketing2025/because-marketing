@@ -150,7 +150,7 @@ export const AEO: AeoQ[] = [
     fix: 'Refresh your top pages at least yearly and show an “updated” date. Answer engines favor current information.' },
   { id: 'reviews', group: 'Trust', w: 3, q: 'How many reviews do you have, and are they recent?',
     options: ['50+ with recent ones', '10 to 50', 'Under 10'],
-    fix: 'Ask every happy customer for a Google review and reply to each one. Review volume and recency are top trust signals for AI and maps.' },
+    fix: 'Ask every customer for a Google review and reply to each one. Review volume and recency are top trust signals for AI and maps.' },
   { id: 'expert', group: 'Trust', w: 2, q: 'Do you show who’s behind the business: named experts, credentials, an About page?',
     options: ['Yes, clearly', 'Partly', 'No'],
     fix: 'Put real names, credentials, years of experience and photos on your About and service pages, and add author bios to articles.' },

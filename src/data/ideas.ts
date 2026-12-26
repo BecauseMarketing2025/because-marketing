@@ -5,7 +5,7 @@ export type Idea = { t: string; d: string; budget: 'free' | 'low' | 'invest'; ti
 
 export const IDEAS: Idea[] = [
   { t: 'Finish your Google Business Profile', d: 'Every field, every category, real photos and your service areas. It’s the free listing that drives the most local calls.', budget: 'free', time: 'quick', goal: 'leads', href: '/post/google-business-profile-checklist' },
-  { t: 'Ask your last 10 customers for a review', d: 'Send a personal text with a direct link to your Google review form. Then make it automatic.', budget: 'free', time: 'quick', goal: 'trust', href: '/post/get-reviews-like-now' },
+  { t: 'Ask your last 10 customers for a review', d: 'Send a personal text with a direct link to your Google review form. Then make it automatic.', budget: 'free', time: 'quick', goal: 'trust', href: '/google-review-link-generator' },
   { t: 'Reply to every review', d: 'Thank the good ones by name and answer the bad ones calmly. Future customers read the replies.', budget: 'free', time: 'ongoing', goal: 'trust' },
   { t: 'Add click-to-call to every page', d: 'A tap-to-call button in the header on phones. Simple, and it gets used.', budget: 'free', time: 'quick', goal: 'leads' },
   { t: 'Answer your top five questions in an article', d: 'Write down what every customer asks on the first call. Answer each one on your website.', budget: 'free', time: 'project', goal: 'leads', href: '/services/content-marketing' },

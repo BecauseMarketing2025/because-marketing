@@ -444,6 +444,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
       { q: 'Are you a small business marketing company near me?', a: 'Because Marketing is based in Houston, Texas, and serves Katy, Cypress, Sugar Land and the rest of the area in person. We work with small businesses across the United States remotely.' },
     ],
     tool: { href: '/spend-calculator', label: 'Find your budget' },
+    check: 'marketing',
     work: ['truly-guided-plumbing', 'elvae-sleep', 'know-your-worth-counseling'],
     posts: ['marketing-ideas-for-small-business', 'small-business-marketing-packages', 'how-much-should-a-small-business-spend-on-marketing'],
   },
@@ -479,7 +480,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
     },
     deliverables: [
       { name: 'Brand & website', text: 'A look people remember and a site built to turn visitors into calls.' },
-      { name: 'Google Business Profile & reviews', text: 'A complete profile and a steady way to ask happy customers for reviews.' },
+      { name: 'Google Business Profile & reviews', text: 'A complete profile and a steady way to ask every customer for a review.' },
       { name: 'SEO & content', text: 'Service pages, local pages and articles that answer what your buyers search.' },
       { name: 'Social media & video', text: 'On-brand posts and short video for the platforms your buyers use.' },
       { name: 'Email & automation', text: 'Fast replies to new leads and follow-up that doesn’t depend on your memory.' },
