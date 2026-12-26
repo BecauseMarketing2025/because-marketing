@@ -19,7 +19,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
     title: 'Marketing ROI Calculator (Free): ROI, ROAS & Break-Even',
     description: 'Free marketing ROI calculator. Enter spend, leads, close rate and margin to see ROI, ROAS, break-even and customer lifetime value, with examples.',
   },
-  '/portfolio': { description: 'Case studies from Because Marketing: websites, brands, apps and SEO for Lakeside Floors To Go, Texas Pro Fleet, RohmTek, Bedhead Marketing and more.' },
+  '/portfolio': { description: 'Case studies from Because Marketing: websites, brands, apps and SEO for Elvaé Sleep, Texas Pro Fleet, RohmTek, Bedhead Marketing and more.' },
   '/portfolio/bedhead-marketing': { description: 'Bedhead Marketing is our sister company, focused on building bedding brands. We designed and built its scroll-driven site for mattress industry buyers.' },
   '/portfolio/bednet': {
     title: 'BedNet Industry Network App Case Study | Because Marketing',
@@ -27,6 +27,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
   },
   '/portfolio/coach-laurie-golf': { description: 'A private hours portal for a junior golf program: players and parents log practice, the coach tracks weekly goals, and every semester stays on record.' },
   '/portfolio/cowboy-jack': { description: 'A kid-friendly, parent-approved website for Cowboy Jack: episodes, a merch shop, a rewards program and partner pages in one bright, playful brand.' },
+  '/portfolio/elvae-sleep': { description: 'How we developed Elvaé, a handcrafted luxury mattress brand: identity, product guidance, website and store, SEO, social media and retail placement.' },
   '/portfolio/isa-handicap-app': { description: 'A handicap app prototype for sports shooting: verified scores, discipline handicaps, a leaderboard, training courses and member profiles for ISA.' },
   '/portfolio/know-your-worth-counseling': { description: 'How Because Marketing runs SEO for Know Your Worth Counseling: statewide telehealth visibility across Texas, service-page structure and local signals.' },
   '/portfolio/lakeside': { description: 'How we rebuilt the homepage for Lakeside Floors To Go, a family-owned Huffman, TX flooring showroom, with a cinematic hero and live sale countdown.' },

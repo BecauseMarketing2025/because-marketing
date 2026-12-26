@@ -253,7 +253,7 @@ export const AREAS: AreaPage[] = [
       { q: 'Do I need a new website or just SEO?', a: 'It depends on what you have. If your site is quick, clear and works on a phone, we keep it and improve its rankings. If it isn’t, SEO money is better spent after a redesign. We’ll tell you which on the first call.' },
     ],
     near: ['spring', 'cypress', 'the-woodlands', 'conroe'], industries: ['retail-showrooms', 'home-builders-remodelers', 'home-services'],
-    posts: ['getting-noticed', 'creative-seo-ideas', 'website-redesign-seo-checklist'], work: ['truly-guided-plumbing', 'lakeside', 'texas-pro-fleet'],
+    posts: ['getting-noticed', 'creative-seo-ideas', 'website-redesign-seo-checklist'], work: ['truly-guided-plumbing', 'elvae-sleep', 'texas-pro-fleet'],
   },
   {
     slug: 'kingwood', name: 'Kingwood', county: 'Northeast Houston', lat: 30.05, lng: -95.185, zips: ['77339', '77345'],
@@ -280,7 +280,7 @@ export const AREAS: AreaPage[] = [
       { q: 'Will a redesign hurt my Google rankings?', a: 'It can if pages disappear or addresses change without redirects. We keep a full list of your current pages and redirect every one, then check them after launch.' },
     ],
     near: ['humble-atascocita', 'spring', 'conroe', 'baytown'], industries: ['home-services', 'real-estate', 'therapists-healthcare'],
-    posts: ['website-redesign-seo-checklist', 'get-reviews-like-now', 'email-automations-every-small-business-needs'], work: ['lakeside', 'truly-guided-plumbing', 'school-safety-solutions'],
+    posts: ['website-redesign-seo-checklist', 'get-reviews-like-now', 'email-automations-every-small-business-needs'], work: ['elvae-sleep', 'truly-guided-plumbing', 'school-safety-solutions'],
   },
   {
     slug: 'humble-atascocita', name: 'Humble & Atascocita', pin: 'Humble', county: 'Northeast Harris County', lat: 29.998, lng: -95.262, zips: ['77338', '77346', '77396'],
@@ -307,7 +307,7 @@ export const AREAS: AreaPage[] = [
       { q: 'Have you worked with fleet or transport businesses?', a: 'Yes. We built the website and customer tools for Texas Pro Fleet, a commercial fleet leasing company. You can read the case study on our site.' },
     ],
     near: ['kingwood', 'spring', 'baytown', 'houston-heights'], industries: ['b2b-industrial', 'home-services', 'retail-showrooms'],
-    posts: ['speed-to-lead-lead-response-time', 'how-to-follow-up-with-leads', 'google-ads-vs-facebook-ads-for-small-business'], work: ['texas-pro-fleet', 'lakeside', 'truly-guided-plumbing'],
+    posts: ['speed-to-lead-lead-response-time', 'how-to-follow-up-with-leads', 'google-ads-vs-facebook-ads-for-small-business'], work: ['texas-pro-fleet', 'elvae-sleep', 'truly-guided-plumbing'],
   },
   {
     slug: 'baytown', name: 'Baytown', county: 'Harris & Chambers Counties', lat: 29.736, lng: -94.977, zips: ['77520', '77521', '77523'],
@@ -442,7 +442,7 @@ export const AREAS: AreaPage[] = [
       { q: 'What does it cost to get started?', a: 'It depends on what you need, so we quote after a free 15-minute call. Our spend calculator can give you a sensible budget range before we talk.' },
     ],
     near: ['pearland', 'league-city', 'clear-lake', 'pasadena'], industries: ['home-builders-remodelers', 'therapists-healthcare', 'retail-showrooms'],
-    posts: ['the-transference-theory-of-consumer-loyalty', 'email-marketing-for-small-business', 'how-much-should-a-small-business-spend-on-marketing'], work: ['know-your-worth-counseling', 'lakeside', 'truly-guided-plumbing'],
+    posts: ['the-transference-theory-of-consumer-loyalty', 'email-marketing-for-small-business', 'how-much-should-a-small-business-spend-on-marketing'], work: ['know-your-worth-counseling', 'elvae-sleep', 'truly-guided-plumbing'],
   },
   {
     slug: 'missouri-city', name: 'Missouri City', county: 'Fort Bend & Harris Counties', lat: 29.605, lng: -95.525, zips: ['77459', '77489'],
@@ -523,7 +523,7 @@ export const AREAS: AreaPage[] = [
       { q: 'Do you serve Garden Oaks and Oak Forest?', a: 'Yes, plus Timbergrove, Washington Avenue and the rest of the near northwest side.' },
     ],
     near: ['montrose', 'downtown-midtown', 'river-oaks', 'memorial'], industries: ['retail-showrooms', 'home-builders-remodelers', 'consumer-brands'],
-    posts: ['how-to-win-followers-influence-buyers', 'how-much-does-a-logo-cost', 'short-form-video-for-small-business'], work: ['cowboy-jack', 'bedhead-marketing', 'lakeside'],
+    posts: ['how-to-win-followers-influence-buyers', 'how-much-does-a-logo-cost', 'short-form-video-for-small-business'], work: ['cowboy-jack', 'bedhead-marketing', 'elvae-sleep'],
   },
   {
     slug: 'montrose', name: 'Montrose', county: 'Inner Loop Houston', lat: 29.742, lng: -95.391, zips: ['77006', '77019', '77098'],
@@ -604,7 +604,7 @@ export const AREAS: AreaPage[] = [
       { q: 'How do you reach homeowners without wasting ad money?', a: 'We limit ads to selected zip codes, use searches that signal a real project, and send people to a page about that project type. Then we track which calls become jobs.' },
     ],
     near: ['energy-corridor', 'galleria-uptown', 'houston-heights', 'river-oaks'], industries: ['home-builders-remodelers', 'therapists-healthcare', 'real-estate'],
-    posts: ['landing-pages-that-convert', 'how-to-track-marketing-results', 'how-long-does-seo-take'], work: ['xtreme-living', 'know-your-worth-counseling', 'lakeside'],
+    posts: ['landing-pages-that-convert', 'how-to-track-marketing-results', 'how-long-does-seo-take'], work: ['xtreme-living', 'know-your-worth-counseling', 'elvae-sleep'],
   },
   {
     slug: 'energy-corridor', name: 'Energy Corridor', pin: 'Energy Corridor', county: 'West Houston', lat: 29.777, lng: -95.63, zips: ['77077', '77079', '77094'],
@@ -685,7 +685,7 @@ export const AREAS: AreaPage[] = [
       { q: 'How often should we publish articles?', a: 'One excellent article a month beats four average ones. We pick topics from real searches and the questions your customers ask you.' },
     ],
     near: ['galleria-uptown', 'montrose', 'river-oaks', 'sugar-land'], industries: ['therapists-healthcare', 'home-builders-remodelers', 'retail-showrooms'],
-    posts: ['seo-for-therapists-and-counselors', 'what-is-aeo-answer-engine-optimization', 'what-is-content-marketing'], work: ['know-your-worth-counseling', 'school-safety-solutions', 'lakeside'],
+    posts: ['seo-for-therapists-and-counselors', 'what-is-aeo-answer-engine-optimization', 'what-is-content-marketing'], work: ['know-your-worth-counseling', 'school-safety-solutions', 'elvae-sleep'],
   },
 ];
 

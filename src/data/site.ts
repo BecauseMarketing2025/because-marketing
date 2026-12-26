@@ -211,7 +211,7 @@ export const TESTIMONIALS: Testimonial[] = [
 ];
 
 export const CLIENT_NAMES = [
-  'Chrysler / Mopar', 'Medical Bridges', 'Lone Star Industrial Materials', 'RohmTek', 'Texas Pro Fleet',
+  'Chrysler / Mopar', 'Elvaé Sleep', 'Medical Bridges', 'Lone Star Industrial Materials', 'RohmTek', 'Texas Pro Fleet',
   'Lakeside Floors To Go', 'Moore Control Systems', 'School Safety Solutions', 'Know Your Worth Counseling',
   'Spink & Co', 'Xtreme Luxury Living', 'Cowboy Jack', 'Sophia Dee Skincare', 'Diamondstar Roofing',
   'Austin Custom Pools', 'Jesse Is Funny', 'Native Forests', 'Little Flower Cafe',

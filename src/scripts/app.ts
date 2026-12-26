@@ -410,7 +410,7 @@ function hscroll() {
 /* ---------- Story -> case study hand-off (desktop) ----------
    The rail section is pulled up under the story's last two screens (CSS margin-top: -200vh), so for one
    screen of scroll both are pinned on top of each other. Over that screen the story text crossfades into the
-   "Brands Blowing Up!" heading, a fixed "flyer" copy of the Lakeside browser frame shrinks into the first
+   "Brands Blowing Up!" heading, a fixed "flyer" copy of the Elvaé Sleep browser frame shrinks into the first
    card's spot, and the other cards slide in from the right to meet it. Then the rail slides on with the
    scroll. Phones, tablets and reduced motion skip all of it (the CSS only applies on desktop). */
 function flight() {
@@ -425,7 +425,7 @@ function flight() {
   const fly = document.createElement('div');
   fly.className = 'flyer';
   fly.setAttribute('aria-hidden', 'true');
-  fly.innerHTML = '<div class="flyer__chrome"><i></i><i></i><i></i><span>lakesidefloorstogo.com</span></div><div class="flyer__view"><img alt="" decoding="async"></div>';
+  fly.innerHTML = '<div class="flyer__chrome"><i></i><i></i><i></i><span>elvaesleep.com</span></div><div class="flyer__view"><img alt="" decoding="async"></div>';
   document.body.append(fly);
   const chrome = fly.firstElementChild as HTMLElement;
   const img = fly.querySelector('img')!;

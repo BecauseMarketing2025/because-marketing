@@ -22,6 +22,8 @@ export type CaseStudy = {
   urlLabel?: string;
   image?: ImageMetadata;
   mobileImage?: ImageMetadata;
+  /** object-position for cards much wider than the screenshot, when the headline sits low on the page. */
+  focus?: string;
   video?: boolean; // has /work/<slug>.webm + .mp4 hover preview
   categories: Category[];
   /** Extra footer dropdowns for work that has started but isn't part of the case study yet. Doesn't tag the case study or the /portfolio filters. */
@@ -47,36 +49,38 @@ export type CaseStudy = {
 
 export const WORK: CaseStudy[] = [
   {
-    slug: 'lakeside',
-    prototype: true,
-    categories: ['Website Design'],
-    image: shot('lakeside'),
-    mobileImage: shot('lakeside-mobile'),
+    slug: 'elvae-sleep',
+    categories: ['Website Design', 'SEO'],
+    image: shot('elvae-sleep'),
+    mobileImage: shot('elvae-sleep-mobile'),
+    focus: '50% 100%',
     video: true,
-    client: 'Lakeside Floors To Go',
-    title: 'Lakeside Floors To Go Website Case Study',
+    client: 'Elvaé Sleep',
+    title: 'Elvaé Sleep Luxury Mattress Brand & Website Case Study',
     description:
-      'How Because Marketing rebuilt the homepage for Lakeside Floors To Go, a family-owned Huffman, TX flooring showroom, with a cinematic hero, live sale countdown and commercial sector pages.',
-    industry: 'Flooring retail & commercial installs',
-    location: 'Huffman, TX',
+      'How Because Marketing developed the Elvaé luxury mattress brand: brand identity, product guidance, an online store, SEO, social media and placement on the retail floor.',
+    industry: 'Luxury mattresses',
+    location: 'Québec, Canada',
     year: '2026',
-    url: 'https://becausemarketing2025.github.io/lakeside-floors/',
-    urlLabel: 'View the homepage concept',
-    palette: ['#14181f', '#d1222f', '#f6f1ea'],
-    mark: 'L',
-    headline: 'Floors for the way you live.',
+    url: 'https://www.elvaesleep.com/',
+    urlLabel: 'elvaesleep.com',
+    palette: ['#2b1d18', '#b8505a', '#f6f1ea'],
+    mark: 'é',
+    headline: 'A luxury bed brand, from name to showroom.',
     summary:
-      'A family-owned showroom since 2000 deserved a homepage that feels like walking into the store: warm rooms, real people and a clear path to a free in-home measure.',
+      'Elvaé mattresses are made by hand in Québec by a family workshop that opened in 1980. We developed the brand, advised on the products, built the website, led the marketing, social media and SEO, and placed the beds at retail.',
     challenge:
-      'Homeowners shop flooring online long before they visit. Lakeside needed to compete with big-box retailers on first impression while making their local, family-run service the reason to choose them, and they needed to speak to builders, schools and property managers on the same site.',
+      'Four decades of craft needed a brand to match it. Luxury shoppers needed to feel the quality before they ever touched a bed, understand nine comforts without a salesperson beside them, and then choose: order online or go lie down on one. Retailers needed a reason to give it floor space.',
     approach: [
-      'Cinematic full-bleed hero with rotating stories: shop floors, visit the showroom, easy financing.',
-      'Live sale countdown bar that turns seasonal promotions into urgency without discount clutter.',
-      'Proof up front: years serving neighbors, product categories and five-star service in one glance.',
-      'Commercial sector entry points for builders, education, government, healthcare, multifamily, office and retail.',
+      'A brand world built around the split “e”: the logo, the quilted pattern on every cover, the color, the type and a calm, confident voice.',
+      'Product guidance that shaped a clear line: three collections (e4.2, e3.2 and e3.1) and nine named comforts, from Encore at ultra firm to Couture at ultra plush.',
+      'A cinematic website with film-style scenes, a 3D bed you can turn and flip on screen, and a layer-by-layer look at what is inside.',
+      'Two ways to buy: order online with white-glove delivery, or find a showroom by ZIP code and see which beds are on the floor.',
+      'Marketing, social media and SEO that carry one message everywhere, with a journal, comfort guide and comparison pages that answer what shoppers ask.',
+      'Retail placement, with every bed and all nine comforts on the floor at Sleepworks on Long Island, New York.',
     ],
-    features: ['Free in-home measure booking', 'Financing calculator path', 'Partner (builder) login', 'Sale countdown', 'Sector landing hooks'],
-    services: ['Website design', 'Copywriting', 'Local SEO', 'Photography direction'],
+    features: ['3D bed viewer', 'Comfort scale & guide', 'Compare every bed', 'Online store', 'Showroom finder by ZIP code', 'Retailer sign-up path', 'Journal', 'Private consultation booking'],
+    services: ['Brand development', 'Product guidance', 'Website design', 'Marketing', 'Social media', 'SEO', 'Retail placement'],
     featured: true,
   },
   {
@@ -425,6 +429,41 @@ export const WORK: CaseStudy[] = [
     ],
     features: ['Verified score submission', 'Discipline-specific handicaps', 'Global Handicap', 'Leaderboard & handicap calculator', 'Training courses & trainers', 'Member profiles & meet-ups', 'Events calendar', 'Admin control center', 'Free & Premium memberships'],
     services: ['Product strategy', 'Web app design', 'Application development', 'Prototype & demo mode'],
+  },
+  {
+    slug: 'lakeside',
+    prototype: true,
+    // Brandon, Dec 26 2026: Elvaé Sleep takes its place up front. The page and its /portfolio card stay, so the old address keeps working.
+    unlisted: true,
+    inPortfolio: true,
+    categories: ['Website Design'],
+    image: shot('lakeside'),
+    mobileImage: shot('lakeside-mobile'),
+    video: true,
+    client: 'Lakeside Floors To Go',
+    title: 'Lakeside Floors To Go Website Case Study',
+    description:
+      'How Because Marketing rebuilt the homepage for Lakeside Floors To Go, a family-owned Huffman, TX flooring showroom, with a cinematic hero, live sale countdown and commercial sector pages.',
+    industry: 'Flooring retail & commercial installs',
+    location: 'Huffman, TX',
+    year: '2026',
+    url: 'https://becausemarketing2025.github.io/lakeside-floors/',
+    urlLabel: 'View the homepage concept',
+    palette: ['#14181f', '#d1222f', '#f6f1ea'],
+    mark: 'L',
+    headline: 'Floors for the way you live.',
+    summary:
+      'A family-owned showroom since 2000 deserved a homepage that feels like walking into the store: warm rooms, real people and a clear path to a free in-home measure.',
+    challenge:
+      'Homeowners shop flooring online long before they visit. Lakeside needed to compete with big-box retailers on first impression while making their local, family-run service the reason to choose them, and they needed to speak to builders, schools and property managers on the same site.',
+    approach: [
+      'Cinematic full-bleed hero with rotating stories: shop floors, visit the showroom, easy financing.',
+      'Live sale countdown bar that turns seasonal promotions into urgency without discount clutter.',
+      'Proof up front: years serving neighbors, product categories and five-star service in one glance.',
+      'Commercial sector entry points for builders, education, government, healthcare, multifamily, office and retail.',
+    ],
+    features: ['Free in-home measure booking', 'Financing calculator path', 'Partner (builder) login', 'Sale countdown', 'Sector landing hooks'],
+    services: ['Website design', 'Copywriting', 'Local SEO', 'Photography direction'],
   },
 ];
 

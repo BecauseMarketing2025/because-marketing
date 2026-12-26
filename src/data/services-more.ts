@@ -96,7 +96,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
       { q: 'Do you offer content marketing near me in Katy and Houston?', a: 'Yes. Because Marketing is based in Houston and serves Katy, Cypress, Sugar Land, Fulshear and the surrounding area in person, and clients anywhere in the United States remotely.' },
     ],
     tool: { href: '/spend-calculator', label: 'Find your budget' },
-    work: ['know-your-worth-counseling', 'truly-guided-plumbing', 'lakeside'],
+    work: ['know-your-worth-counseling', 'truly-guided-plumbing', 'elvae-sleep'],
     posts: ['what-is-content-marketing', 'how-long-does-seo-take', 'how-to-show-up-in-ai-overviews-and-chatgpt'],
   },
   {
@@ -167,7 +167,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
       { q: 'Are you an advertising agency near me?', a: 'Because Marketing is a Houston-based advertising and marketing agency serving Katy, Cypress, Sugar Land and Fort Bend County in person, and businesses across the U.S. remotely.' },
     ],
     tool: { href: '/marketing-roi-calculator', label: 'Find your break-even' },
-    work: ['truly-guided-plumbing', 'lakeside', 'texas-pro-fleet'],
+    work: ['truly-guided-plumbing', 'elvae-sleep', 'texas-pro-fleet'],
     posts: ['google-ads-management-cost', 'google-ads-vs-facebook-ads-for-small-business', 'landing-pages-that-convert'],
   },
   {
@@ -233,7 +233,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
       { q: 'Can you write the emails for us?', a: 'Yes. We write, design and schedule every email in your voice, and you approve before anything sends.' },
     ],
     tool: { href: '/marketing-channel-finder', label: 'Find your best channels' },
-    work: ['lakeside', 'truly-guided-plumbing', 'school-safety-solutions'],
+    work: ['elvae-sleep', 'truly-guided-plumbing', 'school-safety-solutions'],
     posts: ['email-marketing-for-small-business', 'email-automations-every-small-business-needs', 'speed-to-lead-lead-response-time'],
   },
   {
@@ -444,7 +444,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
       { q: 'Are you a small business marketing company near me?', a: 'Because Marketing is based in Houston, Texas, and serves Katy, Cypress, Sugar Land and the rest of the area in person. We work with small businesses across the United States remotely.' },
     ],
     tool: { href: '/spend-calculator', label: 'Find your budget' },
-    work: ['truly-guided-plumbing', 'lakeside', 'know-your-worth-counseling'],
+    work: ['truly-guided-plumbing', 'elvae-sleep', 'know-your-worth-counseling'],
     posts: ['marketing-ideas-for-small-business', 'small-business-marketing-packages', 'how-much-should-a-small-business-spend-on-marketing'],
   },
   {
