@@ -125,8 +125,8 @@ const SWATCH = [['#FF3B1F', 'Ember'], ['#FF6A13', 'Flame'], ['#FFAE2B', 'Blaze']
           <!-- 5 · Website: our own homepage on every screen -->
           <div class="pc pc--laptop" data-pc="laptop">
             <div class="lap"><div class="lap__scr sh">
-              <img src={u('/build/bm-home-poster.webp')} alt="" loading="lazy" decoding="async" />
-              <video muted loop playsinline preload="none" tabindex="-1" data-bs-video data-webm={u('/build/bm-home.webm')} data-mp4={u('/build/bm-home.mp4')}></video>
+              <img src={u('/build/bm-home-poster.webp') + '?v=2'} alt="" loading="lazy" decoding="async" />
+              <video muted loop playsinline preload="none" tabindex="-1" data-bs-video data-webm={u('/build/bm-home.webm') + '?v=2'} data-mp4={u('/build/bm-home.mp4') + '?v=2'}></video>
             </div></div>
             <div class="lap__base"></div>
           </div>
@@ -224,7 +224,7 @@ const SWATCH = [['#FF3B1F', 'Ember'], ['#FF6A13', 'Flame'], ['#FFAE2B', 'Blaze']
                 {i === 1 && <img src={mark} alt="" loading="lazy" decoding="async" />}
                 {i === 2 && <span class="tl tl--deck"><i></i><i></i><i></i></span>}
                 {i === 3 && <span class="tl tl--ic"><Icon name="handshake" /></span>}
-                {i === 4 && <img class="tl--shot" src={u('/build/bm-home-poster.webp')} alt="" loading="lazy" decoding="async" />}
+                {i === 4 && <img class="tl--shot" src={u('/build/bm-home-poster.webp') + '?v=2'} alt="" loading="lazy" decoding="async" />}
                 {i === 5 && <span class="tl tl--ic"><Icon name="magnet" /></span>}
                 {i === 6 && <span class="tl tl--ic"><Icon name="chart" /></span>}
               </span>
