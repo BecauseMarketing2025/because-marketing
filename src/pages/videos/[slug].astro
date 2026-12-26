@@ -1,0 +1,85 @@
+---
+// One watch page per video: the video is the main content, first thing under the title (what Google needs
+// to index it as a video result). VideoObject data + a video sitemap entry (src/pages/video-sitemap.xml.ts).
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import Icon from '../../components/Icon.astro';
+import { VIDEOS, KIND_LABEL, thumbUrl, embedUrl, isoDuration, clock, ytThumb, type Video } from '../../data/videos';
+import { SITE } from '../../data/site';
+import { u, canonical } from '../../data/url';
+
+export function getStaticPaths() {
+  return VIDEOS.map((v) => ({ params: { slug: v.slug }, props: { v } }));
+}
+const { v } = Astro.props as { v: Video };
+const path = `/videos/${v.slug}`;
+const crumbs = [{ name: 'Videos', href: '/videos' }, { name: v.title, href: path }];
+const thumb = thumbUrl(v, SITE.canonical);
+const fileUrl = v.file ? `${SITE.canonical}/gallery/${v.file}` : undefined;
+const more = [...VIDEOS.filter((x) => x.kind === v.kind && x.slug !== v.slug), ...VIDEOS.filter((x) => x.kind !== v.kind)].slice(0, 6);
+const kicker = KIND_LABEL[v.kind] + (v.show ? ` · ${v.show}` : '');
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'VideoObject',
+  name: v.title, description: v.summary, thumbnailUrl: [thumb], uploadDate: `${v.date}T12:00:00-06:00`,
+  duration: isoDuration(v.seconds),
+  ...(v.youtube ? { embedUrl: embedUrl(v), url: canonical(path) } : { contentUrl: fileUrl, url: canonical(path) }),
+  ...(v.kind === 'film' ? { creator: { '@type': 'Organization', name: 'Because Marketing', url: SITE.canonical } } : {}),
+  ...(v.kind !== 'film' ? { actor: { '@type': 'Person', name: 'Brandon Bain', url: canonical('/about/brandon-bain') } } : {}),
+  publisher: { '@type': 'Organization', name: 'Because Marketing', logo: { '@type': 'ImageObject', url: `${SITE.canonical}/logo.png` } },
+}];
+const desc = `${v.summary.length > 150 ? v.summary.slice(0, 147).replace(/\s\S*$/, '') + '…' : v.summary}`;
+---
+<Base title={`${v.title} (Video)`} description={desc} path={path} crumbs={crumbs} jsonLd={ld} image={v.youtube ? ytThumb(v.youtube) : `/videos/thumbs/${v.thumb}`}>
+  <div class="watch-hero"><PageHero kicker={kicker} title={v.title} crumbs={crumbs} compact /></div>
+  <section class="watch">
+    <div class="wrap">
+      <figure class:list={['watch__player', { 'watch__player--v': v.vertical }]}>
+        {v.youtube ? (
+          <iframe src={`${embedUrl(v)}?rel=0`} title={v.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        ) : (
+          <video controls playsinline preload="metadata" poster={u(`/videos/thumbs/${v.thumb}`)} src={u(`/gallery/${v.file}`)} aria-label={v.title}></video>
+        )}
+      </figure>
+      <div class="watch__body">
+        <p class="watch__meta"><span>{KIND_LABEL[v.kind]}</span><span>{clock(v.seconds)}</span>{v.host && <span>{v.host}</span>}</p>
+        <p class="watch__sum">{v.summary}</p>
+        {v.points && <ul class="watch__pts">{v.points.map((p) => <li>{p}</li>)}</ul>}
+        {v.kind === 'film' && <p class="watch__credit">Made with our sister company, Bedhead Marketing.</p>}
+        {v.kind === 'short' && <p class="watch__credit">From Brandon’s interview on Genuine Business Stories. <a href={u('/videos/genuine-business-stories-episode-13')}>Watch the full episode</a>.</p>}
+        <div class="btn-row"><a class="btn btn--fire" href={u(v.next.href)}>{v.next.label} <Icon name="arrow" /></a><a class="btn btn--ghost" href={u('/videos')}>All videos</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section--tight">
+    <div class="wrap">
+      <h2 class="h3">More videos</h2>
+      <ul class="vgrid">
+        {more.map((x) => (
+          <li><a class="vcard" href={u(`/videos/${x.slug}`)}>
+            <span class="vcard__img"><img src={x.youtube ? ytThumb(x.youtube) : u(`/videos/thumbs/${x.thumb}`)} alt="" loading="lazy" decoding="async" width="480" height="360" /><i>{clock(x.seconds)}</i></span>
+            <small>{KIND_LABEL[x.kind]}</small><strong>{x.title}</strong>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CTA />
+</Base>
+<style>
+  /* Keep the title small so the video sits high on the first screen (Google wants it prominent). */
+  .watch-hero :global(.ph) { padding-top: calc(var(--header-h) + clamp(24px, 3vw, 40px)); padding-bottom: 24px; }
+  .watch-hero :global(.ph__title) { font-size: clamp(28px, 3.2vw, 44px); max-width: 26ch; }
+  .watch { padding-bottom: clamp(40px, 6vw, 80px); }
+  .watch .wrap { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .watch__player { margin: 0; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; background: #000; border: 1px solid var(--line-2); box-shadow: 0 50px 110px -50px rgba(255, 90, 20, .45), var(--shadow); }
+  .watch__player--v { aspect-ratio: 9 / 16; max-width: 420px; width: 100%; justify-self: center; }
+  .watch__player iframe, .watch__player video { width: 100%; height: 100%; border: 0; display: block; object-fit: contain; background: #000; }
+  .watch__meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .watch__meta span { font: 700 12px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; padding: 7px 10px; border-radius: 99px; border: 1px solid var(--line-2); color: var(--fire-3); }
+  .watch__sum { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; margin: 0 0 18px; }
+  .watch__pts { margin: 0 0 18px; padding-left: 1.1em; display: grid; gap: 8px; }
+  .watch__pts li::marker { color: var(--fire-2, #ff6a13); }
+  .watch__credit { font-size: 14px; color: var(--muted, #b9b2aa); margin: 0 0 22px; }
+  @media (max-width: 900px) { .watch .wrap { grid-template-columns: 1fr; } }
+</style>
