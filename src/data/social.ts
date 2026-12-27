@@ -22,7 +22,7 @@ const redirects = legacyRedirects as Record<string, string>;
 function action(link: string) {
   if (!link) return null;
   const at = new URL(link);
-  if (!/(^|\.)becausemarketing\.net$/.test(at.hostname)) return { href: link, label: 'See the link' };
+  if (!/(^|\.)becausemarketing\.net$/.test(at.hostname)) return { href: link, label: at.hostname === 'calendly.com' ? 'Book a free call' : 'See the link' };
   const path = redirects[at.pathname] ?? at.pathname;
   const href = path + at.hash;
   if (href === '/') return null;

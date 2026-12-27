@@ -57,7 +57,8 @@ for (const { id, data: d } of docs) {
     ffmpeg('-i', source, '-vf', 'scale=720:-2', '-c:v', 'libx264', '-crf', '25', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '112k', '-movflags', '+faststart', `public/social/${id}.mp4`);
   } else copyFileSync(source, cover);
   posts.push({
-    id, title: d.title, caption: d.caption, hashtags: d.hashtags || '', link: d.link || '', postedAt: d.postedAt, topic: d.bucket,
+    id, title: d.siteTitle || d.title, // the calendar's own title is sometimes a working title
+    caption: d.caption, hashtags: d.hashtags || '', link: d.link || '', postedAt: d.postedAt, topic: d.bucket,
     kind: video ? 'video' : 'picture', width, height, ...(video ? { seconds, sound } : {}), ...(d.aiLabel ? { ai: true } : {}), links,
   });
   added.push(id);
