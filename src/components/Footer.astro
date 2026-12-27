@@ -91,8 +91,6 @@ const workGroups = CATEGORIES.map((c) => ({ label: workLabels[c], items: WORK.fi
         {otherTools.map((t) => <li><a href={u(t.href)}>{t.name}</a></li>)}
         <li><a href={u('/shop/marketing-strategy-guide')}>Strategy Guide</a></li>
         <li><a href={u('/blog')}>Blog</a></li>
-        <li><a href={u('/videos')}>Videos</a></li>
-        <li><a href={u('/social')}>Social feed</a></li>
       </ul>
     </nav>
     <div>
@@ -103,7 +101,16 @@ const workGroups = CATEGORIES.map((c) => ({ label: workLabels[c], items: WORK.fi
         <li><a href={SITE.calendly} target="_blank" rel="noopener">Book a 15-minute call</a></li>
         <li><a href={u('/contact')}>Contact us</a></li>
         <li><a href={u('/project-submit-form')}>Submit a project</a></li>
-        <li><a href={u('/about')}>About Us</a></li>
+        <li>
+          <details class="ftr__group">
+            <summary>About Us</summary>
+            <ul>
+              <li><a href={u('/about')}>Our story</a></li>
+              <li><a href={u('/videos')}>Videos</a></li>
+              <li><a href={u('/social')}>Social feed</a></li>
+            </ul>
+          </details>
+        </li>
         {shopVisible && <li><a href={u('/shop')}>Shop</a></li>}
       </ul>
     </div>
