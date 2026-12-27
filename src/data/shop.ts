@@ -247,7 +247,7 @@ export const PRODUCTS: Product[] = [
     text: 'The phoenix stitched on the cuff, for the two cold weeks a year in Houston.' },
   { slug: 'you-noticed-mug', name: 'You Noticed Mug', blank: 'mug', tag: 'Gift Idea', prices: [19], wixProductId: '94cf0f7c-68f8-4508-83e0-b38264419469',
     text: 'It looks back at you before you’ve had your coffee.' },
-  { slug: 'just-ad-gas-tumbler', name: 'Just Ad Gas Tumbler', blank: 'tumbler', prices: [42], wixProductId: '68ba0931-adfc-4fa9-8ab4-9a69fde7cd4e',
+  { slug: 'just-ad-gas-tumbler', name: 'Just Ad Gas Tumbler', blank: 'tumbler', prices: [50], wixProductId: '68ba0931-adfc-4fa9-8ab4-9a69fde7cd4e',
     text: 'Twenty ounces of whatever keeps you running.' },
   { slug: 'phoenix-rocks-glass', name: 'Phoenix Rocks Glass', blank: 'glass', prices: [20], wixProductId: '6f7d98a4-fd9d-4751-9a2f-c642d1a6b81a',
     text: 'The phoenix on heavy clear glass. It looks best with something amber behind it.' },
@@ -334,19 +334,19 @@ export const PRODUCTS: Product[] = [
     text: 'Just ad coffee.' },
   { slug: 'theres-smoke-mug', name: 'There’s Smoke Mug', blank: 'mug', shopOnly: true, prices: [19], wixProductId: '3d9f829c-7dee-44c9-9d65-694d6ffd9723',
     text: 'Pour something hot and let the steam finish the picture.' },
-  { slug: 'your-brand-on-fire-tumbler', name: 'Your Brand On Fire Tumbler', blank: 'tumbler', shopOnly: true, prices: [42], wixProductId: '5e4979ce-6e27-4cb8-a8fc-7dcc8495506e',
+  { slug: 'your-brand-on-fire-tumbler', name: 'Your Brand On Fire Tumbler', blank: 'tumbler', shopOnly: true, prices: [50], wixProductId: '5e4979ce-6e27-4cb8-a8fc-7dcc8495506e',
     text: 'Leave it on the conference table and let it do the talking.' },
-  { slug: 'cant-ignore-a-fire-tumbler', name: 'Can’t Ignore a Fire Tumbler', blank: 'tumbler', shopOnly: true, prices: [42], wixProductId: '804f78f7-d575-431e-b06b-61660e6a55be',
+  { slug: 'cant-ignore-a-fire-tumbler', name: 'Can’t Ignore a Fire Tumbler', blank: 'tumbler', shopOnly: true, prices: [50], wixProductId: '804f78f7-d575-431e-b06b-61660e6a55be',
     text: 'Something to drink while the horizon does its thing.' },
-  { slug: 'its-good-being-hot-tumbler', name: 'It’s Good Being Hot Tumbler', blank: 'tumbler', shopOnly: true, prices: [42], wixProductId: 'f6081745-c305-471e-aa47-10783b79672f',
+  { slug: 'its-good-being-hot-tumbler', name: 'It’s Good Being Hot Tumbler', blank: 'tumbler', shopOnly: true, prices: [50], wixProductId: 'f6081745-c305-471e-aa47-10783b79672f',
     text: 'Comes with a straw. The lawn chair is up to you.' },
-  { slug: 'burning-desire-tumbler', name: 'Burning Desire Tumbler', blank: 'tumbler', shopOnly: true, prices: [42], wixProductId: '2e734e24-285e-48d0-bfa5-897db77c8cee',
+  { slug: 'burning-desire-tumbler', name: 'Burning Desire Tumbler', blank: 'tumbler', shopOnly: true, prices: [50], wixProductId: '2e734e24-285e-48d0-bfa5-897db77c8cee',
     text: 'The tattoo heart, wrapped around twenty ounces of motivation.' },
-  { slug: 'too-hot-to-not-tumbler', name: 'Too Hot to Not Tumbler', blank: 'tumbler', shopOnly: true, prices: [42], wixProductId: '555ae5ee-f37e-444f-ab02-b44aff283c37',
+  { slug: 'too-hot-to-not-tumbler', name: 'Too Hot to Not Tumbler', blank: 'tumbler', shopOnly: true, prices: [50], wixProductId: '555ae5ee-f37e-444f-ab02-b44aff283c37',
     text: 'Twenty ounces of fuel for you. The hot rod brings its own.' },
-  { slug: 'theres-smoke-tumbler', name: 'There’s Smoke Tumbler', blank: 'tumbler', shopOnly: true, prices: [42], wixProductId: 'fa9907f6-0aa1-4545-a2d0-14862134cbbd',
+  { slug: 'theres-smoke-tumbler', name: 'There’s Smoke Tumbler', blank: 'tumbler', shopOnly: true, prices: [50], wixProductId: 'fa9907f6-0aa1-4545-a2d0-14862134cbbd',
     text: 'Smoke on the outside. What’s inside is your business.' },
-  { slug: 'because-you-noticed-tumbler', name: 'Because: You Noticed Tumbler', blank: 'tumbler', shopOnly: true, prices: [42], wixProductId: '670ff1da-ef04-420b-a1e6-fe5f2ae5c48c',
+  { slug: 'because-you-noticed-tumbler', name: 'Because: You Noticed Tumbler', blank: 'tumbler', shopOnly: true, prices: [50], wixProductId: '670ff1da-ef04-420b-a1e6-fe5f2ae5c48c',
     text: 'Twenty ounces, and it watches you drink every one.' },
   { slug: 'your-brand-on-fire-can-cooler', name: 'Your Brand On Fire Can Cooler', blank: 'cooler', shopOnly: true, prices: [11], wixProductId: 'bc0bddd7-d380-412b-8e7b-022be0aecbb6',
     text: 'For the part of launch day when the laptops close.' },
@@ -690,6 +690,10 @@ export const SHIPPING = 'Free shipping anywhere in the contiguous US';
  */
 export const GUIDE = { path: '/shop/marketing-strategy-guide', name: 'The Marketing Strategy Guide', price: 200, code: 'FIRE100', wixProductId: '127d0a62-308b-eede-4564-d6fda0c13a74' };
 const dollars = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
+/**
+ * Tumblers (Brandon, Dec 27 2026): $50, with 15% off for followers through the Wix code TUMBLER15. The code lives in Wix (Marketing > Coupons)
+ * and in the social posts. Don't tag them 'On sale': they never sold at a higher price, so there is no "was" price to cross out.
+ */
 /** What each size costs now, and what it cost before a sale (empty when it isn't on sale). Same order as the sizes. */
 export const pricesNow = ({ prices, tag }: Product) => prices.map((p) => dollars(tag === 'On sale' ? Math.round(p * (1 - SALE) * 100) / 100 : p));
 export const pricesWas = ({ prices, tag }: Product) => (tag === 'On sale' ? prices.map(dollars) : []);
