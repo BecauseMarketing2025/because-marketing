@@ -24,10 +24,13 @@ const postDates = Object.fromEntries(
     return [f.replace(/\.mdx?$/, ''), { date: d ? new Date(d) : null, cats }];
   })
 );
+// The social feed changes when a post is added to it (newest first).
+const socialDate = JSON.parse(readFileSync('./src/data/social.json', 'utf8'))[0]?.postedAt;
 const newest = (list) => list.filter(Boolean).reduce((a, b) => (b > a ? b : a), null);
 function lastmodFor(path) {
   const post = path.match(/^\/post\/([^/]+)$/);
   if (post) return postDates[post[1]]?.date ?? null;
+  if (path === '/social') return socialDate ? new Date(socialDate) : null;
   if (path === '/blog') return newest(Object.values(postDates).map((p) => p.date));
   const cat = path.match(/^\/blog\/categories\/([^/]+)$/);
   if (cat) return newest(Object.values(postDates).filter((p) => p.cats.includes(cat[1])).map((p) => p.date));

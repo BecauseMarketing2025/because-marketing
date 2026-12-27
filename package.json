@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "check": "node scripts/check-urls.mjs",
     "covers": "node scripts/make-post-covers.cjs",
-    "graphics": "node scripts/make-post-graphics.cjs"
+    "graphics": "node scripts/make-post-graphics.cjs",
+    "social": "node scripts/add-social-posts.mjs"
   },
   "repository": {
     "type": "git",
