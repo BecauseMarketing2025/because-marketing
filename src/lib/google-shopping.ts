@@ -83,6 +83,17 @@ export const allOffers = () => PRODUCTS.flatMap(offers);
 /** We ship to the 48 states and DC. */
 const STATES = 'AL AZ AR CA CO CT DE DC FL GA ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
 
+const days = (minValue: number, maxValue: number) => ({ '@type': 'QuantitativeValue', minValue, maxValue, unitCode: 'DAY' });
+/**
+ * Google wants the delivery estimate split into making and shipping. Printful's standard US shipping takes 3 to 4 days,
+ * so the rest of the item's `arrives` estimate is making time, and the two add up to what the page says.
+ */
+function deliveryTime(arrives: string) {
+  const [from, to] = arrives.split(' to ').map(Number);
+  if (!(from >= 3 && to >= from && to - 4 >= from - 3)) throw new Error(`Can't split this delivery estimate into making and shipping days: ${arrives}`);
+  return { '@type': 'ShippingDeliveryTime', handlingTime: days(from - 3, to - 4), transitTime: days(3, 4) };
+}
+
 /** Product details for search engines, one offer per size (schema.org). */
 export function productSchema(item: Product) {
   const all = offers(item);
@@ -95,6 +106,7 @@ export function productSchema(item: Product) {
       shippingDetails: {
         '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'USD' },
         shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US', addressRegion: STATES },
+        deliveryTime: deliveryTime(o.arrives),
       },
       hasMerchantReturnPolicy: {
         '@type': 'MerchantReturnPolicy', applicableCountry: 'US', returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
