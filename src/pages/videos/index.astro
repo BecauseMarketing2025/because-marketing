@@ -23,7 +23,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Beca
       <div class="wrap">
         <p class="kicker">{KIND_LABEL[g.kind]}s</p>
         <h2 class="h2">{g.title}</h2>
-        <p class="muted" style="max-width:640px">{g.lead}</p>
+        <p class="muted" style="max-width:640px">{g.lead}{g.kind === 'film' && <> Want one for your business? See our <a href={u('/services/video-production')}>Houston video production</a>.</>}</p>
         <ul class="vgrid">
           {VIDEOS.filter((v) => v.kind === g.kind).map((v) => (
             <li><a class="vcard" href={u(`/videos/${v.slug}`)}>

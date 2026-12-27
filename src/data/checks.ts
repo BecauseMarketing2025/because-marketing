@@ -1,0 +1,12 @@
+// Names and anchors of the short "take a look at this for me" lead forms (components/tools/CheckForm.astro).
+// Shared by the form, the hero buttons and the "On this page" menu in posts.
+export const CHECKS = {
+  marketing: { id: 'marketing-check', title: 'Get a marketing check' },
+  katy: { id: 'katy-check', title: 'Get a Katy SEO check' },
+  plumber: { id: 'plumber-check', title: 'Get a plumber SEO check' },
+  video: { id: 'video-plan', title: 'Get a video plan' },
+  b2b: { id: 'b2b-check', title: 'Get a B2B marketing check' },
+  builder: { id: 'builder-check', title: 'Get a builder marketing check' },
+  redesign: { id: 'redesign-check', title: 'Check my redesign' },
+};
+export type CheckKind = keyof typeof CHECKS;

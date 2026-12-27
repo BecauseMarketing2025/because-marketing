@@ -57,4 +57,4 @@ faq:
 </ul>
 <h2>Getting started with 3D</h2>
 <p>Gather CAD files or exact dimensions, physical samples or detailed photos and your material and color references. A 3D artist builds the model once, then you can stage it anywhere. For brand films and live-action shoots, read <a href="/post/how-to-plan-a-brand-video-on-a-budget">how to plan a brand video on a budget</a>.</p>
-<p>Budget it with the <a href="/spend-calculator">Marketing Spend Calculator</a>, then see our <a href="/services/video-production">video, 3D and graphic design service</a>.</p>
+<p>Budget it with the <a href="/spend-calculator">Marketing Spend Calculator</a>, then see our <a href="/services/video-production">video, 3D and graphic design service</a>. Builders: renderings are idea five in our <a href="/post/home-builder-marketing-ideas">home builder marketing ideas</a>.</p>

@@ -120,5 +120,29 @@
     {"h":"Calculate","p":"Estimators and tools that pre-sell you."},
     {"h":"Train and support","p":"How-to videos and care guides."},
     {"h":"Report","p":"Tracking that shows what's working."}]},
-  {"slug":"ways-to-use-your-website-to-grow-your-business","name":"hours-saved","type":"compare","kicker":"Automation","title":"What changes when your website does the work","left":{"label":"Without","items":["Phone tag to book a time","Answering the same questions daily","Chasing deposits and paperwork","Leads waiting overnight for a reply","Guessing which marketing works"]},"right":{"label":"With","items":["Customers book themselves","FAQs and videos answer first","Payments and forms online","Instant confirmation and alert","Every lead tracked by source"]}}
+  {"slug":"ways-to-use-your-website-to-grow-your-business","name":"hours-saved","type":"compare","kicker":"Automation","title":"What changes when your website does the work","left":{"label":"Without","items":["Phone tag to book a time","Answering the same questions daily","Chasing deposits and paperwork","Leads waiting overnight for a reply","Guessing which marketing works"]},"right":{"label":"With","items":["Customers book themselves","FAQs and videos answer first","Payments and forms online","Instant confirmation and alert","Every lead tracked by source"]}},
+  {"slug": "video-marketing-for-small-business", "name": "one-shoot", "type": "steps", "kicker": "Video marketing", "title": "One shoot, five jobs", "sub": "Plan every version before you press record.",
+    "items": [
+      {"tag": "Website", "h": "Meet the owner", "p": "60 to 90 seconds on the home page."},
+      {"tag": "Social", "h": "Short vertical clips", "p": "One idea each, captions on."},
+      {"tag": "Google", "h": "Profile video", "p": "Your work in under 30 seconds."},
+      {"tag": "Email", "h": "A reason to open", "p": "One clip and one link."},
+      {"tag": "Sales", "h": "Answers to send", "p": "One video per common question."}
+    ] },
+  {"slug": "marketing-for-industrial-companies", "name": "buyer-path", "type": "steps", "kicker": "Industrial marketing", "title": "How a project becomes a purchase order", "sub": "And what your marketing has to do at each step.",
+    "items": [
+      {"tag": "1. Problem", "h": "Something has to change", "p": "Be the page that explains it."},
+      {"tag": "2. Search", "h": "They look for suppliers", "p": "A page for each capability."},
+      {"tag": "3. Short list", "h": "They compare a few", "p": "Specs, photos, certifications."},
+      {"tag": "4. Quote", "h": "They ask for numbers", "p": "A form that gets the details."},
+      {"tag": "5. Approval", "h": "Others weigh in", "p": "A deck your contact can forward."}
+    ] },
+  {"slug": "home-builder-marketing-ideas", "name": "buyer-journey", "type": "steps", "kicker": "Home builder marketing", "title": "How families choose a builder", "sub": "It can take months. Show up at every stage.",
+    "items": [
+      {"tag": "1. Dream", "h": "Saving ideas", "p": "Project photos and walk-throughs."},
+      {"tag": "2. Search", "h": "Who builds here?", "p": "Community pages and Google Maps."},
+      {"tag": "3. Compare", "h": "Can we trust them?", "p": "Reviews, process and people."},
+      {"tag": "4. Sign", "h": "Are we ready?", "p": "Monthly email and a timely call."},
+      {"tag": "5. Refer", "h": "Telling friends", "p": "Housewarmings and anniversaries."}
+    ] }
 ]
