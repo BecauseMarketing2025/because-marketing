@@ -49,4 +49,4 @@ faq:
 <p>A good campaign live this week beats a perfect one next quarter. Read <a href="/post/the-problem-with-perfect-the-minimally-viable-product">the problem with perfect</a>.</p>
 <h2>How to use these</h2>
 <p>Don't try all twelve this month. Pick the one that fixes your biggest leak, run it for 30 days and measure. Then add the next. That's the real cheat code: steady, compounding improvements instead of one big bet.</p>
-<p>Want help finding your biggest leak? <a href="/contact">Talk to us</a>, or see where your budget should go with the <a href="/marketing-channel-finder">Marketing Channel Finder</a>.</p>
+<p>Sell equipment, materials or technical services? Read <a href="/post/marketing-for-industrial-companies">marketing for industrial companies</a>. Want help finding your biggest leak? <a href="/contact">Talk to us</a>, or see where your budget should go with the <a href="/marketing-channel-finder">Marketing Channel Finder</a>.</p>

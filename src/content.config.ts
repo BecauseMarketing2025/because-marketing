@@ -25,7 +25,7 @@ const blog = defineCollection({
     // Interactive block (see src/components/tools). Shown where the post has <!--widget-->, otherwise after the body.
     widget: z.enum(['ideas', 'redesign-checklist', 'seo-cost', 'package-builder', 'marketing-check']).optional(),
     // Short lead form after the post body, before any interactive block (see src/components/tools/CheckForm.astro).
-    check: z.enum(['marketing', 'plumber']).optional(),
+    check: z.enum(['marketing', 'plumber', 'video', 'b2b', 'builder']).optional(),
   }),
 });
 

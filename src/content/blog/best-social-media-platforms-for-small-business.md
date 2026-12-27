@@ -35,7 +35,7 @@ faq:
 <h2>How to choose your platforms</h2>
 <ol>
 <li><strong>Start with your customer.</strong> Who are they and where do they scroll? Ask a few of your best customers directly.</li>
-<li><strong>Match your content strength.</strong> Great at photos? Instagram. Comfortable explaining things? YouTube and LinkedIn. Not on camera at all? There are still options; see <a href="/post/short-form-video-for-small-business">short-form video for owners who hate being on camera</a>.</li>
+<li><strong>Match your content strength.</strong> Great at photos? Instagram. Comfortable explaining things? YouTube and LinkedIn. Not on camera at all? There are still options; see <a href="/post/short-form-video-for-small-business">short-form video for owners who hate being on camera</a> or how <a href="/services/video-production">our video team</a> can film it for you.</li>
 <li><strong>Count your time.</strong> Each platform takes hours every week. The <a href="/social-media-management-estimator">Social Media Time Calculator</a> shows how many.</li>
 <li><strong>Pick one or two.</strong> Win there first, then expand.</li>
 </ol>

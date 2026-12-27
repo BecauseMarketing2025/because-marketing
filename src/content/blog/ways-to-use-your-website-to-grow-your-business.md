@@ -45,7 +45,7 @@ faq:
 <h3>8. Grow your email list</h3>
 <p>Offer a genuinely useful free resource, like a guide or checklist, in exchange for an email, then nurture those subscribers. We offer our own <a href="/shop/marketing-strategy-guide">free strategy guide</a> this way. Learn more in <a href="/post/email-marketing-for-small-business">email marketing for small business</a>.</p>
 <h3>9. Show proof</h3>
-<p>Case studies, galleries, video testimonials and before-and-afters do your selling for you.</p>
+<p>Case studies, galleries, <a href="/services/video-production">video testimonials</a> and before-and-afters do your selling for you.</p>
 <figure><img src="/blog/img/ways-to-use-your-website-to-grow-your-business/lakeside-home.jpg" alt="Lakeside Floors To Go home page inviting visitors to the showroom, with hours, directions and a visit planner" width="1400" height="788" loading="lazy" decoding="async"><figcaption>A showroom that never closes: Lakeside Floors To Go, built by Because Marketing.</figcaption></figure>
 <h3>10. Calculate and estimate</h3>
 <p>Calculators and estimators pre-sell your service by helping visitors see the value themselves, and they attract links. Try our <a href="/site-design-estimator">Website ROI Calculator</a> to see the idea in action.</p>

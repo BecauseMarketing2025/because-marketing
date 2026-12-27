@@ -45,7 +45,7 @@ faq:
 <ol>
 <li><strong>Research.</strong> What you already rank for, what buyers ask and what competitors own.</li>
 <li><strong>Planning.</strong> A calendar of topics, each tied to a service you want to sell.</li>
-<li><strong>Creation.</strong> Writing, design, video and editing in your voice.</li>
+<li><strong>Creation.</strong> Writing, design, <a href="/services/video-production">video production</a> and editing in your voice.</li>
 <li><strong>Optimization.</strong> SEO, internal links, schema markup and answer-first formatting for AI search.</li>
 <li><strong>Promotion.</strong> Social posts, email and sales-team handouts from each piece.</li>
 <li><strong>Measurement.</strong> Rankings, traffic and, most importantly, leads and sales by piece.</li>

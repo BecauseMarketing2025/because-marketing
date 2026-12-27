@@ -3,29 +3,44 @@
 // marketing = /services/marketing-consulting and the small business marketing page, and the consultant and marketing ideas posts.
 // katy = /katy-marketing-agency. Sends the marketing-check form, so the forms backend needs no change.
 // plumber = /industries/plumbers and the local SEO for plumbers post. Also sends the marketing-check form.
+// video = /services/video-production and the video marketing post.
+// b2b = /industries/b2b-industrial and the industrial marketing post.
+// builder = /industries/home-builders-remodelers and the home builder marketing ideas post.
+// All of these send the marketing-check form; the email says which page it came from.
 // redesign = /services/website-redesign and the redesign checklist post.
 import LeadForm from '../LeadForm.astro';
-interface Props { kind: 'marketing' | 'katy' | 'plumber' | 'redesign'; inPost?: boolean }
+import { CHECKS, type CheckKind } from '../../data/checks';
+interface Props { kind: CheckKind; inPost?: boolean }
 const { kind, inPost = false } = Astro.props;
-const C = {
+const COPY: Record<CheckKind, { lead: string; ask?: string; hint?: string; cta?: string }> = {
   marketing: {
-    id: 'marketing-check', title: 'Get a marketing check', form: 'marketing-check', variant: 'marketing-check' as const,
     lead: 'Not sure what’s working? Tell us where you’re stuck. We’ll look at what you send and reply within one business day with what we’d tackle first.',
   },
   katy: {
-    id: 'katy-check', title: 'Get a Katy SEO check', form: 'marketing-check', variant: 'marketing-check' as const,
     lead: 'Tell us where you’re stuck and which parts of Katy you want calls from. We’ll look at your website and Google presence and reply within one business day with what we’d fix first.',
   },
   plumber: {
-    id: 'plumber-check', title: 'Get a plumber SEO check', form: 'marketing-check', variant: 'marketing-check' as const,
     lead: 'Tell us which jobs you want more of and where you work. We’ll look at your website and Google presence and reply within one business day with what we’d fix first.',
     ask: 'What do you want more of? *', hint: 'More water heater jobs in Cypress, fewer small drain calls…',
   },
+  video: {
+    lead: 'Tell us what you sell and what you want a video to do. We’ll reply within one business day with the video we’d make first, where we’d use it and what you’d need to film it.',
+    ask: 'What should the video do for you? *', hint: 'Explain our service on the home page, show off a new product, get more calls…', cta: 'Get my video plan',
+  },
+  b2b: {
+    lead: 'Tell us who you sell to and where deals slow down. We’ll look at your website and sales materials and reply within one business day with what we’d fix first.',
+    ask: 'Who do you sell to, and where do deals slow down? *', hint: 'Plant managers on the Gulf Coast. They ask for a quote, then go quiet…',
+  },
+  builder: {
+    lead: 'Tell us what you build and where. We’ll look at your website, photos and Google presence and reply within one business day with what we’d fix first.',
+    ask: 'What do you build, and what do you want more of? *', hint: 'Custom homes in Fulshear and Katy. We want more buyers who already own a lot…',
+  },
   redesign: {
-    id: 'redesign-check', title: 'Check my redesign', form: 'redesign-check', variant: 'redesign-check' as const,
     lead: 'Send us your website and your launch date. We’ll look at what could put your Google rankings at risk and reply within one business day.',
   },
-}[kind] as { id: string; title: string; form: string; variant: 'marketing-check' | 'redesign-check'; lead: string; ask?: string; hint?: string };
+};
+const form = kind === 'redesign' ? 'redesign-check' as const : 'marketing-check' as const;
+const C = { ...CHECKS[kind], ...COPY[kind], form, variant: form };
 ---
 <section class:list={['cf', inPost ? 'cf--post' : 'section--tight']} id={inPost ? undefined : C.id} aria-labelledby={inPost ? C.id : `${C.id}-title`}>
   <div class:list={['cf__in', { wrap: !inPost }]}>
@@ -33,7 +48,7 @@ const C = {
       <h2 class={inPost ? undefined : 'h2'} id={inPost ? C.id : `${C.id}-title`}>{C.title}</h2>
       <p class="muted">{C.lead}</p>
     </div>
-    <LeadForm name={C.form} variant={C.variant} ask={C.ask} hint={C.hint} />
+    <LeadForm name={C.form} variant={C.variant} ask={C.ask} hint={C.hint} cta={C.cta} />
   </div>
 </section>
 <style>

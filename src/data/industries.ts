@@ -30,7 +30,7 @@ export type Industry = {
   clients?: { title: string; lead?: string; items: ClientItem[] };
   posts: string[];
   /** Short lead form above the FAQ, also the first hero button. */
-  check?: 'plumber';
+  check?: 'plumber' | 'b2b' | 'builder';
   faqs: { q: string; a: string }[];
 };
 
@@ -201,8 +201,9 @@ export const INDUSTRIES: Industry[] = [
     name: 'Home Builders & Remodelers',
     icon: 'pin',
     img: 'lakeside-home.jpg',
+    heroImg: { img: 'xtreme-living-home.jpg', alt: 'Xtreme Luxury Living website home page showing a modern home at dusk' },
     title: 'Home Builder Marketing Agency | Marketing for Builders & Remodelers',
-    description: 'Marketing for custom home builders, remodelers and design-build firms: portfolio websites, 3D renderings, video, local SEO and lead follow-up for high-ticket projects.',
+    description: 'Home builder marketing for custom builders, remodelers and design-build firms: portfolio websites, 3D renderings, video, local SEO and lead follow-up.',
     headline: 'Sell the home <em>before it’s built.</em>',
     intro: 'A new home or a major remodel is one of the biggest checks a family will ever write. They want to see your work, trust your process and picture themselves in the finished space. We make your portfolio, your renderings and your follow-up do the selling.',
     answer: {
@@ -229,10 +230,36 @@ export const INDUSTRIES: Industry[] = [
       { name: 'Nurture for months', text: 'A monthly email with progress, new projects and design ideas.' },
       { name: 'Ask for referrals', text: 'A simple system at closing and at each anniversary.' },
     ],
+    clients: {
+      title: 'Builders we’ve built for',
+      items: [
+        { name: 'TRACON & Bella Olivia', tag: 'Luxury home builder', img: 'sites/g1.jpg', text: 'New homes, remodeling and renovation. The home page leads with a finished house, then gives homeowners, realtors and investors their own way in.' },
+        { name: 'Austin Custom Pools', tag: 'Custom pool builder', img: 'sites/g11.jpg', text: 'New pools, remodels and 3D designs. A finished backyard fills the first screen, with a free quote button on top and testimonials and financing one click away.' },
+      ],
+    },
+    sections: [
+      { h: 'What’s in a home builder marketing plan', html: `<ul>
+<li><strong>A portfolio people can search:</strong> projects sorted by style, size and community, each with its own page, photos and story.</li>
+<li><strong>A page for each community:</strong> lots, schools, build restrictions and homes you’ve finished there.</li>
+<li><strong>Pictures before the slab:</strong> <a href="/services/video-production">3D renderings and video</a> for plans that aren’t built yet.</li>
+<li><strong>Google Maps and reviews:</strong> a complete profile, with a review request built into closing day.</li>
+<li><strong>Follow-up for the long haul:</strong> a monthly <a href="/services/email-marketing">email</a> with progress photos and new plans, plus a call list that never goes cold.</li>
+<li><strong>Tracking:</strong> every call and form tied to the page or project that prompted it.</li>
+</ul>
+<p>Looking for things to try this month? See <a href="/post/home-builder-marketing-ideas">25 home builder marketing ideas</a>.</p>` },
+      { h: 'Custom builder, remodeler or production builder?', html: `<p>The plan changes with what you sell:</p>
+<table><thead><tr><th>You are</th><th>Buyers want to know</th><th>Start with</th></tr></thead><tbody>
+<tr><td>A custom home builder</td><td>Can you build my idea, on my lot?</td><td>Project stories, your process, an allowances and budget guide</td></tr>
+<tr><td>A remodeler</td><td>What will it cost, and can we live here during it?</td><td>Before-and-after pages, timelines, reviews</td></tr>
+<tr><td>A builder with several communities</td><td>What’s available, where and when?</td><td>Community pages, floor plans, a move-in-ready list</td></tr>
+</tbody></table>` },
+    ],
+    check: 'builder',
     work: ['xtreme-living', 'lakeside'],
     services: ['/websites', '/services/video-production', '/services/lead-generation'],
-    posts: ['3d-product-rendering-vs-photography', 'how-to-plan-a-brand-video-on-a-budget', 'landing-pages-that-convert'],
+    posts: ['home-builder-marketing-ideas', '3d-product-rendering-vs-photography', 'how-to-follow-up-with-leads'],
     faqs: [
+      { q: 'What does a home builder marketing agency do?', a: 'It helps builders and remodelers get found, trusted and remembered through a long decision. The work usually includes a portfolio website, photography, video and 3D renderings, local SEO for the communities you build in, reviews, and an email and call plan that keeps leads warm for months.' },
       { q: 'What should a home builder website include?', a: 'A strong portfolio, floor plans or project types, the communities you build in, your process, reviews, team bios and a clear way to start a conversation. Fast loading and great photos matter more than fancy effects.' },
       { q: 'Are 3D renderings worth it for builders?', a: 'For homes not yet built, renderings let buyers see the finished result, which helps presales and marketing. They also make social posts and ads far more engaging than floor plans alone.' },
       { q: 'How long should builders follow up with leads?', a: 'Longer than most do. Many buyers take months to decide, so a steady, useful email and a personal check-in schedule keep you in the running.' },
@@ -411,10 +438,10 @@ export const INDUSTRIES: Industry[] = [
     name: 'B2B & Industrial',
     icon: 'handshake',
     img: 'moore-control-home.jpg',
-    title: 'B2B Marketing Agency in Houston | Industrial, Energy & Professional Services',
-    description: 'B2B marketing for industrial, energy, fleet, training and professional services companies: websites, sales materials, lead generation, LinkedIn and trade-show presence.',
-    headline: 'Shorter sales cycles. <em>Bigger contracts.</em>',
-    intro: 'B2B buyers research quietly, involve several people and take their time. We give your sales team a website, materials and campaigns that answer every buyer’s questions, so meetings start further down the road.',
+    title: 'Industrial Marketing Agency in Houston | B2B, Energy & Manufacturing',
+    description: 'Houston industrial and B2B marketing for energy, manufacturing, equipment and service companies: websites, sales materials, SEO and lead follow-up.',
+    headline: 'Houston industrial marketing <em>built for long sales.</em>',
+    intro: 'Your buyers are engineers, plant managers and purchasing teams. They research quietly, compare a few suppliers and take their time. We give your company the website, sales materials and search presence that get you on the short list and keep you there.',
     answer: {
       q: 'How is B2B marketing different from consumer marketing?',
       a: 'B2B marketing sells to businesses, where several people weigh in and decisions take weeks or months. It relies on a credible website with detailed service and capability pages, sales materials such as decks and brochures, SEO and content for technical questions, LinkedIn and targeted ads, trade shows and close alignment with the sales team.',
@@ -439,11 +466,46 @@ export const INDUSTRIES: Industry[] = [
       { name: 'Own the technical searches', text: 'Pages and articles for the terms buyers type.' },
       { name: 'Follow up longer', text: 'CRM, email nurturing and event follow-up.' },
     ],
+    clients: {
+      title: 'Industrial companies we’ve built for',
+      lead: 'Two of the energy and controls companies whose websites we’ve built.',
+      items: [
+        { name: 'Moore Control Systems', tag: 'Controls & fabrication', img: 'gallery/moore-control-home.jpg', text: 'Engineering and design, field support, fabrication and buildings, and construction. The home page opens on the work itself: real crews and equipment on the shop floor.', quoteFrom: 'Moore Control Systems Inc.' },
+        { name: 'Third Coast', tag: 'Oil & gas transportation', img: 'sites/g12.jpg', text: 'A Gulf Coast midstream operator. Safety comes first on the page, with an emergency hotline at the top and clear sections for operations and customer resources.' },
+      ],
+    },
+    sections: [
+      { h: 'What we do for industrial companies', html: `<ul>
+<li><strong>Capability pages:</strong> one page for each service, product line or piece of equipment, with the specs, industries and certifications a buyer checks before calling.</li>
+<li><strong>Quote requests that qualify:</strong> forms that ask for the application, material, quantity or site, so your team can answer instead of chasing details.</li>
+<li><strong>Sales materials:</strong> <a href="/services/pitch-decks-sales-materials">capabilities decks, line cards, brochures and proposals</a> that match the website.</li>
+<li><strong>Search:</strong> <a href="/services/seo">SEO</a> for the exact equipment, process and problem terms your buyers type, plus Houston and Gulf Coast searches.</li>
+<li><strong>Follow-up:</strong> a CRM and email sequence that stays in touch while a project waits on budget or approval.</li>
+<li><strong>Photo, video and 3D:</strong> shop tours, equipment in use and <a href="/services/video-production">3D animations</a> of the parts nobody can see from outside.</li>
+</ul>` },
+      { h: 'Who’s on the buying side', html: `<p>One page rarely convinces everyone. We plan the site and the sales materials around the people who weigh in:</p>
+<table><thead><tr><th>Buyer</th><th>What they ask</th><th>What to show them</th></tr></thead><tbody>
+<tr><td>Engineer or technical lead</td><td>Will it meet the spec?</td><td>Data sheets, drawings, tolerances, standards</td></tr>
+<tr><td>Plant or operations manager</td><td>Will it keep us running?</td><td>Lead times, field support, service area, photos of similar jobs</td></tr>
+<tr><td>Purchasing</td><td>Is this supplier safe to add?</td><td>Certifications, insurance, safety record, references</td></tr>
+<tr><td>Owner or executive</td><td>Is it worth it?</td><td>A short case for cost, risk and time saved</td></tr>
+</tbody></table>` },
+      { h: 'What that looked like for three clients', html: `<ul>
+<li><strong><a href="/portfolio/rohmtek">RohmTek</a></strong> rents handheld analytical instruments and runs a Houston lab for oil and gas, mining, metals, battery and semiconductor teams. We redesigned the site around five clear service lanes, a page for every instrument and a finder that asks three questions and shows the matching tools.</li>
+<li><strong><a href="/portfolio/texas-pro-fleet">Texas Pro Fleet</a></strong> helps Texas businesses lease and manage vehicles. We built an industries library, a report builder that collects real fleet details and a portal customers log in to after the deal closes.</li>
+<li><strong><a href="/portfolio/school-safety-solutions">School Safety Solutions</a></strong> sells training and assessments that committees decide on. The site shows credentials early and makes requesting an assessment simple.</li>
+</ul>` },
+      { h: 'Serving Houston, the Gulf Coast and beyond', html: `<p>We’re based in Houston, TX and work with companies in the <a href="/energy-corridor-marketing-agency">Energy Corridor</a>, <a href="/pasadena-marketing-agency">Pasadena</a>, <a href="/baytown-marketing-agency">Baytown</a> and across Greater Houston, plus clients around the United States.</p>
+<p>Want to start on your own? Read our guide to <a href="/post/marketing-for-industrial-companies">marketing for industrial companies</a>.</p>` },
+    ],
+    check: 'b2b',
     work: ['rohmtek', 'texas-pro-fleet', 'school-safety-solutions'],
     services: ['/services/pitch-decks-sales-materials', '/websites', '/services/marketing-consulting'],
-    posts: ['pitch-deck-slide-by-slide', 'small-business-sales-process', 'reciprocal-selling-as-a-cost-of-client-acquisition'],
+    posts: ['marketing-for-industrial-companies', 'sales-deck-vs-pitch-deck', 'small-business-sales-process'],
     faqs: [
-      { q: 'Do you work with industrial and energy companies in Houston?', a: 'Yes. We have built websites and sales materials for analytical instrument, fleet leasing, training and other B2B companies in the Houston area and beyond.' },
+      { q: 'Do you work with industrial and energy companies in Houston?', a: 'Yes. Our work includes RohmTek (analytical instruments and lab services), Moore Control Systems, Third Coast (oil and gas transportation), Lone Star Industrial Materials and Texas Pro Fleet.' },
+      { q: 'What does an industrial marketing agency do?', a: 'It helps companies that sell equipment, materials or technical services get found and chosen by business buyers. That usually means a website with detailed capability pages, SEO for technical terms, sales decks and brochures, trade show support and a follow-up system for long sales cycles.' },
+      { q: 'We get most of our work from referrals. Do we need marketing?', a: 'Referrals still look you up. A clear website, current project photos and a capabilities deck help a referred buyer say yes and help them explain you to the rest of their team. It also protects you when a key contact retires or changes jobs.' },
       { q: 'What B2B marketing materials matter most?', a: 'A strong website, a capabilities deck, a brochure or line card, case studies and a proposal template. Those five cover most of the sales conversations a B2B team has.' },
       { q: 'Is LinkedIn advertising worth it for B2B?', a: 'It can be for high-value contracts, because you can target by company, industry and job title. Clicks cost more than other platforms, so offers and landing pages need to be strong.' },
     ],

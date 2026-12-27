@@ -26,6 +26,7 @@ import EmailRevenue from '../../components/tools/EmailRevenue.astro';
 import HelpPicker from '../../components/tools/HelpPicker.astro';
 import PlanBuilder from '../../components/tools/PlanBuilder.astro';
 import CheckForm from '../../components/tools/CheckForm.astro';
+import { CHECKS } from '../../data/checks';
 import GraderForm from '../../components/GraderForm.astro';
 import CreatorProgram from '../../components/creators/CreatorProgram.astro';
 import PackageBuilder from '../../components/tools/PackageBuilder.astro';
@@ -70,7 +71,7 @@ const ld = [
   <PageHero kicker={s.kicker} title={s.headline} lead={s.intro} crumbs={crumbs} image={heroImg} imageAlt={s.name} imageCaption={heroOverride?.caption}>
     <div class="btn-row" data-reveal style="--d:3">
       {s.check
-        ? <a class="btn btn--fire" href={`#${s.check}-check`}>{s.check === 'marketing' ? 'Get a marketing check' : 'Check my redesign'} <Icon name="arrow" /></a>
+        ? <a class="btn btn--fire" href={`#${CHECKS[s.check].id}`}>{CHECKS[s.check].title} <Icon name="arrow" /></a>
         : <a class="btn btn--fire" href={u('/project-submit-form')}>Get a plan <Icon name="arrow" /></a>}
       {s.tool && <a class="btn btn--ghost" href={s.tool.href.startsWith('#') ? s.tool.href : u(s.tool.href)}>{s.tool.label}</a>}
     </div>

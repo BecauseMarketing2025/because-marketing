@@ -29,7 +29,7 @@ export type ServicePage = {
   /** Blog post slugs shown as related reading. */
   posts?: string[];
   /** Short lead form after "What you get"; also becomes the main hero button. */
-  check?: 'marketing' | 'redesign';
+  check?: 'marketing' | 'redesign' | 'video';
 };
 
 import { MORE_SERVICE_PAGES } from './services-more';
@@ -271,7 +271,7 @@ export const SERVICE_PAGES: ServicePage[] = [
 <li><strong>Short-form social:</strong> tips, behind the scenes and finished work, batched so you always have something to post.</li>
 <li><strong>Ads:</strong> scroll-stopping creative for Meta, YouTube and connected TV.</li>
 </ul>
-<p>Read <a href="/post/video-marketing-for-small-business">video marketing for small business</a> for where to start.</p>`,
+<p>Read <a href="/post/video-marketing-for-small-business">video marketing for business</a> for which video to make first, or watch our <a href="/videos#film">client films</a>.</p>`,
       },
       {
         h: '3D renderings instead of reshoots',
@@ -286,6 +286,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: 'What kinds of video do you make?', a: 'Brand and website films, customer testimonials, product films, explainer and how-to videos, short-form social clips, ads for Meta, YouTube and connected TV, and 3D product animations.' },
       { q: 'Can you make video for social media regularly?', a: 'Yes. We batch-shoot and edit a month or more of short video at a time, so you always have on-brand content ready to post.' },
     ],
+    check: 'video',
     posts: ['video-marketing-for-small-business', 'short-form-video-for-small-business', 'how-to-plan-a-brand-video-on-a-budget'],
   },
   {
