@@ -162,10 +162,9 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
           <div class="mega__col">
             <p class="mega__label">Who we are</p>
             <ul>
-              <li><a class="mega__res" href={u('/about')}><strong>Our story</strong><small>There’s a name in the fire. Here’s why.</small></a></li>
-              <li><a class="mega__res" href={u('/about/brandon-bain')}><strong>Meet Brandon Bain</strong><small>Founder & CEO, and the songwriter behind B41N.</small></a></li>
-              <li><a class="mega__res" href={u('/about/stephen-ferguson')}><strong>Meet Stephen Ferguson</strong><small>Partner, sales strategist and drummer.</small></a></li>
-              <li><a class="mega__res" href={u('/about#values')}><strong>What we believe</strong><small>The fine print we live by.</small></a></li>
+              <li><a class="mega__res" href={u('/about')}><strong>Our story</strong><small>There’s a name in the fire. Here’s why, and what we believe.</small></a></li>
+              <li><a class="mega__res" href={u('/about#team')}><strong>Meet the team</strong><small>Brandon Bain and Stephen Ferguson.</small></a></li>
+              <li><a class="mega__res" href={u('/social')}><strong>Social feed</strong><small>Every post we share, no login needed.</small></a></li>
               <li><a class="mega__res" href={u('/industries')}><strong>Industries we serve</strong><small>Trades, healthcare, builders, brands, B2B and more.</small></a></li>
             </ul>
           </div>
@@ -174,8 +173,7 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
             <ul>
               <li><a class="mega__res" href={u('/happiness-guarantee')}><strong>The Happiness Guarantee</strong><small>Walk away after the concept and owe nothing more.</small></a></li>
               <li><a class="mega__res" href={u('/#reviews')}><strong>Client reviews</strong><small>In their words, not ours.</small></a></li>
-              <li><a class="mega__res" href={u('/portfolio')}><strong>Case studies</strong><small>Real builds, real results.</small></a></li>
-              <li><a class="mega__res" href={u('/websites')}><strong>200+ sites we’ve built</strong><small>Every industry. Every budget.</small></a></li>
+              <li><a class="mega__res" href={u('/portfolio')}><strong>Our work</strong><small>Case studies and 200+ websites launched.</small></a></li>
               <li><a class="mega__res" href={u('/houston-areas-we-serve')}><strong>Houston & Beyond</strong><small>Based in Houston, with clients across the US and abroad.</small></a></li>
             </ul>
           </div>
@@ -226,7 +224,7 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
       <a class="mm__link" href={u('/industries')}>Industries</a>
       <details class="mm__group">
         <summary>About</summary>
-        <ul><li><a href={u('/about')}>Our story</a></li><li><a href={u('/about/brandon-bain')}>Brandon Bain</a></li><li><a href={u('/about/stephen-ferguson')}>Stephen Ferguson</a></li></ul>
+        <ul><li><a href={u('/about')}>Our story</a></li><li><a href={u('/about#team')}>Meet the team</a></li><li><a href={u('/social')}>Social feed</a></li></ul>
       </details>
       <div class="mm__cta">
         <a class="btn btn--fire" href={u('/project-submit-form')}>Start a project</a>

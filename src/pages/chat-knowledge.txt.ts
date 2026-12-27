@@ -54,11 +54,13 @@ export function GET() {
   h('Free tools and resources');
   [...TOOLS, ...RESOURCES].forEach((t) => lines.push(`- ${t.name} (${t.href}): ${t.blurb}`));
 
+  lines.push('- Social feed (/social): every post Because Marketing has shared on social media, with links to each one on Facebook, Instagram, LinkedIn and TikTok. No account needed.');
+
   h('Frequently asked questions');
   CHAT_FAQ.forEach((f) => lines.push(`Q: ${f.q}`, `A: ${f.a}`));
 
   h('Pages you may link to');
-  const paths = new Set<string>(['/', '/services', '/websites', '/brand', '/portfolio', '/about', '/about/brandon-bain', '/about/stephen-ferguson', '/contact', '/project-submit-form', '/questionnaire', '/happiness-guarantee', '/site-features', '/blog', '/free-resources', '/shop/marketing-strategy-guide', '/industries', '/katy-marketing-agency']);
+  const paths = new Set<string>(['/', '/services', '/websites', '/brand', '/portfolio', '/about', '/about/brandon-bain', '/about/stephen-ferguson', '/social', '/contact', '/project-submit-form', '/questionnaire', '/happiness-guarantee', '/site-features', '/blog', '/free-resources', '/shop/marketing-strategy-guide', '/industries', '/katy-marketing-agency']);
   SERVICE_PAGES.forEach((p) => paths.add(`/services/${p.slug}`));
   INDUSTRIES.forEach((i) => paths.add(`/industries/${i.slug}`));
   SERVICES.forEach((s) => paths.add(s.href));
