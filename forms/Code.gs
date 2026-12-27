@@ -69,6 +69,7 @@ function doGet(e) {
   const q = (e && e.parameter) || {};
   if (q.action === 'directory') return json_({ ok: true, listings: dirPublic_() });
   if (q.action === 'directory-admin') return dirAdmin_(q.key);
+  if (q.action === 'leads-admin') return leadsAdmin_(q.key);
   return json_({ ok: true, service: 'because-marketing-forms' });
 }
 
@@ -603,6 +604,21 @@ function dirKey_() {
 /** Run from the editor: logs the private address of the approval page. Delete DIRECTORY_KEY in Script Properties to change it. */
 function showDirectoryLink() {
   console.log(`${CONFIG.APP}?action=directory-admin&key=${dirKey_()}`);
+}
+
+/**
+ * Every lead in the sheet, for the Leads page of Brandon's private command center. Same private key as the
+ * directory approval page; anyone without it gets { ok: false }. Read only.
+ */
+function leadsAdmin_(key) {
+  if (key !== dirKey_()) return json_({ ok: false });
+  const values = book_().getSheets()[0].getDataRange().getValues();
+  const header = (values[0] || []).map(String);
+  const iso = (v) => (v instanceof Date ? v.toISOString() : String(v));
+  const leads = values.slice(1).filter((r) => r.some(String)).map((r) => r.map(iso));
+  const dir = dirRows_(dirSheet_()).map((r) => ({ id: r.id, received: iso(r.received), status: r.status, business: r.business,
+    website: r.website, category: r.category, contact: r.contact, email: r.email }));
+  return json_({ ok: true, header, leads, directory: dir });
 }
 
 /** Things worth a second look before approving. */
