@@ -12,7 +12,7 @@ const art = import.meta.glob<{ default: ImageMetadata }>('../assets/shop/video/*
   {LINES.filter((l) => l.slug !== except).map((l) => (
     <li><a href={u(`/shop/lines/${l.slug}`)}>
       <span class="lines__pic">
-        <Image src={art[`../assets/shop/video/${l.slug}-tile.webp`].default} alt="" widths={[200, 400]} sizes={except ? '180px' : '(max-width: 700px) 46vw, 290px'} loading="lazy" />
+        <Image src={art[`../assets/shop/video/${l.slug}-tile.webp`].default} alt="" widths={[320, 600]} sizes={except ? '180px' : '(max-width: 700px) 46vw, 290px'} loading="lazy" />
         <video data-src={u(`/shop-video/${l.slug}-tile.mp4`)} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       </span>
       <span>{l.name}</span>
