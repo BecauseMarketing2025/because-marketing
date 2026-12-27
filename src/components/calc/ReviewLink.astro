@@ -2,6 +2,7 @@
 // Google review link generator: link, QR code, printable counter card and messages. The logic is in src/data/review-link.ts.
 import Icon from '../Icon.astro';
 import EmailResults from './EmailResults.astro';
+import LeadForm from '../LeadForm.astro';
 ---
 <div class="calc rl" data-review>
   <form class="card rl__form" data-form novalidate>
@@ -68,6 +69,13 @@ import EmailResults from './EmailResults.astro';
 </div>
 <div data-review-email hidden>
   <EmailResults name="review-kit" from="[data-review]" prefix="review_" title="Email me my review kit" note="Your link, both messages and a way back to your QR code and card. Optional." />
+  <div class="card bl" data-backlink>
+    <label class="bl__opt">
+      <input type="checkbox" data-want aria-controls="bl-form" aria-expanded="false" />
+      <span><strong>I want a free backlink</strong><small>List my business in the <a href="#directory">directory on this page</a>, with a link to my website. Optional.</small></span>
+    </label>
+    <div id="bl-form" hidden><LeadForm name="backlink" variant="backlink" /></div>
+  </div>
 </div>
 <script>
   import qrcode from 'qrcode-generator';
@@ -183,6 +191,20 @@ import EmailResults from './EmailResults.astro';
     track('card');
   });
 
+  // "I want a free backlink": opens the listing form. The review link goes along, so one business can't be listed twice.
+  const bl = document.querySelector<HTMLElement>('[data-backlink]')!;
+  const want = bl.querySelector<HTMLInputElement>('[data-want]')!;
+  const listing = bl.querySelector<HTMLFormElement>('form')!;
+  const company = listing.querySelector<HTMLInputElement>('[name="company"]')!;
+  const toggle = () => {
+    bl.querySelector<HTMLElement>('#bl-form')!.hidden = !want.checked;
+    want.setAttribute('aria-expanded', String(want.checked));
+    if (want.checked && !company.value) company.value = biz.value.trim();
+  };
+  want.addEventListener('change', toggle);
+  toggle(); // browsers can bring back a checked box
+  listing.addEventListener('submit', () => { listing.querySelector<HTMLInputElement>('[name="review_link"]')!.value = link; }, { capture: true });
+
   // The emailed kit links back here: ?place=<Place ID or g.page id>.
   const key = new URLSearchParams(location.search).get('place');
   const saved = key && fromKey(key);
@@ -214,5 +236,13 @@ import EmailResults from './EmailResults.astro';
   .rl__msg > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
   .rl__msg .rl__h { margin: 0; }
   .rl__msg > p { margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, .025); font-size: 14.5px; line-height: 1.5; color: var(--ink-2); white-space: pre-line; overflow-wrap: anywhere; }
+  .bl { margin-top: 22px; padding: 0; }
+  .bl [hidden] { display: none; }
+  .bl__opt { display: grid; grid-template-columns: 26px 1fr; gap: 16px; align-items: start; padding: 22px clamp(22px, 2.4vw, 34px); cursor: pointer; }
+  .bl__opt input { width: 26px; height: 26px; margin: 0; accent-color: var(--fire-2); cursor: pointer; }
+  .bl__opt strong { display: block; font: 850 22px/1.15 var(--display); }
+  .bl__opt small { display: block; margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .bl__opt a { color: var(--fire-3); }
+  .bl :global(.lf) { border: 0; background: none; box-shadow: none; padding-top: 0; }
   @media (max-width: 420px) { .rl__qr { grid-template-columns: 1fr; } .rl__code { width: 170px; } }
 </style>
