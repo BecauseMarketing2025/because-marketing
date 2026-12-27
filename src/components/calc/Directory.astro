@@ -14,7 +14,7 @@ const has = !!listings?.length;
         <p class="kicker">Business directory</p>
         <h2 class="h2">Businesses using our <em>review link.</em></h2>
       </div>
-      <p class="muted">Get listed free. Make your review link above, then check “I want a free backlink.”</p>
+      <p class="muted">Get listed free. <a href="#rl-biz">Make your review link</a>, then check “I want a free backlink.”</p>
     </div>
     <div class="dir__list" data-dir-list hidden={!has} set:html={directoryHtml(listings ?? [])} />
     <div class="dir__first" data-dir-empty hidden={has}>

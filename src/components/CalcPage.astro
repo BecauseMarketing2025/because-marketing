@@ -20,7 +20,7 @@ interface Props {
 }
 const { title, seoTitle, description, path, kicker, lead, faqs, answer, sections, cta = { title: 'Want the official number?', text: 'Calculators give a ballpark. A free 15-minute call gets you a real plan and a real quote.' } } = Astro.props;
 const crumbs = [{ name: 'Free tools', href: '/free-resources' }, { name: seoTitle, href: path }];
-const others = TOOLS.filter((t) => t.href !== path);
+const others = TOOLS.filter((t) => t.href.split('#')[0] !== path);
 const ld = [
   { '@context': 'https://schema.org', '@type': 'WebApplication', name: seoTitle, url: canonical(path), applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, provider: { '@id': `${SITE.canonical}/#org` }, description },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
