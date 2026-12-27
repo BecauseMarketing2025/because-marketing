@@ -4,13 +4,13 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icon from './Icon.astro';
 import { u } from '../data/url';
-interface Props { name: string; still: ImageMetadata; alt: string; widths: number[]; sizes: string; /** For a clip at the top of a page. */ eager?: boolean }
-const { name, still, alt, widths, sizes, eager = false } = Astro.props;
+interface Props { name: string; still: ImageMetadata; alt: string; widths: number[]; sizes: string; /** For a clip at the top of a page. */ eager?: boolean; /** No button of its own: the other clip in the same section pauses and plays both. */ follows?: boolean }
+const { name, still, alt, widths, sizes, eager = false, follows = false } = Astro.props;
 ---
 <div class="clip" data-clip>
   <Image class="clip__pic" src={still} alt={alt} widths={widths} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
   <video class="clip__pic clip__video" data-src={u(`/shop-video/${name}.mp4`)} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-  <button type="button" class="clip__play" aria-label="Play the video"><Icon name="play" /></button>
+  {!follows && <button type="button" class="clip__play" aria-label="Play the video"><Icon name="play" /></button>}
 </div>
 <style>
   .clip { position: absolute; inset: 0; overflow: hidden; }
@@ -27,14 +27,16 @@ const { name, still, alt, widths, sizes, eager = false } = Astro.props;
 <script>
   document.querySelectorAll<HTMLElement>('[data-clip]').forEach((clip) => {
     const video = clip.querySelector('video')!;
-    const button = clip.querySelector('button')!;
+    const button = clip.querySelector('button');
     // Once someone pauses it, it stays paused.
     let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     const play = () => { if (!video.src) video.src = video.dataset.src!; video.play().catch(() => {}); };
-    const label = () => { button.classList.toggle('is-playing', !video.paused); button.setAttribute('aria-label', video.paused ? 'Play the video' : 'Pause the video'); };
+    const label = () => { if (!button) return; button.classList.toggle('is-playing', !video.paused); button.setAttribute('aria-label', video.paused ? 'Play the video' : 'Pause the video'); };
     video.addEventListener('playing', () => { video.classList.add('is-ready'); label(); });
     video.addEventListener('pause', label);
-    button.addEventListener('click', () => { wanted = video.paused; if (wanted) play(); else video.pause(); });
+    const want = (on: boolean) => { wanted = on; if (on) play(); else video.pause(); };
+    button?.addEventListener('click', () => { want(video.paused); clip.dispatchEvent(new CustomEvent('clip:want', { bubbles: true, detail: wanted })); });
+    if (!button) clip.closest('section')?.addEventListener('clip:want', (e) => want((e as CustomEvent<boolean>).detail));
     new IntersectionObserver((seen) => { if (seen.at(-1)!.isIntersecting && wanted) play(); else video.pause(); }, { threshold: .5 }).observe(video);
   });
 </script>
