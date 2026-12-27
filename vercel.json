@@ -53,6 +53,11 @@
       "permanent": true
     },
     {
+      "source": "/review",
+      "destination": "https://search.google.com/local/writereview?placeid=ChIJsyqI_iIjQYYRgmChNHs-Hjw",
+      "permanent": true
+    },
+    {
       "source": "/recon",
       "destination": "https://pages.becausemarketing.net/recon",
       "permanent": true

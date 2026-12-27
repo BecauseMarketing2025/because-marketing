@@ -21,6 +21,8 @@ export const legacyRedirects = {
   '/home': '/',
   '/strategyguide': '/shop/marketing-strategy-guide',
   '/strategy-guide': '/shop/marketing-strategy-guide', // the guide is a shop download since Dec 25 2026
+  // Our own Google review form, made with /google-review-link-generator. Shown in the tool's video.
+  '/review': 'https://search.google.com/local/writereview?placeid=ChIJsyqI_iIjQYYRgmChNHs-Hjw',
   ...Object.fromEntries(wixPaths.map((p) => [p, WIX_HOST + p])),
 };
 
