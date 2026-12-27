@@ -6,12 +6,15 @@ import { LINES } from '../data/shop';
 import { u } from '../data/url';
 interface Props { /** Leave out the line whose page this is, and show the rest in one row. */ except?: string }
 const { except } = Astro.props;
-const art = import.meta.glob<{ default: ImageMetadata }>('../assets/shop/looks/*/9-art.webp', { eager: true });
+const art = import.meta.glob<{ default: ImageMetadata }>('../assets/shop/video/*-tile.webp', { eager: true });
 ---
 <ul class:list={['lines', except && 'lines--row']}>
   {LINES.filter((l) => l.slug !== except).map((l) => (
     <li><a href={u(`/shop/lines/${l.slug}`)}>
-      <Image src={art[`../assets/shop/looks/${l.slug}/9-art.webp`].default} alt="" widths={[320, 600]} sizes={except ? '180px' : '(max-width: 700px) 46vw, 290px'} loading="lazy" />
+      <span class="lines__pic">
+        <Image src={art[`../assets/shop/video/${l.slug}-tile.webp`].default} alt="" widths={[320, 600]} sizes={except ? '180px' : '(max-width: 700px) 46vw, 290px'} loading="lazy" />
+        <video data-src={u(`/shop-video/${l.slug}-tile.mp4`)} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      </span>
       <span>{l.name}</span>
     </a></li>
   ))}
@@ -19,9 +22,11 @@ const art = import.meta.glob<{ default: ImageMetadata }>('../assets/shop/looks/*
 <style>
   .lines { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); margin: 0; padding: 0; list-style: none; }
   .lines a { display: block; color: var(--ink); font-weight: 700; line-height: 1.3; text-decoration: none; }
-  .lines img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1.08; object-fit: cover; border: 1px solid var(--line); border-radius: 18px; transition: border-color .3s; }
-  .lines a:hover img, .lines a:focus-visible img { border-color: var(--fire-3); }
-  .lines span { display: block; margin-top: 12px; }
+  .lines__pic { position: relative; display: block; aspect-ratio: 1 / 1.08; margin-bottom: 12px; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--bg); transition: border-color .3s; }
+  .lines__pic :global(img), .lines__pic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .lines__pic video { opacity: 0; transition: opacity .2s; }
+  .lines__pic video.is-on { opacity: 1; }
+  .lines a:hover .lines__pic, .lines a:focus-visible .lines__pic { border-color: var(--fire-3); }
   .lines--row { grid-template-columns: repeat(7, minmax(0, 1fr)); }
   .lines--row a { font-size: 15px; }
   @media (max-width: 860px) {
@@ -30,3 +35,17 @@ const art = import.meta.glob<{ default: ImageMetadata }>('../assets/shop/looks/*
     .lines--row li { flex: 0 0 150px; }
   }
 </style>
+<script>
+  // Point at a line and its art comes alive. Nothing downloads before that.
+  if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    document.querySelectorAll<HTMLAnchorElement>('.lines a').forEach((a) => {
+      const video = a.querySelector('video')!;
+      const start = () => { if (!video.src) video.src = video.dataset.src!; video.play().then(() => video.classList.add('is-on')).catch(() => {}); };
+      const stop = () => { video.classList.remove('is-on'); video.pause(); if (video.src) video.currentTime = 0; };
+      a.addEventListener('pointerenter', start);
+      a.addEventListener('focus', start);
+      a.addEventListener('pointerleave', stop);
+      a.addEventListener('blur', stop);
+    });
+  }
+</script>

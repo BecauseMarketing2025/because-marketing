@@ -18,7 +18,7 @@ export function getStaticPaths() {
 const { line } = Astro.props as { line: Line };
 const path = `/shop/lines/${line.slug}`;
 const crumbs = [{ name: 'Shop', href: '/shop' }, { name: line.name, href: path }];
-const stills = import.meta.glob<{ default: ImageMetadata }>('../../../assets/shop/video/*-wide.webp', { eager: true });
+const stills = import.meta.glob<{ default: ImageMetadata }>('../../../assets/shop/video/*-{wide,art}.webp', { eager: true });
 const pics = import.meta.glob<{ default: ImageMetadata }>(['../../../assets/shop/looks/*/*.webp', '../../../assets/shop/real/*.webp'], { eager: true });
 const keys = Object.keys(pics).sort();
 // Someone using it where there's a picture of that, else the thing on its own
@@ -37,7 +37,7 @@ const jsonLd = !SHOP.live ? [] : [{
     <div class="hero__pic"><Clip eager name={`${line.slug}-wide`} still={stills[`../../../assets/shop/video/${line.slug}-wide.webp`].default} alt={`${line.name}, worn by a model`} widths={[640, 960, 1280]} sizes="(max-width: 860px) 100vw, 76vw" /></div>
     <div class="hero__text">
       <Breadcrumbs items={crumbs} />
-      <h1 class="h1">{line.name}</h1>
+      <h1 class="hero__art"><Clip eager follows name={`${line.slug}-art`} still={stills[`../../../assets/shop/video/${line.slug}-art.webp`].default} alt={line.name} widths={[360, 720]} sizes="(max-width: 860px) 92vw, 24vw" /></h1>
       <p>{line.text}</p>
       <p class="hero__ship">{SHIPPING}.</p>
     </div>
@@ -65,7 +65,8 @@ const jsonLd = !SHOP.live ? [] : [{
   .hero { position: relative; isolation: isolate; overflow: hidden; padding-top: var(--header-h); }
   .hero__pic { position: relative; aspect-ratio: 16 / 9; }
   .hero__pic :global(.clip__pic) { object-position: 50% 50%; }
-  .hero__text h1 { margin: 0; font-size: clamp(38px, 4.4vw, 62px); }
+  /* The line's own art is the headline. It's drawn on the page's color, so it has no edges. */
+  .hero__art { position: relative; aspect-ratio: 3 / 4; margin: 0; }
   .hero__text p { margin: 18px 0 0; font-size: 18px; }
   .hero__text .hero__ship { font-size: 15px; color: var(--ink-2); }
   .all { padding-block: clamp(48px, 6vw, 84px); }
@@ -109,11 +110,14 @@ const jsonLd = !SHOP.live ? [] : [{
     .all__items.is-long .all__line { display: block; font-size: 15px; }
     .all__items.is-long .all__line :global(.rk__price) { display: block; margin-top: 2px; }
   }
-  /* The picture fades into the page on its right, where the words are. */
+  /* The picture fades into the page on its right, before the art and the words start. */
   @media (min-width: 861px) {
-    .hero__pic { width: min(76%, 1480px); max-height: calc(100vh - var(--header-h)); }
-    .hero__pic::after { content: ''; position: absolute; inset: 0 -1px 0 0; pointer-events: none; background: linear-gradient(90deg, transparent 58%, var(--bg) 99%); }
+    .hero { --hero-h: max(520px, min(76vw * 9 / 16, 1480px * 9 / 16, 100vh - var(--header-h))); }
+    .hero__pic { width: min(76%, 1480px); height: var(--hero-h); aspect-ratio: auto; }
+    .hero__pic::after { content: ''; position: absolute; inset: 0 -1px 0 0; pointer-events: none; background: linear-gradient(90deg, transparent 46%, var(--bg) 81%); }
     .hero__pic :global(.clip__play) { top: 16px; right: auto; bottom: auto; left: 16px; }
     .hero__text { position: absolute; z-index: 1; top: calc(50% + var(--header-h) / 2); right: max(var(--gutter), calc((100vw - 1240px) / 2)); width: min(32%, 430px); transform: translateY(-50%); }
+    .hero__art { width: min(100%, (var(--hero-h) - 190px) * .75); margin-block: -8px; }
+    .hero__text p { margin-top: 10px; }
   }
 </style>
