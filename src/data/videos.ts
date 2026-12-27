@@ -21,7 +21,7 @@ export interface Video {
   /** YouTube id (short, episode) or file in public/gallery/ (film). */
   youtube?: string;
   file?: string;
-  /** Thumbnail in public/videos/thumbs/ (films). YouTube videos use i.ytimg.com. */
+  /** Thumbnail in public/videos/thumbs/ (films). Episodes use i.ytimg.com; podcast clips use their title card (see cardImg). */
   thumb?: string;
   /** Tall poster in public/videos/thumbs/ for a vertical self-hosted video. */
   poster?: string;
@@ -85,42 +85,42 @@ const SHORTS: Video[] = [
 
 // Clips from BE Growth Driven with Joel Buhr. Self-hosted (public/gallery/podcast/), with their own poster for the tall player.
 const BGD: Video[] = [
-  { slug: '10x-is-easier-than-2x', file: 'podcast/10x-is-easier-than-2x.mp4', thumb: 'podcast-10x-is-easier-than-2x.jpg', poster: 'podcast-10x-is-easier-than-2x-tall.jpg', seconds: 36, title: '10x Is Easier Than 2x',
+  { slug: '10x-is-easier-than-2x', file: 'podcast/10x-is-easier-than-2x.mp4', poster: 'podcast-10x-is-easier-than-2x-tall.jpg', seconds: 36, title: '10x Is Easier Than 2x',
     summary: 'Jason Friedman told us it’s easier to 10x your business than to 2x it. Small changes get small results. A 10x goal makes you do things in a massively different way, which is why you’re more likely to hit it.',
     points: ['2x thinking leads to small, incremental changes.', 'A 10x goal forces fundamentally different choices.'],
     next: { href: '/services/marketing-consulting', label: 'Marketing consulting' } },
-  { slug: 'what-did-you-fail-at-this-week', file: 'podcast/what-did-you-fail-at-this-week.mp4', thumb: 'podcast-what-did-you-fail-at-this-week.jpg', poster: 'podcast-what-did-you-fail-at-this-week-tall.jpg', seconds: 44, title: 'What Did You Fail at This Week?',
+  { slug: 'what-did-you-fail-at-this-week', file: 'podcast/what-did-you-fail-at-this-week.mp4', poster: 'podcast-what-did-you-fail-at-this-week-tall.jpg', seconds: 44, title: 'What Did You Fail at This Week?',
     summary: 'Spanx founder Sara Blakely’s dad asked it at the dinner table once a week. It taught her to get excited about trying hard things, and to treat failure as feedback.',
     points: ['Reward trying something hard, even when it doesn’t work.', 'Failure is feedback.'],
     next: { href: '/about/brandon-bain', label: 'Meet Brandon Bain' } },
-  { slug: 'learn-ai-or-lose-your-job', file: 'podcast/learn-ai-or-lose-your-job.mp4', thumb: 'podcast-learn-ai-or-lose-your-job.jpg', poster: 'podcast-learn-ai-or-lose-your-job-tall.jpg', seconds: 41, title: 'Learn AI, or Lose Your Job to Someone Who Did',
+  { slug: 'learn-ai-or-lose-your-job', file: 'podcast/learn-ai-or-lose-your-job.mp4', poster: 'podcast-learn-ai-or-lose-your-job-tall.jpg', seconds: 41, title: 'Learn AI, or Lose Your Job to Someone Who Did',
     summary: 'People said the internet would take all the jobs, and it created more entrepreneurs instead. AI is similar: it’s a tool. If you won’t learn it, someone who did will take your marketing job.',
     points: ['AI is a tool, like the internet was.', 'The risk is refusing to learn new skills.'],
     next: { href: '/services/marketing-automation', label: 'Marketing automation' } },
-  { slug: 'number-one-networking-mistake', file: 'podcast/number-one-networking-mistake.mp4', thumb: 'podcast-number-one-networking-mistake.jpg', poster: 'podcast-number-one-networking-mistake-tall.jpg', seconds: 50, title: 'The Number One Networking Mistake',
+  { slug: 'number-one-networking-mistake', file: 'podcast/number-one-networking-mistake.mp4', poster: 'podcast-number-one-networking-mistake-tall.jpg', seconds: 50, title: 'The Number One Networking Mistake',
     summary: 'You come home with a stack of business cards, get buried in urgent work and never follow up. All the gold is in the networking, so have a process for following up. Otherwise, don’t go.',
     points: ['The number one problem is failing to follow up.', 'Have a follow-up process before you go.'],
     next: { href: '/services/marketing-automation', label: 'Marketing automation' } },
-  { slug: 'tell-me-i-suck-to-my-face', file: 'podcast/tell-me-i-suck-to-my-face.mp4', thumb: 'podcast-tell-me-i-suck-to-my-face.jpg', poster: 'podcast-tell-me-i-suck-to-my-face-tall.jpg', seconds: 40, title: '“Tell Me I Suck to My Face”: How to Keep a Team Aligned',
+  { slug: 'tell-me-i-suck-to-my-face', file: 'podcast/tell-me-i-suck-to-my-face.mp4', poster: 'podcast-tell-me-i-suck-to-my-face-tall.jpg', seconds: 40, title: '“Tell Me I Suck to My Face”: How to Keep a Team Aligned',
     summary: 'Keeping people aligned takes open communication with no penalty for the hard truth, conversations with a purpose, and a clear action plan everyone can be held accountable for.',
     points: ['Don’t penalize people for telling you the truth.', 'Be intentional about the conversation.', 'Never leave without a clear action plan.'],
     next: { href: '/services/marketing-consulting', label: 'Marketing consulting' } },
-  { slug: 'two-ways-to-learn', file: 'podcast/two-ways-to-learn.mp4', thumb: 'podcast-two-ways-to-learn.jpg', poster: 'podcast-two-ways-to-learn-tall.jpg', seconds: 13, title: 'Two Ways to Learn in Life',
+  { slug: 'two-ways-to-learn', file: 'podcast/two-ways-to-learn.mp4', poster: 'podcast-two-ways-to-learn-tall.jpg', seconds: 13, title: 'Two Ways to Learn in Life',
     summary: 'From your own mistakes, or from someone else’s. Which one do you think hurts less?',
     next: { href: '/about/brandon-bain', label: 'Meet Brandon Bain' } },
-  { slug: 'pick-a-niche-and-clients-come-to-you', file: 'podcast/pick-a-niche-and-clients-come-to-you.mp4', thumb: 'podcast-pick-a-niche-and-clients-come-to-you.jpg', poster: 'podcast-pick-a-niche-and-clients-come-to-you-tall.jpg', seconds: 44, title: 'Pick a Niche and Clients Come to You',
+  { slug: 'pick-a-niche-and-clients-come-to-you', file: 'podcast/pick-a-niche-and-clients-come-to-you.mp4', poster: 'podcast-pick-a-niche-and-clients-come-to-you-tall.jpg', seconds: 44, title: 'Pick a Niche and Clients Come to You',
     summary: 'Niche down into something you’re an expert at, the way Big Fig and Pillow Cube did. People seek out the expert, and the cost of winning each new client drops.',
     points: ['Find a market where you have a unique value.', 'Experts get sought out, so each client costs less to win.'],
     next: { href: '/services/marketing-consulting', label: 'Marketing consulting' } },
-  { slug: 'the-pressure-tank', file: 'podcast/the-pressure-tank.mp4', thumb: 'podcast-the-pressure-tank.jpg', poster: 'podcast-the-pressure-tank-tall.jpg', seconds: 47, title: 'The Pressure Tank: How We Get to the Right Answer',
+  { slug: 'the-pressure-tank', file: 'podcast/the-pressure-tank.mp4', poster: 'podcast-the-pressure-tank-tall.jpg', seconds: 47, title: 'The Pressure Tank: How We Get to the Right Answer',
     summary: 'When a client asks where their brand fits, we get on a Zoom and argue it out until we get to the right result. We call it the pressure tank.',
     points: ['You need people willing to disagree with you.', 'Say the unpopular idea out loud.', 'Watch out for “we’ve always done it this way.”'],
     next: { href: '/brand', label: 'Brand & logo design' } },
-  { slug: 'shoppers-want-it-solved-today', file: 'podcast/shoppers-want-it-solved-today.mp4', thumb: 'podcast-shoppers-want-it-solved-today.jpg', poster: 'podcast-shoppers-want-it-solved-today-tall.jpg', seconds: 27, title: 'Shoppers Want It Solved Today',
+  { slug: 'shoppers-want-it-solved-today', file: 'podcast/shoppers-want-it-solved-today.mp4', poster: 'podcast-shoppers-want-it-solved-today-tall.jpg', seconds: 27, title: 'Shoppers Want It Solved Today',
     summary: 'Everyone who walks in wants to solve the problem right now and get back to their day. If they don’t buy, they weren’t convinced they had the right value, the right product or the right time.',
     points: ['Shoppers don’t want to visit another store.', 'No sale usually means they weren’t convinced, or were confused.'],
     next: { href: '/services/sales-training', label: 'Sales training' } },
-  { slug: 'we-help-first', file: 'podcast/we-help-first.mp4', thumb: 'podcast-we-help-first.jpg', poster: 'podcast-we-help-first-tall.jpg', seconds: 32, title: 'We Don’t Advertise. We Help First.',
+  { slug: 'we-help-first', file: 'podcast/we-help-first.mp4', poster: 'podcast-we-help-first-tall.jpg', seconds: 32, title: 'We Don’t Advertise. We Help First.',
     summary: 'Instead of advertising our own company, we make videos that share what we know, go to industry events and report back. When people are ready, they know they can trust us.',
     points: ['Share insights, tips and what you saw.', 'Help first, and trust follows.'],
     next: { href: '/services/video-production', label: 'Video, 3D & graphic design' } },
@@ -186,7 +186,10 @@ export const VIDEOS: Video[] = [...SHORTS, ...BGD, ...EPISODE_VIDEOS, ...FILMS];
 export const KIND_LABEL: Record<VideoKind, string> = { short: 'Podcast clip', episode: 'Full interview', film: 'Client film' };
 
 export const ytThumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-export const thumbUrl = (v: Video, origin: string) => (v.youtube ? ytThumb(v.youtube) : `${origin}/videos/thumbs/${v.thumb}`);
+/** Podcast clips have a designed title card in public/videos/cards/ (<slug>.webp for the grid, <slug>.jpg for sharing and Google). */
+export const cardImg = (v: Video) => (v.kind === 'short' ? `/videos/cards/${v.slug}.webp` : v.youtube ? ytThumb(v.youtube) : `/videos/thumbs/${v.thumb}`);
+export const shareImg = (v: Video) => (v.kind === 'short' ? `/videos/cards/${v.slug}.jpg` : cardImg(v));
+export const thumbUrl = (v: Video, origin: string) => { const s = shareImg(v); return s.startsWith('http') ? s : `${origin}${s}`; };
 /** The full episode a podcast clip was cut from. */
 export const fullEpisode = (v: Video) => (v.show === 'BE Growth Driven' ? EP_SLUGS.jRul8kyRx4g : FULL_GBS);
 export const embedUrl = (v: Video) => (v.youtube ? `https://www.youtube-nocookie.com/embed/${v.youtube}` : undefined);

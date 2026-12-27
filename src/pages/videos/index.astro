@@ -3,9 +3,10 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CTA from '../../components/CTA.astro';
 import Icon from '../../components/Icon.astro';
-import { VIDEOS, KIND_LABEL, clock, ytThumb, type VideoKind } from '../../data/videos';
+import { VIDEOS, KIND_LABEL, clock, cardImg, type Video, type VideoKind } from '../../data/videos';
 import { u, canonical } from '../../data/url';
 const path = '/videos';
+const img = (v: Video) => { const s = cardImg(v); return s.startsWith('http') ? s : u(s); };
 const crumbs = [{ name: 'Videos', href: path }];
 const groups: { kind: VideoKind; title: string; lead: string }[] = [
   { kind: 'short', title: 'Podcast clips', lead: 'One-minute lessons from Brandon’s interviews on Genuine Business Stories and BE Growth Driven: niches, pricing, teams, AI and building a business you still like running.' },
@@ -27,7 +28,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Beca
         <ul class="vgrid">
           {VIDEOS.filter((v) => v.kind === g.kind).map((v) => (
             <li><a class="vcard" href={u(`/videos/${v.slug}`)}>
-              <span class="vcard__img"><img src={v.youtube ? ytThumb(v.youtube) : u(`/videos/thumbs/${v.thumb}`)} alt="" loading="lazy" decoding="async" width="480" height="360" /><i>{clock(v.seconds)}</i></span>
+              <span class="vcard__img"><img src={img(v)} alt="" loading="lazy" decoding="async" width="480" height="360" /><i>{clock(v.seconds)}</i></span>
               <small>{v.show ?? KIND_LABEL[v.kind]}</small><strong>{v.title}</strong>
             </a></li>
           ))}
