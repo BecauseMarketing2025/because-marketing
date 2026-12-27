@@ -162,10 +162,22 @@ const workGroups = CATEGORIES.map((c) => ({ label: workLabels[c], items: WORK.fi
   const ftr = document.querySelector<HTMLElement>('.ftr');
   if (ftr) {
     ftr.classList.add('ftr--js');
-    ftr.querySelectorAll<HTMLElement>('.ftr__fold').forEach((nav) => {
+    const folds = [...ftr.querySelectorAll<HTMLElement>('.ftr__fold')];
+    const setOpen = (nav: HTMLElement, open: boolean) => {
+      nav.classList.toggle('is-open', open);
+      nav.querySelector('.ftr__h')!.setAttribute('aria-expanded', String(open));
+    };
+    folds.forEach((nav) => {
       const h = nav.querySelector<HTMLElement>('.ftr__h')!;
       h.setAttribute('role', 'button'); h.tabIndex = 0; h.setAttribute('aria-expanded', 'false');
-      const toggle = () => { const open = nav.classList.toggle('is-open'); h.setAttribute('aria-expanded', String(open)); };
+      // One list open at a time, like the phone menu. A list closing above would pull the tapped
+      // heading up, maybe off screen: hold it where it was.
+      const toggle = () => {
+        const open = !nav.classList.contains('is-open');
+        const top = h.getBoundingClientRect().top;
+        folds.forEach((o) => setOpen(o, o === nav && open));
+        scrollBy({ top: h.getBoundingClientRect().top - top, behavior: 'instant' });
+      };
       h.addEventListener('click', toggle);
       h.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
     });
