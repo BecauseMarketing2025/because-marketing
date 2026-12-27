@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CTA from '../../components/CTA.astro';
 import Icon from '../../components/Icon.astro';
-import { VIDEOS, KIND_LABEL, thumbUrl, embedUrl, isoDuration, clock, ytThumb, fullEpisode, type Video } from '../../data/videos';
+import { VIDEOS, KIND_LABEL, thumbUrl, embedUrl, isoDuration, clock, cardImg, shareImg, fullEpisode, type Video } from '../../data/videos';
 import { SITE } from '../../data/site';
 import { u, canonical } from '../../data/url';
 
@@ -15,6 +15,7 @@ export function getStaticPaths() {
 const { v } = Astro.props as { v: Video };
 const path = `/videos/${v.slug}`;
 const crumbs = [{ name: 'Videos', href: '/videos' }, { name: v.title, href: path }];
+const img = (x: Video) => { const s = cardImg(x); return s.startsWith('http') ? s : u(s); };
 const thumb = thumbUrl(v, SITE.canonical);
 const fileUrl = v.file ? `${SITE.canonical}/gallery/${v.file}` : undefined;
 const more = [...VIDEOS.filter((x) => x.kind === v.kind && x.show === v.show && x.slug !== v.slug), ...VIDEOS.filter((x) => x.kind === v.kind && x.show !== v.show), ...VIDEOS.filter((x) => x.kind !== v.kind)].slice(0, 6);
@@ -30,7 +31,7 @@ const ld = [{
 }];
 const desc = `${v.summary.length > 150 ? v.summary.slice(0, 147).replace(/\s\S*$/, '') + '…' : v.summary}`;
 ---
-<Base title={`${v.title} (Video)`} description={desc} path={path} crumbs={crumbs} jsonLd={ld} image={v.youtube ? ytThumb(v.youtube) : `/videos/thumbs/${v.thumb}`}>
+<Base title={`${v.title} (Video)`} description={desc} path={path} crumbs={crumbs} jsonLd={ld} image={shareImg(v)}>
   <div class="watch-hero"><PageHero kicker={kicker} title={v.title} crumbs={crumbs} compact /></div>
   <section class="watch">
     <div class="wrap">
@@ -57,7 +58,7 @@ const desc = `${v.summary.length > 150 ? v.summary.slice(0, 147).replace(/\s\S*$
       <ul class="vgrid">
         {more.map((x) => (
           <li><a class="vcard" href={u(`/videos/${x.slug}`)}>
-            <span class="vcard__img"><img src={x.youtube ? ytThumb(x.youtube) : u(`/videos/thumbs/${x.thumb}`)} alt="" loading="lazy" decoding="async" width="480" height="360" /><i>{clock(x.seconds)}</i></span>
+            <span class="vcard__img"><img src={img(x)} alt="" loading="lazy" decoding="async" width="480" height="360" /><i>{clock(x.seconds)}</i></span>
             <small>{KIND_LABEL[x.kind]}</small><strong>{x.title}</strong>
           </a></li>
         ))}
