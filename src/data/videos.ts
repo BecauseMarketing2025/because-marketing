@@ -2,7 +2,8 @@
 // video result: a page counts as a "watch page" only when the video is its main content.
 // Kinds:
 //  - short:   Brandon's podcast clips on the Because Marketing YouTube channel (@BecauseMarketing).
-//             Only add a clip once it is public on YouTube (ids read from the channel's Shorts tab).
+//             Only add a clip once it is public on YouTube (ids read from the channel's Shorts tab),
+//             or self-host it (the BE Growth Driven clips).
 //  - episode: full podcast interviews on other shows' YouTube channels (from data/press.ts).
 //  - film:    client films from the galleries, self-hosted in public/gallery/ (made with Bedhead Marketing).
 // Only real facts: summaries come from the clip's own words, the episode's title and show, or the gallery caption.
@@ -22,6 +23,8 @@ export interface Video {
   file?: string;
   /** Thumbnail in public/videos/thumbs/ (films). YouTube videos use i.ytimg.com. */
   thumb?: string;
+  /** Tall poster in public/videos/thumbs/ for a vertical self-hosted video. */
+  poster?: string;
   /** Upload date, YYYY-MM-DD. */
   date: string;
   seconds: number;
@@ -80,6 +83,49 @@ const SHORTS: Video[] = [
     next: { href: '/post/how-to-choose-a-marketing-agency', label: 'How to choose a marketing agency' } },
 ].map((v) => ({ ...v, kind: 'short' as const, vertical: true, date: '2026-12-25', show: GBS, host: GBS_HOST }));
 
+// Clips from BE Growth Driven with Joel Buhr. Self-hosted (public/gallery/podcast/), with their own poster for the tall player.
+const BGD: Video[] = [
+  { slug: '10x-is-easier-than-2x', file: 'podcast/10x-is-easier-than-2x.mp4', thumb: 'podcast-10x-is-easier-than-2x.jpg', poster: 'podcast-10x-is-easier-than-2x-tall.jpg', seconds: 36, title: '10x Is Easier Than 2x',
+    summary: 'Jason Friedman told us it’s easier to 10x your business than to 2x it. Small changes get small results. A 10x goal makes you do things in a massively different way, which is why you’re more likely to hit it.',
+    points: ['2x thinking leads to small, incremental changes.', 'A 10x goal forces fundamentally different choices.'],
+    next: { href: '/services/marketing-consulting', label: 'Marketing consulting' } },
+  { slug: 'what-did-you-fail-at-this-week', file: 'podcast/what-did-you-fail-at-this-week.mp4', thumb: 'podcast-what-did-you-fail-at-this-week.jpg', poster: 'podcast-what-did-you-fail-at-this-week-tall.jpg', seconds: 44, title: 'What Did You Fail at This Week?',
+    summary: 'Spanx founder Sara Blakely’s dad asked it at the dinner table once a week. It taught her to get excited about trying hard things, and to treat failure as feedback.',
+    points: ['Reward trying something hard, even when it doesn’t work.', 'Failure is feedback.'],
+    next: { href: '/about/brandon-bain', label: 'Meet Brandon Bain' } },
+  { slug: 'learn-ai-or-lose-your-job', file: 'podcast/learn-ai-or-lose-your-job.mp4', thumb: 'podcast-learn-ai-or-lose-your-job.jpg', poster: 'podcast-learn-ai-or-lose-your-job-tall.jpg', seconds: 41, title: 'Learn AI, or Lose Your Job to Someone Who Did',
+    summary: 'People said the internet would take all the jobs, and it created more entrepreneurs instead. AI is similar: it’s a tool. If you won’t learn it, someone who did will take your marketing job.',
+    points: ['AI is a tool, like the internet was.', 'The risk is refusing to learn new skills.'],
+    next: { href: '/services/marketing-automation', label: 'Marketing automation' } },
+  { slug: 'number-one-networking-mistake', file: 'podcast/number-one-networking-mistake.mp4', thumb: 'podcast-number-one-networking-mistake.jpg', poster: 'podcast-number-one-networking-mistake-tall.jpg', seconds: 50, title: 'The Number One Networking Mistake',
+    summary: 'You come home with a stack of business cards, get buried in urgent work and never follow up. All the gold is in the networking, so have a process for following up. Otherwise, don’t go.',
+    points: ['The number one problem is failing to follow up.', 'Have a follow-up process before you go.'],
+    next: { href: '/services/marketing-automation', label: 'Marketing automation' } },
+  { slug: 'tell-me-i-suck-to-my-face', file: 'podcast/tell-me-i-suck-to-my-face.mp4', thumb: 'podcast-tell-me-i-suck-to-my-face.jpg', poster: 'podcast-tell-me-i-suck-to-my-face-tall.jpg', seconds: 40, title: '“Tell Me I Suck to My Face”: How to Keep a Team Aligned',
+    summary: 'Keeping people aligned takes open communication with no penalty for the hard truth, conversations with a purpose, and a clear action plan everyone can be held accountable for.',
+    points: ['Don’t penalize people for telling you the truth.', 'Be intentional about the conversation.', 'Never leave without a clear action plan.'],
+    next: { href: '/services/marketing-consulting', label: 'Marketing consulting' } },
+  { slug: 'two-ways-to-learn', file: 'podcast/two-ways-to-learn.mp4', thumb: 'podcast-two-ways-to-learn.jpg', poster: 'podcast-two-ways-to-learn-tall.jpg', seconds: 13, title: 'Two Ways to Learn in Life',
+    summary: 'From your own mistakes, or from someone else’s. Which one do you think hurts less?',
+    next: { href: '/about/brandon-bain', label: 'Meet Brandon Bain' } },
+  { slug: 'pick-a-niche-and-clients-come-to-you', file: 'podcast/pick-a-niche-and-clients-come-to-you.mp4', thumb: 'podcast-pick-a-niche-and-clients-come-to-you.jpg', poster: 'podcast-pick-a-niche-and-clients-come-to-you-tall.jpg', seconds: 44, title: 'Pick a Niche and Clients Come to You',
+    summary: 'Niche down into something you’re an expert at, the way Big Fig and Pillow Cube did. People seek out the expert, and the cost of winning each new client drops.',
+    points: ['Find a market where you have a unique value.', 'Experts get sought out, so each client costs less to win.'],
+    next: { href: '/services/marketing-consulting', label: 'Marketing consulting' } },
+  { slug: 'the-pressure-tank', file: 'podcast/the-pressure-tank.mp4', thumb: 'podcast-the-pressure-tank.jpg', poster: 'podcast-the-pressure-tank-tall.jpg', seconds: 47, title: 'The Pressure Tank: How We Get to the Right Answer',
+    summary: 'When a client asks where their brand fits, we get on a Zoom and argue it out until we get to the right result. We call it the pressure tank.',
+    points: ['You need people willing to disagree with you.', 'Say the unpopular idea out loud.', 'Watch out for “we’ve always done it this way.”'],
+    next: { href: '/brand', label: 'Brand & logo design' } },
+  { slug: 'shoppers-want-it-solved-today', file: 'podcast/shoppers-want-it-solved-today.mp4', thumb: 'podcast-shoppers-want-it-solved-today.jpg', poster: 'podcast-shoppers-want-it-solved-today-tall.jpg', seconds: 27, title: 'Shoppers Want It Solved Today',
+    summary: 'Everyone who walks in wants to solve the problem right now and get back to their day. If they don’t buy, they weren’t convinced they had the right value, the right product or the right time.',
+    points: ['Shoppers don’t want to visit another store.', 'No sale usually means they weren’t convinced, or were confused.'],
+    next: { href: '/services/sales-training', label: 'Sales training' } },
+  { slug: 'we-help-first', file: 'podcast/we-help-first.mp4', thumb: 'podcast-we-help-first.jpg', poster: 'podcast-we-help-first-tall.jpg', seconds: 32, title: 'We Don’t Advertise. We Help First.',
+    summary: 'Instead of advertising our own company, we make videos that share what we know, go to industry events and report back. When people are ready, they know they can trust us.',
+    points: ['Share insights, tips and what you saw.', 'Help first, and trust follows.'],
+    next: { href: '/services/video-production', label: 'Video, 3D & graphic design' } },
+].map((v) => ({ ...v, kind: 'short' as const, vertical: true, date: '2026-12-27', show: 'BE Growth Driven', host: 'Joel Buhr' }));
+
 const slugify = (s: string) => s.toLowerCase().replace(/[’'.!()&]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const EP_SLUGS: Record<string, string> = {
   twgPHRou8wk: FULL_GBS,
@@ -95,8 +141,13 @@ const EP_SLUGS: Record<string, string> = {
 const EP_EXTRA: Record<string, Partial<Video>> = {
   twgPHRou8wk: {
     title: 'Genuine Business Stories, Episode 13: Brandon Bain',
-    summary: 'Brandon Bain sits down with Clint Strahm on Genuine Business Stories (Lone Star Community Radio) for 72 minutes on starting an agency from nothing, finding a niche, pricing, delegation and what success means now. The podcast clips on this page are cut from this episode.',
+    summary: 'Brandon Bain sits down with Clint Strahm on Genuine Business Stories (Lone Star Community Radio) for 72 minutes on starting an agency from nothing, finding a niche, pricing, delegation and what success means now. Our Genuine Business Stories clips are cut from this episode.',
     points: ['Why generalist agencies end up competing on price', 'Finding your USP: go narrow, then go deep', 'Saying no, delegating and stewardship over micromanaging', 'Being authentic and accessible in your marketing'],
+  },
+  jRul8kyRx4g: {
+    host: 'Joel Buhr',
+    summary: 'Brandon Bain joins Joel Buhr on BE Growth Driven for 38 minutes on picking a niche, keeping a team aligned, AI in marketing, networking and why 10x is easier than 2x. Our BE Growth Driven clips are cut from this episode.',
+    points: ['Why a clear niche brings clients to you', 'Open communication and action plans that stick', 'AI as a tool for marketers', 'Following up after networking events'],
   },
 };
 const EPISODE_VIDEOS: Video[] = EPISODES.filter((e) => e.youtube).map((e) => ({
@@ -131,11 +182,13 @@ const FILMS: Video[] = [
     summary: 'Walkthrough of an interactive 3D showroom, where shoppers explore products in 3D.', next: { href: '/services/app-development', label: 'App development' } },
 ].map((v) => ({ ...v, kind: 'film' as const, date: '2026-12-20' }));
 
-export const VIDEOS: Video[] = [...SHORTS, ...EPISODE_VIDEOS, ...FILMS];
+export const VIDEOS: Video[] = [...SHORTS, ...BGD, ...EPISODE_VIDEOS, ...FILMS];
 export const KIND_LABEL: Record<VideoKind, string> = { short: 'Podcast clip', episode: 'Full interview', film: 'Client film' };
 
 export const ytThumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 export const thumbUrl = (v: Video, origin: string) => (v.youtube ? ytThumb(v.youtube) : `${origin}/videos/thumbs/${v.thumb}`);
+/** The full episode a podcast clip was cut from. */
+export const fullEpisode = (v: Video) => (v.show === 'BE Growth Driven' ? EP_SLUGS.jRul8kyRx4g : FULL_GBS);
 export const embedUrl = (v: Video) => (v.youtube ? `https://www.youtube-nocookie.com/embed/${v.youtube}` : undefined);
 export const isoDuration = (s: number) => `PT${Math.floor(s / 60) ? `${Math.floor(s / 60)}M` : ''}${s % 60 ? `${s % 60}S` : ''}` || 'PT0S';
 export const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
