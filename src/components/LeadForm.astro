@@ -6,11 +6,12 @@
 import Icon from './Icon.astro';
 import { SITE } from '../data/site';
 import { u } from '../data/url';
-interface Props { name: string; variant?: 'project' | 'questionnaire' | 'guide' | 'contact' | 'results' | 'package' | 'marketing-check' | 'redesign-check'; /** marketing-check only: a different question and example. */ ask?: string; hint?: string; /** marketing-check only: a different button. */ cta?: string }
+import { CATEGORIES } from '../data/directory';
+interface Props { name: string; variant?: 'project' | 'questionnaire' | 'guide' | 'contact' | 'results' | 'package' | 'marketing-check' | 'redesign-check' | 'backlink'; /** marketing-check only: a different question and example. */ ask?: string; hint?: string; /** marketing-check only: a different button. */ cta?: string }
 const { name, variant = 'project', ask = 'Where are you stuck? *', hint = 'Not enough leads, ads that don’t pay off, no clear plan…', cta = 'Get my check' } = Astro.props;
-// Short forms: name and email only, stay on the page after sending.
-const short = variant === 'guide' || variant === 'results';
-const done = variant === 'guide' ? 'Sent! Check your inbox for the guide.' : 'Sent! Check your inbox for your results.';
+// Short forms: name and email only, stay on the page after sending. The directory form (backlink) stays too.
+const short = variant === 'guide' || variant === 'results' || variant === 'backlink';
+const done = variant === 'guide' ? 'Sent! Check your inbox for the guide.' : variant === 'backlink' ? 'Got it! We review every website first. We’ll email you when your listing is live.' : 'Sent! Check your inbox for your results.';
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || SITE.formEndpoint || '';
 // Spam check: finish the tagline. People get it instantly; bots posting straight to the backend never send it.
 const sparks = [['ice', '🧊', 'Ice'], ['fire', '🔥', 'Fire'], ['snooze', '💤', 'Snooze'], ['sale', '🏷️', 'Sale']];
@@ -27,6 +28,16 @@ const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social me
       <div class="field"><label for={`${name}-company`}>Company</label><input class="input" id={`${name}-company`} name="company" autocomplete="organization" /></div>
     </>}
   </div>
+  {variant === 'backlink' && <>
+    <input type="hidden" name="review_link" value="" />
+    <div class="lf__grid">
+      <div class="field"><label for={`${name}-company`}>Business name *</label><input class="input" id={`${name}-company`} name="company" autocomplete="organization" maxlength="80" required /></div>
+      <div class="field"><label for={`${name}-site`}>Website *</label><input class="input" id={`${name}-site`} name="website" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="200" required placeholder="yourbusiness.com" /></div>
+    </div>
+    <div class="field"><label for={`${name}-cat`}>Business category *</label>
+      <select class="select" id={`${name}-cat`} name="category" required><option value="">Choose one</option>{CATEGORIES.map((c) => <option>{c}</option>)}</select>
+    </div>
+  </>}
   {variant === 'project' && <>
     <fieldset class="lf__fs"><legend>What can we help with?</legend>
       <div class="seg" data-drop>{services.map((s, i) => <><input type="checkbox" name="services" id={`${name}-s${i}`} value={s} /><label for={`${name}-s${i}`}>{s}</label></>)}</div>
@@ -84,10 +95,12 @@ const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social me
     ? <p class="muted lf__fine">We’ll email you the guide. No spam, and we never share your details.</p>
     : variant === 'results'
       ? <p class="muted lf__fine">We’ll email you these results. No spam, and we never share your details.</p>
-      : null}
+      : variant === 'backlink'
+        ? <p class="muted lf__fine">One listing per business. We review every website and reserve the right to decide which backlinks are listed. Only your business name, website and category are shown.</p>
+        : null}
   <div class="lf__foot">
-    <button class="btn btn--fire" type="submit">{variant === 'guide' ? 'Email me the guide' : variant === 'results' ? 'Email my results' : variant === 'package' ? 'Get my price' : variant === 'marketing-check' ? cta : variant === 'redesign-check' ? 'Check my redesign' : 'Send it'} <Icon name="arrow" /></button>
-    <p class="muted lf__alt">Prefer to talk? <a href={SITE.calendly} target="_blank" rel="noopener">Book 15 minutes</a> or call <a href={SITE.phoneHref}>{SITE.phone}</a>.</p>
+    <button class="btn btn--fire" type="submit">{variant === 'guide' ? 'Email me the guide' : variant === 'results' ? 'Email my results' : variant === 'package' ? 'Get my price' : variant === 'marketing-check' ? cta : variant === 'redesign-check' ? 'Check my redesign' : variant === 'backlink' ? 'Add my business' : 'Send it'} <Icon name="arrow" /></button>
+    {variant !== 'backlink' && <p class="muted lf__alt">Prefer to talk? <a href={SITE.calendly} target="_blank" rel="noopener">Book 15 minutes</a> or call <a href={SITE.phoneHref}>{SITE.phone}</a>.</p>}
   </div>
   <p class="lf__status" role="status" aria-live="polite" data-status></p>
 </form>
@@ -133,13 +146,13 @@ const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social me
         if (out.ok === false) { status.textContent = out.error || 'Please check the form and try again.'; return; }
         form.reset();
         status.textContent = form.dataset.done || 'Got it! We’ll be in touch within one business day.';
-        // Google Analytics: count the lead, then move on (never wait more than a second for it).
+        // Google Analytics: count the lead (a directory listing isn't one), then move on (never wait more than a second for it).
         const thanks = form.dataset.thanks;
         let gone = false;
         const go = () => { if (!gone && thanks) { gone = true; location.href = thanks; } };
         const gtag = (window as any).gtag;
         if (gtag) {
-          gtag('event', 'generate_lead', { form_name: form.getAttribute('name'), event_callback: go, event_timeout: 1000 });
+          gtag('event', form.getAttribute('name') === 'backlink' ? 'directory_signup' : 'generate_lead', { form_name: form.getAttribute('name'), event_callback: go, event_timeout: 1000 });
           setTimeout(go, 1100);
         } else go();
       } catch {

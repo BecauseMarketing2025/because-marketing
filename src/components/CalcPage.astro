@@ -30,6 +30,7 @@ const ld = [
   <PageHero kicker={kicker} title={title} lead={lead} crumbs={crumbs} compact />
   <section class="section--tight"><div class="wrap"><slot /></div></section>
   {answer && <QuickAnswer {...answer} />}
+  <slot name="after" />
   {sections && <Sections sections={sections} />}
   <FAQ items={faqs} />
   <section class="section--tight">

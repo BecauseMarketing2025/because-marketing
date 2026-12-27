@@ -19,6 +19,8 @@ const CONFIG = {
   CALENDLY: 'https://calendly.com/because-marketing/15min',
   LOGO: 'https://www.becausemarketing.net/email/logo.png',
   GUIDE: 'https://www.becausemarketing.net/guides/because-marketing-strategy-guide.pdf',
+  // This web app's own address (same as formEndpoint in src/data/site.ts).
+  APP: 'https://script.google.com/macros/s/AKfycbzMBXNmfBXpiHGrgygEZfaaIUDGdD6QzT1gNIICfLbRBy6zYol6D9GZ_9gx-VZfhi2V/exec',
   SHEET_NAME: 'Because Marketing website leads',
   // Confirmation emails per address per hour, and per hour overall (spam brake).
   MAX_PER_ADDRESS: 3,
@@ -63,7 +65,10 @@ const FIELDS = [
 const ROI_RANGES = { spend: [250, 50000], ticket: [25, 50000], margin: [5, 95], cpl: [5, 1000], close: [1, 80], repeat: [0, 90], times: [1, 30], refer: [0, 50] };
 const SKIP = { 'form-name': 1, company_url: 1, page: 1, spark: 1, t: 1 };
 
-function doGet() {
+function doGet(e) {
+  const q = (e && e.parameter) || {};
+  if (q.action === 'directory') return json_({ ok: true, listings: dirPublic_() });
+  if (q.action === 'directory-admin') return dirAdmin_(q.key);
   return json_({ ok: true, service: 'because-marketing-forms' });
 }
 
@@ -73,10 +78,13 @@ function doPost(e) {
     const one = (k) => String((p[k] && p[k][0]) || '').trim();
     // AI chat assistant, see Chat.gs. Until that file is added to the live project, the chat keeps its built-in answers.
     if (one('action') === 'chat') return typeof chat_ === 'function' ? chat_(p) : json_({ ok: false, fallback: true });
+    if (one('action') === 'directory-admin') return dirAct_(one('key'), one('id'), one('do'));
     if (one('company_url')) return json_({ ok: true }); // honeypot: bots fill it, people never see it
     // Human check: the form asks visitors to finish "Your Brand On ____" (fire) and stamps how long the page was open.
     // Bots that post straight here, or fill the form in under 3 seconds, are dropped quietly.
     if (one('spark').toLowerCase() !== 'fire' || Number(one('t')) < 3000) return json_({ ok: true });
+
+    if (one('form-name') === 'backlink') return json_(dirAdd_(one));
 
     const formName = FORMS[one('form-name')] ? one('form-name') : 'project';
     const data = {};
@@ -485,6 +493,196 @@ function table_(rows) {
     ).join('') + `</table>`;
 }
 
+/* ---------- business directory (free backlinks on /google-review-link-generator) ---------- */
+// Listings sit in the "Directory" tab of the leads sheet. New ones wait as "pending" until the daily SEO review
+// approves them on the private page (run showDirectoryLink() for its address). Only "live" ones are public.
+
+// Same list as CATEGORIES in src/data/directory.ts. Change both together.
+const DIR_CATEGORIES = [
+  'Arts & entertainment', 'Automotive', 'Beauty & personal care', 'Construction & remodeling', 'Education & childcare',
+  'Fitness & sports', 'Health & wellness', 'Home services', 'Legal & financial', 'Manufacturing & industrial',
+  'Nonprofits & community', 'Pets', 'Professional services', 'Real estate', 'Restaurants & food', 'Retail & shopping',
+  'Technology', 'Travel & events', 'Other',
+];
+const DIR_COLS = ['id', 'received', 'status', 'business', 'website', 'category', 'contact', 'email', 'review_link', 'emailed'];
+// Profiles and link shorteners aren't a business's own website.
+const DIR_NOT_SITES = ['facebook.com', 'fb.com', 'instagram.com', 'linkedin.com', 'x.com', 'twitter.com', 'tiktok.com', 'youtube.com', 'youtu.be', 'pinterest.com', 'nextdoor.com', 'yelp.com', 'google.com', 'goo.gl', 'g.page', 'g.co', 'linktr.ee', 'bit.ly', 'tinyurl.com', 't.co', 'etsy.com', 'amazon.com', 'ebay.com'];
+// Website builders where every customer gets a subdomain, so each subdomain counts as its own website.
+const DIR_BUILDERS = ['wixsite.com', 'wixstudio.com', 'square.site', 'myshopify.com', 'weebly.com', 'godaddysites.com', 'wordpress.com', 'blogspot.com', 'squarespace.com', 'webflow.io', 'github.io', 'netlify.app', 'vercel.app', 'carrd.co'];
+
+/** Splits a typed address into the link to show and the domain that identifies the business. Null if it isn't one. */
+function dirSite_(raw) {
+  const m = String(raw || '').trim().match(/^(?:(https?):\/\/)?((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z][a-z0-9-]*[a-z0-9])(\/[^\s<>"'`?#]*)?(?:[?#]\S*)?$/i);
+  if (!m || m[0].length > 300) return null;
+  const host = m[2].toLowerCase();
+  const p = host.split('.');
+  const under = (list) => list.filter((d) => host === d || host.slice(-d.length - 1) === '.' + d)[0];
+  if (under(DIR_NOT_SITES)) return null;
+  const builder = under(DIR_BUILDERS);
+  if (host === builder) return null;
+  const parts = builder ? 3 : p.length > 2 && p[p.length - 1].length === 2 && /^(co|com|net|org|gov|edu|ac)$/.test(p[p.length - 2]) ? 3 : 2;
+  return { url: `${(m[1] || 'https').toLowerCase()}://${host}${m[3] || '/'}`, domain: p.slice(-parts).join('.') };
+}
+
+/** "The Smith Co., LLC" and "smith" count as the same company. */
+function dirName_(s) {
+  const n = String(s).toLowerCase().replace(/&/g, ' and ').replace(/['’.]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  return n.replace(/^the /, '').replace(/( (llc|inc|co|corp|ltd|pllc|lp|company|incorporated|corporation))+$/, '') || n;
+}
+
+function dirSheet_() {
+  const ss = book_();
+  let sh = ss.getSheetByName('Directory');
+  if (!sh) {
+    sh = ss.insertSheet('Directory', ss.getSheets().length); // last, because log_ writes to the first tab
+    sh.appendRow(DIR_COLS);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function dirRows_(sh) {
+  return sh.getDataRange().getValues().slice(1).map((r, i) => {
+    const o = { row: i + 2 };
+    DIR_COLS.forEach((c, j) => { o[c] = r[j]; });
+    return o;
+  }).filter((r) => r.id);
+}
+
+/** A new request from the site. Returns the answer the form shows. */
+function dirAdd_(one) {
+  const name = one('name').slice(0, 60), email = one('email').toLowerCase().slice(0, 200), business = one('company').replace(/\s+/g, ' ').slice(0, 80);
+  const no = (error) => ({ ok: false, error });
+  if (!name || !business || !/^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}$/i.test(email)) return no('Please add your name, a valid email and your business name.');
+  if (DIR_CATEGORIES.indexOf(one('category')) < 0) return no('Please choose a business category.');
+  const kit = reviewKit_({ review_link: one('review_link') });
+  if (!kit) return no('Please make your review link above first.');
+  const site = dirSite_(one('website'));
+  if (!site) return no('Please enter your business’s own website, like yourbusiness.com. Social media pages and short links don’t work here.');
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const sh = dirSheet_();
+    // Declined and removed listings count too, so nobody can keep sending the same one.
+    const taken = dirRows_(sh).some((r) => {
+      const s = dirSite_(r.website);
+      return (s && s.domain === site.domain) || dirName_(r.business) === dirName_(business) || r.review_link === kit.link;
+    });
+    if (taken) return no(`We already have this business or website, and it’s one listing per business. Need a change? Email ${CONFIG.NOTIFY_TO}.`);
+    const cache = CacheService.getScriptCache();
+    const hour = 'dir:' + Utilities.formatDate(new Date(), 'UTC', 'yyyyMMddHH');
+    const n = Number(cache.get(hour) || 0);
+    if (n >= 20) return no('We’re getting a lot of requests right now. Please try again in an hour.');
+    cache.put(hour, String(n + 1), 3600);
+    // A leading apostrophe keeps Sheets from running typed text as a formula.
+    const text = (v) => (/^[=+\-@]/.test(v) ? "'" + v : v);
+    sh.appendRow([Utilities.getUuid(), new Date(), 'pending', text(business), site.url, one('category'), text(name), text(email), kit.link, '']);
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+  return { ok: true };
+}
+
+function dirPublic_() {
+  const cache = CacheService.getScriptCache();
+  const hit = cache.get('dir:live');
+  if (hit) return JSON.parse(hit);
+  const live = dirRows_(dirSheet_()).filter((r) => r.status === 'live').map((r) => ({ name: String(r.business), url: String(r.website), category: String(r.category) }));
+  const s = JSON.stringify(live);
+  if (s.length < 30000) cache.put('dir:live', s, 600); // the cache holds 100 KB a key
+  return live;
+}
+
+function dirKey_() {
+  const props = PropertiesService.getScriptProperties();
+  let key = props.getProperty('DIRECTORY_KEY');
+  if (!key) { key = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ''); props.setProperty('DIRECTORY_KEY', key); }
+  return key;
+}
+
+/** Run from the editor: logs the private address of the approval page. Delete DIRECTORY_KEY in Script Properties to change it. */
+function showDirectoryLink() {
+  console.log(`${CONFIG.APP}?action=directory-admin&key=${dirKey_()}`);
+}
+
+/** Things worth a second look before approving. */
+function dirFlags_(r) {
+  const s = `${r.business} ${r.website}`;
+  const flags = [];
+  if (/market(ing|er)|advertis|\bseo\b|\bads?\b|agency|branding|web\s?-?design|digital|\bmedia\b|creative|lead\s?-?gen/i.test(s)) flags.push('May be a marketing company');
+  if (/casino|\bbet|gambl|poker|slots|loan|crypto|forex|porn|xxx|escort|viagra|cialis|pharm|vape|cbd|essay|replica|hack/i.test(s)) flags.push('May be spam');
+  return flags;
+}
+
+function dirAdmin_(key, note) {
+  if (key !== dirKey_()) return json_({ ok: false });
+  const rows = dirRows_(dirSheet_()).reverse();
+  const act = (r, what, label, cls) =>
+    `<form method="post" action="${CONFIG.APP}" target="_top"><input type="hidden" name="action" value="directory-admin"><input type="hidden" name="key" value="${key}">` +
+    `<input type="hidden" name="id" value="${esc_(r.id)}"><input type="hidden" name="do" value="${what}"><button class="${cls}">${label}</button></form>`;
+  const block = (title, status, buttons) => {
+    const list = rows.filter((r) => r.status === status);
+    return `<h2>${title} (${list.length})</h2>` + (list.map((r) =>
+      `<div class="r"><div><b>${esc_(r.business)}</b> <span>${esc_(r.category)}</span><br><a href="${esc_(r.website)}" target="_blank" rel="noopener noreferrer">${esc_(r.website)}</a><br>` +
+      `<small>${esc_(r.contact)} · ${esc_(r.email)} · <a href="${esc_(r.review_link)}" target="_blank" rel="noopener noreferrer">Google reviews</a></small>` +
+      dirFlags_(r).map((f) => `<br><em>${f}</em>`).join('') + `</div><div class="b">${buttons(r)}</div></div>`).join('') || '<p>None.</p>');
+  };
+  return HtmlService.createHtmlOutput(
+    `<style>body{font:16px/1.5 Arial,sans-serif;background:#0b0a0c;color:#f6f2ec;max-width:820px;margin:0 auto;padding:24px 16px}h1{font-size:28px}h2{font-size:19px;margin:32px 0 8px}` +
+    `.r{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding:14px 0;border-top:1px solid #2a2529;overflow-wrap:anywhere}.r>div:first-child{flex:1 1 300px}a{color:#ffae2b}span,small,p{color:#a89f95}em{color:#ff7a5c;font-style:normal;font-weight:bold}` +
+    `.b{display:flex;gap:8px;align-items:start}button{font:bold 15px Arial;padding:11px 18px;border-radius:99px;border:1px solid #4a4248;background:none;color:#f6f2ec;cursor:pointer}.go{background:#ff6a13;color:#140a05;border:0}.n{color:#ffe08a}</style>` +
+    `<h1>Business directory</h1>${note ? `<p class="n">${esc_(note)}</p>` : ''}` +
+    block('Waiting', 'pending', (r) => act(r, 'approve', 'Approve', 'go') + act(r, 'decline', 'Decline', '')) +
+    block('On the site', 'live', (r) => act(r, 'remove', 'Remove', '')) +
+    block('Declined or removed', 'removed', (r) => act(r, 'approve', 'Put on the site', '')))
+    .setTitle('Business directory').addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function dirAct_(key, id, what) {
+  if (key !== dirKey_()) return json_({ ok: false });
+  const status = { approve: 'live', decline: 'removed', remove: 'removed' }[what];
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  let r, welcome = false;
+  try {
+    const sh = dirSheet_();
+    r = dirRows_(sh).filter((x) => x.id === id)[0];
+    if (!r || !status) return dirAdmin_(key, 'That listing wasn’t found.');
+    sh.getRange(r.row, DIR_COLS.indexOf('status') + 1).setValue(status);
+    welcome = status === 'live' && !r.emailed;
+    if (welcome) sh.getRange(r.row, DIR_COLS.indexOf('emailed') + 1).setValue(new Date());
+    SpreadsheetApp.flush();
+    CacheService.getScriptCache().remove('dir:live');
+  } finally { lock.releaseLock(); }
+  if (welcome) dirWelcome_(r);
+  return dirAdmin_(key, `${r.business} is ${status === 'live' ? 'on the site' : 'off the site'}.`);
+}
+
+function dirWelcome_(r) {
+  const first = firstName_(r.contact), link = `${CONFIG.SITE}/google-review-link-generator#directory`;
+  MailApp.sendEmail({
+    to: r.email,
+    replyTo: CONFIG.NOTIFY_TO,
+    name: CONFIG.FROM_NAME,
+    subject: `Your free backlink is live, ${first}`,
+    htmlBody: shell_({
+      preheader: 'Your business is in our directory.',
+      kicker: 'Business directory',
+      title: 'You’re<br><span style="color:#FF6A13">listed.</span>',
+      body:
+        `<p style="margin:0 0 16px">Hi ${esc_(first)},</p>` +
+        `<p style="margin:0 0 18px">Your business is now in the directory on our website, with a link to yours.</p>` +
+        table_([['Business', String(r.business)], ['Website', String(r.website)], ['Category', String(r.category)]]),
+      cta: { href: link, label: 'See my listing' },
+      after:
+        `<p style="margin:26px 0 0">Want something changed or taken down? Just reply.</p>` +
+        `<p style="margin:18px 0 0">Talk soon,<br><strong style="color:#F6F2EC">The Because Marketing team</strong></p>`,
+      footer: true,
+    }),
+    body: `Hi ${first},\n\nYour business is now in the directory on our website, with a link to yours.\n\n${r.business}\n${r.website}\n${r.category}\n\nSee it: ${link}\n\nWant something changed or taken down? Just reply.\n\nThe Because Marketing team\n${CONFIG.SITE}`,
+  });
+}
+
 /* ---------- helpers ---------- */
 
 function orderedRows_(data) {
@@ -516,12 +714,7 @@ function allowConfirmation_(email) {
 
 function log_(formName, data, source) {
   try {
-    const props = PropertiesService.getScriptProperties();
-    let ss;
-    const id = props.getProperty('SHEET_ID');
-    if (id) ss = SpreadsheetApp.openById(id);
-    else { ss = SpreadsheetApp.create(CONFIG.SHEET_NAME); props.setProperty('SHEET_ID', ss.getId()); }
-    const sh = ss.getSheets()[0];
+    const sh = book_().getSheets()[0];
     const header = ['Received', 'Form', 'Page'].concat(FIELDS.map((f) => f[1]));
     if (sh.getLastRow() === 0) { sh.appendRow(header); sh.setFrozenRows(1); }
     else if (sh.getLastColumn() < header.length) sh.getRange(1, 1, 1, header.length).setValues([header]); // new fields go on the end
@@ -529,6 +722,15 @@ function log_(formName, data, source) {
   } catch (err) {
     console.error('Sheet log failed', err); // never block the emails on the backup log
   }
+}
+
+function book_() {
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('SHEET_ID');
+  if (id) return SpreadsheetApp.openById(id);
+  const ss = SpreadsheetApp.create(CONFIG.SHEET_NAME);
+  props.setProperty('SHEET_ID', ss.getId());
+  return ss;
 }
 
 function firstName_(n) { return String(n || '').trim().split(/\s+/)[0] || 'there'; }

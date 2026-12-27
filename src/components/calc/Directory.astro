@@ -1,0 +1,61 @@
+---
+// Businesses that used the review link generator and asked for a free backlink. See src/data/directory.ts.
+import { SITE } from '../../data/site';
+import { fetchDirectory, directoryHtml } from '../../data/directory';
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || SITE.formEndpoint || '';
+const listings = import.meta.env.PROD && endpoint ? await fetchDirectory(endpoint) : [];
+if (!listings) console.warn('Directory: the list could not be reached. Building without it; the browser will load it.');
+const has = !!listings?.length;
+---
+<section class="section--tight dir" id="directory" data-dir data-endpoint={endpoint}>
+  <div class="wrap">
+    <div class="dir__top">
+      <div>
+        <p class="kicker">Business directory</p>
+        <h2 class="h2">Businesses using our <em>review link.</em></h2>
+      </div>
+      <p class="muted">Get listed free. Make your review link above, then check “I want a free backlink.”</p>
+    </div>
+    <div class="dir__list" data-dir-list hidden={!has} set:html={directoryHtml(listings ?? [])} />
+    <div class="dir__first" data-dir-empty hidden={has}>
+      <p class="dir__h">Be the first.</p>
+      <p class="muted">Your business name and a link to your website could go right here.</p>
+      <a class="btn btn--fire" href="#rl-biz">Make my review link</a>
+    </div>
+    <p class="dir__fine">One listing per business. We review every website before it’s listed, and we reserve the right to decide which backlinks appear on this site and to remove any listing at any time. We don’t list other marketing companies. A listing isn’t an endorsement, and it never depends on leaving anyone a review.</p>
+  </div>
+</section>
+<script>
+  import { fetchDirectory, directoryHtml } from '../../data/directory';
+  const box = document.querySelector<HTMLElement>('[data-dir]')!;
+  // Refresh as the section comes near, so most visits never ask for it.
+  if (box.dataset.endpoint) new IntersectionObserver(async (seen, io) => {
+    if (!seen.some((s) => s.isIntersecting)) return;
+    io.disconnect();
+    const list = await fetchDirectory(box.dataset.endpoint!);
+    if (!list) return; // keep what the page was built with
+    const el = box.querySelector<HTMLElement>('[data-dir-list]')!;
+    const html = directoryHtml(list);
+    if (el.innerHTML !== html) el.innerHTML = html;
+    el.hidden = !html;
+    box.querySelector<HTMLElement>('[data-dir-empty]')!.hidden = !!html;
+  }, { rootMargin: '600px' }).observe(box);
+</script>
+<style>
+  .dir [hidden] { display: none; }
+  .dir__top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; margin-bottom: clamp(24px, 3vw, 40px); }
+  .dir__top .h2, .dir__top .muted { margin-bottom: 0; }
+  .dir__list { columns: 3 280px; column-gap: 32px; }
+  .dir__list :global(.dir__cat) { break-inside: avoid; margin: 0 0 32px; }
+  .dir__list :global(h3) { margin: 0; padding-bottom: 12px; border-bottom: 1px solid var(--line-2); font: 800 18px/1.2 var(--display); }
+  .dir__list :global(ul) { list-style: none; margin: 0; padding: 0; }
+  .dir__list :global(a) { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; overflow-wrap: anywhere; }
+  .dir__list :global(strong) { color: var(--ink); font-size: 16px; }
+  .dir__list :global(span) { color: var(--muted); font-size: 14px; }
+  .dir__list :global(a:hover strong) { color: var(--fire-3); }
+  .dir__first { padding: clamp(28px, 4vw, 48px); border: 1px dashed var(--line-2); border-radius: var(--radius); text-align: center; }
+  .dir__h { margin: 0 0 8px; font: 850 clamp(24px, 2.4vw, 34px)/1.1 var(--display); }
+  .dir__first .btn { margin-top: 20px; }
+  .dir__fine { margin: 24px 0 0; max-width: 82ch; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+  @media (max-width: 860px) { .dir__top { grid-template-columns: minmax(0, 1fr); } }
+</style>
