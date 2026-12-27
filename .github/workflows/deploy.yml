@@ -6,6 +6,9 @@ on:
   push:
     branches: [main, site/modern-rebuild]
   pull_request:
+  # Daily rebuild after the morning review, so new directory listings are in the page's HTML (see src/data/directory.ts)
+  schedule:
+    - cron: '40 14 * * *'
   workflow_dispatch:
 
 permissions:
@@ -51,6 +54,7 @@ jobs:
       # Tell Bing (and other IndexNow engines) about every URL in the live sitemap, so new
       # articles are picked up right after a deploy. Google reads the sitemap's lastmod instead.
       - name: Notify IndexNow
+        if: github.event_name != 'schedule'
         continue-on-error: true
         run: |
           sleep 30
