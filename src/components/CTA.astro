@@ -8,10 +8,10 @@ const { title = 'Ready to catch fire?', text = 'Tell us where you want to go. We
 <section class="cta section" aria-labelledby="cta-title">
   <div class="wrap cta__box" data-reveal="scale" data-glow>
     <div class="cta__flame" aria-hidden="true"></div>
-    <!-- The hero's lit match, burning in the corner of the closing card. Loads when the card comes near. -->
-    <div class="cta__match" aria-hidden="true" data-cta-match>
+    {/* The hero's lit match, burning in the corner of the closing card. The script adds the clip when a visitor
+         comes near: a <video> tag in the page makes Google report every page as "Video isn't on a watch page". */}
+    <div class="cta__match" aria-hidden="true" data-cta-match data-webm={u('/match/match-close.webm')} data-mp4={u('/match/match-close.mp4')}>
       <img src={u('/match/match-close-poster.webp')} width="540" height="702" alt="" loading="lazy" decoding="async" />
-      <video muted loop playsinline preload="none" tabindex="-1" data-webm={u('/match/match-close.webm')} data-mp4={u('/match/match-close.mp4')}></video>
     </div>
     <p class="kicker">Let’s light it up</p>
     <h2 class="h1 cta__title" id="cta-title">{title}</h2>
@@ -31,9 +31,9 @@ const { title = 'Ready to catch fire?', text = 'Tell us where you want to go. We
   .cta__box > :not(.cta__flame):not(.cta__match) { position: relative; z-index: 1; }
   .cta__match { position: absolute; right: clamp(0px, 4vw, 80px); bottom: -6%; height: 112%; aspect-ratio: 540 / 702; z-index: 0; pointer-events: none;
     mix-blend-mode: screen; -webkit-mask: radial-gradient(62% 72% at 50% 52%, #000 55%, transparent 100%); mask: radial-gradient(62% 72% at 50% 52%, #000 55%, transparent 100%); }
-  .cta__match img, .cta__match video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .cta__match video { opacity: 0; transition: opacity .6s ease; }
-  .cta__match video.is-on { opacity: 1; }
+  .cta__match img, .cta__match :global(video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cta__match :global(video) { opacity: 0; transition: opacity .6s ease; }
+  .cta__match :global(video.is-on) { opacity: 1; }
   /* Narrower screens: the match sits behind the text, dimmer, so the words stay readable. */
   @media (max-width: 1100px) { .cta__match { right: -8%; height: 90%; bottom: -4%; opacity: .55; } }
   @media (max-width: 640px) { .cta__match { right: -22%; height: 70%; opacity: .4; } }
@@ -42,17 +42,28 @@ const { title = 'Ready to catch fire?', text = 'Tell us where you want to go. We
 <script>
   // Start the match clip only when the closing card is close to the screen; reduced motion keeps the still.
   const box = document.querySelector<HTMLElement>('[data-cta-match]');
-  const v = box?.querySelector('video');
   const calm = (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-motion')) || (navigator as any).connection?.saveData;
-  if (box && v && !calm) {
-    new IntersectionObserver(([e]) => {
+  if (box && !calm) {
+    let v: HTMLVideoElement | null = null;
+    const add = () => {
+      v = document.createElement('video');
+      v.muted = v.loop = v.playsInline = true;
+      v.tabIndex = -1;
+      v.addEventListener('playing', () => v!.classList.add('is-on'), { once: true });
+      v.src = (v.canPlayType('video/webm; codecs="vp9"') ? box.dataset.webm : box.dataset.mp4) || '';
+      box.append(v);
+    };
+    const watch = () => new IntersectionObserver(([e]) => {
       if (e.isIntersecting) {
-        if (!v.src) {
-          v.src = (v.canPlayType('video/webm; codecs="vp9"') ? v.dataset.webm : v.dataset.mp4) || '';
-          v.addEventListener('playing', () => v.classList.add('is-on'), { once: true });
-        }
-        v.play().catch(() => {});
-      } else v.pause();
+        if (!v) add();
+        v!.play().catch(() => {});
+      } else v?.pause();
     }, { rootMargin: '300px 0px' }).observe(box);
+    // Wait for the visitor's first move. Search crawlers never make one, so they never see a video here.
+    // Two things happen without a visitor, so they don't count: 'scroll', which the page can fire itself, and the
+    // zero-distance 'pointermove' Chrome sends while loading.
+    const moves = ['wheel', 'pointermove', 'pointerdown', 'touchstart', 'keydown'];
+    const first = (e: Event) => { if (e.type === 'pointermove' && !(e as PointerEvent).movementX && !(e as PointerEvent).movementY) return; moves.forEach((m) => removeEventListener(m, first)); watch(); };
+    moves.forEach((m) => addEventListener(m, first, { passive: true }));
   }
 </script>
