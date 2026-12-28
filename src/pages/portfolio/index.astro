@@ -27,7 +27,7 @@ const ld = [{
           <div class="wg__media">
             <CaseMedia w={w} widths={[600, 900, 1300]} sizes="(max-width: 860px) 100vw, 60vw" eager={i === 0} />
             {w.prototype && <span class="pill-stack"><span class="pill pill--proto" title="Prototype build">Prototype</span></span>}
-                {w.isNew && <span class="pill pill--fire pill--corner">New client</span>}
+                {(w.badge || w.isNew) && <span class="pill pill--fire pill--corner">{w.badge ?? 'New client'}</span>}
           </div>
           <div class="wg__meta">
             <div><h2 class="wg__title">{w.client}</h2><p class="muted"><span class="wg__cat">{w.categories.join(' · ')}</span> · {w.industry}{w.location && ` · ${w.location}`}</p></div>

@@ -234,7 +234,7 @@ export const INDUSTRIES: Industry[] = [
       title: 'Builders we’ve built for',
       items: [
         { name: 'TRACON & Bella Olivia', tag: 'Luxury home builder', img: 'sites/g1.jpg', text: 'New homes, remodeling and renovation. The home page leads with a finished house, then gives homeowners, realtors and investors their own way in.' },
-        { name: 'Austin Custom Pools', tag: 'Custom pool builder', img: 'sites/g11.jpg', text: 'New pools, remodels and 3D designs. A finished backyard fills the first screen, with a free quote button on top and testimonials and financing one click away.' },
+        { name: 'Austin Custom Pools', tag: 'Custom pool builder', img: 'sites/g11.jpg', text: 'New pools, remodels and 3D designs. Homeowners watch a pool get built as they scroll, then design their own in 3D and send it in with a quote request.' },
       ],
     },
     sections: [
@@ -255,7 +255,7 @@ export const INDUSTRIES: Industry[] = [
 </tbody></table>` },
     ],
     check: 'builder',
-    work: ['xtreme-living', 'lakeside'],
+    work: ['austin-custom-pools', 'xtreme-living', 'lakeside'],
     services: ['/websites', '/services/video-production', '/services/lead-generation'],
     posts: ['home-builder-marketing-ideas', '3d-product-rendering-vs-photography', 'how-to-follow-up-with-leads'],
     faqs: [

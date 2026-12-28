@@ -19,7 +19,8 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
     title: 'Marketing ROI Calculator (Free): ROI, ROAS & Break-Even',
     description: 'Free marketing ROI calculator. Enter spend, leads, close rate and margin to see ROI, ROAS, break-even and customer lifetime value, with examples.',
   },
-  '/portfolio': { description: 'Case studies from Because Marketing: websites, brands, apps and SEO for Elvaé Sleep, Lakeside Floors To Go, Texas Pro Fleet, RohmTek, Bedhead Marketing and more.' },
+  '/portfolio': { description: 'Case studies from Because Marketing: websites, brands, apps and SEO for Elvaé Sleep, Austin Custom Pools, Texas Pro Fleet, RohmTek, Bedhead Marketing and more.' },
+  '/portfolio/austin-custom-pools': { description: 'We rebuilt the website for Austin Custom Pools, a Houston pool builder since 1992, with a scroll-built 3D pool and a designer homeowners can play with.' },
   '/portfolio/bedhead-marketing': { description: 'Bedhead Marketing is our sister company, focused on building bedding brands. We designed and built its scroll-driven site for mattress industry buyers.' },
   '/portfolio/bednet': {
     title: 'BedNet Industry Network App Case Study | Because Marketing',

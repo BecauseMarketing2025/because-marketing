@@ -10,8 +10,9 @@ import GuideCallout from './GuideCallout.astro';
 import GraderCallout from './GraderCallout.astro';
 import { shopVisible, GUIDE } from '../data/shop';
 
-const featured = WORK.filter((w) => w.image).slice(0, 4);
-const newClient = WORK.find((w) => w.isNew);
+// The case study highlighted in the Work menu's right column. It isn't repeated in the four cards beside it.
+const spotlight = WORK.find((w) => w.badge) ?? WORK.find((w) => w.isNew);
+const featured = WORK.filter((w) => w.image && w !== spotlight).slice(0, 4);
 const path = Astro.url.pathname;
 // The grader and the strategy guide have their own cards, on top of these lists.
 const tools = TOOLS.filter((t) => t.href !== GRADER);
@@ -108,11 +109,12 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
           ))}
         </div>
         <aside class="mega__side">
-          {newClient && (
-            <a class="mega__new" href={u(`/portfolio/${newClient.slug}`)}>
-              <span class="mega__pills"><span class="pill pill--fire">New client</span>{newClient.prototype && <span class="pill pill--proto" title="Prototype build">Prototype</span>}</span>
-              <strong>{newClient.client}</strong>
-              <small>{newClient.industry}</small>
+          {spotlight && (
+            <a class="mega__new" href={u(`/portfolio/${spotlight.slug}`)}>
+              {spotlight.menuImage && <span class="mega__thumb"><Image src={spotlight.menuImage} alt="" width={760} height={466} loading="lazy" decoding="async" /></span>}
+              <span class="mega__pills"><span class="pill pill--fire">{spotlight.badge ?? 'New client'}</span>{spotlight.prototype && <span class="pill pill--proto" title="Prototype build">Prototype</span>}</span>
+              <strong>{spotlight.client}</strong>
+              <small>{spotlight.industry}</small>
             </a>
           )}
           <a class="mega__more" href={u('/portfolio')}>All case studies <Icon name="arrow" /></a>
@@ -209,7 +211,7 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
       </details>
       <details class="mm__group">
         <summary>Work</summary>
-        <ul>{WORK.map((w) => <li><a href={u(`/portfolio/${w.slug}`)}>{w.client}{w.isNew && <span class="pill pill--fire">New</span>}{w.prototype && <span class="pill pill--proto pill--sm" title="Prototype build">Prototype</span>}</a></li>)}<li><a href={u('/websites')}>200+ sites we’ve built →</a></li></ul>
+        <ul>{WORK.map((w) => <li><a href={u(`/portfolio/${w.slug}`)}>{w.client}{(w.badge || w.isNew) && <span class="pill pill--fire">New</span>}{w.prototype && <span class="pill pill--proto pill--sm" title="Prototype build">Prototype</span>}</a></li>)}<li><a href={u('/websites')}>200+ sites we’ve built →</a></li></ul>
       </details>
       <details class="mm__group">
         <summary>Free tools</summary>
@@ -331,13 +333,20 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
   @keyframes ember { 0% { transform: translate(0,0) scale(1); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(-30px,-220px) scale(.2); opacity: 0; } }
   .mega__work { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
   .mega__pills { display: flex; flex-wrap: wrap; gap: 8px; justify-self: start; }
-  .mega__case { text-decoration: none; display: grid; gap: 4px; }
+  .mega__case { text-decoration: none; display: grid; gap: 4px; align-content: start; }
   .mega__thumb { position: relative; display: block; aspect-ratio: 16/10; border-radius: 14px; overflow: hidden; margin-bottom: 8px; background: var(--bg-3); border: 1px solid var(--line); }
   .mega__thumb :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .8s var(--ease-out); }
   .mega__case:hover .mega__thumb :global(img) { transform: scale(1.06); }
   .mega__case strong { font-size: 15px; } .mega__case small { color: var(--muted); font-size: 13px; }
   .mega__side { display: grid; gap: 10px; align-content: start; }
   .mega__new { display: grid; gap: 6px; padding: 20px; border-radius: var(--radius); text-decoration: none; background: linear-gradient(135deg, rgba(232,165,152,.18), rgba(255,106,19,.12)); border: 1px solid var(--line); justify-items: start; }
+  /* The spotlight's picture (work.ts menuImage) fills the card. */
+  .mega__new { position: relative; overflow: hidden; isolation: isolate; }
+  .mega__new:has(.mega__thumb) { min-height: 210px; align-content: end; }
+  .mega__new .mega__thumb { position: absolute; inset: 0; z-index: -1; aspect-ratio: auto; margin: 0; border: 0; border-radius: 0; }
+  .mega__new .mega__thumb :global(img) { object-position: 50% 35%; }
+  .mega__new .mega__thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,7,10,.94), rgba(8,7,10,.6) 42%, rgba(8,7,10,0) 78%); }
+  .mega__new:hover .mega__thumb :global(img) { transform: scale(1.06); }
   .mega__new strong { font: 800 20px/1.1 var(--display); } .mega__new small { color: var(--ink-2); }
   .mega__more { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); text-decoration: none; font-weight: 600; transition: background .2s, border-color .2s; }
   .mega__more:hover { background: rgba(255,255,255,.05); border-color: var(--line-2); }
