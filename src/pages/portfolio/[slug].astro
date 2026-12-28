@@ -5,9 +5,11 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Gallery from '../../components/Gallery.astro';
 import CTA from '../../components/CTA.astro';
 import CaseMedia from '../../components/CaseMedia.astro';
+import CaseDemo from '../../components/CaseDemo.astro';
 import Icon from '../../components/Icon.astro';
 import { WORK, LISTED, type CaseStudy } from '../../data/work';
 import { CASE_GALLERIES } from '../../data/galleries';
+import { CASE_DEMOS } from '../../data/demos';
 import { SITE } from '../../data/site';
 import { sharePicture } from '../../lib/og';
 import { u, canonical } from '../../data/url';
@@ -23,6 +25,7 @@ export function getStaticPaths() {
 }
 const { w, next } = Astro.props as { w: CaseStudy; next: CaseStudy };
 const gallery = CASE_GALLERIES[w.slug];
+const demo = CASE_DEMOS[w.slug];
 const path = `/portfolio/${w.slug}`;
 const crumbs = [{ name: 'Work', href: '/portfolio' }, { name: w.client, href: path }];
 const ld = [{
@@ -66,6 +69,8 @@ const ld = [{
         </div>
       )}
     </div>
+
+    {demo && <CaseDemo d={demo} />}
 
     <section class="section--tight">
       <div class="wrap cs-body">

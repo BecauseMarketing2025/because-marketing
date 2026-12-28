@@ -22,6 +22,8 @@ export type CaseStudy = {
   urlLabel?: string;
   image?: ImageMetadata;
   mobileImage?: ImageMetadata;
+  /** Picture behind the client's name when it is highlighted in the Work menu. No text in it. */
+  menuImage?: ImageMetadata;
   /** object-position for cards much wider than the screenshot, when the headline sits low on the page. */
   focus?: string;
   video?: boolean; // has /work/<slug>.webm + .mp4 hover preview
@@ -124,6 +126,7 @@ export const WORK: CaseStudy[] = [
     categories: ['Website Design'],
     image: shot('austin-custom-pools'),
     mobileImage: shot('austin-custom-pools-mobile'),
+    menuImage: shot('austin-custom-pools-menu'),
     video: true,
     client: 'Austin Custom Pools',
     title: 'Austin Custom Pools Website & 3D Pool Designer Case Study',
