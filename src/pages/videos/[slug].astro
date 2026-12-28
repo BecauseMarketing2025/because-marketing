@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CTA from '../../components/CTA.astro';
 import Icon from '../../components/Icon.astro';
-import { VIDEOS, KIND_LABEL, thumbUrl, embedUrl, isoDuration, clock, cardImg, shareImg, fullEpisode, type Video } from '../../data/videos';
+import { VIDEOS, KIND_LABEL, thumbUrl, embedUrl, isoDuration, clock, cardImg, shareImg, fullEpisode, filePath, type Video } from '../../data/videos';
 import { SITE } from '../../data/site';
 import { u, canonical } from '../../data/url';
 
@@ -17,7 +17,7 @@ const path = `/videos/${v.slug}`;
 const crumbs = [{ name: 'Videos', href: '/videos' }, { name: v.title, href: path }];
 const img = (x: Video) => { const s = cardImg(x); return s.startsWith('http') ? s : u(s); };
 const thumb = thumbUrl(v, SITE.canonical);
-const fileUrl = v.file ? `${SITE.canonical}/gallery/${v.file}` : undefined;
+const fileUrl = v.file ? `${SITE.canonical}${filePath(v)}` : undefined;
 const more = [...VIDEOS.filter((x) => x.kind === v.kind && x.show === v.show && x.slug !== v.slug), ...VIDEOS.filter((x) => x.kind === v.kind && x.show !== v.show), ...VIDEOS.filter((x) => x.kind !== v.kind)].slice(0, 6);
 const kicker = KIND_LABEL[v.kind] + (v.show ? ` · ${v.show}` : '');
 const ld = [{
@@ -25,8 +25,8 @@ const ld = [{
   name: v.title, description: v.summary, thumbnailUrl: [thumb], uploadDate: `${v.date}T12:00:00-06:00`,
   duration: isoDuration(v.seconds),
   ...(v.youtube ? { embedUrl: embedUrl(v), url: canonical(path) } : { contentUrl: fileUrl, url: canonical(path) }),
-  ...(v.kind === 'film' ? { creator: { '@type': 'Organization', name: 'Because Marketing', url: SITE.canonical } } : {}),
-  ...(v.kind !== 'film' ? { actor: { '@type': 'Person', name: 'Brandon Bain', url: canonical('/about/brandon-bain') } } : {}),
+  ...(v.kind === 'film' || v.kind === 'explainer' ? { creator: { '@type': 'Organization', name: 'Because Marketing', url: SITE.canonical } } : {}),
+  ...(v.kind === 'short' || v.kind === 'episode' ? { actor: { '@type': 'Person', name: 'Brandon Bain', url: canonical('/about/brandon-bain') } } : {}),
   publisher: { '@type': 'Organization', name: 'Because Marketing', logo: { '@type': 'ImageObject', url: `${SITE.canonical}/logo.png` } },
 }];
 const desc = `${v.summary.length > 150 ? v.summary.slice(0, 147).replace(/\s\S*$/, '') + '…' : v.summary}`;
@@ -39,7 +39,7 @@ const desc = `${v.summary.length > 150 ? v.summary.slice(0, 147).replace(/\s\S*$
         {v.youtube ? (
           <iframe src={`${embedUrl(v)}?rel=0`} title={v.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
         ) : (
-          <video controls playsinline preload="metadata" poster={u(`/videos/thumbs/${v.poster ?? v.thumb}`)} src={u(`/gallery/${v.file}`)} aria-label={v.title}></video>
+          <video controls playsinline preload="metadata" poster={u(`/videos/thumbs/${v.poster ?? v.thumb}`)} src={u(filePath(v))} aria-label={v.title}>{v.captions && <track kind="captions" srclang="en" label="English" src={u(v.captions)} />}</video>
         )}
       </figure>
       <div class="watch__body">
@@ -47,6 +47,7 @@ const desc = `${v.summary.length > 150 ? v.summary.slice(0, 147).replace(/\s\S*$
         <p class="watch__sum">{v.summary}</p>
         {v.points && <ul class="watch__pts">{v.points.map((p) => <li>{p}</li>)}</ul>}
         {v.kind === 'film' && <p class="watch__credit">Made with our sister company, Bedhead Marketing. {v.next.href !== '/services/video-production' && <>See our <a href={u('/services/video-production')}>Houston video production</a>.</>}</p>}
+        {v.kind === 'explainer' && <p class="watch__credit">{v.sister && <>Made with our sister company, Bedhead Marketing. </>}Want one like this? See our <a href={u('/services/explainer-videos')}>explainer video service</a>.</p>}
         {v.kind === 'short' && <p class="watch__credit">From Brandon’s interview on {v.show}. <a href={u(`/videos/${fullEpisode(v)}`)}>Watch the full episode</a>.</p>}
         <div class="btn-row"><a class="btn btn--fire" href={u(v.next.href)}>{v.next.label} <Icon name="arrow" /></a><a class="btn btn--ghost" href={u('/videos')}>All videos</a></div>
       </div>

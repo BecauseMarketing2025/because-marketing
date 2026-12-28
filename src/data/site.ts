@@ -107,10 +107,17 @@ export const SERVICES: Service[] = [
   { slug: 'marketing-consulting', tag: 'Audits, plans, fractional CMO', href: '/services/marketing-consulting', name: 'Marketing Consulting', short: 'Consulting', icon: 'team', group: 'Sell',
     blurb: 'Audits, 90-day plans and fractional CMO leadership before you spend another dollar.', more: { href: '/services/marketing-consulting#help-picker', label: 'Consultant or agency?' } },
   { slug: 'video-production', tag: 'Visuals that stop the scroll', href: '/services/video-production', name: 'Video, 3D & Graphic Design', short: 'Video & 3D', icon: 'play', group: 'Build',
-    blurb: 'Video production, 3D product renderings and graphics that stop the scroll.', more: { href: '/portfolio', label: 'See our work' } },
+    blurb: 'Video production, 3D product renderings and graphics that stop the scroll.', more: { href: '/services/explainer-videos', label: 'Watch our explainer videos' } },
   { slug: 'influencer-marketing', tag: 'Creators found and managed', href: '/services/influencer-marketing', name: 'Influencer Marketing', short: 'Influencers', icon: 'star', group: 'Sell',
     blurb: 'A content creator program built and run for you, from outreach and contracts to video and reports.', more: { href: '/services/influencer-marketing#suave', label: 'See the Suave creator reels' } },
 ];
+
+/** Has its own strip under the Services menu's four groups, so the groups stay even. */
+export const EXPLAINERS_LINK = {
+  href: '/services/explainer-videos', name: 'Explainer Videos', tag: 'Watch the ones we’ve built and pick a style',
+  title: 'Make it easy to understand', blurb: 'Animated videos that show how your product, program or process works, in the style that fits your brand.',
+  more: { href: '/videos/texas-pro-fleet-explainer', label: 'Watch the Texas Pro Fleet explainer' },
+};
 
 /** The website grader has its own card in the menu, so the header leaves it out of the tool list. */
 export const GRADER = '/website-grader';

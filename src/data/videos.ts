@@ -5,11 +5,13 @@
 //             Only add a clip once it is public on YouTube (ids read from the channel's Shorts tab),
 //             or self-host it (the BE Growth Driven clips).
 //  - episode: full podcast interviews on other shows' YouTube channels (from data/press.ts).
+//  - explainer: explainer videos we built, self-hosted in public/gallery/explainers/. Also shown, grouped by style, on
+//             /services/explainer-videos (data/explainers.ts). The first ones there lead the page.
 //  - film:    client films from the galleries, self-hosted in public/gallery/ (made with Bedhead Marketing).
 // Only real facts: summaries come from the clip's own words, the episode's title and show, or the gallery caption.
 import { EPISODES } from './press';
 
-export type VideoKind = 'short' | 'episode' | 'film';
+export type VideoKind = 'short' | 'episode' | 'film' | 'explainer';
 export interface Video {
   slug: string;
   kind: VideoKind;
@@ -18,9 +20,13 @@ export interface Video {
   summary: string;
   /** Short takeaways shown as a list. */
   points?: string[];
-  /** YouTube id (short, episode) or file in public/gallery/ (film). */
+  /** YouTube id (short, episode) or file in public/gallery/ (film, explainer). A file starting with / is a path from the site root. */
   youtube?: string;
   file?: string;
+  /** Captions file, from the site root. */
+  captions?: string;
+  /** Made with Bedhead Marketing (all films are). */
+  sister?: boolean;
   /** Thumbnail in public/videos/thumbs/ (films). Episodes use i.ytimg.com; podcast clips use their title card (see cardImg). */
   thumb?: string;
   /** Tall poster in public/videos/thumbs/ for a vertical self-hosted video. */
@@ -182,8 +188,32 @@ const FILMS: Video[] = [
     summary: 'Walkthrough of an interactive 3D showroom, where shoppers explore products in 3D.', next: { href: '/services/app-development', label: 'App development' } },
 ].map((v) => ({ ...v, kind: 'film' as const, date: '2026-12-20' }));
 
-export const VIDEOS: Video[] = [...SHORTS, ...BGD, ...EPISODE_VIDEOS, ...FILMS];
-export const KIND_LABEL: Record<VideoKind, string> = { short: 'Podcast clip', episode: 'Full interview', film: 'Client film' };
+const EXP = { href: '/services/explainer-videos', label: 'See all our explainer videos' };
+const EXPLAINERS: Video[] = [
+  { slug: 'xtreme-living-explainer', file: 'explainers/xtreme-living-how-it-works.mp4', thumb: 'explainer-xtreme-living.jpg', seconds: 86, title: 'Xtreme Luxury Living: How It Works Explainer',
+    summary: 'A line-drawn explainer video that shows how Xtreme Luxury Living’s rental program works. Three homes rise from an empty lot, step by step, from raw land to rent.',
+    points: ['One drawing builds across all five steps, so viewers never lose their place.', 'Narration carries the story while short on-screen text holds the details.', 'The same blueprint look as the client’s website.'], next: { href: '/portfolio/xtreme-living', label: 'See the Xtreme Living case study' } },
+  { slug: 'texas-pro-fleet-explainer', file: 'explainers/texas-pro-fleet-fleet-report.mp4', thumb: 'explainer-texas-pro-fleet.jpg', seconds: 133, title: 'Texas Pro Fleet: Fleet Report Explainer',
+    summary: 'A motion graphics explainer for Luke Prentiss at Texas Pro Fleet. It opens on the problem with replacing trucks only when they break, then walks through the Fleet Evaluation & Strategy Report in six steps.',
+    points: ['Starts with the customer’s problem before it shows the product.', 'Sample report screens show what the customer will receive.', 'Captions are built in, so it works with the sound off.'], next: { href: '/portfolio/texas-pro-fleet', label: 'See the Texas Pro Fleet case study' } },
+  { slug: 'busy-doing-what', file: '/film/1147pm.mp4', captions: '/film/1147pm.vtt', thumb: 'explainer-busy.jpg', seconds: 60, title: 'Busy Doing What? An Illustrated Story in One Minute',
+    summary: 'Our own one-minute film. It’s 11:47 PM and a business owner is still at his desk. Told in screen print style illustrations, it shows what changes when someone he trusts takes over the marketing.',
+    points: ['Leads with a feeling the viewer knows, not a list of services.', 'Illustrated in our brand colors: black, orange and cream.', 'The logo waits until the end.'], next: EXP },
+  { slug: 'pti-innoshield-explainer', file: 'explainers/pti-innoshield.mp4', thumb: 'explainer-pti-innoshield.jpg', seconds: 64, sister: true, title: 'PTI InnoShield: 3D Product Explainer',
+    summary: 'A 3D product explainer for PTI InnoShield, a pipe insulation made for outdoor use. The camera moves across a rooftop as the insulation wraps each pipe and the main benefits appear beside it.',
+    points: ['Shows the product installed on a rooftop without a film crew up there.', 'Benefits are numbered and on screen, so it needs no narration.'], next: EXP },
+  { slug: 'pti-innotough-explainer', file: 'explainers/pti-innotough.mp4', thumb: 'explainer-pti-innotough.jpg', seconds: 67, sister: true, title: 'PTI InnoTough: 3D Product Explainer',
+    summary: 'The companion to the InnoShield video. This 3D explainer shows PTI InnoTough pipe insulation going onto indoor HVAC and plumbing lines, with its benefits listed as it goes.',
+    points: ['Same structure as InnoShield with its own color, so the two read as one product family.', 'Shows how the insulation closes around pipes and corners.'], next: EXP },
+  { slug: 'hickory-springs-micro-3d-explainer', file: 'explainers/hickory-springs-micro-3d.mp4', thumb: 'explainer-hickory-springs.jpg', seconds: 78, sister: true, title: 'Hickory Springs Micro 3D+: Technology Explainer',
+    summary: 'A 3D cutaway explainer for Micro 3D+ from Hickory Springs and Spinks. A mattress opens up layer by layer to show the 3D mesh and microcoils nobody sees on a showroom floor.',
+    points: ['Takes the product apart to show what’s inside.', 'Each layer is labeled with the job it does.'], next: EXP },
+].map((v) => ({ ...v, kind: 'explainer' as const, date: '2026-12-28' }));
+
+export const VIDEOS: Video[] = [...EXPLAINERS, ...SHORTS, ...BGD, ...EPISODE_VIDEOS, ...FILMS];
+export const KIND_LABEL: Record<VideoKind, string> = { short: 'Podcast clip', episode: 'Full interview', film: 'Client film', explainer: 'Explainer video' };
+/** Address of a self-hosted video, from the site root. */
+export const filePath = (v: Video) => (v.file!.startsWith('/') ? v.file! : `/gallery/${v.file}`);
 
 export const ytThumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 /** Podcast clips have a designed title card in public/videos/cards/ (<slug>.webp for the grid, <slug>.jpg for sharing and Google). */
