@@ -167,6 +167,7 @@ export const HERO_IMAGES: Record<string, { img: string; caption?: string }> = {
   'paid-advertising': { img: 'fb-ads.jpg' },
   'email-marketing': { img: 'email-confirmation.jpg' },
   'website-redesign': { img: 'etx-mock.jpg', caption: 'East Texas Truck & Tire: one site on every screen' },
+  'explainer-videos': { img: 'explainer-styles.jpg' },
   'wix-website-design': { img: 'truly-guided-plumbing-home.jpg', caption: 'Truly Guided Plumbing: built on Wix Studio' },
   'marketing-consulting': { img: 'guide-know-buyer.jpg' },
   'small-business-marketing': { img: 'logos-wall.jpg' },

@@ -29,6 +29,7 @@ import CheckForm from '../../components/tools/CheckForm.astro';
 import { CHECKS } from '../../data/checks';
 import GraderForm from '../../components/GraderForm.astro';
 import CreatorProgram from '../../components/creators/CreatorProgram.astro';
+import ExplainerShowcase from '../../components/ExplainerShowcase.astro';
 import PackageBuilder from '../../components/tools/PackageBuilder.astro';
 
 export function getStaticPaths() {
@@ -87,6 +88,7 @@ const ld = [
   {s.widget === 'plan' && <PlanBuilder />}
   {s.widget === 'packages' && <>{s.compare && <CompareTable {...s.compare} />}<PackageBuilder mode="full" /></>}
   {s.widget === 'creators' && <CreatorProgram />}
+  {s.widget === 'explainers' && <ExplainerShowcase />}
   {s.widget === 'social-packages' && <PackageBuilder mode="social" />}
 
   {s.showcase && showcase.length > 0 && (

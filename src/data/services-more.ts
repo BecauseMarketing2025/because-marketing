@@ -681,6 +681,87 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
     posts: ['website-redesign-seo-checklist', 'signs-your-website-is-costing-you-leads', 'how-much-does-a-website-cost-in-houston'],
   },
   {
+    slug: 'explainer-videos',
+    name: 'Explainer Videos',
+    title: 'Explainer Video Company in Houston | Because Marketing',
+    description:
+      'We write, design and animate explainer videos that make your product, program or process easy to understand. Watch ones we’ve built in five styles and plan yours.',
+    kicker: 'Explainer videos',
+    headline: 'Make it <em>click.</em>',
+    intro:
+      'If it takes you ten minutes to explain what you do, most people will leave before you finish. An explainer video says it clearly in a minute or two, the same way every time, on your website, in your emails and before your sales calls.',
+    answer: {
+      q: 'What is an explainer video?',
+      a: 'An explainer video is a short video that shows what a product, service or process is, how it works and why it matters. Most run one to two minutes and use animation, motion graphics or 3D with narration or on-screen text. Because Marketing is a Houston company that writes, designs and animates explainer videos for businesses across the United States.',
+      points: ['Usually one to two minutes', 'Script, design, animation and sound', 'Five styles you can watch below', 'Made to match your brand'],
+    },
+    widget: 'explainers',
+    check: 'video',
+    deliverables: [
+      { name: 'Script', text: 'We find the one thing viewers need to understand, then write it in plain words that sound like you.' },
+      { name: 'Storyboard', text: 'You see every scene as a picture and ask for changes before we animate anything.' },
+      { name: 'Design in your brand', text: 'Your colors, type and logo, so the video looks like it belongs with your website.' },
+      { name: 'Animation or 3D', text: 'Line drawings, motion graphics, illustration or 3D, chosen for what you need to show.' },
+      { name: 'Voice, music & captions', text: 'Narration or on-screen text, music and captions, so it works with the sound on or off.' },
+      { name: 'Cuts for every place', text: 'The full video for your website, plus shorter or vertical versions for social and ads when you need them.' },
+    ],
+    outcomes: ['People get it faster', 'Fewer repeat questions', 'Better sales calls'],
+    compare: {
+      title: 'Which explainer style should you choose?',
+      lead: 'Start with what’s hard to understand. That usually picks the style for you.',
+      cols: ['Line-drawn or motion graphics', 'Illustrated story', '3D product or cutaway'],
+      rows: [
+        { label: 'Best when', cells: ['You sell a service, a program or software', 'You want people to recognize themselves', 'You sell something physical'] },
+        { label: 'What it shows', cells: ['Steps, numbers and sample screens', 'A person, a problem and what changes', 'How a product works, fits or is made inside'] },
+        { label: 'What we need from you', cells: ['Your process and any real screens', 'Your customer’s story', 'Drawings, samples or CAD files'] },
+        { label: 'Examples above', cells: ['Xtreme Luxury Living, Texas Pro Fleet', 'Busy Doing What?', 'PTI, Hickory Springs'] },
+      ],
+    },
+    process: {
+      title: 'How we make an explainer video',
+      steps: [
+        { name: 'Find the hard part', text: 'We ask what customers get wrong or ask about most. That becomes the job of the video.' },
+        { name: 'Write the script', text: 'Problem first, then the answer, then what to do next. You approve the words.' },
+        { name: 'Show you the storyboard', text: 'Every scene as a picture, in your brand, while changes are still easy.' },
+        { name: 'Animate and add sound', text: 'We build the motion, then add the voice, music and captions.' },
+        { name: 'Put it to work', text: 'We cut the versions you need and can place it on your website, in emails and in ads.' },
+      ],
+    },
+    sections: [
+      {
+        h: 'Where an explainer video earns its keep',
+        html: `<ul>
+<li><strong>Your home page or a service page.</strong> Visitors can watch instead of reading. We build <a href="/websites">websites</a> too, so the video and the page can be planned together.</li>
+<li><strong>Before a sales call.</strong> Send it with the calendar invite, so the call starts with better questions.</li>
+<li><strong>In a pitch.</strong> It pairs well with <a href="/services/pitch-decks-sales-materials">pitch decks and sales materials</a> when the idea is complicated.</li>
+<li><strong>At a trade show.</strong> A version with on-screen text works on a loud floor with no sound.</li>
+<li><strong>In ads and social posts.</strong> A short cut can bring people to the full video.</li>
+</ul>`,
+      },
+      {
+        h: 'What affects the cost of an explainer video',
+        html: `<ul>
+<li><strong>Length.</strong> Every extra scene has to be written, designed and animated.</li>
+<li><strong>Style.</strong> Clean motion graphics usually take less work than detailed illustration or 3D.</li>
+<li><strong>What already exists.</strong> A finished brand, product drawings or CAD files save time.</li>
+<li><strong>Versions.</strong> Shorter cuts, vertical formats and other languages add to the job.</li>
+</ul>
+<p>You get a clear quote before work starts. For planning help, read <a href="/post/how-to-plan-a-brand-video-on-a-budget">how to plan a brand video on a budget</a>, or see our full <a href="/services/video-production">Houston video production</a> services.</p>`,
+      },
+    ],
+    faqs: [
+      { q: 'How long should an explainer video be?', a: 'One to two minutes suits most explainers. The ones on this page run from 60 seconds to a little over two minutes. If the subject needs more, a short series is often better than one long video.' },
+      { q: 'What styles of explainer video do you make?', a: 'Line-drawn animation, motion graphics, illustrated stories, 3D product videos and 3D cutaways. You can watch an example of each on this page. We can also film real people or combine footage with graphics.' },
+      { q: 'How much does an explainer video cost?', a: 'It depends on the length, the style, how much of the artwork already exists and how many versions you need. You get a clear quote before any work starts.' },
+      { q: 'Do you write the script?', a: 'Yes. We write it with you and you approve it before we design anything. You know your customers’ questions, and we turn the answers into something short and clear.' },
+      { q: 'Does an explainer video need a voiceover?', a: 'No. Several of the videos on this page tell the story with music and on-screen text. Narration helps when there are many steps or details to follow. We add captions either way when there’s speech.' },
+      { q: 'Do you only work with Houston businesses?', a: 'No. We’re based in Houston, TX, and work with clients across the United States. Animated and 3D explainers can be made entirely remotely.' },
+    ],
+    related: ['video-production', 'websites', 'pitch-decks-sales-materials'],
+    work: ['xtreme-living', 'texas-pro-fleet'],
+    posts: ['video-marketing-for-small-business', 'how-to-plan-a-brand-video-on-a-budget', '3d-product-rendering-vs-photography'],
+  },
+  {
     slug: 'wix-website-design',
     grader: { title: 'How is your Wix site doing?', text: 'Check its phone speed, search basics and ease of use. You’ll get a grade and your top fixes in about 30 seconds.' },
     name: 'Wix Website Design',

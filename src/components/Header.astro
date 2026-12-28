@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { SERVICES, SERVICE_GROUPS as groups, TOOLS, TOOL_GROUPS, GRADER, RESOURCES, SITE } from '../data/site';
+import { SERVICES, SERVICE_GROUPS as groups, TOOLS, TOOL_GROUPS, GRADER, EXPLAINERS_LINK as xp, RESOURCES, SITE } from '../data/site';
 import { LISTED as WORK } from '../data/work';
 import { u } from '../data/url';
 import ShopCallout from './ShopCallout.astro';
@@ -64,6 +64,7 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
   <div class="mega" data-mega-root hidden>
     <div class="mega__inner wrap">
       <section class="mega__panel mega__panel--services" id="mega-services" data-panel="services" aria-label="Services">
+        <div class="mega__main">
         <div class="mega__cols" data-mega-cols>
           {groups.map((g) => (
             <div class="mega__col">
@@ -80,6 +81,12 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
               </ul>
             </div>
           ))}
+        </div>
+        <a class="mega__strip" href={u(xp.href)} data-preview="explainer-videos" data-title={xp.title} data-blurb={xp.blurb} data-short="explainers" data-more-href={u(xp.more.href)} data-more-label={xp.more.label}>
+          <span class="mega__reel" aria-hidden="true">{['xtreme-living', 'texas-pro-fleet', 'busy'].map((n) => <img src={u(`/videos/thumbs/explainer-${n}-s.jpg`)} alt="" width="112" height="63" loading="lazy" decoding="async" />)}</span>
+          <span><strong>{xp.name}</strong><small>{xp.tag}</small></span>
+          <Icon name="arrow" />
+        </a>
         </div>
         <aside class="mega__feature" data-preview-card>
           <div>
@@ -207,7 +214,7 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
       {shopVisible && <ShopCallout variant="card" />}
       <details class="mm__group">
         <summary>Services</summary>
-        <ul>{groups.flatMap((g) => SERVICES.filter((s) => s.group === g)).map((s) => <li><a href={u(s.href)}><span class="icon"><Icon name={s.icon} /></span>{s.name}</a></li>)}<li><a href={u('/services')}>All services →</a></li></ul>
+        <ul>{groups.flatMap((g) => SERVICES.filter((s) => s.group === g)).map((s) => <li><a href={u(s.href)}><span class="icon"><Icon name={s.icon} /></span>{s.name}</a></li>)}<li><a href={u(xp.href)}><span class="icon"><Icon name="play" /></span>{xp.name}</a></li><li><a href={u('/services')}>All services →</a></li></ul>
       </details>
       <details class="mm__group">
         <summary>Work</summary>
@@ -327,6 +334,18 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
     .mega__panel--services .mega__feature { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 256px; align-items: center; gap: 24px; min-height: 104px; padding: 16px 22px; }
     .mega__panel--services :is(.mega__ft-title, .mega__ft-text) { margin: 0; }
   }
+  /* Explainer videos: one strip under the four groups, so the groups stay even. */
+  .mega__main { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .mega__main .mega__cols { align-self: stretch; }
+  .mega__strip { display: flex; align-items: center; gap: 16px; margin-top: auto; padding: 10px 18px 10px 12px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.03); text-decoration: none; transition: background .2s, border-color .2s; }
+  .mega__strip:hover, .mega__strip:focus-visible { background: rgba(255,255,255,.06); border-color: var(--fire-2); }
+  .mega__strip strong { display: block; font-size: 15px; line-height: 1.3; }
+  .mega__strip small { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; }
+  .mega__strip > :global(svg) { width: 18px; height: 18px; margin-left: auto; color: var(--fire-3); transition: transform .3s var(--ease-out); }
+  .mega__strip:hover > :global(svg) { transform: translateX(4px); }
+  .mega__reel { display: flex; flex: none; }
+  .mega__reel img { width: 72px; height: 41px; object-fit: cover; border-radius: 7px; border: 2px solid #0e0c10; }
+  .mega__reel img + img { margin-left: -20px; }
   @media (max-width: 1100px) { .mega__cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .mega__embers span { position: absolute; bottom: -10px; width: 6px; height: 6px; border-radius: 50%; background: var(--fire-3); box-shadow: 0 0 12px var(--fire-2); animation: ember 4s linear infinite; opacity: 0; }
   .mega__embers span:nth-child(1) { right: 20%; animation-delay: 0s; } .mega__embers span:nth-child(2) { right: 40%; animation-delay: 1.2s; } .mega__embers span:nth-child(3) { right: 12%; animation-delay: 2.1s; } .mega__embers span:nth-child(4) { right: 30%; animation-delay: 2.9s; } .mega__embers span:nth-child(5) { right: 55%; animation-delay: 3.4s; }

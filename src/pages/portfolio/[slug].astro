@@ -9,6 +9,7 @@ import CaseDemo from '../../components/CaseDemo.astro';
 import Icon from '../../components/Icon.astro';
 import { WORK, LISTED, type CaseStudy } from '../../data/work';
 import { CASE_GALLERIES } from '../../data/galleries';
+import { VIDEOS } from '../../data/videos';
 import { CASE_DEMOS } from '../../data/demos';
 import { SITE } from '../../data/site';
 import { sharePicture } from '../../lib/og';
@@ -26,6 +27,7 @@ export function getStaticPaths() {
 const { w, next } = Astro.props as { w: CaseStudy; next: CaseStudy };
 const gallery = CASE_GALLERIES[w.slug];
 const demo = CASE_DEMOS[w.slug];
+const explainer = VIDEOS.find((v) => v.kind === 'explainer' && v.next.href === `/portfolio/${w.slug}`);
 const path = `/portfolio/${w.slug}`;
 const crumbs = [{ name: 'Work', href: '/portfolio' }, { name: w.client, href: path }];
 const ld = [{
@@ -52,6 +54,7 @@ const ld = [{
         <h1 class="h1 cs-hero__title" data-reveal style="--d:2">{w.headline}</h1>
         <p class="lead" data-reveal style="--d:3">{w.summary}</p>
         {w.stat && <p class="cs-stat" data-reveal style="--d:3"><strong class="fire-text">{w.stat.value}</strong><span>{w.stat.label}</span></p>}
+        {explainer && <a class="btn btn--ghost" href={u(`/videos/${explainer.slug}`)} data-reveal style="--d:4">Watch the explainer video <Icon name="arrow" /></a>}
         {w.url && <a class="btn btn--ghost" href={w.url} target="_blank" rel="noopener" data-reveal style="--d:4">{w.urlLabel ?? 'Visit site'} <Icon name="arrow-up-right" /></a>}
       </div>
     </header>

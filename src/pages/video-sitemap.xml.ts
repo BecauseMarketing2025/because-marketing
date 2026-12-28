@@ -1,6 +1,6 @@
 // Video sitemap: one entry per watch page in data/videos.ts, so Google finds and indexes each video.
 // Listed in robots.txt; submit it in Search Console once (Sitemaps > Add a new sitemap > video-sitemap.xml).
-import { VIDEOS, thumbUrl, embedUrl } from '../data/videos';
+import { VIDEOS, thumbUrl, embedUrl, filePath } from '../data/videos';
 import { SITE } from '../data/site';
 import { canonical } from '../data/url';
 
@@ -8,7 +8,7 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 export function GET() {
   const urls = VIDEOS.map((v) => {
-    const loc = v.youtube ? `<video:player_loc>${esc(embedUrl(v)!)}</video:player_loc>` : `<video:content_loc>${SITE.canonical}/gallery/${esc(v.file!)}</video:content_loc>`;
+    const loc = v.youtube ? `<video:player_loc>${esc(embedUrl(v)!)}</video:player_loc>` : `<video:content_loc>${SITE.canonical}${esc(filePath(v))}</video:content_loc>`;
     return `  <url>
     <loc>${canonical(`/videos/${v.slug}`)}</loc>
     <video:video>
