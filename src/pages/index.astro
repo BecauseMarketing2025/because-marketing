@@ -184,7 +184,7 @@ const process = [
                 <div class="wc__media">
                   <CaseMedia w={w} widths={[480, 760, 1100]} sizes="(max-width: 960px) 82vw, 560px" />
                   {w.prototype && <span class="pill-stack"><span class="pill pill--proto" title="Prototype build">Prototype</span></span>}
-                  {w.isNew && <span class="pill pill--fire wc__new pill--corner">New client</span>}
+                  {(w.badge || w.isNew) && <span class="pill pill--fire wc__new pill--corner">{w.badge ?? 'New client'}</span>}
                 </div>
                 <div class="wc__meta">
                   <div>

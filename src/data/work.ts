@@ -1,7 +1,7 @@
 import type { ImageMetadata } from 'astro';
 
 // Screenshots are captured from the live sites after the hero has fully loaded (1440x900 desktop, 390x844 @2x mobile).
-// Hover videos live in public/work/<slug>.webm|.mp4 (960x600, 10 s slow scroll, muted; elvae-sleep runs 20% slower, 12.5 s).
+// Hover videos live in public/work/<slug>.webm|.mp4 (960x600, 10 s slow scroll, muted; elvae-sleep and austin-custom-pools run 12.5 s).
 const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/work/*.jpg', { eager: true });
 const shot = (name: string) => shots[`../assets/work/${name}.jpg`]?.default;
 
@@ -38,6 +38,8 @@ export type CaseStudy = {
   features: string[];
   services: string[];
   isNew?: boolean;
+  /** Corner bubble for a fresh launch by an existing client, e.g. 'Just launched'. Shows instead of "New client". */
+  badge?: string;
   /** A concept/prototype build rather than a live client site. Shows a small "Prototype" bubble wherever the case study appears. */
   prototype?: boolean;
   featured?: boolean;
@@ -114,6 +116,41 @@ export const WORK: CaseStudy[] = [
     ],
     features: ['Free in-home measure booking', 'Financing calculator path', 'Partner (builder) login', 'Sale countdown', 'Sector landing hooks'],
     services: ['Website design', 'Copywriting', 'Local SEO', 'Photography direction'],
+    featured: true,
+  },
+  {
+    slug: 'austin-custom-pools',
+    badge: 'Just launched',
+    categories: ['Website Design'],
+    image: shot('austin-custom-pools'),
+    mobileImage: shot('austin-custom-pools-mobile'),
+    video: true,
+    client: 'Austin Custom Pools',
+    title: 'Austin Custom Pools Website & 3D Pool Designer Case Study',
+    description:
+      'How Because Marketing rebuilt the website for Austin Custom Pools, a family-owned Houston pool builder: a dive-in opening, a pool that builds as you scroll and a 3D pool designer.',
+    industry: 'Custom pool builder',
+    location: 'Houston, TX',
+    year: '2026',
+    url: 'https://www.austincustompools.net/',
+    urlLabel: 'austincustompools.net',
+    palette: ['#061a2e', '#f4b25f', '#e6ecee'],
+    mark: 'A',
+    headline: 'Design your pool before anyone digs.',
+    summary:
+      'Austin Custom Pools has built and remodeled Houston pools since 1992. We rebuilt the website so homeowners can dive into the water, watch a pool go in stage by stage, and design their own in 3D.',
+    challenge:
+      'A custom pool is a big check for something nobody can see yet, and most builders’ sites show little more than finished photos. Austin spent years repairing pools other people built, and that is the reason to hire him. The site had to make that point fast, answer the money and permit questions early, and give homeowners something to do besides fill out a form.',
+    approach: [
+      'An opening you fall into: a pool seen from above with water that ripples under the cursor, then a scroll that takes you below the surface.',
+      'A pool that builds itself as you scroll, from layout and excavation through rebar, gunite, tile and decking to the first night with the lights on.',
+      'A 3D pool designer: pick the shape, size, water color, spa, waterfalls, fire and decking, change the time of day, then place the pool in a photo of your own yard.',
+      'A direct path from idea to lead: save or share the design, or send it to Austin with the quote request.',
+      'Straight answers before the first call: published price ranges, permits, a payment calculator and seven questions to ask any builder.',
+      'Every old page address kept, with new guides on Houston pool costs, permits and timelines.',
+    ],
+    features: ['3D pool designer', 'See it in your own yard', 'Scroll-built 3D pool', 'Interactive water', 'Before & after sliders', 'Day-to-night lighting switch', 'Payment calculator', 'Step-by-step quote form'],
+    services: ['Website design', 'Copywriting', '3D & interactive design', 'Custom development'],
     featured: true,
   },
   {

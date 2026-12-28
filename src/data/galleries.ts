@@ -132,6 +132,16 @@ export const GALLERIES: Record<string, Gallery> = {
 
 /** Extra pictures on a case study page (/portfolio/<slug>), under the write-up. */
 export const CASE_GALLERIES: Record<string, Gallery> = {
+  'austin-custom-pools': {
+    title: 'A site you can play with',
+    lead: 'Moments from the new site: design a pool, turn on the lights and watch one get built.',
+    items: [
+      { img: 'acp-design.jpg', size: 'big', alt: '3D pool designer on the Austin Custom Pools website with a freeform pool, spa and waterfalls', caption: 'The 3D pool designer' },
+      { img: 'acp-night.jpg', size: 'tall', alt: 'Freeform pool with palms, lit after dark', caption: 'Flip the switch: day to night' },
+      { img: 'acp-build.jpg', size: 'wide', alt: 'Finished 3D pool at night with fire bowls and a spa', caption: 'The pool that builds as you scroll' },
+      { img: 'acp-phone.jpg', fit: 'top', alt: 'Austin Custom Pools home page on a phone', caption: 'Same water, on a phone' },
+    ],
+  },
   'elvae-sleep': {
     title: 'One brand, every touchpoint',
     lead: 'From the quilted “e” on the cover to the lookbook, the showroom and the screen.',

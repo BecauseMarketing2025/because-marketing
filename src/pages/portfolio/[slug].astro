@@ -39,7 +39,7 @@ const ld = [{
       <div class="wrap">
         <Breadcrumbs items={crumbs} />
         <div class="cs-hero__tags" data-reveal>
-          {w.isNew && <span class="pill pill--fire">New client</span>}
+          {(w.badge || w.isNew) && <span class="pill pill--fire">{w.badge ?? 'New client'}</span>}
           {w.prototype && <span class="pill pill--proto" title="Prototype build">Prototype</span>}
           {w.categories.map((c) => <span class="pill pill--cat">{c}</span>)}
           <span class="pill">{w.industry}</span>
