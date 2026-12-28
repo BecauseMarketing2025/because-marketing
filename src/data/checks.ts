@@ -7,6 +7,9 @@ export const CHECKS = {
   video: { id: 'video-plan', title: 'Get a video plan' },
   b2b: { id: 'b2b-check', title: 'Get a B2B marketing check' },
   builder: { id: 'builder-check', title: 'Get a builder marketing check' },
+  wix: { id: 'wix-check', title: 'Get a Wix website check' },
+  seo: { id: 'seo-check', title: 'Get a Houston SEO check' },
+  nonprofit: { id: 'nonprofit-check', title: 'Get a nonprofit marketing check' },
   redesign: { id: 'redesign-check', title: 'Check my redesign' },
 };
 export type CheckKind = keyof typeof CHECKS;

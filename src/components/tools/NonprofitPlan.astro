@@ -1,0 +1,80 @@
+---
+// Fill-in, printable one-page plan for /post/nonprofit-marketing-plan.
+// Answers stay on the visitor's device (localStorage); nothing is sent anywhere.
+const qs = [
+  { k: 'goal', q: 'One goal for the year', hint: '30 new monthly donors by December 31' },
+  { k: 'audience', q: 'The people we need most', hint: 'Past one-time donors who live nearby' },
+  { k: 'message', q: 'Our message', hint: 'Because of you, a family down the street eats dinner tonight.' },
+  { k: 'step', q: 'The one next step', hint: 'Give $20 a month' },
+  { k: 'channels', q: 'Two or three channels', hint: 'Website, monthly email, church and school partners' },
+  { k: 'story', q: 'The first story we’ll tell', hint: 'A volunteer who once stood in the line' },
+  { k: 'owner', q: 'Who keeps it moving', hint: 'Volunteer coordinator, four hours a week' },
+  { k: 'numbers', q: 'What we’ll count each month', hint: 'New monthly donors, email sign-ups' },
+];
+---
+<section class="np" data-np aria-labelledby="plan-builder">
+  <h2 id="plan-builder">Your one-page nonprofit marketing plan</h2>
+  <p class="np__lead">Short answers work best. They’re saved on this device only, and we never see them.</p>
+  <div class="np__card">
+    <div class="np__org field"><label for="np-org">Organization</label><input class="input" id="np-org" data-np-i="org" autocomplete="organization" placeholder="Your nonprofit" /></div>
+    <div class="np__grid">
+      {qs.map((f, i) => (
+        <div class="field">
+          <label for={`np-${f.k}`}><span class="np__n">{i + 1}</span>{f.q}</label>
+          <textarea class="textarea" id={`np-${f.k}`} rows="2" data-np-i={f.k} data-np-q={f.q} placeholder={f.hint}></textarea>
+          <p class="np__out" data-np-out={f.k} aria-hidden="true"></p>
+        </div>
+      ))}
+    </div>
+    <div class="np__btns">
+      <button type="button" class="btn btn--fire btn--sm" data-np-print>Print my plan</button>
+      <button type="button" class="btn btn--ghost btn--sm" data-np-copy>Copy it</button>
+      <button type="button" class="btn btn--ghost btn--sm" data-np-reset>Clear</button>
+      <p role="status" aria-live="polite" data-np-status></p>
+    </div>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-np]').forEach((root) => {
+    const KEY = 'bm-nonprofit-plan';
+    const boxes = [...root.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-np-i]')];
+    const status = root.querySelector<HTMLElement>('[data-np-status]')!;
+    // Print uses plain text copies, because browsers cut off long answers inside text boxes.
+    const show = () => boxes.forEach((b) => { const o = root.querySelector(`[data-np-out="${b.dataset.npI}"]`); if (o) o.textContent = b.value; });
+    const save = () => { show(); try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(boxes.map((b) => [b.dataset.npI, b.value])))); } catch {} };
+    try { const v = JSON.parse(localStorage.getItem(KEY) || '{}'); boxes.forEach((b) => { b.value = v[b.dataset.npI!] ?? ''; }); } catch {}
+    show();
+    root.addEventListener('input', () => { status.textContent = ''; save(); });
+    root.querySelector('[data-np-reset]')!.addEventListener('click', () => { boxes.forEach((b) => { b.value = ''; }); save(); status.textContent = 'Cleared.'; });
+    root.querySelector('[data-np-copy]')!.addEventListener('click', async () => {
+      const org = boxes.find((b) => b.dataset.npI === 'org')!.value.trim();
+      const text = [`${org ? `${org}: ` : ''}one-page marketing plan`, ...boxes.filter((b) => b.dataset.npQ).map((b) => `${b.dataset.npQ}: ${b.value.trim() || '(to decide)'}`)].join('\n');
+      try { await navigator.clipboard.writeText(text); status.textContent = 'Copied.'; } catch { status.textContent = 'Your browser blocked copying. Try Print instead.'; }
+    });
+    const html = document.documentElement;
+    addEventListener('afterprint', () => html.classList.remove('print-np'));
+    root.querySelector('[data-np-print]')!.addEventListener('click', () => { html.classList.add('print-np'); print(); });
+  });
+</script>
+<style>
+  .np { margin: 2.4em 0 1em; }
+  .np__card { padding: clamp(18px, 3vw, 30px); border: 1px solid var(--line-2); border-radius: var(--radius); background: radial-gradient(80% 60% at 100% 0%, rgba(255,90,20,.14), transparent 60%), var(--bg-2); }
+  .np__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px 20px; margin-top: 18px; align-items: start; }
+  .np label { display: flex; align-items: center; gap: 10px; }
+  .np__n { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--fire-2); font: 900 12px/1 var(--display); color: var(--fire-3); }
+  .np .textarea { min-height: 76px; }
+  .np__out { display: none; }
+  .np__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; }
+  .np__btns p { margin: 0; font-size: 15px; color: var(--muted); }
+  @media print {
+    :global(html.print-np body *:not(:has([data-np])):not([data-np]):not([data-np] *)) { display: none !important; }
+    :global(html.print-np), :global(html.print-np body), :global(html.print-np body *) { background: #fff !important; color: #000 !important; }
+    :global(html.print-np body *:has([data-np])) { display: block !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+    :global(html.print-np) .np { margin: 0; }
+    :global(html.print-np) .np__card { border: 0; padding: 0; }
+    :global(html.print-np) :is(.np__lead, .np__btns, .np__grid .textarea) { display: none !important; }
+    :global(html.print-np) .np__org .input { border: 0; padding: 0; font-size: 18px; font-weight: 700; }
+    :global(html.print-np) .np__org .input::placeholder { color: transparent; }
+    :global(html.print-np) .np__out { display: block; min-height: 44px; margin: 4px 0 0; padding-bottom: 6px; border-bottom: 1px solid #999; white-space: pre-wrap; }
+  }
+</style>

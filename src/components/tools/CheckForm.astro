@@ -6,6 +6,8 @@
 // video = /services/video-production and the video marketing post.
 // b2b = /industries/b2b-industrial and the industrial marketing post.
 // builder = /industries/home-builders-remodelers and the home builder marketing ideas post.
+// wix = /services/wix-website-design. seo = /services/seo.
+// nonprofit = /industries/nonprofits and the nonprofit marketing plan post.
 // All of these send the marketing-check form; the email says which page it came from.
 // redesign = /services/website-redesign and the redesign checklist post.
 import LeadForm from '../LeadForm.astro';
@@ -34,6 +36,18 @@ const COPY: Record<CheckKind, { lead: string; ask?: string; hint?: string; cta?:
   builder: {
     lead: 'Tell us what you build and where. We’ll look at your website, photos and Google presence and reply within one business day with what we’d fix first.',
     ask: 'What do you build, and what do you want more of? *', hint: 'Custom homes in Fulshear and Katy. We want more buyers who already own a lot…',
+  },
+  wix: {
+    lead: 'Send us your Wix site, or tell us about the one you need. We’ll reply within one business day with what we’d do first: fix it, redesign it or start fresh.',
+    ask: 'What do you need? *', hint: 'A new Wix site for my bakery, or my current one looks bad on phones…',
+  },
+  seo: {
+    lead: 'Tell us what you sell and which parts of Houston you want calls from. We’ll look at your website and Google presence and reply within one business day with what we’d fix first.',
+    ask: 'What do you want to be found for? *', hint: 'AC repair in Cypress and Spring. We’re on page two and competitors get the calls…',
+  },
+  nonprofit: {
+    lead: 'Tell us about your mission and what you need more of. We’ll look at your website and reply within one business day with what we’d work on first.',
+    ask: 'What does your organization need more of? *', hint: 'More monthly donors, volunteers for spring, people who know we exist…',
   },
   redesign: {
     lead: 'Send us your website and your launch date. We’ll look at what could put your Google rankings at risk and reply within one business day.',

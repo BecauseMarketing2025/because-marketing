@@ -59,3 +59,4 @@ faq:
 <h2>The bottom line</h2>
 <p>AI hasn't replaced search. It has raised the bar. Businesses that are clear, specific, trusted and easy to find get quoted. Businesses with thin pages and no reputation get summarized away. That's a fight a focused small business can win.</p>
 <p>Want help? This is the work inside our <a href="/services/ai-search-optimization">AI search optimization services</a>. Not sure where search fits in your mix? Try the <a href="/marketing-channel-finder">Marketing Channel Finder</a>, and read <a href="/post/how-to-show-up-in-ai-overviews-and-chatgpt">how to show up in AI Overviews and ChatGPT</a> for a quarter-by-quarter action list.</p>
+<p>Want help with both? See how we handle <a href="/services/seo">SEO for Houston businesses</a> and clients across the country.</p>

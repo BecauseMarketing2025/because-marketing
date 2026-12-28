@@ -144,5 +144,12 @@
       {"tag": "3. Compare", "h": "Can we trust them?", "p": "Reviews, process and people."},
       {"tag": "4. Sign", "h": "Are we ready?", "p": "Monthly email and a timely call."},
       {"tag": "5. Refer", "h": "Telling friends", "p": "Housewarmings and anniversaries."}
+    ] },
+  {"slug": "nonprofit-marketing-plan", "name": "year", "type": "steps", "kicker": "Nonprofit marketing plan", "title": "One main job each quarter", "sub": "Shift the pieces to fit your own busy season.",
+    "items": [
+      {"tag": "Jan to Mar", "h": "Thank and report", "p": "Show donors what they made possible."},
+      {"tag": "Apr to Jun", "h": "Recruit", "p": "Volunteers and business partners."},
+      {"tag": "Jul to Sep", "h": "Build the list", "p": "Collect stories and email addresses."},
+      {"tag": "Oct to Dec", "h": "Make the ask", "p": "GivingTuesday and year-end appeals."}
     ] }
 ]
