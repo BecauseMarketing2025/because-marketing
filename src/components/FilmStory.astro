@@ -10,7 +10,7 @@ import { STAGES } from '../data/stages';
 import { SITE } from '../data/site';
 import { u } from '../data/url';
 import still from '../assets/film/office.jpg';
-const FILM_VERSION = 4;
+const FILM_VERSION = 5;
 // The thought that keeps an owner up, by stage name.
 const THOUGHTS: Record<string, string> = {
   'Brand strategy': 'What makes us different, anyway?',
@@ -27,7 +27,7 @@ const src = `${u('/film/1147pm.mp4')}?v=${FILM_VERSION}`;
   <div class="wrap film__grid">
     <div class="film__main">
       <div class="film__frame">
-        <Image class="film__still" src={still} alt="A business owner alone at his desk late at night, under a sign that reads Busy doing what?" widths={[640, 1000, 1456]} sizes="(max-width: 1000px) 100vw, 62vw" loading="lazy" decoding="async" />
+        <Image class="film__still" src={still} alt="A business owner alone at his desk late at night, under a sign that reads Busy doing what? Screen print illustration in black, orange and cream." widths={[640, 1000, 1456]} sizes="(max-width: 1000px) 100vw, 62vw" loading="lazy" decoding="async" />
         <video class="film__vid" data-film-video data-src={src} playsinline preload="none" tabindex="-1" aria-label="11:47 PM, a short film by Because Marketing"><track kind="captions" srclang="en" label="English" src={`${u('/film/1147pm.vtt')}?v=${FILM_VERSION}`} /></video>
         <div class="film__copy" data-film-copy>
           <h2 class="h2 film__h" id="film-title">It’s 11:47 PM.<br /><span class="fire-text">You’re still<br class="film__br" /> working.</span></h2>
