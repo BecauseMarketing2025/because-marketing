@@ -30,7 +30,7 @@ export type Industry = {
   clients?: { title: string; lead?: string; items: ClientItem[] };
   posts: string[];
   /** Short lead form above the FAQ, also the first hero button. */
-  check?: 'plumber' | 'b2b' | 'builder';
+  check?: 'plumber' | 'b2b' | 'builder' | 'nonprofit';
   faqs: { q: string; a: string }[];
 };
 
@@ -595,7 +595,19 @@ export const INDUSTRIES: Industry[] = [
         { name: 'Native Forests', tag: 'Environmental nonprofit', img: 'sites/g13.jpg', text: 'Offsets carbon emissions and promotes natural biodiversity. The website pairs its story with a carbon calculator and a donate link in the main menu.' },
       ],
     },
+    check: 'nonprofit',
+    tool: { href: '/post/nonprofit-marketing-plan#plan-builder', label: 'Build a one-page plan' },
     sections: [
+      { h: 'Nonprofit marketing services', html: `<p>Pick one or hand us the whole list. Each one starts with who you need to reach: donors, volunteers, partners or the people you serve.</p>
+<ul>
+<li><strong>Nonprofit website design:</strong> your story, your impact and clear ways to give, volunteer or ask for help. For Medical Bridges, we put donate money, donate items and request aid right at the top.</li>
+<li><strong>Tools that explain the mission:</strong> Native Forests pairs its story with a carbon calculator, so visitors can see the problem in their own numbers.</li>
+<li><strong>Email and fundraising campaigns:</strong> welcome messages, thank-yous, monthly stories and year-end appeals.</li>
+<li><strong>Video and design:</strong> short stories, event graphics, sponsor decks and annual reports.</li>
+<li><strong>Search:</strong> <a href="/services/seo">SEO</a> so people looking for your cause, your program or a place to volunteer can find you.</li>
+<li><strong>Cause partnerships:</strong> a simple offer you can take to local businesses.</li>
+</ul>
+<p>Doing it yourself for now? Fill in our <a href="/post/nonprofit-marketing-plan">one-page nonprofit marketing plan</a>.</p>` },
       { h: 'Google Ad Grants, explained', html: `<p><strong>Google Ad Grants gives eligible nonprofits up to $10,000 a month in free search ads.</strong> It’s ad credit, not cash, and what you don’t use doesn’t carry over.</p>
 <p>To qualify, your organization has to be approved for Google for Nonprofits and have a website that meets Google’s policy. Government agencies, hospitals and schools generally aren’t eligible.</p>
 <p>Keeping the grant takes regular care. Google’s main account rules:</p>
@@ -616,8 +628,10 @@ export const INDUSTRIES: Industry[] = [
 <li><strong>Report in donors and volunteers,</strong> not likes.</li>
 </ol>` },
     ],
-    posts: ['cause-marketing-examples', 'why-you-won-t-implement-cause-marketing', 'grow-your-blog-community'],
+    posts: ['nonprofit-marketing-plan', 'cause-marketing-examples', 'why-you-won-t-implement-cause-marketing'],
     faqs: [
+      { q: 'What does a nonprofit marketing agency do?', a: 'It helps a mission-driven organization get found, trusted and supported. That usually means a website that makes giving and volunteering easy, email that keeps donors close, photos and video that show the work, search visibility, and materials for sponsors and partners.' },
+      { q: 'Do you work with nonprofits outside Houston?', a: 'Yes. We’re based in Houston, TX and work with organizations across the United States.' },
       { q: 'What is Google Ad Grants?', a: 'A Google program that gives eligible nonprofits up to $10,000 a month in free search ads. Accounts have to follow Google’s rules, including a 5% click-through rate and working conversion tracking, so it works best with a well-built site and regular management.' },
       { q: 'Do you offer nonprofit pricing?', a: 'We scope every project to the organization’s budget and goals. Ask on a free 15-minute call and we’ll find the most efficient way to help.' },
       { q: 'How can businesses partner with nonprofits?', a: 'Through cause-marketing programs, sponsorships, round-up donations, volunteer days and co-branded campaigns. Done well, both the business and the cause grow.' },

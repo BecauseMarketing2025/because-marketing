@@ -111,6 +111,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
     title: 'Small Business Marketing: 52 Ideas and a Simple Plan',
     description: 'How to market a small business in six steps, plus 52 marketing ideas you can filter by budget, time and goal. Start with the free ones this week.',
   },
+  '/post/nonprofit-marketing-plan': { title: 'Nonprofit Marketing Plan Template (One Page, Free)' },
   '/post/marketing-for-industrial-companies': { title: 'Marketing for Industrial Companies: A B2B Guide' },
   '/post/home-builder-marketing-ideas': { title: 'Home Builder Marketing: 25 Ideas That Fit the Long Sale' },
   '/post/video-marketing-for-small-business': {
@@ -129,6 +130,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
   '/services/seo': { description: 'Houston SEO services that turn searches into calls: keyword strategy, technical and local SEO, Google Business Profile, content, links and AI search.' },
   '/services/small-business-marketing': { description: 'Full-service small business marketing: website, brand, SEO, ads, social and email, planned and run by one team. Based in Houston, serving the U.S.' },
   '/services/social-media-packages': { description: 'Social media packages for small business: choose your platforms, posting pace, video and ads, then get a price built around it. Based in Houston.' },
+  '/services/wix-website-design': { title: 'Wix Website Design by a Wix Legend Partner', description: 'Hire a Wix website designer from a Wix Legend Partner. We design, redesign and fix Wix and Wix Studio sites for businesses across the U.S.' },
   '/services/website-redesign': { description: 'Website redesign services for small and mid-sized businesses: a modern, faster site with your URLs, redirects and ranking content planned before launch.' },
   '/shop': { description: 'Tour-style shirts, hats, mugs, bags and shoes from Because Marketing in Houston. Original phoenix and fire art, free shipping in the contiguous US.' },
 };

@@ -643,7 +643,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
 <li>You can’t update it yourself, or you’re afraid to touch it.</li>
 <li>You hesitate before giving someone the address.</li>
 </ul>
-<p>Sometimes a few fixes are enough. Read <a href="/post/signs-your-website-is-costing-you-leads">the signs your website is costing you leads</a> before you commit to a full rebuild.</p>`,
+<p>Already on Wix? See <a href="/services/wix-website-design">Wix website design and repairs</a>. Sometimes a few fixes are enough. Read <a href="/post/signs-your-website-is-costing-you-leads">the signs your website is costing you leads</a> before you commit to a full rebuild.</p>`,
       },
       {
         h: 'Where redesigns lose rankings',
@@ -679,5 +679,102 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
       { q: 'What if I don’t like the new design?', a: 'With the 50% deposit option, our Happiness Guarantee lets you walk away after the design concept and owe nothing more. It doesn’t apply to 12-month installment plans.' },
     ],
     posts: ['website-redesign-seo-checklist', 'signs-your-website-is-costing-you-leads', 'how-much-does-a-website-cost-in-houston'],
+  },
+  {
+    slug: 'wix-website-design',
+    grader: { title: 'How is your Wix site doing?', text: 'Check its phone speed, search basics and ease of use. You’ll get a grade and your top fixes in about 30 seconds.' },
+    name: 'Wix Website Design',
+    title: 'Wix Website Design by a Wix Legend Partner | Because Marketing',
+    description:
+      'Hire a Wix website designer who does it every day. Because Marketing is a Wix Legend Partner that designs, redesigns and fixes Wix and Wix Studio websites for businesses across the U.S.',
+    kicker: 'Wix website design',
+    headline: 'Wix, without the <em>template look.</em>',
+    intro:
+      'Wix makes it easy to put up a website. Making one that looks like your brand, shows up on Google and gets people to call is a different job. We’re a Wix Legend Partner, the top level of Wix’s partner program, and we design, redesign and fix Wix sites for small and mid-sized businesses.',
+    answer: {
+      q: 'Should I hire a Wix website designer or do it myself?',
+      a: 'Do it yourself if you need a simple site, have a free weekend and don’t depend on the website for customers. Hire a Wix designer when the site has to bring in business, look different from a template, or do something extra, like booking, member logins, a large store or a custom quote tool. You can still edit a professionally built Wix site yourself afterward.',
+      points: ['Wix Legend Partner', '200+ websites launched', 'Wix, Wix Studio and Velo code', 'Built so you can edit it'],
+    },
+    check: 'wix',
+    showcase: {
+      title: 'Built on Wix Studio',
+      lead: 'A leasing company with a customer portal, a school safety firm and a family plumbing company. Same platform, three very different sites.',
+      slugs: ['texas-pro-fleet', 'school-safety-solutions', 'truly-guided-plumbing'],
+    },
+    deliverables: [
+      { name: 'Custom design', text: 'A look made for your brand and your buyer, not a template with your logo dropped in.' },
+      { name: 'Copy that sells', text: 'Clear headlines, services and calls to action, so visitors know what you do and what to do next.' },
+      { name: 'Phone layout', text: 'Designed for small screens on purpose, with buttons people can tap and text they can read.' },
+      { name: 'SEO setup', text: 'Titles, descriptions, headings, structured data and Google Search Console connected before launch.' },
+      { name: 'Bookings, stores & forms', text: 'Wix Bookings, Wix Stores, payments, automations and lead forms set up and tested.' },
+      { name: 'Custom features', text: 'Portals, calculators, report builders and databases with Velo, Wix’s own coding tools.' },
+    ],
+    outcomes: ['A site that looks like you', 'More calls and form fills', 'Updates you can make yourself'],
+    compare: {
+      title: 'New site, redesign or repair?',
+      lead: 'You may not need to start over. Here’s how we usually tell.',
+      cols: ['New Wix site', 'Wix redesign', 'Fix what you have'],
+      rows: [
+        { label: 'Best when', cells: ['You have no website, or you’re moving from another platform', 'The site works but looks dated or doesn’t bring leads', 'You like the design, but something is broken or slow'] },
+        { label: 'What changes', cells: ['Everything, planned from your offer up', 'Design, copy and structure', 'Only the problem pages or settings'] },
+        { label: 'What stays', cells: ['Your domain and any pages that already rank', 'Your domain, content worth keeping and page addresses where possible', 'Almost everything'] },
+        { label: 'Watch out for', cells: ['Old page addresses that need redirects', 'Cutting copy that ranks on Google', 'Repairs that cost more than a redesign'] },
+      ],
+    },
+    sections: [
+      {
+        h: 'Wix or Wix Studio?',
+        html: `<p><strong>Wix</strong> is the classic drag-and-drop editor. It suits owners who want to build or edit a simple site themselves. <strong>Wix Studio</strong> is Wix’s platform for agencies and freelancers, with finer control over how a page adapts to each screen size.</p>
+<p>We work in both. For a new custom site we usually pick Wix Studio, and the finished site still has a dashboard your team can use to update text, photos, products and posts.</p>
+<p>Still comparing platforms? Read <a href="/post/wix-vs-squarespace-vs-custom-website">Wix vs. Squarespace vs. a custom website</a>.</p>`,
+      },
+      {
+        h: 'What affects the cost of a Wix website',
+        html: `<ul>
+<li><strong>Number of pages.</strong> A five-page site takes far less design and writing than a thirty-page one.</li>
+<li><strong>Copy and photos.</strong> Ready-to-use words and pictures save time. We can write and design what’s missing.</li>
+<li><strong>Features.</strong> Booking is simple to add. A store with hundreds of products, or a customer portal, is not.</li>
+<li><strong>Moving an old site.</strong> Posts, products and redirects all need a plan.</li>
+<li><strong>Wix’s own plan.</strong> You pay Wix a subscription for hosting and features, separate from design work.</li>
+</ul>
+<p>You get a clear quote before work starts. Pay 50% to start and 50% on delivery, or spread it over 12 months at 0% interest. For general price ranges, see <a href="/post/how-much-does-a-website-cost-in-houston">how much a website costs</a>.</p>`,
+      },
+      {
+        h: 'Problems we see on Wix sites',
+        html: `<ul>
+<li>A desktop design that was never checked on a phone.</li>
+<li>Huge photos and videos that make the first screen slow.</li>
+<li>Every page with the same title, or titles like “Home” and “Services.”</li>
+<li>A contact form that emails an address nobody reads.</li>
+<li>One “Services” page trying to rank for ten different services.</li>
+<li>No connection to Google Search Console, so nobody knows what’s working.</li>
+</ul>
+<p>Most of these can be fixed without a new website. <a href="#wix-check">Send us your site</a> and we’ll tell you which kind you have.</p>`,
+      },
+      {
+        h: 'When Wix isn’t the right choice',
+        html: `<p>We’ll tell you if it isn’t. A large, complex online store often does better on Shopify. A publisher with thousands of articles may prefer WordPress. And if you want to host the site’s code yourself, know that sites made in the standard Wix editor <a href="https://support.wix.com/en/article/exporting-or-embedding-your-wix-site-elsewhere" target="_blank" rel="noopener">can’t be exported to another host</a>. We build <a href="/websites">websites on WordPress and Shopify</a> too.</p>`,
+      },
+    ],
+    process: {
+      steps: [
+        { name: 'Talk', text: 'Free, 15 minutes. Your goals, your current site and what you like.' },
+        { name: 'Concept', text: 'We design the look and the main page first, so you can react early.' },
+        { name: 'Build', text: 'Pages, copy, features and SEO, on desktop and phone.' },
+        { name: 'Launch', text: 'We connect your domain, test every form and submit the site to Google.' },
+      ],
+    },
+    faqs: [
+      { q: 'What is a Wix Legend Partner?', a: 'Legend is the highest of the four levels in Wix’s partner program. Partners move up by earning points, mostly for building premium Wix websites and earning certifications. Because Marketing is a Legend Partner.' },
+      { q: 'How much does it cost to hire a Wix website designer?', a: 'It depends on the number of pages, the copy and photos you already have, and features like booking, a store or a member area. Prices across the market vary widely. We give you a clear quote before any work starts.' },
+      { q: 'Can you redesign my existing Wix website?', a: 'Yes. We can redesign it in place, rebuild it in Wix Studio or fix only the parts that need work. We keep page addresses where we can and redirect the rest, so Google and your customers can still find you.' },
+      { q: 'Is Wix good for SEO?', a: 'Yes, when it’s set up well. Wix lets you edit titles, descriptions, page addresses, redirects and structured data, and connects to Google Search Console. What usually holds a Wix site back is thin copy, one page for many services, or heavy images.' },
+      { q: 'Can I update the website myself?', a: 'Yes. You can change text, photos, products and blog posts from your Wix dashboard without code. If you’d rather not, we offer ongoing management with live edits.' },
+      { q: 'Do you only work with Houston businesses?', a: 'No. We’re based in Houston, TX and build Wix websites for businesses across the United States.' },
+    ],
+    tool: { href: '/site-design-estimator', label: 'What’s my site worth?' },
+    related: ['websites', 'seo', 'app-development'],
+    posts: ['wix-vs-squarespace-vs-custom-website', 'how-much-does-a-website-cost-in-houston', 'signs-your-website-is-costing-you-leads'],
   },
 ];

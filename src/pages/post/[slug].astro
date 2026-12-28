@@ -8,6 +8,7 @@ import { CATEGORIES, TOOLS } from '../../data/blog';
 import IdeaPicker from '../../components/tools/IdeaPicker.astro';
 import RedesignChecklist from '../../components/tools/RedesignChecklist.astro';
 import SeoCost from '../../components/tools/SeoCost.astro';
+import NonprofitPlan from '../../components/tools/NonprofitPlan.astro';
 import CheckForm from '../../components/tools/CheckForm.astro';
 import { CHECKS } from '../../data/checks';
 import PackageBuilder from '../../components/tools/PackageBuilder.astro';
@@ -46,10 +47,12 @@ const WIDGETS = {
   'seo-cost': { slug: 'seo-cost-calculator', text: 'SEO cost calculator' },
   'package-builder': { slug: 'package-builder', text: 'Build my package' },
   'marketing-check': { slug: 'marketing-check', text: 'Get a marketing check' },
+  'nonprofit-plan': { slug: 'plan-builder', text: 'Fill in your one-page plan' },
 };
 const [before, after = ''] = html.split('<!--widget-->');
 const at = (before.match(/<h[23] /g) ?? []).length;
 if (p.data.widget) headings.splice(at, 0, { depth: 2, ...WIDGETS[p.data.widget] });
+if (p.data.widget === 'nonprofit-plan') headings.splice(at + 1, 0, { depth: 2, slug: CHECKS.nonprofit.id, text: CHECKS.nonprofit.title });
 if (p.data.check) headings.splice(at, 0, { depth: 2, slug: CHECKS[p.data.check].id, text: CHECKS[p.data.check].title });
 if (p.data.widget === 'redesign-checklist') headings.push({ depth: 2, slug: 'redesign-check', text: 'Check my redesign' });
 if (faq.length) headings.push({ depth: 2, slug: 'faq', text: 'Frequently asked questions' });
@@ -137,6 +140,7 @@ const ld = [{
           {p.data.widget === 'ideas' && <IdeaPicker />}
           {p.data.widget === 'redesign-checklist' && <><RedesignChecklist /><CheckForm kind="redesign" inPost /></>}
           {p.data.widget === 'marketing-check' && <CheckForm kind="marketing" inPost />}
+          {p.data.widget === 'nonprofit-plan' && <><NonprofitPlan /><CheckForm kind="nonprofit" inPost /></>}
           {p.data.widget === 'seo-cost' && <SeoCost />}
           {p.data.widget === 'package-builder' && <PackageBuilder mode="full" inPost />}
           <Fragment set:html={after} />

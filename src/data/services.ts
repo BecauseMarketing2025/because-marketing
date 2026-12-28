@@ -29,7 +29,7 @@ export type ServicePage = {
   /** Blog post slugs shown as related reading. */
   posts?: string[];
   /** Short lead form after "What you get"; also becomes the main hero button. */
-  check?: 'marketing' | 'redesign' | 'video';
+  check?: 'marketing' | 'redesign' | 'video' | 'wix' | 'seo';
 };
 
 import { MORE_SERVICE_PAGES } from './services-more';
@@ -106,6 +106,17 @@ export const SERVICE_PAGES: ServicePage[] = [
     headline: 'Get found first. Then get the call.',
     intro:
       'Most people pick from the first page of Google, the map pack or an AI answer. We make sure your business is there: the right keywords, pages Google understands, a Google Business Profile that wins the map, and content that answers buyers’ questions before your competitors do.',
+    answer: {
+      q: 'What does a Houston SEO company do?',
+      a: 'A Houston SEO company helps local buyers find your business in Google’s regular results, on Google Maps and in AI answers. The work covers keyword research, fixing the website, service and area pages, your Google Business Profile and reviews, links from other sites, and a monthly report that ties it all to calls and forms.',
+      points: ['Google, Maps and AI search', 'Service and area pages', 'Reviews and local listings', 'Calls and forms tracked'],
+    },
+    check: 'seo',
+    showcase: {
+      title: 'SEO work, up close',
+      lead: 'Online therapy is a crowded search in Texas, full of national brands. Here’s how we approach it for a practice that serves the whole state.',
+      slugs: ['know-your-worth-counseling'],
+    },
     deliverables: [
       { name: 'Keyword & competitor research', text: 'We map how your buyers actually search, by service, problem and place, and see what is working for the competitors who outrank you.' },
       { name: 'On-page SEO', text: 'Titles, headings, descriptions, internal links and FAQ structure on every page, so each page targets one clear search.' },
@@ -116,20 +127,56 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     outcomes: ['More page-one and map-pack rankings', 'More calls and form fills from search', 'Monthly reports in plain English'],
     faqs: [
+      { q: 'How much does SEO cost in Houston?', a: 'Nationally, local SEO from an agency averages about $1,819 a month in an Ahrefs poll of 439 providers, and freelancers average about $1,150. Houston prices vary with competition, the area you want to cover and the work your website needs. We quote after looking at your site, so you see the cost before any work starts.' },
       { q: 'How long does SEO take to work?', a: 'Technical fixes and Google Business Profile improvements can move local rankings in weeks. Competitive keywords usually take three to six months of consistent content and links, and results compound from there.' },
       { q: 'Do you only do SEO for Houston businesses?', a: 'No. We are based in Houston, TX and do a lot of local SEO for Greater Houston, but we serve businesses across the United States, including statewide and national SEO.' },
       { q: 'What is the difference between SEO, local SEO and AEO?', a: 'SEO gets your pages ranking in Google’s regular results. Local SEO gets you into the Google Maps 3-pack for searches near your customers. AEO, answer engine optimization, makes your business the source that AI tools like ChatGPT and Google AI Overviews quote and recommend.' },
       { q: 'How do I know SEO is working?', a: 'We track rankings, search impressions and clicks in Google Search Console, and calls, forms and booked appointments back to their source, then report what moved and what we are doing next.' },
       { q: 'Do you require long contracts?', a: 'No. Our Happiness Guarantee lets you end a service contract early by paying half of the remaining term, and that payment is held for 12 months as a credit toward another 12-month service contract.' },
     ],
+    process: {
+      title: 'Your first 90 days',
+      lead: 'A typical order of work. We adjust it to what your site and market need.',
+      steps: [
+        { name: 'Weeks 1–2: Look', text: 'Check the site, Search Console, your Google profile and the competitors who outrank you. Set up call and form tracking.' },
+        { name: 'Weeks 3–4: Fix', text: 'Repair what holds you back: titles, speed, broken links, pages Google can’t read, and an incomplete Google profile.' },
+        { name: 'Month 2: Build', text: 'Write or rebuild the pages closest to money: your main services and the areas you want calls from.' },
+        { name: 'Month 3: Grow', text: 'Add reviews, listings and links, publish answers to buyer questions, and set the next quarter from real data.' },
+      ],
+    },
     sections: [
+      {
+        h: 'What SEO costs in Houston',
+        html: `<p>There’s no official Houston price list, so treat national averages as a starting point. In an <a href="https://ahrefs.com/blog/seo-pricing/" target="_blank" rel="noopener">Ahrefs poll of 439 SEO providers</a>:</p>
+<table><thead><tr><th>What you’re buying</th><th>Average price</th></tr></thead><tbody>
+<tr><td>Local SEO, monthly, from a freelancer</td><td>About $1,150</td></tr>
+<tr><td>Local SEO, monthly, from an agency</td><td>$1,819</td></tr>
+<tr><td>One-time project from a local provider</td><td>$5,724</td></tr>
+<tr><td>Hourly, most common for local SEO</td><td>$75 to $100</td></tr>
+</tbody></table>
+<p>These are market averages, not our prices. Your number depends on how crowded your market is, how much of Houston you want to cover, the shape your website is in and how many new pages you need. Estimate yours with our <a href="/post/how-much-does-seo-cost">SEO cost calculator</a>.</p>`,
+      },
+      {
+        h: 'How to choose an SEO company in Houston',
+        html: `<p>Ask every company on your list the same questions, including us:</p>
+<ol>
+<li><strong>What will you do in the first 90 days?</strong> You should hear specific work, not “optimization.”</li>
+<li><strong>Which searches will you go after, and why those?</strong> They should be searches your buyers use, not just big ones.</li>
+<li><strong>How will I know it’s working?</strong> Look for calls, forms and booked jobs, not only rankings.</li>
+<li><strong>Who owns the website, content and accounts?</strong> You should.</li>
+<li><strong>How do you get links?</strong> Walk away from “we have a network.”</li>
+<li><strong>What happens if I want to leave?</strong> Get the answer in writing.</li>
+</ol>
+<div class="callout"><strong>One red flag settles it:</strong> a guaranteed number-one ranking. Google’s own <a href="https://developers.google.com/search/docs/fundamentals/do-i-need-seo" target="_blank" rel="noopener">advice on hiring an SEO</a> is to find someone else.</div>
+<p>There’s a longer list in <a href="/post/how-to-choose-an-seo-company-in-katy">10 questions to ask an SEO company</a>.</p>`,
+      },
       {
         h: 'Local SEO around Houston',
         html: `<p>Local searches change from one side of town to the other, so we plan them by area. See how we approach <a href="/katy-marketing-agency#katy-seo">SEO in Katy, TX</a>, or find your part of town in the <a href="/houston-areas-we-serve">Houston areas we serve</a>. Run a plumbing company? See our <a href="/industries/plumbers">SEO for plumbers</a>.</p>`,
       },
     ],
     tool: { href: '/marketing-roi-calculator', label: 'What new leads are worth' },
-    work: ['know-your-worth-counseling', 'truly-guided-plumbing', 'rohmtek'],
+    posts: ['how-much-does-seo-cost', 'how-long-does-seo-take', 'google-business-profile-checklist'],
   },
   {
     slug: 'social-media-marketing',
