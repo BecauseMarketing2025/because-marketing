@@ -16,7 +16,7 @@ export const CASE_DEMOS: Record<string, CaseDemo> = {
   'austin-custom-pools': {
     src: '/embeds/pool-designer/index.html',
     title: 'Design a pool right here',
-    lead: 'This is the real 3D designer we built for Austin Custom Pools. Pick a shape, add a waterfall, slide the sun down and dive in.',
+    lead: 'This is the real 3D designer we built for Austin Custom Pools. Pick a shape, go as big as 100 by 50 feet, drag the slide and waterfall where you want them, then dive in.',
     button: 'Start designing',
     frameTitle: '3D pool designer built for Austin Custom Pools',
     poster: 'acp-design.jpg',

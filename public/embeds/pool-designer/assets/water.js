@@ -271,7 +271,8 @@ export function wash(reduced = false) {
     if (!P) { plain(1); setTimeout(() => { full?.(); full = null; }, 260); return; } cin = deep = instant ? 1 : 0; leaving = !instant; last = performance.now(); i0 = instant ? 0 : last; if (!raf) raf = requestAnimationFrame(frame);
   };
   const api = window.__acpWash = {
-    on: false, logo(src, mark) { if (mark) lg.innerHTML = mark; else if (src && !lg.firstChild) lg.append(Object.assign(document.createElement('img'), { src, alt: '', style: 'display:block;width:min(230px,52vw);height:auto' })); },
+    on: false, logo(src, mark) { if (mark) { lg.className = 'again'; lg.innerHTML = mark; } /* already drawn, so it simply fades in */
+      else if (src && !lg.firstChild) lg.append(Object.assign(document.createElement('img'), { src, alt: '', style: 'display:block;width:min(230px,52vw);height:auto' })); },
     cover(x = .5, y = .5) { if (api.on) return Promise.resolve(); at = [x, y]; return new Promise((ok) => { full = ok; begin(false); }); },
     fill(quiet) { if (!api.on) begin(true, quiet); } /* quiet: the loading logo is already on screen */,
     open() { if (!api.on || o0) return; clearTimeout(slow); lg.style.opacity = 0; if (!P) { plain(0); setTimeout(hide, 280); o0 = 1; return; } cin = 1; leaving = false; o0 = performance.now(); if (!raf) raf = requestAnimationFrame(frame); },
