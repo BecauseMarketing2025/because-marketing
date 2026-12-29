@@ -11,6 +11,7 @@ import { GALLERIES } from '../data/galleries';
 import { sharePicture } from '../lib/og';
 import brandImg from '../assets/services/brand.jpg';
 import QuickAnswer from '../components/rich/QuickAnswer.astro';
+import ServiceFilm from '../components/ServiceFilm.astro';
 import RelatedPosts from '../components/rich/RelatedPosts.astro';
 const offers = [
   { t: 'Logo design', d: 'A new mark built to work everywhere, from a favicon to a billboard.' },
@@ -46,6 +47,8 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houst
     a="A branding agency defines who your business is for and why it’s different, then designs the name, logo, colors, type, voice and guidelines that carry that message everywhere customers meet you. Because Marketing is a Houston branding agency that handles brand strategy, logo design and refreshes, brand guidelines and the rollout to your website, signage and sales materials."
     points={['Brand strategy and positioning', 'Logo design and refreshes', 'Brand guidelines', 'Rollout to every touchpoint']}
   />
+
+  <ServiceFilm slug="brand-design-explainer" kicker="Watch: 46 seconds" title={'Is your brand showing up in <span class="fire-text">flip-flops?</span>'} text="You do great work, but an old, homemade or forgettable logo makes people think otherwise. Here’s what that costs you, and how we build a brand people remember." />
 
   <section class="section--tight">
     <div class="wrap play card" data-play>

@@ -10,7 +10,7 @@ const by = (slug: string): Video => {
   if (!v) throw new Error(`Explainer not found in data/videos.ts: ${slug}`);
   return v;
 };
-const rows: { slug: string; style: string; client: string; best: string; text: string; study?: { href: string; label: string }; also?: { slug: string; label: string } }[] = [
+const rows: { slug: string; style: string; client: string; best: string; text: string; study?: { href: string; label: string }; also?: { slug: string; label: string }[] }[] = [
   { slug: 'xtreme-living-explainer', style: 'Line-drawn animation', client: 'Xtreme Luxury Living',
     text: 'Three homes rise from an empty lot as the narrator walks through a five-step rental program. One drawing, start to finish.',
     best: 'Programs and processes with steps to follow', study: { href: '/portfolio/xtreme-living', label: 'See the case study' } },
@@ -22,10 +22,10 @@ const rows: { slug: string; style: string; client: string; best: string; text: s
     best: 'Brands that want people to feel something first' },
   { slug: 'website-design-explainer', style: 'Illustrated pitch', client: 'Because Marketing',
     text: 'You’re open for business, but your website makes people think otherwise. Same screen print art, but this one talks straight to the owner: the problem, the number behind it and the fix.',
-    best: 'Services people know they need but keep putting off', also: { slug: 'seo-explainer', label: 'Watch the SEO one, Billboard in the Desert' } },
+    best: 'Services people know they need but keep putting off', also: [{ slug: 'seo-explainer', label: 'Watch the SEO one, Billboard in the Desert' }, { slug: 'brand-design-explainer', label: 'Watch the brand one, Flip-Flops at a Black-Tie Dinner' }] },
   { slug: 'pti-innoshield-explainer', style: '3D product video', client: 'PTI',
     text: 'Pipe insulation wraps itself around rooftop equipment while the benefits count up beside it. No narration needed.',
-    best: 'Products that are hard to film where they’re used', also: { slug: 'pti-innotough-explainer', label: 'Watch the indoor version, InnoTough' } },
+    best: 'Products that are hard to film where they’re used', also: [{ slug: 'pti-innotough-explainer', label: 'Watch the indoor version, InnoTough' }] },
   { slug: 'hickory-springs-micro-3d-explainer', style: '3D cutaway', client: 'Hickory Springs',
     text: 'A mattress comes apart layer by layer to show the mesh and microcoils inside, with a label on what each one does.',
     best: 'Technology hidden inside the product' },
@@ -50,7 +50,7 @@ const items = rows.map((r) => ({ ...r, v: by(r.slug) }));
             {v.sister && <p class="xp__credit">Made with our sister company, Bedhead Marketing.</p>}
             <p class="xp__links">
               {r.study && <a class="link-arrow" href={u(r.study.href)}>{r.study.label} <Icon name="arrow" /></a>}
-              {r.also && <a class="link-arrow" href={u(`/videos/${r.also.slug}`)}>{r.also.label} <Icon name="arrow" /></a>}
+              {r.also?.map((a) => <a class="link-arrow" href={u(`/videos/${a.slug}`)}>{a.label} <Icon name="arrow" /></a>)}
             </p>
           </div>
         </article>

@@ -190,6 +190,9 @@ const FILMS: Video[] = [
 
 const EXP = { href: '/services/explainer-videos', label: 'See all our explainer videos' };
 const EXPLAINERS: Video[] = [
+  { slug: 'brand-design-explainer', file: 'explainers/brand-flip-flops-at-a-black-tie.mp4', captions: '/gallery/explainers/brand-flip-flops-at-a-black-tie.vtt', thumb: 'explainer-brand.jpg', seconds: 46, title: 'Flip-Flops at a Black-Tie Dinner: What Your Brand Says First',
+    summary: 'You do great work, but your brand makes people think otherwise. In 46 seconds, this illustrated explainer shows what an old, homemade or forgettable logo costs you, and what a good brand does before you say a word.',
+    points: ['81% of consumers said trusting a brand is a deal breaker or a deciding factor when they buy, according to a 2019 Edelman survey of 16,000 people in eight countries.', 'Your brand is on your truck, your sign, your shirts and your website, so people meet it before they meet you.', 'Looking good is only the first step. People also have to remember you.'], next: { href: '/brand', label: 'See our brand design' } },
   { slug: 'seo-explainer', file: 'explainers/seo-billboard-in-the-desert.mp4', captions: '/gallery/explainers/seo-billboard-in-the-desert.vtt', thumb: 'explainer-seo.jpg', seconds: 50, title: 'Billboard in the Desert: Why Page One of Google Matters',
     summary: 'You’re great at what you do, but when people search for it, they find your competitor. In 50 seconds, this illustrated explainer shows what it costs to be hard to find, and how SEO keeps working after an ad stops.',
     points: ['Only 0.63% of Google searchers clicked a result on the second page, according to a Backlinko study of 4 million search results.', 'An ad stops when you stop paying. SEO keeps working while you’re on the job.', 'Being found is the first step. The search still has to turn into a phone call.'], next: { href: '/services/seo', label: 'See our SEO services' } },
