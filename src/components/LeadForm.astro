@@ -15,6 +15,8 @@ const done = variant === 'guide' ? 'Sent! Check your inbox for the guide.' : var
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || SITE.formEndpoint || '';
 // Spam check: finish the tagline. People get it instantly; bots posting straight to the backend never send it.
 const sparks = [['ice', '🧊', 'Ice'], ['fire', '🔥', 'Fire'], ['snooze', '💤', 'Snooze'], ['sale', '🏷️', 'Sale']];
+// Step 5 of our AI tracking article: ask. Optional, on the longer forms only.
+const heard = ['Google search', 'Google Maps', 'ChatGPT or another AI tool', 'Social media', 'A friend or client', 'Podcast or video', 'Other'];
 const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social media', 'Marketing automation', 'Pitch deck / sales materials', 'Video / 3D', 'Not sure yet'];
 ---
 <form class="lf card" name={name} method="POST" action={endpoint || u('/thank-you')} data-netlify="true" netlify-honeypot="company_url" data-lead-form data-endpoint={endpoint} data-thanks={short ? undefined : u('/thank-you')} data-done={short ? done : undefined}>
@@ -86,6 +88,7 @@ const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social me
     <div class="field"><label for={`${name}-q6`}>Features you need</label><input class="input" id={`${name}-q6`} name="features" placeholder="Booking, store, blog, portal, calculators…" /></div>
     <div class="field"><label for={`${name}-q7`}>Launch date and budget</label><input class="input" id={`${name}-q7`} name="timing_budget" /></div>
   </>}
+  {!short && <div class="field"><label for={`${name}-heard`}>How did you hear about us?</label><select class="select" id={`${name}-heard`} name="heard_about_us"><option value="">Choose one (optional)</option>{heard.map((h) => <option>{h}</option>)}</select></div>}
   <fieldset class="lf__fs lf__spark" data-human>
     <legend>Quick human check: finish our tagline. <span class="lf__tag">Your Brand On <span data-blank>____</span></span> *</legend>
     <div class="seg" data-drop>{sparks.map(([v, e, l]) => <><input type="radio" name="spark" id={`${name}-k-${v}`} value={v} required /><label for={`${name}-k-${v}`}><span aria-hidden="true">{e}</span> {l}</label></>)}</div>
@@ -140,6 +143,11 @@ const services = ['Website', 'Brand / logo', 'Lead generation & SEO', 'Social me
       try {
         const body = new FormData(form);
         body.set('page', location.href.split('#')[0]);
+        // Where the visit started (saved in Base.astro): source site, UTM tags and first page.
+        try {
+          const src = JSON.parse(sessionStorage.getItem('bm-src') || 'null');
+          if (src) { body.set('came_from', [src.from, src.utm].filter(Boolean).join(' · ')); body.set('landing_page', src.landing); }
+        } catch {}
         const res = await fetch(endpoint, { method: 'POST', body, headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error(String(res.status));
         const out = await res.json().catch(() => ({ ok: true }));
