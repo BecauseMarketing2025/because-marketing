@@ -1,4 +1,4 @@
-// The free member hub (/hub): what's in Video training. Every video here is one of our own files in data/videos.ts, so progress
+// The free member hub (/hub): what's in Fire Insights, its videos. Every video here is one of our own files in data/videos.ts, so progress
 // can be tracked. To add a lesson, add the video there first, then its slug here.
 import { VIDEOS } from './videos';
 export const HUB = '/hub';
