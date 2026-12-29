@@ -689,7 +689,7 @@ export const WORK: CaseStudy[] = [
     mark: 'mp',
     headline: 'Let parents look around before they visit.',
     summary:
-      'My Place Early Learning Centers care for and teach young children at two campuses, Woodcreek and Cinco Ranch. We handled the website, graphics, sales materials, photography, promotions and a 360° virtual tour that lets parents walk through from home.',
+      'My Place Early Learning Centers care for and teach young children at two campuses, Woodcreek and Cinco Ranch. We handled the website, graphics, sales materials, photography, promotions and a 360° virtual tour that lets parents walk through from home. They were one of our first clients, and we knew the school as parents too: all three of our founder’s kids went there, for all five years.',
     challenge:
       'Choosing a preschool is one of the most personal decisions a parent makes, and most of the looking happens at night, when the school is closed. My Place needed to show its rooms, its people and its promise before anyone booked a visit.',
     approach: [
