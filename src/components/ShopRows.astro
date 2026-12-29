@@ -22,7 +22,7 @@ const more = items.length > first + 4; // hiding one last row isn't worth a butt
     row.children[Number(b.dataset.showAll)].querySelector('a')!.focus({ preventScroll: true });
     b.parentElement!.remove();
   }));
-  document.querySelectorAll('.rows--rack').forEach((row) => flipGarments(row));
+  document.querySelectorAll('.rows--rack').forEach((row) => flipGarments(row.querySelectorAll<HTMLElement>('.rk')));
 </script>
 <style>
   .rows { --gap: clamp(10px, 2.4vw, 32px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(48px, 6vw, 88px) var(--gap); margin-block: 0; padding: 0; list-style: none; }

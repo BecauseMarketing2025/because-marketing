@@ -215,7 +215,11 @@ import { u } from '../data/url';
       price: v?.amount ?? item.prices[item.sizes.indexOf(s)], options: v?.cartOptions ?? {}, quantity: 1,
     });
   });
-  document.querySelectorAll<HTMLButtonElement>('[data-add]').forEach((b) => b.addEventListener('click', () => choose(JSON.parse(b.dataset.add!))));
+  // Listens on the whole page: the store strip adds copies of its buttons as it loops.
+  document.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLElement>('[data-add]');
+    if (b) choose(JSON.parse(b.dataset.add!));
+  });
 
   // ---- the cart
   addEventListener('cart:change', draw);
