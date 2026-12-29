@@ -1,6 +1,6 @@
 ---
-// Home page store section: a featured tee and snapback, then two tabs: the rest hanging on a rail
-// that scrolls sideways, and everything else standing on a shelf that scrolls the same way.
+// Home page store section: a featured tee and snapback, then two tabs: shirts, hoodies and hats
+// hanging on a rail that loops sideways (scripts/rack.ts), and everything else on a shelf that loops the same way.
 // Rail, hanger and cap hook are Brandon's rack kit (BCM-Rack-v2, src/assets/shop/*.svg), used on its own grid:
 // one unit (--u) scales every part, the rail stays still and hanger + garment scroll together.
 // A garment is two pictures: <cut>-neck.webp (inside of the neck, behind the hanger) and <slug>.webp (in front of it).
@@ -64,7 +64,7 @@ const TABS = [{ id: 'rack', name: 'Shirts & hoodies' }, { id: 'shelf', name: 'Ha
     <div class="rack__panels">
       <div class="rack__row is-on" id="panel-rack" role="tabpanel" aria-labelledby="tab-rack">
         <img class="rack__bar" src={bar.src} width="1440" height="10" alt="" />
-        <div class="rack__rail" tabindex="0" role="region" aria-label="Shirts, hoodies and the phoenix hat">
+        <div class="rack__rail" tabindex="0" role="region" aria-label="Shirts, hoodies and hats">
           <ul class="rack__track">{RACK.map((x) => <Garment item={x} turns price buy />)}</ul>
         </div>
       </div>
@@ -77,12 +77,15 @@ const TABS = [{ id: 'rack', name: 'Shirts & hoodies' }, { id: 'shelf', name: 'Ha
   </div>
   <div class="wrap rack__foot">
     <p><a class="link-arrow" href={u('/shop')}>See everything in the shop <Icon name="arrow" /></a>{!SHOP.live && <small>Preview. Nothing is for sale yet.</small>}</p>
+    <div class="rack__ctl">
+    <button type="button" class="rack__pause" aria-pressed="false" aria-label="Pause the moving strip"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path class="on" d="M7 5h3.5v14H7zM13.500 5H17v14h-3.500z" /><path class="off" d="M8 5.200v13.600L19 12z" /></svg></button>
     {TABS.map((t, i) => (
       <div class:list={['rack__arrows', { 'is-on': i === 0 }]} hidden data-arrows={t.id}>
         <button type="button" data-dir="-1" aria-label="Back"><Icon name="arrow" /></button>
         <button type="button" data-dir="1" aria-label="More"><Icon name="arrow" /></button>
       </div>
     ))}
+    </div>
   </div>
 </section>
 
@@ -91,7 +94,17 @@ const TABS = [{ id: 'rack', name: 'Shirts & hoodies' }, { id: 'shelf', name: 'Ha
   import { flip, flipGarments } from '../scripts/flip';
   const rows = [...document.querySelectorAll<HTMLElement>('.rack__row')];
   const arrows = [...document.querySelectorAll<HTMLElement>('.rack__arrows')];
-  const [nudge] = rows.map((row, i) => rack(row.querySelector<HTMLElement>('.rack__rail')!, arrows[i]));
+  // Pausing works for both tabs and stays paused.
+  const pause = document.querySelector<HTMLButtonElement>('.rack__pause')!;
+  let paused = false;
+  const turnable = (els: Iterable<HTMLElement>) => flipGarments(els, (el) => rails[0].nudge(el, 170));
+  const rails = rows.map((row, i) => rack(row.querySelector<HTMLElement>('.rack__rail')!, arrows[i], () => paused || row.inert, turnable));
+  pause.addEventListener('click', () => {
+    paused = !paused;
+    pause.setAttribute('aria-pressed', String(paused));
+    pause.setAttribute('aria-label', paused ? 'Start the moving strip' : 'Pause the moving strip');
+    rails.forEach((r) => r.wake());
+  });
 
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('.rack__tabs [role="tab"]')];
   const show = (n: number) => tabs.forEach((tab, i) => {
@@ -100,6 +113,7 @@ const TABS = [{ id: 'rack', name: 'Shirts & hoodies' }, { id: 'shelf', name: 'Ha
     rows[i].classList.toggle('is-on', i === n);
     rows[i].inert = i !== n;
     arrows[i].classList.toggle('is-on', i === n);
+    rails[i].wake();
   });
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => show(i));
@@ -114,7 +128,7 @@ const TABS = [{ id: 'rack', name: 'Shirts & hoodies' }, { id: 'shelf', name: 'Ha
   const pic = (el: Element, sel: string) => el.querySelector<HTMLImageElement>(sel);
   const feat = document.querySelector<HTMLElement>('.rack__tee[data-flip]');
   if (feat) flip(feat, feat.parentElement!.querySelector<HTMLButtonElement>('.turn')!, { front: pic(feat, '.is-front')!, back: pic(feat, '.is-rear')! });
-  flipGarments(document, (el) => nudge?.(el, 170));
+  turnable(document.querySelectorAll<HTMLElement>('.rack__track .rk'));
 </script>
 
 <style>
@@ -177,10 +191,19 @@ const TABS = [{ id: 'rack', name: 'Shirts & hoodies' }, { id: 'shelf', name: 'Ha
   .rack__foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 20px 28px; min-height: 92px; }
   .rack__foot p { margin: 0; }
   .rack__foot small { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; }
-  .rack__arrows { display: flex; gap: 10px; }
+  /* The loop: sets sit side by side with the same gap as the items, and no margin at either end */
+  .rack__rail.is-loop { scroll-padding-inline: 20px; overflow-anchor: none; }
+  .rack__rail.is-loop .rack__track { padding: 0; will-change: transform; }
+  .rack__ctl, .rack__arrows { display: flex; gap: 10px; }
+  .rack__pause .off, .rack__pause[aria-pressed='true'] .on { display: none; }
+  .rack__pause[aria-pressed='true'] .off { display: block; }
+  @media (prefers-reduced-motion: reduce) { .rack__pause { display: none !important; } }
+  /* On a phone you swipe, so only the pause button stays beside the link. */
+  @media (max-width: 640px) { .rack__arrows { display: none !important; } }
+  @media (scripting: none) { .rack__pause { display: none !important; } }
   .rack__arrows[hidden], .rack__arrows:not(.is-on) { display: none; }
-  .rack__arrows button { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; transition: opacity .3s, border-color .3s; }
-  .rack__arrows button:hover { border-color: var(--fire-3); }
+  .rack__pause, .rack__arrows button { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; transition: opacity .3s, border-color .3s; }
+  .rack__pause:hover, .rack__arrows button:hover { border-color: var(--fire-3); }
   .rack__arrows button:disabled { opacity: .35; cursor: default; }
   .rack__arrows button:first-child :global(svg) { transform: scaleX(-1); }
   .rack__arrows :global(svg) { width: 20px; height: 20px; }

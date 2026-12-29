@@ -19,15 +19,16 @@ import '../styles/garment.css';
 
 interface Props { item: Product; /** Can be turned around to show the back. */ turns?: boolean; /** Show the price. */ price?: boolean; /** Show "Learn more" and "Add to cart". */ buy?: boolean; /** Can switch to a photo of it being worn. */ models?: boolean }
 const { item, turns = false, price = false, buy = false, models = false } = Astro.props;
-const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/shop/*.webp', { eager: true });
+const imgs = import.meta.glob<{ default: ImageMetadata }>(['../assets/shop/*.webp', '../assets/shop/real/*-trucker.webp'], { eager: true });
 const tags = import.meta.glob<{ default: ImageMetadata }>('../assets/shop/tags/*.webp', { eager: true });
-const img = (name: string) => imgs[`../assets/shop/${name}.webp`].default;
+const img = (name: string) => (imgs[`../assets/shop/${name}.webp`] ?? imgs[`../assets/shop/real/${name}.webp`]).default;
 const tagPic = (label: string) => tags[`../assets/shop/tags/${label.toLowerCase().replaceAll(' ', '-')}.webp`].default;
-const { kind, cut = 'tee' } = BLANKS[item.blank];
+// Trucker hats stand on the ground in the shop, and hang here like the snapback.
+const { kind, cut = item.blank === 'trucker' ? 'cap' : 'tee' } = BLANKS[item.blank];
 const neck = { tee: teeNeck, hoodie: hoodieNeck, cap: null }[cut];
 const hanger = cut === 'cap' ? { src: capHook.src, width: 40, height: 124 } : { src: hangerSvg.src, width: 160, height: 92 };
 // Without a print of its own, a back is the plain garment, as it ships.
-const back = turns && (item.back ?? { tee: 'back-tee', hoodie: 'back-hoodie', cap: 'back-cap' }[cut]);
+const back = turns && item.blank !== 'trucker' && (item.back ?? { tee: 'back-tee', hoodie: 'back-hoodie', cap: 'back-cap' }[cut]);
 const href = u(`/shop/${item.slug}`);
 const pic = { widths: [360, 720, 872], sizes: '340px', loading: 'lazy' as const };
 ---
