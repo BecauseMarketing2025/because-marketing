@@ -1,18 +1,19 @@
 ---
-// Businesses that used the review link generator and asked for a free backlink. See src/data/directory.ts.
+// Clients, plus businesses that used the review link generator and asked for a free backlink. See src/data/directory.ts.
 import { SITE } from '../../data/site';
-import { fetchDirectory, directoryHtml } from '../../data/directory';
+import { fetchDirectory, directoryHtml, withClients } from '../../data/directory';
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || SITE.formEndpoint || '';
-const listings = import.meta.env.PROD && endpoint ? await fetchDirectory(endpoint) : [];
-if (!listings) console.warn('Directory: the list could not be reached. Building without it; the browser will load it.');
-const has = !!listings?.length;
+const approved = import.meta.env.PROD && endpoint ? await fetchDirectory(endpoint) : [];
+if (!approved) console.warn('Directory: the list could not be reached. Building without it; the browser will load it.');
+const listings = withClients(approved ?? []);
+const has = !!listings.length;
 ---
 <section class="section--tight dir" id="directory" data-dir data-endpoint={endpoint}>
   <div class="wrap">
     <div class="dir__top">
       <div>
         <p class="kicker">Business directory</p>
-        <h2 class="h2">Businesses using our <em>review link.</em></h2>
+        <h2 class="h2">Find a <em>business.</em></h2>
       </div>
       <p class="muted">Get listed free. <a href="#rl-biz">Make your review link</a>, then check “I want a free backlink.”</p>
     </div>
@@ -22,20 +23,20 @@ const has = !!listings?.length;
       <div class="field"><label for="dir-sort">Sort by</label><select class="select" id="dir-sort" data-dir-sort><option value="category">Category</option><option value="name">Name, A to Z</option></select></div>
     </div>
     <p class="dir__count" role="status" data-dir-count hidden></p>
-    <div class="dir__list" data-dir-list hidden={!has} set:html={directoryHtml(listings ?? [])} />
+    <div class="dir__list" data-dir-list hidden={!has} set:html={directoryHtml(listings)} />
     <button type="button" class="btn btn--ghost dir__more" data-dir-more hidden>Show all</button>
     <div class="dir__first" data-dir-empty hidden={has}>
       <p class="dir__h">Be the first.</p>
       <p class="muted">Your business name and a link to your website could go right here.</p>
       <a class="btn btn--fire" href="#rl-biz">Make my review link</a>
     </div>
-    <p class="dir__fine">One listing per business. We review every website before it’s listed, and we reserve the right to decide which backlinks appear on this site and to remove any listing at any time. We don’t list other marketing companies. A listing isn’t an endorsement, and it never depends on leaving anyone a review.</p>
+    <p class="dir__fine">One listing per business. We review every website before it’s listed, and we reserve the right to decide which backlinks appear on this site and to remove any listing at any time. We don’t list other marketing companies. Some of these businesses are our clients. A listing isn’t an endorsement, and it never depends on leaving anyone a review.</p>
   </div>
 </section>
 <script>
-  import { fetchDirectory, directoryHtml, CATEGORIES, type Listing } from '../../data/directory';
+  import { fetchDirectory, directoryHtml, withClients, CATEGORIES, type Listing } from '../../data/directory';
   const MIN = 6; // the search and sort bar shows from this many listings
-  const MAX = 24; // more than this wait behind "Show all"
+  const MAX = 36; // more than this wait behind "Show all"
   const box = document.querySelector<HTMLElement>('[data-dir]')!;
   const $ = <T extends HTMLElement>(s: string) => box.querySelector<T>(s)!;
   const el = $('[data-dir-list]'), more = $<HTMLButtonElement>('[data-dir-more]'), count = $('[data-dir-count]');
@@ -86,7 +87,7 @@ const has = !!listings?.length;
     io.disconnect();
     const list = await fetchDirectory(box.dataset.endpoint!);
     if (!list) return; // keep what the page was built with
-    items = list;
+    items = withClients(list);
     draw();
   }, { rootMargin: '600px' }).observe(box);
 </script>

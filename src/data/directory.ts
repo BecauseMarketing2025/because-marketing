@@ -12,6 +12,41 @@ export const CATEGORIES = [
   'Technology', 'Travel & events', 'Other',
 ];
 
+/** Clients Brandon picked (Dec 29 2026). They're listed here instead of the Sheet, because approving one there emails the business. */
+const CLIENTS: Listing[] = [
+  { name: 'Austin Custom Pools', url: 'https://www.austincustompools.net/', category: 'Construction & remodeling' },
+  { name: 'Brown Land Services', url: 'https://www.brownlandservicesllc.com/', category: 'Construction & remodeling' },
+  { name: 'Capital Bedding', url: 'https://www.capitalbedding.net/', category: 'Manufacturing & industrial' },
+  { name: 'Elevate Construction', url: 'https://www.elevateconstructionevents.com/', category: 'Construction & remodeling' },
+  { name: 'Elvaé Sleep', url: 'https://www.elvaesleep.com/', category: 'Retail & shopping' },
+  { name: 'ETJ Consulting', url: 'https://www.etjconsultingllc.com/', category: 'Education & childcare' },
+  { name: 'ETJ Ministries', url: 'https://www.etjconsultingllc.com/etj-ministries', category: 'Nonprofits & community' },
+  { name: 'Family Psychiatry of the Woodlands', url: 'https://www.woodlandsfamilypsychiatry.com/', category: 'Health & wellness' },
+  { name: 'Genuine Insurance Solutions', url: 'https://www.genuineinsurancesolutions.com/', category: 'Legal & financial' },
+  { name: 'Golden Dreams Mattress', url: 'https://www.goldendreamsmattress.com/', category: 'Retail & shopping' },
+  { name: 'Gunsmoke Salsa', url: 'https://www.gunsmokesalsa.com/', category: 'Restaurants & food' },
+  { name: 'Halstead', url: 'https://www.halstead.ca/', category: 'Retail & shopping' },
+  { name: 'HS2', url: 'https://www.hs2springs.com/', category: 'Manufacturing & industrial' },
+  { name: 'Levitate Sleep', url: 'https://www.levitate-sleep.com/', category: 'Retail & shopping' },
+  { name: 'Moore Control Systems', url: 'https://www.moore-control.com/', category: 'Manufacturing & industrial' },
+  { name: 'Nüwave', url: 'https://www.nuwavelatex.com/', category: 'Manufacturing & industrial' },
+  { name: 'Plant & Machinery, Inc.', url: 'https://www.pmi-auction.com/', category: 'Manufacturing & industrial' },
+  { name: 'Precise Power Systems', url: 'https://www.precisepowersystems.com/', category: 'Manufacturing & industrial' },
+  { name: 'ProMed Realty', url: 'https://promedrealty.com/', category: 'Real estate' },
+  { name: 'School Safety Solutions', url: 'https://www.schoolsafetysolutionsllc.com/', category: 'Education & childcare' },
+  { name: 'SMFAD Law', url: 'https://www.smfadlaw.com/', category: 'Legal & financial' },
+  { name: 'Tennille, Inc.', url: 'https://www.tennilletx.com/', category: 'Manufacturing & industrial' },
+  { name: 'Texas Pro Fleet', url: 'https://www.texasprofleet.com/', category: 'Automotive' },
+  { name: 'Third Coast', url: 'https://www.third-coast.com/', category: 'Manufacturing & industrial' },
+  { name: 'Truly Guided Plumbing', url: 'https://www.trulyguidedplumbing.com/', category: 'Home services' },
+];
+
+/** Client listings plus the approved ones. A client that also sends in the form is listed once. */
+export function withClients(approved: Listing[]): Listing[] {
+  const ours = new Set(CLIENTS.map((c) => host(c.url)));
+  return [...CLIENTS, ...approved.filter((l) => !ours.has(host(l.url)))];
+}
+
 /** Approved listings, or null when the list can't be reached. */
 export async function fetchDirectory(endpoint: string, ms = 12000): Promise<Listing[] | null> {
   try {
