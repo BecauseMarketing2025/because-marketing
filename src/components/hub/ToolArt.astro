@@ -1,0 +1,99 @@
+---
+// A small moving scene for each tool on the hub's cards. Every scene rests as a finished picture; hovering its card plays it (styles below).
+interface Props { href: string }
+const { href } = Astro.props;
+const id = `ta-${href.replace(/[^a-z]/g, '')}`, fire = `url(#${id})`;
+const dim = 'rgba(255,255,255,.14)', faint = 'rgba(255,255,255,.07)', edge = 'rgba(255,255,255,.22)';
+const pin = 'M0 0c-9-12-14-18-14-26a14 14 0 0 1 28 0c0 8-5 14-14 26Z';
+const star = 'M0-11 3.2-3.8 11-3 5.2 2.2 6.8 10 0 6-6.8 10-5.2 2.2-11-3-3.2-3.8Z';
+---
+<svg class="ta" viewBox="0 0 240 130" aria-hidden="true" focusable="false">
+  <defs><linearGradient id={id} x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff3b1f" /><stop offset=".5" stop-color="#ff6a13" /><stop offset="1" stop-color="#ffc24d" /></linearGradient></defs>
+  {href === '/marketing-roi-calculator' && <>
+    <path d="M36 112h168" stroke={edge} stroke-width="2" stroke-linecap="round" />
+    {[[48, 26], [84, 40], [120, 56], [156, 78]].map(([x, h], i) => <rect class="ta-grow" style={`--i:${i}`} x={x} y={110 - h} width="26" height={h} rx="5" fill={i > 1 ? fire : dim} />)}
+    <path class="ta-draw" pathLength="1" d="M46 72 96 56 130 40 192 14" fill="none" stroke="#ffe08a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path class="ta-pop" d="m180 10 14 3-5 14" fill="none" stroke="#ffe08a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  </>}
+  {href === '/spend-calculator' && <>
+    <path d="M60 106a60 60 0 0 1 120 0" fill="none" stroke={dim} stroke-width="14" stroke-linecap="round" />
+    <path class="ta-draw" pathLength="1" d="M60 106a60 60 0 0 1 97-47" fill="none" stroke={fire} stroke-width="14" stroke-linecap="round" />
+    <g class="ta-needle"><path d="m120 108 30-40" stroke="#fff" stroke-width="5" stroke-linecap="round" /></g><circle cx="120" cy="107" r="9" fill="#fff" />
+    <text x="120" y="42" text-anchor="middle" class="ta-t" fill="#ffe08a" style="font-size:24px" transform="translate(0 -14)">$</text>
+  </>}
+  {href === '/marketing-channel-finder' && <>
+    {[[34, 30], [34, 98], [206, 30], [206, 98]].map(([x, y], i) => <><path class="ta-draw" style={`--i:${i}`} pathLength="1" d={`M120 64 ${x} ${y}`} stroke={i === 2 ? '#ff8a1e' : dim} stroke-width={i === 2 ? 4 : 2.5} stroke-linecap="round" /><circle class={i === 2 ? 'ta-beat' : ''} cx={x} cy={y} r={i === 2 ? 17 : 12} fill={i === 2 ? fire : '#2a2326'} stroke={i === 2 ? 'none' : edge} stroke-width="1.5" /></>)}
+    <path d="m199 30 5 5 9-10" fill="none" stroke="#140700" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="120" cy="64" r="25" fill="#17110f" stroke={fire} stroke-width="4" /><text x="120" y="72" text-anchor="middle" class="ta-t" fill="#fff" style="font-size:22px">You</text>
+  </>}
+  {href === '/site-design-estimator' && <>
+    <rect x="42" y="14" width="156" height="104" rx="11" fill="#0e0c10" stroke={edge} stroke-width="1.5" /><path d="M42 34h156" stroke={dim} stroke-width="1.5" /><g fill={edge}><circle cx="54" cy="24" r="3" /><circle cx="64" cy="24" r="3" /><circle cx="74" cy="24" r="3" /></g>
+    <rect x="56" y="46" width="62" height="9" rx="4.5" fill="#fff" /><rect x="56" y="61" width="48" height="6" rx="3" fill={dim} /><rect x="56" y="71" width="54" height="6" rx="3" fill={dim} /><rect class="ta-beat" x="56" y="88" width="46" height="17" rx="8.5" fill={fire} />
+    {[0, 1, 2].map((i) => <g class="ta-drop" style={`--i:${i}`}><ellipse cx="158" cy={102 - i * 13} rx="22" ry="8" fill="#b8430c" /><ellipse cx="158" cy={98 - i * 13} rx="22" ry="8" fill="#ffae2b" /></g>)}<text x="158" y="77" text-anchor="middle" class="ta-t" fill="#6b2a00" style="font-size:12px">$</text>
+  </>}
+  {href === '/social-media-management-estimator' && <>
+    <circle cx="104" cy="66" r="46" fill="#0e0c10" stroke={dim} stroke-width="9" /><circle class="ta-draw" pathLength="1" cx="104" cy="66" r="46" fill="none" stroke={fire} stroke-width="9" stroke-linecap="round" style="--len:.68" transform="rotate(-90 104 66)" />
+    <path d="M104 66V42" stroke="#fff" stroke-width="5" stroke-linecap="round" /><g class="ta-spin" style="transform-origin:104px 66px"><path d="m104 66 17 10" stroke="#ffae2b" stroke-width="5" stroke-linecap="round" /></g><circle cx="104" cy="66" r="4.5" fill="#fff" />
+    <g class="ta-pop"><path d="M146 18h46a10 10 0 0 1 10 10v18a10 10 0 0 1-10 10h-26l-13 11V56h-7a10 10 0 0 1-10-10V28a10 10 0 0 1 10-10Z" fill={fire} /><path d="M169 48c-9-6-13-10-13-15 0-7 9-9 13-3 4-6 13-4 13 3 0 5-4 9-13 15Z" fill="#fff" /></g>
+  </>}
+  {href === '/seo-traffic-value-calculator' && <>
+    <rect x="34" y="12" width="172" height="24" rx="12" fill="#0e0c10" stroke={edge} stroke-width="1.5" /><circle cx="50" cy="23" r="5" fill="none" stroke="#ffae2b" stroke-width="2.5" /><path d="m54 27 4 4" stroke="#ffae2b" stroke-width="2.5" stroke-linecap="round" /><rect x="66" y="21" width="66" height="6" rx="3" fill={edge} />
+    <g class="ta-rise"><rect x="34" y="46" width="172" height="27" rx="8" fill={fire} /><text x="46" y="65" class="ta-t" fill="#140700" style="font-size:15px">1</text><rect x="64" y="54" width="86" height="5" rx="2.5" fill="#140700" /><rect x="64" y="63" width="56" height="4" rx="2" fill="rgba(20,7,0,.5)" /></g>
+    {[80, 103].map((y, i) => <><rect x="34" y={y} width="172" height="17" rx="6" fill={faint} /><text x="46" y={y + 13} class="ta-t" fill={edge} style="font-size:11px">{i + 2}</text><rect x="64" y={y + 6} width={74 - i * 14} height="5" rx="2.5" fill={dim} /></>)}
+  </>}
+  {href === '/aeo-readiness-score' && <>
+    <rect x="96" y="12" width="110" height="26" rx="13" fill={dim} /><rect x="110" y="22" width="80" height="6" rx="3" fill={edge} />
+    <rect x="58" y="50" width="148" height="66" rx="13" fill="#0e0c10" stroke={fire} stroke-width="2" /><rect x="72" y="64" width="112" height="6" rx="3" fill={dim} /><rect class="ta-wipe" x="72" y="78" width="88" height="13" rx="6.5" fill={fire} /><rect x="72" y="99" width="66" height="6" rx="3" fill={dim} />
+    <path class="ta-beat" d="M36 42c2 13 6 17 18 19-12 2-16 6-18 19-2-13-6-17-18-19 12-2 16-6 18-19Z" fill="#ffc24d" />
+  </>}
+  {href === '/google-review-link-generator' && <>
+    <rect x="40" y="26" width="160" height="80" rx="14" fill="#0e0c10" stroke={edge} stroke-width="1.5" />
+    {[0, 1, 2, 3, 4].map((i) => <path class="ta-star" style={`--i:${i};--x:${68 + i * 26}px`} d={star} transform={`translate(${68 + i * 26} 54) scale(1.05)`} fill="#ffb52e" />)}
+    <rect x="58" y="76" width="124" height="6" rx="3" fill={dim} /><rect x="58" y="88" width="82" height="6" rx="3" fill={dim} />
+  </>}
+  {href === '/google-review-link-generator#directory' && <>
+    <rect x="18" y="32" width="76" height="66" rx="10" fill="#0e0c10" stroke={edge} stroke-width="1.5" /><path d="M18 46h76" stroke={dim} stroke-width="1.5" /><rect x="30" y="56" width="50" height="6" rx="3" fill={dim} /><rect x="30" y="68" width="40" height="8" rx="4" fill={fire} /><rect x="30" y="82" width="46" height="5" rx="2.5" fill={dim} />
+    <rect x="146" y="32" width="76" height="66" rx="10" fill="#0e0c10" stroke={fire} stroke-width="2" /><path d="M146 46h76" stroke={dim} stroke-width="1.5" /><path d="M172 84V68l12-9 12 9v16Z" fill={fire} />
+    <path class="ta-flow" d="M74 72c22-34 66-34 94-6" fill="none" stroke="#ffe08a" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 9" />
+  </>}
+  {href === '/local-map-pack-calculator' && <>
+    <rect x="24" y="14" width="192" height="104" rx="13" fill="#17141a" /><g stroke={faint} stroke-width="9" fill="none"><path d="M24 48h192M24 92h192M74 14v104M168 14v104" /><path d="m24 112 118-98" stroke-width="13" /></g>
+    {[[72, 100], [178, 84]].map(([x, y]) => <g transform={`translate(${x} ${y}) scale(.72)`}><path d={pin} fill="#6d6468" /><circle cy="-26" r="5.5" fill="#17141a" /></g>)}
+    <ellipse cx="124" cy="92" rx="22" ry="7" fill="rgba(255,106,19,.35)" /><g class="ta-hop"><g transform="translate(124 92) scale(1.65)"><path d={pin} fill={fire} /><text y="-21" text-anchor="middle" class="ta-t" fill="#fff" style="font-size:14px">1</text></g></g>
+  </>}
+</svg>
+
+<style is:global>
+  .ta { display: block; width: 100%; height: auto; overflow: visible; }
+  .ta :is(rect, circle, path, g) { transform-box: fill-box; transform-origin: 50% 50%; }
+  .ta g[transform], .ta path[transform], .ta circle[transform] { transform-box: view-box; transform-origin: 0 0; }
+  .ta-t { font-family: var(--display); font-weight: 900; }
+  .ta-draw { stroke-dasharray: var(--len, 1) 2; }
+  .ta-needle { transform-box: view-box !important; transform-origin: 120px 107px !important; }
+  .ta-spin { transform-box: view-box !important; }
+  @media (prefers-reduced-motion: no-preference) {
+    a:is(:hover, :focus-visible) .ta-grow { transform-origin: 50% 100%; animation: taGrow .6s calc(var(--i) * .08s) var(--ease-out) backwards; }
+    a:is(:hover, :focus-visible) .ta-draw { animation: taDraw .9s calc(var(--i, 0) * .08s) var(--ease-out) backwards; }
+    a:is(:hover, :focus-visible) .ta-pop { animation: taPop .5s .45s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+    a:is(:hover, :focus-visible) .ta-beat { animation: taBeat 1s ease-in-out infinite; }
+    a:is(:hover, :focus-visible) .ta-needle { animation: taNeedle 1s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+    a:is(:hover, :focus-visible) .ta-spin { animation: taSpin 2.4s linear infinite; }
+    a:is(:hover, :focus-visible) .ta-drop { animation: taDrop .5s calc(var(--i) * .13s) cubic-bezier(.3, 1.4, .5, 1) backwards; }
+    a:is(:hover, :focus-visible) .ta-rise { animation: taRise .7s var(--ease-out) backwards; }
+    a:is(:hover, :focus-visible) .ta-wipe { transform-origin: 0 50%; animation: taWipe .8s .1s var(--ease-out) backwards; }
+    a:is(:hover, :focus-visible) .ta-star { animation: taFade .3s calc(var(--i) * .11s) backwards; }
+    a:is(:hover, :focus-visible) .ta-flow { animation: taFlow .8s linear infinite; }
+    a:is(:hover, :focus-visible) .ta-hop { animation: taHop .7s var(--ease-out); }
+  }
+  @keyframes taGrow { from { transform: scaleY(0); } }
+  @keyframes taDraw { from { stroke-dasharray: 0 2; } }
+  @keyframes taPop { from { transform: scale(0); opacity: 0; } }
+  @keyframes taBeat { 50% { transform: scale(1.1); } }
+  @keyframes taNeedle { from { transform: rotate(-100deg); } }
+  @keyframes taSpin { to { transform: rotate(360deg); } }
+  @keyframes taDrop { from { transform: translateY(-50px); opacity: 0; } }
+  @keyframes taRise { from { transform: translateY(54px); } }
+  @keyframes taWipe { from { transform: scaleX(0); } }
+  @keyframes taFade { from { opacity: .12; } }
+  @keyframes taFlow { to { stroke-dashoffset: -32; } }
+  @keyframes taHop { 35% { transform: translateY(-20px); } 70% { transform: translateY(0); } 84% { transform: translateY(-6px); } }
+</style>

@@ -4,11 +4,11 @@ import FireCallout from './FireCallout.astro';
 import GraderArt from './GraderArt.astro';
 import { GRADER } from '../data/site';
 
-interface Props { variant: 'strip' | 'card' }
-const { variant } = Astro.props;
+interface Props { variant: 'strip' | 'card'; place?: string } // `place` when it's used outside the menu, so its art has its own gradient
+const { variant, place = 'menu' } = Astro.props;
 ---
-<FireCallout class="grader-callout" variant={variant} href={GRADER} tag="Free, no email needed" title="What grade does your website get?" text="Enter your web address. In about 30 seconds you’ll see your grade and what to fix first." go="Grade my website">
-  <GraderArt slot="art" id={variant} />
+<FireCallout class={`grader-callout grader-callout--${place}`} variant={variant} href={GRADER} tag="Free, no email needed" title="What grade does your website get?" text="Enter your web address. In about 30 seconds you’ll see your grade and what to fix first." go="Grade my website">
+  <GraderArt slot="art" id={`${place}-${variant}`} />
 </FireCallout>
 
 <style is:global>

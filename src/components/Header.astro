@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { SERVICES, SERVICE_GROUPS as groups, TOOLS, TOOL_GROUPS, GRADER, EXPLAINERS_LINK as xp, RESOURCES, SITE } from '../data/site';
+import { SERVICES, SERVICE_GROUPS as groups, TOOLS, TOOL_GROUPS, GRADER, EXPLAINERS_LINK as xp, HUB_LAUNCHED, RESOURCES, SITE } from '../data/site';
 import { LISTED as WORK } from '../data/work';
 import { u } from '../data/url';
 import ShopCallout from './ShopCallout.astro';
@@ -51,6 +51,8 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
 
     <div class="hdr__cta">
       <button class="hdr__search" type="button" data-search-open aria-haspopup="dialog" aria-label="Search the site" title="Search"><Icon name="search" /></button>
+      {/* Until the hub launches, only people already signed in see it. */}
+      <a class="hdr__hub" href={u('/hub')} data-hub-link hidden={!HUB_LAUNCHED} title="Your free hub"><Icon name="hub" /><span class="sr-only" data-hub-label>Your free hub: sign in</span></a>
       <a class="hdr__phone" href={SITE.phoneHref}><Icon name="phone" /><span>{SITE.phone}</span></a>
       <a class="btn btn--fire btn--sm hdr__start" href={u('/project-submit-form')} aria-label="Start a project"><Icon name="rocket" /><span>Start a project</span></a>
       {shopVisible && <button class="hdr__cart" type="button" data-cart-open hidden><Icon name="bag" /><span data-cart-count></span></button>}
@@ -211,6 +213,7 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
         <button type="button" data-chat-open aria-haspopup="dialog" aria-expanded="false" aria-controls="bmc-panel"><Icon name="chat" /> Chat with us</button>
         <button type="button" data-a11y-open aria-haspopup="dialog" aria-expanded="false" aria-controls="a11y-panel"><Icon name="access" /> Accessibility</button>
       </div>
+      <a class="mm__hub" href={u('/hub')} data-hub-link hidden={!HUB_LAUNCHED}><span class="icon"><Icon name="hub" /></span><span><strong>My hub</strong><small>Free guide, video training and your signatures</small></span><Icon name="arrow" /></a>
       {shopVisible && <ShopCallout variant="card" />}
       <details class="mm__group">
         <summary>Services</summary>
@@ -244,6 +247,19 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
   </div>
 </header>
 
+<script>
+  // The hub icon lights up for somebody who's signed in on this browser.
+  const mark = () => {
+    let on = false;
+    try { on = !!localStorage.getItem('bm-hub'); } catch { /* private window */ }
+    document.querySelectorAll<HTMLElement>('[data-hub-link]').forEach((a) => { a.classList.toggle('is-in', on); if (on) a.hidden = false; });
+    const l = document.querySelector('[data-hub-label]');
+    if (l) l.textContent = on ? 'Your hub' : 'Your free hub: sign in';
+  };
+  mark();
+  addEventListener('bm-hub', mark);
+</script>
+
 <style>
   /* A plain dim, not a blur: blurring the whole window had to be redone on every frame of the menu's motion. */
   .hdr-blur { position: fixed; inset: 0; z-index: 99; visibility: hidden; opacity: 0; background: rgba(8, 7, 9, .62); transition: opacity .2s var(--ease-out), visibility 0s .2s; }
@@ -275,6 +291,13 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
   .hdr__search { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); color: var(--ink); transition: background .2s, border-color .2s; }
   .hdr__search:hover { background: rgba(255,255,255,.09); border-color: rgba(255,106,19,.6); }
   .hdr__search :global(svg) { width: 20px; height: 20px; }
+  .hdr__hub { position: relative; flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); color: var(--ink); transition: background .2s, border-color .2s; }
+  .hdr__hub[hidden], .mm__hub[hidden] { display: none; }
+  .hdr__hub:hover { background: rgba(255,255,255,.09); border-color: rgba(255,106,19,.6); }
+  .hdr__hub :global(svg) { width: 21px; height: 21px; }
+  .hdr__hub.is-in { border-color: transparent; background: var(--fire); color: #140700; }
+  .mm__hub { display: grid; grid-template-columns: 44px 1fr 18px; align-items: center; gap: 14px; margin-bottom: 14px; padding: 14px 18px 14px 14px; border: 1px solid rgba(255, 106, 19, .5); border-radius: 18px; background: rgba(255, 106, 19, .12); text-decoration: none; }
+  .mm__hub strong { display: block; font: 850 19px/1.2 var(--display); } .mm__hub small { color: var(--ink-2); font-size: 14px; line-height: 1.35; } .mm__hub > :global(svg) { width: 18px; height: 18px; color: var(--fire-3); }
   .hdr__cart { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); color: var(--ink); cursor: pointer; }
   .hdr__cart[hidden] { display: none; }
   .hdr__cart :global(svg) { width: 21px; height: 21px; }
@@ -435,6 +458,7 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
     .hdr__start span { display: none; }
     .hdr__start :global(svg) { display: block; width: 23px; height: 23px; }
   }
+  @media (max-width: 960px) { .hdr__hub { display: none; } } /* it's at the top of the menu there */
   @media (max-width: 440px) { .hdr__bar { gap: 12px; } }
   /* No room for four buttons on a small phone: while the bag shows, search is at the top of the menu instead. */
   @media (max-width: 410px) { .hdr__search:has(~ .hdr__cart:not([hidden])) { display: none; } }

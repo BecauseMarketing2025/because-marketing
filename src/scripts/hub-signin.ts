@@ -38,6 +38,7 @@ export function signInForm(root: HTMLElement, opts: { returnTo: string; done: (m
     el('line').hidden = !s.line;
     root.querySelectorAll<HTMLElement>('[data-f]').forEach((f) => { f.hidden = !s.show.includes(f.dataset.f!); });
     el('google-part').hidden = !s.show.includes('google');
+    el('why').hidden = next !== 'up';
     submit.hidden = !s.submit;
     submit.textContent = s.submit ?? '';
     el('swap').textContent = s.swap!;
@@ -58,6 +59,17 @@ export function signInForm(root: HTMLElement, opts: { returnTo: string; done: (m
     b.setAttribute('aria-busy', 'true');
     try { await run(); } catch (err) { console.warn('Hub sign-in:', err); error.textContent = say(err); } finally { b.disabled = false; b.removeAttribute('aria-busy'); }
   }
+
+  // "Why am I signing up?": opens on hover, tap or keyboard. Escape or a tap elsewhere closes it.
+  const why = el('why'), ask = why.querySelector<HTMLButtonElement>('[data-why]')!, tip = why.querySelector<HTMLElement>('[data-why-tip]')!;
+  let pinned = false;
+  const tell = (on: boolean) => { tip.hidden = !on; ask.setAttribute('aria-expanded', String(on)); if (!on) pinned = false; };
+  why.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') tell(true); });
+  why.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !pinned) tell(false); });
+  ask.addEventListener('click', () => { const on = !pinned; tell(on); pinned = on; });
+  why.addEventListener('focusout', (e) => { if (!why.contains(e.relatedTarget as Node)) tell(false); });
+  why.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !tip.hidden) { e.preventDefault(); e.stopPropagation(); tell(false); } });
+  document.addEventListener('pointerdown', (e) => { if (!why.contains(e.target as Node)) tell(false); });
 
   form.addEventListener('input', (e) => (e.target as HTMLElement).removeAttribute('aria-invalid'));
   form.addEventListener('focusin', () => { loadCaptcha().catch(() => {}); }, { once: true });
