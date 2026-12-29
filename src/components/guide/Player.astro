@@ -1,26 +1,18 @@
 ---
-// A stage's videos: one player and, when there's more than one, a list to pick from. Podcast clips are tall, so they sit side by side.
+// A stage's videos: one player and, when there's more than one, a list to pick from. Podcast clips are tall YouTube Shorts and play inside the same wide frame.
 // Buttons, not links: scripts/guide.ts plays each video in place and nothing should ever open another page.
 import { VIDEOS, clock, filePath, embedUrl, type Video } from '../../data/videos';
 import { u } from '../../data/url';
 
 const { slugs } = Astro.props as { slugs: string[] };
 const list = slugs.map((s) => VIDEOS.find((v) => v.slug === s) ?? (() => { throw new Error(`Guide video not in data/videos.ts: ${s}`); })());
-const tall = !!list[0].vertical;
 const poster = (v: Video) => u(`/videos/thumbs/${v.vertical ? `podcast-${v.slug}-tall.jpg` : v.thumb}`);
-const small = (v: Video) => u(`/videos/thumbs/${v.thumb!.replace('.jpg', '-s.jpg')}`);
+const small = (v: Video) => u(v.vertical ? `/videos/cards/${v.slug}.webp` : `/videos/thumbs/${v.thumb!.replace('.jpg', '-s.jpg')}`);
 const data = (v: Video) => ({
   'data-gv': v.youtube ? undefined : u(filePath(v)), 'data-gv-yt': v.youtube && embedUrl(v), 'data-gv-poster': poster(v),
   'data-gv-cc': v.captions && u(v.captions), 'data-gv-name': v.title,
 });
 ---
-{tall ? (
-  <div class="gp gp--tall">
-    {list.map((v) => (
-      <div class="gp__frame"><button type="button" class="gp__play" {...data(v)} aria-label={`Play ${v.title}, ${clock(v.seconds)}`}><img src={poster(v)} alt="" width="720" height="1280" loading="lazy" decoding="async" /><i>{clock(v.seconds)}</i></button></div>
-    ))}
-  </div>
-) : (
   <div class="gp" data-gp>
     <div class="gp__frame"><button type="button" class="gp__play" {...data(list[0])} aria-label={`Play ${list[0].title}, ${clock(list[0].seconds)}`}><img src={poster(list[0])} alt="" width="1280" height="720" loading="lazy" decoding="async" /><i>{clock(list[0].seconds)}</i></button></div>
     {list.length > 1 && (
@@ -29,11 +21,8 @@ const data = (v: Video) => ({
       </ul>
     )}
   </div>
-)}
 <style>
-  .gp--tall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 20px); }
   .gp__frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-lg); background: #000; border: 1px solid var(--line-2); box-shadow: 0 50px 100px -50px rgba(255, 90, 20, .4), var(--shadow); }
-  .gp--tall .gp__frame { aspect-ratio: 9 / 16; border-radius: var(--radius); }
   .gp__play { position: absolute; inset: 0; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
   .gp__play:focus-visible { outline: 3px solid var(--fire-3); outline-offset: -5px; }
   .gp__play img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
@@ -41,7 +30,6 @@ const data = (v: Video) => ({
   .gp__play::before { content: ''; position: absolute; z-index: 1; left: 50%; top: 50%; width: clamp(56px, 6vw, 80px); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 7v10l8-5z' fill='%23140700'/%3E%3C/svg%3E") center / 100%, var(--fire); box-shadow: 0 14px 40px rgba(0, 0, 0, .45); transition: transform .3s var(--ease-out); }
   .gp__play:hover::before { transform: translate(-50%, -50%) scale(1.08); }
   .gp__play i { position: absolute; right: 12px; bottom: 12px; padding: 6px 9px; border-radius: 8px; background: rgba(0, 0, 0, .78); color: #fff; font: 700 13px/1 var(--body); }
-  .gp--tall .gp__play i { bottom: auto; top: 12px; }
   .gp__frame :global(video), .gp__frame :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; background: #000; }
   .gp__list { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 12px; margin: 14px 0 0; padding: 0; list-style: none; }
   .gp__list button { display: grid; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; gap: 8px; font: 600 13.5px/1.3 var(--body); color: var(--ink-2); }

@@ -19,7 +19,7 @@ export const GUIDE_LOCK = 'e8fb5ddc988f6a156cbe96a51375bceed3b2012fa21619cee6dc7
 
 export const STAGES: Stage[] = [
   { id: 'purpose', n: '1', short: 'Purpose', title: 'Purpose & goals', line: 'Know why you exist, where you’re headed and what the trip is worth.',
-    videos: ['work-on-your-business-not-in-it', 'how-i-define-success'],
+    videos: ['purpose-and-goals-explainer', 'work-on-your-business-not-in-it', 'how-i-define-success'],
     points: [
       ['Find your because', 'Ask “why?” five times. “We fix leaks” turns into “we make sure no family is surprised.” That second one is why customers stay.'],
       ['Set goals that steer', '“Get more customers” can’t be planned. “Book 20 new service contracts by June 30” can.'],
@@ -28,7 +28,7 @@ export const STAGES: Stage[] = [
     tool: 'How many leads do you need?', action: 'Write your because in one sentence, then set one goal with a number and a date.', sheets: 'Worksheets 1 and 2',
     more: { href: '/spend-calculator', label: 'Fine-tune your budget' } },
   { id: 'customer', n: '2', short: 'Customer', title: 'Customer & positioning', line: 'Get specific about who you serve and why you’re the obvious choice.',
-    videos: ['how-to-find-your-usp', 'why-customers-trust-the-specialist'],
+    videos: ['customer-and-positioning-explainer', 'how-to-find-your-usp', 'why-customers-trust-the-specialist'],
     points: [
       ['Start with your best five customers', 'The ones who pay well, refer others and are a pleasure to serve. What they have in common is your profile.'],
       ['Know the job they’re hiring you for', 'A homeowner with water on the floor isn’t shopping for plumbing. They want the panic to stop, fairly and fast.'],
