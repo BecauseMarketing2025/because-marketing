@@ -21,6 +21,7 @@ const lessons = TRACKS.flatMap((t) => t.videos);
 const minutes = Math.round(lessons.reduce((n, v) => n + v.seconds, 0) / 60);
 const pitch = [
   ['mail', 'Your email signatures', 'Save them, change them and copy them again whenever something changes.'],
+  ['qr', 'QR codes that count scans', 'See how many people scan your signs and flyers, and change where a code goes after it’s printed.'],
   ['bolt', 'Every free tool', 'The website grader, calculators and review link maker in one place.'],
   ['play', 'Fire Insights', `${lessons.length} short videos on getting found, looking the part and closing the sale. We keep your place.`],
   ['book', `The $${GUIDE.price} strategy guide, free`, 'Seven stages, 16 videos and 11 worksheets. Open it the minute you join.'],
@@ -29,9 +30,9 @@ const pitch = [
 // Kept out of the buttons' own attributes: ad and content blockers hide things by the words in those ("billboard").
 const films = Object.fromEntries(lessons.map((v) => [v.slug, { src: u(filePath(v)), cc: v.captions ? u(v.captions) : '', poster: u(v.kind === 'explainer' ? cardImg(v) : `/videos/thumbs/${v.poster}`), tall: !!v.vertical, title: v.title, text: v.summary, next: u(v.next.href), nextLabel: v.next.label }]));
 const small = (v: (typeof lessons)[number]) => u(v.kind === 'explainer' ? cardImg(v).replace('.jpg', '-s.jpg') : cardImg(v));
-// The grader has its own banner, the signature designer has the top of the page, and the phone number tool works right there.
-const tools = TOOLS.filter((t) => t.href !== GRADER && t.href !== '/email-signature-designer' && t.href !== PHONE_WORDS);
-const nav = [['guide', 'Guide'], ['profile', 'My profile'], ['signatures', 'Signatures'], ['reviews-page', 'Reviews page'], ['tools', 'Tools'], ['fire-insights', 'Fire Insights'], ...(shopVisible ? [['favorites', 'Favorites']] : []), ['purchases', 'Purchases']];
+// The grader has its own banner, the signature designer and QR codes have their own sections, and the phone number tool works right there.
+const tools = TOOLS.filter((t) => t.href !== GRADER && t.href !== '/email-signature-designer' && t.href !== '/qr-code-generator' && t.href !== PHONE_WORDS);
+const nav = [['guide', 'Guide'], ['profile', 'My profile'], ['signatures', 'Signatures'], ['qr-codes', 'QR codes'], ['reviews-page', 'Reviews page'], ['tools', 'Tools'], ['fire-insights', 'Fire Insights'], ...(shopVisible ? [['favorites', 'Favorites']] : []), ['purchases', 'Purchases']];
 const builders = [
   ['WordPress', 'Add a new page, then add a Custom HTML block. Paste the code and publish.'],
   ['Squarespace', 'Add a blank page, then add a Code block set to HTML. Paste the code and save.'],
@@ -129,6 +130,18 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
           <div class="hub__empty" data-no-sigs hidden>
             <p><strong>Nothing saved yet.</strong> Pick a design, add your details and press Save to my hub. It lands here.</p>
             <a class="btn btn--fire btn--sm" href={u('/email-signature-designer')}>Design my signature</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section--tight" id="qr-codes">
+        <div class="wrap">
+          <div class="hub__head"><div><h2 class="h2">My QR codes</h2><p class="muted">Every scan is counted here. Change where a code goes and the printed ones follow.</p></div><a class="btn btn--ghost btn--sm" href={u('/qr-code-generator')} data-more-codes hidden>Make another code</a></div>
+          <p class="hub__say" role="status" data-say="qr-codes"></p>
+          <div class="codes" data-codes></div>
+          <div class="hub__empty" data-no-codes hidden>
+            <p><strong>No trackable codes yet.</strong> Make one for a sign, flyer or truck and see how many people scan it, when, and roughly where.</p>
+            <a class="btn btn--fire btn--sm" href={u('/qr-code-generator')}>Make a QR code</a>
           </div>
         </div>
       </section>
@@ -234,6 +247,21 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
       <h2 class="h3" id="hub-ask-title" data-ask-title></h2><p data-ask-text></p>
       <div class="btn-row"><button class="btn btn--fire btn--sm" type="button" data-ask-yes></button><button class="btn btn--ghost btn--sm" type="button" data-close>Keep it</button></div>
     </dialog>
+    <dialog class="hd hd--scans" data-report aria-labelledby="hub-report-title">
+      <button class="hd__x" type="button" data-close aria-label="Close"><Icon name="x" /></button>
+      <h2 class="h3" id="hub-report-title" data-r="name"></h2>
+      <p class="scans__sum"><strong data-r="total"></strong> <span data-r="last"></span></p>
+      <h3 id="scans-days">Last 30 days</h3><div class="bars" data-r="days"></div>
+      <h3 id="scans-hours">Time of day</h3><div class="bars" data-r="hours"></div>
+      <div class="scans__two"><div><h3>Device</h3><ul data-r="devices"></ul></div><div><h3>Place</h3><ul data-r="places"></ul></div></div>
+      <p class="muted">Times are local to the person scanning. Places come from their internet connection, so they’re rough, and cell phones can show up a city or two away.</p>
+      <div class="btn-row"><button class="btn btn--ghost btn--sm" type="button" data-r="csv">Download the numbers</button></div>
+    </dialog>
+    <template data-code-card>
+      <article class="card code"><div class="code__pic" role="img"></div><div class="code__text"><h3></h3><a class="code__to" target="_blank" rel="noopener"></a><p><strong></strong> <span></span></p>
+        <div class="btn-row"><button class="btn btn--fire btn--sm" type="button" data-a="scans">See scans</button><button class="btn btn--ghost btn--sm" type="button" data-a="png">Download</button></div>
+        <div class="code__more"><a class="hub__link" data-a="edit">Change it</a><button class="hub__link" type="button" data-a="delete">Delete</button></div></div></article>
+    </template>
     <template data-buy-card>
       <article class="card buy"><header><h3></h3><small></small></header><ul></ul><footer><span>Total</span><strong></strong></footer><div class="btn-row" hidden><button class="btn btn--fire btn--sm" type="button" data-a="yes">Yes, add it</button><button class="hub__link" type="button" data-a="no">Not mine</button></div></article>
     </template>
@@ -250,9 +278,10 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
 <script>
   import { buildSignature, webUrl } from '../data/signature';
   import { FIELDS, LINKS, pageReady, readBusiness, reviewsBlock, reviewsPage } from '../data/business';
+  import { download, fileName, png, QR_TOOL, scanUrl, svg, type QrCode } from '../data/qr';
   import { favs } from '../scripts/fav-store';
   import { copySignature } from '../scripts/copy-signature';
-  import { deleteAccount, finishGoogle, guidePdf, HubError, letGo, loadProfile, me, purchases, removeSignature, savePurchase, signatures, signedIn, signOut, updateProfile, waitingPurchases, type Member, type Profile, type Purchase } from '../scripts/hub';
+  import { deleteAccount, finishGoogle, guidePdf, HubError, letGo, loadProfile, me, purchases, qrCodes, removeQr, removeSignature, savePurchase, signatures, signedIn, signOut, updateProfile, waitingPurchases, type Member, type Profile, type Purchase } from '../scripts/hub';
   import { say, signInForm, track } from '../scripts/hub-signin';
 
   const root = document.querySelector<HTMLElement>('[data-hub]')!, base = root.dataset.base!;
@@ -305,6 +334,96 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
     s.style.zoom = String(Math.min(1, (p.clientWidth - 40) / s.offsetWidth));
   });
   addEventListener('resize', fit);
+
+  // ---- QR codes ----
+  const some = (n: number) => `${n.toLocaleString('en-US')} ${n === 1 ? 'scan' : 'scans'}`;
+  const moment = (iso: string) => { const d = new Date(iso); return iso && !Number.isNaN(+d) ? d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''; };
+  async function drawCodes() {
+    const list = await qrCodes();
+    q('[data-codes]').replaceChildren(...list.map((c) => {
+      const card = (q<HTMLTemplateElement>('[data-code-card]').content.cloneNode(true) as DocumentFragment).firstElementChild as HTMLElement;
+      const pic = q('.code__pic', card), to = q<HTMLAnchorElement>('.code__to', card), when = moment(c.last);
+      pic.innerHTML = svg(scanUrl(c.id), c.look);
+      pic.setAttribute('aria-label', `QR code: ${c.name}`);
+      q('h3', card).textContent = c.name;
+      const safe = webUrl(c.to);
+      to.textContent = c.to.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') || 'No address set';
+      if (safe) to.href = safe;
+      q('p strong', card).textContent = some(c.scans);
+      q('p span', card).textContent = when ? `Last one ${when}` : 'Scan it once to test it.';
+      const b = (a: string) => q(`[data-a="${a}"]`, card);
+      ([['scans', 'See scans of'], ['png', 'Download'], ['edit', 'Change'], ['delete', 'Delete']] as const).forEach(([a, l]) => b(a).setAttribute('aria-label', `${l} ${c.name}`));
+      b('scans').addEventListener('click', () => showScans(c));
+      b('png').addEventListener('click', async () => { const p = await png(scanUrl(c.id), c.look); if (p) download(p, `${fileName(c.name)}.png`); track('qr_download'); });
+      (b('edit') as HTMLAnchorElement).href = `${base}${QR_TOOL}?edit=${encodeURIComponent(c.id)}`;
+      b('delete').addEventListener('click', () => ask('Delete this QR code?', `“${c.name}” and its scan counts will be gone for good. Any printed copies will stop working. To point it somewhere else, choose Change it instead.`, 'Delete it', async () => {
+        try { await removeQr(c.id); await drawCodes(); tell('qr-codes', 'Deleted.'); } catch (err) { failed('qr-codes', err); }
+      }));
+      return card;
+    }));
+    q('[data-no-codes]').hidden = !!list.length;
+    q('[data-more-codes]').hidden = !list.length;
+  }
+  const report = q<HTMLDialogElement>('[data-report]'), part = (s: string) => q(`[data-r="${s}"]`);
+  /** Columns with the top of the scale and a few labels under them. Every column says its number on hover, tap or keyboard focus. */
+  function columns(box: HTMLElement, by: string, rows: { label: string; long: string; n: number }[]) {
+    const top = Math.max(1, ...rows.map((r) => r.n)), tip = document.createElement('output');
+    const col = rows.map((r) => {
+      const c = document.createElement('i'), fill = document.createElement('b');
+      c.dataset.n = `${r.long}: ${some(r.n)}`;
+      fill.style.height = r.n ? `max(4px, ${(r.n / top) * 100}%)` : '0';
+      c.append(fill, Object.assign(document.createElement('small'), { textContent: r.label }));
+      return c;
+    });
+    const plot = document.createElement('div');
+    plot.className = 'bars__plot'; plot.tabIndex = 0;
+    plot.setAttribute('role', 'group'); plot.setAttribute('aria-labelledby', by);
+    plot.append(...col);
+    let at = -1;
+    const show = (n: number) => { col[at]?.classList.remove('is-on'); at = n; const c = col[n]; tip.textContent = c?.dataset.n ?? ''; tip.hidden = !c; if (!c) return; c.classList.add('is-on'); const w = plot.clientWidth, half = tip.offsetWidth / 2; tip.style.left = `${Math.min(w - half, Math.max(half, c.offsetLeft + c.offsetWidth / 2))}px`; };
+    const point = (e: PointerEvent) => show(col.indexOf((e.target as HTMLElement).closest('i')!));
+    plot.addEventListener('pointermove', point); plot.addEventListener('pointerdown', point);
+    plot.addEventListener('pointerleave', () => show(-1)); plot.addEventListener('blur', () => show(-1));
+    plot.addEventListener('focus', () => { if (plot.matches(':focus-visible')) show(col.length - 1); });
+    plot.addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); show(Math.max(0, Math.min(col.length - 1, (at < 0 ? col.length : at) + d))); } });
+    tip.hidden = true;
+    box.replaceChildren(Object.assign(document.createElement('span'), { className: 'bars__top', textContent: String(top) }), plot, tip);
+  }
+  function rowsOf(box: HTMLElement, all: Record<string, number>, most = 6) {
+    const list = Object.entries(all).sort((a, b) => b[1] - a[1]), rest = list.slice(most).reduce((n, [, x]) => n + x, 0);
+    const rows = rest ? [...list.slice(0, most), ['Everywhere else', rest] as [string, number]] : list, top = Math.max(1, ...rows.map(([, n]) => n));
+    box.replaceChildren(...rows.map(([label, n]) => {
+      const li = document.createElement('li'), bar = document.createElement('i');
+      bar.style.width = `${(n / top) * 100}%`;
+      li.append(Object.assign(document.createElement('span'), { textContent: label }), Object.assign(document.createElement('strong'), { textContent: n.toLocaleString('en-US') }), bar);
+      return li;
+    }));
+    if (!rows.length) box.append(Object.assign(document.createElement('li'), { textContent: 'Nothing yet.' }));
+  }
+  let open1: QrCode;
+  const hourName = (h: number) => `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`;
+  function showScans(c: QrCode) {
+    open1 = c;
+    part('name').textContent = c.name;
+    part('total').textContent = some(c.scans);
+    const when = moment(c.last);
+    part('last').textContent = when ? `Last one ${when}` : 'Nobody has scanned it yet.';
+    report.showModal();
+    const today = new Date();
+    columns(part('days'), 'scans-days', Array.from({ length: 30 }, (_, i) => {
+      const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 29 + i), key = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+      return { n: c.days[key] ?? 0, label: (29 - i) % 7 ? '' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), long: d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) };
+    }));
+    columns(part('hours'), 'scans-hours', Array.from({ length: 24 }, (_, h) => ({ n: c.hours[h] ?? 0, label: h % 6 ? '' : hourName(h), long: hourName(h) })));
+    rowsOf(part('devices'), c.devices);
+    rowsOf(part('places'), c.places);
+    track('qr_scans_viewed');
+  }
+  part('csv').addEventListener('click', () => {
+    const c = open1, cell = (s: string) => `"${s.replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
+    const rows = [['Group', 'Item', 'Scans'], ...Object.entries(c.days).sort().map(([k, n]) => ['Day', k, n]), ...Object.entries(c.hours).sort((a, b) => +a[0] - +b[0]).map(([k, n]) => ['Hour', hourName(+k), n]), ...Object.entries(c.devices).map(([k, n]) => ['Device', k, n]), ...Object.entries(c.places).map(([k, n]) => ['Place', k, n])];
+    download(new Blob([`\ufeff${rows.map((r) => r.map((x) => (typeof x === 'number' ? x : cell(x))).join(',')).join('\r\n')}`], { type: 'text/csv' }), `${fileName(c.name)}-scans.csv`);
+  });
 
   // ---- Fire Insights ----
   const watched = () => lessons.filter((l) => profile.watched.includes(l.dataset.lesson!));
@@ -498,7 +617,7 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
     box.showModal();
   }
   q('[data-ask-yes]').addEventListener('click', () => { box.close(); yes(); });
-  [film, box].forEach((d) => {
+  [film, box, report].forEach((d) => {
     d.querySelector('[data-close]')!.addEventListener('click', () => d.close());
     d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
   });
@@ -516,7 +635,7 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
     scrollTo({ top: 0, behavior: 'instant' });
   }
   q('[data-out]').addEventListener('click', leave);
-  q('[data-delete]').addEventListener('click', () => ask('Delete your account?', 'Your profile, saved signatures, favorites, watched videos, purchase list and account will be erased. This can’t be undone. Signatures already in your email keep working.', 'Delete everything', async () => {
+  q('[data-delete]').addEventListener('click', () => ask('Delete your account?', 'Your profile, saved signatures, trackable QR codes, favorites, watched videos, purchase list and account will be erased. This can’t be undone. Printed trackable codes will stop working. Signatures already in your email keep working.', 'Delete everything', async () => {
     tell('account', 'Deleting…');
     try { await saving; await deleteAccount(); tell('account', ''); leave(); form.go('up', false); } catch (err) { failed('account', err); }
   }));
@@ -535,8 +654,11 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
     loadPdf();
     tell('purchases', 'Loading…');
     drawPurchases().then(() => tell('purchases', ''), (err) => failed('purchases', err));
+    tell('qr-codes', 'Loading…');
+    const codes = drawCodes().then(() => tell('qr-codes', ''), (err) => failed('qr-codes', err));
     if (focus) { scrollTo({ top: 0, behavior: 'instant' }); q('[data-hello]').focus({ preventScroll: true }); }
     try { await drawSignatures(); tell('signatures', ''); } catch (err) { failed('signatures', err); }
+    await codes;
     if (!focus && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
   }
   const form = signInForm(q('[data-signin]'), { returnTo: '/hub', done: open });
@@ -586,6 +708,23 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
   .hub :global(.sig__foot h3) { margin: 0; font: 700 17px/1.3 var(--body); overflow-wrap: anywhere; }
   .hub :global(.sig__foot small) { color: var(--muted); }
   .hub__link, .hub :global(.hub__link) { padding: 10px 4px; border: 0; background: none; color: var(--ink-2); font: 600 14px/1.3 var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .codes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 20px; margin-top: 24px; } .codes:empty { display: none; }
+  .hub :global(.code) { display: grid; grid-template-columns: 168px minmax(0, 1fr); align-items: start; gap: 22px; padding: 20px; }
+  .hub :global(.code__pic) { overflow: hidden; border-radius: 14px; } .hub :global(.code__pic svg) { display: block; width: 100%; height: auto; }
+  .hub :global(.code h3) { margin: 0; font: 850 21px/1.2 var(--display); overflow-wrap: anywhere; } .hub :global(.code__to) { display: block; margin-top: 6px; overflow: hidden; color: var(--ink-2); font-size: 14.5px; white-space: nowrap; text-overflow: ellipsis; }
+  .hub :global(.code p) { margin: 14px 0 16px; } .hub :global(.code p strong) { display: block; font: 850 26px/1.1 var(--display); } .hub :global(.code p span) { color: var(--muted); font-size: 14px; }
+  .hub :global(.code__more) { display: flex; gap: 14px; margin-top: 6px; }
+  .hd.hd--scans { width: min(760px, calc(100vw - 28px)); padding: clamp(20px, 4vw, 34px); } .hd--scans > h2 { margin: 0; padding-right: 50px; overflow-wrap: anywhere; } .hd--scans h3 { margin: 26px 0 12px; font: 700 15px/1.2 var(--body); } .hd--scans > .muted { font-size: 14px; margin: 24px 0 18px; }
+  .scans__sum { margin: 10px 0 0; } .scans__sum strong { display: block; font: 850 clamp(34px, 5vw, 48px)/1.1 var(--display); color: var(--ink); }
+  .bars { position: relative; } .bars__top, .bars :global(.bars__top) { position: absolute; right: 0; top: -20px; color: var(--muted); font-size: 12.5px; }
+  .bars :global(.bars__plot) { position: relative; display: flex; height: 118px; margin-bottom: 50px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line-2); }
+  .bars :global(i) { position: relative; flex: 1; min-width: 0; display: flex; align-items: flex-end; padding: 0 1px; }
+  .bars :global(b) { width: 100%; max-width: 24px; margin-inline: auto; border-radius: 4px 4px 0 0; background: var(--fire-2); } .bars :global(.is-on) { background: rgba(246, 242, 236, .08); } .bars :global(.is-on b) { background: var(--fire-3); }
+  .bars :global(small) { position: absolute; top: calc(100% + 7px); left: 50%; translate: -50% 0; color: var(--muted); font: 500 12.5px/1 var(--body); white-space: nowrap; pointer-events: none; } .bars :global(i:first-child small) { left: 0; translate: 0 0; } .bars :global(i:last-child small) { left: auto; right: 0; translate: 0 0; }
+  .bars :global(output) { position: absolute; bottom: calc(100% + 2px); translate: -50% 0; padding: 7px 10px; border-radius: 8px; background: var(--ink); color: #140700; font: 700 13px/1 var(--body); white-space: nowrap; pointer-events: none; }
+  .scans__two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin-top: -20px; } .scans__two ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .scans__two :global(li) { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 14.5px; color: var(--ink-2); } .scans__two :global(li strong) { color: var(--ink); font-variant-numeric: tabular-nums; } .scans__two :global(li i) { height: 8px; border-radius: 0 4px 4px 0; background: var(--fire-2); }
+  @media (max-width: 560px) { .hub :global(.code) { grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 16px; } .scans__two { grid-template-columns: minmax(0, 1fr); } }
   .hub__empty { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 24px; padding: 28px; border: 1px dashed var(--line-2); border-radius: var(--radius); }
   .hub__empty p { margin: 0; color: var(--ink-2); max-width: 56ch; } .hub__empty strong { color: var(--ink); }
   .hub__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; }
