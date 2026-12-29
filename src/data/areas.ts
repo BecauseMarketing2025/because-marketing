@@ -20,6 +20,8 @@ export type AreaPage = {
   answer: string;
   /** What makes the place itself different. */
   local: { h: string; html: string }[];
+  /** Local SEO in this place. Only for areas where people search for it; write each one from scratch. */
+  seo?: { h: string; html: string };
   /** How we help businesses there. */
   plays: { name: string; text: string; href: string }[];
   /** A campaign that would only make sense in this place. */
@@ -41,7 +43,7 @@ const seo = '/services/seo', web = '/websites', ads = '/services/paid-advertisin
 export const AREAS: AreaPage[] = [
   {
     slug: 'pearland', name: 'Pearland', county: 'Brazoria County', lat: 29.563, lng: -95.286, zips: ['77581', '77584', '77588'],
-    title: 'Pearland Marketing Agency | SEO & Web Design in Pearland, TX',
+    title: 'Pearland SEO & Marketing Agency | Because Marketing',
     description: 'Marketing for Pearland, TX businesses: local SEO, websites, Google Ads and social media for Shadow Creek Ranch, Silverlake, Broadway and the 288 corridor.',
     headline: 'Pearland grew up fast. <em>Your marketing should too.</em>',
     lead: 'Websites, SEO and ads for businesses from Old Townsite to Shadow Creek Ranch, from a Houston team that knows Broadway is a very long street.',
@@ -50,6 +52,17 @@ export const AREAS: AreaPage[] = [
       { h: 'One city, two very different customers', html: '<p>Pearland began as a railroad siding in 1882 and was platted as “Pear-Land” in 1894. Then Highway 288 opened in 1984, and the west side filled in with master-planned neighborhoods. By the 2020 census the city had 125,828 people, up from 91,252 ten years earlier.</p><p>That history still shapes how people buy. East of the tracks, near Highway 35 and Broadway, many customers have known the same shops for decades. Out in Shadow Creek Ranch, plenty of buyers are commuters who choose a dentist or a plumber on a phone, after work, from three search results. The same business often needs a different message for each side.</p>' },
       { h: 'A medical and manufacturing town in its own right', html: '<p>Pearland is a straight drive down 288 from the Texas Medical Center, and it has built its own base of healthcare, life sciences and manufacturing employers around the Lower Kirby district. For a B2B supplier, that means buyers who check your website before they return your call. For a clinic or a restaurant, it means shift workers who search at odd hours and need to see your real hours, not last year’s.</p>' },
     ],
+    seo: {
+      h: 'SEO in Pearland',
+      html: `<p>Pearland is long and narrow for search. Google leans on distance when it picks the three businesses on the map, so a shop near the old townsite and one in Shadow Creek Ranch can see different results for the same words. We check where you show up on both sides of town before we change anything.</p>
+<table><thead><tr><th>What we work on</th><th>Why it matters in Pearland</th></tr></thead><tbody>
+<tr><td>One strong page per service</td><td>“AC repair Pearland” and “orthodontist Shadow Creek Ranch” are different searches and need different pages</td></tr>
+<tr><td><a href="/post/google-business-profile-checklist">Google Business Profile</a></td><td>Correct evening hours and categories catch 288 commuters searching after work</td></tr>
+<tr><td>Reviews that name the job</td><td>A review that mentions the service and the neighborhood helps the next customer choose</td></tr>
+<tr><td>Listings that agree</td><td>Broadway is also FM 518, so addresses get written two ways. Pick one and use it everywhere</td></tr>
+</tbody></table>
+<p>Read how the work is priced and planned on our <a href="/services/seo">Houston SEO services</a> page.</p>`,
+    },
     plays: [
       { name: 'Own the Broadway corridor', text: 'FM 518 carries much of the city’s retail. We set up your Google profile, categories, photos and reviews so you show up for people already driving it.', href: seo },
       { name: 'Websites for 288 commuters', text: 'Pages that load quickly on a phone, with tap-to-call, booking and evening hours up top.', href: web },
@@ -68,7 +81,7 @@ export const AREAS: AreaPage[] = [
   },
   {
     slug: 'sugar-land', name: 'Sugar Land', county: 'Fort Bend County', lat: 29.62, lng: -95.635, zips: ['77478', '77479', '77498'],
-    title: 'Sugar Land Marketing Agency | SEO & Web Design Sugar Land, TX',
+    title: 'Sugar Land SEO & Marketing Agency | Because Marketing',
     description: 'Marketing agency serving Sugar Land, TX: SEO, website design, Google Ads and sales materials for practices, firms and retailers in Fort Bend County.',
     headline: 'Refined marketing for <em>Sugar Land.</em>',
     lead: 'SEO, websites and brand work for practices, firms and shops in a city where customers do their homework before they call.',
@@ -77,6 +90,17 @@ export const AREAS: AreaPage[] = [
       { h: 'The city that sugar built', html: '<p>Sugar Land’s name is literal. A sugar mill went up here in 1843, it grew into the Imperial Sugar refinery, and sugar was made on the site until 2003. The brick Char House still stands as the landmark most people picture when they think of the old company town.</p><p>Few cities have a brand story that clear. It is a good lesson for a local business: people remember one specific thing about you, so choose it on purpose.</p>' },
       { h: 'Careful buyers, crowded categories', html: '<p>Today the city’s largest private employer is a hospital, Houston Methodist Sugar Land, and healthcare makes up a large share of local jobs. Around it sit dentists, specialists, law offices, tutoring centers, financial advisors and restaurants, often several in the same shopping center.</p><p>When a customer can compare six good options within a mile, the winner is usually the one with the clearest website, the best recent reviews and an easy way to book. Fort Bend County is also one of the most diverse counties in the country, so we ask early whether a second or third language would help your customers.</p>' },
     ],
+    seo: {
+      h: 'SEO in Sugar Land, where buyers compare',
+      html: `<p>In a city full of specialists, being listed isn’t enough. People open three or four sites, read the reviews and then decide. Good SEO here gets you onto that short list and gives them a reason to stop looking.</p>
+<table><thead><tr><th>When a customer asks</th><th>Your site should have</th></tr></thead><tbody>
+<tr><td>“Do they handle my exact problem?”</td><td>A page for each specialty, not one long list of services</td></tr>
+<tr><td>“Who would I be seeing?”</td><td>Real profiles with training, photos and languages spoken</td></tr>
+<tr><td>“Do other people trust them?”</td><td>Recent reviews, answered politely, including the bad ones</td></tr>
+<tr><td>“Can I book now?”</td><td>Online scheduling or a phone number at the top of every page</td></tr>
+</tbody></table>
+<p>If many of your customers read another language at home, properly translated pages can also reach searches your competitors ignore. More on how we work: <a href="/services/seo">Houston SEO services</a> and <a href="/post/how-much-does-seo-cost">what SEO costs</a>.</p>`,
+    },
     plays: [
       { name: 'Websites that earn trust', text: 'Clear credentials, real photos, plain-language service pages and online booking for practices and firms.', href: web },
       { name: 'SEO for crowded categories', text: 'A page for each service you offer, built around the questions Sugar Land patients and clients ask.', href: seo },
@@ -149,7 +173,7 @@ export const AREAS: AreaPage[] = [
   },
   {
     slug: 'the-woodlands', name: 'The Woodlands', pin: 'Woodlands', county: 'Montgomery County', lat: 30.166, lng: -95.462, zips: ['77380', '77381', '77382', '77384', '77385', '77389'],
-    title: 'The Woodlands Marketing Agency | SEO & Web Design, TX',
+    title: 'The Woodlands SEO & Marketing Agency | Because Marketing',
     description: 'Marketing agency serving The Woodlands, TX: website design, SEO, branding, video and Google Ads for firms, practices, retailers and energy companies.',
     headline: 'Stand out <em>among the trees.</em>',
     lead: 'In The Woodlands your sign has to be modest. Your website doesn’t. We build brands, sites and search results that people notice.',
@@ -158,6 +182,17 @@ export const AREAS: AreaPage[] = [
       { h: 'A town designed on purpose', html: '<p>George Mitchell opened The Woodlands in 1974 as a planned community that would keep the forest. It worked: 114,436 people lived in the township at the 2020 census, spread over nine villages, with a Waterway, Market Street and The Cynthia Woods Mitchell Pavilion at the center.</p><p>The same planning keeps buildings behind trees and signs small. It’s lovely to live in and tough on a business that depends on being seen from the road. Here, the search result is the storefront.</p>' },
       { h: 'High standards, short patience', html: '<p>Major local employers include hospitals, schools and energy and chemical companies, with about 40,000 jobs at the larger non-retail employers alone. Buyers are often professionals who judge a company by how well its website works. A dated site or a stock photo costs you more here than it would elsewhere.</p><p>That is why we usually start with brand and website, then add SEO and ads once the destination is worth the click.</p>' },
     ],
+    seo: {
+      h: 'SEO for The Woodlands',
+      html: `<p>Trees hide your building, so your search result has to do the pointing. There’s also a wrinkle in the name. Customers type “The Woodlands,” “Woodlands TX” and village names, and some addresses nearby are written as Spring or Conroe. Google needs to see that they all lead to you.</p>
+<ol>
+<li><strong>Settle the address.</strong> Your website, Google profile and listings should show the same address, spelled the same way.</li>
+<li><strong>Use the names people use.</strong> Mention your village, Town Center or Hughes Landing where it helps someone find the door, not in a long list at the bottom of the page.</li>
+<li><strong>Write for professionals.</strong> Engineers, physicians and executives skim. Short answers, clear credentials and quick pages beat clever copy.</li>
+<li><strong>Think past the township.</strong> Firms that sell to energy and chemical companies need pages for what those buyers search, which may have nothing to do with location. See our <a href="/industries/b2b-industrial">industrial marketing</a> page.</li>
+</ol>
+<p>Our <a href="/services/seo">SEO services</a> page explains costs, the first 90 days and how to choose a company.</p>`,
+    },
     plays: [
       { name: 'Websites that match the zip code', text: 'Custom, fast and polished, for firms and practices whose clients expect it.', href: web },
       { name: 'Brand and logo design', text: 'A clear identity that works on a small sign, a phone screen and a boardroom slide.', href: brand },
@@ -365,7 +400,7 @@ export const AREAS: AreaPage[] = [
   },
   {
     slug: 'league-city', name: 'League City', county: 'Galveston County', lat: 29.507, lng: -95.095, zips: ['77573'],
-    title: 'League City Marketing Agency | SEO & Web Design, TX',
+    title: 'League City SEO & Marketing Agency | Because Marketing',
     description: 'Marketing for League City, TX: local SEO, websites, social media and ads for practices, home services, marinas and shops between Houston and Galveston.',
     headline: 'Halfway to Galveston. <em>All the way to page one.</em>',
     lead: 'SEO, websites and social for League City businesses, from the Main Street oaks to the South Shore docks.',
@@ -374,6 +409,17 @@ export const AREAS: AreaPage[] = [
       { h: 'Oak trees with a story', html: '<p>In 1907 J.C. League left two railroad flatcars of live oak trees beside the tracks for residents to plant. George Butler and his son Milby supervised the work, and many of the Butler Oaks still shade Main Street.</p><p>It may be the best long-term marketing on the bay: a modest investment, planted early, that people still talk about more than a century later. SEO works the same way. Plant it before you need the shade.</p>' },
       { h: 'Big enough to compete, busy enough to be missed', html: '<p>League City had 114,392 residents in the 2020 census, making it the largest city in Galveston County. Families commute north to Clear Lake and Houston or south to Galveston, and they do their errands in between.</p><p>That commute matters. People may search for you from an office 20 miles away, then stop on the way home. We plan ads around where customers work as well as where they sleep, and make directions and hours impossible to miss.</p>' },
     ],
+    seo: {
+      h: 'SEO for League City businesses',
+      html: `<p>League City sits between two bigger names. Search for a dentist or a boat mechanic here and Google may mix in Clear Lake, Kemah, Dickinson and Webster. The first job is making it plain, on your site and your Google profile, that League City is home.</p>
+<ul>
+<li><strong>Claim your city first.</strong> Your main service pages should say League City in the title, the heading and the first few lines, in normal sentences.</li>
+<li><strong>Then add neighbors you really serve.</strong> A page for Kemah or Dickinson earns its place only if it has its own photos, jobs or directions. Copies with the name swapped can hurt you.</li>
+<li><strong>Plan for the season.</strong> Boat, pool and storm-related searches come in waves. Pages need time to settle in Google, so we write spring pages in winter.</li>
+<li><strong>Help commuters stop by.</strong> Hours, parking and a tap-to-call button matter most to someone searching from an office up I-45.</li>
+</ul>
+<p>Curious what a map spot could be worth? Try the <a href="/local-map-pack-calculator">map pack calculator</a>, or see our <a href="/services/seo">SEO services</a>.</p>`,
+    },
     plays: [
       { name: 'One-zip-code dominance', text: 'Most of the city shares 77573, so focused SEO and reviews can go a long way.', href: seo },
       { name: 'Commuter-timed ads', text: 'Search and social ads weighted to lunch and the drive home.', href: ads },
@@ -419,7 +465,7 @@ export const AREAS: AreaPage[] = [
   },
   {
     slug: 'friendswood', name: 'Friendswood', county: 'Galveston & Harris Counties', lat: 29.529, lng: -95.201, zips: ['77546'],
-    title: 'Friendswood Marketing Agency | SEO & Web Design, TX',
+    title: 'Friendswood SEO & Marketing Agency | Because Marketing',
     description: 'Marketing for Friendswood, TX businesses: local SEO, websites, reviews and email for family-run shops, practices, home services and builders in 77546.',
     headline: 'Marketing with <em>good manners.</em>',
     lead: 'Friendswood was founded by Quakers and still runs on trust. We help local businesses earn it online, one honest review at a time.',
@@ -428,6 +474,17 @@ export const AREAS: AreaPage[] = [
       { h: 'The town the Friends founded', html: '<p>Friendswood began in 1895 as a Quaker colony, started by Frank J. Brown and Thomas H. Lewis, and it’s described as the only permanent town in Texas with that origin. Figs became the local crop, and a preserving plant opened around 1910.</p><p>The Fourth of July celebration remains the event of the year. With 41,213 residents in the 2020 census, it’s large enough to support a business and small enough that a bad experience gets around by dinnertime.</p>' },
       { h: 'In a town like this, reputation is the plan', html: '<p>Hard selling backfires here. What works is being useful, being consistent and being easy to recommend. That doesn’t mean staying quiet. It means your website sounds like you, your reviews are real, and your emails are worth opening.</p><p>We’ll also tell you what to skip. A Friendswood bakery probably doesn’t need five social platforms and a podcast. It needs good photos, correct hours and an order button.</p>' },
     ],
+    seo: {
+      h: 'SEO for a word-of-mouth town',
+      html: `<p>In Friendswood, many customers hear your name before they search it. So local SEO has two jobs: look right when someone checks up on a recommendation, and show up when nobody has recommended anyone yet.</p>
+<ul>
+<li><strong>Win your own name.</strong> Search your business. The website, Google profile, hours and photos on that page are your real first impression.</li>
+<li><strong>Turn thanks into reviews.</strong> Ask every customer the same way, soon after the job. Our free <a href="/google-review-link-generator">Google review link maker</a> gives you a link and a counter card.</li>
+<li><strong>Own the small searches.</strong> “Local SEO Friendswood” and “website company in Friendswood” are tiny searches, and so are the ones for your trade. A handful of the right people is plenty for a family business.</li>
+<li><strong>Be clear about where you go.</strong> The city crosses the Galveston and Harris county line, with Pearland and League City next door. List the places you serve, and only those.</li>
+</ul>
+<p>See what’s involved on our <a href="/services/seo">SEO services</a> page.</p>`,
+    },
     plays: [
       { name: 'Review and referral system', text: 'Kind, well-timed requests that make it easy for neighbors to vouch for you.', href: leads },
       { name: 'Friendly, clear websites', text: 'Your story, your people, your prices or process, and a simple way to get in touch.', href: web },

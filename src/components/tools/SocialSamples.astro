@@ -1,0 +1,103 @@
+---
+// "A sample month": one example calendar per social media package, for /services/social-media-packages.
+// Invented examples for three kinds of business, never client work. Print gives a clean one-page copy of the one showing.
+type Post = [kind: string, idea: string];
+interface Sample { id: string; name: string; who: string; where: string; pace: string; also: string; weeks: Post[][] }
+const samples: Sample[] = [
+  {
+    id: 'starter', name: 'Starter', who: 'An air conditioning company', where: 'Facebook and Instagram', pace: '2 posts a week, 8 a month', also: 'Monthly calendar for your OK, scheduling and a one-page report',
+    weeks: [
+      [['Photo', 'Before and after: a clogged coil, then a clean one'], ['Tip', 'How often to change your filter, by filter type']],
+      [['Photo', 'Meet the technician: name, years on the job, favorite tool'], ['Review', 'A customer review, shared with permission']],
+      [['Tip', 'Three sounds your AC shouldn’t make'], ['Offer', 'Book a spring tune-up before the first hot week']],
+      [['Photo', 'The van in a neighborhood you want more calls from'], ['Question', 'What temperature is your house set to right now?']],
+    ],
+  },
+  {
+    id: 'growth', name: 'Growth', who: 'A real estate agent', where: 'Instagram, Facebook and YouTube', pace: '4 posts a week, 16 a month, 4 of them short videos', also: 'Offers planned by season, video editing and a report that counts inquiries',
+    weeks: [
+      [['Video', '30-second walk-through of a new listing'], ['Carousel', 'Five costs first-time buyers forget'], ['Photo', 'A coffee shop near the listing'], ['Offer', 'Free home value estimate']],
+      [['Video', 'What $400,000 looks like in two neighborhoods'], ['Tip', 'What to fix before you list, and what to leave'], ['Story', 'Just sold, told with the seller’s permission'], ['Question', 'Pool or bigger yard?']],
+      [['Video', 'One day in the life of a closing'], ['Carousel', 'A neighborhood guide: parks, commute, weekend spots'], ['Tip', 'What “pending” means'], ['Offer', 'Open house this Saturday']],
+      [['Video', 'Three questions to ask at every showing'], ['Review', 'A client’s words on a photo of their new front door'], ['Photo', 'Behind the scenes on photo day'], ['Offer', 'Get the first-time buyer checklist']],
+    ],
+  },
+  {
+    id: 'full', name: 'Full service', who: 'A neighborhood restaurant', where: 'Instagram, TikTok, Facebook and YouTube', pace: '5 posts a week, 20 a month, 8 of them short videos', also: 'Replies to comments and messages, two paid campaigns, a monthly filming day and a planning call',
+    weeks: [
+      [['Video', 'The dish everyone orders, from pan to plate'], ['Photo', 'New menu item, close up'], ['Video', 'The chef’s one rule for good salsa'], ['Offer', 'Tuesday family special'], ['Story', 'How the restaurant got its name']],
+      [['Video', 'Kitchen opening routine in 20 seconds'], ['Review', 'A guest’s review over their favorite dish'], ['Photo', 'Meet the host who remembers your name'], ['Video', 'Guess the secret ingredient'], ['Offer', 'Book the patio for Friday']],
+      [['Video', 'Fresh delivery morning'], ['Question', 'Which retired dish should come back?'], ['Photo', 'The winner’s table from last week’s giveaway'], ['Video', 'Dessert being torched, slowly'], ['Offer', 'Order online, skip the line']],
+      [['Video', 'The vote is in: the dish that’s coming back'], ['Photo', 'Catering set up for an office lunch'], ['Tip', 'What to order for a table of six'], ['Video', 'Closing time, lights out'], ['Offer', 'Join the email list for a birthday treat']],
+    ],
+  },
+];
+---
+<section class="section--tight ss" id="sample-month" data-ss aria-labelledby="ss-title">
+  <div class="wrap">
+    <div class="ss__head">
+      <h2 class="h2" id="ss-title">A sample month for each package</h2>
+      <p class="muted">See what you’d get before you ask for a price. These are made-up examples, so your own month would be planned around your offers and season.</p>
+    </div>
+    <fieldset class="ss__pick"><legend class="sr-only">Choose a package</legend><div class="seg">
+      {samples.map((s, i) => <><input type="radio" name="ss" id={`ss-${s.id}`} value={s.id} checked={i === 0} /><label for={`ss-${s.id}`}>{s.name}</label></>)}
+    </div></fieldset>
+    {samples.map((s) => (
+      <div class="ss__p" data-ss-p={s.id}>
+        <h3 class="ss__h">{s.name}: {s.who.charAt(0).toLowerCase() + s.who.slice(1)}</h3>
+        <dl class="ss__facts">
+          <div><dt>Platforms</dt><dd>{s.where}</dd></div>
+          <div><dt>Pace</dt><dd>{s.pace}</dd></div>
+          <div><dt>Also included</dt><dd>{s.also}</dd></div>
+        </dl>
+        <ol class="ss__weeks">
+          {s.weeks.map((w, n) => (
+            <li><h4>Week {n + 1}</h4><ul>{w.map(([k, t]) => <li><b>{k}</b><span>{t}</span></li>)}</ul></li>
+          ))}
+        </ol>
+      </div>
+    ))}
+    <div class="btn-row ss__btns">
+      <a class="btn btn--fire" href="#package-builder">Build a package like this</a>
+      <button type="button" class="btn btn--ghost" data-ss-print>Print this sample plan</button>
+    </div>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ss]').forEach((root) => {
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-ss-p]')];
+    const show = () => { const v = root.querySelector<HTMLInputElement>('input[name="ss"]:checked')!.value; panels.forEach((p) => { p.hidden = p.dataset.ssP !== v; }); };
+    root.addEventListener('change', show); show();
+    const html = document.documentElement;
+    addEventListener('afterprint', () => html.classList.remove('print-ss'));
+    root.querySelector('[data-ss-print]')!.addEventListener('click', () => { html.classList.add('print-ss'); print(); });
+  });
+</script>
+<style>
+  .ss { scroll-margin-top: var(--header-h); }
+  .ss__head { max-width: 720px; } .ss__head .h2 { margin: 0 0 12px; }
+  .ss__pick { border: 0; padding: 0; margin: 26px 0 24px; }
+  .ss__p + .ss__p { margin-top: 40px; }
+  .ss__h { margin: 0 0 16px; font: 800 clamp(21px, 2vw, 28px)/1.2 var(--display); text-transform: none; }
+  .ss__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px 28px; margin: 0 0 24px; }
+  .ss__facts dt { font-size: 14px; color: var(--muted); } .ss__facts dd { margin: 3px 0 0; color: var(--ink); font-weight: 600; line-height: 1.45; }
+  .ss__weeks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-2); overflow: hidden; }
+  .ss__weeks > li { padding: 20px 20px 22px; border-left: 1px solid var(--line); } .ss__weeks > li:first-child { border-left: 0; }
+  .ss__weeks h4 { margin: 0 0 6px; font: 800 17px/1.2 var(--display); color: var(--fire-3); text-transform: none; letter-spacing: 0; }
+  .ss__weeks ul { list-style: none; margin: 0; padding: 0; }
+  .ss__weeks ul li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.45; } .ss__weeks ul li:first-child { border-top: 0; }
+  .ss__weeks b { display: block; color: var(--ink); font-size: 14px; } .ss__weeks span { color: var(--ink-2); }
+  .ss__btns { margin-top: 24px; }
+  @media (max-width: 960px) { .ss__weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ss__weeks > li:nth-child(odd) { border-left: 0; } .ss__weeks > li:nth-child(n + 3) { border-top: 1px solid var(--line); } }
+  @media (max-width: 560px) { .ss__weeks { grid-template-columns: minmax(0, 1fr); } .ss__weeks > li { border-left: 0; } .ss__weeks > li + li { border-top: 1px solid var(--line); } }
+  @media print {
+    :global(html.print-ss body *:not(:has([data-ss])):not([data-ss]):not([data-ss] *)) { display: none !important; }
+    :global(html.print-ss), :global(html.print-ss body), :global(html.print-ss body *) { background: #fff !important; color: #000 !important; }
+    :global(html.print-ss body *:has([data-ss])) { display: block !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+    :global(html.print-ss) .ss { padding: 0; } :global(html.print-ss) .ss .wrap { max-width: none; padding: 0; }
+    :global(html.print-ss) :is(.ss__pick, .ss__btns, .ss__head .muted) { display: none !important; }
+    :global(html.print-ss) .ss__head .h2 { font-size: 24px; } :global(html.print-ss) .ss__h { font-size: 18px; margin: 0 0 10px; } :global(html.print-ss) .ss__facts { margin-bottom: 14px; font-size: 13px; }
+    :global(html.print-ss) .ss__weeks { grid-template-columns: repeat(2, 1fr); border-color: #999; } :global(html.print-ss) .ss__weeks > li { padding: 12px 14px; break-inside: avoid; border-color: #999; }
+    :global(html.print-ss) .ss__weeks ul li { padding: 5px 0; font-size: 13px; }
+  }
+</style>

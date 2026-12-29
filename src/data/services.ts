@@ -178,7 +178,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         h: 'Local SEO around Houston',
-        html: `<p>Local searches change from one side of town to the other, so we plan them by area. See how we approach <a href="/katy-marketing-agency#katy-seo">SEO in Katy, TX</a>, or find your part of town in the <a href="/houston-areas-we-serve">Houston areas we serve</a>. Run a plumbing company? See our <a href="/industries/plumbers">SEO for plumbers</a>.</p>`,
+        html: `<p>Local searches change from one side of town to the other, so we plan them by area. See how we approach <a href="/katy-marketing-agency#katy-seo">SEO in Katy, TX</a>, <a href="/pearland-marketing-agency#local-seo">Pearland</a>, <a href="/sugar-land-marketing-agency#local-seo">Sugar Land</a>, <a href="/league-city-marketing-agency#local-seo">League City</a>, <a href="/friendswood-marketing-agency#local-seo">Friendswood</a> and <a href="/the-woodlands-marketing-agency#local-seo">The Woodlands</a>, or find your part of town in the <a href="/houston-areas-we-serve">Houston areas we serve</a>. Run a plumbing company? See our <a href="/industries/plumbers">SEO for plumbers</a>.</p>`,
       },
     ],
     tool: { href: '/marketing-roi-calculator', label: 'What new leads are worth' },

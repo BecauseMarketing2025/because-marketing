@@ -7,8 +7,8 @@ import { AREA_PHOTOS } from '../../data/areas';
 import { SITE } from '../../data/site';
 import { u } from '../../data/url';
 import fallback from '../../assets/services/seo.jpg';
-interface Props { slug: string; kicker: string; title: string; lead: string; crumbs: { name: string; href: string }[] }
-const { slug, kicker, title, lead, crumbs } = Astro.props;
+interface Props { slug: string; kicker: string; title: string; lead: string; crumbs: { name: string; href: string }[]; check?: string }
+const { slug, kicker, title, lead, crumbs, check } = Astro.props;
 const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/areas/*.jpg', { eager: true });
 const photo = AREA_PHOTOS[slug];
 const img = files[`../../assets/areas/${slug}.jpg`]?.default;
@@ -22,7 +22,9 @@ const img = files[`../../assets/areas/${slug}.jpg`]?.default;
     <h1 class="h1 ah__t" set:html={title} />
     <p class="lead">{lead}</p>
     <div class="btn-row">
-      <a class="btn btn--fire" href={u('/contact')}>Book a free 15-minute call <Icon name="arrow" /></a>
+      {check
+        ? <a class="btn btn--fire" href="#area-check">{check} <Icon name="arrow" /></a>
+        : <a class="btn btn--fire" href={u('/contact')}>Book a free 15-minute call <Icon name="arrow" /></a>}
       <a class="btn btn--ghost" href={SITE.phoneHref}><Icon name="phone" /> {SITE.phone}</a>
     </div>
     {photo && <p class="ah__cap">{photo.caption} Photo: <a href={photo.source} target="_blank" rel="noopener nofollow">{photo.author}</a>, {photo.licenseUrl ? <a href={photo.licenseUrl} target="_blank" rel="noopener nofollow license">{photo.license}</a> : photo.license}. Cropped.</p>}
