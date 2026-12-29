@@ -184,6 +184,8 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: 'social-media-marketing',
+    film: { slug: 'social-media-explainer', kicker: 'Watch: 50 seconds', title: 'Is your page throwing a party <span class="fire-text">without you?</span>',
+      text: 'You’re open and busy, but a quiet page makes people think you closed. Here’s what that costs you, and how we plan, create and post content that sounds like you.' },
     name: 'Social Media Marketing',
     title: 'Social Media Marketing & Management',
     description:
