@@ -40,6 +40,8 @@ import { PHASES } from './creators';
 export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: 'app-development',
+    film: { slug: 'app-development-explainer', kicker: 'Watch: 49 seconds', title: 'Are you digging a swimming pool <span class="fire-text">with a spoon?</span>',
+      text: 'Your business has grown, but you’re still running it on spreadsheets and sticky notes. Here’s what doing it all by hand costs you, and how we build apps that fit the way you work.' },
     name: 'App Development',
     title: 'Custom Web App Development | Portals, Dashboards & Member Apps',
     description:
@@ -347,6 +349,8 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: 'influencer-marketing',
+    film: { slug: 'influencer-marketing-explainer', kicker: 'Watch: 46 seconds', title: 'Are you selling brisket at a <span class="fire-text">vegan cookout?</span>',
+      text: 'You make a great product, but when you say it, people hear an ad. Here’s what the wrong creator costs you, and how we find the right ones, handle the contracts and track what works.' },
     name: 'Influencer Marketing',
     title: 'Influencer Marketing Agency in Houston | Because Marketing',
     description:

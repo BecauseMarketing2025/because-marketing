@@ -174,6 +174,8 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: 'email-marketing',
+    film: { slug: 'email-marketing-explainer', kicker: 'Watch: 46 seconds', title: 'Are you sitting on a <span class="fire-text">gold mine?</span>',
+      text: 'You have a list full of customers, but they haven’t heard from you in months. Here’s what staying quiet costs you, and how we turn one-time buyers into regulars.' },
     name: 'Email Marketing',
     title: 'Email Marketing Services for Small Business | Houston & Katy',
     description:
