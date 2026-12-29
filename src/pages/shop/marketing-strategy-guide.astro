@@ -118,6 +118,14 @@ const pages = [
       note.textContent = 'Checkout didn’t open. Please try again, or call 281.940.4104 and we’ll send you the guide.';
     }
   });
+  // The email signature's banner links here with ?get=free: go straight to checkout with the code applied.
+  // The mark comes off the address first, so Back from checkout lands on this page and stays.
+  const from = new URL(location.href);
+  if (from.searchParams.get('get') === 'free') {
+    from.searchParams.delete('get');
+    history.replaceState(history.state, '', from);
+    form.requestSubmit();
+  }
   // Coming back from checkout with the browser's Back button restores the page as it was left.
   addEventListener('pageshow', (e) => { if (e.persisted) ready(); });
 </script>
