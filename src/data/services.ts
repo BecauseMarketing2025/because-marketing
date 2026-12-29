@@ -239,6 +239,8 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: 'pitch-decks-sales-materials',
+    film: { slug: 'sales-materials-explainer', kicker: 'Watch: 50 seconds', title: 'Are you reading them a <span class="fire-text">bedtime story?</span>',
+      text: 'You know your business inside and out, but forty slides of bullet points put people to sleep. Here’s what that costs you, and how we build a presentation that tells your story and helps you close.' },
     name: 'Pitch Decks & Sales Materials',
     title: 'Investor Pitch Decks & Sales Materials',
     description:
