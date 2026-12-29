@@ -101,6 +101,8 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: 'paid-advertising',
+    film: { slug: 'advertising-explainer', kicker: 'Watch: 49 seconds', title: 'Are you throwing cash out of a <span class="fire-text">moving truck?</span>',
+      text: 'You’re spending good money on ads, but your phone isn’t ringing. Here’s what guessing costs you, and how we build ads that reach the right people and show you what’s working.' },
     name: 'Paid Advertising & PPC',
     title: 'Google Ads & PPC Management Agency | Paid Advertising in Houston',
     description:
