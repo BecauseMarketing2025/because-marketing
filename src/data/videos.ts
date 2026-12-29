@@ -190,6 +190,9 @@ const FILMS: Video[] = [
 
 const EXP = { href: '/services/explainer-videos', label: 'See all our explainer videos' };
 const EXPLAINERS: Video[] = [
+  { slug: 'seo-explainer', file: 'explainers/seo-billboard-in-the-desert.mp4', captions: '/gallery/explainers/seo-billboard-in-the-desert.vtt', thumb: 'explainer-seo.jpg', seconds: 50, title: 'Billboard in the Desert: Why Page One of Google Matters',
+    summary: 'You’re great at what you do, but when people search for it, they find your competitor. In 50 seconds, this illustrated explainer shows what it costs to be hard to find, and how SEO keeps working after an ad stops.',
+    points: ['Only 0.63% of Google searchers clicked a result on the second page, according to a Backlinko study of 4 million search results.', 'An ad stops when you stop paying. SEO keeps working while you’re on the job.', 'Being found is the first step. The search still has to turn into a phone call.'], next: { href: '/services/seo', label: 'See our SEO services' } },
   { slug: 'website-design-explainer', file: 'explainers/website-design-open-for-business.mp4', captions: '/gallery/explainers/website-design-open-for-business.vtt', thumb: 'explainer-website-design.jpg', seconds: 56, title: 'Open for Business? What Your Website Is Telling People',
     summary: 'You’re open for business, but your website makes people think otherwise. In under a minute, this illustrated explainer shows what an old, slow or broken website costs you, and what a good one should do instead.',
     points: ['98% of consumers used the internet to look up local businesses, according to a 2023 BrightLocal survey of US adults.', 'Your website is the one place where you have someone’s full attention.', 'A good website tells your story, shows what makes you different and brings in business.'], next: { href: '/websites', label: 'See our website design' } },
