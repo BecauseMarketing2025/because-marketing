@@ -70,6 +70,8 @@ function doGet(e) {
   if (q.action === 'directory') return json_({ ok: true, listings: dirPublic_() });
   if (q.action === 'directory-admin') return dirAdmin_(q.key);
   if (q.action === 'leads-admin') return leadsAdmin_(q.key);
+  // Online quotes, see Quotes.gs.
+  if (/^quote(-|$)/.test(q.action || '')) return quoteGet_(q);
   return json_({ ok: true, service: 'because-marketing-forms' });
 }
 
@@ -80,6 +82,7 @@ function doPost(e) {
     // AI chat assistant, see Chat.gs. Until that file is added to the live project, the chat keeps its built-in answers.
     if (one('action') === 'chat') return typeof chat_ === 'function' ? chat_(p) : json_({ ok: false, fallback: true });
     if (one('action') === 'directory-admin') return dirAct_(one('key'), one('id'), one('do'));
+    if (/^quote-/.test(one('action'))) return quotePost_(one);
     if (one('company_url')) return json_({ ok: true }); // honeypot: bots fill it, people never see it
     // Human check: the form asks visitors to finish "Your Brand On ____" (fire) and stamps how long the page was open.
     // Bots that post straight here, or fill the form in under 3 seconds, are dropped quietly.
@@ -469,7 +472,7 @@ function shell_(o) {
   const foot = o.footer
     ? `<tr><td style="padding:26px 36px 34px;border-top:1px solid #2a2529;${font};font-size:13px;line-height:1.6;color:#8a837b">` +
       `<strong style="color:#c9c2b9">Because Marketing</strong> · Your Brand On Fire<br>Houston, TX · <a href="${CONFIG.PHONE_HREF}" style="color:#8a837b">${CONFIG.PHONE}</a> · <a href="${CONFIG.SITE}" style="color:#8a837b">becausemarketing.net</a><br>` +
-      `You’re getting this because you filled out a form on our website. We’ll only use your details to reply.</td></tr>`
+      `${o.why || 'You’re getting this because you filled out a form on our website. We’ll only use your details to reply.'}</td></tr>`
     : '';
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="supported-color-schemes" content="dark light"><title>Because Marketing</title></head>` +
     `<body style="margin:0;padding:0;background:#0b0a0c" bgcolor="#0b0a0c">` +

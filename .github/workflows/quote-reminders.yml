@@ -1,0 +1,19 @@
+name: Quote reminders
+
+# Asks the quote service (forms/Quotes.gs) to send the reminder emails that are due today.
+# It decides who gets one; asking twice never sends twice. 15:20 UTC is 9:20 AM Central (10:20 in summer).
+on:
+  schedule:
+    - cron: '20 15 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          OUT=$(curl -sSL --retry 3 --max-time 90 "https://script.google.com/macros/s/AKfycbzMBXNmfBXpiHGrgygEZfaaIUDGdD6QzT1gNIICfLbRBy6zYol6D9GZ_9gx-VZfhi2V/exec?action=quote-tick")
+          echo "$OUT"
+          echo "$OUT" | grep -q '"sent"'
