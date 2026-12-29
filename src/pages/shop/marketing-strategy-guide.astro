@@ -3,6 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/Icon.astro';
+import ExplainerPlayer from '../../components/ExplainerPlayer.astro';
 import { GUIDE, SHOP } from '../../data/shop';
 import { u } from '../../data/url';
 
@@ -32,7 +33,7 @@ const pages = [
         <h1 class="h2">{GUIDE.name}</h1>
         <p class="item__kind">PDF download, 2027 edition</p>
         <p class="lead">The seven-stage system we use with clients, with 11 fillable worksheets and a 90-day action plan.</p>
-        <form class="get" data-guide data-client={SHOP.wixClientId} data-product={GUIDE.wixProductId} data-code={GUIDE.code}>
+        <form class="get" id="get-guide" data-guide data-client={SHOP.wixClientId} data-product={GUIDE.wixProductId} data-code={GUIDE.code}>
           <p class="get__price"><s>${GUIDE.price}</s> <b>$0</b> <span>with code <strong>{GUIDE.code}</strong></span></p>
           <button class="btn btn--fire" type="submit">Get it free <Icon name="arrow" /></button>
           <p class="get__note" data-note role="status"></p>
@@ -42,6 +43,18 @@ const pages = [
           </ul>
         </form>
         <ul class="item__facts"><li>45 pages, 6.4 MB</li><li>Type into the worksheets or print them</li><li>Case studies from recent client work</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight" aria-labelledby="sg-film">
+    <div class="wrap sg__film">
+      <div data-reveal="scale"><ExplainerPlayer slug="strategy-guide-explainer" /></div>
+      <div data-reveal style="--d:1">
+        <p class="kicker">Watch: 43 seconds</p>
+        <h2 class="h2" id="sg-film">Are you building a swing set <span class="fire-text">without the instructions?</span></h2>
+        <p class="muted">You want to grow your business, but you don’t know where to start. The guide gives you seven stages in the right order, plus an interactive version with videos and tools to build your plan as you go.</p>
+        <a class="btn btn--fire" href="#get-guide">Get it free <Icon name="arrow" /></a>
       </div>
     </div>
   </section>
@@ -72,7 +85,11 @@ const pages = [
   .item__kind { margin: 0 0 14px; font-weight: 600; color: var(--fire-3); }
   .item__facts { margin: 30px 0 0; padding: 22px 0 0 18px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 16px; line-height: 1.75; }
   .item__facts li::marker { color: var(--fire-2); }
-  .get { display: grid; gap: 18px; margin-top: 26px; justify-items: start; }
+  .sg__film { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; }
+  .sg__film .h2 { margin: 0 0 16px; font-size: clamp(30px, 3.2vw, 46px); }
+  .sg__film .btn { margin-top: 12px; }
+  @media (max-width: 900px) { .sg__film { grid-template-columns: 1fr; } }
+  .get { scroll-margin-top: calc(var(--header-h) + 40px); display: grid; gap: 18px; margin-top: 26px; justify-items: start; }
   .get__price { margin: 0; font: 800 30px/1.1 var(--display); }
   .get__price s { font-size: 21px; font-weight: 500; color: var(--muted); }
   .get__price span { font: 500 17px/1.3 var(--body); color: var(--ink-2); }
