@@ -7,6 +7,7 @@ import type { ImageMetadata } from 'astro';
 import TurnButton from './TurnButton.astro';
 import Price from './Price.astro';
 import BuyButtons from './BuyButtons.astro';
+import Fav from './Fav.astro';
 import ModelPic from './ModelPic.astro';
 import ModelPlay from './ModelPlay.astro';
 import { BLANKS, type Product } from '../data/shop';
@@ -49,5 +50,6 @@ const pic = { widths: [360, 720, 872], sizes: '340px', loading: 'lazy' as const 
   </a>
   {models && <ModelPlay item={item} />}
   {back && <TurnButton label={`${item.name}: turn it around`} />}
+  <Fav item={item} />
   {buy && <BuyButtons item={item} image={img(item.slug)} />}
 </li>

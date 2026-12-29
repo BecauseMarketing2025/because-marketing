@@ -123,7 +123,7 @@ const shapes = [['circle', 'Circle'], ['rounded', 'Rounded'], ['square', 'Square
 <script>
   import { SAMPLES, buildReply, buildSignature, readSignature, sample, started, webUrl, type Signature } from '../../data/signature';
   import { copySignature } from '../../scripts/copy-signature';
-  import { MAX_SAVED, HubError, saveSignature, signatures, signedIn } from '../../scripts/hub';
+  import { MAX_SAVED, HubError, loadProfile, saveSignature, signatures, signedIn } from '../../scripts/hub';
   import { say as sayError, signInForm, track } from '../../scripts/hub-signin';
 
   const root = document.querySelector<HTMLElement>('[data-sig]')!;
@@ -289,6 +289,15 @@ const shapes = [['circle', 'Circle'], ['rounded', 'Rounded'], ['square', 'Square
   document.fonts?.ready.then(size);
   if (params.has('save') || params.has('edit')) history.replaceState(null, '', location.pathname);
   const edit = params.get('edit');
+  // A member with nothing started gets their hub profile filled in.
+  if (signedIn() && !mine() && !edit) loadProfile().then(({ firstName, business: b }) => {
+    if (mine() || !b.company) return;
+    filling = true;
+    fill({ ...read(), name: `${firstName} ${b.lastName}`.trim(), title: b.title, company: b.company, phone: b.phone, email: b.email, website: b.website, address: b.city, image: b.logo, google: b.review, ...(b.color ? { accent: b.color } : {}) });
+    filling = false;
+    changed(); draw();
+    tell('We started this with your hub profile. Change anything you like.');
+  }).catch((err) => console.warn('Hub profile:', err));
   if (params.has('save') && signedIn() && mine()) store();
   else if (edit && signedIn() && !(edit === id && !saved)) {
     signatures().then((all) => { const s = all.find((x) => x.id === edit); if (s) { filling = true; swap({ design: s.design, id: s.id, saved: true }); filling = false; tell(`Editing “${s.name}.”`); } }).catch((err) => tell(sayError(err)));

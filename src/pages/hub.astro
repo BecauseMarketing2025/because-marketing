@@ -13,6 +13,7 @@ import { HUB, TRACKS } from '../data/hub';
 import { GRADER, SITE, TOOLS } from '../data/site';
 import { GUIDE_LIVE, GUIDE_LOCK } from '../data/guide';
 import { GUIDE, PRODUCTS, shopVisible } from '../data/shop';
+import { FIELDS, LINKS } from '../data/business';
 import { cardImg, clock, filePath } from '../data/videos';
 import { u } from '../data/url';
 const lessons = TRACKS.flatMap((t) => t.videos);
@@ -21,6 +22,7 @@ const pitch = [
   ['mail', 'Your email signatures', 'Save them, change them and copy them again whenever something changes.'],
   ['play', 'Video training', `${lessons.length} short lessons on getting found, looking the part and closing the sale. We keep your place.`],
   ['book', `The $${GUIDE.price} strategy guide, free`, 'Seven stages, 16 videos and 11 worksheets. Open it the minute you join.'],
+  ['star', 'A reviews page for your website', 'Tell us about your business once and we build the page. Drop it into your site.'],
   ['bolt', 'Every free tool', 'The website grader, calculators and review link maker in one place.'],
 ];
 // Kept out of the buttons' own attributes: ad and content blockers hide things by the words in those ("billboard").
@@ -28,7 +30,14 @@ const films = Object.fromEntries(lessons.map((v) => [v.slug, { src: u(filePath(v
 const small = (v: (typeof lessons)[number]) => u(v.kind === 'explainer' ? cardImg(v).replace('.jpg', '-s.jpg') : cardImg(v));
 // The grader has its own banner, and the signature designer has the top of the page.
 const tools = TOOLS.filter((t) => t.href !== GRADER && t.href !== '/email-signature-designer');
-const nav = [['guide', 'Guide'], ['signatures', 'Signatures'], ['training', 'Training'], ['tools', 'Tools'], ['account', 'Account'], ['purchases', 'Purchases']];
+const nav = [['guide', 'Guide'], ['profile', 'My profile'], ['signatures', 'Signatures'], ['reviews-page', 'Reviews page'], ['training', 'Training'], ['tools', 'Tools'], ...(shopVisible ? [['favorites', 'Favorites']] : []), ['purchases', 'Purchases']];
+const builders = [
+  ['WordPress', 'Add a new page, then add a Custom HTML block. Paste the code and publish.'],
+  ['Squarespace', 'Add a blank page, then add a Code block set to HTML. Paste the code and save.'],
+  ['Shopify', 'Go to Online Store, then Pages, and add a page. Press the <> button above the text box, paste the code and save.'],
+  ['Wix', 'Add a page. From Add Elements, choose Embed Code, then Embed HTML. Pick Code, paste it and press Update. Stretch the box until nothing is cut off.'],
+  ['Someone else runs my site', 'Press Download the page and email them the file. They can upload it as it is, for example at yourbusiness.com/reviews.html.'],
+];
 // A bought item links back to its page.
 const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop/${p.slug}`]), [GUIDE.wixProductId, GUIDE.path]]);
 ---
@@ -55,6 +64,7 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
           <div class="hub__next">
             <a class="btn btn--fire" href={u('/email-signature-designer')} data-new-sig>Design a signature <Icon name="arrow" /></a>
             <button class="btn btn--ghost" type="button" data-resume><Icon name="play" /> <span>Start training</span></button>
+            <a class="btn btn--ghost" href="#profile" data-finish hidden>Finish my profile</a>
           </div>
           <nav class="hub__nav" aria-label="Your hub">{nav.map(([id, l]) => <a href={`#${id}`}>{l}</a>)}</nav>
         </div>
@@ -78,6 +88,37 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
         </div>
       </section>
 
+      <section class="section--tight" id="profile">
+        <div class="wrap">
+          <h2 class="h2">My profile</h2>
+          <p class="muted">Fill this in once. It starts your email signature and builds your reviews page. Only you and our team can see it.</p>
+          <div class="prof">
+            <form class="card prof__form" data-profile novalidate>
+              {FIELDS.map(([k, label, ph, ac, max]) => (
+                <div class="field">
+                  <label for={`pf-${k}`}>{label}</label>
+                  <input class="input" id={`pf-${k}`} name={k} placeholder={ph} autocomplete={ac} maxlength={max} type={k === 'phone' ? 'tel' : k === 'email' ? 'email' : 'text'} inputmode={(LINKS as readonly string[]).includes(k) ? 'url' : undefined} autocapitalize={(LINKS as readonly string[]).includes(k) || k === 'email' ? 'none' : undefined} spellcheck={(LINKS as readonly string[]).includes(k) ? 'false' : undefined} />
+                  {k === 'review' && <small>Don’t have one? <a href={u('/google-review-link-generator')}>Make it free in a minute</a>.</small>}
+                  {k === 'logo' && <small>Right-click the logo on your website and choose “Copy image address.”</small>}
+                </div>
+              ))}
+              <div class="field prof__color"><label for="pf-color">Brand color</label><input type="color" id="pf-color" name="color" value="#d9400f" /></div>
+              <div class="prof__go"><button class="btn btn--fire" type="submit">Save my profile</button><p class="hub__say" role="status" data-say="profile"></p></div>
+            </form>
+            <div class="prof__side">
+              <div class="card prof__done"><strong data-pct>0% complete</strong><progress max={FIELDS.length} value="0" data-pct-bar aria-label="Profile completed"></progress><p data-pct-next></p></div>
+              <div class="card hub__acct" id="account">
+                <h3 class="h3">Account</h3>
+                <p>Signed in as <strong data-email></strong></p>
+                <label class="hub__tips"><input type="checkbox" data-tips /><span>Email me marketing tips now and then.</span></label>
+                <p class="hub__say" role="status" data-say="account"></p>
+                <div class="btn-row"><button class="btn btn--ghost btn--sm" type="button" data-out>Sign out</button><button class="hub__link" type="button" data-delete>Delete my account</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="section--tight" id="signatures">
         <div class="wrap">
           <h2 class="h2">My signatures</h2>
@@ -87,6 +128,25 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
           <div class="hub__empty" data-no-sigs hidden>
             <p><strong>Nothing saved yet.</strong> Pick a design, add your details and press Save to my hub. It lands here.</p>
             <a class="btn btn--fire btn--sm" href={u('/email-signature-designer')}>Design my signature</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section--tight" id="reviews-page">
+        <div class="wrap">
+          <h2 class="h2">A reviews page for your website</h2>
+          <p class="muted">Send customers here after the job. It has your Google review button, a nudge on what to write and your phone and email.</p>
+          <div class="rp">
+            <div class="rp__shot"><iframe title="Your reviews page" sandbox="" loading="lazy" data-rp-shot></iframe></div>
+            <div class="rp__side">
+              <p class="rp__need" data-rp-need hidden><span></span> <a href="#profile">Add it to my profile</a></p>
+              <label class="hub__tips"><input type="checkbox" data-rp-credit checked /><span>Keep the small “Because Marketing” link at the bottom. It helps other business owners find these free tools. <b>Thank you!</b></span></label>
+              <div class="btn-row"><button class="btn btn--fire" type="button" data-rp-copy>Copy the code</button><button class="btn btn--ghost" type="button" data-rp-file>Download the page</button></div>
+              <p class="hub__say" role="status" data-say="reviews-page"></p>
+              <h3 class="rp__h">Add it to your site</h3>
+              {builders.map(([name, how]) => <details name="rp"><summary>{name}</summary><p>{how}</p></details>)}
+              <p class="muted rp__dir">Want a link back to your business too? <a href={u('/google-review-link-generator#directory')}>Ask to join our free directory</a>.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -135,17 +195,19 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
         </div>
       </section>
 
-      <section class="section--tight" id="account">
-        <div class="wrap">
-          <h2 class="h2">Account</h2>
-          <div class="card hub__acct">
-            <p>Signed in as <strong data-email></strong></p>
-            <label class="hub__tips"><input type="checkbox" data-tips /><span>Email me marketing tips now and then.</span></label>
-            <p class="hub__say" role="status" data-say="account"></p>
-            <div class="btn-row"><button class="btn btn--ghost btn--sm" type="button" data-out>Sign out</button><button class="hub__link" type="button" data-delete>Delete my account</button></div>
+      {shopVisible && (
+        <section class="section--tight" id="favorites" data-items={u('/shop/items.json')}>
+          <div class="wrap">
+            <h2 class="h2">My favorites</h2>
+            <p class="hub__say" role="status" data-say="favorites"></p>
+            <ul class="favs" data-favs></ul>
+            <div class="hub__empty" data-no-favs hidden>
+              <p><strong>Nothing saved yet.</strong> Tap the heart on anything in the shop and it waits for you here.</p>
+              <a class="btn btn--fire btn--sm" href={u('/shop')}>Look around the shop</a>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section class="section--tight" id="purchases" data-pages={JSON.stringify(pages)}>
         <div class="wrap">
@@ -173,13 +235,20 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
     <template data-buy-card>
       <article class="card buy"><header><h3></h3><small></small></header><ul></ul><footer><span>Total</span><strong></strong></footer><div class="btn-row" hidden><button class="btn btn--fire btn--sm" type="button" data-a="yes">Yes, add it</button><button class="hub__link" type="button" data-a="no">Not mine</button></div></article>
     </template>
+    <template data-fav-card>
+      <li class="fv"><a class="fv__link"><span class="fv__pic"><img alt="" loading="lazy" /></span><strong></strong><small></small></a>
+        <button class="fav" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.300S3.500 15.300 3.500 9.200A4.700 4.700 0 0 1 12 6.500a4.700 4.700 0 0 1 8.500 2.700c0 6.100-8.500 11.100-8.500 11.100Z" /></svg></button>
+        <button class="btn btn--ghost btn--sm" type="button">Add to cart</button></li>
+    </template>
     <template data-sig-card>
       <article class="card sig"><div class="sig__pic" inert></div><div class="sig__foot"><div><h3></h3><small></small></div><div class="btn-row"><button class="btn btn--fire btn--sm" type="button" data-a="copy">Copy</button><a class="btn btn--ghost btn--sm" data-a="edit">Edit</a><button class="hub__link" type="button" data-a="delete">Delete</button></div></div></article>
     </template>
   </div>
 </Base>
 <script>
-  import { buildSignature } from '../data/signature';
+  import { buildSignature, webUrl } from '../data/signature';
+  import { FIELDS, LINKS, pageReady, readBusiness, reviewsBlock, reviewsPage } from '../data/business';
+  import { favs } from '../scripts/fav-store';
   import { copySignature } from '../scripts/copy-signature';
   import { deleteAccount, finishGoogle, guidePdf, HubError, letGo, loadProfile, me, purchases, removeSignature, savePurchase, signatures, signedIn, signOut, updateProfile, waitingPurchases, type Member, type Profile, type Purchase } from '../scripts/hub';
   import { say, signInForm, track } from '../scripts/hub-signin';
@@ -289,6 +358,87 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
   q('[data-film-mark]').addEventListener('click', () => { mark(now.dataset.lesson!, !profile.watched.includes(now.dataset.lesson!)); button(); });
   film.addEventListener('close', () => q('[data-frame]').replaceChildren());
 
+  // ---- Profile ----
+  const pf = q<HTMLFormElement>('[data-profile]'), box1 = (k: string) => pf.elements.namedItem(k) as HTMLInputElement;
+  const typed = () => ({ firstName: box1('firstName').value.trim(), business: readBusiness({ ...Object.fromEntries(new FormData(pf)), color: colored ? box1('color').value : '' }) });
+  let colored = false; // the color box always holds a color, so remember whether they picked one
+  const missing = () => FIELDS.filter(([k]) => !(k === 'firstName' ? profile.firstName : profile.business[k]).trim());
+  function drawProfile(fill = true) {
+    if (fill) {
+      FIELDS.forEach(([k]) => { const i = box1(k); i.value = k === 'firstName' ? profile.firstName : profile.business[k]; i.removeAttribute('aria-invalid'); });
+      colored = !!profile.business.color;
+      box1('color').value = profile.business.color || '#d9400f';
+    }
+    const left = missing(), n = FIELDS.length - left.length;
+    q('[data-pct]').textContent = left.length ? `${Math.round((n / FIELDS.length) * 100)}% complete` : 'All done';
+    q<HTMLProgressElement>('[data-pct-bar]').value = n;
+    q('[data-pct-next]').textContent = left.length ? `Next: ${left[0][1].toLowerCase().replace('google', 'Google')}.` : 'Your signature and reviews page are ready to use it.';
+    q('[data-finish]').hidden = !left.length;
+    q('[data-hello]').textContent = profile.firstName ? `Hi, ${profile.firstName}.` : 'Welcome.';
+    drawPage();
+  }
+  pf.addEventListener('input', (e) => { const t = e.target as HTMLInputElement; if (t.name === 'color') colored = true; t.removeAttribute('aria-invalid'); tell('profile', ''); });
+  pf.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const bad = LINKS.find((k) => box1(k).value.trim() && !webUrl(box1(k).value)) ?? (box1('email').value.trim() && !/^[^\s@"<>]+@[^\s@"<>]+\.[^\s@"<>]+$/.test(box1('email').value.trim()) ? 'email' : '');
+    if (bad) { box1(bad).setAttribute('aria-invalid', 'true'); box1(bad).focus(); tell('profile', bad === 'email' ? 'That email address doesn’t look right.' : 'That doesn’t look like a web address.'); return; }
+    const go = q<HTMLButtonElement>('[type="submit"]', pf);
+    go.disabled = true;
+    tell('profile', 'Saving…');
+    try { profile = await updateProfile(typed()); drawProfile(false); tell('profile', 'Saved.'); track('profile_saved'); } catch (err) { failed('profile', err); } finally { go.disabled = false; }
+  });
+
+  // ---- The reviews page for their own website ----
+  const credit = q<HTMLInputElement>('[data-rp-credit]');
+  function drawPage() {
+    const b = profile.business, ok = pageReady(b);
+    q<HTMLIFrameElement>('[data-rp-shot]').srcdoc = reviewsPage({ ...b, company: b.company || 'your business', review: b.review || 'https://www.google.com/maps' }, credit.checked);
+    q('[data-rp-need]').hidden = ok;
+    q('[data-rp-need] span').textContent = !b.company.trim() ? 'This is a sample. It needs your business name and Google review link.' : 'It needs your Google review link.';
+    root.querySelectorAll<HTMLButtonElement>('[data-rp-copy], [data-rp-file]').forEach((x) => { x.disabled = !ok; });
+  }
+  credit.addEventListener('change', drawPage);
+  q('[data-rp-copy]').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(reviewsBlock(profile.business, credit.checked)); tell('reviews-page', 'Copied. Pick your website below for the next step.'); } catch { tell('reviews-page', 'Your browser blocked copying. Use Download the page instead.'); return; }
+    track(credit.checked ? 'reviews_page_copy' : 'reviews_page_copy_no_link');
+  });
+  q('[data-rp-file]').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([reviewsPage(profile.business, credit.checked)], { type: 'text/html' }));
+    Object.assign(document.createElement('a'), { href: url, download: 'reviews.html' }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    tell('reviews-page', 'Downloaded as reviews.html.');
+    track(credit.checked ? 'reviews_page_file' : 'reviews_page_file_no_link');
+  });
+
+  // ---- Favorites ----
+  type Item = { kind: string; price: string; add: { slug: string; name: string; href: string; image: string } };
+  const favBox = root.querySelector<HTMLElement>('#favorites');
+  let items: Promise<Item[]> | undefined;
+  async function drawFavs() {
+    if (!favBox) return;
+    const { slugs } = favs();
+    q('[data-no-favs]').hidden = !!slugs.length;
+    if (!slugs.length) { q('[data-favs]').replaceChildren(); return; }
+    try {
+      const all = await (items ??= fetch(favBox.dataset.items!).then((r) => { if (!r.ok) throw new Error(`Items ${r.status}`); return r.json(); }));
+      q('[data-favs]').replaceChildren(...favs().slugs.flatMap((slug) => {
+        const x = all.find((i) => i.add.slug === slug);
+        if (!x) return []; // no longer sold
+        const card = (q<HTMLTemplateElement>('[data-fav-card]').content.cloneNode(true) as DocumentFragment).firstElementChild as HTMLElement;
+        q<HTMLAnchorElement>('a', card).href = x.add.href;
+        q<HTMLImageElement>('img', card).src = x.add.image;
+        q('strong', card).textContent = x.add.name;
+        q('small', card).textContent = `${x.kind} · ${x.price}`;
+        const heart = q('.fav', card), cart = q('.btn', card);
+        heart.dataset.fav = slug; heart.setAttribute('aria-label', `Save ${x.add.name} to my favorites`);
+        cart.dataset.add = JSON.stringify(x.add); cart.setAttribute('aria-label', `Add ${x.add.name} to cart`);
+        return [card];
+      }));
+      tell('favorites', '');
+    } catch (err) { items = undefined; console.warn('Hub:', err); tell('favorites', 'Your favorites didn’t load. Refresh to try again.'); }
+  }
+  addEventListener('bm-favs', () => { if (profile) drawFavs(); });
+
   // ---- Purchases ----
   const shop = q('#purchases'), pages: Record<string, string> = JSON.parse(shop.dataset.pages!);
   const make = (tag: string, text = '') => Object.assign(document.createElement(tag), { textContent: text });
@@ -361,7 +511,7 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
     scrollTo({ top: 0, behavior: 'instant' });
   }
   q('[data-out]').addEventListener('click', leave);
-  q('[data-delete]').addEventListener('click', () => ask('Delete your account?', 'Your saved signatures, training progress, purchase list and account will be erased. This can’t be undone. Signatures already in your email keep working.', 'Delete everything', async () => {
+  q('[data-delete]').addEventListener('click', () => ask('Delete your account?', 'Your profile, saved signatures, favorites, training progress, purchase list and account will be erased. This can’t be undone. Signatures already in your email keep working.', 'Delete everything', async () => {
     tell('account', 'Deleting…');
     try { await saving; await deleteAccount(); tell('account', ''); leave(); form.go('up', false); } catch (err) { failed('account', err); }
   }));
@@ -369,13 +519,14 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
   // ---- Opening the hub ----
   async function open(m: Member, p: Profile, focus = true) {
     profile = p;
-    q('[data-hello]').textContent = p.firstName ? `Hi, ${p.firstName}.` : 'Welcome.';
     q('[data-email]').textContent = m.email;
     tips.checked = p.tips;
     tell('account', '');
     tell('signatures', 'Loading…');
     view('in');
+    drawProfile();
     drawTraining();
+    drawFavs();
     loadPdf();
     tell('purchases', 'Loading…');
     drawPurchases().then(() => tell('purchases', ''), (err) => failed('purchases', err));
@@ -493,7 +644,29 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
   .hub :global(.buy li img), .hub :global(.buy li > i) { width: 72px; height: 84px; object-fit: contain; border-radius: 10px; background: radial-gradient(circle at 50% 70%, rgba(255, 106, 19, .45), #2b160c 80%); }
   .hub :global(.buy li span) { display: grid; gap: 4px; } .hub :global(.buy li a) { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
   .hub :global(.buy footer) { display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--line); }
-  .hub__acct { display: grid; gap: 16px; margin-top: 24px; max-width: 620px; } .hub__acct p { margin: 0; overflow-wrap: anywhere; }
+  .prof { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 20px; align-items: start; margin-top: 24px; }
+  .prof__form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 18px; padding: clamp(22px, 3vw, 34px); }
+  .prof .field { align-content: start; min-width: 0; } .prof small { color: var(--muted); font-size: 13.5px; line-height: 1.45; } .prof small a { color: var(--fire-3); }
+  .prof .input[aria-invalid='true'] { border-color: var(--fire-3); }
+  .prof__color { grid-column: 1 / -1; grid-template-columns: auto 1fr; align-items: center; gap: 14px; } .prof__color input { width: 64px; height: 44px; padding: 4px; border: 1px solid var(--line-2); border-radius: 12px; background: transparent; cursor: pointer; }
+  .prof__go { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .prof__side { display: grid; gap: 20px; }
+  .prof__done { display: grid; gap: 12px; padding: 24px; } .prof__done strong { font: 850 24px/1.1 var(--display); } .prof__done p { margin: 0; color: var(--ink-2); }
+  .prof__done progress { width: 100%; height: 10px; border: 0; border-radius: 6px; overflow: hidden; appearance: none; background: rgba(255, 255, 255, .1); }
+  .prof__done progress::-webkit-progress-bar { background: rgba(255, 255, 255, .1); } .prof__done progress::-webkit-progress-value { background: var(--fire); } .prof__done progress::-moz-progress-bar { background: var(--fire); }
+  .rp { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; margin-top: 24px; }
+  .rp__shot { overflow: hidden; border-radius: var(--radius); background: #fff; box-shadow: 0 0 50px rgba(255, 90, 20, .2); } .rp__shot iframe { display: block; width: 100%; height: 720px; border: 0; }
+  .rp__side { display: grid; gap: 18px; } .rp__side p { margin: 0; } .rp__side .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .rp__need { padding: 16px 18px; border: 1px solid var(--fire-2); border-radius: 14px; } .rp__need a, .rp__dir a { color: var(--fire-3); font-weight: 700; }
+  .rp__h { margin: 10px 0 10px; font: 850 21px/1.2 var(--display); }
+  .rp details { border-bottom: 1px solid var(--line); margin-top: -18px; } .rp summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-weight: 700; cursor: pointer; list-style: none; } .rp summary::-webkit-details-marker { display: none; }
+  .rp summary::after { content: '+'; font: 400 24px/1 var(--body); color: var(--fire-3); } .rp details[open] summary::after { content: '–'; } .rp details p { padding: 0 0 18px; color: var(--ink-2); }
+  .favs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 20px; margin: 24px 0 0; padding: 0; list-style: none; } .favs:empty { display: none; }
+  .hub :global(.fv) { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 14px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-2); }
+  .hub :global(.fv__link) { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 6px; color: var(--ink); text-decoration: none; } .hub :global(.fv__link:hover strong) { text-decoration: underline; text-underline-offset: 3px; }
+  .hub :global(.fv__pic) { position: relative; aspect-ratio: 1; margin-bottom: 8px; border-radius: 12px; background: radial-gradient(circle at 50% 60%, #ef6a1a, #a92c0d 60%, #5d1808); } .hub :global(.fv__pic img) { position: absolute; inset: 9%; width: 82%; height: 82%; object-fit: contain; }
+  .hub :global(.fv strong) { font: 800 16px/1.25 var(--display); } .hub :global(.fv small) { color: var(--ink-2); font-size: 14px; } .hub :global(.fv .fav) { position: absolute; right: 22px; top: 22px; }
+  .hub__acct { display: grid; gap: 16px; padding: 24px; } .hub__acct h3 { margin: 0; } .hub__acct p { margin: 0; overflow-wrap: anywhere; }
   .hub__tips { display: grid; grid-template-columns: 22px 1fr; gap: 12px; cursor: pointer; } .hub__tips input { width: 22px; height: 22px; margin: 0; accent-color: var(--fire-2); }
   .hd { width: min(480px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); margin: auto; padding: 28px; overflow: auto; border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--bg-2); color: var(--ink); }
   .hd::backdrop { background: rgba(8, 7, 9, .84); }
@@ -509,6 +682,6 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
   @media (max-width: 1100px) { .hub__tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 760px) { .gift { display: grid; justify-items: center; gap: 0; } .gift::before { width: 230%; } .gift__art { padding-bottom: 6px; } .gift__text { justify-items: stretch; padding: 22px 0 28px; } .gift__tag { justify-self: start; } .hub__tools { gap: 12px; } .tool__art { padding: 14px 8px 10px; } .tool__text { padding: 14px; } .tool strong { font-size: 16px; } .tool small { font-size: 13.5px; } .tool__art i { display: none; } #tools :global(.callout--strip) { display: none; } #tools :global(.callout--card) { display: grid; } .talk { display: grid; justify-items: center; gap: 0; padding: 0 22px 24px; } .talk img { margin-left: 0; } .talk > span { padding: 18px 0; } .talk .btn { width: 100%; } }
   @media (prefers-reduced-motion: reduce) { .gift::before { animation: none; rotate: 200deg; } }
-  @media (max-width: 960px) { .hub__split { grid-template-columns: 1fr; } .track ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 640px) { .hub__nav { gap: 22px; } .track ul { gap: 18px 12px; } .track button { font-size: 14px; } .is-tall .hd__frame { max-height: 62dvh; } }
+  @media (max-width: 960px) { .hub__split, .prof, .rp { grid-template-columns: minmax(0, 1fr); } .track ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .prof__form { grid-template-columns: minmax(0, 1fr); } .favs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .hub__nav { gap: 22px; } .track ul { gap: 18px 12px; } .track button { font-size: 14px; } .is-tall .hd__frame { max-height: 62dvh; } }
 </style>

@@ -1,0 +1,26 @@
+---
+// The heart that saves a shop item to someone's favorites (scripts/favorites.ts).
+import type { Product } from '../data/shop';
+interface Props { item: Product; /** With words, for the item's own page. */ words?: boolean }
+const { item, words = false } = Astro.props;
+---
+<button class:list={['fav', { 'fav--words': words }]} type="button" data-fav={item.slug} aria-pressed="false" aria-label={`Save ${item.name} to my favorites`}>
+  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.300S3.500 15.300 3.500 9.200A4.700 4.700 0 0 1 12 6.500a4.700 4.700 0 0 1 8.500 2.700c0 6.100-8.500 11.100-8.500 11.100Z"/></svg>
+  {words && <span><i>Save to my favorites</i><i>In my favorites</i></span>}
+</button>
+<script>import '../scripts/favorites';</script>
+<style is:global>
+  .fav { display: inline-grid; grid-auto-flow: column; place-items: center; gap: 9px; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(255, 233, 210, .3); border-radius: 50%; background: rgba(18, 8, 5, .62); color: #fff3e4; cursor: pointer; transition: border-color .25s, background-color .25s, transform .25s; }
+  .fav svg { fill: transparent; transition: fill .25s; }
+  .fav:hover { border-color: var(--fire-3); transform: scale(1.07); }
+  .fav:focus-visible { outline: 2px solid var(--fire-4); outline-offset: 2px; }
+  .fav[aria-pressed='true'] { background: #fff3e4; color: #d92f12; border-color: #fff3e4; } .fav[aria-pressed='true'] svg { fill: currentColor; }
+  .fav--words { width: auto; padding: 0 18px 0 14px; border-radius: 999px; font: 700 15px/1 var(--body); }
+  .fav--words i { font-style: normal; } .fav--words i:last-child, .fav--words[aria-pressed='true'] i:first-child { display: none; } .fav--words[aria-pressed='true'] i:last-child { display: inline; }
+  .rk > .fav { position: absolute; z-index: 5; right: 0; top: 58px; }
+  [data-view='model'] .rk > .fav { right: 10px; top: 10px; }
+  .favsay { position: fixed; z-index: 90; left: 50%; top: calc(var(--header-h) + 14px); display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 32px); padding: 14px 20px; border-radius: 999px; background: #fff3e4; color: #1d0a08; font: 600 15px/1.3 var(--body); box-shadow: 0 14px 44px rgba(0, 0, 0, .5); opacity: 0; visibility: hidden; transform: translate(-50%, -16px); transition: opacity .25s, transform .25s, visibility 0s .25s; }
+  .favsay.is-on { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
+  .favsay a { color: #a82a08; font-weight: 800; white-space: nowrap; }
+  @media (max-width: 640px) { .favsay { width: max-content; } }
+</style>
