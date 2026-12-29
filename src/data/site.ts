@@ -130,6 +130,7 @@ export const TOOLS = [
   { href: '/marketing-channel-finder', name: 'Marketing Channel Finder', blurb: 'SEO, ads, social, mail or billboards? Find your best bet.', icon: 'magnet', group: 'Channels' },
   { href: '/site-design-estimator', name: 'Website ROI Calculator', blurb: 'See what your website is leaving on the table.', icon: 'browser', group: 'Website & SEO' },
   { href: '/social-media-management-estimator', name: 'Social Media Time Calculator', short: 'Social Media Calculator', blurb: 'What DIY social really costs you.', icon: 'chat', group: 'Channels' },
+  { href: '/email-signature-designer', name: 'Email Signature Designer', blurb: 'Six bold designs to copy into Gmail or Outlook.', icon: 'mail', group: 'Channels' },
   { href: '/seo-traffic-value-calculator', name: 'SEO Traffic Value Calculator', short: 'SEO Calculator', blurb: 'What ranking higher on Google is worth.', icon: 'search', group: 'Website & SEO' },
   { href: '/aeo-readiness-score', name: 'AEO Readiness Score', blurb: 'Will ChatGPT and Google’s AI recommend you?', icon: 'ai', group: 'Maps & AI search' },
   { href: '/google-review-link-generator', name: 'Google Review Link Generator', short: 'Google Review Link', blurb: 'A review link, QR code and counter card in seconds.', icon: 'star', group: 'Maps & AI search' },
@@ -143,6 +144,7 @@ export const RESOURCES = [
   { href: '/shop/marketing-strategy-guide', name: 'Free Marketing Strategy Guide', blurb: 'Our playbook. Free.' },
   { href: '/free-resources', name: 'Free Resources', blurb: 'Every free tool in one place.' },
   { href: '/happiness-guarantee', name: 'Happiness Guarantee', blurb: 'Love the concept or walk away.' },
+  { href: '/hub', name: 'Your Free Hub', blurb: 'Saved signatures, video training and every tool.' },
   { href: '/site-features', name: 'What’s in Every Website', blurb: 'Speed, SEO, interactivity: standard.' },
   { href: '/questionnaire', name: 'Website Questionnaire', blurb: 'Step one of your new site.' },
 ];

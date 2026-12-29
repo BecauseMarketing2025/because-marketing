@@ -1,0 +1,365 @@
+---
+// Email signature designer: pick a design, fill it in, copy it. Designs and HTML: src/data/signature.ts. Saving: src/scripts/hub.ts.
+import Icon from '../Icon.astro';
+import SignIn from '../hub/SignIn.astro';
+import { DESIGNS, LINES, SAMPLES, SOCIALS, BLANK } from '../../data/signature';
+import { drop } from '../../data/drop';
+import { u } from '../../data/url';
+const DETAILS = [
+  ['name', 'Your name', 'Jordan Avery', 'name', 50], ['title', 'Job title', 'Owner', 'organization-title', 60],
+  ['company', 'Business name', 'Avery & Co.', 'organization', 60], ['phone', 'Phone', '713-555-0142', 'tel', 30],
+  ['email', 'Email', 'you@yourbusiness.com', 'email', 80], ['website', 'Website', 'yourbusiness.com', 'url', 120],
+] as const;
+const shapes = [['circle', 'Circle'], ['rounded', 'Rounded'], ['square', 'Square']];
+---
+<div class="sd" data-sig data-assets={u('/').replace(/\/$/, '')}>
+  <form novalidate data-form>
+    <fieldset class="sd__who">
+      <legend>I’m a…</legend>
+      <div class="seg" data-drop={drop(SAMPLES.map((s) => s.label))}>
+        {SAMPLES.map((s, i) => <><input type="radio" name="who" id={`who-${s.id}`} value={s.id} checked={i === 0} /><label for={`who-${s.id}`}>{s.label}</label></>)}
+      </div>
+    </fieldset>
+    <fieldset class="sd__designs">
+      <legend>Pick a design</legend>
+      <div class="sd__cards">
+        {DESIGNS.map((d, i) => (
+          <label class="sd__card">
+            <input type="radio" name="design" value={d.id} checked={i === 0} />
+            <span class="sd__thumb" aria-hidden="true" inert data-thumb={d.id}></span>
+            <strong>{d.name}</strong><small>{d.blurb}</small>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="calc sd__main">
+      <div class="card sd__form">
+        <details open>
+          <summary>Your details</summary>
+          <div class="sd__two">
+            {DETAILS.map(([k, l, ph, ac, max]) => <div class="field"><label for={`sd-${k}`}>{l}</label><input class="input" id={`sd-${k}`} name={k} placeholder={ph} autocomplete={ac} maxlength={max} type={k === 'phone' ? 'tel' : k === 'email' ? 'email' : 'text'} inputmode={k === 'website' ? 'url' : undefined} autocapitalize={k === 'website' || k === 'email' ? 'none' : undefined} data-url={k === 'website' ? '' : undefined} /></div>)}
+            <div class="field sd__wide"><label for="sd-address">Address or service area</label><input class="input" id="sd-address" name="address" placeholder="Houston, TX" maxlength="90" /></div>
+          </div>
+        </details>
+        <details open>
+          <summary>Color</summary>
+          <fieldset>
+            <legend>Moving line</legend>
+            <div class="sd__lines">
+              {LINES.map((l) => <label title={l.name}><input type="radio" name="line" value={l.id} data-accent={l.accent} checked={l.id === BLANK.line} /><span style={`background:linear-gradient(100deg,${l.css})`}></span><em>{l.name}</em></label>)}
+              <label><input type="radio" name="line" value="" /><span class="sd__still"></span><em>Still</em></label>
+            </div>
+          </fieldset>
+          <div class="sd__accent"><label for="sd-accent">Your brand color</label><input type="color" id="sd-accent" name="accent" value={BLANK.accent} /><p>Used for the button, icons and your name. Match it to your logo.</p></div>
+        </details>
+        <details>
+          <summary>Photo or logo</summary>
+          <div class="field"><label for="sd-image">Web address of your picture</label><input class="input" id="sd-image" name="image" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://yourbusiness.com/photo.jpg" maxlength="500" data-url aria-describedby="sd-image-how" />
+            <p class="calc__hint" id="sd-image-how">Email needs a picture that’s already online. On a computer, find your photo or logo on your own website, right-click it and choose “Copy image address.” Leave it blank and we’ll use your initials.</p></div>
+          <fieldset><legend>Shape</legend><div class="seg">{shapes.map(([v, l], i) => <><input type="radio" name="shape" id={`shape-${v}`} value={v} checked={i === 0} /><label for={`shape-${v}`}>{l}</label></>)}</div></fieldset>
+        </details>
+        <details>
+          <summary>Social links</summary>
+          <div class="sd__two">{SOCIALS.map((s) => <div class="field"><label for={`sd-${s.id}`}>{s.name}</label><input class="input" id={`sd-${s.id}`} name={s.id} inputmode="url" autocapitalize="none" spellcheck="false" placeholder={s.ph} maxlength="300" data-url /></div>)}</div>
+          <p class="calc__hint">No Google review link yet? <a href={u('/google-review-link-generator')}>Make one free</a>.</p>
+        </details>
+        <details>
+          <summary>Button and banner</summary>
+          <div class="sd__two">
+            <div class="field"><label for="sd-button">Button words</label><input class="input" id="sd-button" name="button" placeholder="Book a call" maxlength="40" /></div>
+            <div class="field"><label for="sd-buttonUrl">Button link</label><input class="input" id="sd-buttonUrl" name="buttonUrl" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="calendly.com/you" maxlength="300" data-url /></div>
+            <div class="field"><label for="sd-promo">Banner headline</label><input class="input" id="sd-promo" name="promo" placeholder="Free estimates this month" maxlength="60" /></div>
+            <div class="field"><label for="sd-promoUrl">Banner link</label><input class="input" id="sd-promoUrl" name="promoUrl" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="yourbusiness.com/offer" maxlength="300" data-url /></div>
+            <div class="field sd__wide"><label for="sd-promoText">Banner second line</label><input class="input" id="sd-promoText" name="promoText" placeholder="Book by Friday and save" maxlength="90" /></div>
+          </div>
+          <p class="calc__hint">The button shows once it has both words and a link.</p>
+        </details>
+        <details>
+          <summary>Small print</summary>
+          <div class="field"><label for="sd-note">License number or notice</label><textarea class="textarea" id="sd-note" name="note" rows="3" maxlength="400" placeholder="License no. 000000"></textarea></div>
+          <label class="sd__check"><input type="checkbox" name="credit" checked /><span>Show “Signature by Because Marketing” in small type at the bottom. Turn it off any time.</span></label>
+        </details>
+      </div>
+
+      <div class="calc__res sd__res">
+        <div class="sd__bar">
+          <fieldset><legend class="sr-only">Which version</legend><div class="seg">
+            <input type="radio" name="view" id="view-new" value="new" checked /><label for="view-new">New email</label>
+            <input type="radio" name="view" id="view-reply" value="reply" /><label for="view-reply">Reply</label>
+          </div></fieldset>
+          <fieldset class="sd__device"><legend class="sr-only">Preview size</legend><div class="seg">
+            <input type="radio" name="device" id="dev-pc" value="pc" checked /><label for="dev-pc">Computer</label>
+            <input type="radio" name="device" id="dev-phone" value="phone" /><label for="dev-phone">Phone</label>
+          </div></fieldset>
+        </div>
+        <div class="sd__mail" data-mail>
+          <div class="sd__mailtop" aria-hidden="true"><i></i><i></i><i></i><span data-o="subject">Nice meeting you today</span></div>
+          <div class="sd__body"><p>Hi Sam,</p><p data-o="line">It was great talking with you. Here’s how to reach me.</p><div class="sd__fit" data-fit><div data-out></div></div></div>
+        </div>
+        <p class="sd__say" data-o="say" role="status">This is an example. Type your name to make it yours.</p>
+        <div class="btn-row sd__go">
+          <button class="btn btn--fire" type="button" data-copy="rich">Copy signature</button>
+          <button class="btn btn--ghost" type="button" data-save><Icon name="flame" /> <span>Save to my hub</span></button>
+        </div>
+        <div class="sd__more">
+          <button type="button" data-copy="html">Copy the HTML</button>
+          <button type="button" data-new hidden>Save as a new one</button>
+          <button type="button" data-clear hidden>Start over</button>
+          <button type="button" data-back hidden>Bring back what I had</button>
+        </div>
+        <ul class="sd__next" data-next hidden>
+          {[['gmail', 'Gmail'], ['outlook', 'Outlook'], ['apple', 'Apple Mail'], ['iphone', 'iPhone']].map(([id, l]) => <li><a href={`#install-${id}`}>{l}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </form>
+  <dialog class="sd__dialog" data-dialog aria-label="Save your signature">
+    <button class="sd__x" type="button" data-close aria-label="Close"><Icon name="x" /></button>
+    <SignIn heading="Save it to your free hub" level="h3" />
+  </dialog>
+</div>
+<script>
+  import { SAMPLES, buildReply, buildSignature, readSignature, sample, started, webUrl, type Signature } from '../../data/signature';
+  import { copySignature } from '../../scripts/copy-signature';
+  import { MAX_SAVED, HubError, saveSignature, signatures, signedIn } from '../../scripts/hub';
+  import { say as sayError, signInForm, track } from '../../scripts/hub-signin';
+
+  const root = document.querySelector<HTMLElement>('[data-sig]')!;
+  const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+  const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const o = (n: string) => q(`[data-o="${n}"]`);
+  const out = q('[data-out]'), fit = q('[data-fit]'), mail = q('[data-mail]'), dialog = q<HTMLDialogElement>('[data-dialog]');
+  const DRAFT = 'bm-sig-draft', OLD = 'bm-sig-before';
+  const keep = (k: string, v: unknown) => { try { if (v) localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); } catch { /* private window */ } };
+  const kept = (k: string) => { try { return JSON.parse(localStorage.getItem(k) ?? 'null'); } catch { return null; } };
+  const assets = root.dataset.assets!; // pictures in the preview come from this copy of the site
+
+  type Draft = { design: Signature; id: string; saved: boolean };
+  /** `id` is the saved signature being edited; `saved` is false while it has changes that aren't in the hub. */
+  let id = '', saved = false;
+
+  function read(): Signature {
+    const f = new FormData(form), raw: Record<string, unknown> = Object.fromEntries(f);
+    raw.credit = f.has('credit');
+    return readSignature(raw);
+  }
+  function fill(s: Signature) {
+    for (const [k, v] of Object.entries(s)) {
+      const el = form.elements.namedItem(k);
+      if (el instanceof RadioNodeList) {
+        el.value = String(v);
+        (form.querySelector(`[name="${k}"]:checked`) as HTMLElement | null)?.dispatchEvent(new Event('change', { bubbles: true }));
+      } else if (el instanceof HTMLInputElement && el.type === 'checkbox') el.checked = !!v;
+      else if (el) (el as HTMLInputElement).value = String(v);
+    }
+    form.querySelectorAll<HTMLInputElement>('[data-url]').forEach(check);
+  }
+  const mine = () => started(read());
+  const shown = (s: Signature) => (started(s) ? s : sample((form.elements.namedItem('who') as RadioNodeList).value, s));
+  const reply = () => (form.elements.namedItem('view') as RadioNodeList).value === 'reply';
+  const tell = (t: string) => { o('say').textContent = t; };
+
+  // Wide signatures shrink to fit, the way mail apps on phones do it.
+  function size() {
+    out.style.zoom = '1';
+    const w = out.scrollWidth, room = fit.clientWidth;
+    out.style.zoom = String(Math.min(1, room / w));
+  }
+  function draw() {
+    const s = read(), has = started(s), show = shown(s);
+    out.innerHTML = reply() ? buildReply(show) : buildSignature(show, assets);
+    o('subject').textContent = reply() ? 'Re: Nice meeting you today' : 'Nice meeting you today';
+    o('line').textContent = reply() ? 'Tuesday at 10 works. See you then.' : 'It was great talking with you. Here’s how to reach me.';
+    q('[data-copy="rich"]').textContent = reply() ? 'Copy reply version' : 'Copy signature';
+    root.querySelectorAll<HTMLElement>('[data-thumb]').forEach((t) => {
+      t.innerHTML = `<span>${buildSignature({ ...show, design: t.dataset.thumb as Signature['design'], promo: '', note: '', credit: false }, assets)}</span>`;
+      const inner = t.firstElementChild as HTMLElement;
+      inner.style.transform = `scale(${Math.min((t.clientWidth - 16) / inner.offsetWidth, (t.clientHeight - 16) / inner.offsetHeight)})`;
+    });
+    q('[data-clear]').hidden = !has;
+    q('[data-new]').hidden = !id;
+    q('[data-back]').hidden = !kept(OLD);
+    q('[data-save] span').textContent = id ? (saved ? 'Saved in my hub' : 'Save changes') : 'Save to my hub';
+    size();
+  }
+  const changed = () => { saved = false; keep(DRAFT, mine() ? { design: read(), id, saved } satisfies Draft : null); };
+  /** Swaps in another signature, and holds on to unsaved work so it can come back. */
+  function swap(d: Draft) {
+    keep(OLD, mine() && !saved ? { design: read(), id, saved } satisfies Draft : null);
+    fill(d.design);
+    ({ id, saved } = d);
+    keep(DRAFT, started(d.design) ? d : null);
+    draw();
+  }
+
+  function check(i: HTMLInputElement) {
+    const bad = !!i.value.trim() && !webUrl(i.value);
+    i.setAttribute('aria-invalid', String(bad));
+    let note = i.parentElement!.querySelector<HTMLElement>('.sd__bad');
+    if (bad && !note) { note = document.createElement('p'); note.className = 'sd__bad'; note.textContent = 'That doesn’t look like a web address, so it’s left out.'; i.after(note); }
+    if (!bad) note?.remove();
+  }
+  let filling = false;
+  form.addEventListener('input', (e) => {
+    if (filling) return;
+    const t = e.target as HTMLInputElement;
+    if (t.name === 'who') return;
+    if (t.name === 'line' && t.dataset.accent) (form.elements.namedItem('accent') as HTMLInputElement).value = t.dataset.accent;
+    if (t.parentElement!.querySelector('.sd__bad')) check(t); // otherwise checked when they leave the box
+    if (!['view', 'device'].includes(t.name)) { changed(); tell(mine() ? '' : 'This is an example. Type your name to make it yours.'); }
+    draw();
+  });
+  form.addEventListener('change', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (filling) return;
+    if (t.dataset.url !== undefined) check(t);
+    if (t.name === 'device') { mail.classList.toggle('is-phone', t.value === 'phone'); size(); }
+    if (t.name === 'who') {
+      // An example also shows its own design and color, until the visitor has started.
+      const s = SAMPLES.find((x) => x.id === t.value)!;
+      if (!mine()) { filling = true; fill({ ...read(), design: s.data.design!, line: s.data.line! }); (form.elements.namedItem('accent') as HTMLInputElement).value = form.querySelector<HTMLElement>('[name="line"]:checked')!.dataset.accent!; filling = false; }
+      draw();
+    }
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
+
+  /** Copying and saving wait until it's the visitor's own signature, not the made-up example. */
+  function ready() {
+    if (read().name.trim() || read().company.trim()) return true;
+    tell('Type your name first, so you don’t send an example.');
+    const n = q<HTMLInputElement>('#sd-name');
+    n.closest('details')!.open = true;
+    n.focus();
+    return false;
+  }
+  root.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    if (!ready()) return;
+    const s = read(), html = reply() ? buildReply(s) : buildSignature(s); // always the live site's pictures
+    let ok = false;
+    if (b.dataset.copy === 'rich') ok = await copySignature(html);
+    else try { await navigator.clipboard.writeText(html); ok = true; } catch { /* told below */ }
+    tell(!ok ? 'Your browser blocked copying. Select the signature above and copy it yourself.' : b.dataset.copy === 'rich' ? 'Copied. Now paste it into your email settings:' : 'HTML copied. Paste it where your email program takes HTML.');
+    q('[data-next]').hidden = !ok || b.dataset.copy !== 'rich';
+    (window as any).gtag?.('event', 'signature_copy', { design: s.design, version: reply() ? 'reply' : 'new', as: b.dataset.copy });
+  }));
+
+  // ---- Saving ----
+  const save = q<HTMLButtonElement>('[data-save]');
+  async function store(asNew = false) {
+    const design = read();
+    save.disabled = true;
+    tell('Saving…');
+    try {
+      if (asNew || !id) {
+        if ((await signatures()).length >= MAX_SAVED) { tell(`Your hub holds ${MAX_SAVED} signatures. Delete one there to make room.`); return; }
+        id = '';
+      }
+      id = await saveSignature(design.name.trim() || design.company.trim(), design, id || undefined);
+      saved = true;
+      keep(DRAFT, { design, id, saved } satisfies Draft);
+      draw();
+      o('say').replaceChildren('Saved. ', Object.assign(document.createElement('a'), { href: `${assets}/hub`, textContent: 'Open my hub' }));
+      track('save_signature');
+    } catch (err) {
+      console.warn('Save failed:', err);
+      if (err instanceof HubError && err.code === 'signedout') { tell(''); ask(); } else tell(sayError(err));
+    } finally { save.disabled = false; }
+  }
+  const panel = signInForm(q('[data-signin]'), { returnTo: '/email-signature-designer?save=1', done: async () => { dialog.close(); await store(); } });
+  function ask() { panel.go('up', false); dialog.showModal(); }
+  save.addEventListener('click', () => { if (!ready()) return; keep(DRAFT, { design: read(), id, saved } satisfies Draft); if (signedIn()) store(); else ask(); });
+  q('[data-new]').addEventListener('click', () => { if (ready()) { if (signedIn()) store(true); else { id = ''; ask(); } } });
+  q('[data-close]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  q('[data-clear]').addEventListener('click', () => {
+    const s = read();
+    swap({ design: readSignature({ design: s.design, line: s.line, accent: s.accent, shape: s.shape, credit: s.credit }), id: '', saved: false });
+    tell('Cleared. Type your name to start again.');
+  });
+  q('[data-back]').addEventListener('click', () => { const d = kept(OLD); if (d) { swap({ ...d, design: readSignature(d.design) }); tell('Here’s what you had.'); } });
+
+  // ---- Start ----
+  const params = new URLSearchParams(location.search);
+  const draft = kept(DRAFT);
+  if (draft) { filling = true; fill(readSignature(draft.design)); filling = false; id = typeof draft.id === 'string' ? draft.id : ''; saved = !!draft.saved; if (mine()) tell(''); }
+  draw();
+  addEventListener('resize', size);
+  document.fonts?.ready.then(size);
+  if (params.has('save') || params.has('edit')) history.replaceState(null, '', location.pathname);
+  const edit = params.get('edit');
+  if (params.has('save') && signedIn() && mine()) store();
+  else if (edit && signedIn() && !(edit === id && !saved)) {
+    signatures().then((all) => { const s = all.find((x) => x.id === edit); if (s) { filling = true; swap({ design: s.design, id: s.id, saved: true }); filling = false; tell(`Editing “${s.name}.”`); } }).catch((err) => tell(sayError(err)));
+  }
+</script>
+<style>
+  .sd form { display: grid; gap: 34px; }
+  .sd fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .sd legend { padding: 0; margin-bottom: 12px; font-weight: 700; font-size: 15px; }
+  .sd [hidden] { display: none; }
+  .sd__cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+  .sd__card { position: relative; display: block; cursor: pointer; }
+  .sd__card input { position: absolute; opacity: 0; }
+  .sd__thumb { position: relative; display: block; height: 124px; margin-bottom: 10px; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--line-2); transition: box-shadow .2s, transform .3s var(--ease-out); }
+  .sd__card:hover .sd__thumb { transform: translateY(-3px); }
+  .sd__card input:checked + .sd__thumb { box-shadow: 0 0 0 3px var(--fire-2), 0 18px 40px -18px rgba(255, 106, 19, .7); }
+  .sd__card input:focus-visible + .sd__thumb { box-shadow: 0 0 0 3px var(--fire-4); }
+  .sd__thumb > :global(span) { position: absolute; left: 8px; top: 8px; width: max-content; transform-origin: 0 0; }
+  .sd__card strong { display: block; font-size: 15px; }
+  .sd__card small { display: block; font-size: 13px; line-height: 1.35; color: var(--muted); }
+  .sd__form { padding: 0; }
+  .sd details { border-bottom: 1px solid var(--line); padding: 0 clamp(18px, 2.2vw, 30px); }
+  .sd details:last-child { border-bottom: 0; }
+  .sd summary { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; cursor: pointer; list-style: none; font: 800 19px/1.2 var(--display); }
+  .sd summary::-webkit-details-marker { display: none; }
+  .sd summary::after { content: ''; width: 9px; height: 9px; border-right: 2px solid var(--fire-3); border-bottom: 2px solid var(--fire-3); transform: rotate(45deg); transition: transform .25s; }
+  .sd details[open] > summary::after { transform: rotate(225deg); }
+  .sd details > :not(summary) { margin-bottom: 22px; }
+  .sd__two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
+  .sd__wide { grid-column: 1 / -1; }
+  .sd .field { align-content: start; min-width: 0; }
+  .sd .input[aria-invalid='true'] { border-color: var(--fire-3); }
+  .sd :global(.sd__bad) { margin: 0; font-size: 13px; color: var(--fire-3); }
+  .sd .calc__hint a, .sd__say :global(a) { color: var(--fire-3); }
+  .sd__lines { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 12px 10px; }
+  .sd__lines label { position: relative; cursor: pointer; }
+  .sd__lines input { position: absolute; opacity: 0; }
+  .sd__lines span { display: block; height: 30px; border-radius: 9px; box-shadow: inset 0 0 0 1px var(--line-2); }
+  .sd__still { background: repeating-linear-gradient(135deg, transparent 0 6px, var(--line-2) 6px 7px); }
+  .sd__lines input:checked + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .sd__lines input:focus-visible + span { outline: 2px solid var(--fire-4); outline-offset: 3px; }
+  .sd__lines em { display: block; margin-top: 7px; font: 600 12.5px/1 var(--body); color: var(--ink-2); text-align: center; }
+  .sd__accent { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; }
+  .sd__accent label { grid-column: 1 / -1; font-weight: 700; font-size: 15px; }
+  .sd__accent input { width: 58px; height: 42px; padding: 3px; border: 1px solid var(--line-2); border-radius: 12px; background: none; cursor: pointer; }
+  .sd__accent p { margin: 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+  .sd__check { display: grid; grid-template-columns: 22px 1fr; gap: 12px; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); cursor: pointer; }
+  .sd__check input { width: 22px; height: 22px; margin: 0; accent-color: var(--fire-2); }
+  .sd__res { padding: clamp(18px, 2vw, 28px); min-width: 0; }
+  .sd__bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+  .sd__bar .seg { gap: 6px; } .sd__bar .seg label { padding: 9px 14px; font-size: 13.5px; }
+  .sd__mail { overflow: hidden; border-radius: 16px; background: #fff; color: #1b1715; box-shadow: 0 30px 70px -30px #000; transition: max-width .35s var(--ease-out); max-width: 100%; margin-inline: auto; }
+  .sd__mail.is-phone { max-width: 340px; }
+  .sd__mailtop { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #efeae3; border-bottom: 1px solid #ddd5ca; }
+  .sd__mailtop i { width: 10px; height: 10px; border-radius: 50%; background: #c9bfb2; }
+  .sd__mailtop span { margin-left: 8px; font: 600 13px/1.2 Arial, sans-serif; color: #4a423b; }
+  .sd__body { padding: 22px 20px 26px; min-height: 330px; font: 14.5px/1.55 Arial, Helvetica, sans-serif; }
+  .sd__body p { margin: 0 0 12px; color: #1b1715; }
+  .sd__fit { margin-top: 22px; overflow: hidden; } .sd__fit > div { width: max-content; max-width: 480px; }
+  .sd__say { margin: 16px 0 0; min-height: 1.5em; font-weight: 600; font-size: 15px; line-height: 1.5; }
+  .sd__go { margin-top: 12px; }
+  .sd__more { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; }
+  .sd__more button { padding: 8px 0; border: 0; background: none; color: var(--ink-2); font: 600 14px/1.3 var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .sd__next { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; order: -1; }
+  .sd__next a { display: block; padding: 10px 15px; border: 1px solid var(--line-2); border-radius: 999px; font-weight: 600; font-size: 14px; text-decoration: none; }
+  .sd__next a:hover { border-color: var(--fire-2); }
+  .sd__dialog { width: min(460px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); margin: auto; padding: 30px clamp(20px, 5vw, 34px); overflow: auto; border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--bg-2); color: var(--ink); }
+  .sd__dialog::backdrop { background: rgba(8, 7, 9, .78); }
+  .sd__x { position: absolute; right: 12px; top: 12px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .06); color: var(--ink); cursor: pointer; }
+  .sd__x :global(svg) { width: 18px; height: 18px; }
+  .sd__dialog :global(.si__h) { padding-right: 44px; }
+  @media (max-width: 1080px) { .sd__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .sd__res { order: -1; } }
+  @media (max-width: 560px) { .sd__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sd__thumb { height: 104px; } .sd__two { grid-template-columns: 1fr; } .sd__device { display: none; } .sd__go .btn { flex: 1 1 100%; } .sd__body { min-height: 0; padding: 18px 16px 20px; } }
+</style>
