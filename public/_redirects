@@ -3,7 +3,7 @@
 /v-commerce  /websites  301!
 /v-commerce2  /websites  301!
 /site-remodels  /websites  301!
-/etj  /portfolio  301!
+/etj  /portfolio/etj-consulting  301!
 /brandon-bain-music  /about/brandon-bain  301!
 /online-reputation  /services/lead-generation  301!
 /home  /  301!
@@ -22,3 +22,4 @@
 /blog/author/*  /about/brandon-bain  301
 /profile/*  /about  301
 /guides/because-marketing-strategy-guide.pdf  /shop/marketing-strategy-guide  301
+/email/marketing-strategy-guide.pdf  /shop/marketing-strategy-guide  301
