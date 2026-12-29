@@ -714,7 +714,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
         { label: 'Best when', cells: ['You sell a service, a program or software', 'You want people to recognize themselves', 'You sell something physical'] },
         { label: 'What it shows', cells: ['Steps, numbers and sample screens', 'A person, a problem and what changes', 'How a product works, fits or is made inside'] },
         { label: 'What we need from you', cells: ['Your process and any real screens', 'Your customer’s story', 'Drawings, samples or CAD files'] },
-        { label: 'Examples above', cells: ['Xtreme Luxury Living, Texas Pro Fleet', 'Busy Doing What?', 'PTI, Hickory Springs'] },
+        { label: 'Examples above', cells: ['Xtreme Luxury Living, Texas Pro Fleet', 'Busy Doing What?, Open for Business', 'PTI, Hickory Springs'] },
       ],
     },
     process: {
@@ -750,7 +750,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
       },
     ],
     faqs: [
-      { q: 'How long should an explainer video be?', a: 'One to two minutes suits most explainers. The ones on this page run from 60 seconds to a little over two minutes. If the subject needs more, a short series is often better than one long video.' },
+      { q: 'How long should an explainer video be?', a: 'One to two minutes suits most explainers. The ones on this page run from just under a minute to a little over two. If the subject needs more, a short series is often better than one long video.' },
       { q: 'What styles of explainer video do you make?', a: 'Line-drawn animation, motion graphics, illustrated stories, 3D product videos and 3D cutaways. You can watch an example of each on this page. We can also film real people or combine footage with graphics.' },
       { q: 'How much does an explainer video cost?', a: 'It depends on the length, the style, how much of the artwork already exists and how many versions you need. You get a clear quote before any work starts.' },
       { q: 'Do you write the script?', a: 'Yes. We write it with you and you approve it before we design anything. You know your customers’ questions, and we turn the answers into something short and clear.' },
