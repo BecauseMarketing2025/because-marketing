@@ -41,6 +41,8 @@ const FORMS = {
   'seo-estimate': { label: 'SEO cost calculator', subject: (f) => `Your SEO cost estimate, ${f}`, calc: seoCost_, field: 'seo_summary', email: confirmSeo_ },
   // Website grader: the page posts its four scores and the ids of the fixes, grade_() rebuilds the report here.
   'website-grade': { label: 'Website grader', subject: (f) => `Your website report, ${f}`, calc: grade_, field: 'grade_summary', email: confirmGrade_ },
+  // Local SEO audit: the page posts one mark per check, localAudit_() in Audit.gs rebuilds the report.
+  'local-audit': { label: 'Local SEO audit', subject: (f) => `Your local SEO audit, ${f}`, calc: (d) => localAudit_(d), field: 'audit_summary', email: (...a) => confirmLocalAudit_(...a) },
   // Google review link generator: the page posts only the link, reviewKit_() checks it and writes the messages here.
   'review-kit': { label: 'Google review kit', subject: (f) => `Your Google review kit, ${f}`, calc: reviewKit_, field: 'review_summary', email: confirmReviewKit_ },
   // Short "take a look for me" forms (consulting page + post, redesign page + checklist). Until this version is
@@ -60,6 +62,7 @@ const FIELDS = [
   ['features', 'Features needed'], ['timing_budget', 'Launch date & budget'], ['chat_history', 'Asked the chat'],
   ['roi_summary', 'ROI calculator'], ['seo_summary', 'SEO cost calculator'], ['package', 'Package'],
   ['grade_summary', 'Website grader'], ['review_summary', 'Google review link'],
+  ['audit_summary', 'Local SEO audit'],
 ];
 // ROI calculator sliders: [min, max], same as src/components/calc/RoiCalc.astro.
 const ROI_RANGES = { spend: [250, 50000], ticket: [25, 50000], margin: [5, 95], cpl: [5, 1000], close: [1, 80], repeat: [0, 90], times: [1, 30], refer: [0, 50] };
@@ -69,6 +72,7 @@ function doGet(e) {
   const q = (e && e.parameter) || {};
   if (q.action === 'directory') return json_({ ok: true, listings: dirPublic_() });
   if (q.action === 'directory-admin') return dirAdmin_(q.key);
+  if (q.action === 'audit') return auditScan_(q); // see Audit.gs
   if (q.action === 'leads-admin') return leadsAdmin_(q.key);
   // Online quotes, see Quotes.gs.
   if (/^quote(-|$)/.test(q.action || '')) return quoteGet_(q);
@@ -110,7 +114,7 @@ function doPost(e) {
       Object.keys(data).forEach((k) => { if (k !== 'name' && k !== 'email') delete data[k]; });
       data.name = data.name.slice(0, 60);
       if (result.website) data.website = result.website; // for our lead email only, never the visitor's
-      data[FORMS[formName].field] = result.rows.map((r) => `${r[0]}: ${r[1]}`).join('\n');
+      data[FORMS[formName].field] = (result.lead || []).concat(result.rows).map((r) => `${r[0]}: ${r[1]}`).join('\n');
     }
 
     log_(formName, data, source);
