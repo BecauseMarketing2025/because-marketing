@@ -8,6 +8,15 @@ const H = level;
 <div class="si" data-signin data-heading={heading}>
   <H class="si__h" data-si="heading">{heading}</H>
   <p class="si__line" data-si="line" hidden></p>
+  <div class="si__why" data-si="why">
+    <button type="button" aria-expanded="false" aria-controls="si-why" data-why><Icon name="shield" /> Why am I signing up?</button>
+    <div class="si__tip" id="si-why" data-why-tip hidden>
+      <strong>So your stuff is here when you come back.</strong>
+      <p>Your signatures, your place in the training and your free guide, all saved in one spot.</p>
+      <p>We hate bots and spam too. We promise to be cool with your info.</p>
+      <ul><li><Icon name="check" /> No selling your info, no sharing it with marketers</li><li><Icon name="check" /> No marketing email unless you tick the box</li><li><Icon name="check" /> Delete it all yourself, any time</li></ul>
+    </div>
+  </div>
   <div data-si="google-part">
     <button class="btn si__google" type="button" data-si="google"><Icon name="google" /> Continue with Google</button>
     <p class="si__or"><span>or use your email</span></p>
@@ -35,6 +44,16 @@ const H = level;
   .si__line { margin: 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.5; }
   .si form { display: grid; gap: 14px; }
   .si small { color: var(--muted); font-size: 13px; }
+  .si__why { position: relative; justify-self: start; margin-top: -6px; }
+  .si__why > button { display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; border: 0; background: none; color: var(--fire-3); font: 600 14.5px/1.3 var(--body); text-decoration: underline dotted; text-underline-offset: 4px; cursor: help; }
+  .si__why > button :global(svg) { width: 17px; height: 17px; }
+  .si__tip { position: absolute; z-index: 5; left: 0; top: calc(100% + 6px); width: min(350px, 78vw); padding: 20px; border-radius: 16px; background: #fff7ec; color: #1b1210; box-shadow: 0 24px 60px rgba(0, 0, 0, .6); font-size: 14.5px; line-height: 1.5; animation: siTip .22s var(--ease-out); }
+  .si__tip::before { content: ''; position: absolute; left: 24px; top: -7px; width: 16px; height: 16px; background: inherit; transform: rotate(45deg); }
+  .si__tip::after { content: ''; position: absolute; left: 0; right: 0; top: -8px; height: 9px; } /* keeps it open while the pointer crosses the gap */
+  .si__tip strong { font: 850 18px/1.15 var(--display); } .si__tip p { margin: 8px 0 0; }
+  .si__tip ul { display: grid; gap: 7px; margin: 12px 0 0; padding: 0; list-style: none; font-weight: 700; } .si__tip li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; }
+  .si__tip li :global(svg) { width: 16px; height: 16px; margin-top: 3px; color: #d8400f; }
+  @keyframes siTip { from { opacity: 0; transform: translateY(-6px); } }
   .si__google { width: 100%; background: #fff; color: #1b1715; }
   .si__google :global(svg) { width: 20px; height: 20px; }
   .si__or { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: 16px 0 0; color: var(--muted); font-size: 13.5px; }

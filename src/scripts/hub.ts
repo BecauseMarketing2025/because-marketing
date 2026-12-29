@@ -40,6 +40,7 @@ const read = (): Session | null => { try { return JSON.parse(localStorage.getIte
 const write = (s: Session | null) => {
   try { if (s) localStorage.setItem(KEY, JSON.stringify(s)); else localStorage.removeItem(KEY); } catch { /* private mode: signed in for this page only */ }
   session = s;
+  dispatchEvent(new Event('bm-hub')); // the header's hub icon listens
 };
 let session = read();
 const tokens = (t: any, member?: Member): Session => ({ access: t.access_token, refresh: t.refresh_token, until: Date.now() + (t.expires_in - 120) * 1000, member });
@@ -192,6 +193,13 @@ export async function saveSignature(name: string, design: Signature, id?: string
   return (await save('HubSignatures', id, { name: name.slice(0, 80), design: JSON.stringify(design) })).dataItem.id;
 }
 export const removeSignature = (id: string) => remove('HubSignatures', id);
+
+/** The strategy guide's PDF. Its address sits in a list only signed-in members can read, so it isn't in this public code. */
+export async function guidePdf(): Promise<string> {
+  const link = (await query('HubGifts')).find((i: any) => i.id === 'strategy-guide')?.data.link;
+  if (!/^https:\/\//.test(link ?? '')) throw new HubError('other', 'No guide address');
+  return link;
+}
 
 let profile: Profile | undefined;
 /** The member's row, made on their first visit. `tips` counts only when they ticked the box themselves. */
