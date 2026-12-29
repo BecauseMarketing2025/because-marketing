@@ -15,7 +15,7 @@ import { u } from '../data/url';
 
 const vids = STAGES.flatMap((s) => s.videos.map((x) => VIDEOS.find((v) => v.slug === x)!));
 // How far each header picture slides left, so its subject shows and its lettering doesn't.
-const CROP = [-116, -116, -118, -14, -106, -140, -103];
+const CROP = [-111, -50, -118, -14, -106, -140, -103];
 const minutes = Math.round(vids.reduce((n, v) => n + v.seconds, 0) / 60);
 const still = (slug: string) => { const v = VIDEOS.find((x) => x.slug === slug)!; return u(v.vertical ? `/videos/cards/${v.slug}.webp` : `/videos/thumbs/${v.thumb}`); };
 ---
@@ -61,7 +61,7 @@ const still = (slug: string) => { const v = VIDEOS.find((x) => x.slug === slug)!
               <span class="stage__n" aria-hidden="true">{s.n}</span>
               <div><h2 class="h2" id={`${s.id}-h`}>{s.title}</h2><p class="lead">{s.line}</p></div>
             </div>
-            <div class:list={['stage__main', { 'stage__main--tall': i < 2 }]}>
+            <div class="stage__main">
               <Player slugs={s.videos} />
               <div class="stage__read">{s.points.map(([h, p]) => <div><h3>{h}</h3><p>{p}</p></div>)}</div>
             </div>
@@ -154,7 +154,6 @@ const still = (slug: string) => { const v = VIDEOS.find((x) => x.slug === slug)!
   .stage__top .lead { margin: 0; }
   .stage__n { font: 900 clamp(96px, 13vw, 190px)/.76 var(--display); font-stretch: 112%; letter-spacing: -.04em; padding-right: .04em; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .stage__main { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(26px, 4vw, 60px); align-items: start; }
-  .stage__main--tall { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; }
   .stage__read { display: grid; gap: 26px; }
   .stage__read h3 { margin: 0 0 6px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.15; }
   .stage__read p { margin: 0; color: var(--ink-2); }
@@ -191,7 +190,6 @@ const still = (slug: string) => { const v = VIDEOS.find((x) => x.slug === slug)!
 
   @media (max-width: 960px) {
     .stage__main, .myplan .wrap { grid-template-columns: minmax(0, 1fr); }
-    .stage__main--tall :global(.gp--tall) { max-width: 560px; }
     .gh__map { display: flex; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 10px; scroll-snap-type: x proximity; scroll-padding: var(--gutter); }
     .gh__map li { flex: 0 0 150px; scroll-snap-align: start; }
     .guide-sheet__foot { grid-template-columns: minmax(0, 1fr); }
