@@ -66,7 +66,7 @@ function auditFetch_(url) {
       if (code !== 200 || !/html/i.test(head['content-type'] || 'text/html')) return null;
       return { url, robots: head['x-robots-tag'] || '', html: res.getContentText().slice(0, AUDIT.MAX_HTML) };
     }
-  } catch (err) { console.log('audit fetch failed: ' + err); }
+  } catch (_) {} // not logged: the message would hold the visitor's web address
   return null;
 }
 
