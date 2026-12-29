@@ -55,6 +55,11 @@ const star = 'M0-11 3.2-3.8 11-3 5.2 2.2 6.8 10 0 6-6.8 10-5.2 2.2-11-3-3.2-3.8Z
     <rect x="146" y="32" width="76" height="66" rx="10" fill="#0e0c10" stroke={fire} stroke-width="2" /><path d="M146 46h76" stroke={dim} stroke-width="1.5" /><path d="M172 84V68l12-9 12 9v16Z" fill={fire} />
     <path class="ta-flow" d="M74 72c22-34 66-34 94-6" fill="none" stroke="#ffe08a" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 9" />
   </>}
+  {href === '/local-seo-audit' && <>
+    <rect x="30" y="14" width="104" height="104" rx="11" fill="#0e0c10" stroke={edge} stroke-width="1.5" />
+    {[0, 1, 2].map((i) => <><circle class="ta-star" style={`--i:${i * 2}`} cx="50" cy={38 + i * 28} r="9" fill={i === 2 ? dim : fire} />{i < 2 && <path d={`m46 ${38 + i * 28} 3 3 6-6`} fill="none" stroke="#140700" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />}<rect x="68" y={34 + i * 28} width={[50, 40, 46][i]} height="7" rx="3.5" fill={edge} /></>)}
+    <ellipse cx="176" cy="110" rx="22" ry="7" fill="rgba(255,106,19,.35)" /><g class="ta-hop"><g transform="translate(176 110) scale(2)"><path d={pin} fill={fire} /><circle cy="-26" r="8" fill="#140700" /><path d="m-4-26 3 3 5.5-6" fill="none" stroke="#ffe08a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></g></g>
+  </>}
   {href === '/local-map-pack-calculator' && <>
     <rect x="24" y="14" width="192" height="104" rx="13" fill="#17141a" /><g stroke={faint} stroke-width="9" fill="none"><path d="M24 48h192M24 92h192M74 14v104M168 14v104" /><path d="m24 112 118-98" stroke-width="13" /></g>
     {[[72, 100], [178, 84]].map(([x, y]) => <g transform={`translate(${x} ${y}) scale(.72)`}><path d={pin} fill="#6d6468" /><circle cy="-26" r="5.5" fill="#17141a" /></g>)}

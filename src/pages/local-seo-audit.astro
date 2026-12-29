@@ -1,0 +1,19 @@
+---
+import CalcPage from '../components/CalcPage.astro';
+import LocalAudit from '../components/calc/LocalAudit.astro';
+const faqs = [
+  { q: 'Is the local SEO audit really free?', a: 'Yes. You see your score and your top fixes right away, with no email and no sign-up. You only give us an email if you want the full audit sent to you.' },
+  { q: 'Does this show my Google ranking?', a: 'No. Your position on Google changes with where each person is searching from, so a single number would be misleading. This audit scores the things you control: your Google Business Profile, reviews, website and listings.' },
+  { q: 'Why do you ask me questions instead of looking it up?', a: 'Looking up profiles, reviews and listings automatically takes paid data services. You already know most of the answers, so asking keeps the audit free. If you pick “Not sure”, it counts as a no until you’ve checked.' },
+  { q: 'How is this different from your Website Grader?', a: 'The Website Grader tests how fast, readable and secure any page is. This audit is for businesses that serve one area. It checks whether customers near you can find you, and most of the score comes from things that aren’t on your website.' },
+  { q: 'What if you can’t read my website?', a: 'Some sites block automated visitors or load all their words with scripts. When that happens, we ask you a few extra questions about the page instead.' },
+  { q: 'Do you keep what I enter?', a: 'We use your web address, service and city to check your site, and we don’t save them. Your answers stay in your browser unless you ask us to email you the audit.' },
+];
+const sections = [
+  { h: 'How the score works', html: '<p>Your score is out of 100. Your Google Business Profile counts for 30 points, your reviews for 20, your website for 33, how it works on a phone for 10 and your other listings for 7. If we can’t check something, we leave it out instead of marking you down.</p><p>The points are our own judgment of what matters most to a local business. Google doesn’t publish its formula. It does say that local results are based mainly on relevance, distance and prominence.</p>' },
+  { h: 'What to do with your score', html: '<p>Start at the top of your list. The first few fixes are usually free, like claiming your profile or asking for reviews with a <a href="/google-review-link-generator">Google review link</a>. Page titles and headings take a few minutes if you can edit your own site.</p><p>To see what a better spot on Google Maps could bring in, try the <a href="/local-map-pack-calculator">Local Map Pack Calculator</a>. If you’d rather have it done for you, that’s part of our <a href="/services/seo">SEO services</a>.</p>' },
+];
+---
+<CalcPage title="Can customers <em>near you find you?</em>" seoTitle="Free Local SEO Audit" path="/local-seo-audit" kicker="Local SEO audit" lead="Enter your website, service and city. We’ll check your site while you answer nine quick questions, then give you one score and what to fix first." description="Free local SEO audit for small businesses: we check your website while you answer nine quick questions, then you get one score out of 100 and your top fixes." faqs={faqs} sections={sections} cta={{ title: 'Want help with that list?', text: 'Bring your score to a free 15-minute call. We’ll tell you which fixes matter most for your business.' }}>
+  <LocalAudit />
+</CalcPage>
