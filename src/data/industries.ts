@@ -188,6 +188,13 @@ export const INDUSTRIES: Industry[] = [
       { name: 'Make booking easy', text: 'Clear next steps, privacy-friendly forms and quick replies.' },
     ],
     work: ['know-your-worth-counseling'],
+    clients: {
+      title: 'Practices we’ve built for',
+      items: [
+        { name: 'Family Psychiatry of the Woodlands', tag: 'Psychiatry', img: 'sites/family-psychiatry-woodlands.jpg', text: 'A practice for patients age five and up. New patients can request an appointment from the first screen, and forms and references are one tap away.', url: 'https://www.woodlandsfamilypsychiatry.com/' },
+        { name: 'Magnolia Counseling of Pearland', tag: 'Counseling', img: 'sites/g16.jpg', text: 'A Pearland, Texas practice that helps people heal from stress and emotional trauma.' },
+      ],
+    },
     services: ['/services/lead-generation', '/services/content-marketing', '/websites'],
     posts: ['seo-for-therapists-and-counselors', 'what-is-seo-small-business-guide', 'how-to-show-up-in-ai-overviews-and-chatgpt'],
     faqs: [
@@ -231,10 +238,12 @@ export const INDUSTRIES: Industry[] = [
       { name: 'Ask for referrals', text: 'A simple system at closing and at each anniversary.' },
     ],
     clients: {
-      title: 'Builders we’ve built for',
+      title: 'Builders and contractors we’ve built for',
       items: [
         { name: 'TRACON & Bella Olivia', tag: 'Luxury home builder', img: 'sites/g1.jpg', text: 'New homes, remodeling and renovation. The home page leads with a finished house, then gives homeowners, realtors and investors their own way in.' },
-        { name: 'Austin Custom Pools', tag: 'Custom pool builder', img: 'sites/g11.jpg', text: 'New pools, remodels and 3D designs. Homeowners watch a pool get built as they scroll, then design their own in 3D and send it in with a quote request.' },
+        { name: 'Austin Custom Pools', tag: 'Custom pool builder', img: 'sites/g11.jpg', text: 'New pools, remodels and 3D designs. Homeowners watch a pool get built as they scroll, then design their own in 3D and send it in with a quote request.', url: 'https://www.austincustompools.net/' },
+        { name: 'Brown Land Services', tag: 'Heavy equipment dirt contractor', img: 'sites/brown-land-services.jpg', text: 'A Leon County, Texas dirt contractor with 25 years in the industry. The home page puts the equipment to work and leads straight to services and projects.', url: 'https://www.brownlandservicesllc.com/' },
+        { name: 'Elevate Construction', tag: 'Construction training', img: 'sites/elevate-construction.jpg', text: 'Consulting, training and coaching for the people who run jobsites. Superintendents and project managers can find the next boot camp and sign up from the top of the page.', url: 'https://www.elevateconstructionevents.com/' },
       ],
     },
     sections: [
@@ -299,6 +308,9 @@ export const INDUSTRIES: Industry[] = [
       { name: 'Capture and follow up', text: 'Forms, CRM and a follow-up rhythm for every lead.' },
     ],
     work: ['xtreme-living'],
+    sections: [
+      { h: 'Commercial real estate, too', html: `<p>Leasing and property management need the same basics: clear listings, a fast way to ask about a space and follow-up that doesn’t stall. Our clients include <a href="https://promedrealty.com/" target="_blank" rel="noopener">ProMed Realty Services</a>, a commercial brokerage that leases, manages and sells medical offices, retail and other business space.</p>` },
+    ],
     services: ['/services/pitch-decks-sales-materials', '/websites', '/services/video-production'],
     posts: ['pitch-deck-slide-by-slide', 'how-to-choose-a-crm-for-small-business', 'landing-pages-that-convert'],
     faqs: [
@@ -341,6 +353,14 @@ export const INDUSTRIES: Industry[] = [
       { name: 'Match the floor', text: 'In-store signage and displays that carry the same message.' },
     ],
     work: ['elvae-sleep', 'lakeside'],
+    clients: {
+      title: 'Showrooms we’ve built for',
+      lead: 'Much of our bedding work is done with our sister company, Bedhead Marketing.',
+      items: [
+        { name: 'Golden Dreams Mattress', tag: 'Private mattress showroom', img: 'sites/golden-dreams.jpg', text: 'A by-appointment mattress showroom in Carlsbad, California. The page is built around one step: booking a private consultation.', url: 'https://www.goldendreamsmattress.com/' },
+        { name: 'Halstead', tag: 'Custom mattresses & sofas', img: 'sites/halstead.jpg', text: 'Custom mattresses and sofas made in Calgary and sold factory direct. Shoppers see that they design the piece before they ever visit.', url: 'https://www.halstead.ca/' },
+      ],
+    },
     services: ['/websites', '/services/paid-advertising', '/services/email-marketing'],
     posts: ['google-business-profile-checklist', 'get-reviews-like-now', 'email-marketing-for-small-business'],
     faqs: [
@@ -425,6 +445,16 @@ export const INDUSTRIES: Industry[] = [
       { name: 'Keep it fresh', text: 'New creative each season, reusing the 3D assets.' },
     ],
     work: ['bedhead-marketing'],
+    clients: {
+      title: 'Brands we’ve built websites for',
+      lead: 'Much of our bedding work is done with our sister company, Bedhead Marketing.',
+      items: [
+        { name: 'Gunsmoke Salsa', tag: 'Food brand', img: 'sites/gunsmoke-salsa.jpg', text: 'A Texas-made salsa with a big personality. The jar is the hero, followed by the flavors, the story and distribution.', url: 'https://www.gunsmokesalsa.com/' },
+        { name: 'Levitate Sleep', tag: 'Bedding brand', img: 'sites/levitate.jpg', text: 'Sheets and sleep products sold through retailers. The home page makes you feel the promise first, then helps you find a store.', url: 'https://www.levitate-sleep.com/' },
+        { name: 'Capital Bedding', tag: 'Mattress manufacturer', img: 'sites/capital-bedding.jpg', text: 'A Mississippi mattress manufacturer serving retailers and institutions. Each audience gets its own path, plus a catalog to browse.', url: 'https://www.capitalbedding.net/' },
+        { name: 'Nüwave', tag: 'Natural latex foam', img: 'sites/nuwave.jpg', text: 'A natural latex foam supplier. The site tells the story from the land to the lab to the finished product options.', url: 'https://www.nuwavelatex.com/' },
+      ],
+    },
     services: ['/brand', '/services/video-production', '/services/pitch-decks-sales-materials'],
     posts: ['3d-product-rendering-vs-photography', 'brand-identity-more-than-a-logo', 'short-form-video-for-small-business'],
     faqs: [
@@ -468,10 +498,14 @@ export const INDUSTRIES: Industry[] = [
     ],
     clients: {
       title: 'Industrial companies we’ve built for',
-      lead: 'Two of the energy and controls companies whose websites we’ve built.',
+      lead: 'Some of the energy, manufacturing and equipment companies whose websites we’ve built.',
       items: [
-        { name: 'Moore Control Systems', tag: 'Controls & fabrication', img: 'gallery/moore-control-home.jpg', text: 'Engineering and design, field support, fabrication and buildings, and construction. The home page opens on the work itself: real crews and equipment on the shop floor.', quoteFrom: 'Moore Control Systems Inc.' },
-        { name: 'Third Coast', tag: 'Oil & gas transportation', img: 'sites/g12.jpg', text: 'A Gulf Coast midstream operator. Safety comes first on the page, with an emergency hotline at the top and clear sections for operations and customer resources.' },
+        { name: 'Moore Control Systems', tag: 'Controls & fabrication', img: 'gallery/moore-control-home.jpg', text: 'Engineering and design, field support, fabrication and buildings, and construction. The home page opens on the work itself: real crews and equipment on the shop floor.', quoteFrom: 'Moore Control Systems Inc.', url: 'https://www.moore-control.com/' },
+        { name: 'Third Coast', tag: 'Oil & gas transportation', img: 'sites/g12.jpg', text: 'A Gulf Coast midstream operator. Safety comes first on the page, with an emergency hotline at the top and clear sections for operations and customer resources.', url: 'https://www.third-coast.com/' },
+        { name: 'Tennille, Inc.', tag: 'Metal fabrication', img: 'sites/tennille.jpg', text: 'A Texas City metal fabricator that opened in 1904 and serves the petrochemical industry. Quote requests sit at the top of every visit.', url: 'https://www.tennilletx.com/' },
+        { name: 'Precise Power Systems', tag: 'Engineered fluid systems', img: 'sites/precise-power-systems.jpg', text: 'Designs and builds equipment skids for marine propulsion, power generation and industry. Visitors choose their application first, then see what fits.', url: 'https://www.precisepowersystems.com/' },
+        { name: 'Plant & Machinery, Inc.', tag: 'Industrial auctions', img: 'sites/plant-and-machinery.jpg', text: 'Houston auctioneers for plant and machinery liquidations. Buyers go to current auctions, and sellers go straight to a confidential conversation.', url: 'https://www.pmi-auction.com/' },
+        { name: 'HS2', tag: 'Mattress spring manufacturer', img: 'sites/hs2.jpg', text: 'Springs and microcoils for mattress manufacturers, made in the USA. The site sorts the products and makes it easy to request a sample.', url: 'https://www.hs2springs.com/' },
       ],
     },
     sections: [
