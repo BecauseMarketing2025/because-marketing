@@ -21,5 +21,6 @@ export const TOOLS: Record<string, { name: string; blurb: string; cta: string }>
   '/aeo-readiness-score': { name: 'AEO Readiness Score', blurb: 'Answer 12 quick questions to see how likely ChatGPT, Google AI Overviews and Perplexity are to cite you, plus your top fixes.', cta: 'Get your score' },
   '/google-review-link-generator': { name: 'Google Review Link Generator', blurb: 'Get a link that opens your Google review form, plus a QR code, a counter card to print and a message to send.', cta: 'Make my review link' },
   '/what-does-my-phone-number-spell': { name: 'Phone Number Spelling Tool', blurb: 'Enter your phone number to see the words hiding in it, or start with a word and get the number to ask for.', cta: 'See what mine spells' },
+  '/qr-code-generator': { name: 'QR Code Generator', blurb: 'Make a free QR code for your website, phone number or Wi-Fi in your own colors, and count the scans if you like.', cta: 'Make my QR code' },
   '/local-map-pack-calculator': { name: 'Local Map Pack Calculator', blurb: 'See the calls and revenue a top 3 spot on Google Maps brings, and how many reviews it takes to get there.', cta: 'Size up the map pack' },
 };

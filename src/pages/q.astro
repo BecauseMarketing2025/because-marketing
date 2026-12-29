@@ -1,0 +1,66 @@
+---
+// Where every trackable QR code lands first: /q?<code>. It asks our lookup service (its own Wix project, see scripts/hub.ts) where
+// the code goes, counts the scan and sends the phone on. Printed codes point here forever: never move or rename this page.
+// Kept tiny and free of the site's own chrome, because people see it for less than a second. Not in Google or the sitemap.
+const SERVICE = 'https://headless-vasgvxjzcfk-becausemarketing-1410.wix-site-host.com/api/q';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Opening…</title>
+    <link rel="preconnect" href={new URL(SERVICE).origin} crossorigin />
+    <link rel="icon" href="/favicon.ico" />
+    <style is:inline>
+      body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 18px; box-sizing: border-box; padding: 28px; background: #0b0a0c; color: #f6f2ec; font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; text-align: center; }
+      i { width: 38px; height: 38px; border: 4px solid rgba(255, 106, 19, .25); border-top-color: #ff6a13; border-radius: 50%; animation: t .8s linear infinite; opacity: 0; animation: t .8s linear infinite, s .2s .4s forwards; }
+      @keyframes t { to { transform: rotate(360deg); } } @keyframes s { to { opacity: 1; } }
+      h1 { margin: 0; font-size: 26px; line-height: 1.2; } p { margin: 0; max-width: 34ch; color: #c9c2b9; }
+      button { padding: 14px 26px; border: 0; border-radius: 999px; background: #ff6a13; color: #140700; font: 700 16px/1 inherit; font-family: inherit; cursor: pointer; } a { color: #ffae2b; }
+      main { display: grid; justify-items: center; gap: 14px; } [hidden] { display: none; }
+      @media (prefers-reduced-motion: reduce) { i { animation: s .2s .4s forwards; } }
+    </style>
+  </head>
+  <body>
+    <i aria-hidden="true"></i>
+    <main role="status" hidden><h1></h1><p></p><button type="button" hidden>Try again</button></main>
+    <noscript><p>This code needs JavaScript to open its page. Turn it on in your browser and scan again.</p></noscript>
+    <script is:inline define:vars={{ SERVICE }}>
+      (function () {
+        var id = location.search.slice(1).split(/[&=]/)[0].toLowerCase(), box = document.querySelector('main'), wheel = document.querySelector('i'), again = document.querySelector('button');
+        var SAY = {
+          none: ['We don’t know this code.', 'It may have been deleted by the business that made it. Ask them for the address instead.'],
+          off: ['This code isn’t going anywhere yet.', 'The business that made it hasn’t set its address. Please try again later.'],
+          blocked: ['We turned this code off.', 'The address behind it was reported as unsafe, so we won’t send you there.'],
+          busy: ['That didn’t load.', 'Check your connection and try again.'],
+        };
+        function say(state) {
+          document.title = SAY[state][0];
+          box.querySelector('h1').textContent = SAY[state][0];
+          box.querySelector('p').textContent = SAY[state][1];
+          again.hidden = state !== 'busy';
+          wheel.style.display = 'none';
+          box.hidden = false;
+        }
+        function zone() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } }
+        function ask(tries) {
+          var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 8000);
+          fetch(SERVICE + '?c=' + encodeURIComponent(id), { signal: stop.signal }).then(function (r) { return r.json(); }).then(function (d) {
+            clearTimeout(timer);
+            if (d.state === 'go' && /^https?:\/\//.test(d.to)) {
+              try { navigator.sendBeacon(SERVICE + '?c=' + encodeURIComponent(id) + '&z=' + encodeURIComponent(zone())); } catch (e) { /* the visitor still goes on */ }
+              location.replace(d.to);
+            } else if (d.state !== 'busy' && SAY[d.state]) say(d.state); else throw 0;
+          }).catch(function () {
+            clearTimeout(timer);
+            if (tries > 1) setTimeout(function () { ask(tries - 1); }, 700); else say('busy');
+          });
+        }
+        again.addEventListener('click', function () { box.hidden = true; wheel.style.display = ''; ask(2); });
+        if (/^[a-z0-9]{6,12}$/.test(id)) ask(3); else say('none');
+      })();
+    </script>
+  </body>
+</html>

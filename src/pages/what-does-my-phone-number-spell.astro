@@ -1,6 +1,7 @@
 ---
 import CalcPage from '../components/CalcPage.astro';
 import PhoneWords from '../components/calc/PhoneWords.astro';
+import ExplainerPlayer from '../components/ExplainerPlayer.astro';
 const answer = {
   q: 'How do I find out what my phone number spells?',
   a: 'Enter your number above. Each key from 2 to 9 on a phone stands for three or four letters, so a seven-digit number can be written thousands of ways. The tool tries them all against a list of about 40,000 words and shows the ones people can read.',
@@ -22,4 +23,15 @@ const sections = [
 ---
 <CalcPage title="What does your <em>phone number spell?</em>" seoTitle="What Does My Phone Number Spell?" path="/what-does-my-phone-number-spell" kicker="Phone number to words" lead="Enter your number and see the words hiding in it. Or start with a word and get the number." description="Free phone number spelling tool: enter your number to see the words it spells, or turn a word into a vanity number. No sign-up." answer={answer} faqs={faqs} sections={sections} cta={{ title: 'Got a number worth calling?', text: 'We can help you get it in front of the right people. Book a free 15-minute call and we’ll talk it through.' }}>
   <PhoneWords />
+  <section slot="after" class="section--tight" aria-labelledby="pw-film">
+    <div class="wrap pw-film">
+      <ExplainerPlayer slug="phone-number-tool-explainer" />
+      <div><h2 class="h2" id="pw-film">Like shouting a locker combination at traffic.</h2><p class="muted">Most people can hold only about four things in mind at once. Your phone number is ten. Take 41 seconds and see what a word can do.</p></div>
+    </div>
+  </section>
 </CalcPage>
+<style>
+  .pw-film { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; }
+  .pw-film .h2 { font-size: clamp(30px, 3.2vw, 46px); margin-bottom: 16px; }
+  @media (max-width: 900px) { .pw-film { grid-template-columns: minmax(0, 1fr); } }
+</style>
