@@ -1,0 +1,369 @@
+---
+// The free member hub: saved signatures, video training, tools and account. Kept out of Google, the site's search and the sitemap.
+// The page itself holds nothing private: each member's things load from their own account after they sign in (scripts/hub.ts).
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import SignIn from '../components/hub/SignIn.astro';
+import { HUB, TRACKS } from '../data/hub';
+import { TOOLS, SITE } from '../data/site';
+import { GUIDE } from '../data/shop';
+import { cardImg, clock, filePath } from '../data/videos';
+import { u } from '../data/url';
+const lessons = TRACKS.flatMap((t) => t.videos);
+const minutes = Math.round(lessons.reduce((n, v) => n + v.seconds, 0) / 60);
+const pitch = [
+  ['mail', 'Your email signatures', 'Save them, change them and copy them again whenever something changes.'],
+  ['play', 'Video training', `${lessons.length} short lessons on getting found, looking the part and closing the sale. We keep your place.`],
+  ['bolt', 'Every free tool', 'The website grader, calculators and review link maker in one place.'],
+];
+const small = (v: (typeof lessons)[number]) => u(v.kind === 'explainer' ? cardImg(v).replace('.jpg', '-s.jpg') : cardImg(v));
+const nav = [['signatures', 'Signatures'], ['training', 'Training'], ['tools', 'Tools'], ['account', 'Account']];
+---
+<Base title="Your Free Marketing Hub" description="A free account with your saved email signatures, short marketing training videos and every free tool we make." path={HUB} noindex>
+  <div class="hub" data-hub data-base={u('/').replace(/\/$/, '')}>
+    <section class="hub__in" data-view="out">
+      <div class="wrap hub__split">
+        <div>
+          <h1 class="h1">Your free<br /><em>marketing hub.</em></h1>
+          <p class="lead">One place for the signature you made, the training you’re watching and the tools you use. Free for any business owner.</p>
+          <ul class="hub__pitch">{pitch.map(([i, h, p]) => <li><span class="icon"><Icon name={i} /></span><div><strong>{h}</strong><p>{p}</p></div></li>)}</ul>
+        </div>
+        <div class="card hub__card"><SignIn /></div>
+      </div>
+    </section>
+
+    <section class="hub__wait" data-view="wait" hidden><div class="wrap"><p class="lead" role="status">Opening your hub…</p></div></section>
+
+    <div data-view="in" hidden>
+      <header class="hub__top">
+        <div class="wrap">
+          <h1 class="h1" tabindex="-1" data-hello>Welcome.</h1>
+          <p class="lead" data-status></p>
+          <div class="hub__next">
+            <a class="btn btn--fire" href={u('/email-signature-designer')} data-new-sig>Design a signature <Icon name="arrow" /></a>
+            <button class="btn btn--ghost" type="button" data-resume><Icon name="play" /> <span>Start training</span></button>
+          </div>
+          <nav class="hub__nav" aria-label="Your hub">{nav.map(([id, l]) => <a href={`#${id}`}>{l}</a>)}</nav>
+        </div>
+      </header>
+
+      <section class="section--tight" id="signatures">
+        <div class="wrap">
+          <h2 class="h2">My signatures</h2>
+          <p class="muted">Press Copy, then <a href={u('/email-signature-designer#install')}>follow the steps for your email program</a>.</p>
+          <p class="hub__say" role="status" data-say="signatures"></p>
+          <div class="hub__sigs" data-sigs></div>
+          <div class="hub__empty" data-no-sigs hidden>
+            <p><strong>Nothing saved yet.</strong> Pick a design, add your details and press Save to my hub. It lands here.</p>
+            <a class="btn btn--fire btn--sm" href={u('/email-signature-designer')}>Design my signature</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section--tight" id="training">
+        <div class="wrap">
+          <div class="hub__head">
+            <div><h2 class="h2">Video training</h2><p class="muted">{lessons.length} lessons, about {minutes} minutes in all. Watch one between calls.</p></div>
+            <div class="hub__meter"><strong data-seen>0 of {lessons.length} watched</strong><progress max={lessons.length} value="0" data-meter aria-label="Lessons watched"></progress></div>
+          </div>
+          {TRACKS.map((t) => (
+            <div class="track">
+              <h3 class="h3">{t.name}</h3><p class="muted">{t.line}</p>
+              <ul>
+                {t.videos.map((v) => (
+                  <li><button type="button" data-lesson={v.slug} data-src={u(filePath(v))} data-cc={v.captions && u(v.captions)} data-poster={u(v.kind === 'explainer' ? cardImg(v) : `/videos/thumbs/${v.poster}`)} data-tall={v.vertical ? '' : undefined} data-title={v.title} data-text={v.summary} data-next={u(v.next.href)} data-next-label={v.next.label}>
+                    <span class="track__pic"><img src={small(v)} alt="" width="320" height="180" loading="lazy" decoding="async" /><i>{clock(v.seconds)}</i><b><Icon name="check" /> Watched</b></span>
+                    <span class="track__name">{v.title}</span>
+                  </button></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="section--tight" id="tools">
+        <div class="wrap">
+          <h2 class="h2">Free tools</h2>
+          <div class="hub__tools">
+            {TOOLS.map((t) => <a class="card card--glow" href={u(t.href)}><span class="icon"><Icon name={t.icon} /></span><strong>{t.name}</strong><span class="muted">{t.blurb}</span></a>)}
+          </div>
+          <div class="hub__two">
+            <a class="card hub__offer" href={u(GUIDE.path)}><strong class="h3">The strategy guide, free</strong><span>Our full marketing playbook. Use code {GUIDE.code} at checkout and it’s $0.</span></a>
+            <a class="card hub__offer" href={SITE.calendly} target="_blank" rel="noopener"><strong class="h3">Talk it through</strong><span>Stuck on something? Book a free 15-minute call with Brandon.</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section--tight" id="account">
+        <div class="wrap">
+          <h2 class="h2">Account</h2>
+          <div class="card hub__acct">
+            <p>Signed in as <strong data-email></strong></p>
+            <label class="hub__tips"><input type="checkbox" data-tips /><span>Email me marketing tips now and then.</span></label>
+            <p class="hub__say" role="status" data-say="account"></p>
+            <div class="btn-row"><button class="btn btn--ghost btn--sm" type="button" data-out>Sign out</button><button class="hub__link" type="button" data-delete>Delete my account</button></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <dialog class="hd hd--film" data-film aria-labelledby="hub-film-title">
+      <button class="hd__x" type="button" data-close aria-label="Close"><Icon name="x" /></button>
+      <div class="hd__frame" data-frame></div>
+      <div class="hd__text"><h2 class="h3" id="hub-film-title" data-film-title></h2><p data-film-text></p>
+        <div class="btn-row"><button class="btn btn--fire btn--sm" type="button" data-film-next>Next lesson</button><button class="btn btn--ghost btn--sm" type="button" data-film-mark></button><a class="hub__link" data-film-more></a></div></div>
+    </dialog>
+    <dialog class="hd" data-ask aria-labelledby="hub-ask-title">
+      <h2 class="h3" id="hub-ask-title" data-ask-title></h2><p data-ask-text></p>
+      <div class="btn-row"><button class="btn btn--fire btn--sm" type="button" data-ask-yes></button><button class="btn btn--ghost btn--sm" type="button" data-close>Keep it</button></div>
+    </dialog>
+    <template data-sig-card>
+      <article class="card sig"><div class="sig__pic" inert></div><div class="sig__foot"><div><h3></h3><small></small></div><div class="btn-row"><button class="btn btn--fire btn--sm" type="button" data-a="copy">Copy</button><a class="btn btn--ghost btn--sm" data-a="edit">Edit</a><button class="hub__link" type="button" data-a="delete">Delete</button></div></div></article>
+    </template>
+  </div>
+</Base>
+<script>
+  import { buildSignature } from '../data/signature';
+  import { copySignature } from '../scripts/copy-signature';
+  import { deleteAccount, finishGoogle, HubError, loadProfile, me, removeSignature, signatures, signedIn, signOut, updateProfile, type Member, type Profile } from '../scripts/hub';
+  import { say, signInForm, track } from '../scripts/hub-signin';
+
+  const root = document.querySelector<HTMLElement>('[data-hub]')!, base = root.dataset.base!;
+  const q = <T extends HTMLElement>(s: string, from: ParentNode = root) => from.querySelector<T>(s)!;
+  const view = (v: 'out' | 'wait' | 'in') => root.querySelectorAll<HTMLElement>('[data-view]').forEach((x) => { x.hidden = x.dataset.view !== v; });
+  const tell = (where: string, text: string) => { q(`[data-say="${where}"]`).textContent = text; };
+  const lessons = [...root.querySelectorAll<HTMLButtonElement>('[data-lesson]')];
+  let profile: Profile, count = 0;
+
+  function failed(where: string, err: unknown) {
+    console.warn('Hub:', err);
+    if (err instanceof HubError && err.code === 'signedout') { view('out'); form.go('in', false); q('[data-si="error"]').textContent = say(err); } else tell(where, say(err));
+  }
+  const status = () => {
+    const w = watched().length;
+    q('[data-status]').textContent = !count && !w ? 'Start with your email signature. It goes out with every email you send.' : `${count} ${count === 1 ? 'signature' : 'signatures'} saved, ${w} of ${lessons.length} lessons watched.`;
+    q('[data-new-sig]').firstChild!.textContent = count ? 'Design another signature ' : 'Design a signature ';
+  };
+
+  // ---- Signatures ----
+  async function drawSignatures() {
+    const list = await signatures(), box = q('[data-sigs]');
+    count = list.length;
+    box.replaceChildren(...list.map((s) => {
+      const card = (q<HTMLTemplateElement>('[data-sig-card]').content.cloneNode(true) as DocumentFragment).firstElementChild as HTMLElement;
+      const pic = q('.sig__pic', card);
+      pic.innerHTML = `<span>${buildSignature(s.design, base)}</span>`;
+      q('h3', card).textContent = s.name;
+      const when = new Date(s.updated);
+      q('small', card).textContent = Number.isNaN(+when) ? '' : `Changed ${when.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`;
+      const copy = q('[data-a="copy"]', card), edit = q<HTMLAnchorElement>('[data-a="edit"]', card), del = q('[data-a="delete"]', card);
+      [[copy, 'Copy'], [edit, 'Edit'], [del, 'Delete']].forEach(([b, l]) => (b as HTMLElement).setAttribute('aria-label', `${l} ${s.name}`));
+      copy.addEventListener('click', async () => {
+        copy.textContent = await copySignature(buildSignature(s.design)) ? 'Copied!' : 'Couldn’t copy';
+        setTimeout(() => { copy.textContent = 'Copy'; }, 1800);
+      });
+      edit.href = `${base}/email-signature-designer?edit=${encodeURIComponent(s.id)}`;
+      del.addEventListener('click', () => ask('Delete this signature?', `“${s.name}” will be gone from your hub. Emails you already sent won’t change.`, 'Delete it', async () => {
+        try { await removeSignature(s.id); await drawSignatures(); tell('signatures', 'Deleted.'); } catch (err) { failed('signatures', err); }
+      }));
+      return card;
+    }));
+    q('[data-no-sigs]').hidden = !!count;
+    fit();
+    status();
+  }
+  const fit = () => root.querySelectorAll<HTMLElement>('.sig__pic').forEach((p) => {
+    const s = p.firstElementChild as HTMLElement;
+    s.style.zoom = '1';
+    s.style.zoom = String(Math.min(1, (p.clientWidth - 40) / s.offsetWidth));
+  });
+  addEventListener('resize', fit);
+
+  // ---- Training ----
+  const watched = () => lessons.filter((l) => profile.watched.includes(l.dataset.lesson!));
+  const nextUp = () => lessons.find((l) => !profile.watched.includes(l.dataset.lesson!));
+  function drawTraining() {
+    const n = watched().length;
+    lessons.forEach((l) => {
+      const done = profile.watched.includes(l.dataset.lesson!);
+      l.classList.toggle('is-done', done);
+      l.setAttribute('aria-label', `${l.dataset.title}${done ? ', watched' : ''}`);
+    });
+    q('[data-seen]').textContent = `${n} of ${lessons.length} watched`;
+    q<HTMLProgressElement>('[data-meter]').value = n;
+    q('[data-resume] span').textContent = !n ? 'Start training' : n < lessons.length ? 'Next lesson' : 'Watch again';
+    status();
+  }
+  let saving = Promise.resolve();
+  function mark(slug: string, done: boolean) {
+    if (profile.watched.includes(slug) === done) return;
+    const next = done ? [...profile.watched, slug] : profile.watched.filter((s) => s !== slug);
+    profile = { ...profile, watched: next };
+    drawTraining();
+    // One at a time, so a slow save can't overwrite a newer one.
+    saving = saving.then(async () => { await updateProfile({ watched: profile.watched }); }).catch((err) => { console.warn('Progress not saved:', err); });
+    if (done) track('lesson_watched');
+  }
+  const film = q<HTMLDialogElement>('[data-film]');
+  let now: HTMLButtonElement;
+  function play(l: HTMLButtonElement) {
+    now = l;
+    const d = l.dataset, v = document.createElement('video');
+    v.controls = v.playsInline = true;
+    v.poster = d.poster!; v.src = d.src!;
+    v.setAttribute('aria-label', d.title!);
+    if (d.cc) v.append(Object.assign(document.createElement('track'), { kind: 'captions', srclang: 'en', label: 'English', src: d.cc }));
+    const over = () => { if (v.duration && v.currentTime / v.duration > 0.9) { mark(d.lesson!, true); button(); } };
+    v.addEventListener('timeupdate', over);
+    v.addEventListener('ended', over);
+    q('[data-frame]').replaceChildren(v);
+    film.classList.toggle('is-tall', d.tall !== undefined);
+    q('[data-film-title]').textContent = d.title!;
+    q('[data-film-text]').textContent = d.text!;
+    Object.assign(q<HTMLAnchorElement>('[data-film-more]'), { href: d.next!, textContent: d.nextLabel! });
+    q('[data-film-next]').hidden = l === lessons.at(-1);
+    button();
+    if (!film.open) film.showModal();
+    v.play().catch(() => {});
+  }
+  const button = () => { q('[data-film-mark]').textContent = profile.watched.includes(now.dataset.lesson!) ? 'Mark as not watched' : 'Mark as watched'; };
+  lessons.forEach((l) => l.addEventListener('click', () => play(l)));
+  q('[data-resume]').addEventListener('click', () => play(nextUp() ?? lessons[0]));
+  q('[data-film-next]').addEventListener('click', () => play(lessons[lessons.indexOf(now) + 1]));
+  q('[data-film-mark]').addEventListener('click', () => { mark(now.dataset.lesson!, !profile.watched.includes(now.dataset.lesson!)); button(); });
+  film.addEventListener('close', () => q('[data-frame]').replaceChildren());
+
+  // ---- Questions and account ----
+  const box = q<HTMLDialogElement>('[data-ask]');
+  let yes: () => void = () => {};
+  function ask(title: string, text: string, label: string, run: () => void) {
+    q('[data-ask-title]').textContent = title; q('[data-ask-text]').textContent = text; q('[data-ask-yes]').textContent = label;
+    yes = run;
+    box.showModal();
+  }
+  q('[data-ask-yes]').addEventListener('click', () => { box.close(); yes(); });
+  [film, box].forEach((d) => {
+    d.querySelector('[data-close]')!.addEventListener('click', () => d.close());
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  });
+  const tips = q<HTMLInputElement>('[data-tips]');
+  tips.addEventListener('change', async () => {
+    try { profile = await updateProfile({ tips: tips.checked }); tell('account', tips.checked ? 'You’re on the list.' : 'You’re off the list.'); } catch (err) { tips.checked = !tips.checked; failed('account', err); }
+  });
+  /** Clears this browser too, so the next person at this computer doesn't see the last one's signature. */
+  function leave() {
+    try { ['bm-sig-draft', 'bm-sig-before'].forEach((k) => localStorage.removeItem(k)); } catch { /* private window */ }
+    signOut();
+    view('out');
+    form.go('in', false);
+    scrollTo({ top: 0, behavior: 'instant' });
+  }
+  q('[data-out]').addEventListener('click', leave);
+  q('[data-delete]').addEventListener('click', () => ask('Delete your account?', 'Your saved signatures, training progress and account will be erased. This can’t be undone. Signatures already in your email keep working.', 'Delete everything', async () => {
+    tell('account', 'Deleting…');
+    try { await saving; await deleteAccount(); tell('account', ''); leave(); form.go('up', false); } catch (err) { failed('account', err); }
+  }));
+
+  // ---- Opening the hub ----
+  async function open(m: Member, p: Profile, focus = true) {
+    profile = p;
+    q('[data-hello]').textContent = p.firstName ? `Hi, ${p.firstName}.` : 'Welcome.';
+    q('[data-email]').textContent = m.email;
+    tips.checked = p.tips;
+    tell('account', '');
+    tell('signatures', 'Loading…');
+    view('in');
+    drawTraining();
+    if (focus) { scrollTo({ top: 0, behavior: 'instant' }); q('[data-hello]').focus({ preventScroll: true }); }
+    try { await drawSignatures(); tell('signatures', ''); } catch (err) { failed('signatures', err); }
+    if (!focus && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+  }
+  const form = signInForm(q('[data-signin]'), { returnTo: '/hub', done: open });
+  async function start() {
+    const back = /[#&]state=/.test(location.hash);
+    if (!back && !signedIn()) return;
+    view('wait');
+    try {
+      const g = await finishGoogle();
+      const p = await loadProfile(g?.tips);
+      if (g) track('google');
+      if (g && g.returnTo !== '/hub') { location.replace(base + g.returnTo); return; }
+      await open(await me(), p, !!g);
+    } catch (err) {
+      console.warn('Hub:', err);
+      view('out');
+      form.go('in', false);
+      q('[data-si="error"]').textContent = back ? 'Google sign-in didn’t finish. Please try again.' : say(err);
+    }
+  }
+  start();
+</script>
+<style>
+  .hub { padding-top: var(--header-h); overflow: clip; }
+  .hub [hidden] { display: none; }
+  .hub__in, .hub__top { background: radial-gradient(60% 80% at 85% 0%, rgba(255, 90, 20, .24), transparent 65%); }
+  .hub__in { padding: clamp(48px, 7vw, 96px) 0; }
+  .hub__split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 440px); gap: clamp(32px, 6vw, 88px); align-items: start; }
+  .hub__pitch { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 22px; }
+  .hub__pitch li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; }
+  .hub__pitch strong { font-size: 18px; } .hub__pitch p { margin: 4px 0 0; color: var(--ink-2); max-width: 48ch; }
+  .hub__card { padding: clamp(24px, 3vw, 36px); }
+  .hub__wait { min-height: 60vh; display: grid; align-items: center; }
+  .hub__top { padding: clamp(48px, 6vw, 84px) 0 0; }
+  .hub__top h1:focus { outline: none; }
+  .hub__next { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 34px; }
+  .hub__nav { display: flex; gap: 28px; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+  .hub__nav a { flex: none; padding: 14px 0; font-weight: 700; color: var(--ink-2); text-decoration: none; border-bottom: 3px solid transparent; }
+  .hub__nav a:hover { color: var(--ink); border-color: var(--fire-2); }
+  .hub section[id] { scroll-margin-top: var(--header-h); }
+  .hub__say { margin: 0; font-weight: 600; } .hub__say:empty { display: none; }
+  .hub__sigs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 20px; margin-top: 24px; }
+  .hub :global(.sig) { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .hub :global(.sig__pic) { flex: 1; display: grid; place-items: center start; padding: 20px; background: #fff; color: #1b1715; }
+  .hub :global(.sig__pic > span) { display: block; width: max-content; max-width: 480px; }
+  .hub :global(.sig__foot) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px; }
+  .hub :global(.sig__foot h3) { margin: 0; font: 700 17px/1.3 var(--body); overflow-wrap: anywhere; }
+  .hub :global(.sig__foot small) { color: var(--muted); }
+  .hub__link, .hub :global(.hub__link) { padding: 10px 4px; border: 0; background: none; color: var(--ink-2); font: 600 14px/1.3 var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .hub__empty { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 24px; padding: 28px; border: 1px dashed var(--line-2); border-radius: var(--radius); }
+  .hub__empty p { margin: 0; color: var(--ink-2); max-width: 56ch; } .hub__empty strong { color: var(--ink); }
+  .hub__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; }
+  .hub__head p { margin: 8px 0 0; }
+  .hub__meter { display: grid; gap: 8px; width: min(100%, 280px); }
+  .hub__meter progress { width: 100%; height: 10px; border: 0; border-radius: 6px; overflow: hidden; appearance: none; background: rgba(255, 255, 255, .1); }
+  .hub__meter progress::-webkit-progress-bar { background: rgba(255, 255, 255, .1); }
+  .hub__meter progress::-webkit-progress-value { background: var(--fire); }
+  .hub__meter progress::-moz-progress-bar { background: var(--fire); }
+  .track { margin-top: 38px; } .track > p { margin: 6px 0 16px; }
+  .track ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+  .track button { display: grid; gap: 10px; width: 100%; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; font: 600 15px/1.35 var(--body); align-content: start; }
+  .track__pic { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; background: #000; box-shadow: 0 0 0 1px var(--line-2); }
+  .track__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out); }
+  .track button:hover img { transform: scale(1.04); }
+  .track button:focus-visible .track__pic { box-shadow: 0 0 0 3px var(--fire-3); }
+  .track__pic i { position: absolute; right: 8px; bottom: 8px; padding: 5px 7px; border-radius: 7px; background: rgba(0, 0, 0, .78); color: #fff; font: 700 12px/1 var(--body); }
+  .track__pic b { position: absolute; left: 8px; bottom: 8px; display: none; align-items: center; gap: 5px; padding: 5px 8px; border-radius: 7px; background: var(--fire); color: #140700; font: 800 12px/1 var(--body); }
+  .track__pic b :global(svg) { width: 12px; height: 12px; }
+  .track .is-done .track__pic b { display: flex; } .track .is-done img { opacity: .6; }
+  .hub__tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; margin-top: 24px; }
+  .hub__tools a { display: grid; gap: 10px; align-content: start; text-decoration: none; }
+  .hub__two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+  .hub__offer { display: grid; gap: 8px; text-decoration: none; background: radial-gradient(90% 140% at 100% 0%, rgba(255, 90, 20, .28), transparent 60%), var(--bg-2); }
+  .hub__offer > span { color: var(--ink-2); }
+  .hub__acct { display: grid; gap: 16px; margin-top: 24px; max-width: 620px; } .hub__acct p { margin: 0; overflow-wrap: anywhere; }
+  .hub__tips { display: grid; grid-template-columns: 22px 1fr; gap: 12px; cursor: pointer; } .hub__tips input { width: 22px; height: 22px; margin: 0; accent-color: var(--fire-2); }
+  .hd { width: min(480px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); margin: auto; padding: 28px; overflow: auto; border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--bg-2); color: var(--ink); }
+  .hd::backdrop { background: rgba(8, 7, 9, .84); }
+  .hd p { color: var(--ink-2); }
+  .hd--film { width: min(980px, calc(100vw - 28px), calc((100dvh - 260px) * 1.78)); min-width: min(100vw - 28px, 520px); padding: 0; }
+  .hd__frame { aspect-ratio: 16 / 9; background: #000; } .hd__frame :global(video) { display: block; width: 100%; height: 100%; }
+  .hd__text { padding: 22px clamp(18px, 3vw, 30px) 26px; } .hd__text h2 { margin: 0; } .hd__text p { margin: 10px 0 18px; }
+  .hd__x { position: absolute; z-index: 2; right: 12px; top: 12px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .66); color: #fff; cursor: pointer; }
+  .hd__x :global(svg) { width: 18px; height: 18px; }
+  .hd.is-tall { width: min(860px, calc(100vw - 28px)); }
+  @media (min-width: 720px) { .hd.is-tall[open] { display: grid; grid-template-columns: minmax(0, 340px) 1fr; } .is-tall .hd__text { align-self: center; } }
+  .is-tall .hd__frame { aspect-ratio: 9 / 16; max-height: calc(100dvh - 60px); }
+  @media (max-width: 960px) { .hub__split { grid-template-columns: 1fr; } .track ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .hub__tools { gap: 10px; } .hub__tools a { grid-template-columns: 44px 1fr; align-items: center; gap: 14px; padding: 14px 16px; } .hub__tools .muted { display: none; } .hub__nav { gap: 22px; } .hub__two { grid-template-columns: 1fr; } .track ul { gap: 18px 12px; } .track button { font-size: 14px; } .is-tall .hd__frame { max-height: 62dvh; } }
+</style>
