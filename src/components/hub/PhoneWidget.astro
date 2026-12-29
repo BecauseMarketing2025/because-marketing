@@ -1,0 +1,76 @@
+---
+// A small working version of the phone number tool, in the hub's Free tools. The hub fills in the member's business number.
+import Icon from '../Icon.astro';
+import { PHONE_WORDS } from '../../data/site';
+import { u } from '../../data/url';
+---
+<div class="phw" data-phone-widget data-wordlist={u('/tools/phone-words.txt')}>
+  <form novalidate>
+    <h3 class="h3">What does your phone number <span class="fire-text">spell?</span></h3>
+    <label for="phw-num">Your phone number</label>
+    <div class="phw__row">
+      <input class="input" id="phw-num" type="tel" autocomplete="tel" maxlength="30" placeholder="281-555-7663" aria-describedby="phw-err" />
+      <button class="btn btn--fire" type="submit">Find the words</button>
+    </div>
+    <p class="phw__err" id="phw-err" role="alert"></p>
+  </form>
+  <div class="phw__out">
+    <div class="ptiles" data-tiles aria-hidden="true"></div>
+    <p class="phw__big" data-big role="status">1-800-FLOWERS</p>
+    <div class="phw__more" data-more></div>
+    <a class="link-arrow" href={u(PHONE_WORDS)} data-full><span>Start with a word instead</span> <Icon name="arrow" /></a>
+  </div>
+</div>
+<script>
+  import '../../styles/phone-tiles.css';
+  import { cleanNumber, spell, tiles, written, type Spelling } from '../../data/phone-words';
+  import { drawTiles, handOver, loadWords } from '../../scripts/phone-tiles';
+  const root = document.querySelector<HTMLElement>('[data-phone-widget]')!;
+  const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const input = $<HTMLInputElement>('input'), err = $('#phw-err'), big = $('[data-big]'), more = $('[data-more]');
+  let shown = '', turn = 0;
+  function pick(n: string, s: Spelling) {
+    drawTiles($('[data-tiles]'), tiles(n, s));
+    big.textContent = written(n, s);
+    more.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === big.textContent)));
+  }
+  $('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const n = cleanNumber(input.value), mine = ++turn;
+    err.textContent = n ? '' : 'Enter 7 digits, or 10 with the area code.';
+    input.setAttribute('aria-invalid', String(!n));
+    if (!n) { input.focus(); return; }
+    let found: Spelling[];
+    try { found = spell(n, await loadWords(root.dataset.wordlist!), 4); } catch { if (mine === turn) err.textContent = 'The word list didn’t load. Please try again.'; return; }
+    if (mine !== turn) return;
+    shown = n;
+    more.replaceChildren(...(found.length > 1 ? found : []).map((s) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = written(n, s);
+      b.addEventListener('click', () => pick(n, s));
+      return b;
+    }));
+    if (found.length) pick(n, found[0]); else { drawTiles($('[data-tiles]'), tiles(n)); big.textContent = 'No words this time.'; }
+    $('[data-full] span').textContent = found.length ? 'See every word and save a picture' : 'Start with a word instead';
+    (window as any).gtag?.('event', 'phone_words', { action: found.length ? 'found' : 'none', place: 'hub' });
+  });
+  $('[data-full]').addEventListener('click', () => { if (shown) handOver(shown); });
+  drawTiles($('[data-tiles]'), [...'8003569377'].map((digit, i) => ({ digit, letter: i > 2 ? 'FLOWERS'[i - 3] : '' })));
+</script>
+<style>
+  .phw { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 56px); margin-top: 16px; padding: clamp(22px, 3vw, 40px); border-radius: var(--radius-lg); border: 1px solid var(--line-2); background: radial-gradient(60% 130% at 100% 100%, rgba(255, 106, 19, .34), rgba(255, 90, 20, .08) 60%, transparent), #17110f; }
+  .phw form { display: grid; gap: 10px; }
+  .phw h3 { margin: 0 0 10px; text-wrap: balance; }
+  .phw label { font-size: 15px; font-weight: 700; }
+  .phw__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+  .phw .input { font-size: 18px; font-weight: 700; }
+  .phw__err { margin: 0; color: var(--fire-3); font-weight: 600; font-size: 14.5px; } .phw__err:empty { display: none; }
+  .phw__out { min-width: 0; }
+  .phw__big { margin: 16px 0 12px; font: 900 clamp(26px, 3vw, 42px)/1.05 var(--display); overflow-wrap: anywhere; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .phw__more { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; } .phw__more:empty { display: none; }
+  .phw__more :global(button) { min-height: 42px; padding: 6px 14px; border: 1px solid var(--line-2); border-radius: 12px; background: rgba(255, 255, 255, .04); color: var(--ink); font: 700 14px/1.2 var(--body); cursor: pointer; }
+  .phw__more :global(button:hover), .phw__more :global(button[aria-pressed='true']) { border-color: var(--fire-2); color: var(--fire-4); }
+  @media (max-width: 900px) { .phw { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 480px) { .phw__row { grid-template-columns: minmax(0, 1fr); } .phw__more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
