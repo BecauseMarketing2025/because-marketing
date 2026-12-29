@@ -242,6 +242,8 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: 'marketing-consulting',
+    film: { slug: 'marketing-consulting-explainer', kicker: 'Watch: 46 seconds', title: 'Are you throwing darts <span class="fire-text">with a blindfold on?</span>',
+      text: 'You’re doing a lot of marketing, but you can’t tell what’s working. Here’s what guessing costs you, and how we build a plan and run it with you.' },
     name: 'Marketing Consulting',
     title: 'Marketing Consultant for Small Business | Strategy & Fractional CMO',
     description:

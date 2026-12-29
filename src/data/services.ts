@@ -266,6 +266,8 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: 'sales-training',
+    film: { slug: 'sales-training-explainer', kicker: 'Watch: 44 seconds', title: 'Is your team throwing <span class="fire-text">the fish back?</span>',
+      text: 'Your phone is ringing, but the sales aren’t coming in. Here’s what winging it costs you, and how we help your team ask, listen and close.' },
     name: 'Sales Training',
     title: 'Sales Training for Small Business Teams | Scripts, Process & Coaching',
     description:
@@ -292,6 +294,8 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: 'video-production',
+    film: { slug: 'packaging-design-explainer', kicker: 'Watch: 47 seconds', title: 'Would you propose with a ring in a <span class="fire-text">sandwich bag?</span>',
+      text: 'What’s inside the box is amazing, but the box makes people walk right by. Here’s what cheap packaging costs you, and how we design packaging that pops and render it in 3D before it’s even made.' },
     name: 'Video, 3D & Graphic Design',
     title: 'Houston Video Production Company | Video, 3D & Graphics | Because Marketing',
     description:
