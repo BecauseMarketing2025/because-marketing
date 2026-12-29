@@ -31,6 +31,7 @@ const fields: Record<string, Field[]> = {
       {KINDS.map(([k]) => (
         <div class={`qr__fields${k === 'card' ? ' is-two' : ''}`} data-fields={k} hidden={k !== 'web'}>
           {fields[k].map(([name, label, attrs]) => <div class="field"><label for={`qr-${name}`}>{label}</label><input class="input" id={`qr-${name}`} name={name} type="text" aria-describedby="qr-err" {...attrs} /></div>)}
+          {k === 'web' && <div class="qr__mine" data-mine hidden><span>From my profile:</span><button type="button" data-use="website">My website</button><button type="button" data-use="review">My Google review link</button></div>}
           {k === 'wifi' && <>
             <label class="qr__check"><input type="checkbox" name="open" /><span>This network has no password</span></label>
             <label class="qr__check"><input type="checkbox" name="hidden" /><span>It’s a hidden network</span></label>
@@ -45,11 +46,12 @@ const fields: Record<string, Field[]> = {
       <fieldset>
         <legend>Colors</legend>
         <div class="qr__sets">{colors.map(([l, fg, eye, bg]) => <button type="button" data-set={[fg, eye, bg].join()} aria-label={`${l} colors`}><span style={`background:${bg}`}><i style={`background:${eye}`}></i><i style={`background:${fg}`}></i></span>{l}</button>)}</div>
+        <button class="qr__brand" type="button" data-brand hidden><i></i>Use my brand color</button>
         <div class="qr__colors">{[['fg', 'Code'], ['eye', 'Corners'], ['bg', 'Background']].map(([k, l]) => <label><input type="color" name={k} value={LOOK[k as 'fg']} />{l}</label>)}</div>
       </fieldset>
       <div class="field">
         <label for="qr-logo">Your logo in the middle (optional)</label>
-        <div class="qr__logo"><input type="file" id="qr-logo" accept="image/png,image/jpeg,image/webp,image/svg+xml" /><button type="button" data-nologo hidden>Remove the logo</button></div>
+        <div class="qr__logo"><input type="file" id="qr-logo" accept="image/png,image/jpeg,image/webp,image/svg+xml" /><button type="button" data-mylogo hidden>Use my profile logo</button><button type="button" data-nologo hidden>Remove the logo</button></div>
       </div>
     </div>
     <div class="calc__res qr__res">
@@ -78,7 +80,8 @@ const fields: Record<string, Field[]> = {
 <script>
   import { download, draw, encode, fileName, hardToScan, LOOK, png, readLogo, readLook, scanUrl, svg, type Kind, type Look, type Values } from '../../data/qr';
   import { webUrl } from '../../data/signature';
-  import { changeQr, HubError, makeQr, MAX_CODES, qrCodes, signedIn } from '../../scripts/hub';
+  import type { Business } from '../../data/business';
+  import { changeQr, HubError, loadProfile, makeQr, MAX_CODES, qrCodes, signedIn, type Profile } from '../../scripts/hub';
   import { say as sayError, signInForm, track } from '../../scripts/hub-signin';
 
   const root = document.querySelector<HTMLElement>('[data-qr]')!, form = root.querySelector('form')!;
@@ -116,13 +119,14 @@ const fields: Record<string, Field[]> = {
     o('kicker').textContent = id ? 'Your trackable code' : bad ? 'Example code' : 'Your QR code';
     q('[data-new]').hidden = q('[data-scans-link]').hidden = !id;
     q('[data-track-box]').hidden = k !== 'web';
-    o('th').textContent = id ? 'This code is trackable' : 'Want to know if it’s working?';
-    o('tt').textContent = id ? 'Change the address or name whenever you like. The printed code stays the same.' : 'Make it trackable to see how many people scan it, when, and roughly where. You can also change where it goes after it’s printed. Free with a hub account.';
+    o('th').textContent = id ? 'This code is dynamic and trackable' : 'Want to know if it’s working?';
+    o('tt').textContent = id ? 'Change the address or name whenever you like. The printed code stays the same.' : 'Make it a dynamic code to see how many people scan it, when, and roughly where. You can also change where it goes after it’s printed. 5 free with a hub account.';
     const same = !!id && saved === state();
     q('[data-save] span').textContent = !id ? 'Make it trackable' : same ? 'Saved' : 'Save changes';
     save.disabled = same;
     o('note').textContent = id ? 'Scans pass through our website and then go to yours, so test it once before you print.' : `${NOTE[k]} Test it with your phone before you print.`;
     q('[data-nologo]').hidden = !logo;
+    q('[data-mylogo]').hidden = !myLogo || logo === myLogo;
     q('[data-set].is-on')?.classList.remove('is-on');
     q(`[data-set="${[l.fg, l.eye, l.bg].join()}"]`)?.classList.add('is-on');
   }
@@ -208,8 +212,29 @@ const fields: Record<string, Field[]> = {
       fill(c); id = c.id; saved = state(); tell('');
     } catch (err) { if (err instanceof HubError && err.code === 'signedout') { tell(''); ask(); } else tell(sayError(err)); } finally { paint(); }
   }
+  // ---- The member's hub profile ----
+  let myLogo = '';
+  /** Fills only empty boxes, so nothing typed is lost, and offers their review link, color and logo. */
+  function useProfile({ firstName, business: b }: Pick<Profile, 'firstName' | 'business'>, boxes = true) {
+    const from: [string, string][] = [['phone', b.phone], ['sms', b.phone], ['email', b.email], ['first', firstName], ['last', b.lastName], ['org', b.company], ['title', b.title], ['cphone', b.phone], ['cemail', b.email], ['cweb', b.website]];
+    if (boxes && !id && !code && webUrl(b.website) && !box('url').value) { box('url').value = b.website; tell('We started this with your hub profile. Change anything you like.'); }
+    // First name alone isn't a contact card worth starting.
+    from.forEach(([k, v]) => { if (v && !box(k).value && (k !== 'first' || b.lastName || b.company)) box(k).value = v; });
+    let any = false;
+    root.querySelectorAll<HTMLButtonElement>('[data-use]').forEach((x) => { const v = webUrl(b[x.dataset.use as keyof Business]); x.hidden = !v; x.onclick = () => { box('url').value = v; tell(''); check(); paint(); }; any ||= !!v; });
+    q('[data-mine]').hidden = !any;
+    const brand = q('[data-brand]'), mine = { fg: '#1b1715', eye: b.color, bg: '#ffffff' };
+    brand.hidden = !b.color || !!hardToScan({ ...LOOK, ...mine });
+    brand.querySelector('i')!.style.background = b.color;
+    brand.onclick = () => { (['fg', 'eye', 'bg'] as const).forEach((k) => { box(k).value = mine[k]; }); tell(''); paint(); };
+    // Their logo sits on their own website, and many sites don't let other pages read a picture. The button shows only if it can be used.
+    if (webUrl(b.logo) && !myLogo) fetch(webUrl(b.logo), { credentials: 'omit' }).then(async (x) => { const f = await x.blob(); if (!x.ok || !f.type.startsWith('image/')) return; myLogo = await readLogo(f); paint(); }).catch(() => { /* they can still pick a file */ });
+    paint();
+  }
+  q('[data-mylogo]').addEventListener('click', () => { logo = myLogo; pick.value = ''; tell(''); paint(); q('[data-nologo]').focus(); });
+
   const params = new URLSearchParams(location.search), code = params.get('edit') ?? '';
-  const panel = signInForm(q('[data-signin]'), { returnTo: `/qr-code-generator?${code ? `edit=${encodeURIComponent(code)}` : 'save=1'}`, done: async () => { dialog.close(); if (code && !id) await edit(code); else await store(); } });
+  const panel = signInForm(q('[data-signin]'), { returnTo: `/qr-code-generator?${code ? `edit=${encodeURIComponent(code)}` : 'save=1'}`, done: async (_, p) => { dialog.close(); useProfile(p, false); if (code && !id) await edit(code); else await store(); } });
   function ask() { panel.go('up', false); dialog.showModal(); }
   save.addEventListener('click', () => { if (!target()) return; if (signedIn()) store(); else { keep(); ask(); } });
   q('[data-new]').addEventListener('click', () => { id = saved = ''; box('name').value = box('url').value = ''; tell(''); history.replaceState(null, '', location.pathname); paint(); box('url').focus(); });
@@ -223,6 +248,7 @@ const fields: Record<string, Field[]> = {
     try { d = JSON.parse(sessionStorage.getItem(DRAFT) ?? 'null'); } catch { /* starts blank */ }
     if (d) { fill({ name: String(d.name ?? ''), to: String(d.to ?? ''), look: readLook(d.look) }); if (signedIn()) store(); }
   } else if (code) { if (signedIn()) edit(code); else { tell('Sign in to change this code.'); ask(); } }
+  if (signedIn()) loadProfile().then((p) => useProfile(p)).catch((err) => console.warn('Hub profile:', err));
 </script>
 <style>
   .qr [hidden] { display: none; }
@@ -237,6 +263,9 @@ const fields: Record<string, Field[]> = {
   .qr__colors { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 18px; } .qr__colors label { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
   .qr__colors input { width: 48px; height: 40px; padding: 3px; border: 1px solid var(--line-2); border-radius: 12px; background: none; cursor: pointer; }
   .qr__logo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; } .qr__logo input { max-width: 100%; color: var(--ink-2); font: 14px/1.4 var(--body); } .qr__logo input::file-selector-button { margin-right: 12px; padding: 11px 16px; border: 1px solid var(--line-2); border-radius: 999px; background: none; color: var(--ink); font: 600 14px/1 var(--body); cursor: pointer; }
+  .qr__mine { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: -6px; font-size: 14px; color: var(--muted); }
+  .qr__mine button, .qr__brand { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--line-2); border-radius: 999px; background: none; color: var(--ink); font: 600 14px/1.2 var(--body); cursor: pointer; } .qr__mine button:hover, .qr__brand:hover { border-color: var(--fire-2); }
+  .qr__brand { margin-top: 16px; } .qr__brand i { width: 18px; height: 18px; border-radius: 5px; box-shadow: 0 0 0 1px var(--line-2); }
   .qr__logo button, .qr__top button { padding: 8px 0; border: 0; background: none; color: var(--ink-2); font: 600 14px/1.3 var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .qr__res { min-width: 0; }
   .qr__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; margin-bottom: 12px; } .qr__top .kicker { margin: 0; }

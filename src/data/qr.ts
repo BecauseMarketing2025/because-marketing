@@ -135,7 +135,7 @@ export async function png(text: string, look: Look, width = 2000): Promise<Blob 
   return new Promise((done) => c.toBlob(done, 'image/png'));
 }
 /** Fits a picked picture into a square and shrinks it, so it can be saved with the code. It never leaves the browser until then. */
-export async function readLogo(file: File): Promise<string> {
+export async function readLogo(file: Blob): Promise<string> {
   const url = URL.createObjectURL(file);
   try {
     const i = new Image(); i.src = url; await i.decode();
