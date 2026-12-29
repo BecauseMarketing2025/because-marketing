@@ -200,7 +200,7 @@ export const removeSignature = (id: string) => remove('HubSignatures', id);
 // ---- Trackable QR codes ----
 // The row's ID is the printed code. The lookup service behind pages/q.astro adds each scan to the row itself, so a change here must
 // touch only its own fields. Saving the whole row would wipe the counts.
-export const MAX_CODES = 10;
+export const MAX_CODES = 5;
 const counts = (x: any): Record<string, number> => Object.fromEntries(Object.entries(x ?? {}).filter(([, n]) => Number(n) > 0).map(([k, n]) => [k, Number(n)]));
 export async function qrCodes(): Promise<QrCode[]> {
   return (await query('HubQrCodes')).map((i: any) => ({
