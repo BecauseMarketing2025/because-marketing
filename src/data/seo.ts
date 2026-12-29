@@ -55,7 +55,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
   '/services/social-media-marketing': { description: 'Social media that pays off: on-brand content, community management and ads across Facebook, Instagram, LinkedIn, TikTok and YouTube.' },
   '/services/video-production': { title: 'Houston Video Production Company | Because Marketing', description: 'Houston video production for websites, ads and social: brand films, testimonials, product films, short-form video and 3D renderings. Get a video plan.' },
   '/site-design-estimator': { title: 'Website Estimator: Cost Ranges & Website ROI Calculator', description: 'Free website estimator: see typical website cost ranges, then estimate what your site earns today and what a redesign could add in leads and revenue.' },
-  '/site-features': { description: 'What goes into every Because Marketing website: custom, interactive, fast, built to rank and built to sell, at 30–40% less than comparable agencies.' },
+  '/site-features': { description: 'What goes into every Because Marketing website: custom, interactive, fast, built to rank and built to sell.' },
   '/social-media-management-estimator': {
     title: 'Social Media Time & Cost Calculator | Because Marketing',
     description: 'See how many hours a month your business spends on social media and what that time really costs, based on platforms, posting and your hourly value.',

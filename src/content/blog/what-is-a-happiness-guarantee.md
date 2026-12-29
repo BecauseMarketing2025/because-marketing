@@ -33,7 +33,7 @@ faq:
 <h2>The Because Marketing Happiness Guarantee</h2>
 <p>Marketing has a reputation for long contracts and work that clients feel stuck with. We built our guarantee to remove that fear.</p>
 <h3>For websites and projects</h3>
-<p>If you pay the standard 50% deposit and don't love the concept, you can walk away after the concept stage and owe nothing more. Websites can also be paid in 12 monthly installments at 0% interest instead, which keeps more cash free for marketing. Installment plans are owed in full and don't include the walk-away option.</p>
+<p>If you pay the standard 50% deposit and don't love the concept, you can walk away after the concept stage and owe nothing more. Websites can also be paid in 6 or 12 monthly installments at 0% interest instead, which keeps more cash free for marketing. Installment plans are owed in full and don't include the walk-away option.</p>
 <h3>For service contracts</h3>
 <p>For monthly services such as SEO, social media and lead generation, you can end a contract early by paying half of what's left on it. That payment is held for 12 months as a credit toward another 12-month service contract, spread as a monthly discount. So if one service isn't the right fit, the money can go toward one that is.</p>
 <p>Full details are on the <a href="/happiness-guarantee">Happiness Guarantee</a> page.</p>

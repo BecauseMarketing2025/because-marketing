@@ -10,6 +10,7 @@ import { LISTED as WORK } from '../data/work';
 import { Image, getImage } from 'astro:assets';
 import sitesImg from '../assets/services/websites.jpg';
 import { sharePicture } from '../lib/og';
+import WebsitePackages from '../components/WebsitePackages.astro';
 import SiteWall from '../components/SiteWall.astro';
 import SiteZoom from '../components/SiteZoom.astro';
 import { galleryFor } from '../data/gallery';
@@ -42,18 +43,13 @@ const siteRows = await Promise.all(SITES.map(async ([n, ind]) => {
   const img = galleryFor(n);
   return { n, ind, img, big: img ? (await getImage({ src: img, width: img.width, format: 'webp', quality: 85 })).src : null };
 }));
-const tiers = [
-  { name: 'Basic', pages: 'Home page + 1', edits: '1 hr / mo live edits', term: '6 months management', best: 'Launch fast' },
-  { name: 'Standard', pages: 'Home page + 5 pages', edits: '2 hrs / mo live edits', term: '12 months management', best: 'Most popular', hot: true },
-  { name: 'Premium', pages: 'Home page + 10 pages', edits: 'Priority edits', term: '12 months management', best: 'Built to dominate' },
-];
 const faqs = [
   { q: 'Do you build websites for Houston small businesses?', a: 'Yes. Because Marketing is a Houston, TX web design company, and most of our 200+ sites are for small and mid-sized businesses: home services, construction, industrial, professional services, restaurants and retail. We also build for businesses across the United States.' },
-  { q: 'How much does a website cost in Houston?', a: 'It depends on the number of pages, features like booking or e-commerce, and how much copy and photography you need. Our packages run from a launch-fast Basic site to a 10-page Premium build, and you get a clear quote and timeline before any work starts. Our guide to Houston website costs breaks down the ranges.' },
+  { q: 'How much does a website cost in Houston?', a: 'It depends on the number of pages, features like booking or e-commerce, and how much copy and photography you need. Our packages run from a single custom home page to a Premium site with 25 more pages, and you get a clear quote and timeline before any work starts. Our guide to Houston website costs breaks down the ranges.' },
   { q: 'Why build on Wix?', a: 'Modern Wix and Wix Studio sites are fast, secure and easy for your team to update, with hosting, security and backups included. As a Wix Legend Partner we know the platform inside out, and we build on WordPress or Shopify when they fit better.' },
   { q: 'Will my new website rank on Google?', a: 'Every site ships with an on-page SEO checklist, structured data, fast load times and a Google Search Console connection, so you start with a head start instead of a handicap.' },
-  { q: 'What if I don’t like the design?', a: 'Our Happiness Guarantee: pay 50% to start and 50% on delivery, and if you don’t love the design concept, you can walk away and owe nothing more. The walk-away applies to the 50% deposit option, not to 12-month installment plans.' },
-  { q: 'Can I pay for my website over time?', a: 'Yes. You can pay over 12 months at 0% interest, so more of your cash stays in your pocket for advertising and campaigns that bring in customers. Installment payments are an obligation owed in full, so the walk-away option doesn’t apply to them.' },
+  { q: 'What if I don’t like the design?', a: 'Our Happiness Guarantee: pay 50% to start and 50% on delivery, and if you don’t love the design concept, you can walk away and owe nothing more. The walk-away applies to the 50% deposit option, not to monthly payment plans.' },
+  { q: 'Can I pay for my website over time?', a: 'Yes. You can spread it over 6 or 12 months at 0% interest, depending on the package, so more of your cash stays in your pocket for advertising and campaigns that bring in customers. Installment payments are an obligation owed in full, so the walk-away option doesn’t apply to them.' },
 ];
 const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houston web design', alternateName: 'Website design and development', serviceType: 'Web design', description: 'Custom small business websites and online stores on Wix, Wix Studio, WordPress and Shopify, built to rank on Google and convert visitors into calls.', url: canonical('/websites'), provider: { '@id': `${SITE.canonical}/#org` }, areaServed: SITE.areaServed.map((name) => ({ '@type': 'Place', name })) },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
@@ -66,7 +62,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houst
   <section class="section--tight">
     <div class="wrap grid grid-4 badges">
       <div class="card"><p class="big">200+</p><p class="muted">websites launched</p></div>
-      <div class="card"><p class="big">30–40%</p><p class="muted">less than comparable agency builds, on average</p></div>
+      <div class="card"><p class="big">0%</p><p class="muted">interest when you pay monthly</p></div>
       <div class="card"><p class="big">Legend</p><p class="muted">Wix Legend Partner, Wix’s highest tier</p></div>
       <div class="card"><p class="big">3</p><p class="muted">platforms: Wix, WordPress, Shopify</p></div>
     </div>
@@ -99,29 +95,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houst
 
   <GraderForm title="How does your current website score?" />
 
-  <section class="section">
-    <div class="wrap">
-      <p class="kicker">Website packages</p>
-      <h2 class="h2">Pick your <span class="fire-text">heat level.</span></h2>
-      <div class="tiers">
-        {tiers.map((t, i) => (
-          <div class:list={['tier card card--glow', { 'tier--hot': t.hot }]} data-reveal style={`--d:${i}`}>
-            <p class:list={['pill', { 'pill--fire': t.hot }]}>{t.best}</p>
-            <h3 class="h2">{t.name}</h3>
-            <ul>
-              <li><Icon name="check" />{t.pages}</li>
-              <li><Icon name="check" />Custom design, mobile & speed-tuned</li>
-              <li><Icon name="check" />On-page SEO + Google connection</li>
-              <li><Icon name="check" />{t.edits}</li>
-              <li><Icon name="check" />{t.term}</li>
-              <li><Icon name="check" />Hosting, security & backups included</li>
-            </ul>
-            <a class:list={['btn', t.hot ? 'btn--fire' : 'btn--ghost']} href={u('/project-submit-form')}>Get my quote</a>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <WebsitePackages />
 
   <section class="section section--line">
     <div class="wrap">
@@ -170,14 +144,6 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houst
   .local__list li { display: flex; gap: 10px; font-weight: 600; }
   .local__list li :global(svg) { width: 18px; flex: none; color: var(--fire-3); margin-top: 3px; }
   @media (max-width: 860px) { .local { grid-template-columns: 1fr; gap: 20px; } .local__list { grid-template-columns: 1fr; } }
-  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
-  .tier { display: grid; gap: 18px; align-content: start; }
-  .tier .pill { justify-self: start; margin: 0; } .tier .h2 { margin: 0; }
-  .tier ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-  .tier li { display: flex; gap: 10px; color: var(--ink-2); font-size: 15px; }
-  .tier li :global(svg) { width: 18px; flex: none; color: var(--fire-3); margin-top: 3px; }
-  .tier--hot { border-color: rgba(255,106,19,.5); background: radial-gradient(100% 70% at 50% 0%, rgba(255,90,20,.18), transparent 70%), var(--bg-2); transform: translateY(-10px); }
-  @media (max-width: 900px) { .tiers { grid-template-columns: 1fr; } .tier--hot { transform: none; } }
   .row { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 28px; } .row .h2 { margin: 0; }
   .mini { display: grid; gap: 6px; text-decoration: none; align-content: start; } .mini .pill { justify-self: start; }
   .sites { list-style: none; padding: 0; margin: 36px 0 0; border-top: 1px solid var(--line); columns: 2; column-gap: 40px; }
