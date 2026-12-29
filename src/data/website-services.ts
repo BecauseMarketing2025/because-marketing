@@ -22,7 +22,7 @@ export const COMPARE = {
     { label: 'Interactive tools', cells: ['Add-on', '1 included', '2 included'] },
     { label: 'Booking, CRM and other connections', cells: ['Add-on', '1 included', '2 included'] },
     { label: 'Google Business Profile', cells: ['Linked to your site', 'Set up or cleaned up', 'Set up or cleaned up'] },
-    { label: 'Old pages redirected', cells: ['Not usually needed', 'Up to 25', 'Up to 100'] },
+    { label: '301 redirects from your old site', cells: ['Up to 10', 'Up to 25', 'Up to 100'] },
     { label: 'Rounds of changes', cells: ['2', '2', '3'] },
     { label: 'Website management', cells: ['First 30 days', '6 months', '12 months'] },
     { label: 'Search engine optimization', cells: ['Setup', 'Setup', 'Setup + 12 months of Basic SEO'] },
@@ -43,7 +43,7 @@ export const SERVICE_LIST = [
     ['Privacy setup', 'Cookie notice and a home for your privacy policy and terms.'],
     ['30-day review', 'We look at how real visitors use the site, then improve it.'],
     ['Handoff kit', 'Your logins, a how-to video and who owns what, in writing.'],
-    ['First year of hosting', 'Included on Wix.'],
+    ['301 redirects from your old site', 'Old page addresses lead to the right new pages, so visitors and Google can find them.'],
   ] },
   { icon: 'plus', title: 'Add to any website', lead: 'Pick what your business needs.', items: [
     ['Online store', 'Products, payments, shipping and sales tax settings.'],
