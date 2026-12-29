@@ -27,7 +27,7 @@ label{display:block;font-weight:600}label input:not([type=checkbox]){display:blo
 </style></head><body><div id="own"></div>
 <main id="m"><div class="msg"><img src="/quote-kit/logo.png" alt="Because Marketing"><p role="status">Opening your quote…</p></div></main>
 <noscript><p style="padding:24px">This page needs JavaScript. Please call us at 281.940.4104.</p></noscript>
-<script src="/quote-kit/core.js"></script>
+<script src="/quote-kit/core.js?v=2"></script>
 <script>
 {
 const K = window.QK, m = document.getElementById('m'), qs = new URLSearchParams(location.search), id = qs.get('q') || '';
@@ -77,7 +77,7 @@ const js = (src) => new Promise((ok, no) => { const s = document.createElement('
 async function pdf(e) {
   const b = e.target; b.disabled = true; b.textContent = 'Making your PDF…';
   try {
-    if (!window.quotePDF) { await js('/quote-kit/jspdf.js'); await js('/quote-kit/fonts.js'); await js('/quote-kit/pdf.js'); }
+    if (!window.quotePDF) { await js('/quote-kit/jspdf.js?v=2'); await js('/quote-kit/fonts.js?v=2'); await js('/quote-kit/pdf.js?v=2'); }
     const r = await window.quotePDF(data.quote, { accepted: data.accepted, url: data.accepted || data.expired ? '' : K.link(id) });
     const a = document.createElement('a'); a.href = URL.createObjectURL(r.blob); a.download = r.file; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     b.textContent = 'Download PDF';
