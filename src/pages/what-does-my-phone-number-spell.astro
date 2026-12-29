@@ -1,0 +1,25 @@
+---
+import CalcPage from '../components/CalcPage.astro';
+import PhoneWords from '../components/calc/PhoneWords.astro';
+const answer = {
+  q: 'How do I find out what my phone number spells?',
+  a: 'Enter your number above. Each key from 2 to 9 on a phone stands for three or four letters, so a seven-digit number can be written thousands of ways. The tool tries them all against a list of about 40,000 words and shows the ones people can read.',
+  points: ['2 = ABC, 3 = DEF, 4 = GHI', '5 = JKL, 6 = MNO, 7 = PQRS', '8 = TUV, 9 = WXYZ', '0 and 1 have no letters'],
+};
+const faqs = [
+  { q: 'Is this tool free, and do you keep my number?', a: 'It’s free, with no sign-up. The words are found in your own browser. We don’t save your number or send it anywhere.' },
+  { q: 'Why doesn’t my number spell anything?', a: 'Usually because of zeros and ones. Those keys have no letters, so they break up the word. We ran 20,000 made-up numbers through the tool, and a little more than one in four had no words worth showing.' },
+  { q: 'What is a vanity phone number?', a: 'It’s a number picked because it spells a name, a word or initials, or because it’s easy to remember. 1-800-FLOWERS is the classic example. Dialing it is the same as dialing 1-800-356-9377.' },
+  { q: 'Can a vanity number have more than seven letters?', a: 'Yes. Phones only use the first seven digits after the area code and ignore the rest. That’s how 1-800-CONTACTS works with eight letters.' },
+  { q: 'Do I need a new number to use a word?', a: 'Not if your current number already spells something good. Nothing changes with your phone company. You’re only writing the same number a different way.' },
+  { q: 'Can I get the number that spells my business name?', a: 'Maybe. Use the “Word to number” side to see which digits you need, then ask your phone provider if that number is available. Shorter words leave more digits open, so you have more chances.' },
+];
+const sections = [
+  { h: 'How to get a vanity number', html: '<ol><li><strong>Start with what you sell.</strong> ROOF, PIPES, SMILE and TACOS say more than initials do.</li><li><strong>Turn the word into digits</strong> with the tool above, and try it with your local area code and with each toll-free one.</li><li><strong>Ask your phone provider</strong> to search for those digits. For toll-free numbers, the <a href="https://www.fcc.gov/general/toll-free-numbers" target="_blank" rel="noopener">FCC explains how they’re assigned</a>: most go to whoever asks first, through companies called Responsible Organizations.</li><li><strong>Be careful who you buy from.</strong> The FCC doesn’t allow people to hoard toll-free numbers or sell them to you, with an exception for numbers it auctioned.</li></ol>' },
+  { h: 'Where a number that spells something helps', html: '<ul><li><strong>Billboards, trucks and yard signs.</strong> People have a few seconds and no way to tap.</li><li><strong>Radio and podcasts.</strong> Listeners can’t see the number, so a word gives them something to hold on to.</li><li><strong>Word of mouth.</strong> “Call 555-ROOF” is easy to repeat.</li></ul><p>Always print the digits next to the word, because hunting for letters on a keypad is slow. On your website and your Google Business Profile, use the plain digits so people can tap to call.</p>' },
+  { h: 'A good number still needs people to see it', html: '<p>A clever number helps people remember you after they’ve noticed you. Getting noticed is the bigger job. Try the <a href="/marketing-channel-finder">marketing channel finder</a> to see where your customers are, or look at how we build <a href="/brand">brands people remember</a>.</p>' },
+];
+---
+<CalcPage title="What does your <em>phone number spell?</em>" seoTitle="What Does My Phone Number Spell?" path="/what-does-my-phone-number-spell" kicker="Phone number to words" lead="Enter your number and see the words hiding in it. Or start with a word and get the number." description="Free phone number spelling tool: enter your number to see the words it spells, or turn a word into a vanity number. No sign-up." answer={answer} faqs={faqs} sections={sections} cta={{ title: 'Got a number worth calling?', text: 'We can help you get it in front of the right people. Book a free 15-minute call and we’ll talk it through.' }}>
+  <PhoneWords />
+</CalcPage>

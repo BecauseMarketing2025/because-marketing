@@ -124,12 +124,14 @@ export const EXPLAINERS_LINK = {
 // Google; then add "email-signature-designer" back to the sitemap filter in astro.config.mjs. The hub itself is never in Google.
 export const HUB_LAUNCHED: boolean = true;
 export const GRADER = '/website-grader';
+export const PHONE_WORDS = '/what-does-my-phone-number-spell';
 // The Tools menu's columns, two or three each; every tool below except the grader (it has the banner) names its `group`.
-export const TOOL_GROUPS = ['Budget', 'Channels', 'Website & SEO', 'Maps & AI search'] as const;
+export const TOOL_GROUPS = ['Budget & brand', 'Channels', 'Website & SEO', 'Maps & AI search'] as const;
 export const TOOLS = [
   { href: GRADER, name: 'Website Grader', blurb: 'Enter your web address. Get a grade and your top fixes.', icon: 'bolt' },
-  { href: '/marketing-roi-calculator', name: 'Marketing ROI Calculator', blurb: 'True return with margin, repeat buyers and referrals.', icon: 'chart', group: 'Budget' },
-  { href: '/spend-calculator', name: 'Marketing Spend Calculator', blurb: 'How much should you invest? Get a budget range.', icon: 'dial', group: 'Budget' },
+  { href: '/marketing-roi-calculator', name: 'Marketing ROI Calculator', blurb: 'True return with margin, repeat buyers and referrals.', icon: 'chart', group: 'Budget & brand' },
+  { href: '/spend-calculator', name: 'Marketing Spend Calculator', blurb: 'How much should you invest? Get a budget range.', icon: 'dial', group: 'Budget & brand' },
+  { href: PHONE_WORDS, name: 'Phone Number Spelling Tool', short: 'Phone Number Speller', blurb: 'What does your phone number spell? Find the words in it.', icon: 'phone', group: 'Budget & brand' },
   { href: '/marketing-channel-finder', name: 'Marketing Channel Finder', blurb: 'SEO, ads, social, mail or billboards? Find your best bet.', icon: 'magnet', group: 'Channels' },
   { href: '/site-design-estimator', name: 'Website ROI Calculator', blurb: 'See what your website is leaving on the table.', icon: 'browser', group: 'Website & SEO' },
   { href: '/social-media-management-estimator', name: 'Social Media Time Calculator', short: 'Social Media Calculator', blurb: 'What DIY social really costs you.', icon: 'chat', group: 'Channels' },
