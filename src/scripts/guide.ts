@@ -42,9 +42,7 @@ function videos() {
     const yt = f.querySelector('iframe');
     if (yt) (yt as any).replaceWith((yt as any).poster); // YouTube has no pause without its own script, so its picture comes back
   });
-  document.querySelectorAll<HTMLAnchorElement>('.guide a[data-gv], .guide a[data-gv-yt]').forEach((a) => a.addEventListener('click', (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
+  document.querySelectorAll<HTMLButtonElement>('.guide button[data-gv], .guide button[data-gv-yt]').forEach((a) => a.addEventListener('click', () => {
     const d = a.dataset, frame = a.closest<HTMLElement>('.gp__frame') ?? a.closest('[data-gp]')!.querySelector<HTMLElement>('.gp__frame')!;
     stopOthers(frame);
     let el: HTMLVideoElement | HTMLIFrameElement;
@@ -59,7 +57,7 @@ function videos() {
       el = v;
     }
     frame.replaceChildren(el);
-    a.closest('.gp__list')?.querySelectorAll('a').forEach((x) => x === a ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'));
+    a.closest('.gp__list')?.querySelectorAll('button').forEach((x) => x === a ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'));
     el.focus({ preventScroll: true });
     if (el instanceof HTMLVideoElement) el.play().catch(() => {});
   }));
