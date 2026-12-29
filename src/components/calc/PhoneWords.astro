@@ -1,0 +1,321 @@
+---
+// "What does my phone number spell?" Finds words in a number, or turns a word into a number. Logic: src/data/phone-words.ts.
+// Nothing typed here is sent anywhere, and the analytics event never includes the number or the word.
+import Icon from '../Icon.astro';
+import { KEYS } from '../../data/phone-words';
+import { u } from '../../data/url';
+const pad = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'];
+const examples = [['1-800-356-9377', '1-800-356-9377'], ['281-555-7663', '281-555-7663'], ['1-800-468-5865', '1-800-468-5865']];
+const codes = ['800', '888', '877', '866', '855', '844', '833'];
+---
+<div class="calc pw" data-phone-words data-wordlist={u('/tools/phone-words.txt')}>
+  <div class="card pw__form">
+    <fieldset class="pw__modes">
+      <legend class="sr-only">What do you want to do?</legend>
+      <input type="radio" name="pw-mode" id="pw-m-num" value="num" checked /><label for="pw-m-num">Number to words</label>
+      <input type="radio" name="pw-mode" id="pw-m-word" value="word" /><label for="pw-m-word">Word to number</label>
+    </fieldset>
+    <form data-form="num" novalidate>
+      <div class="field">
+        <label for="pw-num">Your phone number</label>
+        <input class="input pw__in" id="pw-num" type="tel" autocomplete="tel" maxlength="30" placeholder="281-555-7663" aria-describedby="pw-num-err pw-num-hint" />
+      </div>
+      <p class="pw__err" id="pw-num-err" role="alert" data-o="num-err"></p>
+      <div class="pw__pad" role="group" aria-label="Phone keypad">
+        {pad.map((k) => <button type="button" data-key={k} aria-label={KEYS[k] ? `${k}, ${[...KEYS[k].toUpperCase()].join(' ')}` : k === '*' ? 'Star' : k === '#' ? 'Pound' : k}><b>{k}</b><small>{KEYS[k] ?? ''}</small></button>)}
+      </div>
+      <button class="btn btn--fire" type="submit">Find the words <Icon name="arrow" /></button>
+      <p class="calc__hint" id="pw-num-hint">US and Canadian numbers, 7 or 10 digits. Your number stays in your browser.</p>
+      <div class="pw__try"><span>Try one:</span>{examples.map(([v, l]) => <button type="button" data-try={v}>{l}</button>)}</div>
+    </form>
+    <form data-form="word" novalidate hidden>
+      <div class="field">
+        <label for="pw-word">The word or phrase you want</label>
+        <input class="input pw__in" id="pw-word" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="NEW ROOF" aria-describedby="pw-word-err pw-word-hint" />
+      </div>
+      <p class="pw__err" id="pw-word-err" role="alert" data-o="word-err"></p>
+      <div class="field">
+        <label for="pw-area">Area code</label>
+        <input class="input" id="pw-area" inputmode="numeric" autocomplete="off" maxlength="3" value="800" list="pw-codes" />
+        <datalist id="pw-codes">{codes.map((c) => <option value={c} />)}</datalist>
+      </div>
+      <button class="btn btn--fire" type="submit">Get the number <Icon name="arrow" /></button>
+      <p class="calc__hint" id="pw-word-hint">Seven letters fill a whole number. Use your local area code, or a toll-free one: {codes.join(', ')}.</p>
+    </form>
+  </div>
+
+  <div class="calc__res pw__res" tabindex="-1" data-res>
+    <p class="kicker" data-o="kicker">For example</p>
+    <div class="pw__tiles" data-o="tiles" aria-hidden="true"></div>
+    <p class="pw__big" data-o="big" role="status"></p>
+    <p class="calc__sub" data-o="sub"></p>
+    <div class="btn-row" data-acts hidden>
+      <button class="btn btn--fire btn--sm" type="button" data-copy>Copy it</button>
+      <button class="btn btn--ghost btn--sm" type="button" data-pic>Save as a picture</button>
+    </div>
+    <div data-more hidden>
+      <p class="pw__h">More ways to say it</p>
+      <ul class="pw__list" data-o="list"></ul>
+      <button class="pw__all" type="button" data-all hidden></button>
+    </div>
+    <button class="btn btn--ghost btn--sm" type="button" data-flip hidden>Start with a word instead</button>
+  </div>
+</div>
+<script>
+  import { cleanNumber, indexWords, plain, spell, tiles, toDigits, written, type Spelling, type WordIndex } from '../../data/phone-words';
+  const root = document.querySelector<HTMLElement>('[data-phone-words]')!;
+  const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const o = (s: string) => $(`[data-o="${s}"]`);
+  const num = $<HTMLInputElement>('#pw-num'), word = $<HTMLInputElement>('#pw-word'), area = $<HTMLInputElement>('#pw-area');
+  const res = $('[data-res]'), copy = $<HTMLButtonElement>('[data-copy]');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const track = (action: string) => (window as any).gtag?.('event', 'phone_words', { action });
+  const FEW = 8;
+  type Tile = { digit: string; letter: string };
+  let now: { say: string; dial: string; tiles: Tile[]; mine: string } | null = null;
+
+  let words: Promise<WordIndex> | undefined;
+  const load = () => (words ??= fetch(root.dataset.wordlist!).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.text(); }).then(indexWords)
+    .catch((e) => { words = undefined; throw e; }));
+
+  function draw(list: Tile[]) {
+    const box = o('tiles');
+    box.replaceChildren();
+    // Area code first, then the seven digits, so the row breaks there on a phone.
+    const cut = list.length > 7 ? list.length - 7 : 0;
+    [list.slice(0, cut), list.slice(cut)].filter((g) => g.length).forEach((g, gi) => {
+      const row = document.createElement('span');
+      g.forEach((t, i) => {
+        const key = document.createElement('i'), top = document.createElement('b'), sub = document.createElement('small');
+        top.textContent = t.letter || t.digit;
+        sub.textContent = t.letter ? t.digit : '';
+        if (t.letter) key.className = 'on';
+        key.style.setProperty('--i', String(gi * cut + i));
+        key.append(top, sub);
+        row.append(key);
+      });
+      box.append(row);
+    });
+  }
+  function reveal() {
+    if (innerWidth <= 900) { res.focus({ preventScroll: true }); res.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' }); }
+  }
+  function reset(kicker: string) {
+    o('kicker').textContent = kicker;
+    ['[data-acts]', '[data-more]', '[data-flip]'].forEach((s) => { $(s).hidden = true; });
+    now = null;
+  }
+  function pick(n: string, s: Spelling) {
+    const say = written(n, s), dial = plain(n), t = tiles(n, s);
+    now = { say, dial, tiles: t, mine: 'My number spells' };
+    draw(t);
+    o('big').textContent = say;
+    o('sub').textContent = `Dial ${dial}.`;
+    root.querySelectorAll<HTMLButtonElement>('[data-o="list"] button').forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === say)));
+  }
+
+  let turn = 0;
+  async function find(move: boolean) {
+    const n = cleanNumber(num.value);
+    o('num-err').textContent = n ? '' : num.value.trim() ? 'That doesn’t look like a full number. Enter 7 digits, or 10 with the area code.' : 'Enter your phone number first.';
+    num.setAttribute('aria-invalid', String(!n));
+    if (!n) { num.focus(); return; }
+    const mine = ++turn;
+    let index: WordIndex;
+    try { index = await load(); } catch {
+      if (mine === turn) o('num-err').textContent = 'We couldn’t load the word list. Check your connection and try again.';
+      return;
+    }
+    if (mine !== turn) return; // a newer search is running
+    const found = spell(n, index);
+    if (!found.length) {
+      reset('Your number');
+      draw(tiles(n));
+      o('big').textContent = 'No words this time.';
+      const blanks = [...n.slice(-7)].filter((d) => d === '0' || d === '1').length;
+      o('sub').textContent = `${blanks ? `The 0 and 1 keys have no letters, and your number has ${blanks} of them after the area code. ` : ''}Don’t feel bad. Ours is 281-940-4104, and it doesn’t spell anything either.`;
+      $('[data-flip]').hidden = false;
+    } else {
+      reset('Your number spells');
+      o('list').replaceChildren(...found.map((s, i) => {
+        const li = document.createElement('li'), b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = written(n, s);
+        b.addEventListener('click', () => pick(n, s));
+        li.hidden = i >= FEW;
+        li.append(b);
+        return li;
+      }));
+      const all = $('[data-all]');
+      all.hidden = found.length <= FEW;
+      all.textContent = `Show ${found.length - FEW} more`;
+      $('[data-more]').hidden = found.length < 2;
+      $('[data-acts]').hidden = false;
+      pick(n, found[0]);
+    }
+    if (move) reveal();
+    track(found.length ? 'found' : 'none');
+  }
+
+  $('[data-form="num"]').addEventListener('submit', (e) => { e.preventDefault(); find(true); });
+  num.addEventListener('focus', () => { load().catch(() => {}); }, { once: true });
+  root.querySelectorAll<HTMLButtonElement>('[data-try]').forEach((b) => b.addEventListener('click', () => { num.value = b.dataset.try!; light(); find(true); }));
+  $('[data-all]').addEventListener('click', () => {
+    const rest = [...root.querySelectorAll<HTMLLIElement>('[data-o="list"] li[hidden]')];
+    rest.forEach((li) => { li.hidden = false; });
+    $('[data-all]').hidden = true;
+    rest[0]?.querySelector('button')?.focus();
+  });
+
+  // The keypad types into the box, and lights the keys in the number.
+  const keys = root.querySelectorAll<HTMLButtonElement>('[data-key]');
+  const light = () => { const d = toDigits(num.value); keys.forEach((k) => k.classList.toggle('on', d.includes(k.dataset.key!))); };
+  keys.forEach((k) => k.addEventListener('click', () => {
+    if (num.value.length < num.maxLength) num.value += k.dataset.key!;
+    load().catch(() => {});
+    light();
+  }));
+  num.addEventListener('input', light);
+
+  // Word to number
+  function toNumber(move: boolean) {
+    const text = word.value.trim(), d = toDigits(text), code = area.value.trim();
+    const bad = !/[a-z]/i.test(text) ? 'Enter a word first.'
+      : d.length < 3 ? 'That’s a little short. Use at least three letters.'
+      : !/^[2-9]\d\d$/.test(code) ? 'Enter a three-digit area code, like 281 or 800.' : '';
+    o('word-err').textContent = bad;
+    if (bad) { (bad.includes('area code') ? area : word).focus(); return; }
+    turn++;
+    // Whatever people type shows as they typed it: letters and digits only, words joined with a hyphen.
+    const parts = text.toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean), chars = parts.join('');
+    const free = /^8(00|33|44|55|66|77|88)$/.test(code);
+    const short = 7 - d.length, body = d.slice(0, 7).padEnd(7, '#');
+    const say = (free ? `1-${code}-` : `(${code}) `) + parts.join('-');
+    const dial = (free ? `1-${code}-` : `(${code}) `) + `${body.slice(0, 3)}-${body.slice(3)}`;
+    const t = [...code].map((digit) => ({ digit, letter: '' })).concat([...body].map((digit, i) => ({ digit, letter: /[A-Z]/.test(chars[i] ?? '') ? chars[i] : '' })));
+    reset('Your word as a number');
+    now = { say, dial, tiles: t, mine: 'Call' };
+    draw(t);
+    o('big').textContent = say;
+    o('sub').textContent = `Dial ${dial}. ` + (/^[01]/.test(d) ? 'Real numbers can’t start with a 0 or 1 after the area code, so try another word.'
+      : short > 0 ? `That leaves ${short} ${short === 1 ? 'digit' : 'digits'} open, so more numbers can match.`
+      : short < 0 ? `Phones only use the first seven, so the last ${-short === 1 ? 'letter is' : `${-short} letters are`} just for show.`
+      : 'It fills all seven digits.');
+    $('[data-acts]').hidden = false;
+    if (move) reveal();
+    track('word');
+  }
+  $('[data-form="word"]').addEventListener('submit', (e) => { e.preventDefault(); toNumber(true); });
+
+  function mode(m: string) {
+    root.querySelectorAll<HTMLFormElement>('[data-form]').forEach((f) => { f.hidden = f.dataset.form !== m; });
+    $<HTMLInputElement>(`#pw-m-${m}`).checked = true;
+  }
+  root.querySelectorAll<HTMLInputElement>('[name="pw-mode"]').forEach((r) => r.addEventListener('change', () => mode(r.value)));
+  $('[data-flip]').addEventListener('click', () => { mode('word'); word.focus(); });
+  mode($<HTMLInputElement>('[name="pw-mode"]:checked').value); // browsers can bring back the last choice
+
+  copy.addEventListener('click', async () => {
+    if (!now) return;
+    try { await navigator.clipboard.writeText(`${now.say} (${now.dial})`); copy.textContent = 'Copied!'; } catch { copy.textContent = 'Select and copy it'; }
+    setTimeout(() => { copy.textContent = 'Copy it'; }, 1800);
+    track('copy');
+  });
+
+  // A square picture to post or text, drawn in the browser.
+  $('[data-pic]').addEventListener('click', async () => {
+    if (!now) return;
+    const S = 1200, c = document.createElement('canvas'), g = c.getContext('2d')!, { say, dial, tiles: t, mine } = now;
+    c.width = c.height = S;
+    const face = getComputedStyle(o('big')).fontFamily;
+    await document.fonts.load(`900 100px ${face}`).catch(() => {});
+    const fire = g.createLinearGradient(80, 0, S - 80, 0);
+    ([[0, '#ff3b1f'], [.4, '#ff6a13'], [.8, '#ffae2b'], [1, '#ffe08a']] as const).forEach(([at, col]) => fire.addColorStop(at, col));
+    g.fillStyle = '#0b0a0c'; g.fillRect(0, 0, S, S);
+    const glow = g.createRadialGradient(S / 2, S * 1.05, 0, S / 2, S * 1.05, S * .8);
+    glow.addColorStop(0, 'rgba(255,90,20,.55)'); glow.addColorStop(1, 'rgba(255,90,20,0)');
+    g.fillStyle = glow; g.fillRect(0, 0, S, S);
+    g.textAlign = 'center';
+    const line = (text: string, y: number, size: number, fill: string | CanvasGradient, weight = 900) => {
+      g.font = `${weight} ${size}px ${face}`;
+      const w = g.measureText(text).width;
+      if (w > S - 140) g.font = `${weight} ${Math.floor(size * (S - 140) / w)}px ${face}`;
+      g.fillStyle = fill; g.fillText(text, S / 2, y);
+    };
+    line(mine, 270, 64, '#f6f2ec', 800);
+    const last = t.slice(-7), w = 138, gap = 14, x0 = (S - (last.length * (w + gap) - gap)) / 2;
+    last.forEach((k, i) => {
+      const x = x0 + i * (w + gap);
+      g.beginPath(); g.roundRect(x, 380, w, 176, 24);
+      g.fillStyle = k.letter ? fire : '#1a171c'; g.fill();
+      g.fillStyle = k.letter ? '#140700' : '#8f877e';
+      g.font = `900 96px ${face}`; g.fillText(k.letter || k.digit, x + w / 2, k.letter ? 486 : 502);
+      if (k.letter) { g.font = `800 34px ${face}`; g.fillText(k.digit, x + w / 2, 536); }
+    });
+    line(say, 740, 150, fire);
+    line(dial, 830, 52, '#c9c2b9', 700);
+    line('What does yours spell?', 1040, 46, '#f6f2ec', 800);
+    line('becausemarketing.net', 1100, 38, '#ffae2b', 700);
+    const a = document.createElement('a');
+    a.href = c.toDataURL('image/png');
+    a.download = 'my-number-spells.png';
+    a.click();
+    track('picture');
+  });
+
+  // Before anyone types: the best-known one.
+  draw([...'8003569377'].map((digit, i) => ({ digit, letter: i > 2 ? 'FLOWERS'[i - 3] : '' })));
+  o('big').textContent = '1-800-FLOWERS';
+  o('sub').textContent = 'It’s easier to remember than 1-800-356-9377. Enter your number to see what’s hiding in it.';
+</script>
+<style>
+  .pw [hidden] { display: none; }
+  .pw__form, .pw__form form { display: grid; gap: 16px; align-content: start; }
+  .pw__modes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 0 0 4px; padding: 4px; border: 1px solid var(--line-2); border-radius: 999px; min-width: 0; }
+  .pw__modes input { position: absolute; opacity: 0; pointer-events: none; }
+  .pw__modes label { display: grid; place-items: center; min-height: 42px; padding: 0 8px; border-radius: 999px; font-weight: 700; font-size: 14px; text-align: center; color: var(--ink-2); cursor: pointer; }
+  .pw__modes input:checked + label { background: var(--fire); color: #140700; }
+  .pw__modes input:focus-visible + label { outline: 2px solid var(--fire-4); outline-offset: 2px; }
+  .pw__form .field label { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .pw__in { font-size: 20px; font-weight: 700; letter-spacing: .02em; }
+  .pw__form form > .btn { width: 100%; }
+  .pw__form .calc__hint { margin: 0; }
+  .pw__err { margin: 0; color: var(--fire-3); font-weight: 600; font-size: 14.5px; }
+  .pw__err:empty { display: none; }
+  .pw__pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .pw__pad button { display: grid; align-content: center; justify-items: center; gap: 4px; height: 58px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, .035); color: var(--ink); cursor: pointer; transition: background .2s, border-color .2s, transform .12s; }
+  .pw__pad button:hover { border-color: rgba(255, 106, 19, .6); }
+  .pw__pad button:active { transform: scale(.95); background: rgba(255, 106, 19, .3); }
+  .pw__pad .on { background: rgba(255, 106, 19, .16); border-color: rgba(255, 106, 19, .55); }
+  .pw__pad b { font: 800 20px/1 var(--display); }
+  .pw__pad small { font: 700 10.5px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--fire-3); }
+  .pw__pad small:empty { display: none; }
+  .pw__try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 13.5px; color: var(--muted); }
+  .pw__try button, .pw__all { padding: 6px 0; border: 0; background: none; font: 600 13.5px/1.3 var(--body); color: var(--fire-3); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .pw__res { scroll-margin-top: calc(var(--header-h) + 16px); min-width: 0; }
+  .pw__res:focus { outline: none; }
+  .pw__tiles { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 6px 0 22px; }
+  .pw__tiles :global(span) { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(30px, 3.4vw, 46px); gap: 5px; }
+  .pw__tiles :global(i) { display: grid; align-content: center; justify-items: center; gap: 3px; height: clamp(50px, 5vw, 66px); border-radius: 10px; font-style: normal; background: var(--bg-3); border: 1px solid var(--line); color: var(--muted); }
+  .pw__tiles :global(i.on) { background: var(--fire); border-color: transparent; color: #140700; }
+  .pw__tiles :global(b) { font: 900 clamp(20px, 2.1vw, 28px)/1 var(--display); }
+  .pw__tiles :global(small) { font: 800 11px/1 var(--body); }
+  .pw__tiles :global(small:empty) { display: none; }
+  .pw__big { margin: 0 0 8px; font: 900 clamp(30px, 3.7vw, 54px)/1.05 var(--display); overflow-wrap: anywhere; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .pw__h { font: 800 18px/1.15 var(--display); margin: 30px 0 12px; }
+  .pw__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pw__list :global(button) { width: 100%; min-height: 46px; padding: 8px 14px; text-align: left; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, .025); color: var(--ink); font: 700 15px/1.25 var(--body); overflow-wrap: anywhere; cursor: pointer; transition: border-color .2s, background .2s; }
+  .pw__list :global(button:hover) { border-color: rgba(255, 106, 19, .6); }
+  .pw__list :global(button[aria-pressed='true']) { border-color: var(--fire-2); background: rgba(255, 106, 19, .14); color: var(--fire-4); }
+  .pw__all { margin-top: 10px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pw__tiles :global(i.on) { animation: pwFlip .5s calc(var(--i) * 45ms) var(--ease-out) backwards; }
+  }
+  @keyframes pwFlip { from { transform: rotateX(90deg); opacity: 0; } }
+  /* Phones bring their own keypad, so the result sits closer to the number. */
+  @media (max-width: 900px) {
+    .pw__pad { display: none; }
+    .pw__tiles :global(span) { grid-auto-columns: minmax(0, 42px); }
+  }
+  @media (max-width: 400px) { .pw__list { grid-template-columns: 1fr; } }
+</style>
