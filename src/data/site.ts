@@ -120,9 +120,9 @@ export const EXPLAINERS_LINK = {
 };
 
 /** The website grader has its own card in the menu, so the header leaves it out of the tool list. */
-// The signature designer and member hub went up quietly first: reachable by address, but out of the menus, Google and the site
-// search. Set to true, and take "email-signature-designer" out of the sitemap filter in astro.config.mjs, to launch them.
-export const HUB_LAUNCHED = false;
+// Turns the member hub's icon and every link to it and the signature designer on or off. Off also keeps the designer out of
+// Google; then add "email-signature-designer" back to the sitemap filter in astro.config.mjs. The hub itself is never in Google.
+export const HUB_LAUNCHED: boolean = true;
 export const GRADER = '/website-grader';
 // The Tools menu's columns, two or three each; every tool below except the grader (it has the banner) names its `group`.
 export const TOOL_GROUPS = ['Budget', 'Channels', 'Website & SEO', 'Maps & AI search'] as const;
