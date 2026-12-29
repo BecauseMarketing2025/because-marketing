@@ -119,8 +119,8 @@ const fields: Record<string, Field[]> = {
     o('kicker').textContent = id ? 'Your trackable code' : bad ? 'Example code' : 'Your QR code';
     q('[data-new]').hidden = q('[data-scans-link]').hidden = !id;
     q('[data-track-box]').hidden = k !== 'web';
-    o('th').textContent = id ? 'This code is trackable' : 'Want to know if it’s working?';
-    o('tt').textContent = id ? 'Change the address or name whenever you like. The printed code stays the same.' : 'Make it trackable to see how many people scan it, when, and roughly where. You can also change where it goes after it’s printed. Free with a hub account.';
+    o('th').textContent = id ? 'This code is dynamic and trackable' : 'Want to know if it’s working?';
+    o('tt').textContent = id ? 'Change the address or name whenever you like. The printed code stays the same.' : 'Make it a dynamic code to see how many people scan it, when, and roughly where. You can also change where it goes after it’s printed. 5 free with a hub account.';
     const same = !!id && saved === state();
     q('[data-save] span').textContent = !id ? 'Make it trackable' : same ? 'Saved' : 'Save changes';
     save.disabled = same;

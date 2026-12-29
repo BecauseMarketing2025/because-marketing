@@ -153,7 +153,7 @@ export const CHAT_FAQ: ChatFaq[] = [
     keys: 'phone number spell spells word words letters vanity number 800 toll free memorable keypad',
     links: [{ label: 'Phone Number Spelling Tool', href: '/what-does-my-phone-number-spell' }], next: ['see-work', 'grade'] },
   { id: 'qr-code', topic: 'brand', q: 'Can I make a free QR code?',
-    a: 'Yes. Our free QR Code Generator makes codes for websites, phone calls, texts, email, Wi-Fi and contact cards, in your colors and with your logo. No sign-up. With a free hub account you can also make trackable codes: they count scans by day, hour, device and rough location, and you can change where they go after they’re printed.',
+    a: 'Yes. Our free QR Code Generator makes codes for websites, phone calls, texts, email, Wi-Fi and contact cards, in your colors and with your logo. No sign-up. With a free hub account you can also make 5 dynamic (trackable) codes: they count scans by day, hour, device and rough location, and you can change where they go after they’re printed.',
     keys: 'qr code codes generator make create scan scans track tracking trackable dynamic wifi flyer sign',
     links: [{ label: 'QR Code Generator', href: '/qr-code-generator' }], next: ['review-link', 'phone-words'] },
   { id: 'review-link', topic: 'grow', q: 'How do I get a Google review link or QR code?',
