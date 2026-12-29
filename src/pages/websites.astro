@@ -11,8 +11,6 @@ import { Image } from 'astro:assets';
 import sitesImg from '../assets/services/websites.jpg';
 import { sharePicture } from '../lib/og';
 import WebsitePackages from '../components/WebsitePackages.astro';
-import SiteWall from '../components/SiteWall.astro';
-import SiteZoom from '../components/SiteZoom.astro';
 import { SITE } from '../data/site';
 import { u, canonical } from '../data/url';
 
@@ -96,13 +94,13 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houst
         <p>That is what we build. Every Because Marketing site starts with your offer and your buyer, then gets a custom design, clear calls to action, fast load times on phones and the on-page SEO, schema and Google Business Profile connection that help you show up in local search and the Google Maps 3-pack.</p>
         <p>We have built sites for Houston-area companies like <a href={u('/portfolio/austin-custom-pools')}>Austin Custom Pools</a>, <a href={u('/portfolio/rohmtek')}>RohmTek</a>, <a href={u('/portfolio/truly-guided-plumbing')}>Truly Guided Plumbing</a>, <a href={u('/portfolio/xtreme-living')}>Xtreme Luxury Living</a> and <a href={u('/portfolio/lakeside')}>Lakeside Floors To Go</a>, and we serve businesses across Houston, Katy, Sugar Land, Cypress, Fort Bend County and the rest of the US. Want to know what it costs? Read <a href={u('/post/how-much-does-a-website-cost-in-houston')}>how much a website costs in Houston</a>, or see <a href={u('/services/seo')}>our SEO services</a> for after launch.</p>
         <ul class="local__list">
-          <li><Icon name="check" />Small business websites</li>
-          <li><Icon name="check" />E-commerce & Shopify stores</li>
-          <li><Icon name="check" /><a href={u('/services/wix-website-design')}>Wix & Wix Studio websites</a></li>
-          <li><Icon name="check" />WordPress websites</li>
-          <li><Icon name="check" /><a href={u('/services/website-redesign')}>Website redesigns</a> that protect your rankings</li>
-          <li><Icon name="check" />Landing pages for ads</li>
-          <li><Icon name="check" />Local SEO built in</li>
+          <li><Icon name="check" /><span>Small business websites</span></li>
+          <li><Icon name="check" /><span>E-commerce & Shopify stores</span></li>
+          <li><Icon name="check" /><span><a href={u('/services/wix-website-design')}>Wix & Wix Studio websites</a></span></li>
+          <li><Icon name="check" /><span>WordPress websites</span></li>
+          <li><Icon name="check" /><span><a href={u('/services/website-redesign')}>Website redesigns</a> that protect your rankings</span></li>
+          <li><Icon name="check" /><span>Landing pages for ads</span></li>
+          <li><Icon name="check" /><span>Local SEO built in</span></li>
         </ul>
       </div>
     </div>
@@ -123,10 +121,6 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houst
     <div class="wrap">
       <p class="kicker">Sites we’ve built</p>
       <h2 class="h2">A few more of the 200+.</h2>
-    </div>
-    <div class="wall-wrap"><SiteWall /></div>
-    <SiteZoom />
-    <div class="wrap">
       <ul class="sites">
         {SITES.map(([name, industry]) => <li><span class="sites__n">{name}</span><span class="sites__i">{industry}</span></li>)}
       </ul>
@@ -151,7 +145,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houst
   .local__copy a { color: var(--fire-3); }
   .local__list { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
   .local__list li { display: flex; gap: 10px; font-weight: 600; }
-  .local__list li :global(svg) { width: 18px; flex: none; color: var(--fire-3); margin-top: 3px; }
+  .local__list li :global(svg) { width: 18px; height: 1lh; flex: none; color: var(--fire-3); }
   @media (max-width: 860px) { .local { grid-template-columns: 1fr; gap: 20px; } .local__list { grid-template-columns: 1fr; } }
   .row { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 28px; } .row .h2 { margin: 0; }
   .mini { display: grid; gap: 6px; text-decoration: none; align-content: start; } .mini .pill { justify-self: start; }
@@ -159,7 +153,6 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houst
   .sites li { break-inside: avoid; display: grid; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--line); }
   .mini__media { position: relative; display: block; }
   .mini :global(.mini__img) { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; border-radius: 10px; margin-bottom: 10px; }
-  .wall-wrap { margin-top: 32px; }
   .sites__n { font-weight: 700; } .sites__i { color: var(--muted); font-size: 14px; }
   @media (max-width: 960px) { .sites { columns: 2; column-gap: 24px; } }
   .plat__row { display: flex; flex-wrap: wrap; gap: 14px 48px; font: 900 clamp(30px, 5vw, 64px)/1 var(--display); font-stretch: 115%; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px rgba(246,242,236,.35); }
