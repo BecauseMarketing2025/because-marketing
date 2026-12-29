@@ -190,6 +190,9 @@ const FILMS: Video[] = [
 
 const EXP = { href: '/services/explainer-videos', label: 'See all our explainer videos' };
 const EXPLAINERS: Video[] = [
+  { slug: 'qr-code-generator-explainer', file: 'explainers/qr-old-house-keys.mp4', captions: '/gallery/explainers/qr-old-house-keys.vtt', thumb: 'explainer-qr-code.jpg', seconds: 45, title: 'Keys to the Old House: Does Your QR Code Go Anywhere?',
+    summary: 'You want people to scan your QR code, but you have no idea if anyone does. In 45 seconds, this illustrated explainer shows what a dead code costs you, and how our free generator lets you count scans and change the link after you print.',
+    points: ['70% of people scan a QR code at least once a month, according to Uniqode’s State of QR Codes 2026 survey of 1,000 US customers.', 'With a free account, you can count every scan and change where the code goes without printing it again.', 'Making the code is only the first step. You need to give people a reason to scan it.'], next: { href: '/qr-code-generator', label: 'Make your QR code free' } },
   { slug: 'free-marketing-hub-explainer', file: 'explainers/hub-junk-drawer.mp4', captions: '/gallery/explainers/hub-junk-drawer.vtt', thumb: 'explainer-hub.jpg', seconds: 47, title: 'Business Out of a Junk Drawer: One Free Place for Your Marketing',
     summary: 'You want to market your business, but you can’t find anything when you need it. In 47 seconds, this illustrated explainer shows what the digging costs you, and what’s waiting in our free marketing hub.',
     points: ['56% of small businesses have an hour or less a day for marketing, according to Constant Contact’s 2024 survey of more than 1,300 small businesses in four countries.', 'The hub keeps your email signature, free tools, Fire Insights videos and strategy guide in one place.', 'Signing up is only the first step. You need to put it to work.'], next: { href: '/hub', label: 'Create your free account' } },

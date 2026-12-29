@@ -1,5 +1,6 @@
 ---
 import CalcPage from '../components/CalcPage.astro';
+import ExplainerPlayer from '../components/ExplainerPlayer.astro';
 import QrCode from '../components/calc/QrCode.astro';
 const answer = {
   q: 'How do I make a QR code for free?',
@@ -23,4 +24,19 @@ const sections = [
 <CalcPage title="Free <em>QR code generator</em>" seoTitle="Free QR Code Generator" path="/qr-code-generator" kicker="Make it, print it, track it" lead="Make a code for your website, phone number, Wi-Fi and more, in your own colors. Then see how many people scan it." description="Free QR code generator with your colors and logo, no sign-up. Free trackable codes count scans and can change after printing." answer={answer} faqs={faqs} sections={sections} cta={{ title: 'Need something worth scanning?', text: 'We design the sign, the page behind it and the plan that connects them. Book a free 15-minute call and we’ll talk it through.' }}>
   <QrCode />
   <p class="muted" style="margin:22px 0 0;font-size:13px">QR Code is a registered trademark of DENSO WAVE INCORPORATED.</p>
+  <section slot="after" class="section--tight" aria-labelledby="qr-film">
+    <div class="wrap qr-film">
+      <ExplainerPlayer slug="qr-code-generator-explainer" />
+      <div>
+        <h2 class="h2" id="qr-film">Is anybody scanning it?</h2>
+        <p class="muted">A code that goes nowhere is like handing out keys to a house you moved out of. See how a trackable code fixes that, in 45 seconds.</p>
+      </div>
+    </div>
+  </section>
 </CalcPage>
+
+<style>
+  .qr-film { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; }
+  .qr-film .h2 { font-size: clamp(30px, 3.2vw, 46px); margin-bottom: 16px; }
+  @media (max-width: 900px) { .qr-film { grid-template-columns: minmax(0, 1fr); } }
+</style>
