@@ -3,31 +3,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Your quote | Because Marketing</title>
 <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark">
-<link rel="icon" href="/favicon.ico?v=3">
+<link rel="preload" as="image" href="/quote-kit/phoenix.webp"><link rel="icon" href="/favicon.ico?v=3">
 <style>
 @font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Inter;src:url(/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#0b0a0c;color:#f6f2ec;font:16px/1.6 Inter,Arial,sans-serif}
-main{max-width:920px;margin:0 auto}
 a{color:#ffae2b}h2{font:900 32px/1.05 Archivo,Arial,sans-serif;margin:0 0 10px}
-button{font:700 17px Inter,Arial,sans-serif;min-height:52px;padding:12px 28px;border-radius:99px;border:1px solid #57505a;background:none;color:#f6f2ec;cursor:pointer}
-button.go{border:0;color:#1a0b04;background:linear-gradient(100deg,#ff3b1f,#ff6a13 40%,#ffae2b 80%,#ffe08a)}button:disabled{opacity:.6;cursor:default}
-:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
 .msg{padding:18vh 24px;text-align:center}.msg img{width:96px;margin-bottom:28px}.msg p{max-width:32em;margin:0 auto 12px;color:#c9c2b9;font-size:18px}
-#act{padding:40px 36px;background:#1d1920}#act p{margin:0 0 16px;color:#c9c2b9;max-width:46em}
-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:640px}form .w{grid-column:1/-1}
-label{display:block;font-weight:600}label input:not([type=checkbox]){display:block;width:100%;margin-top:6px;min-height:52px;padding:0 14px;border-radius:10px;border:1px solid #6d6570;background:#0b0a0c;color:#f6f2ec;font:16px Inter,Arial,sans-serif}
-.ck{display:flex;gap:12px;align-items:flex-start;font-weight:400}.ck input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:#ff6a13}
-.err{color:#ffb09e;font-weight:600;margin:0!important}.err:empty{display:none}
-#foot{padding:28px 36px 60px;display:flex;gap:14px 26px;flex-wrap:wrap;align-items:center}
-.bar{padding:12px 24px;background:#ffe08a;color:#1a0b04;font-weight:600;text-align:center}
-@media(max-width:640px){#act,#foot{padding-left:20px;padding-right:20px}form{grid-template-columns:1fr}button{width:100%}}
-@media print{body,.qv{print-color-adjust:exact;-webkit-print-color-adjust:exact}#act form,#foot button{display:none}}
+form{color-scheme:light;display:grid;grid-template-columns:1fr 1fr;gap:18px;background:#fff;color:#170a04;border-radius:26px;padding:32px}form .w2{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:16px}label input:not([type=checkbox]){display:block;width:100%;margin-top:4px;min-height:50px;padding:0 2px;border:0;border-bottom:2px solid #170a04;border-radius:0;background:none;color:#170a04;font:600 20px Inter,Arial,sans-serif}
+form :focus-visible{outline:3px solid #ff5a14!important;outline-offset:3px}.ck{display:flex;gap:14px;align-items:flex-start;font-weight:400;line-height:1.45}.ck input{width:26px;height:26px;flex:none;margin:0;accent-color:#e0480a}
+#sig{font:italic 400 44px/1.2 "Snell Roundhand","Segoe Script","Bradley Hand",cursive;min-height:62px;border-bottom:2px solid #170a04;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.err{color:#b3200a!important;font-weight:600;margin:0!important}.err:empty{display:none}.r>.err{color:#ffb09e!important}#ok{width:100%;font-size:21px;min-height:66px}button:disabled{opacity:.6;cursor:default}
+.qv .foot{margin-top:26px!important;font-size:16px}.own{padding:12px 24px;background:#ffe08a;color:#1a0b04;font-weight:600;text-align:center}
+#rise{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center;transition:opacity .7s}#rise video{height:100%;width:100%;object-fit:contain}#rise.out{opacity:0}
+@media(max-width:640px){form{grid-template-columns:1fr;padding:22px 20px;border-radius:22px}#sig{font-size:36px}}
+@media print{form{display:none}}
 </style></head><body><div id="own"></div>
 <main id="m"><div class="msg"><img src="/quote-kit/logo.png" alt="Because Marketing"><p role="status">Opening your quote…</p></div></main>
 <noscript><p style="padding:24px">This page needs JavaScript. Please call us at 281.940.4104.</p></noscript>
-<script src="/quote-kit/core.js?v=2"></script>
+<script src="/quote-kit/core.js?v=3"></script>
 <script>
 {
 const K = window.QK, m = document.getElementById('m'), qs = new URLSearchParams(location.search), id = qs.get('q') || '';
@@ -41,22 +37,40 @@ const stamp = (t) => new Date(t).toLocaleString('en-US', { dateStyle: 'long', ti
 let data = null;
 const st = document.createElement('style'); st.textContent = K.css; document.head.append(st);
 
-function done(a) {
-  return `<h2>Quote accepted</h2><p>Accepted by ${K.esc([a.name, a.title].filter(Boolean).join(', '))} on ${K.esc(stamp(a.at))}. We’ll be in touch about next steps.</p>`;
-}
 function draw() {
-  const q = data.quote;
+  const q = data.quote, A = data.accepted, who = K.esc(q.client?.company || 'the client');
   document.title = `Quote ${q.number} | Because Marketing`;
-  const act = data.accepted ? done(data.accepted) : data.expired ? `<h2>This quote has expired</h2><p>It was good until ${K.esc(K.day(q.expires))}. Want a fresh one? ${contact}</p>`
-    : `<h2>Ready to go?</h2><p>Type your name to accept this quote. It works as your signature.</p>
+  const ask = `<p class="foot">Questions? ${contact}</p>`;
+  const act = A ? `<h2>Quote accepted.</h2><p>Accepted by ${K.esc([A.name, A.title].filter(Boolean).join(', '))} on ${K.esc(stamp(A.at))}. We’ll be in touch about next steps.</p><button type="button" class="go" data-pdf>Download your signed copy</button>${ask}`
+    : data.expired ? `<h2>This quote has expired.</h2><p>It was good until ${K.esc(K.day(q.expires))}. Want a fresh one?</p>${ask}`
+    : `<h2>Ready? Strike the match.</h2><p>Type your name to accept. It works as your signature.</p>
       <form id="f" novalidate><label>Full name<input id="name" name="name" autocomplete="name" required maxlength="100"></label><label>Job title (optional)<input id="title" name="title" autocomplete="organization-title" maxlength="100"></label>
-      <label class="w">Email<input id="email" name="email" type="email" autocomplete="email" required maxlength="200" value="${K.esc(q.client?.email || '')}"></label>
-      <label class="ck w"><input id="agree" type="checkbox"><span>I agree to quote ${K.esc(q.number)} (${K.esc(K.headline(K.calc(q)))}), its payment terms and its fine print, and I can accept it for ${K.esc(q.client?.company || 'the client')}.</span></label>
-      <p class="err w" id="err" role="alert"></p><div class="w"><button class="go" id="ok">Accept quote</button></div></form>`;
-  m.innerHTML = K.view(q, { logo: '/quote-kit/logo.png' }) + `<section id="act" aria-live="polite">${act}</section><div id="foot"><button id="pdf">Download PDF</button><span>Questions? ${contact}</span></div>`;
-  document.getElementById('own').innerHTML = mine ? '<div class="bar">Preview: your visits aren’t counted as client views.</div>' : '';
-  document.getElementById('f')?.addEventListener('submit', accept);
-  document.getElementById('pdf').addEventListener('click', pdf);
+      <label class="w2">Email<input id="email" name="email" type="email" autocomplete="email" required maxlength="200" value="${K.esc(q.client?.email || '')}"></label>
+      <div class="w2" aria-hidden="true"><span style="font-weight:600;font-size:16px">Your signature</span><div id="sig"></div></div>
+      <label class="ck w2"><input id="agree" type="checkbox"><span>I agree to quote ${K.esc(q.number)} (${K.esc(K.headline(K.calc(q)))}), its payment terms and its fine print, and I can accept it for ${who}.</span></label>
+      <p class="err w2" id="err" role="alert"></p><div class="w2"><button class="go" id="ok">Accept and get started</button></div></form>${ask}`;
+  m.innerHTML = K.view(q, { base: '/quote-kit/', pics: data.pics, act, done: A, closed: !!data.expired });
+  document.getElementById('own').innerHTML = mine ? '<div class="own">Preview: your visits aren’t counted as client views.</div>' : '';
+  // Nobody signs without having had the full quote open: ticking the box the first time shows it to them.
+  const lines = m.querySelector('[data-lines]'), on = m.querySelector('.qon'); let read = lines.open;
+  lines.addEventListener('toggle', () => { if (lines.open) read = true; });
+  const f = document.getElementById('f'); f?.addEventListener('submit', accept);
+  document.getElementById('name')?.addEventListener('input', (e) => { document.getElementById('sig').textContent = e.target.value; });
+  document.getElementById('agree')?.addEventListener('change', (e) => { document.getElementById('err').textContent = ''; if (!e.target.checked || read) return; read = true; lines.open = true; on.hidden = false; requestAnimationFrame(() => { lines.scrollIntoView({ block: 'start' }); lines.querySelector('summary').focus({ preventScroll: true }); }); });
+  K.watchBar(m);
+}
+K.wire(m, { act: () => { const n = document.getElementById('name'); if (n && !n.value) n.focus({ preventScroll: true }); } });
+m.addEventListener('click', (e) => { const b = e.target.closest('[data-pdf]'); if (b) pdf(b); });
+addEventListener('beforeprint', () => m.querySelectorAll('details').forEach((d) => { d.open = true; }));
+// The match becomes the phoenix. Skipped for people who turn motion off, or if the video won't start.
+function rise() {
+  return new Promise((ok) => {
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return ok();
+    const d = document.createElement('div'); d.id = 'rise'; d.setAttribute('aria-hidden', 'true'); const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.src = '/match/phoenix-rise.mp4'; v.playbackRate = v.defaultPlaybackRate = 2; d.append(v);
+    let ended = false; const end = () => { if (ended) return; ended = true; ok(); d.classList.add('out'); setTimeout(() => d.remove(), 750); };
+    v.onerror = end; v.onended = end; d.onclick = end; setTimeout(end, 8000); setTimeout(() => { if (!v.currentTime) end(); }, 2500);
+    document.body.append(d); v.play().catch(end);
+  });
 }
 async function accept(e) {
   e.preventDefault();
@@ -67,20 +81,20 @@ async function accept(e) {
   b.disabled = true; b.textContent = 'Accepting…';
   try {
     const r = await post({ action: 'quote-accept', id, rev: data.rev, name: v('name'), title: v('title'), email: v('email'), agree: 'yes' });
-    if (r.ok) { data.accepted = r.accepted; document.getElementById('act').innerHTML = done(r.accepted); document.getElementById('act').scrollIntoView({ block: 'center' }); return; }
-    if (r.reload) { await load(); document.getElementById('act').insertAdjacentHTML('afterbegin', `<p class="err" role="alert">${K.esc(r.error)}</p>`); return; }
+    if (r.ok) { data.accepted = r.accepted; await rise(); draw(); scrollTo(0, 0); const h = m.querySelector('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); return; }
+    if (r.reload) { await load(); m.querySelector('.r').insertAdjacentHTML('afterbegin', `<p class="err" role="alert">${K.esc(r.error)}</p>`); m.querySelector('.r').scrollIntoView(); return; }
     err.textContent = r.error || 'That didn’t go through. Please try again.';
   } catch (x) { err.textContent = 'We couldn’t reach our server. Check your connection and try again.'; }
-  b.disabled = false; b.textContent = 'Accept quote';
+  b.disabled = false; b.textContent = 'Accept and get started';
 }
 const js = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
-async function pdf(e) {
-  const b = e.target; b.disabled = true; b.textContent = 'Making your PDF…';
+async function pdf(b) {
+  const was = b.textContent; b.disabled = true; b.textContent = 'Making your PDF…';
   try {
-    if (!window.quotePDF) { await js('/quote-kit/jspdf.js?v=2'); await js('/quote-kit/fonts.js?v=2'); await js('/quote-kit/pdf.js?v=2'); }
+    if (!window.quotePDF) { await js('/quote-kit/jspdf.js?v=3'); await js('/quote-kit/fonts.js?v=3'); await js('/quote-kit/pdf.js?v=3'); }
     const r = await window.quotePDF(data.quote, { accepted: data.accepted, url: data.accepted || data.expired ? '' : K.link(id) });
     const a = document.createElement('a'); a.href = URL.createObjectURL(r.blob); a.download = r.file; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-    b.textContent = 'Download PDF';
+    b.textContent = was;
   } catch (x) { console.error(x); b.textContent = 'Couldn’t make the PDF. Try again'; }
   b.disabled = false;
 }

@@ -10,6 +10,7 @@
  *          POST action=quote-accept id rev name title email agree
  *          GET action=quote-tick             sends reminders that are due (safe to call any time)
  * Private: POST action=quote-do json sig     put online, email, withdraw, list
+ *          (with pics = {fingerprint: picture} for pictures he uploaded, kept in the "Quote pictures" tab)
  *          GET action=quote-admin&key=..     list, with the same key as the directory approval page
  */
 const QUOTE_COLS = ['id', 'updated', 'number', 'client', 'status', 'total', 'quote', 'logo', 'state'];
@@ -22,12 +23,12 @@ function quoteGet_(q) {
   const r = QUOTE_ID.test(q.id || '') ? quoteFind_(q.id) : null;
   if (!r || r.state.withdrawn) return json_({ ok: false, gone: !!r });
   const a = r.state.accepted;
-  return json_({ ok: true, quote: Object.assign({}, r.quote, { logo: r.logo }), rev: r.state.rev, expired: quoteExpired_(r), accepted: a ? { name: a.name, title: a.title, at: a.at } : null });
+  return json_({ ok: true, quote: Object.assign({}, r.quote, { logo: r.logo }), pics: quotePics_(quotePicIds_(r.quote)), rev: r.state.rev, expired: quoteExpired_(r), accepted: a ? { name: a.name, title: a.title, at: a.at } : null });
 }
 
 function quotePost_(one) {
   const act = one('action');
-  if (act === 'quote-do') return json_(quoteDo_(one('json'), one('sig')));
+  if (act === 'quote-do') return json_(quoteDo_(one('json'), one('sig'), one('pics')));
   const id = one('id');
   if (!QUOTE_ID.test(id)) return json_({ ok: false, error: 'This quote link isn’t right.' });
   if (act === 'quote-view') return json_(quoteView_(id));
@@ -94,7 +95,7 @@ function quoteList_() {
 function quoteSignKey_() { return quoteHex_(Utilities.computeHmacSha256Signature('quotes', dirKey_(), Utilities.Charset.UTF_8)); }
 function quoteHex_(b) { return b.map((x) => ('0' + (x & 255).toString(16)).slice(-2)).join(''); }
 
-function quoteDo_(json, sig) {
+function quoteDo_(json, sig, pics) {
   if (!json || json.length > 95000 || quoteHex_(Utilities.computeHmacSha256Signature(json, quoteSignKey_(), Utilities.Charset.UTF_8)) !== sig) return { ok: false, error: 'This link wasn’t made by the command center.' };
   const m = JSON.parse(json);
   if (m.op === 'list') return Date.now() - m.at < 12 * 3600000 ? { ok: true, quotes: quoteList_() } : { ok: false, error: 'This status link is old. Open a new one from the Quotes tab.' };
@@ -102,7 +103,7 @@ function quoteDo_(json, sig) {
   return quoteLocked_(() => {
     let r = quoteFind_(m.id);
     // The same envelope can arrive twice (browser and backup). The second one changes nothing.
-    if (r && m.at <= r.state.at) return { ok: true, already: true, number: r.quote.number, emailedTo: r.state.emailedTo || '', status: quoteStatus_(r) };
+    if (r && m.at <= r.state.at) { quoteKeepPics_(r.quote, pics); return { ok: true, already: true, number: r.quote.number, emailedTo: r.state.emailedTo || '', status: quoteStatus_(r), missing: quoteLost_(r.quote) }; }
     if (r && r.state.accepted) return { ok: false, error: `${r.quote.number} was already accepted, so it can’t be changed. Make a copy instead.` };
     if (m.op === 'withdraw') {
       if (!r) return { ok: true };
@@ -120,11 +121,42 @@ function quoteDo_(json, sig) {
     const to = m.email ? String(m.email.to || '').trim() : '';
     if (to && !/^[^\s@<>,;]+@[^\s@<>,;]+\.[a-z]{2,}$/i.test(to)) return { ok: false, error: 'The client’s email address isn’t right.' };
     if (to && !quoteMailOk_()) return { ok: false, error: 'Too many quote emails today. Try again tomorrow.' };
+    quoteKeepPics_(quote, pics);
     // Saved first, so a client never gets a link to a quote that isn't there.
     quoteSave_(r);
     if (to) { quoteEmail_(r, to, m.email); r.state.emailedTo = to; quoteSave_(r); }
-    return { ok: true, number: quote.number, emailedTo: to, status: quoteStatus_(r) };
+    return { ok: true, number: quote.number, emailedTo: to, status: quoteStatus_(r), missing: quoteLost_(quote) };
   });
+}
+
+/* Pictures Brandon uploaded. A quote names each by its fingerprint ("u:" + the first 32 characters of its SHA-256), and
+   the quote is signed, so only a picture he picked can be stored. A cell holds 50,000 characters, so big ones take two rows. */
+function quotePicIds_(q) {
+  const out = [];
+  (q.items || []).forEach((i) => { const m = /^u:([0-9a-f]{32})$/.exec((i && i.img) || ''); if (m && out.indexOf(m[1]) < 0) out.push(m[1]); });
+  return out.slice(0, 8);
+}
+function quotePicSheet_() { return book_().getSheetByName('Quote pictures'); }
+function quotePics_(ids) {
+  const sh = ids.length ? quotePicSheet_() : null, out = {};
+  if (!sh || sh.getLastRow() < 1) return out;
+  sh.getRange(1, 1, sh.getLastRow(), 1).getValues().forEach((v, i) => { if (ids.indexOf(v[0]) >= 0) out[v[0]] = (out[v[0]] || '') + sh.getRange(i + 1, 2, 1, 1).getValues()[0][0]; });
+  return out;
+}
+function quoteLost_(q) { const ids = quotePicIds_(q), have = quotePics_(ids); return ids.filter((k) => !have[k]).length; }
+function quoteKeepPics_(q, text) {
+  const ids = quotePicIds_(q);
+  if (!ids.length || !text || text.length > 800000) return;
+  let pics; try { pics = JSON.parse(text); } catch (_) { return; }
+  const have = quotePics_(ids), ss = book_();
+  ids.forEach((k) => {
+    const d = pics[k];
+    if (have[k] || typeof d !== 'string' || d.length > 90000 || !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(d)) return;
+    if (quoteHex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, d, Utilities.Charset.UTF_8)).slice(0, 32) !== k) return;
+    const sh = quotePicSheet_() || ss.insertSheet('Quote pictures', ss.getSheets().length);
+    for (let i = 0; i < d.length; i += 45000) sh.appendRow([k, d.slice(i, i + 45000)]);
+  });
+  SpreadsheetApp.flush();
 }
 
 function quoteMailOk_() {
