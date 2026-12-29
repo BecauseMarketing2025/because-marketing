@@ -32,6 +32,7 @@ import CreatorProgram from '../../components/creators/CreatorProgram.astro';
 import ServiceFilm from '../../components/ServiceFilm.astro';
 import ExplainerShowcase from '../../components/ExplainerShowcase.astro';
 import PackageBuilder from '../../components/tools/PackageBuilder.astro';
+import SocialSamples from '../../components/tools/SocialSamples.astro';
 
 export function getStaticPaths() {
   return SERVICE_PAGES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -92,7 +93,7 @@ const ld = [
   {s.widget === 'packages' && <>{s.compare && <CompareTable {...s.compare} />}<PackageBuilder mode="full" /></>}
   {s.widget === 'creators' && <CreatorProgram />}
   {s.widget === 'explainers' && <ExplainerShowcase />}
-  {s.widget === 'social-packages' && <PackageBuilder mode="social" />}
+  {s.widget === 'social-packages' && <><PackageBuilder mode="social" /><SocialSamples /></>}
 
   {s.showcase && showcase.length > 0 && (
     <section class="section--tight apps" aria-labelledby="apps-title">

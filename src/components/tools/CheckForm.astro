@@ -8,12 +8,13 @@
 // builder = /industries/home-builders-remodelers and the home builder marketing ideas post.
 // wix = /services/wix-website-design. seo = /services/seo.
 // nonprofit = /industries/nonprofits and the nonprofit marketing plan post.
+// area = every /<area>-marketing-agency page; pass `area` for the name.
 // All of these send the marketing-check form; the email says which page it came from.
 // redesign = /services/website-redesign and the redesign checklist post.
 import LeadForm from '../LeadForm.astro';
 import { CHECKS, type CheckKind } from '../../data/checks';
-interface Props { kind: CheckKind; inPost?: boolean }
-const { kind, inPost = false } = Astro.props;
+interface Props { kind: CheckKind; inPost?: boolean; area?: string }
+const { kind, inPost = false, area = 'your area' } = Astro.props;
 const COPY: Record<CheckKind, { lead: string; ask?: string; hint?: string; cta?: string }> = {
   marketing: {
     lead: 'Not sure what’s working? Tell us where you’re stuck. We’ll look at what you send and reply within one business day with what we’d tackle first.',
@@ -49,12 +50,16 @@ const COPY: Record<CheckKind, { lead: string; ask?: string; hint?: string; cta?:
     lead: 'Tell us about your mission and what you need more of. We’ll look at your website and reply within one business day with what we’d work on first.',
     ask: 'What does your organization need more of? *', hint: 'More monthly donors, volunteers for spring, people who know we exist…',
   },
+  area: {
+    lead: `Tell us what you sell and which customers around ${area} you want more of. We’ll look at your website and Google presence and reply within one business day with what we’d fix first.`,
+    ask: 'What do you want more of? *', hint: 'More booked calls from people nearby, fewer price shoppers…',
+  },
   redesign: {
     lead: 'Send us your website and your launch date. We’ll look at what could put your Google rankings at risk and reply within one business day.',
   },
 };
 const form = kind === 'redesign' ? 'redesign-check' as const : 'marketing-check' as const;
-const C = { ...CHECKS[kind], ...COPY[kind], form, variant: form };
+const C = { ...CHECKS[kind], ...COPY[kind], form, variant: form, ...(kind === 'area' && { title: `Get a ${area} marketing check` }) };
 ---
 <section class:list={['cf', inPost ? 'cf--post' : 'section--tight']} id={inPost ? undefined : C.id} aria-labelledby={inPost ? C.id : `${C.id}-title`}>
   <div class:list={['cf__in', { wrap: !inPost }]}>
