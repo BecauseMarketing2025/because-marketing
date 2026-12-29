@@ -8,14 +8,14 @@ import { sharePicture } from '../lib/og';
 import sitesImg from '../assets/services/websites.jpg';
 const features = [
   { icon: 'spark', t: 'Customized', d: 'Built from the ground up for your business. Every element is checked against your website goals, never dropped in from a template.' },
-  { icon: 'bolt', t: 'Interactive', d: 'Interactive sites convert more visitors, rank better and simply feel better. Calculators, sliders and scroll storytelling come standard.' },
+  { icon: 'bolt', t: 'Interactive', d: 'Interactive sites convert more visitors, rank better and simply feel better. Motion comes standard, and calculators, quizzes and scroll stories can be built in.' },
   { icon: 'dial', t: 'Fast loading', d: 'Designed to load fast on any phone without giving up visual quality or storytelling. Speed is a ranking factor and a conversion factor.' },
   { icon: 'chart', t: 'High ranking', d: 'An extensive on-page SEO checklist, structured data and a Google Search Console connection give every site an SEO head start.' },
   { icon: 'star', t: 'Beautiful', d: 'Custom graphic design, iconography, copywriting and video elements that make your brand unforgettable.' },
   { icon: 'magnet', t: 'Effective', d: 'Every site is built around a lead generation or online sales goal, with tracking so the results are measurable.' },
 ];
 ---
-<Base title="What’s in Every Website" description="Learn about what goes into every website from Because Marketing: customized, interactive, fast loading, high ranking, beautiful and effective, at 30–40% less than competitors on average." path="/site-features" crumbs={[{ name: 'Websites', href: '/websites' }, { name: 'Site features', href: '/site-features' }]} image={await sharePicture(sitesImg)}>
+<Base title="What’s in Every Website" description="Learn about what goes into every website from Because Marketing: customized, interactive, fast loading, high ranking, beautiful and effective." path="/site-features" crumbs={[{ name: 'Websites', href: '/websites' }, { name: 'Site features', href: '/site-features' }]} image={await sharePicture(sitesImg)}>
   <PageHero kicker="Website features" title="Standard on<br/><em>every build.</em>" lead="The things other agencies upsell are table stakes for us." crumbs={[{ name: 'Websites', href: '/websites' }, { name: 'Site features', href: '/site-features' }]} image={sitesImg} imageAlt="Xtreme Living website on desktop, tablet and phone" imageCaption="Xtreme Living: one site, every screen" />
   <section class="section--tight">
     <div class="wrap feats">
@@ -31,9 +31,9 @@ const features = [
   </section>
   <section class="section">
     <div class="wrap quote card" data-reveal="scale" data-glow>
-      <p class="kicker">Get an instant quote</p>
-      <h2 class="h1">30–40% less<br/><span class="fire-text">than competitors.</span></h2>
-      <p class="lead">On average, our websites cost 30% to 40% less than comparable builds. See what a stronger site could be worth to you first.</p>
+      <p class="kicker">What it could be worth</p>
+      <h2 class="h1">What’s a better<br/><span class="fire-text">site worth?</span></h2>
+      <p class="lead">See what a stronger site could bring in, before you spend anything.</p>
       <a class="btn btn--fire" href={u('/site-design-estimator')}>Run the website calculator <Icon name="arrow" /></a>
     </div>
   </section>

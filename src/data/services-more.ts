@@ -503,7 +503,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
 <li><strong>How competitive your market is.</strong> More rivals means more content and SEO work.</li>
 <li><strong>How hands-on we are.</strong> We can set it up for you, run it with you or run all of it.</li>
 </ul>
-<p>Websites can be paid with a 50% deposit and the rest on delivery, or over 12 months at 0% interest. If you add ads, the ad spend is separate and goes straight to the platform.</p>
+<p>Websites can be paid with a 50% deposit and the rest on delivery, or over 6 or 12 months at 0% interest. If you add ads, the ad spend is separate and goes straight to the platform.</p>
 <p>Want a budget first? Try the <a href="/spend-calculator">marketing budget calculator</a>, or read our guide to <a href="/post/small-business-marketing-packages">small business marketing packages</a>, with 2026 market prices and examples for seven kinds of business.</p>`,
       },
       {
@@ -702,10 +702,10 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
     faqs: [
       { q: 'Will a website redesign hurt my SEO?', a: 'It can, if URLs change without redirects or ranking content disappears. Google says to expect temporary ranking movement with any significant change to a site. Careful URL mapping, redirects and preserved content lower the risk, but no one can honestly promise zero movement.' },
       { q: 'How long does Google take to pick up a redesigned site?', a: 'Google says a medium-sized site can take a few weeks or more to show new URLs in place of old ones, and larger sites take longer. If your URLs stay the same, there is less for Google to relearn.' },
-      { q: 'How much does a website redesign cost?', a: 'It depends on the number of pages, features and how much copy needs work. You get a clear quote before work starts. You can pay 50% to start and 50% on delivery, or spread it over 12 months at 0% interest.' },
+      { q: 'How much does a website redesign cost?', a: 'It depends on the number of pages, features and how much copy needs work. You get a clear quote before work starts. You can pay 50% to start and 50% on delivery, or spread it over 6 or 12 months at 0% interest.' },
       { q: 'Can you move my site to a different platform?', a: 'Yes. We build on Wix, Wix Studio, WordPress and Shopify, and we plan the redirects when a move changes your URLs.' },
       { q: 'My traffic dropped after a redesign. Can you help?', a: 'Yes. Send us the site with the form above. We’ll look for missing redirects, blocked pages and lost content first, because those are common causes.' },
-      { q: 'What if I don’t like the new design?', a: 'With the 50% deposit option, our Happiness Guarantee lets you walk away after the design concept and owe nothing more. It doesn’t apply to 12-month installment plans.' },
+      { q: 'What if I don’t like the new design?', a: 'With the 50% deposit option, our Happiness Guarantee lets you walk away after the design concept and owe nothing more. It doesn’t apply to monthly payment plans.' },
     ],
     posts: ['website-redesign-seo-checklist', 'signs-your-website-is-costing-you-leads', 'how-much-does-a-website-cost-in-houston'],
   },
@@ -848,7 +848,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
 <li><strong>Moving an old site.</strong> Posts, products and redirects all need a plan.</li>
 <li><strong>Wix’s own plan.</strong> You pay Wix a subscription for hosting and features, separate from design work.</li>
 </ul>
-<p>You get a clear quote before work starts. Pay 50% to start and 50% on delivery, or spread it over 12 months at 0% interest. For general price ranges, see <a href="/post/how-much-does-a-website-cost-in-houston">how much a website costs</a>.</p>`,
+<p>You get a clear quote before work starts. Pay 50% to start and 50% on delivery, or spread it over 6 or 12 months at 0% interest. For general price ranges, see <a href="/post/how-much-does-a-website-cost-in-houston">how much a website costs</a>.</p>`,
       },
       {
         h: 'Problems we see on Wix sites',
