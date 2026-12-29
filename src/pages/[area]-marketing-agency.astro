@@ -9,6 +9,7 @@ import GraderForm from '../components/GraderForm.astro';
 import QuickAnswer from '../components/rich/QuickAnswer.astro';
 import Sections from '../components/rich/Sections.astro';
 import WorkCards from '../components/rich/WorkCards.astro';
+import CheckForm from '../components/tools/CheckForm.astro';
 import RelatedPosts from '../components/rich/RelatedPosts.astro';
 import AreaLocator from '../components/areas/AreaLocator.astro';
 import AreaHero from '../components/areas/AreaHero.astro';
@@ -40,7 +41,7 @@ const ld = [
 ];
 ---
 <Base title={a.title} description={a.description} path={path} crumbs={crumbs} jsonLd={ld} image={og}>
-  <AreaHero slug={a.slug} kicker={`${a.name} · ${a.county}`} title={a.headline} lead={a.lead} crumbs={crumbs} />
+  <AreaHero slug={a.slug} kicker={`${a.name} · ${a.county}`} title={a.headline} lead={a.lead} crumbs={crumbs} check={`Get a ${a.name} marketing check`} />
 
   <QuickAnswer q={`Who does marketing for ${a.name} businesses?`} a={a.answer} />
   <Sections sections={a.local} />
@@ -87,6 +88,9 @@ const ld = [
     </div>
   </section>
 
+  {a.seo && <div id="local-seo" class="aseo"><Sections sections={[a.seo]} /></div>}
+  <CheckForm kind="area" area={a.name} />
+
   <GraderForm title={`Grade your ${a.name} website`} text={`See how your site works for ${a.name} customers on their phones. You’ll get a grade and your top fixes in about 30 seconds.`} />
 
   <WorkCards slugs={a.work} title="See our work" />
@@ -95,6 +99,7 @@ const ld = [
   <CTA />
 </Base>
 <style>
+  .aseo { scroll-margin-top: var(--header-h); }
   .ap { margin-top: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
   .ap__c { display: grid; gap: 10px; align-content: start; text-decoration: none; }
   .ap__c h3 { margin: 0; font: 800 20px/1.2 var(--display); text-transform: none; }

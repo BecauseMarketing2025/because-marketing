@@ -543,7 +543,7 @@ export const INDUSTRIES: Industry[] = [
       { name: 'Run the launch', text: 'Pre-orders, review team, social, ads and outreach.' },
       { name: 'Keep it going', text: 'Monthly email, video and merch between releases.' },
     ],
-    work: ['cowboy-jack'],
+    work: ['my-dog-can-preach', 'cowboy-jack'],
     services: ['/websites', '/brand', '/services/social-media-marketing'],
     posts: ['short-form-video-for-small-business', 'best-social-media-platforms-for-small-business', 'email-marketing-for-small-business'],
     faqs: [
@@ -586,13 +586,15 @@ export const INDUSTRIES: Industry[] = [
       { name: 'Apply for Ad Grants', text: 'Set up and manage Google’s free nonprofit search ads.' },
       { name: 'Partner up', text: 'Cause-marketing programs with local businesses.' },
     ],
-    work: [],
+    work: ['safe-and-sound-schools', 'averted-school-violence'],
     services: ['/websites', '/services/video-production', '/services/email-marketing'],
     clients: {
-      title: 'Nonprofits we’ve built for',
+      title: 'Nonprofits we’ve worked with',
       items: [
         { name: 'Medical Bridges', tag: 'Healthcare nonprofit', img: 'gallery/medical-bridges-home.jpg', text: 'Collects medical donations in the U.S. and sends them to healthcare workers around the world. We rebuilt the website with ways to donate money, donate items and request aid right at the top.', quoteFrom: 'Medical Bridges' },
         { name: 'Native Forests', tag: 'Environmental nonprofit', img: 'sites/g13.jpg', text: 'Offsets carbon emissions and promotes natural biodiversity. The website pairs its story with a carbon calculator and a donate link in the main menu.' },
+        { name: 'Smilin’ Rylen Foundation', tag: 'Organ donation & family support', img: 'gallery/smilin-rylen-logo.jpg', text: 'A Katy, Texas nonprofit that raises awareness about organ donation and helps families in crisis, in memory of Rylen, who saved five lives as an organ donor. When COVID shut down its annual event in 2020, we helped set up its first live online auction, pro bono. The foundation raised more that year than in the years before.' },
+        { name: 'ETJ Ministries', tag: 'Faith-based ministry', img: 'gallery/etjm-home.jpg', text: 'Helps churches build counseling programs and plan for crises. Its web page makes it simple to give, learn or book a free consultation.' },
       ],
     },
     check: 'nonprofit',
@@ -603,6 +605,7 @@ export const INDUSTRIES: Industry[] = [
 <li><strong>Nonprofit website design:</strong> your story, your impact and clear ways to give, volunteer or ask for help. For Medical Bridges, we put donate money, donate items and request aid right at the top.</li>
 <li><strong>Tools that explain the mission:</strong> Native Forests pairs its story with a carbon calculator, so visitors can see the problem in their own numbers.</li>
 <li><strong>Email and fundraising campaigns:</strong> welcome messages, thank-yous, monthly stories and year-end appeals.</li>
+<li><strong>Online fundraising events:</strong> when the Smilin’ Rylen Foundation couldn’t gather in person in 2020, we helped set up its first live online auction, free of charge.</li>
 <li><strong>Video and design:</strong> short stories, event graphics, sponsor decks and annual reports.</li>
 <li><strong>Search:</strong> <a href="/services/seo">SEO</a> so people looking for your cause, your program or a place to volunteer can find you.</li>
 <li><strong>Cause partnerships:</strong> a simple offer you can take to local businesses.</li>
@@ -635,6 +638,127 @@ export const INDUSTRIES: Industry[] = [
       { q: 'What is Google Ad Grants?', a: 'A Google program that gives eligible nonprofits up to $10,000 a month in free search ads. Accounts have to follow Google’s rules, including a 5% click-through rate and working conversion tracking, so it works best with a well-built site and regular management.' },
       { q: 'Do you offer nonprofit pricing?', a: 'We scope every project to the organization’s budget and goals. Ask on a free 15-minute call and we’ll find the most efficient way to help.' },
       { q: 'How can businesses partner with nonprofits?', a: 'Through cause-marketing programs, sponsorships, round-up donations, volunteer days and co-branded campaigns. Done well, both the business and the cause grow.' },
+    ],
+  },
+  {
+    slug: 'faith-based',
+    name: 'Churches & Faith-Based',
+    icon: 'book',
+    img: 'faith-clients.jpg',
+    heroImg: { img: 'faith-clients-hero.jpg', alt: 'Faith-based client work: the ETJ Ministries shield with a cross, The Greatest Gift children’s book and My Dog Can Preach' },
+    title: 'Church & Faith-Based Marketing Agency | Ministries, Christian Authors',
+    description: 'Marketing for churches, ministries and Christian authors: websites, book launches, Kickstarter campaigns, email and video that share the message with care.',
+    headline: 'Share the message. <em>Grow the mission.</em>',
+    intro: 'People look for a church, a ministry or a book the same way they look for everything else: on a phone, with questions. We help faith-based organizations and Christian authors answer those questions clearly, look as good as the message deserves and make it easy to visit, give or join in.',
+    answer: {
+      q: 'What is the best marketing for a church, ministry or Christian author?',
+      a: 'Faith-based marketing works best when it starts with a clear, welcoming website that says who you serve and what to do next, such as plan a visit, give, ask for help or buy the book. Real photos and short video build trust, a regular email keeps people close, local search helps nearby families find you, and a focused campaign, such as a book launch or a Kickstarter, gives supporters a specific way to help.',
+      points: ['A welcoming website', 'Easy ways to give or join', 'Real stories and video', 'Launches people can support'],
+    },
+    challenges: [
+      { name: 'Insider language', text: 'Words that feel natural inside a ministry can lose a first-time visitor. Plain words welcome everyone.' },
+      { name: 'Many audiences', text: 'Members, newcomers, donors and people who need help all land on the same home page.' },
+      { name: 'Small teams', text: 'Marketing usually falls to a volunteer or a pastor with a full week. It has to be simple to keep up.' },
+    ],
+    channels: [
+      { name: 'Website & giving', weight: 90, why: 'The first visit happens online. Make the next step obvious.' },
+      { name: 'Email & community', weight: 80, why: 'A steady note keeps members, readers and donors close.' },
+      { name: 'Video & storytelling', weight: 75, why: 'A true story, told with permission, says more than a brochure.' },
+      { name: 'Campaigns & launches', weight: 60, why: 'A book, a building or an event gives people a reason to act now.' },
+      { name: 'Local search', weight: 55, why: 'Families nearby search for service times, programs and help.' },
+    ],
+    playbook: [
+      { name: 'Say it plainly', text: 'Who you serve, what you believe and how you help, in words a newcomer understands.' },
+      { name: 'Build the front door', text: 'A website with one clear path each for visitors, supporters and people who need help.' },
+      { name: 'Show real people', text: 'Photos and short video from your own community, shared with permission.' },
+      { name: 'Launch something', text: 'A book, a campaign or an event with a goal and an end date.' },
+      { name: 'Stay in touch', text: 'A regular email that thanks, teaches and invites.' },
+    ],
+    work: ['my-dog-can-preach', 'etj-ministries'],
+    services: ['/websites', '/services/video-production', '/services/email-marketing'],
+    tool: { href: '/post/nonprofit-marketing-plan#plan-builder', label: 'Build a one-page plan' },
+    sections: [
+      { h: 'Faith-based marketing services', html: `<p>We work with ministries, churches, faith-based nonprofits and Christian authors. Pick one piece or hand us the whole list.</p>
+<ul>
+<li><strong>Ministry and church websites:</strong> a clear mission, service or program details, and simple ways to give, visit or ask for help. For <a href="/portfolio/etj-ministries">ETJ Ministries</a>, visitors can give, learn or book a free consultation from one page.</li>
+<li><strong>Book launches:</strong> an author website, a launch plan and direct sales. See <a href="/portfolio/my-dog-can-preach">My Dog Can Preach</a>.</li>
+<li><strong>Kickstarter campaigns:</strong> the story, the goal and the page that asks for support.</li>
+<li><strong>Brand and print:</strong> logos, sermon series and event graphics, brochures and signs.</li>
+<li><strong>Video and <a href="/services/email-marketing">email</a>:</strong> testimonies, welcome messages and regular updates.</li>
+</ul>` },
+      { h: 'How a Christian book got funded by its readers', html: `<p>Roxanne Worsham came to us with a devotional about the lessons her dogs taught her. We helped plan the launch and create a Kickstarter campaign, so the people who believed in the book could help print it.</p>
+<p><strong>It raised $9,454 against an $8,000 goal, from 64 backers.</strong> The website we built then gave the book a permanent home, with autographed copies sold direct. Her children’s book, “The Greatest Gift,” now lives there too.</p>
+<blockquote><p>“Brandon is so easy to work with. He is always available. Brandon is super creative and a true genius in his field!”</p><p>Roxanne Worsham, author, on Google</p></blockquote>` },
+    ],
+    posts: ['nonprofit-marketing-plan', 'cause-marketing-examples', 'email-marketing-for-small-business'],
+    faqs: [
+      { q: 'Do you work with churches and ministries?', a: 'Yes. Our faith-based work includes the website for ETJ Ministries, which helps churches build counseling programs, and the book launch, Kickstarter campaign and website for Christian author Roxanne Worsham.' },
+      { q: 'What should a church website include?', a: 'Service times and location at the top, what a first visit is like, children’s and youth programs, how to ask for prayer or help, sermons, events, online giving and a real way to reach a person.' },
+      { q: 'Can a Kickstarter campaign pay for a Christian book?', a: 'It can. My Dog Can Preach raised $9,454 against an $8,000 goal. Kickstarter funds creative projects such as books, and you only receive the money if you reach your goal, so the goal, the story and the first week of outreach matter most. It isn’t meant for general charity fundraising.' },
+      { q: 'Can churches use Google Ad Grants?', a: 'Many can. The program is for eligible nonprofits approved through Google for Nonprofits, and the site has to meet Google’s rules. We can check whether yours is likely to qualify.' },
+      { q: 'Do you work with faith-based organizations outside Houston?', a: 'Yes. We’re based in Houston, TX and work with organizations across the United States.' },
+    ],
+  },
+  {
+    slug: 'education',
+    name: 'Education & School Safety',
+    icon: 'team',
+    img: 'education-clients.jpg',
+    heroImg: { img: 'education-clients-hero.jpg', alt: 'Education client work: My Place Early Learning Center, Safe and Sound Schools, Averted School Violence and School Safety Solutions' },
+    title: 'Education Marketing Agency | Preschools, School Safety & Training',
+    description: 'Education marketing for preschools, school safety organizations and companies that serve K-12: websites, virtual tours, databases, photography and sales materials.',
+    headline: 'Earn the trust of <em>parents and principals.</em>',
+    intro: 'Parents choosing a preschool and districts choosing a safety partner have one thing in common: they are trusting you with children. We build websites, tours, tools and materials that show how you work before anyone has to ask.',
+    answer: {
+      q: 'What is the best marketing for schools and education companies?',
+      a: 'For preschools and private schools, the best marketing is a clear website with real photos, a virtual tour and easy tour booking, backed by a strong Google Business Profile and parent reviews. For organizations that sell to schools, it is a credible website organized by role, useful free resources, case studies and sales materials a principal can pass along to the district.',
+      points: ['Tours parents can take from home', 'Real photos and reviews', 'Pages for each decision-maker', 'Resources schools can use'],
+    },
+    challenges: [
+      { name: 'Trust comes first', text: 'Nobody takes a chance with children. Proof has to come before the pitch.' },
+      { name: 'Decisions by committee', text: 'Principals, counselors, police, boards and parents all weigh in, each with different questions.' },
+      { name: 'A calendar of its own', text: 'Enrollment seasons, budget cycles and summer breaks decide when people are ready.' },
+    ],
+    channels: [
+      { name: 'Website & virtual tour', weight: 95, why: 'Parents and administrators look online long before they call.' },
+      { name: 'Google & reviews', weight: 75, why: 'Parents search by neighborhood and read what other parents say.' },
+      { name: 'Resources & content', weight: 70, why: 'Toolkits and guides prove expertise and get shared between schools.' },
+      { name: 'Sales materials', weight: 65, why: 'Brochures and decks carry your case into meetings you aren’t in.' },
+      { name: 'Email & events', weight: 55, why: 'Open houses, trainings and enrollment reminders keep you on the calendar.' },
+    ],
+    playbook: [
+      { name: 'Know who decides', text: 'Parents, principals and districts need different pages and different proof.' },
+      { name: 'Show the real place', text: 'Photography and a virtual tour, with permission for every child in frame.' },
+      { name: 'Make the next step small', text: 'Book a tour, request a brochure or ask for an assessment.' },
+      { name: 'Give something useful', text: 'A checklist, toolkit or training that helps a school today.' },
+      { name: 'Follow the calendar', text: 'Campaigns timed to enrollment, budgets and back to school.' },
+    ],
+    work: ['my-place-early-learning', 'safe-and-sound-schools', 'averted-school-violence', 'school-safety-solutions', 'etj-consulting'],
+    services: ['/websites', '/services/app-development', '/services/pitch-decks-sales-materials'],
+    sections: [
+      { h: 'Education marketing services', html: `<p>We work on both sides of the school door: with the schools parents choose, and with the organizations that keep schools safe.</p>
+<ul>
+<li><strong>Preschool and child care marketing:</strong> website, photography, brochures, promotions and a 360° virtual tour, as we did for <a href="/portfolio/my-place-early-learning">My Place Early Learning Centers</a>.</li>
+<li><strong>Websites for education nonprofits:</strong> speakers, training, toolkits and events in one place, like <a href="/portfolio/safe-and-sound-schools">Safe and Sound Schools</a>.</li>
+<li><strong>Databases and member tools:</strong> private forms, reviewed access and search, like <a href="/portfolio/averted-school-violence">Averted School Violence</a>.</li>
+<li><strong>Websites for school consultants:</strong> <a href="/portfolio/school-safety-solutions">School Safety Solutions</a> and <a href="/portfolio/etj-consulting">ETJ Consulting</a> both speak to school leaders without alarming them.</li>
+<li><strong>Sales materials:</strong> brochures, one-pagers and <a href="/services/pitch-decks-sales-materials">decks</a> a principal can hand to the district.</li>
+</ul>` },
+      { h: 'Marketing school safety with care', html: `<p>School safety is one of the hardest subjects to market, because fear is the easy shortcut. We don’t take it. The work we’ve done in this field follows a few rules:</p>
+<ol>
+<li><strong>Lead with prevention.</strong> Show what works and who it helps.</li>
+<li><strong>Keep the tone calm.</strong> School leaders are already worried. Give them a clear first step.</li>
+<li><strong>Protect the details.</strong> Sensitive reports belong behind review and permission, not on a public page.</li>
+<li><strong>Speak to each role.</strong> A counselor, an officer and a superintendent need different answers.</li>
+</ol>` },
+    ],
+    posts: ['google-business-profile-checklist', 'landing-pages-that-convert', 'does-your-business-need-a-custom-web-app'],
+    faqs: [
+      { q: 'Which schools and education organizations have you worked with?', a: 'My Place Early Learning Centers in Katy, Safe and Sound Schools, the Averted School Violence database, School Safety Solutions and ETJ Consulting.' },
+      { q: 'How do you market a preschool or child care center?', a: 'Show parents the real place. That means current photos, a virtual tour, a page for each campus, clear programs and ages, an easy way to book a visit, and a steady flow of Google reviews from parents.' },
+      { q: 'Can you build a database or member portal for an education organization?', a: 'Yes. For Averted School Violence we built a public website with an anonymous report form, reviewed registration and a searchable incident database.' },
+      { q: 'Do you make virtual tours and photography for schools?', a: 'Yes. We created a 360° virtual tour, photography, graphics and sales materials for My Place Early Learning Centers.' },
+      { q: 'Do you work with education organizations outside Houston?', a: 'Yes. We’re based in Houston, TX, and our education work includes national organizations.' },
     ],
   },
 ];

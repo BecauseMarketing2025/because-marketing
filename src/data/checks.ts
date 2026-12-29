@@ -10,6 +10,7 @@ export const CHECKS = {
   wix: { id: 'wix-check', title: 'Get a Wix website check' },
   seo: { id: 'seo-check', title: 'Get a Houston SEO check' },
   nonprofit: { id: 'nonprofit-check', title: 'Get a nonprofit marketing check' },
+  area: { id: 'area-check', title: 'Get a local marketing check' }, // the page passes its own title, e.g. "Get a Pearland marketing check"
   redesign: { id: 'redesign-check', title: 'Check my redesign' },
 };
 export type CheckKind = keyof typeof CHECKS;

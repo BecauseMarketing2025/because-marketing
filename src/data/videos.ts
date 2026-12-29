@@ -190,6 +190,9 @@ const FILMS: Video[] = [
 
 const EXP = { href: '/services/explainer-videos', label: 'See all our explainer videos' };
 const EXPLAINERS: Video[] = [
+  { slug: 'strategy-guide-explainer', file: 'explainers/strategy-guide-swing-set.mp4', captions: '/gallery/explainers/strategy-guide-swing-set.vtt', thumb: 'explainer-strategy-guide.jpg', seconds: 43, title: 'Swing Set Without the Instructions: Why You Need a Marketing Plan',
+    summary: 'You want to grow your business, but you don’t know where to start. In 43 seconds, this illustrated explainer shows what guessing costs you, and how our free strategy guide helps you build a plan.',
+    points: ['Half of small businesses had no marketing plan, according to Outbound Engine’s 2019 survey of 350 US small and medium business owners.', 'Our strategy guide gives you seven stages, in the right order.', 'Reading it is only the first step. You need to put it to work.'], next: { href: '/shop/marketing-strategy-guide', label: 'Get the strategy guide free' } },
   { slug: 'sales-training-explainer', file: 'explainers/sales-training-fish.mp4', captions: '/gallery/explainers/sales-training-fish.vtt', thumb: 'explainer-sales-training.jpg', seconds: 44, title: 'Throwing the Fish Back: Why Your Leads Aren’t Turning Into Sales',
     summary: 'Your phone is ringing, but the sales aren’t coming in. In 44 seconds, this illustrated explainer shows what winging it costs you, and what a trained team does differently.',
     points: ['23% of companies never answered an online lead, according to a 2011 Harvard Business Review study that tested 2,241 US companies.', 'A good salesperson isn’t pushy. They ask good questions, and they listen.', 'Getting the lead is only the first step. You need to reel it in.'], next: { href: '/services/sales-training', label: 'See our sales training services' } },

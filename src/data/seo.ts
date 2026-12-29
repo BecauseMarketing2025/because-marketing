@@ -71,8 +71,8 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
     description: 'What a marketing consultant does, what one costs, the questions to ask before you hire and when you don’t need one. A plain guide for small business owners.',
   },
   '/post/small-business-marketing-packages': {
-    title: 'Marketing Package Pricing: What Small Businesses Pay For',
-    description: 'How small business marketing packages are priced, what each level usually includes, what to ask before you sign and the red flags to avoid.',
+    title: 'Small Business Marketing Packages: 2026 Prices & Examples',
+    description: 'What small business marketing packages cost in 2026, what each budget level buys, and example packages for seven kinds of business. Compare before you sign.',
   },
   '/post/website-redesign-seo-checklist': {
     title: 'Website Redesign SEO Checklist (Free & Printable)',
@@ -86,7 +86,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
   // Pages whose own description runs past what Google shows
   '/about/stephen-ferguson': { description: 'Stephen Ferguson is a Because Marketing partner and co-founder of Bedhead Marketing. He rose from top mattress salesperson to head buyer at Mattress Firm.' },
   '/contact': { description: 'Call, email or book a 15-minute call with Because Marketing in Houston, TX. Or send a quick note and we’ll reply within one business day.' },
-  '/industries': { description: 'Marketing playbooks by industry: home services, therapists, builders, real estate, retail, ecommerce, B2B, authors and nonprofits. Houston marketing agency.' },
+  '/industries': { description: 'Marketing playbooks by industry: home services, therapists, builders, real estate, retail, ecommerce, B2B, authors, nonprofits, faith-based and education. Houston agency.' },
   '/industries/authors-creators': { description: 'Book and creator marketing: author websites, launch campaigns, email lists, Amazon and social ads, video and media kits for authors and speakers.' },
   '/industries/b2b-industrial': { description: 'Houston industrial marketing agency for energy, manufacturing, equipment and B2B service companies: websites, sales materials, SEO and lead follow-up.' },
   '/industries/ecommerce-shopify': { description: 'Ecommerce marketing for Shopify and online stores: store design, product pages, Google Shopping, email flows and SEO that grow sales and repeat orders.' },
@@ -125,11 +125,11 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
   '/services/content-marketing': { description: 'Content marketing services that turn search into customers: SEO articles, service pages, video and email planned around what your buyers ask Google and AI.' },
   '/services/email-marketing': { description: 'Email marketing services for small businesses: newsletters, automated follow-up, welcome series and win-back campaigns that turn your list into repeat sales.' },
   '/services/marketing-consulting': { description: 'Marketing consultant for small and mid-sized businesses: audits, 90-day plans, budgets and fractional CMO leadership from a Houston team.' },
-  '/services/marketing-packages': { description: 'Compare small business marketing packages side by side: Foundation, Growth and Full service. Build your package and get a price for exactly that.' },
+  '/services/marketing-packages': { title: 'Build Your Own Marketing Package | Because Marketing', description: 'Choose the marketing services you need and get one price for exactly that. Compare Foundation, Growth and Full-service, then swap anything in or out.' },
   '/services/paid-advertising': { description: 'Google Ads, Local Services Ads, Meta and retargeting campaigns managed by a Houston advertising agency that tracks every click to a call, lead and sale.' },
   '/services/seo': { description: 'Houston SEO services that turn searches into calls: keyword strategy, technical and local SEO, Google Business Profile, content, links and AI search.' },
   '/services/small-business-marketing': { description: 'Full-service small business marketing: website, brand, SEO, ads, social and email, planned and run by one team. Based in Houston, serving the U.S.' },
-  '/services/social-media-packages': { description: 'Social media packages for small business: choose your platforms, posting pace, video and ads, then get a price built around it. Based in Houston.' },
+  '/services/social-media-packages': { title: 'Social Media Marketing Packages for Small Business + Examples', description: 'Social media marketing packages for small business, with a sample month of posts for each one. Print the plan, compare what’s included and build your own.' },
   '/services/explainer-videos': { title: 'Explainer Video Company in Houston | Because Marketing', description: 'Explainer videos that make your product or process easy to understand. Watch ones we’ve built in five styles, from motion graphics to 3D, and plan yours.' },
   '/services/wix-website-design': { title: 'Wix Website Design by a Wix Legend Partner', description: 'Hire a Wix website designer from a Wix Legend Partner. We design, redesign and fix Wix and Wix Studio sites for businesses across the U.S.' },
   '/services/website-redesign': { description: 'Website redesign services for small and mid-sized businesses: a modern, faster site with your URLs, redirects and ranking content planned before launch.' },

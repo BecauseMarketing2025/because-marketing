@@ -19,7 +19,7 @@ faq:
   - q: "Should a service-area business show its address?"
     a: "If you serve customers at their location and don't have a storefront where you meet customers, hide your address and set a service area instead. Showing a home address can get a profile suspended."
 ---
-<p>When someone in Katy, Sugar Land or The Heights searches "plumber near me" or "marketing agency Houston," the first thing they see usually isn't a website. It's the map and the business profiles under it. For a local business, your Google Business Profile can be the most-viewed page you own. Here's the checklist we run for every client.</p>
+<p>When someone in Katy, Sugar Land or The Heights searches "plumber near me" or "marketing agency Houston," the first thing they see usually isn't a website. It's the map and the business profiles under it. For a local business, your Google Business Profile can be the most-viewed page you own. Here's the checklist we run for every client. Outside the Loop? See how local search differs in <a href="/pearland-marketing-agency#local-seo">Pearland</a>, <a href="/sugar-land-marketing-agency#local-seo">Sugar Land</a>, <a href="/league-city-marketing-agency#local-seo">League City</a>, <a href="/friendswood-marketing-agency#local-seo">Friendswood</a> and <a href="/the-woodlands-marketing-agency#local-seo">The Woodlands</a>.</p>
 <h2>Step 1: Claim and verify</h2>
 <ul>
 <li>Search your business name on Google Maps. Google may have created a profile for you already.</li>

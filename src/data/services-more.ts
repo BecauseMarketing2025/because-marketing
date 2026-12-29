@@ -504,7 +504,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
 <li><strong>How hands-on we are.</strong> We can set it up for you, run it with you or run all of it.</li>
 </ul>
 <p>Websites can be paid with a 50% deposit and the rest on delivery, or over 6 or 12 months at 0% interest. If you add ads, the ad spend is separate and goes straight to the platform.</p>
-<p>Want a budget first? Try the <a href="/spend-calculator">marketing budget calculator</a>, or read <a href="/post/small-business-marketing-packages">how marketing packages are priced</a>.</p>`,
+<p>Want a budget first? Try the <a href="/spend-calculator">marketing budget calculator</a>, or read our guide to <a href="/post/small-business-marketing-packages">small business marketing packages</a>, with 2026 market prices and examples for seven kinds of business.</p>`,
       },
       {
         h: 'Which package should you start with?',
@@ -573,7 +573,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
 <tr><td><strong>Growth</strong></td><td>More frequent posting, short video or replies handled, and offers planned around your seasons</td><td>You have the basics and want social to bring in leads</td></tr>
 <tr><td><strong>Full service</strong></td><td>Several platforms, regular video, community management and paid ads</td><td>You want one team to run all of it</td></tr>
 </tbody></table>
-<p>These are starting points. The builder above lets you mix them. Need more than social? See our <a href="/services/marketing-packages">small business marketing packages</a>.</p>`,
+<p>These are starting points. The builder above lets you mix them, and the <a href="#sample-month">sample months</a> show what each one looks like in practice. Need more than social? See our <a href="/services/marketing-packages">small business marketing packages</a>.</p>`,
       },
       {
         h: 'How much do social media packages cost?',
@@ -588,6 +588,27 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
 <p>Ad spend is separate and goes straight to the platform. To see what doing it yourself costs in time, use the <a href="/social-media-management-estimator">social media time calculator</a>.</p>`,
       },
       {
+        h: 'Social media management packages: what’s different?',
+        html: `<p>People use the two names for the same thing, but there’s a useful difference. Ask which one you’re being quoted.</p>
+<table><thead><tr><th></th><th>Management</th><th>Marketing</th></tr></thead><tbody>
+<tr><td><strong>The job</strong></td><td>Keep your pages active, on brand and answered</td><td>Bring in leads or sales from social</td></tr>
+<tr><td><strong>Usually includes</strong></td><td>Calendar, posts, scheduling, comments and messages</td><td>All of that, plus offers, landing pages, video and often paid ads</td></tr>
+<tr><td><strong>Judge it by</strong></td><td>Consistency and response time</td><td>Calls, forms, bookings and orders</td></tr>
+</tbody></table>
+<p>Good management comes first. Ads that send people to a page nobody has touched since spring don’t do you any favors.</p>`,
+      },
+      {
+        h: 'Examples by type of business',
+        html: `<p>Same three sizes, very different content. These are ideas to borrow, not client results.</p>
+<table><thead><tr><th>Business</th><th>Platforms to start with</th><th>Posts that make sense</th></tr></thead><tbody>
+<tr><td><strong><a href="/industries/real-estate">Real estate</a></strong></td><td>Instagram and Facebook</td><td>Listing walk-throughs, neighborhood guides, what a buyer’s first week looks like, just-sold stories with permission</td></tr>
+<tr><td><strong><a href="/industries/home-services">Home services</a></strong></td><td>Facebook and Instagram</td><td>Before and after photos, seasonal reminders, meet the crew, one quick fix a week</td></tr>
+<tr><td><strong>Restaurants and shops</strong></td><td>Instagram and TikTok</td><td>How it’s made, today’s special, staff picks, what’s new on the shelf</td></tr>
+<tr><td><strong><a href="/industries/therapists-healthcare">Practices and clinics</a></strong></td><td>Facebook and Instagram</td><td>Common questions answered, meet the provider, what to expect at a first visit. Never patient details</td></tr>
+<tr><td><strong><a href="/industries/b2b-industrial">B2B and industrial</a></strong></td><td>LinkedIn and YouTube</td><td>Problems solved, shop floor clips, how to specify a part, trade show follow-up</td></tr>
+</tbody></table>`,
+      },
+      {
         h: 'How to pick the right package',
         html: `<ol>
 <li><strong>Start with your buyers.</strong> Two platforms done well beat five done badly. Not sure which? Read <a href="/post/best-social-media-platforms-for-small-business">the best social media platforms for small business</a>.</li>
@@ -600,6 +621,8 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
     ],
     faqs: [
       { q: 'How much does a social media package cost for a small business?', a: 'Sprout Social puts typical packages at $500 to $3,000 a month from freelancers and $2,000 to $10,000 or more from agencies. Ours are priced around the platforms, pace and extras you choose, so you get a number for your exact package.' },
+      { q: 'What’s the difference between social media management and social media marketing packages?', a: 'Management keeps your pages active: a calendar, posts, scheduling and replies. Marketing adds the parts that bring in leads, such as offers, video, landing pages and paid ads. Many agencies use the names loosely, so compare the monthly to-do list.' },
+      { q: 'Can I see a sample social media package?', a: 'Yes. This page has a sample month for a Starter, a Growth and a Full service package, with the posts for each week. You can print any of them.' },
       { q: 'How many times a week should a small business post?', a: 'Pick a pace you can keep up all year. For many small businesses that’s a few good posts a week on one or two platforms. Quality and consistency matter more than volume.' },
       { q: 'Does the package price include ads?', a: 'Managing the ads can be part of your package. The ad spend itself is separate and is paid to the platform, such as Meta or LinkedIn.' },
       { q: 'Can I change my package later?', a: 'Yes. Many businesses start with one or two platforms and add video or ads once they see what works.' },
