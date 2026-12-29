@@ -1,5 +1,5 @@
 ---
-// The free member hub: saved signatures, video training, tools and account. Kept out of Google, the site's search and the sitemap.
+// The free member hub: saved signatures, tools, Fire Insights (the videos) and account. Kept out of Google, the site's search and the sitemap.
 // The page itself holds nothing private: each member's things load from their own account after they sign in (scripts/hub.ts).
 import { Image } from 'astro:assets';
 import brandon from '../assets/brandon-bain-circle.png';
@@ -21,17 +21,17 @@ const lessons = TRACKS.flatMap((t) => t.videos);
 const minutes = Math.round(lessons.reduce((n, v) => n + v.seconds, 0) / 60);
 const pitch = [
   ['mail', 'Your email signatures', 'Save them, change them and copy them again whenever something changes.'],
-  ['play', 'Video training', `${lessons.length} short lessons on getting found, looking the part and closing the sale. We keep your place.`],
+  ['bolt', 'Every free tool', 'The website grader, calculators and review link maker in one place.'],
+  ['play', 'Fire Insights', `${lessons.length} short videos on getting found, looking the part and closing the sale. We keep your place.`],
   ['book', `The $${GUIDE.price} strategy guide, free`, 'Seven stages, 16 videos and 11 worksheets. Open it the minute you join.'],
   ['star', 'A reviews page for your website', 'Tell us about your business once and we build the page. Drop it into your site.'],
-  ['bolt', 'Every free tool', 'The website grader, calculators and review link maker in one place.'],
 ];
 // Kept out of the buttons' own attributes: ad and content blockers hide things by the words in those ("billboard").
 const films = Object.fromEntries(lessons.map((v) => [v.slug, { src: u(filePath(v)), cc: v.captions ? u(v.captions) : '', poster: u(v.kind === 'explainer' ? cardImg(v) : `/videos/thumbs/${v.poster}`), tall: !!v.vertical, title: v.title, text: v.summary, next: u(v.next.href), nextLabel: v.next.label }]));
 const small = (v: (typeof lessons)[number]) => u(v.kind === 'explainer' ? cardImg(v).replace('.jpg', '-s.jpg') : cardImg(v));
 // The grader has its own banner, the signature designer has the top of the page, and the phone number tool works right there.
 const tools = TOOLS.filter((t) => t.href !== GRADER && t.href !== '/email-signature-designer' && t.href !== PHONE_WORDS);
-const nav = [['guide', 'Guide'], ['profile', 'My profile'], ['signatures', 'Signatures'], ['reviews-page', 'Reviews page'], ['training', 'Training'], ['tools', 'Tools'], ...(shopVisible ? [['favorites', 'Favorites']] : []), ['purchases', 'Purchases']];
+const nav = [['guide', 'Guide'], ['profile', 'My profile'], ['signatures', 'Signatures'], ['reviews-page', 'Reviews page'], ['tools', 'Tools'], ['fire-insights', 'Fire Insights'], ...(shopVisible ? [['favorites', 'Favorites']] : []), ['purchases', 'Purchases']];
 const builders = [
   ['WordPress', 'Add a new page, then add a Custom HTML block. Paste the code and publish.'],
   ['Squarespace', 'Add a blank page, then add a Code block set to HTML. Paste the code and save.'],
@@ -42,13 +42,13 @@ const builders = [
 // A bought item links back to its page.
 const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop/${p.slug}`]), [GUIDE.wixProductId, GUIDE.path]]);
 ---
-<Base title="Your Free Marketing Hub" description="A free account with your saved email signatures, short marketing training videos and every free tool we make." path={HUB} noindex>
+<Base title="Your Free Marketing Hub" description="A free account with your saved email signatures, every free tool we make and Fire Insights, our short marketing videos." path={HUB} noindex>
   <div class="hub" data-hub data-base={u('/').replace(/\/$/, '')}>
     <section class="hub__in" data-view="out">
       <div class="wrap hub__split">
         <div>
           <h1 class="h1">Your free<br /><em>marketing hub.</em></h1>
-          <p class="lead">One place for the signature you made, the training you’re watching and the tools you use. Free for any business owner.</p>
+          <p class="lead">One place for the signature you made, the tools you use and the videos you’re watching. Free for any business owner.</p>
           <ul class="hub__pitch">{pitch.map(([i, h, p]) => <li><span class="icon"><Icon name={i} /></span><div><strong>{h}</strong><p>{p}</p></div></li>)}</ul>
         </div>
         <div class="card hub__card"><SignIn /></div>
@@ -64,7 +64,7 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
           <p class="lead" data-status></p>
           <div class="hub__next">
             <a class="btn btn--fire" href={u('/email-signature-designer')} data-new-sig>Design a signature <Icon name="arrow" /></a>
-            <button class="btn btn--ghost" type="button" data-resume><Icon name="play" /> <span>Start training</span></button>
+            <button class="btn btn--ghost" type="button" data-resume><Icon name="play" /> <span>Watch Fire Insights</span></button>
             <a class="btn btn--ghost" href="#profile" data-finish hidden>Finish my profile</a>
           </div>
           <nav class="hub__nav" aria-label="Your hub">{nav.map(([id, l]) => <a href={`#${id}`}>{l}</a>)}</nav>
@@ -152,29 +152,6 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
         </div>
       </section>
 
-      <section class="section--tight" id="training">
-        <div class="wrap">
-          <div class="hub__head">
-            <div><h2 class="h2">Video training</h2><p class="muted">{lessons.length} lessons, about {minutes} minutes in all. Watch one between calls.</p></div>
-            <div class="hub__meter"><strong data-seen>0 of {lessons.length} watched</strong><progress max={lessons.length} value="0" data-meter aria-label="Lessons watched"></progress></div>
-          </div>
-          <script type="application/json" is:inline data-films set:html={JSON.stringify(films).replaceAll('<', '\\u003c')} />
-          {TRACKS.map((t) => (
-            <div class="track">
-              <h3 class="h3">{t.name}</h3><p class="muted">{t.line}</p>
-              <ul>
-                {t.videos.map((v) => (
-                  <li><button type="button" data-lesson={v.slug}>
-                    <span class="track__pic"><img src={small(v)} alt="" width="320" height="180" loading="lazy" decoding="async" /><i>{clock(v.seconds)}</i><b><Icon name="check" /> Watched</b></span>
-                    <span class="track__name">{v.title}</span>
-                  </button></li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section class="section--tight" id="tools">
         <div class="wrap">
           <h2 class="h2">Free tools</h2>
@@ -194,6 +171,29 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
             <span><strong>Stuck? Talk it through.</strong><small>Fifteen free minutes with Brandon. Bring your numbers and leave with a next step.</small></span>
             <b class="btn btn--fire">Book 15 minutes <Icon name="arrow" /></b>
           </a>
+        </div>
+      </section>
+
+      <section class="section--tight" id="fire-insights">
+        <div class="wrap">
+          <div class="hub__head">
+            <div><h2 class="h2">Fire Insights</h2><p class="muted">{lessons.length} short videos, about {minutes} minutes in all. Watch one between calls.</p></div>
+            <div class="hub__meter"><strong data-seen>0 of {lessons.length} watched</strong><progress max={lessons.length} value="0" data-meter aria-label="Videos watched"></progress></div>
+          </div>
+          <script type="application/json" is:inline data-films set:html={JSON.stringify(films).replaceAll('<', '\\u003c')} />
+          {TRACKS.map((t) => (
+            <div class="track">
+              <h3 class="h3">{t.name}</h3><p class="muted">{t.line}</p>
+              <ul>
+                {t.videos.map((v) => (
+                  <li><button type="button" data-lesson={v.slug}>
+                    <span class="track__pic"><img src={small(v)} alt="" width="320" height="180" loading="lazy" decoding="async" /><i>{clock(v.seconds)}</i><b><Icon name="check" /> Watched</b></span>
+                    <span class="track__name">{v.title}</span>
+                  </button></li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -228,7 +228,7 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
       <button class="hd__x" type="button" data-close aria-label="Close"><Icon name="x" /></button>
       <div class="hd__frame" data-frame></div>
       <div class="hd__text"><h2 class="h3" id="hub-film-title" data-film-title></h2><p data-film-text></p>
-        <div class="btn-row"><button class="btn btn--fire btn--sm" type="button" data-film-next>Next lesson</button><button class="btn btn--ghost btn--sm" type="button" data-film-mark></button><a class="hub__link" data-film-more></a></div></div>
+        <div class="btn-row"><button class="btn btn--fire btn--sm" type="button" data-film-next>Next video</button><button class="btn btn--ghost btn--sm" type="button" data-film-mark></button><a class="hub__link" data-film-more></a></div></div>
     </dialog>
     <dialog class="hd" data-ask aria-labelledby="hub-ask-title">
       <h2 class="h3" id="hub-ask-title" data-ask-title></h2><p data-ask-text></p>
@@ -268,7 +268,7 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
   }
   const status = () => {
     const w = watched().length;
-    q('[data-status]').textContent = !count && !w ? 'Start with your email signature. It goes out with every email you send.' : `${count} ${count === 1 ? 'signature' : 'signatures'} saved, ${w} of ${lessons.length} lessons watched.`;
+    q('[data-status]').textContent = !count && !w ? 'Start with your email signature. It goes out with every email you send.' : `${count} ${count === 1 ? 'signature' : 'signatures'} saved, ${w} of ${lessons.length} videos watched.`;
     q('[data-new-sig]').firstChild!.textContent = count ? 'Design another signature ' : 'Design a signature ';
   };
 
@@ -306,7 +306,7 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
   });
   addEventListener('resize', fit);
 
-  // ---- Training ----
+  // ---- Fire Insights ----
   const watched = () => lessons.filter((l) => profile.watched.includes(l.dataset.lesson!));
   const nextUp = () => lessons.find((l) => !profile.watched.includes(l.dataset.lesson!));
   function drawTraining() {
@@ -316,7 +316,7 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
     });
     q('[data-seen]').textContent = `${n} of ${lessons.length} watched`;
     q<HTMLProgressElement>('[data-meter]').value = n;
-    q('[data-resume] span').textContent = !n ? 'Start training' : n < lessons.length ? 'Next lesson' : 'Watch again';
+    q('[data-resume] span').textContent = !n ? 'Watch Fire Insights' : n < lessons.length ? 'Next video' : 'Watch again';
     status();
   }
   let saving = Promise.resolve();
@@ -516,7 +516,7 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
     scrollTo({ top: 0, behavior: 'instant' });
   }
   q('[data-out]').addEventListener('click', leave);
-  q('[data-delete]').addEventListener('click', () => ask('Delete your account?', 'Your profile, saved signatures, favorites, training progress, purchase list and account will be erased. This can’t be undone. Signatures already in your email keep working.', 'Delete everything', async () => {
+  q('[data-delete]').addEventListener('click', () => ask('Delete your account?', 'Your profile, saved signatures, favorites, watched videos, purchase list and account will be erased. This can’t be undone. Signatures already in your email keep working.', 'Delete everything', async () => {
     tell('account', 'Deleting…');
     try { await saving; await deleteAccount(); tell('account', ''); leave(); form.go('up', false); } catch (err) { failed('account', err); }
   }));

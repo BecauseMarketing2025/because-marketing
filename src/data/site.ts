@@ -149,7 +149,7 @@ export const RESOURCES = [
   { href: '/shop/marketing-strategy-guide', name: 'Free Marketing Strategy Guide', blurb: 'Our playbook. Free.' },
   { href: '/free-resources', name: 'Free Resources', blurb: 'Every free tool in one place.' },
   { href: '/happiness-guarantee', name: 'Happiness Guarantee', blurb: 'Love the concept or walk away.' },
-  ...(HUB_LAUNCHED ? [{ href: '/hub', name: 'Your Free Hub', blurb: 'Saved signatures, video training and every tool.' }] : []),
+  ...(HUB_LAUNCHED ? [{ href: '/hub', name: 'Your Free Hub', blurb: 'Saved signatures, every tool and Fire Insights videos.' }] : []),
   { href: '/site-features', name: 'What’s in Every Website', blurb: 'Speed, SEO, interactivity: standard.' },
   { href: '/questionnaire', name: 'Website Questionnaire', blurb: 'Step one of your new site.' },
 ];
