@@ -2,7 +2,7 @@
 window.quotePDF = async (q, o = {}) => {
   const K = window.QK, F = window.QUOTE_FONTS, d = new window.jspdf.jsPDF({ unit: 'pt', format: 'letter', compress: true });
   for (const n in F) { d.addFileToVFS(n + '.ttf', F[n]); d.addFont(n + '.ttf', n, 'normal'); }
-  const W = 612, H = 792, M = 48, R = W - M, c = K.calc(q), cl = q.client || {}, t = K.TERMS[q.terms?.id] || K.TERMS.half;
+  const W = 612, H = 792, M = 48, R = W - M, c = K.calc(q), cl = q.client || {};
   const INK = '#17130f', SUB = '#5d534a', LINE = '#e3dbd0', FIRE = '#c93a0c';
   // Our fonts cover Latin letters; anything else (emoji, say) would print as an empty box.
   const cl_ = (s) => String(s ?? '').replace(/[\u2010\u2011]/g, '-').replace(/\u202f/g, ' ').replace(/[^\n\x20-\x7e\u00a0-\u017f\u2013\u2014\u2018\u2019\u201c\u201d\u2022\u2026\u20ac\u2122\u2192\u2212]/g, '');
@@ -13,6 +13,8 @@ window.quotePDF = async (q, o = {}) => {
     d.setFillColor(...[1, 2, 3].map((j) => Math.round(a[j] + (b[j] - a[j]) * f))); d.rect(i * W / n, y, W / n + .6, h, 'F'); } };
   const pic = (src) => new Promise((ok) => { if (!src) return ok(null); const im = new Image(); im.onload = () => { const s = Math.min(1, 700 / Math.max(im.naturalWidth || 300, im.naturalHeight || 300)), cv = document.createElement('canvas');
     cv.width = Math.max(1, Math.round((im.naturalWidth || 300) * s)); cv.height = Math.max(1, Math.round((im.naturalHeight || 300) * s)); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); try { ok({ data: cv.toDataURL('image/png'), w: cv.width, h: cv.height }); } catch (e) { ok(null); } }; im.onerror = () => ok(null); im.src = src; });
+  // A service's icon, drawn on a small canvas from the same paths the web page uses.
+  const drawn = {}, tile = (k) => { if (!(k in drawn)) { const cv = document.createElement('canvas'), g = cv.getContext('2d'); cv.width = cv.height = 144; g.fillStyle = '#141116'; g.beginPath(); g.roundRect(0, 0, 144, 144, 40); g.fill(); g.translate(33, 33); g.scale(3.25, 3.25); g.strokeStyle = '#ffae2b'; g.lineWidth = 1.8; g.lineCap = g.lineJoin = 'round'; g.stroke(new Path2D(K.ICONS[k][1])); drawn[k] = cv.toDataURL('image/png'); } return drawn[k]; };
   const [us, them] = await Promise.all([pic(o.logo || '/quote-kit/logo.png'), pic(K.safeLogo(q.logo))]);
   let y;
   const page = () => { d.addPage(); fire(0, 5); y = 52; };
@@ -29,8 +31,8 @@ window.quotePDF = async (q, o = {}) => {
   forL.forEach((l) => { put(l, M + 80, ty, 10.5, 'Inter', '#c9c2b9'); ty += 14; });
   if (them) { const bw = 118, bh = 78, bx = R - bw, by = (hh - bh) / 2, s = Math.min((bw - 20) / them.w, (bh - 20) / them.h); d.setFillColor('#ffffff'); d.roundedRect(bx, by, bw, bh, 9, 9, 'F'); d.addImage(them.data, 'PNG', bx + (bw - them.w * s) / 2, by + (bh - them.h * s) / 2, them.w * s, them.h * s, undefined, 'FAST'); }
   fire(hh, 62);
-  const both = c.has.month && c.has.once && c.total.once; put(both ? 'One-time plus monthly' : c.has.month && !c.total.once ? 'Each month' : 'Total', M, hh + 22, 9.5, 'InterBold', '#1a0b04');
-  let hs = 23; const head = K.headline(c); d.setFont('ArchivoBlack', 'normal'); d.setFontSize(hs); while (d.getTextWidth(head) > 280 && hs > 11) d.setFontSize(--hs); put(head, M, hh + 46, hs, 'ArchivoBlack', '#1a0b04');
+  put(K.bigLabel(c), M, hh + 22, 9.5, 'InterBold', '#1a0b04');
+  let hs = 23; const head = K.headline(c, true); d.setFont('ArchivoBlack', 'normal'); d.setFontSize(hs); while (d.getTextWidth(head) > 280 && hs > 11) d.setFontSize(--hs); put(head, M, hh + 46, hs, 'ArchivoBlack', '#1a0b04');
   [['Date', K.day(q.issued)], ['Good until', K.day(q.expires) || 'No end date']].forEach(([l, v], i) => { put(l, 348 + i * 112, hh + 22, 9.5, 'InterBold', '#1a0b04'); put(v, 348 + i * 112, hh + 42, 10.5, 'InterBold', '#1a0b04'); });
   y = hh + 62 + 34;
 
@@ -39,23 +41,26 @@ window.quotePDF = async (q, o = {}) => {
   if (q.intro) { para(q.intro, 11, INK); y += 2; }
   h2('What’s included');
   for (const [k, i] of (q.items || []).entries()) {
-    const r = c.items[k], desc = i.desc ? wrap(i.desc, 350, 9.5) : [], name = wrap(i.name || 'Service', 350, 11.5, 'InterBold'), qty = K.pos(i.qty);
-    room(Math.min(24 + name.length * 15 + desc.length * 13.5 + (qty !== 1 ? 14 : 0), 300));
+    const r = c.items[k], e = K.extras(i), u = K.safeUrl(e.url), ic = !!K.ICONS[e.icon], X = ic ? M + 42 : M, tw = ic ? 320 : 350, desc = i.desc ? wrap(i.desc, tw, 9.5) : [], name = wrap(i.name || 'Service', tw, 11.5, 'InterBold'), qty = K.pos(i.qty);
+    room(Math.min(24 + name.length * 15 + desc.length * 13.5 + (qty !== 1 ? 14 : 0) + (r.span ? 14 : 0) + (u ? 15 : 0), 300));
     d.setDrawColor(LINE); d.setLineWidth(.8); d.line(M, y, R, y); y += 20;
     put(K.money(r.net) + K.PER[r.freq], R, y, 11.5, 'InterBold', INK, 'right');
-    put(r.freq === 'once' ? 'One-time' : r.freq === 'month' ? 'Billed monthly' : 'Billed yearly', R, y + 14, 9, 'Inter', SUB, 'right');
+    put(K.billed(r), R, y + 14, 9, 'Inter', SUB, 'right');
     if (r.off) put('Was ' + K.money(r.gross) + ', you save ' + K.money(r.off), R, y + 27, 9, 'Inter', FIRE, 'right');
-    const top = y; name.forEach((l) => { put(l, M, y, 11.5, 'InterBold'); y += 15; });
-    for (const l of desc) { room(13.5); put(l, M, y, 9.5, 'Inter', SUB); y += 13.5; }
-    if (qty !== 1) { room(14); put(`${qty} × ${K.money(K.cents(K.pos(i.price)))}`.replace('×', 'x'), M, y, 9.5, 'Inter', SUB); y += 13.5; }
-    if (y > top) y = Math.max(y, top + (r.off ? 33 : 20)); y += 4;
+    if (ic) d.addImage(tile(e.icon), 'PNG', M, y - 10, 30, 30, 'icon-' + e.icon, 'FAST');
+    const top = y; name.forEach((l) => { put(l, X, y, 11.5, 'InterBold'); y += 15; });
+    for (const l of desc) { room(13.5); put(l, X, y, 9.5, 'Inter', SUB); y += 13.5; }
+    if (qty !== 1) { room(14); put(`${qty} × ${K.money(K.cents(K.pos(i.price)))}`.replace('×', 'x'), X, y, 9.5, 'Inter', SUB); y += 13.5; }
+    if (r.span) { room(14); put(`${r.rate} for ${r.span}`, X, y, 9.5, 'Inter', SUB); y += 13.5; }
+    if (u) { room(15); const w = wrap(K.showUrl(u), tw, 9)[0]; y += 1; d.setFont('InterBold', 'normal'); d.setFontSize(9); d.setTextColor(FIRE); d.textWithLink(w, X, y, { url: u }); y += 14; }
+    if (y > top) y = Math.max(y, top + (r.off ? 33 : ic ? 27 : 20)); y += 4;
   }
   const rows = K.sumRows(q, c); if (c.commit !== null && c.commit !== c.total.month) rows.push([`Full ${c.months}-month value`, K.money(c.commit), '']); if (c.saved) rows.push([K.saveLabel('You save', c), K.money(c.saved), 'off']);
   room(rows.length * 18 + 24); d.setDrawColor('#ff6a13'); d.setLineWidth(1.6); d.line(M, y, R, y); y += 20;
-  for (const [l, v, k] of rows) { const big = k === 'tot'; if (big) y += 3; put(l, 300, y, big ? 11.5 : 10, big ? 'InterBold' : 'Inter', k === 'off' ? FIRE : big ? INK : SUB); put(v.replace('−', '-'), R, y, big ? 15 : 10.5, big ? 'ArchivoBlack' : 'InterBold', k === 'off' ? FIRE : INK, 'right'); y += big ? 21 : 17; }
+  for (const [l, v, k] of rows) { const big = k === 'tot'; if (big) y += 3; put(l, 250, y, big ? 11.5 : 10, big || k === 'sub' ? 'InterBold' : 'Inter', k === 'off' ? FIRE : big || k === 'sub' ? INK : SUB); put(v.replace('−', '-'), R, y, big ? 15 : 10.5, big ? 'ArchivoBlack' : 'InterBold', k === 'off' ? FIRE : INK, 'right'); y += big ? 21 : 17; }
 
   const sch = K.schedule(q, c); h2('Payment terms', Math.min(400, 60 + sch.length * 23)); y += 2;
-  para(q.terms?.id === 'custom' ? q.terms.custom || 'To be agreed' : c.total.once || !c.has.month ? t.name : 'Billed monthly', 10.5, INK); y += 4;
+  para(K.termsName(q, c), 10.5, INK); y += 4;
   for (const [l, v] of sch) { room(22); d.setFillColor('#f6f1ea'); d.rect(M, y - 9, R - M, 21, 'F'); put(l, M + 10, y + 5, 10, 'Inter', SUB); put(v, R - 10, y + 5, 10.5, 'InterBold', INK, 'right'); y += 23; }
   if (q.notes) { h2('The fine print'); y += 1; para(q.notes, 9, SUB); }
 

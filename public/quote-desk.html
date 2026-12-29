@@ -15,7 +15,7 @@ p{color:#c9c2b9;max-width:36em;margin:0 0 16px;overflow-wrap:anywhere}a{color:#f
 .r{display:grid;grid-template-columns:2fr 1fr 2fr;gap:4px 20px;padding:16px 0;border-top:1px solid #3a343c;overflow-wrap:anywhere}.r b{display:block;color:#f6f2ec}.r span{color:#c9c2b9;font-size:15px}.r .s{font-weight:700;color:#ffae2b}
 @media(max-width:600px){h1{font-size:34px}.r{grid-template-columns:1fr}}
 </style></head><body><main id="m"><img src="/quote-kit/logo.png" alt="Because Marketing"><h1>One moment…</h1></main>
-<script src="/quote-kit/core.js"></script>
+<script src="/quote-kit/core.js?v=5"></script>
 <script>
 {
 // Opened by the Quotes tab of the command center, with a signed envelope after the #. Useless without one.
@@ -35,12 +35,12 @@ async function go() {
   let e, j; try { e = await K.unpack(pack); j = JSON.parse(e.json); } catch (x) { return say('This link got cut off', 'Go back to the Quotes tab. Your quote is saved there, and Claude will put it online for you within a few minutes.'); }
   try { localStorage.setItem('bm-quote-owner', '1'); } catch (x) {}
   try {
-    const r = await fetch(app, { method: 'POST', body: new URLSearchParams({ action: 'quote-do', json: e.json, sig: e.sig }) }).then((x) => x.json());
+    const r = await fetch(app, { method: 'POST', body: new URLSearchParams({ action: 'quote-do', json: e.json, sig: e.sig, ...(e.pics ? { pics: e.pics } : {}) }) }).then((x) => x.json());
     if (!r.ok) return say('That didn’t work', K.esc(r.error || 'Please try again from the Quotes tab.'));
     if (j.op === 'list') return list(r.quotes);
     if (j.op === 'withdraw') return say(`${K.esc(r.number || 'The quote')} is offline`, 'The link no longer shows the quote, and reminders have stopped.');
     const url = K.link(j.id), on = (j.quote.remind || {}).on && (r.emailedTo || j.quote.client?.email);
-    say(`Quote ${K.esc(r.number)} is ${r.emailedTo ? 'sent' : 'online'}`, `${r.emailedTo ? `Emailed to ${K.esc(r.emailedTo)}. ` : 'Nobody was emailed. Share the link below. '}You’ll get an email when they open it and when they accept.${on ? ' Reminders are on.' : ''}</p><p><a href="${url}&preview=1">${url}</a>`,
+    say(`Quote ${K.esc(r.number)} is ${r.emailedTo ? 'sent' : 'online'}`, `${r.emailedTo ? `Emailed to ${K.esc(r.emailedTo)}. ` : 'Nobody was emailed. Share the link below. '}You’ll get an email when they open it and when they accept.${on ? ' Reminders are on.' : ''}${r.missing ? ' One of your uploaded pictures didn’t make it, so an ember picture shows in its place. Send it again to fix that.' : ''}</p><p><a href="${url}&preview=1">${url}</a>`,
       `<button class="go" id="copy">Copy client link</button><a href="${url}&preview=1">See what they see</a>`);
     document.getElementById('copy').onclick = async (ev) => { try { await navigator.clipboard.writeText(url); ev.target.textContent = 'Copied'; } catch (x) { ev.target.textContent = 'Select the link above'; } };
   } catch (x) { console.error(x); say('Couldn’t reach the quote service', 'Your quote is saved in the Quotes tab. Try again now, or leave it: Claude picks it up within the hour, 7 AM to 9 PM.', '<button class="go" id="again">Try again</button>'); document.getElementById('again').onclick = go; }
