@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { cpus } from 'node:os';
 import sharp from 'sharp';
 
-const TOOLS = /(calculator|estimator|-finder|-score)$/;
+const TOOLS = /(calculator|estimator|-finder|-score|-designer)$/;
 const kindOf = (path) =>
   path.startsWith('/shop') ? 'shop'
   : /^\/(post\/|blog)/.test(path) ? 'article'

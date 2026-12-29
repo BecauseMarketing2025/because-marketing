@@ -61,6 +61,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
     description: 'See how many hours a month your business spends on social media and what that time really costs, based on platforms, posting and your hourly value.',
   },
   '/seo-traffic-value-calculator': { description: 'Free SEO calculator: see the visitors, leads and revenue a higher Google ranking brings, adjusted for AI Overviews, and what it would cost in ads.' },
+  '/email-signature-designer': { title: 'Free Email Signature Designer for Gmail & Outlook', description: 'Design a free email signature with a moving color line, your photo, a button and a banner. Six designs, no sign-up. Copy it into Gmail, Outlook or Apple Mail.' },
   '/google-review-link-generator': { title: 'Free Google Review Link Generator + QR Code', description: 'Make a Google review link for your business, plus a QR code, a counter card to print and a message to send customers. Free, with no sign-up.' },
   '/website-grader': { title: 'Free Website Grader: Check Speed, SEO & Ease of Use', description: 'Free website grader for small businesses: enter your web address and get a grade for phone speed, search basics and ease of use, plus what to fix first.' },
   '/aeo-readiness-score': { description: 'Free AEO readiness score: see how likely ChatGPT, Google AI Overviews and Perplexity are to cite your business, with your top fixes.' },
