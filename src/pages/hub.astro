@@ -10,6 +10,7 @@ import StoreRack from '../components/StoreRack.astro';
 import ToolArt from '../components/hub/ToolArt.astro';
 import PhoneWidget from '../components/hub/PhoneWidget.astro';
 import SignIn from '../components/hub/SignIn.astro';
+import ExplainerPlayer from '../components/ExplainerPlayer.astro';
 import { HUB, TRACKS } from '../data/hub';
 import { GRADER, PHONE_WORDS, SITE, TOOLS } from '../data/site';
 import { GUIDE_LIVE, GUIDE_LOCK } from '../data/guide';
@@ -52,6 +53,10 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
           <ul class="hub__pitch">{pitch.map(([i, h, p]) => <li><span class="icon"><Icon name={i} /></span><div><strong>{h}</strong><p>{p}</p></div></li>)}</ul>
         </div>
         <div class="card hub__card"><SignIn /></div>
+      </div>
+      <div class="wrap hub__film">
+        <ExplainerPlayer slug="free-marketing-hub-explainer" />
+        <div><h2 class="h2">Running your business out of a junk drawer?</h2><p class="muted">Take 47 seconds and see what’s waiting inside.</p></div>
       </div>
     </section>
 
@@ -564,6 +569,8 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
   .hub [hidden] { display: none; }
   .hub__in, .hub__top { background: radial-gradient(60% 80% at 85% 0%, rgba(255, 90, 20, .24), transparent 65%); }
   .hub__in { padding: clamp(48px, 7vw, 96px) 0; }
+  .hub__film { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; margin-top: clamp(48px, 7vw, 96px); }
+  .hub__film .h2 { font-size: clamp(30px, 3.2vw, 46px); margin-bottom: 16px; }
   .hub__split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 440px); gap: clamp(32px, 6vw, 88px); align-items: start; }
   .hub__pitch { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 22px; }
   .hub__pitch li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; }
@@ -687,6 +694,6 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
   @media (max-width: 1100px) { .hub__tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 760px) { .gift { display: grid; justify-items: center; gap: 0; } .gift::before { width: 230%; } .gift__art { padding-bottom: 6px; } .gift__text { justify-items: stretch; padding: 22px 0 28px; } .gift__tag { justify-self: start; } .hub__tools { gap: 12px; } .tool__art { padding: 14px 8px 10px; } .tool__text { padding: 14px; } .tool strong { font-size: 16px; } .tool small { font-size: 13.5px; } .tool__art i { display: none; } #tools :global(.callout--strip) { display: none; } #tools :global(.callout--card) { display: grid; } .talk { display: grid; justify-items: center; gap: 0; padding: 0 22px 24px; } .talk img { margin-left: 0; } .talk > span { padding: 18px 0; } .talk .btn { width: 100%; } }
   @media (prefers-reduced-motion: reduce) { .gift::before { animation: none; rotate: 200deg; } }
-  @media (max-width: 960px) { .hub__split, .prof, .rp { grid-template-columns: minmax(0, 1fr); } .track ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 960px) { .hub__split, .hub__film, .prof, .rp { grid-template-columns: minmax(0, 1fr); } .track ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .prof__form { grid-template-columns: minmax(0, 1fr); } .favs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .hub__nav { gap: 22px; } .track ul { gap: 18px 12px; } .track button { font-size: 14px; } .is-tall .hd__frame { max-height: 62dvh; } }
 </style>
