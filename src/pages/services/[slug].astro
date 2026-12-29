@@ -29,6 +29,7 @@ import CheckForm from '../../components/tools/CheckForm.astro';
 import { CHECKS } from '../../data/checks';
 import GraderForm from '../../components/GraderForm.astro';
 import CreatorProgram from '../../components/creators/CreatorProgram.astro';
+import ServiceFilm from '../../components/ServiceFilm.astro';
 import ExplainerShowcase from '../../components/ExplainerShowcase.astro';
 import PackageBuilder from '../../components/tools/PackageBuilder.astro';
 
@@ -79,6 +80,8 @@ const ld = [
   </PageHero>
 
   {s.answer && <QuickAnswer {...s.answer} />}
+
+  {s.film && <ServiceFilm {...s.film} />}
 
   {s.grader && <GraderForm {...s.grader} />}
   {s.widget === 'content' && <ContentPlanner />}

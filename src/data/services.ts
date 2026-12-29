@@ -13,6 +13,8 @@ export type ServicePage = {
   tool?: { href: string; label: string };
   /** Shows the "Grade my website" form, with its headline and line of text. */
   grader?: { title: string; text: string };
+  /** The service's own explainer video, shown right under the quick answer. */
+  film?: { slug: string; kicker: string; title: string; text: string };
   work?: string[]; // case study slugs to show under "Recent work"
   /** Case studies shown as large cards right under the hero (replaces "Recent work"). Can include unlisted case studies. */
   showcase?: { title: string; lead: string; slugs: string[] };
@@ -98,6 +100,8 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: 'seo',
     grader: { title: 'Can Google read your website?', text: 'Check your search basics, phone speed and ease of use. You’ll get a grade and your top fixes in about 30 seconds.' },
+    film: { slug: 'seo-explainer', kicker: 'Watch: 50 seconds', title: 'Not on page one? You’re a <span class="fire-text">billboard in the desert.</span>',
+      text: 'You’re great at what you do, but when people search for it, they find your competitor. Here’s what that costs you, and how we help you show up on Google, on the map and in AI answers.' },
     name: 'SEO Services',
     title: 'SEO Company in Houston | Local SEO & AI Search | Because Marketing',
     description:
