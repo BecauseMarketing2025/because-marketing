@@ -1,0 +1,139 @@
+---
+// One small tool per stage, on worksheet paper. scripts/guide.ts does the math and copies each result into "My plan".
+import { BRAND_CHECKS, LEAKS } from '../../data/guide';
+import { drop } from '../../data/drop';
+import { u } from '../../data/url';
+
+const { id } = Astro.props as { id: string };
+const NUM: Record<string, [string, string, number, string?][]> = {
+  purpose: [['goal', 'New revenue you want this year', 300000, '$'], ['sale', 'Average sale', 2500, '$'], ['close', 'Leads you close', 30, '%'], ['rev', 'Revenue last year', 1000000, '$']],
+  sales: [['leads', 'Qualified leads a month', 40], ['now', 'You close now', 20, '%'], ['then', 'You could close', 30, '%'], ['sale', 'Average sale', 2500, '$']],
+  measure: [['spend', 'Marketing spend', 2000, '$'], ['leads', 'Leads', 40], ['cust', 'New customers', 10], ['sale', 'Average sale', 1500, '$'], ['margin', 'Gross margin', 40, '%']],
+};
+const BLANKS = [
+  ['who', 'Your customer', 'Houston homeowners'], ['need', 'What they need', 'need a leak fixed today'], ['brand', 'Your business', 'Your company'],
+  ['cat', 'What you are', 'plumber'], ['gain', 'What they get', 'gives a written price first'], ['alt', 'The usual alternative', 'the big call centers'], ['proof', 'What you do differently', 'send the owner to every job'],
+];
+const PICKS: [string, string, [string, string][]][] = [
+  ['buyers', 'Who do you need to reach?', [['looking', 'People searching now'], ['new', 'People who don’t know us']]],
+  ['speed', 'How soon do you need leads?', [['fast', 'This month'], ['slow', 'I can build for a while']]],
+  ['cost', 'What can you start with?', [['1', 'A small budget'], ['2', 'A healthy budget']]],
+];
+---
+<div class:list={['gt', `gt--${id}`]} data-tool={id}>
+  {NUM[id] && (
+    <>
+      <div class="gt__nums">
+        {NUM[id].map(([k, label, v, unit]) => (
+          <label class="gt__num"><span>{label}</span><span class:list={['gt__box', unit === '%' && 'gt__box--end']}>{unit && <b aria-hidden="true">{unit}</b>}<input id={`g-${id}-${k}`} data-k={k} type="text" inputmode="decimal" autocomplete="off" value={v.toLocaleString('en-US')} /></span></label>
+        ))}
+      </div>
+      <div class="gt__out" data-out aria-live="polite"></div>
+    </>
+  )}
+  {id === 'customer' && (
+    <>
+      <div class="gt__blanks">
+        {BLANKS.map(([k, label, ph]) => <label class="gt__num"><span>{label}</span><span class="gt__box"><input id={`g-customer-${k}`} data-k={k} type="text" maxlength="90" autocomplete="off" placeholder={ph} /></span></label>)}
+      </div>
+      <p class="gt__state" data-state></p>
+    </>
+  )}
+  {id === 'brand' && (
+    <>
+      <div class="gt__checks">{BRAND_CHECKS.map(([t], i) => <label class="gt__check"><input id={`g-brand-${i}`} type="checkbox" /><span>{t}</span></label>)}</div>
+      <div class="gt__mark"><img src={u('/brand/phoenix-mark.png')} alt="" width="300" height="300" loading="lazy" /><p data-out aria-live="polite"></p></div>
+    </>
+  )}
+  {id === 'infrastructure' && (
+    <>
+      <div class="gt__checks">{LEAKS.map(([t], i) => <label class="gt__check"><input id={`g-infrastructure-${i}`} type="checkbox" /><span>{t}</span></label>)}</div>
+      <div class="gt__bucket">
+        <svg viewBox="0 0 320 330" role="img" aria-label="A bucket that fills as you plug its leaks">
+          <defs>
+            <linearGradient id="gb-fire" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff3b1f" /><stop offset=".5" stop-color="#ff6a13" /><stop offset="1" stop-color="#ffae2b" /></linearGradient>
+            <clipPath id="gb-in"><path d="M42 62 L278 62 L246 292 Q245 300 236 300 L84 300 Q75 300 74 292 Z" /></clipPath>
+          </defs>
+          <path d="M42 62 C50 -28 270 -28 278 62" fill="none" stroke="#17130f" stroke-width="7" />
+          <path d="M42 62 L278 62 L246 292 Q245 300 236 300 L84 300 Q75 300 74 292 Z" fill="#fff" />
+          <g clip-path="url(#gb-in)"><g data-level><path d="M-80 62 q20 -12 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V340 H-80 Z" fill="url(#gb-fire)" /></g></g>
+          <path d="M42 62 L278 62 L246 292 Q245 300 236 300 L84 300 Q75 300 74 292 Z" fill="none" stroke="#17130f" stroke-width="8" stroke-linejoin="round" />
+          <rect x="30" y="50" width="260" height="22" rx="11" fill="#17130f" />
+          {[[102, 266], [218, 266], [160, 238], [96, 206], [224, 206], [160, 172], [88, 138], [232, 138]].map(([x, y]) => (
+            <g data-hole transform={`translate(${x} ${y})`}>
+              <path class="drip" d="M0 6 q7 14 0 20 q-7 -6 0 -20" fill="#ff6a13" />
+              <circle class="hole" r="9" fill="#17130f" />
+              <g class="plug"><circle r="13" fill="#17130f" /><path d="M-6 0 l4 5 l8 -9" fill="none" stroke="#ffae2b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" /></g>
+            </g>
+          ))}
+        </svg>
+        <p data-out aria-live="polite"></p>
+      </div>
+    </>
+  )}
+  {id === 'demand' && (
+    <>
+      <div class="gt__picks">
+        {PICKS.map(([k, q, opts]) => (
+          <fieldset><legend>{q}</legend>
+            <div class="seg" data-drop={drop(opts.map((o) => o[1]))}>{opts.map(([v, l], i) => <><input type="radio" name={`g-${k}`} id={`g-${k}-${v}`} value={v} checked={i === 0} /><label for={`g-${k}-${v}`}>{l}</label></>)}</div>
+          </fieldset>
+        ))}
+      </div>
+      <ol class="gt__chan" data-out aria-live="polite"></ol>
+    </>
+  )}
+</div>
+<style is:global>
+  .gt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 60px); align-items: center; }
+  .gt__nums, .gt__blanks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: end; }
+  .gt__blanks > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .gt__num { display: grid; gap: 6px; font: 600 14px/1.3 var(--body); color: #4a423b; }
+  .gt__box { display: flex; align-items: center; gap: 4px; padding: 0 14px; min-height: 50px; border-radius: 10px; background: #fff; border: 1px solid rgba(0, 0, 0, .2); }
+  .gt__box:focus-within { border-color: #c2410c; box-shadow: 0 0 0 3px rgba(255, 106, 19, .22); }
+  .gt__box b { font-weight: 600; color: #6b625a; }
+  .gt__box--end b { order: 2; }
+  .gt__box input { width: 100%; min-width: 0; min-height: 48px; padding: 0; border: 0; outline: 0; background: none; color: var(--cream-ink); font: 700 17px/1.2 var(--body); font-variant-numeric: tabular-nums; }
+  .gt__box input::placeholder { color: #8d837a; font-weight: 400; }
+  .gt__out > p { margin: 0; font-size: 17px; color: #4a423b; }
+  .gt__out > p + p { margin-top: 14px; }
+  .gt__big { display: block; font: 900 clamp(46px, 6vw, 84px)/.95 var(--display); font-stretch: 108%; letter-spacing: -.02em; color: #d93a10; font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+  .gt strong { color: var(--cream-ink); }
+  .gt__state { margin: 0; font: 700 clamp(22px, 2.3vw, 32px)/1.3 var(--display); color: var(--cream-ink); overflow-wrap: anywhere; }
+  .gt__state span { color: #a19689; }
+  .gt__state span.is-set { color: #d93a10; }
+  .gt__checks { display: grid; gap: 4px; }
+  .gt__check { display: flex; gap: 14px; align-items: center; min-height: 48px; padding: 8px 10px; margin: 0 -10px; border-radius: 10px; font: 600 16px/1.35 var(--body); cursor: pointer; }
+  .gt__check:hover { background: rgba(0, 0, 0, .04); }
+  .gt__check input { flex: none; appearance: none; width: 26px; height: 26px; margin: 0; border-radius: 7px; border: 2px solid #17130f; background: #fff; cursor: pointer; }
+  .gt__check input:checked { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffae2b' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 20px no-repeat #17130f; }
+  .gt__mark, .gt__bucket { display: grid; justify-items: center; gap: 18px; text-align: center; }
+  .gt__mark p, .gt__bucket p { margin: 0; max-width: 34ch; font-size: 17px; line-height: 1.45; color: #4a423b; }
+  .gt__mark b, .gt__bucket b { display: block; margin-bottom: 4px; font: 800 24px/1.15 var(--display); color: var(--cream-ink); }
+  .gt__mark img { width: min(260px, 70%); height: auto; filter: grayscale(calc(1 - var(--ok, 0))) blur(calc((1 - var(--ok, 0)) * 9px)); opacity: calc(.3 + var(--ok, 0) * .7); transition: filter .5s, opacity .5s; }
+  .gt__bucket svg { width: min(290px, 78%); height: auto; overflow: visible; }
+  .gt__bucket [data-level] { transform: translateY(calc((1 - var(--ok, 0)) * 205px + 12px)); transition: transform .9s var(--ease-out); }
+  .gt__bucket .plug { transform: scale(0); transition: transform .35s var(--ease-out); }
+  .gt__bucket .is-plugged .plug { transform: none; }
+  .gt__bucket .drip { animation: gt-drip 1.5s ease-in infinite; }
+  .gt__bucket [data-hole]:nth-of-type(even) .drip { animation-delay: .6s; }
+  .gt__bucket [data-hole]:nth-of-type(3n) .drip { animation-delay: 1s; }
+  .gt__bucket .is-plugged .drip { display: none; }
+  @keyframes gt-drip { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(46px); opacity: 0; } }
+  .gt__picks { display: grid; gap: 24px; }
+  .gt__picks fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .gt__picks legend { margin-bottom: 10px; padding: 0; font: 700 16px/1.3 var(--body); }
+  .section--cream .gt .seg label, .guide-sheet .seg label { color: #4a423b; border-color: rgba(0, 0, 0, .24); }
+  .guide-sheet .seg input:checked + label { color: #140700; border-color: transparent; }
+  .guide-sheet .select { background-color: #fff; color: var(--cream-ink); border-color: rgba(0, 0, 0, .24); background-image: linear-gradient(45deg, transparent 50%, #17130f 50%), linear-gradient(135deg, #17130f 50%, transparent 50%); }
+  .guide-sheet .select option { background: #fff; color: var(--cream-ink); }
+  .gt__chan { margin: 0; padding: 0; list-style: none; }
+  .gt__chan li { padding: 18px 0; border-top: 2px solid #17130f; }
+  .gt__chan li:last-child { border-bottom: 2px solid #17130f; }
+  .gt__chan em { display: block; margin-bottom: 5px; font: 700 14px/1.3 var(--body); color: #b0390a; }
+  .gt__chan b { display: block; font: 800 clamp(20px, 2vw, 26px)/1.15 var(--display); }
+  .gt__chan span { display: block; margin-top: 5px; font-size: 16px; line-height: 1.45; color: #4a423b; }
+  @media (max-width: 900px) { .gt { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 480px) { .gt__blanks { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .gt__bucket .drip { opacity: 1; } }
+</style>
