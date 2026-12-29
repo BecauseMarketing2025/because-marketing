@@ -23,5 +23,6 @@ const sections = [
 ---
 <CalcPage title="Get your Google <em>review link.</em>" seoTitle="Google Review Link Generator" path="/google-review-link-generator" kicker="Google review link generator" lead="Paste your Google Maps address. Get a link that opens your review form, a QR code, a card to print and messages to send." description="Free Google review link generator for small businesses: a direct review link, a QR code, a counter card to print and messages to send." answer={answer} faqs={faqs} sections={sections} cta={{ title: 'Want reviews on autopilot?', text: 'We can set up a review request that goes out after every job. Book a free 15-minute call and we’ll talk it through.' }}>
   <ReviewLink />
-  <Directory slot="after" />
+  {/* Last on the page, so a long list never pushes the tool's own content down. */}
+  <Directory slot="end" />
 </CalcPage>

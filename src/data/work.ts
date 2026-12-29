@@ -203,7 +203,7 @@ export const WORK: CaseStudy[] = [
     industry: 'Commercial fleet leasing',
     location: 'Texas',
     year: '2026',
-    // texasprofleet.com 301s to an unrelated site as of Dec 2026, so no outbound link until that's fixed.
+    url: 'https://www.texasprofleet.com/',
     urlLabel: 'TexasProFleet.com',
     palette: ['#13202d', '#b8893b', '#f4f1ea'],
     mark: 'TPF',

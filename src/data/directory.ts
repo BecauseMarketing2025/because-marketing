@@ -25,13 +25,15 @@ export async function fetchDirectory(endpoint: string, ms = 12000): Promise<List
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/i, '').split(/[/?#:]/)[0].toLowerCase();
 
-/** The list as HTML, grouped by category. Used by the build and by the browser, so both draw it the same way. */
-export function directoryHtml(listings: Listing[]): string {
+const list = (rows: Listing[]) => `<ul>${[...rows].sort((a, b) => a.name.localeCompare(b.name))
+  .map((l) => `<li data-cat="${esc(l.category)}"><a href="${esc(l.url)}" target="_blank" rel="noopener"><strong>${esc(l.name)}</strong><span>${esc(host(l.url))}</span></a></li>`)
+  .join('')}</ul>`;
+
+/** The list as HTML, grouped by category, or as one A to Z list. Used by the build and by the browser, so both draw it the same way. */
+export function directoryHtml(listings: Listing[], sort: 'category' | 'name' = 'category'): string {
+  if (sort === 'name') return listings.length ? `<section class="dir__cat dir__cat--all">${list(listings)}</section>` : '';
   return CATEGORIES.map((c) => {
-    const rows = listings.filter((l) => l.category === c).sort((a, b) => a.name.localeCompare(b.name));
-    if (!rows.length) return '';
-    return `<section class="dir__cat"><h3>${esc(c)}</h3><ul>${rows
-      .map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener"><strong>${esc(l.name)}</strong><span>${esc(host(l.url))}</span></a></li>`)
-      .join('')}</ul></section>`;
+    const rows = listings.filter((l) => l.category === c);
+    return rows.length ? `<section class="dir__cat"><h3>${esc(c)}</h3>${list(rows)}</section>` : '';
   }).join('');
 }
