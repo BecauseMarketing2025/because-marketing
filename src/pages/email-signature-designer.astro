@@ -1,0 +1,68 @@
+---
+import CalcPage from '../components/CalcPage.astro';
+import SignatureDesigner from '../components/calc/SignatureDesigner.astro';
+import Icon from '../components/Icon.astro';
+import { u } from '../data/url';
+import { HUB_LAUNCHED } from '../data/site';
+const answer = {
+  q: 'How do I make a professional email signature for free?',
+  a: 'Pick a design above, type your name, phone and website, and choose your color. Press Copy signature, then paste it into the signature box in Gmail, Outlook or Apple Mail. It’s free, and you only need an account if you want to save it.',
+  points: ['Six designs', 'Moving color line', 'Button and banner that link to your site', 'A short version for replies'],
+};
+const faqs = [
+  { q: 'Is this email signature maker really free?', a: 'Yes. Design it, copy it and use it without an account and without paying. A free account is there if you want to save your signature and come back to change it.' },
+  { q: 'Does it work in Gmail and Outlook?', a: 'The signatures are built the way email programs expect: simple tables, regular web fonts and pictures loaded from our site. They’re made for Gmail, Outlook, Apple Mail and most other programs. Send yourself a test before you use it with customers.' },
+  { q: 'Will the moving line work for everyone?', a: 'Most email programs play it. Some versions of Outlook for Windows show a still line instead, so it looks finished either way.' },
+  { q: 'Do I have to keep “Signature by Because Marketing”?', a: 'No. It’s a small line at the bottom, and there’s a checkbox to turn it off under Small print.' },
+  { q: 'How do I add my photo or logo?', a: 'Paste the web address of a picture that’s already online, such as your headshot or logo on your own website. If you leave it blank, the signature uses your initials.' },
+  { q: 'How do I change my signature later?', a: 'Save it to your free hub. When your phone number or offer changes, open it, edit it, then copy and paste the new version into your email settings.' },
+  { q: 'What happens to what I type?', a: 'It stays in your browser while you design. It’s only sent to us if you create an account and save it.' },
+];
+// Steps checked against each company's own help pages in December 2026. The ids match the pills shown after copying.
+const install = [
+  { id: 'gmail', name: 'Gmail', help: 'https://support.google.com/mail/answer/8395', steps: ['On a computer, open Gmail and click the gear, then See all settings.', 'On the General tab, scroll down to Signature and click Create new. Give it a name.', 'Click in the empty box and paste.', 'Under Signature defaults, choose it for new messages. Do the same with your reply version for replies.', 'Scroll to the bottom and click Save Changes.'], tip: 'If the signature seems to vanish in a reply, Gmail has tucked it under the three dots.' },
+  { id: 'outlook', name: 'Outlook, new or on the web', help: 'https://support.microsoft.com/office/create-an-email-signature-in-outlook-3a139d75-256e-4f0f-8351-e0cc02810b9c', steps: ['Open Settings, then Accounts, then Signatures.', 'Add a new signature and name it.', 'Click in the box and paste.', 'Choose it for new messages, and your reply version for replies and forwards.', 'Click Save.'], tip: 'Use Outlook in a browser and as an app? You may need to add it in both.' },
+  { id: 'classic', name: 'Classic Outlook for Windows', help: 'https://support.microsoft.com/office/create-an-email-signature-in-outlook-3a139d75-256e-4f0f-8351-e0cc02810b9c', steps: ['Start a new email.', 'On the Message tab, click Signature, then Signatures.', 'Click New and name it.', 'Click in the Edit signature box, then press Ctrl and V to paste.', 'Choose it for new messages and for replies, then click OK.'], tip: 'Some versions show the moving line as a still one. That’s normal.' },
+  { id: 'apple', name: 'Apple Mail on a Mac', help: 'https://support.apple.com/guide/mail/cpmlprefsig/mac', steps: ['In Mail, open the Mail menu, then Settings, then Signatures.', 'Pick your email account and click the plus sign.', 'If you see “Always match my default message font,” uncheck it so your colors stay.', 'Delete the sample text and paste.', 'Set Choose Signature to your new one and close the window.'], tip: 'Pictures can look missing in that box. Start a new email to see the real thing.' },
+  { id: 'phone', name: 'iPhone and Android', steps: ['Send yourself an email with your new signature, then open it on your phone.', 'On an iPhone, select and copy the signature.', 'Go to Settings, Apps, Mail, then Signature, and paste.', 'If it turns plain, shake the phone and tap Undo.'], tip: 'The Gmail app only takes plain text. In its Settings, tap your account, then the mobile signature setting, and type your name and number.' },
+  { id: 'yahoo', name: 'Yahoo Mail', help: 'https://help.yahoo.com/kb/SLN36697.html', steps: ['On a computer, open Yahoo Mail and go to Settings.', 'Click Writing email.', 'Turn on the signature switch next to your address.', 'Click in the box and paste.'], tip: 'Yahoo may drop some of the styling. If it does, try the Clean design.' },
+];
+const sections = [
+  { h: 'What to put in a business email signature', html: '<ul><li><strong>Your name, job and business name.</strong> People should know who wrote without opening your website.</li><li><strong>One phone number and one website.</strong> Three numbers make people choose. One makes them call.</li><li><strong>One button.</strong> Book a call, get an estimate or see your work. Pick the step you most want people to take.</li><li><strong>A license number, if your work needs one.</strong> Realtors, contractors and attorneys can add it under Small print. Check your state’s rules for the wording.</li></ul>' },
+  { h: 'Turn everyday email into marketing', html: '<p>Add up the emails you and your team send in a week. Each one can carry a banner for this month’s offer, a link to your reviews or a button to book. Change the banner when the offer changes, and use the same design for the whole team so every email looks like one company.</p><p>Asking for reviews? Make a <a href="/google-review-link-generator">Google review link</a> first, then add it to your social links. Want regular emails that bring customers back? See our <a href="/services/email-marketing">email marketing services</a>. If your logo and colors need work first, start with <a href="/brand">brand design</a>.</p>' },
+];
+---
+<CalcPage noindex={!HUB_LAUNCHED} title="An email signature <em>people notice.</em>" seoTitle="Free Email Signature Designer" path="/email-signature-designer" kicker="Free email signature designer" lead="Pick a design, add your details and copy it into your email. No sign-up needed." description="Free email signature designer for realtors, contractors and small businesses: six designs, a moving color line, a button and a banner. Copy it into Gmail or Outlook." answer={answer} faqs={faqs} sections={sections} cta={{ title: 'Want the whole brand to match?', text: 'We design logos, websites and email that look like one company. Book a free 15-minute call and we’ll talk it through.' }}>
+  <SignatureDesigner />
+  <Fragment slot="after">
+    <section class="section--tight" id="install">
+      <div class="wrap">
+        <h2 class="h2">Add it to your email</h2>
+        <p class="lead">Press Copy signature first, then follow the steps for your email program. Send yourself a test when you’re done.</p>
+        <div class="ins">
+          {install.map((c) => (
+            <div class="card" id={`install-${c.id}`}><h3 class="h3">{c.name}</h3><ol>{c.steps.map((x) => <li>{x}</li>)}</ol><p>{c.tip}</p>{c.help && <p><a href={c.help} target="_blank" rel="noopener">Official help page</a></p>}</div>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="section--tight">
+      <div class="wrap"><a class="hubcta" href={u('/hub')}><span><strong class="h3">Your free marketing hub</strong><span>Save your signatures, watch short training videos and keep every free tool in one place.</span></span><span class="btn btn--fire">Open the hub <Icon name="arrow" /></span></a></div>
+    </section>
+  </Fragment>
+</CalcPage>
+<style>
+  .ins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
+  .ins .card { scroll-margin-top: calc(var(--header-h) + 20px); }
+  .ins .card:target { border-color: var(--fire-2); }
+  .ins h3 { margin: 0 0 14px; }
+  .ins ol { margin: 0 0 14px; padding-left: 20px; display: grid; gap: 8px; line-height: 1.5; color: var(--ink-2); }
+  .ins a { color: var(--fire-3); }
+  .ins p { margin: 0; font-size: 14px; color: var(--muted); }
+  .ins p + p { margin-top: 10px; }
+  .hubcta { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(24px, 3vw, 40px); border-radius: var(--radius-lg); border: 1px solid var(--line-2); background: radial-gradient(80% 140% at 100% 0%, rgba(255, 90, 20, .3), transparent 60%), var(--bg-2); text-decoration: none; }
+  .hubcta strong { display: block; margin-bottom: 8px; }
+  .hubcta > span:first-child > span { color: var(--ink-2); }
+  .hubcta .btn { flex: none; }
+  @media (max-width: 760px) { .ins { grid-template-columns: 1fr; } .hubcta { flex-direction: column; align-items: flex-start; } }
+</style>

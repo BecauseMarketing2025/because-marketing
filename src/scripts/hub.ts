@@ -1,0 +1,222 @@
+// Member accounts for /hub and "Save to my hub" in the signature designer.
+// Accounts live in their own Wix project, "Because Marketing Member Hub", and nowhere else. Wix checks passwords and Google
+// sign-ins; this site never stores a password. Each member can read and change only their own rows (collection permissions
+// "site member author" on HubSignatures and HubProfiles). The client ID below is public by design.
+import type { Signature } from '../data/signature';
+import { readSignature } from '../data/signature';
+
+const API = 'https://www.wixapis.com';
+const CLIENT = 'e707467f-d052-4aa5-9905-12fd8013f5fe';
+const GOOGLE = '0e6a50f5-b523-4e29-990d-f37fa2ffdd69'; // Wix's connection ID for Google
+const CAPTCHA = '6LdoPaUfAAAAAJphvHoUoOob7mx0KDlXyXlgrx5v'; // Wix's own invisible reCAPTCHA key, the one its sign-in accepts
+const KEY = 'bm-hub', FLOW = 'bm-hub-flow';
+
+export type Member = { id: string; email: string; firstName: string };
+export type Saved = { id: string; name: string; design: Signature; updated: string };
+export type Profile = { firstName: string; tips: boolean; watched: string[] };
+type Session = { refresh: string; access: string; until: number; member?: Member };
+
+export class HubError extends Error {
+  constructor(public code: 'password' | 'exists' | 'captcha' | 'code' | 'reset' | 'signedout' | 'network' | 'other', message = code as string) { super(message); }
+}
+const CODES: Record<string, HubError['code']> = { '-19976': 'password', '-19999': 'password', '-19995': 'exists', '-19971': 'captcha', '-19970': 'captcha', '-19973': 'reset' };
+
+async function call(method: string, path: string, body?: unknown, token?: string): Promise<any> {
+  let res: Response;
+  try {
+    res = await fetch(API + path, {
+      method, headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: token } : {}) },
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    });
+  } catch { throw new HubError('network'); }
+  const data = await res.json().catch(() => ({}));
+  if (res.ok) return data;
+  const code = CODES[data?.details?.applicationError?.code] ?? (res.status === 401 ? 'signedout' : 'other');
+  throw new HubError(code, `Wix ${path} returned ${res.status}`);
+}
+
+// ---- Session ----
+const read = (): Session | null => { try { return JSON.parse(localStorage.getItem(KEY) ?? 'null'); } catch { return null; } };
+const write = (s: Session | null) => {
+  try { if (s) localStorage.setItem(KEY, JSON.stringify(s)); else localStorage.removeItem(KEY); } catch { /* private mode: signed in for this page only */ }
+  session = s;
+};
+let session = read();
+const tokens = (t: any, member?: Member): Session => ({ access: t.access_token, refresh: t.refresh_token, until: Date.now() + (t.expires_in - 120) * 1000, member });
+export const signedIn = () => !!session;
+
+let refreshing: Promise<string> | undefined;
+async function access(): Promise<string> {
+  if (!session) throw new HubError('signedout');
+  if (Date.now() < session.until) return session.access;
+  refreshing ??= call('POST', '/oauth2/token', { clientId: CLIENT, grantType: 'refresh_token', refreshToken: session.refresh })
+    .then((t) => { write(tokens({ ...t, refresh_token: t.refresh_token ?? session!.refresh }, session!.member)); return session!.access; })
+    .catch((err) => { if (err.code !== 'network') { write(null); throw new HubError('signedout'); } throw err; })
+    .finally(() => { refreshing = undefined; });
+  return refreshing;
+}
+/** A call as the signed-in member. */
+async function mine(method: string, path: string, body?: unknown) {
+  try { return await call(method, path, body, await access()); } catch (err) {
+    if (err instanceof HubError && err.code === 'signedout') write(null);
+    throw err;
+  }
+}
+
+// ---- Signing in ----
+let visitor: Promise<string> | undefined;
+const visitorToken = () => (visitor ??= call('POST', '/oauth2/token', { clientId: CLIENT, grantType: 'anonymous' }).then((t) => t.access_token).catch((e) => { visitor = undefined; throw e; }));
+const b64 = (b: Uint8Array) => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const random = () => b64(crypto.getRandomValues(new Uint8Array(32)));
+async function pkce() {
+  const verifier = random();
+  return { verifier, challenge: b64(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)))), state: random() };
+}
+async function authorizeUrl(p: Awaited<ReturnType<typeof pkce>>, extra: Record<string, string>): Promise<string> {
+  const { redirectSession } = await call('POST', '/_api/redirects-api/v1/redirect-session', {
+    auth: { authRequest: { clientId: CLIENT, codeChallenge: p.challenge, codeChallengeMethod: 'S256', responseType: 'code', scope: 'offline_access', state: p.state, ...extra } },
+  }, await visitorToken());
+  if (!/^https:\/\//.test(redirectSession?.fullUrl ?? '')) throw new HubError('other', 'No sign-in address');
+  return redirectSession.fullUrl;
+}
+async function finish(code: string, verifier: string, redirectUri?: string) {
+  write(tokens(await call('POST', '/oauth2/token', { clientId: CLIENT, grantType: 'authorization_code', code, codeVerifier: verifier, ...(redirectUri ? { redirectUri } : {}) })));
+  return me();
+}
+/** Trades Wix's session token for this member's own access, through a hidden frame so the visitor stays on the page. */
+async function openSession(sessionToken: string) {
+  const p = await pkce(), url = await authorizeUrl(p, { responseMode: 'web_message', prompt: 'none', sessionToken });
+  const frame = document.createElement('iframe');
+  frame.hidden = true;
+  frame.title = 'Signing in';
+  const code = await new Promise<string>((resolve, reject) => {
+    const done = () => { clearTimeout(timer); removeEventListener('message', hear); frame.remove(); };
+    const hear = (e: MessageEvent) => {
+      if (e.origin !== new URL(url).origin || e.data?.state !== p.state) return;
+      done();
+      if (e.data.code) resolve(e.data.code); else reject(new HubError('other', String(e.data.error ?? 'No code')));
+    };
+    const timer = setTimeout(() => { done(); reject(new HubError('network')); }, 20000);
+    addEventListener('message', hear);
+    frame.src = url;
+    document.body.append(frame);
+  });
+  return finish(code, p.verifier);
+}
+
+let captchaReady: Promise<any> | undefined;
+/** Loads Google's bot check only when somebody starts signing in. */
+export const loadCaptcha = () => (captchaReady ??= new Promise((resolve, reject) => {
+  const s = document.createElement('script');
+  s.src = 'https://www.google.com/recaptcha/enterprise.js?render=explicit';
+  s.onload = () => (window as any).grecaptcha.enterprise.ready(() => resolve((window as any).grecaptcha.enterprise));
+  s.onerror = () => { captchaReady = undefined; s.remove(); reject(new HubError('captcha')); };
+  document.head.append(s);
+}));
+let widget: number | undefined, answer: { resolve: (t: string) => void; reject: (e: Error) => void } | undefined;
+async function captcha(slot: HTMLElement): Promise<string> {
+  const g = await loadCaptcha();
+  widget ??= g.render(slot, {
+    sitekey: CAPTCHA, size: 'invisible', badge: 'inline', theme: 'dark',
+    callback: (t: string) => answer?.resolve(t), 'error-callback': () => answer?.reject(new HubError('captcha')),
+  });
+  return new Promise((resolve, reject) => { answer = { resolve, reject }; g.reset(widget); g.execute(widget); });
+}
+
+let pending = '';
+async function step(res: any): Promise<Member | 'verify' | 'approval'> {
+  if (res.state === 'SUCCESS') return openSession(res.sessionToken);
+  if (res.state === 'REQUIRE_EMAIL_VERIFICATION') { pending = res.stateToken; return 'verify'; }
+  if (res.state === 'REQUIRE_OWNER_APPROVAL') return 'approval';
+  throw new HubError('other', `Unexpected state ${res.state}`);
+}
+export async function signIn(email: string, password: string, slot: HTMLElement) {
+  const token = await captcha(slot);
+  return step(await call('POST', '/_api/iam/authentication/v2/login', { loginId: { email }, password, captchaTokens: [{ InvisibleRecaptcha: token }] }, await visitorToken()));
+}
+export async function signUp(firstName: string, email: string, password: string, slot: HTMLElement) {
+  const token = await captcha(slot);
+  return step(await call('POST', '/_api/iam/authentication/v2/register', { loginId: { email }, password, profile: { firstName, nickname: firstName, privacyStatus: 'PRIVATE' }, captchaTokens: [{ InvisibleRecaptcha: token }] }, await visitorToken()));
+}
+export async function verify(code: string) {
+  try { return await step(await call('POST', '/_api/iam/verification/v1/auth/verify', { code, stateToken: pending }, await visitorToken())); } catch (err) {
+    throw err instanceof HubError && err.code !== 'network' ? new HubError('code') : err;
+  }
+}
+const callback = () => `${location.origin}/hub`;
+export async function sendReset(email: string) {
+  await call('POST', '/_api/iam/recovery/v1/send-email', { email, redirect: { url: callback(), clientId: CLIENT } }, await visitorToken());
+}
+/** Sends the visitor to Google. They come back to /hub, which then sends them on to `returnTo`. */
+export async function google(returnTo: string, tips: boolean) {
+  const p = await pkce(), url = await authorizeUrl(p, { redirectUri: callback(), responseMode: 'fragment', idp: GOOGLE });
+  sessionStorage.setItem(FLOW, JSON.stringify({ verifier: p.verifier, state: p.state, returnTo, tips }));
+  location.assign(url);
+}
+/** Finishes a Google sign-in when Wix brings the visitor back. Null when this isn't one. */
+export async function finishGoogle(): Promise<{ returnTo: string; tips: boolean } | null> {
+  const q = new URLSearchParams(location.hash.slice(1));
+  if (!q.has('state') || !(q.has('code') || q.has('error'))) return null;
+  history.replaceState(null, '', location.pathname + location.search);
+  const flow = JSON.parse(sessionStorage.getItem(FLOW) ?? 'null');
+  sessionStorage.removeItem(FLOW);
+  if (!flow || flow.state !== q.get('state') || !q.get('code')) throw new HubError('other', q.get('error') ?? 'Sign-in state does not match');
+  await finish(q.get('code')!, flow.verifier, callback());
+  // Only ever back to a page of this site.
+  return { returnTo: /^\/(?![/\\])/.test(flow.returnTo) ? flow.returnTo : '/hub', tips: !!flow.tips };
+}
+export function signOut() { write(null); profile = undefined; }
+
+// ---- The member's own things ----
+export async function me(): Promise<Member> {
+  if (session?.member) return session.member;
+  const { member } = await mine('GET', '/members/v1/members/my?fieldsets=FULL');
+  const m = { id: member.id, email: member.loginEmail ?? '', firstName: member.contact?.firstName || member.profile?.nickname?.split(' ')[0] || '' };
+  write({ ...session!, member: m });
+  return m;
+}
+const stamp = (d: any): string => d?.$date ?? d ?? '';
+const query = async (dataCollectionId: string) => (await mine('POST', '/wix-data/v2/items/query', { dataCollectionId, query: { sort: [{ fieldName: '_updatedDate', order: 'DESC' }], paging: { limit: 50 } } })).dataItems ?? [];
+const save = (dataCollectionId: string, id: string | undefined, data: unknown) => mine('POST', '/wix-data/v2/items/save', { dataCollectionId, dataItem: { ...(id ? { id } : {}), data } });
+const remove = (collection: string, id: string) => mine('DELETE', `/wix-data/v2/items/${encodeURIComponent(id)}?dataCollectionId=${collection}`);
+
+export const MAX_SAVED = 25;
+export async function signatures(): Promise<Saved[]> {
+  return (await query('HubSignatures')).map((i: any) => {
+    let design: unknown;
+    try { design = JSON.parse(i.data.design); } catch { /* shown as a blank design */ }
+    return { id: i.id, name: String(i.data.name ?? 'My signature'), design: readSignature(design), updated: stamp(i.data._updatedDate) };
+  });
+}
+export async function saveSignature(name: string, design: Signature, id?: string): Promise<string> {
+  return (await save('HubSignatures', id, { name: name.slice(0, 80), design: JSON.stringify(design) })).dataItem.id;
+}
+export const removeSignature = (id: string) => remove('HubSignatures', id);
+
+let profile: Profile | undefined;
+/** The member's row, made on their first visit. `tips` counts only when they ticked the box themselves. */
+export async function loadProfile(tips = false): Promise<Profile> {
+  const m = await me(), row = (await query('HubProfiles'))[0]?.data;
+  let watched: string[] = [];
+  try { watched = JSON.parse(row?.watched ?? '[]'); } catch { /* start again */ }
+  profile = { firstName: row?.firstName || m.firstName, tips: !!row?.tips || tips, watched: Array.isArray(watched) ? watched : [] };
+  if (!row || (tips && !row.tips)) await updateProfile({});
+  return profile;
+}
+export async function updateProfile(change: Partial<Profile>) {
+  const m = await me();
+  profile = { ...(profile ?? { firstName: m.firstName, tips: false, watched: [] }), ...change };
+  await save('HubProfiles', m.id, { email: m.email, firstName: profile.firstName, tips: profile.tips, watched: JSON.stringify(profile.watched) });
+  return profile;
+}
+/** Removes everything we hold for this member, then the account. */
+export async function deleteAccount() {
+  for (;;) {
+    const rows = await signatures();
+    if (!rows.length) break;
+    await Promise.all(rows.map((s) => removeSignature(s.id)));
+  }
+  await Promise.all((await query('HubProfiles')).map((i: any) => remove('HubProfiles', i.id)));
+  await mine('DELETE', '/members/v1/members/my', {});
+  signOut();
+}
