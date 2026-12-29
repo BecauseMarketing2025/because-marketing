@@ -190,6 +190,9 @@ const FILMS: Video[] = [
 
 const EXP = { href: '/services/explainer-videos', label: 'See all our explainer videos' };
 const EXPLAINERS: Video[] = [
+  { slug: 'website-design-explainer', file: 'explainers/website-design-open-for-business.mp4', captions: '/gallery/explainers/website-design-open-for-business.vtt', thumb: 'explainer-website-design.jpg', seconds: 56, title: 'Open for Business? What Your Website Is Telling People',
+    summary: 'You’re open for business, but your website makes people think otherwise. In under a minute, this illustrated explainer shows what an old, slow or broken website costs you, and what a good one should do instead.',
+    points: ['98% of consumers used the internet to look up local businesses, according to a 2023 BrightLocal survey of US adults.', 'Your website is the one place where you have someone’s full attention.', 'A good website tells your story, shows what makes you different and brings in business.'], next: { href: '/websites', label: 'See our website design' } },
   { slug: 'xtreme-living-explainer', file: 'explainers/xtreme-living-how-it-works.mp4', thumb: 'explainer-xtreme-living.jpg', seconds: 86, title: 'Xtreme Luxury Living: How It Works Explainer',
     summary: 'A line-drawn explainer video that shows how Xtreme Luxury Living’s rental program works. Three homes rise from an empty lot, step by step, from raw land to rent.',
     points: ['One drawing builds across all five steps, so viewers never lose their place.', 'Narration carries the story while short on-screen text holds the details.', 'The same blueprint look as the client’s website.'], next: { href: '/portfolio/xtreme-living', label: 'See the Xtreme Living case study' } },

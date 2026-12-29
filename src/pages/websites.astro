@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import CTA from '../components/CTA.astro';
 import FAQ from '../components/FAQ.astro';
 import Icon from '../components/Icon.astro';
+import ServiceFilm from '../components/ServiceFilm.astro';
 import GraderForm from '../components/GraderForm.astro';
 import { LISTED as WORK } from '../data/work';
 import { Image, getImage } from 'astro:assets';
@@ -70,6 +71,8 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houst
       <div class="card"><p class="big">3</p><p class="muted">platforms: Wix, WordPress, Shopify</p></div>
     </div>
   </section>
+
+  <ServiceFilm slug="website-design-explainer" kicker="Watch: under a minute" title={'You’re open. Does your website <span class="fire-text">say so?</span>'} text="Old, slow, broken or ugly, a website can tell people you’re closed before you ever get a chance to talk to them. Here’s what that costs you, and what your site should be doing instead." />
 
   <section class="section">
     <div class="wrap local">

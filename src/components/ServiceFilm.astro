@@ -1,0 +1,29 @@
+---
+// A service's own explainer video on its page: the video, what it says in one line, and the way to a call.
+import ExplainerPlayer from './ExplainerPlayer.astro';
+import Icon from './Icon.astro';
+import { SITE } from '../data/site';
+import { u } from '../data/url';
+
+const { slug, kicker, title, text } = Astro.props as { slug: string; kicker: string; title: string; text: string };
+---
+<section class="section--tight" aria-labelledby={`sf-${slug}`}>
+  <div class="wrap sf">
+    <div data-reveal="scale"><ExplainerPlayer slug={slug} /></div>
+    <div class="sf__body" data-reveal style="--d:1">
+      <p class="kicker">{kicker}</p>
+      <h2 class="h2" id={`sf-${slug}`} set:html={title} />
+      <p class="muted">{text}</p>
+      <div class="sf__acts">
+        <a class="btn btn--fire" href={SITE.calendly} target="_blank" rel="noopener">Book a 15-min Zoom <Icon name="arrow" /></a>
+        <a class="link-arrow" href={u('/services/explainer-videos')}>Get a video like this <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .sf { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; }
+  .sf__body .h2 { margin: 0 0 16px; font-size: clamp(30px, 3.2vw, 46px); }
+  .sf__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; margin-top: 26px; }
+  @media (max-width: 900px) { .sf { grid-template-columns: 1fr; } }
+</style>

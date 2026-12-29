@@ -1,9 +1,8 @@
 ---
 // The explainer videos we've built, one row per style, on /services/explainer-videos.
-// Each picture links to the video's own page; the script below plays it in place instead, so no <video> tag
-// is on the page until someone presses play (Google flags every page that carries one).
 import Icon from './Icon.astro';
-import { VIDEOS, clock, filePath, type Video } from '../data/videos';
+import ExplainerPlayer from './ExplainerPlayer.astro';
+import { VIDEOS, type Video } from '../data/videos';
 import { u } from '../data/url';
 
 const by = (slug: string): Video => {
@@ -21,6 +20,9 @@ const rows: { slug: string; style: string; client: string; best: string; text: s
   { slug: 'busy-doing-what', style: 'Illustrated story', client: 'Because Marketing',
     text: 'It’s 11:47 PM and he’s still at his desk. We made this one for ourselves, in screen print style art and our own colors.',
     best: 'Brands that want people to feel something first' },
+  { slug: 'website-design-explainer', style: 'Illustrated pitch', client: 'Because Marketing',
+    text: 'You’re open for business, but your website makes people think otherwise. Same screen print art, but this one talks straight to the owner: the problem, the number behind it and the fix.',
+    best: 'Services people know they need but keep putting off' },
   { slug: 'pti-innoshield-explainer', style: '3D product video', client: 'PTI',
     text: 'Pipe insulation wraps itself around rooftop equipment while the benefits count up beside it. No narration needed.',
     best: 'Products that are hard to film where they’re used', also: { slug: 'pti-innotough-explainer', label: 'Watch the indoor version, InnoTough' } },
@@ -34,18 +36,12 @@ const items = rows.map((r) => ({ ...r, v: by(r.slug) }));
   <div class="wrap">
     <div class="xp-head">
       <div><p class="kicker">Explainers we’ve built</p><h2 class="h2" id="xp-title">Find the style that fits you.</h2></div>
-      <p class="muted">Same job, five very different looks. Press play on any of them.</p>
+      <p class="muted">Same job, very different looks. Press play on any of them.</p>
     </div>
     <div class="xp-list">
       {items.map(({ v, ...r }, i) => (
         <article class:list={['xp', { 'xp--flip': i % 2 === 1 }]}>
-          <div class="xp__frame" data-reveal="scale">
-            <a class="xp__poster" href={u(`/videos/${v.slug}`)} data-xp={u(filePath(v))} data-xp-poster={u(`/videos/thumbs/${v.thumb}`)} data-xp-cc={v.captions && u(v.captions)} data-xp-name={v.title} aria-label={`Play ${v.title}, ${clock(v.seconds)}`}>
-              <img src={u(`/videos/thumbs/${v.thumb}`)} alt="" width="1280" height="720" loading={i ? 'lazy' : 'eager'} decoding="async" />
-              <span class="xp__play" aria-hidden="true"></span>
-              <span class="xp__time" aria-hidden="true">{clock(v.seconds)}</span>
-            </a>
-          </div>
+          <div class="xp__media" data-reveal="scale"><ExplainerPlayer slug={v.slug} eager={!i} /></div>
           <div class="xp__body" data-reveal style="--d:1">
             <p class="kicker">{r.client}</p>
             <h3 class="xp__title">{r.style}</h3>
@@ -62,41 +58,13 @@ const items = rows.map((r) => ({ ...r, v: by(r.slug) }));
     </div>
   </div>
 </section>
-<script>
-  document.querySelectorAll<HTMLAnchorElement>('[data-xp]').forEach((a) => {
-    a.addEventListener('click', (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      document.querySelectorAll<HTMLVideoElement>('.xp__frame video').forEach((x) => x.pause());
-      const v = document.createElement('video');
-      v.controls = true; v.playsInline = true; v.poster = a.dataset.xpPoster || ''; v.src = a.dataset.xp || '';
-      v.setAttribute('aria-label', a.dataset.xpName || 'Explainer video');
-      if (a.dataset.xpCc) { const t = document.createElement('track'); t.kind = 'captions'; t.srclang = 'en'; t.label = 'English'; t.src = a.dataset.xpCc; v.append(t); }
-      v.addEventListener('play', () => document.querySelectorAll<HTMLVideoElement>('.xp__frame video').forEach((x) => { if (x !== v) x.pause(); }));
-      a.replaceWith(v);
-      v.focus({ preventScroll: true });
-      v.play().catch(() => {});
-    });
-  });
-</script>
 <style>
   .xp-head { display: grid; grid-template-columns: 1fr minmax(0, 380px); gap: 20px 48px; align-items: end; margin-bottom: clamp(32px, 4.5vw, 56px); }
   .xp-head .h2, .xp-head > p { margin-bottom: 0; }
   .xp-list { display: grid; gap: clamp(56px, 7.5vw, 104px); }
   .xp { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; }
   .xp--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
-  .xp--flip .xp__frame { order: 2; }
-  .xp__frame { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; background: #000; border: 1px solid var(--line-2); box-shadow: 0 50px 100px -50px rgba(255, 90, 20, .4), var(--shadow); }
-  .xp__poster { position: absolute; inset: 0; display: block; }
-  .xp__poster:focus-visible { outline: 3px solid var(--fire-3); outline-offset: -5px; }
-  .xp__poster img, .xp__frame :global(video) { width: 100%; height: 100%; display: block; object-fit: cover; }
-  .xp__frame :global(video) { object-fit: contain; background: #000; }
-  .xp__poster img { transition: transform 1s var(--ease-out); }
-  .xp__poster:hover img { transform: scale(1.025); }
-  .xp__play { position: absolute; left: 50%; top: 50%; width: clamp(60px, 7vw, 88px); aspect-ratio: 1; margin: calc(clamp(60px, 7vw, 88px) / -2) 0 0 calc(clamp(60px, 7vw, 88px) / -2); border-radius: 50%; background: var(--fire); box-shadow: 0 14px 40px rgba(0, 0, 0, .45); transition: transform .3s var(--ease-out); }
-  .xp__play::after { content: ''; position: absolute; left: 39%; top: 30%; width: 31%; height: 40%; background: #140700; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-  .xp__poster:hover .xp__play { transform: scale(1.08); }
-  .xp__time { position: absolute; right: 14px; bottom: 14px; padding: 6px 9px; border-radius: 8px; background: rgba(0, 0, 0, .78); color: #fff; font: 700 13px/1 var(--body); }
+  .xp--flip .xp__media { order: 2; }
   .xp__body .kicker { margin-bottom: 10px; }
   .xp__title { font: 900 clamp(28px, 3vw, 42px)/1.02 var(--display); font-stretch: 110%; text-transform: uppercase; margin: 0 0 14px; }
   .xp__best { display: flex; gap: 10px; margin: 18px 0 0; }
@@ -107,7 +75,6 @@ const items = rows.map((r) => ({ ...r, v: by(r.slug) }));
   @media (max-width: 900px) {
     .xp-head, .xp, .xp--flip { grid-template-columns: 1fr; }
     .xp { gap: 22px; }
-    .xp--flip .xp__frame { order: 0; }
+    .xp--flip .xp__media { order: 0; }
   }
-  @media (prefers-reduced-motion: reduce) { .xp__poster img, .xp__play { transition: none; } }
 </style>
