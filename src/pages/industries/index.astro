@@ -14,7 +14,7 @@ const galImgs = import.meta.glob<{ default: ImageMetadata }>('../../assets/galle
 const path = '/industries';
 const crumbs = [{ name: 'Industries', href: path }];
 const faqs = [
-  { q: 'Do you specialize in one industry?', a: 'No. Because Marketing works across home services, healthcare, real estate, retail, ecommerce, consumer brands, B2B and nonprofits. What carries across is the method: know the buyer, show up where they search and follow up fast. Our sister company, Bedhead Marketing, focuses on bedding brands.' },
+  { q: 'Do you specialize in one industry?', a: 'No. Because Marketing works across home services, healthcare, real estate, retail, ecommerce, consumer brands, B2B, nonprofits, faith-based organizations and education. What carries across is the method: know the buyer, show up where they search and follow up fast. Our sister company, Bedhead Marketing, focuses on bedding brands.' },
   { q: 'My industry isn’t listed. Can you still help?', a: 'Very likely. These are the industries we see most, not the only ones. Book a free 15-minute call and we’ll tell you honestly whether we’re a fit.' },
   { q: 'Do you work with businesses outside Houston?', a: 'Yes. We serve the Houston area, including Katy, Cypress and Sugar Land, in person, and businesses across the United States remotely.' },
 ];
@@ -23,12 +23,12 @@ const ld = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 ---
-<Base title="Industries We Serve | Marketing by Industry" description="Marketing playbooks for home services, therapists, builders, real estate, retail, ecommerce, consumer brands, B2B, authors and nonprofits from a Houston marketing agency." path={path} crumbs={crumbs} jsonLd={ld}>
+<Base title="Industries We Serve | Marketing by Industry" description="Marketing playbooks for home services, therapists, builders, real estate, retail, ecommerce, consumer brands, B2B, authors, nonprofits, ministries and schools from a Houston marketing agency." path={path} crumbs={crumbs} jsonLd={ld}>
   <PageHero kicker="Industries" title="Your industry. <em>Your buyers.</em>" lead="Every industry buys differently. A plumber’s customer decides in minutes; a builder’s takes months. Pick yours to see what works, what it usually costs in attention and where we’d start." crumbs={crumbs}>
     <div class="btn-row" data-reveal style="--d:3"><a class="btn btn--fire" href="#industries">Find your industry <Icon name="arrow" /></a><a class="btn btn--ghost" href={u('/services/small-business-marketing')}>Small business marketing</a></div>
   </PageHero>
 
-  <QuickAnswer q="Does marketing change by industry?" a="Yes. The basics are the same everywhere (a clear brand, a website that converts, a strong Google presence and fast follow-up), but the channel mix changes a lot. Emergency trades win on Google Maps and pay-per-lead ads, healthcare on careful SEO, builders and brands on visuals, B2B on sales materials and nonprofits on stories and email." />
+  <QuickAnswer q="Does marketing change by industry?" a="Yes. The basics are the same everywhere (a clear brand, a website that converts, a strong Google presence and fast follow-up), but the channel mix changes a lot. Emergency trades win on Google Maps and pay-per-lead ads, healthcare on careful SEO, builders and brands on visuals, B2B on sales materials, nonprofits and ministries on stories and email, and schools on trust, tours and proof." />
 
   <section class="section--tight" id="industries">
     <div class="wrap grid grid-3">
