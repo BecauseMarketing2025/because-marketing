@@ -4,7 +4,7 @@
 import Base from '../../layouts/Base.astro';
 import CTA from '../../components/CTA.astro';
 import Icon from '../../components/Icon.astro';
-import { SITE } from '../../data/site';
+import { HUB_LAUNCHED, SITE } from '../../data/site';
 import { SHOP } from '../../data/shop';
 import { u } from '../../data/url';
 ---
@@ -17,6 +17,8 @@ import { u } from '../../data/url';
         <ul class="or__next">
           <li data-download hidden><Icon name="mail" /><span><b>Your download link is in your email.</b> It’s in its own message and works for 30 days. If you don’t see it in a few minutes, check your spam folder.</span></li>
           <li data-printed hidden><Icon name="bag" /><span><b>Your order is printed just for you.</b> The delivery estimate is on each item’s page.</span></li>
+          <li data-saved hidden><Icon name="hub" /><span><b>It’s saved in <a href={u('/hub#purchases')}>your hub</a>.</b> Look back at it any time.</span></li>
+          {HUB_LAUNCHED && <li data-join hidden><Icon name="hub" /><span><b><a href={u('/hub#purchases')}>Keep this order in a free hub account</a>.</b> You also get free video training and every tool we make.</span></li>}
           <li><Icon name="phone" /><span><b>Questions?</b> Call or text <a href={SITE.phoneHref}>{SITE.phone}</a>.</span></li>
         </ul>
         <div class="btn-row">
@@ -60,6 +62,7 @@ import { u } from '../../data/url';
 <script>
   import { loadOrder } from '../../scripts/wix-store';
   import { orderPlaced } from '../../scripts/cart';
+  import { keepPurchase } from '../../scripts/hub';
 
   const box = document.querySelector<HTMLElement>('[data-order]')!;
   const el = (name: string) => box.querySelector<HTMLElement>(`[data-${name}]`)!;
@@ -83,5 +86,6 @@ import { u } from '../../data/url';
       return row;
     }));
     el('card').hidden = false;
+    keepPurchase({ id, number, total, date: new Date().toISOString(), items }).then((saved) => { const row = box.querySelector<HTMLElement>(saved ? '[data-saved]' : '[data-join]'); if (row) row.hidden = false; });
   }).catch(console.error);
 </script>
