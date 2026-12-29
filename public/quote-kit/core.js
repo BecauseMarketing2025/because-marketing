@@ -221,7 +221,7 @@ const spot = (i) => { const c = (v, d, a, b) => Math.min(b, Math.max(a, v === un
 const picHTML = (i, o) => { const s = picSrc(i, o), p = spot(i); return s ? `<span class="pic"><img src="${esc(s)}" alt="" style="object-position:${p.x}% ${p.y}%;transform-origin:${p.x}% ${p.y}%;transform:scale(${p.z})"></span>` : '<span class="pic no"></span>'; };
 /** The pictures Brandon uploaded that this quote uses. */
 const upPics = (q) => [...new Set((q.items || []).map(picOf).filter((p) => p[0] === 'u').map((p) => p.slice(2)))];
-const LOOK = { svc: 'first', lines: 'closed', big: true };
+const LOOK = { svc: 'none', lines: 'open', big: true };
 const look = (q) => ({ ...LOOK, ...(q.look || {}) });
 
 const first = (q) => String(q.client?.name || '').trim().split(/\s+/)[0] || '';
