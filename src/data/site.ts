@@ -125,7 +125,7 @@ export const EXPLAINERS_LINK = {
 export const HUB_LAUNCHED: boolean = true;
 export const GRADER = '/website-grader';
 export const PHONE_WORDS = '/what-does-my-phone-number-spell';
-// The Tools menu's columns, two or three each; every tool below except the grader (it has the banner) names its `group`.
+// The Tools menu's columns, three or four each; every tool below except the grader (it has the banner) names its `group`.
 export const TOOL_GROUPS = ['Budget & brand', 'Channels', 'Website & SEO', 'Maps & AI search'] as const;
 export const TOOLS = [
   { href: GRADER, name: 'Website Grader', blurb: 'Enter your web address. Get a grade and your top fixes.', icon: 'bolt' },
@@ -138,6 +138,7 @@ export const TOOLS = [
   ...(HUB_LAUNCHED ? [{ href: '/email-signature-designer', name: 'Email Signature Designer', blurb: 'Six bold designs to copy into Gmail or Outlook.', icon: 'mail', group: 'Channels' }] as const : []),
   { href: '/qr-code-generator', name: 'QR Code Generator', blurb: 'Free codes in your colors. See how many people scan them.', icon: 'qr', group: 'Channels' },
   { href: '/seo-traffic-value-calculator', name: 'SEO Traffic Value Calculator', short: 'SEO Calculator', blurb: 'What ranking higher on Google is worth.', icon: 'search', group: 'Website & SEO' },
+  { href: '/local-seo-audit', name: 'Local SEO Audit', blurb: 'One score for how easily nearby customers can find you.', icon: 'target', group: 'Maps & AI search' },
   { href: '/aeo-readiness-score', name: 'AEO Readiness Score', blurb: 'Will ChatGPT and Google’s AI recommend you?', icon: 'ai', group: 'Maps & AI search' },
   { href: '/google-review-link-generator', name: 'Google Review Link Generator', short: 'Google Review Link', blurb: 'A review link, QR code and counter card in seconds.', icon: 'star', group: 'Maps & AI search' },
   { href: '/google-review-link-generator#directory', name: 'Free Backlink Generator', short: 'Free Backlink', blurb: 'Get your business listed on our site with a link to yours.', icon: 'link', group: 'Website & SEO' },
