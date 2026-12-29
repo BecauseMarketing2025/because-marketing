@@ -38,4 +38,5 @@ export const wildcardRedirects = [
   ['/profile/*', '/about'],
   // Links to the guide's PDF in older emails: it's a shop download now.
   ['/guides/because-marketing-strategy-guide.pdf', '/shop/marketing-strategy-guide'],
+  ['/email/marketing-strategy-guide.pdf', '/shop/marketing-strategy-guide'],
 ];
