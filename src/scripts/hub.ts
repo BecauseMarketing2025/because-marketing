@@ -1,7 +1,7 @@
 // Member accounts for /hub and "Save to my hub" in the signature designer.
 // Accounts live in their own Wix project, "Because Marketing Member Hub", and nowhere else. Wix checks passwords and Google
 // sign-ins; this site never stores a password. Each member can read and change only their own rows (collection permissions
-// "site member author" on HubSignatures and HubProfiles). The client ID below is public by design.
+// "site member author" on HubSignatures, HubProfiles and HubOrders). The client ID below is public by design.
 import type { Signature } from '../data/signature';
 import { readSignature } from '../data/signature';
 
@@ -201,6 +201,36 @@ export async function guidePdf(): Promise<string> {
   return link;
 }
 
+// ---- Purchases ----
+// Wix lets a buyer's browser read an order only for a short while after checkout, so the thank-you page keeps a copy of what was
+// bought (never the address or payment). Signed in, it goes straight to the member's own list. Otherwise it waits in this browser
+// and the hub asks whether it's theirs, because somebody else may use the same computer.
+export type Purchase = { id: string; number: string; total: string; date: string; items: { product: string; name: string; choice: string; quantity: number; price: string; image: string }[] };
+const WAITING = 'bm-hub-orders', KEEP = 30 * 864e5;
+const readPurchase = (x: any): Purchase | null => (x && typeof x.id === 'string' && Array.isArray(x.items) ? {
+  id: x.id, number: String(x.number ?? ''), total: String(x.total ?? ''), date: String(x.date ?? ''),
+  items: x.items.map((i: any) => ({ product: String(i?.product ?? ''), name: String(i?.name ?? ''), choice: String(i?.choice ?? ''), quantity: Number(i?.quantity) || 1, price: String(i?.price ?? ''), image: /^https:\/\//.test(i?.image) ? i.image : '' })),
+} : null);
+const parse = (s: unknown) => { try { return JSON.parse(String(s)); } catch { return null; } };
+export const waitingPurchases = (): Purchase[] => {
+  let list: unknown;
+  try { list = parse(localStorage.getItem(WAITING)); } catch { /* private window */ }
+  return (Array.isArray(list) ? list : []).map(readPurchase).filter((p): p is Purchase => !!p && Date.now() - +new Date(p.date) < KEEP);
+};
+const keepWaiting = (list: Purchase[]) => { try { if (list.length) localStorage.setItem(WAITING, JSON.stringify(list)); else localStorage.removeItem(WAITING); } catch { /* private window */ } };
+export const letGo = (id: string) => keepWaiting(waitingPurchases().filter((p) => p.id !== id));
+export async function savePurchase(p: Purchase) {
+  await save('HubOrders', p.id, { orderId: p.id, order: JSON.stringify(p) });
+  letGo(p.id);
+}
+/** Called by the thank-you page. Says whether it's already in the member's hub. */
+export async function keepPurchase(p: Purchase): Promise<boolean> {
+  keepWaiting([p, ...waitingPurchases().filter((x) => x.id !== p.id)]);
+  if (!signedIn()) return false;
+  try { await savePurchase(p); return true; } catch (err) { console.warn('Hub:', err); return false; }
+}
+export const purchases = async (): Promise<Purchase[]> => (await query('HubOrders')).map((i: any) => readPurchase(parse(i.data.order))).filter((p: Purchase | null): p is Purchase => !!p).sort((a: Purchase, b: Purchase) => b.date.localeCompare(a.date));
+
 let profile: Profile | undefined;
 /** The member's row, made on their first visit. `tips` counts only when they ticked the box themselves. */
 export async function loadProfile(tips = false): Promise<Profile> {
@@ -223,6 +253,11 @@ export async function deleteAccount() {
     const rows = await signatures();
     if (!rows.length) break;
     await Promise.all(rows.map((s) => removeSignature(s.id)));
+  }
+  for (;;) {
+    const rows = await query('HubOrders');
+    if (!rows.length) break;
+    await Promise.all(rows.map((i: any) => remove('HubOrders', i.id)));
   }
   await Promise.all((await query('HubProfiles')).map((i: any) => remove('HubProfiles', i.id)));
   await mine('DELETE', '/members/v1/members/my', {});
