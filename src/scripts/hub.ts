@@ -4,6 +4,8 @@
 // "site member author" on HubSignatures, HubProfiles and HubOrders). The client ID below is public by design.
 import type { Signature } from '../data/signature';
 import { readSignature } from '../data/signature';
+import { BLANK_BUSINESS, readBusiness, type Business } from '../data/business';
+import { cleanFavs, favs, setFavs } from './fav-store';
 
 const API = 'https://www.wixapis.com';
 const CLIENT = 'e707467f-d052-4aa5-9905-12fd8013f5fe';
@@ -13,7 +15,7 @@ const KEY = 'bm-hub', FLOW = 'bm-hub-flow';
 
 export type Member = { id: string; email: string; firstName: string };
 export type Saved = { id: string; name: string; design: Signature; updated: string };
-export type Profile = { firstName: string; tips: boolean; watched: string[] };
+export type Profile = { firstName: string; tips: boolean; watched: string[]; business: Business; favorites: string[] };
 type Session = { refresh: string; access: string; until: number; member?: Member };
 
 export class HubError extends Error {
@@ -166,7 +168,7 @@ export async function finishGoogle(): Promise<{ returnTo: string; tips: boolean 
   // Only ever back to a page of this site.
   return { returnTo: /^\/(?![/\\])/.test(flow.returnTo) ? flow.returnTo : '/hub', tips: !!flow.tips };
 }
-export function signOut() { write(null); profile = undefined; }
+export function signOut() { write(null); setFavs([], ''); }
 
 // ---- The member's own things ----
 export async function me(): Promise<Member> {
@@ -177,7 +179,7 @@ export async function me(): Promise<Member> {
   return m;
 }
 const stamp = (d: any): string => d?.$date ?? d ?? '';
-const query = async (dataCollectionId: string) => (await mine('POST', '/wix-data/v2/items/query', { dataCollectionId, query: { sort: [{ fieldName: '_updatedDate', order: 'DESC' }], paging: { limit: 50 } } })).dataItems ?? [];
+const query = async (dataCollectionId: string) => (await mine('POST', '/wix-data/v2/items/query', { dataCollectionId, query: { sort: [{ fieldName: '_updatedDate', order: 'DESC' }], paging: { limit: 50 } }, consistentRead: true })).dataItems ?? [];
 const save = (dataCollectionId: string, id: string | undefined, data: unknown) => mine('POST', '/wix-data/v2/items/save', { dataCollectionId, dataItem: { ...(id ? { id } : {}), data } });
 const remove = (collection: string, id: string) => mine('DELETE', `/wix-data/v2/items/${encodeURIComponent(id)}?dataCollectionId=${collection}`);
 
@@ -231,21 +233,39 @@ export async function keepPurchase(p: Purchase): Promise<boolean> {
 }
 export const purchases = async (): Promise<Purchase[]> => (await query('HubOrders')).map((i: any) => readPurchase(parse(i.data.order))).filter((p: Purchase | null): p is Purchase => !!p).sort((a: Purchase, b: Purchase) => b.date.localeCompare(a.date));
 
-let profile: Profile | undefined;
-/** The member's row, made on their first visit. `tips` counts only when they ticked the box themselves. */
-export async function loadProfile(tips = false): Promise<Profile> {
-  const m = await me(), row = (await query('HubProfiles'))[0]?.data;
-  let watched: string[] = [];
-  try { watched = JSON.parse(row?.watched ?? '[]'); } catch { /* start again */ }
-  profile = { firstName: row?.firstName || m.firstName, tips: !!row?.tips || tips, watched: Array.isArray(watched) ? watched : [] };
-  if (!row || (tips && !row.tips)) await updateProfile({});
-  return profile;
+// ---- The member's row: name, business profile, favorites and progress ----
+/** The row as it is now. Read again before every change, so two open tabs don't undo each other. */
+async function readRow(): Promise<{ profile: Profile; isNew: boolean }> {
+  const m = await me(), row = (await query('HubProfiles'))[0]?.data, watched = parse(row?.watched ?? '[]');
+  return { isNew: !row, profile: {
+    firstName: row?.firstName || m.firstName, tips: !!row?.tips, watched: Array.isArray(watched) ? watched : [],
+    business: row?.business ? readBusiness(parse(row.business)) : { ...BLANK_BUSINESS }, favorites: cleanFavs(parse(row?.favorites ?? '[]')),
+  } };
 }
-export async function updateProfile(change: Partial<Profile>) {
-  const m = await me();
-  profile = { ...(profile ?? { firstName: m.firstName, tips: false, watched: [] }), ...change };
-  await save('HubProfiles', m.id, { email: m.email, firstName: profile.firstName, tips: profile.tips, watched: JSON.stringify(profile.watched) });
-  return profile;
+let queue: Promise<unknown> = Promise.resolve();
+function change(next: (p: Profile, isNew: boolean) => Partial<Profile> | null): Promise<Profile> {
+  const run = queue.catch(() => {}).then(async () => {
+    const m = await me(), { profile, isNew } = await readRow(), diff = next(profile, isNew);
+    if (!diff) return profile;
+    const p = { ...profile, ...diff };
+    await save('HubProfiles', m.id, { email: m.email, firstName: p.firstName, tips: p.tips, watched: JSON.stringify(p.watched), business: JSON.stringify(p.business), favorites: JSON.stringify(p.favorites) });
+    return p;
+  });
+  queue = run;
+  return run;
+}
+export const updateProfile = (diff: Partial<Profile>) => change(() => diff);
+export const saveFavorite = (slug: string, on: boolean) => change((p) => ({ favorites: cleanFavs(on ? [slug, ...p.favorites] : p.favorites.filter((s) => s !== slug)) }));
+/** The member's row, made on their first visit. `tips` counts only when they ticked the box themselves. Hearts tapped before
+    signing in join the ones in their hub. */
+export async function loadProfile(tips = false): Promise<Profile> {
+  const m = await me(), here = favs(), extra = here.of ? [] : here.slugs;
+  const p = await change((now, isNew) => {
+    const favorites = cleanFavs([...extra, ...now.favorites]), grew = favorites.length > now.favorites.length;
+    return isNew || (tips && !now.tips) || grew ? { tips: now.tips || tips, favorites } : null;
+  });
+  setFavs(p.favorites, m.id);
+  return p;
 }
 /** Removes everything we hold for this member, then the account. */
 export async function deleteAccount() {
