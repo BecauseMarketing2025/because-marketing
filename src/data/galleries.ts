@@ -132,6 +132,51 @@ export const GALLERIES: Record<string, Gallery> = {
 
 /** Extra pictures on a case study page (/portfolio/<slug>), under the write-up. */
 export const CASE_GALLERIES: Record<string, Gallery> = {
+  'my-dog-can-preach': {
+    title: 'Two books, one home',
+    lead: 'The devotional that started it and the children’s book that followed.',
+    items: [
+      { img: 'mydog-books.jpg', size: 'wide', alt: 'Stack of My Dog Can Preach books with a black dog on the cover', caption: 'My Dog Can Preach, the first book' },
+      { img: 'gift-books.jpg', alt: 'The Greatest Gift children’s book with a boy carrying a puppy in his backpack', caption: 'The Greatest Gift' },
+      { img: 'gift-home.jpg', size: 'full', alt: 'The Greatest Gift home page with an illustrated boy, his puppy and the three wise men', caption: 'The children’s book gets its own illustrated home page' },
+    ],
+  },
+  'etj-ministries': {
+    title: 'More from the site',
+    items: [
+      { img: 'etjm-services.jpg', size: 'full', alt: 'ETJ Ministries services: standard operating procedures and comprehensive counseling program support', caption: 'Services, sorted by what churches ask for' },
+      { img: 'etjm-involved.jpg', size: 'full', alt: 'ETJ Ministries Get Involved section with Give and Learn cards', caption: 'Give or learn: two clear ways in' },
+    ],
+  },
+  'etj-consulting': {
+    title: 'More from the site',
+    items: [
+      { img: 'etjc-journey.jpg', size: 'full', alt: 'Choose Your Journey section with buttons for mental health professionals, administrators, district leaders and partners', caption: 'Pick your role, get your steps' },
+      { img: 'etjc-map.jpg', size: 'full', alt: 'Interactive map of the United States with colored pins for projects, education, employment and speaking', caption: 'An interactive map of national experience' },
+      { img: 'etjc-expertise.jpg', size: 'full', alt: 'Areas of Expertise tabs for counseling, threat assessment, software and partner services', caption: 'Expertise in tabs, with detail when you want it' },
+    ],
+  },
+  'safe-and-sound-schools': {
+    title: 'More from the site',
+    items: [
+      { img: 'safe-framework.jpg', size: 'full', alt: 'Rethinking School Safety Together: six connected parts of the Safe and Sound Schools framework', caption: 'The school safety framework, on one screen' },
+    ],
+  },
+  'averted-school-violence': {
+    title: 'More from the site',
+    items: [
+      { img: 'asv-submit.jpg', size: 'full', alt: 'Submit an Incident page explaining the anonymous four-part form', caption: 'Reporting is anonymous and takes under 15 minutes' },
+      { img: 'asv-register.jpg', size: 'full', alt: 'Register for ASV form asking for agency, job title and professional affiliation', caption: 'Access is free, and every request is reviewed' },
+    ],
+  },
+  'my-place-early-learning': {
+    title: 'More of the work',
+    items: [
+      { img: 'myplace-virtual-tour.jpg', size: 'full', alt: 'Hand holding a phone in front of the My Place building with the words Virtual Tour', caption: 'A 360° tour for parents who can’t visit during the day' },
+      { img: 'myplace-panels.jpg', size: 'full', alt: 'Four panels: request a brochure, book a tour, get started and happiness guaranteed', caption: 'Four next steps for parents' },
+      { img: 'myplace-aquarium.jpg', size: 'full', alt: 'My Place home page slide titled Explore the World with a coral aquarium', caption: 'The aquatic room, front and center' },
+    ],
+  },
   'austin-custom-pools': {
     title: 'More from the site',
     lead: 'Watch a pool get built, turn on the lights and see the first photo break into the services.',

@@ -24,7 +24,7 @@
     },
     {
       "source": "/etj",
-      "destination": "/portfolio",
+      "destination": "/portfolio/etj-consulting",
       "permanent": true
     },
     {
@@ -114,6 +114,11 @@
     },
     {
       "source": "/guides/because-marketing-strategy-guide.pdf",
+      "destination": "/shop/marketing-strategy-guide",
+      "permanent": true
+    },
+    {
+      "source": "/email/marketing-strategy-guide.pdf",
       "destination": "/shop/marketing-strategy-guide",
       "permanent": true
     }

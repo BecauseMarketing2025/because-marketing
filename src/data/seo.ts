@@ -86,7 +86,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
   // Pages whose own description runs past what Google shows
   '/about/stephen-ferguson': { description: 'Stephen Ferguson is a Because Marketing partner and co-founder of Bedhead Marketing. He rose from top mattress salesperson to head buyer at Mattress Firm.' },
   '/contact': { description: 'Call, email or book a 15-minute call with Because Marketing in Houston, TX. Or send a quick note and we’ll reply within one business day.' },
-  '/industries': { description: 'Marketing playbooks by industry: home services, therapists, builders, real estate, retail, ecommerce, B2B, authors and nonprofits. Houston marketing agency.' },
+  '/industries': { description: 'Marketing playbooks by industry: home services, therapists, builders, real estate, retail, ecommerce, B2B, authors, nonprofits, faith-based and education. Houston agency.' },
   '/industries/authors-creators': { description: 'Book and creator marketing: author websites, launch campaigns, email lists, Amazon and social ads, video and media kits for authors and speakers.' },
   '/industries/b2b-industrial': { description: 'Houston industrial marketing agency for energy, manufacturing, equipment and B2B service companies: websites, sales materials, SEO and lead follow-up.' },
   '/industries/ecommerce-shopify': { description: 'Ecommerce marketing for Shopify and online stores: store design, product pages, Google Shopping, email flows and SEO that grow sales and repeat orders.' },
