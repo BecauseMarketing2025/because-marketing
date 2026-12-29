@@ -1,0 +1,11 @@
+/* The letter keys of the phone number tool (scripts/phone-tiles.ts), on its page and on the hub. */
+.ptiles { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.ptiles span { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(30px, 3.4vw, 46px); gap: 5px; }
+.ptiles i { display: grid; align-content: center; justify-items: center; gap: 3px; height: clamp(50px, 5vw, 66px); border-radius: 10px; font-style: normal; background: var(--bg-3); border: 1px solid var(--line); color: var(--muted); }
+.ptiles i.on { background: var(--fire); border-color: transparent; color: #140700; }
+.ptiles b { font: 900 clamp(20px, 2.1vw, 28px)/1 var(--display); }
+.ptiles small { font: 800 11px/1 var(--body); }
+.ptiles small:empty { display: none; }
+@media (max-width: 900px) { .ptiles span { grid-auto-columns: minmax(0, 42px); } }
+@media (prefers-reduced-motion: no-preference) { .ptiles i.on { animation: ptFlip .5s calc(var(--i) * 45ms) var(--ease-out) backwards; } }
+@keyframes ptFlip { from { transform: rotateX(90deg); opacity: 0; } }

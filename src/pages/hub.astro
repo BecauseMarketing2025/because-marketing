@@ -8,9 +8,10 @@ import Icon from '../components/Icon.astro';
 import GraderCallout from '../components/GraderCallout.astro';
 import StoreRack from '../components/StoreRack.astro';
 import ToolArt from '../components/hub/ToolArt.astro';
+import PhoneWidget from '../components/hub/PhoneWidget.astro';
 import SignIn from '../components/hub/SignIn.astro';
 import { HUB, TRACKS } from '../data/hub';
-import { GRADER, SITE, TOOLS } from '../data/site';
+import { GRADER, PHONE_WORDS, SITE, TOOLS } from '../data/site';
 import { GUIDE_LIVE, GUIDE_LOCK } from '../data/guide';
 import { GUIDE, PRODUCTS, shopVisible } from '../data/shop';
 import { FIELDS, LINKS } from '../data/business';
@@ -28,8 +29,8 @@ const pitch = [
 // Kept out of the buttons' own attributes: ad and content blockers hide things by the words in those ("billboard").
 const films = Object.fromEntries(lessons.map((v) => [v.slug, { src: u(filePath(v)), cc: v.captions ? u(v.captions) : '', poster: u(v.kind === 'explainer' ? cardImg(v) : `/videos/thumbs/${v.poster}`), tall: !!v.vertical, title: v.title, text: v.summary, next: u(v.next.href), nextLabel: v.next.label }]));
 const small = (v: (typeof lessons)[number]) => u(v.kind === 'explainer' ? cardImg(v).replace('.jpg', '-s.jpg') : cardImg(v));
-// The grader has its own banner, and the signature designer has the top of the page.
-const tools = TOOLS.filter((t) => t.href !== GRADER && t.href !== '/email-signature-designer');
+// The grader has its own banner, the signature designer has the top of the page, and the phone number tool works right there.
+const tools = TOOLS.filter((t) => t.href !== GRADER && t.href !== '/email-signature-designer' && t.href !== PHONE_WORDS);
 const nav = [['guide', 'Guide'], ['profile', 'My profile'], ['signatures', 'Signatures'], ['reviews-page', 'Reviews page'], ['training', 'Training'], ['tools', 'Tools'], ...(shopVisible ? [['favorites', 'Favorites']] : []), ['purchases', 'Purchases']];
 const builders = [
   ['WordPress', 'Add a new page, then add a Custom HTML block. Paste the code and publish.'],
@@ -179,6 +180,7 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
           <h2 class="h2">Free tools</h2>
           <GraderCallout variant="strip" place="hub" />
           <GraderCallout variant="card" place="hub" />
+          <PhoneWidget />
           <div class="hub__tools">
             {tools.map((t) => (
               <a class="tool" href={u(t.href)}>
@@ -376,6 +378,9 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
     q('[data-finish]').hidden = !left.length;
     q('[data-hello]').textContent = profile.firstName ? `Hi, ${profile.firstName}.` : 'Welcome.';
     drawPage();
+    // The phone number tool starts with their own number.
+    const pn = q<HTMLInputElement>('[data-phone-widget] input');
+    if (!pn.value) pn.value = profile.business.phone;
   }
   pf.addEventListener('input', (e) => { const t = e.target as HTMLInputElement; if (t.name === 'color') colored = true; t.removeAttribute('aria-invalid'); tell('profile', ''); });
   pf.addEventListener('submit', async (e) => {

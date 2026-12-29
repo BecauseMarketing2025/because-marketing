@@ -55,9 +55,6 @@ const star = 'M0-11 3.2-3.8 11-3 5.2 2.2 6.8 10 0 6-6.8 10-5.2 2.2-11-3-3.2-3.8Z
     <rect x="146" y="32" width="76" height="66" rx="10" fill="#0e0c10" stroke={fire} stroke-width="2" /><path d="M146 46h76" stroke={dim} stroke-width="1.5" /><path d="M172 84V68l12-9 12 9v16Z" fill={fire} />
     <path class="ta-flow" d="M74 72c22-34 66-34 94-6" fill="none" stroke="#ffe08a" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 9" />
   </>}
-  {href === '/what-does-my-phone-number-spell' && <>
-    {[['R', 7], ['O', 6], ['O', 6], ['F', 3]].map(([l, d], i) => <g class="ta-star" style={`--i:${i}`}><rect x={26 + i * 48} y="34" width="42" height="62" rx="10" fill={fire} /><text x={47 + i * 48} y="69" text-anchor="middle" class="ta-t" fill="#140700" style="font-size:28px">{l}</text><text x={47 + i * 48} y="87" text-anchor="middle" class="ta-t" fill="rgba(20,7,0,.65)" style="font-size:12px">{d}</text></g>)}
-  </>}
   {href === '/local-map-pack-calculator' && <>
     <rect x="24" y="14" width="192" height="104" rx="13" fill="#17141a" /><g stroke={faint} stroke-width="9" fill="none"><path d="M24 48h192M24 92h192M74 14v104M168 14v104" /><path d="m24 112 118-98" stroke-width="13" /></g>
     {[[72, 100], [178, 84]].map(([x, y]) => <g transform={`translate(${x} ${y}) scale(.72)`}><path d={pin} fill="#6d6468" /><circle cy="-26" r="5.5" fill="#17141a" /></g>)}
