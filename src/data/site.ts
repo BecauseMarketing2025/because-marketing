@@ -136,6 +136,7 @@ export const TOOLS = [
   { href: '/site-design-estimator', name: 'Website ROI Calculator', blurb: 'See what your website is leaving on the table.', icon: 'browser', group: 'Website & SEO' },
   { href: '/social-media-management-estimator', name: 'Social Media Time Calculator', short: 'Social Media Calculator', blurb: 'What DIY social really costs you.', icon: 'chat', group: 'Channels' },
   ...(HUB_LAUNCHED ? [{ href: '/email-signature-designer', name: 'Email Signature Designer', blurb: 'Six bold designs to copy into Gmail or Outlook.', icon: 'mail', group: 'Channels' }] as const : []),
+  { href: '/qr-code-generator', name: 'QR Code Generator', blurb: 'Free codes in your colors. See how many people scan them.', icon: 'qr', group: 'Channels' },
   { href: '/seo-traffic-value-calculator', name: 'SEO Traffic Value Calculator', short: 'SEO Calculator', blurb: 'What ranking higher on Google is worth.', icon: 'search', group: 'Website & SEO' },
   { href: '/aeo-readiness-score', name: 'AEO Readiness Score', blurb: 'Will ChatGPT and Google’s AI recommend you?', icon: 'ai', group: 'Maps & AI search' },
   { href: '/google-review-link-generator', name: 'Google Review Link Generator', short: 'Google Review Link', blurb: 'A review link, QR code and counter card in seconds.', icon: 'star', group: 'Maps & AI search' },

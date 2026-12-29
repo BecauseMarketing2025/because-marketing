@@ -1,10 +1,11 @@
 // Member accounts for /hub and "Save to my hub" in the signature designer.
 // Accounts live in their own Wix project, "Because Marketing Member Hub", and nowhere else. Wix checks passwords and Google
 // sign-ins; this site never stores a password. Each member can read and change only their own rows (collection permissions
-// "site member author" on HubSignatures, HubProfiles and HubOrders). The client ID below is public by design.
+// "site member author" on HubSignatures, HubProfiles, HubOrders and HubQrCodes). The client ID below is public by design.
 import type { Signature } from '../data/signature';
 import { readSignature } from '../data/signature';
 import { BLANK_BUSINESS, readBusiness, type Business } from '../data/business';
+import { readLook, type Look, type QrCode } from '../data/qr';
 import { cleanFavs, favs, setFavs } from './fav-store';
 
 const API = 'https://www.wixapis.com';
@@ -196,6 +197,31 @@ export async function saveSignature(name: string, design: Signature, id?: string
 }
 export const removeSignature = (id: string) => remove('HubSignatures', id);
 
+// ---- Trackable QR codes ----
+// The row's ID is the printed code. The lookup service behind pages/q.astro adds each scan to the row itself, so a change here must
+// touch only its own fields. Saving the whole row would wipe the counts.
+export const MAX_CODES = 10;
+const counts = (x: any): Record<string, number> => Object.fromEntries(Object.entries(x ?? {}).filter(([, n]) => Number(n) > 0).map(([k, n]) => [k, Number(n)]));
+export async function qrCodes(): Promise<QrCode[]> {
+  return (await query('HubQrCodes')).map((i: any) => ({
+    id: i.id, name: String(i.data.name ?? '') || 'My code', to: String(i.data.to ?? ''), look: readLook(parse(i.data.look)), scans: Number(i.data.scans) || 0, last: stamp(i.data.last),
+    days: counts(i.data.stats?.days), hours: counts(i.data.stats?.hours), devices: counts(i.data.stats?.devices), places: counts(i.data.stats?.places),
+    made: stamp(i.data._createdDate),
+  })).sort((a: any, b: any) => b.made.localeCompare(a.made)); // newest first, so a scan doesn't shuffle the list
+}
+/** Seven letters and numbers, without the ones that look alike. */
+const newCode = () => [...crypto.getRandomValues(new Uint8Array(7))].map((b) => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
+export async function makeQr(name: string, to: string, look: Look): Promise<string> {
+  const id = newCode();
+  await mine('POST', '/wix-data/v2/items', { dataCollectionId: 'HubQrCodes', dataItem: { id, data: { name: name.slice(0, 80), to, look: JSON.stringify(look), scans: 0, stats: { days: {}, hours: {}, devices: {}, places: {} } } } });
+  return id;
+}
+export async function changeQr(id: string, name: string, to: string, look: Look) {
+  const set = { name: name.slice(0, 80), to, look: JSON.stringify(look) };
+  await mine('PATCH', `/wix-data/v2/items/${encodeURIComponent(id)}`, { dataCollectionId: 'HubQrCodes', patch: { dataItemId: id, fieldModifications: Object.entries(set).map(([fieldPath, value]) => ({ fieldPath, action: 'SET_FIELD', setFieldOptions: { value } })) } });
+}
+export const removeQr = (id: string) => remove('HubQrCodes', id);
+
 /** The strategy guide's PDF. Its address sits in a list only signed-in members can read, so it isn't in this public code. */
 export async function guidePdf(): Promise<string> {
   const link = (await query('HubGifts')).find((i: any) => i.id === 'strategy-guide')?.data.link;
@@ -274,10 +300,10 @@ export async function deleteAccount() {
     if (!rows.length) break;
     await Promise.all(rows.map((s) => removeSignature(s.id)));
   }
-  for (;;) {
-    const rows = await query('HubOrders');
+  for (const list of ['HubOrders', 'HubQrCodes']) for (;;) {
+    const rows = await query(list);
     if (!rows.length) break;
-    await Promise.all(rows.map((i: any) => remove('HubOrders', i.id)));
+    await Promise.all(rows.map((i: any) => remove(list, i.id)));
   }
   await Promise.all((await query('HubProfiles')).map((i: any) => remove('HubProfiles', i.id)));
   await mine('DELETE', '/members/v1/members/my', {});

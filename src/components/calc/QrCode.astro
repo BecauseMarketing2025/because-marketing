@@ -1,0 +1,254 @@
+---
+// QR code generator: plain codes made in the browser, plus trackable ones saved to a member's hub. Logic: src/data/qr.ts.
+// Nothing typed here is sent anywhere until someone presses "Make it trackable", and then only the web address, name and look.
+import Icon from '../Icon.astro';
+import SignIn from '../hub/SignIn.astro';
+import { KINDS, LOOK, SHAPES } from '../../data/qr';
+import { drop } from '../../data/drop';
+import { u } from '../../data/url';
+const colors = [['Black', '#000000', '#000000', '#ffffff'], ['Fire', '#1b1715', '#c8320f', '#ffffff'], ['Navy', '#10284f', '#10284f', '#ffffff'], ['Forest', '#14432a', '#14432a', '#ffffff'], ['Plum', '#4a1547', '#4a1547', '#ffffff'], ['Cream', '#2b1a10', '#9a3412', '#fdf3e1']];
+type Field = [name: string, label: string, attrs?: Record<string, any>];
+const link = { inputmode: 'url', autocapitalize: 'none', autocomplete: 'url', spellcheck: 'false', maxlength: 1500 };
+const fields: Record<string, Field[]> = {
+  web: [['url', 'Web address', { ...link, placeholder: 'yourbusiness.com/specials' }]],
+  phone: [['phone', 'Phone number', { type: 'tel', autocomplete: 'tel', placeholder: '281-555-0143', maxlength: 24 }]],
+  sms: [['sms', 'Phone number', { type: 'tel', autocomplete: 'tel', placeholder: '281-555-0143', maxlength: 24 }], ['message', 'Message, already typed for them', { placeholder: 'Hi! I’d like a free quote.', maxlength: 300 }]],
+  email: [['email', 'Email address', { type: 'email', autocomplete: 'email', placeholder: 'hello@yourbusiness.com', maxlength: 120 }], ['subject', 'Subject (optional)', { placeholder: 'Quote request', maxlength: 120 }], ['body', 'Message (optional)', { maxlength: 400 }]],
+  wifi: [['ssid', 'Network name', { placeholder: 'Shop Guest', autocapitalize: 'none', autocomplete: 'off', spellcheck: 'false', maxlength: 32 }], ['password', 'Password', { autocapitalize: 'none', autocomplete: 'off', spellcheck: 'false', maxlength: 63 }]],
+  card: [['first', 'First name', { autocomplete: 'given-name', maxlength: 60 }], ['last', 'Last name', { autocomplete: 'family-name', maxlength: 60 }], ['org', 'Business', { autocomplete: 'organization', maxlength: 80 }], ['title', 'Job title', { autocomplete: 'organization-title', maxlength: 80 }], ['cphone', 'Phone', { type: 'tel', autocomplete: 'tel', maxlength: 24 }], ['cemail', 'Email', { type: 'email', autocomplete: 'email', maxlength: 120 }], ['cweb', 'Website', { ...link, maxlength: 200 }]],
+  text: [['text', 'Your text', { placeholder: 'Show this at the counter for a free coffee.', maxlength: 600 }]],
+};
+---
+<div class="qr" data-qr data-base={u('/').replace(/\/$/, '')}>
+  <form class="calc" novalidate>
+    <div class="card calc__form">
+      <fieldset data-kinds>
+        <legend>What should it open?</legend>
+        <div class="seg" data-drop={drop(KINDS.map(([, l]) => l))}>
+          {KINDS.map(([k, l], i) => <><input type="radio" name="kind" id={`qr-k-${k}`} value={k} checked={!i} /><label for={`qr-k-${k}`}>{l}</label></>)}
+        </div>
+      </fieldset>
+      {KINDS.map(([k]) => (
+        <div class={`qr__fields${k === 'card' ? ' is-two' : ''}`} data-fields={k} hidden={k !== 'web'}>
+          {fields[k].map(([name, label, attrs]) => <div class="field"><label for={`qr-${name}`}>{label}</label><input class="input" id={`qr-${name}`} name={name} type="text" aria-describedby="qr-err" {...attrs} /></div>)}
+          {k === 'wifi' && <>
+            <label class="qr__check"><input type="checkbox" name="open" /><span>This network has no password</span></label>
+            <label class="qr__check"><input type="checkbox" name="hidden" /><span>It’s a hidden network</span></label>
+          </>}
+        </div>
+      ))}
+      <p class="qr__err" id="qr-err" role="alert" data-o="err"></p>
+      <fieldset>
+        <legend>Style</legend>
+        <div class="seg">{SHAPES.map(([k, l], i) => <><input type="radio" name="shape" id={`qr-s-${k}`} value={k} checked={!i} /><label for={`qr-s-${k}`}>{l}</label></>)}</div>
+      </fieldset>
+      <fieldset>
+        <legend>Colors</legend>
+        <div class="qr__sets">{colors.map(([l, fg, eye, bg]) => <button type="button" data-set={[fg, eye, bg].join()} aria-label={`${l} colors`}><span style={`background:${bg}`}><i style={`background:${eye}`}></i><i style={`background:${fg}`}></i></span>{l}</button>)}</div>
+        <div class="qr__colors">{[['fg', 'Code'], ['eye', 'Corners'], ['bg', 'Background']].map(([k, l]) => <label><input type="color" name={k} value={LOOK[k as 'fg']} />{l}</label>)}</div>
+      </fieldset>
+      <div class="field">
+        <label for="qr-logo">Your logo in the middle (optional)</label>
+        <div class="qr__logo"><input type="file" id="qr-logo" accept="image/png,image/jpeg,image/webp,image/svg+xml" /><button type="button" data-nologo hidden>Remove the logo</button></div>
+      </div>
+    </div>
+    <div class="calc__res qr__res">
+      <div class="qr__top"><p class="kicker" data-o="kicker">Your QR code</p><button type="button" data-new hidden>Make a new code</button></div>
+      <div class="qr__pic" data-o="pic" role="img" aria-label="Your QR code"></div>
+      <p class="qr__say" role="status" data-o="say"></p>
+      <p class="qr__warn" role="status" data-o="warn"></p>
+      <div class="btn-row">
+        <button class="btn btn--fire" type="button" data-file="png">Download picture</button>
+        <button class="btn btn--ghost" type="button" data-file="svg">For print (SVG)</button>
+      </div>
+      <div class="qr__track" data-track-box>
+        <p class="qr__h" data-o="th">Want to know who’s looking?</p>
+        <p data-o="tt">Make it trackable and see how many people scan it, when, and roughly where. You can also change where it goes after it’s printed. Free with a hub account.</p>
+        <div class="field"><label for="qr-name">Name it, so you can tell your codes apart</label><input class="input" id="qr-name" name="name" maxlength="80" autocomplete="off" placeholder="Yard signs" /></div>
+        <div class="qr__go"><button class="btn btn--ghost" type="button" data-save><Icon name="chart" /> <span>Make it trackable</span></button><a href={u('/hub#qr-codes')} data-scans-link hidden>See its scans in my hub</a></div>
+      </div>
+      <p class="calc__note" data-o="note"></p>
+    </div>
+  </form>
+  <dialog class="qr__dialog" data-dialog aria-label="Sign in to make it trackable">
+    <button class="qr__x" type="button" data-close aria-label="Close"><Icon name="x" /></button>
+    <SignIn heading="Track it in your free hub" level="h3" />
+  </dialog>
+</div>
+<script>
+  import { download, draw, encode, fileName, hardToScan, LOOK, png, readLogo, readLook, scanUrl, svg, type Kind, type Look, type Values } from '../../data/qr';
+  import { webUrl } from '../../data/signature';
+  import { changeQr, HubError, makeQr, MAX_CODES, qrCodes, signedIn } from '../../scripts/hub';
+  import { say as sayError, signInForm, track } from '../../scripts/hub-signin';
+
+  const root = document.querySelector<HTMLElement>('[data-qr]')!, form = root.querySelector('form')!;
+  const q = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const o = (s: string) => q(`[data-o="${s}"]`);
+  const box = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const dialog = q<HTMLDialogElement>('[data-dialog]'), save = q<HTMLButtonElement>('[data-save]');
+  const DRAFT = 'bm-qr-draft', SAMPLE = 'https://www.becausemarketing.net/qr-code-generator';
+  let logo = '';
+  /** Set once the code on screen is a trackable one from the member's hub. */
+  let id = '', saved = '';
+
+  const kind = () => (id ? 'web' : (form.elements.namedItem('kind') as RadioNodeList).value) as Kind;
+  const look = (): Look => readLook({ fg: box('fg').value, eye: box('eye').value, bg: box('bg').value, shape: (form.elements.namedItem('shape') as RadioNodeList).value, logo });
+  const values = (): Values => {
+    const v = Object.fromEntries([...form.querySelectorAll<HTMLInputElement>(`[data-fields="${kind()}"] input:not([type="checkbox"])`)].map((i) => [i.name, i.value]));
+    return kind() === 'wifi' ? { ...v, security: box('open').checked ? 'nopass' : 'WPA', hidden: box('hidden').checked ? '1' : '' } : v;
+  };
+  const state = () => JSON.stringify([box('name').value.trim(), webUrl(box('url').value), look()]);
+  const NOTE: Record<Kind, string> = {
+    web: 'This code holds the address itself, so it never expires. To count scans or change it later, make it trackable.', phone: 'Scanning it offers to call the number.', sms: 'Scanning it opens a text to you with the message filled in.', email: 'Scanning it starts an email to you.',
+    wifi: 'Scanning it offers to join the network. Anyone with the code can read the password, so use your guest network. It stays in your browser.', card: 'Scanning it offers to save you as a contact.', text: 'Scanning it shows the text.',
+  };
+
+  function paint() {
+    const k = kind(), r = encode(k, values()), l = look(), bad = 'error' in r;
+    const text = id ? scanUrl(id) : bad ? SAMPLE : r.text, art = svg(text, l), long = !art;
+    form.querySelectorAll<HTMLElement>('[data-fields]').forEach((f) => { f.hidden = f.dataset.fields !== k; });
+    q('[data-kinds]').hidden = !!id;
+    box('password').closest<HTMLElement>('.field')!.hidden = box('open').checked;
+    if (!long) o('pic').innerHTML = art;
+    o('pic').classList.toggle('is-sample', bad && !id);
+    root.querySelectorAll<HTMLButtonElement>('[data-file]').forEach((b) => { b.disabled = (bad && !id) || long; });
+    o('warn').textContent = long ? 'That’s too much for one code. Shorten it, or take the logo out.' : hardToScan(l);
+    o('kicker').textContent = id ? 'Your trackable code' : bad ? 'Example code' : 'Your QR code';
+    q('[data-new]').hidden = q('[data-scans-link]').hidden = !id;
+    q('[data-track-box]').hidden = k !== 'web';
+    o('th').textContent = id ? 'This code is trackable' : 'Want to know if it’s working?';
+    o('tt').textContent = id ? 'Change the address or name whenever you like. The printed code stays the same.' : 'Make it trackable to see how many people scan it, when, and roughly where. You can also change where it goes after it’s printed. Free with a hub account.';
+    const same = !!id && saved === state();
+    q('[data-save] span').textContent = !id ? 'Make it trackable' : same ? 'Saved' : 'Save changes';
+    save.disabled = same;
+    o('note').textContent = id ? 'Scans pass through our website and then go to yours, so test it once before you print.' : `${NOTE[k]} Test it with your phone before you print.`;
+    q('[data-nologo]').hidden = !logo;
+    q('[data-set].is-on')?.classList.remove('is-on');
+    q(`[data-set="${[l.fg, l.eye, l.bg].join()}"]`)?.classList.add('is-on');
+  }
+  const tell = (text: string) => { o('say').textContent = text; };
+  /** Errors show once somebody leaves a box or presses a button, not while they're typing. */
+  function check() {
+    const r = encode(kind(), values());
+    const bad = 'error' in r ? r : null;
+    root.querySelectorAll('[aria-invalid]').forEach((i) => i.removeAttribute('aria-invalid'));
+    o('err').textContent = bad?.error ?? '';
+    if (bad?.error) box(bad.field).setAttribute('aria-invalid', 'true');
+    return bad;
+  }
+  form.addEventListener('input', () => { if (o('err').textContent) check(); tell(''); paint(); });
+  form.addEventListener('change', (e) => { if ((e.target as HTMLInputElement).name === 'kind') { o('err').textContent = ''; } else if ((e.target as HTMLElement).closest('[data-fields]')) check(); paint(); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); check(); });
+  root.querySelectorAll<HTMLButtonElement>('[data-set]').forEach((b) => b.addEventListener('click', () => { const [fg, eye, bg] = b.dataset.set!.split(','); box('fg').value = fg; box('eye').value = eye; box('bg').value = bg; tell(''); paint(); }));
+  const pick = q<HTMLInputElement>('#qr-logo');
+  pick.addEventListener('change', async () => {
+    const f = pick.files?.[0];
+    if (!f) return;
+    try { logo = await readLogo(f); tell(''); } catch { logo = ''; pick.value = ''; tell('That picture didn’t open. Try a PNG or JPG.'); }
+    paint();
+  });
+  q('[data-nologo]').addEventListener('click', () => { logo = ''; pick.value = ''; paint(); pick.focus(); });
+
+  root.querySelectorAll<HTMLButtonElement>('[data-file]').forEach((b) => b.addEventListener('click', async () => {
+    const r = encode(kind(), values()), text = id ? scanUrl(id) : 'text' in r ? r.text : '';
+    if (!text) return;
+    const name = fileName(box('name').value.trim() || (kind() === 'web' ? new URL(webUrl(box('url').value) || SAMPLE).hostname.replace(/^www\./, '') : kind()));
+    if (b.dataset.file === 'svg') download(new Blob([svg(text, look())], { type: 'image/svg+xml' }), `${name}.svg`);
+    else { const p = await png(text, look()); if (p) download(p, `${name}.png`); }
+    tell('Downloaded. Scan it with your phone once before you print.');
+    (window as any).gtag?.('event', 'qr_code', { action: b.dataset.file, kind: kind(), trackable: !!id });
+  }));
+
+  // ---- Trackable ----
+  function fill(d: { name: string; to: string; look: Look }) {
+    box('url').value = d.to; box('name').value = d.name; logo = d.look.logo;
+    (['fg', 'eye', 'bg'] as const).forEach((k) => { box(k).value = d.look[k]; });
+    q<HTMLInputElement>(`#qr-s-${d.look.shape}`).checked = true;
+    q<HTMLInputElement>('#qr-k-web').checked = true;
+    q('#qr-k-web').dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  const keep = () => { try { sessionStorage.setItem(DRAFT, JSON.stringify({ name: box('name').value, to: box('url').value, look: look() })); } catch { /* private window */ } };
+  /** The address a trackable code may open, or nothing when it isn't one. */
+  function target(): string {
+    const bad = check(), to = webUrl(box('url').value);
+    let error = '';
+    if (bad) error = bad.error || 'Type the web address first.';
+    else { const { hostname: h, pathname: p } = new URL(to); if (/^[\d.]+$|^\[/.test(h)) error = 'Trackable codes need a normal web address, not a number.'; else if (/(^|\.)becausemarketing\.net$/.test(h) && /^\/q\/?$/.test(p)) error = 'That’s already a trackable code. Use the address it should open.'; }
+    if (!error) return to;
+    o('err').textContent = error; box('url').setAttribute('aria-invalid', 'true'); box('url').focus();
+    return '';
+  }
+  async function store() {
+    const to = target();
+    if (!to) return;
+    const name = box('name').value.trim() || new URL(to).hostname.replace(/^www\./, '');
+    save.disabled = true;
+    tell('Saving…');
+    try {
+      if (id) { await changeQr(id, name, to, look()); tell('Saved. Codes you’ve already printed now go there.'); track('qr_change'); }
+      else {
+        if ((await qrCodes()).length >= MAX_CODES) { tell(`Your hub holds ${MAX_CODES} trackable codes. Delete one there to make room.`); return; }
+        id = await makeQr(name, to, look());
+        tell('Your trackable code is ready. Download this one, because the one before it can’t count scans.');
+        track('qr_make');
+      }
+      box('name').value = name;
+      saved = state();
+      try { sessionStorage.removeItem(DRAFT); } catch { /* private window */ }
+    } catch (err) {
+      console.warn('QR code:', err);
+      if (err instanceof HubError && err.code === 'signedout') { tell(''); ask(); } else tell(sayError(err));
+    } finally { save.disabled = false; paint(); }
+  }
+  async function edit(code: string) {
+    tell('Opening your code…');
+    try {
+      const c = (await qrCodes()).find((x) => x.id === code);
+      if (!c) { tell('That code isn’t in your hub anymore.'); return; }
+      fill(c); id = c.id; saved = state(); tell('');
+    } catch (err) { if (err instanceof HubError && err.code === 'signedout') { tell(''); ask(); } else tell(sayError(err)); } finally { paint(); }
+  }
+  const params = new URLSearchParams(location.search), code = params.get('edit') ?? '';
+  const panel = signInForm(q('[data-signin]'), { returnTo: `/qr-code-generator?${code ? `edit=${encodeURIComponent(code)}` : 'save=1'}`, done: async () => { dialog.close(); if (code && !id) await edit(code); else await store(); } });
+  function ask() { panel.go('up', false); dialog.showModal(); }
+  save.addEventListener('click', () => { if (!target()) return; if (signedIn()) store(); else { keep(); ask(); } });
+  q('[data-new]').addEventListener('click', () => { id = saved = ''; box('name').value = box('url').value = ''; tell(''); history.replaceState(null, '', location.pathname); paint(); box('url').focus(); });
+  q('[data-close]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+  paint();
+  if (params.has('save')) {
+    history.replaceState(null, '', location.pathname);
+    let d: any;
+    try { d = JSON.parse(sessionStorage.getItem(DRAFT) ?? 'null'); } catch { /* starts blank */ }
+    if (d) { fill({ name: String(d.name ?? ''), to: String(d.to ?? ''), look: readLook(d.look) }); if (signedIn()) store(); }
+  } else if (code) { if (signedIn()) edit(code); else { tell('Sign in to change this code.'); ask(); } }
+</script>
+<style>
+  .qr [hidden] { display: none; }
+  .qr__fields { display: grid; gap: 18px; } .qr__fields.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; } .is-two .field:last-child { grid-column: 1 / -1; }
+  .qr .field { min-width: 0; } .qr .input[aria-invalid='true'] { border-color: var(--fire-3); }
+  .qr__check { display: grid; grid-template-columns: 22px 1fr; gap: 12px; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); cursor: pointer; } .qr__check input { width: 22px; height: 22px; margin: 0; accent-color: var(--fire-2); }
+  .qr__err, .qr__warn { margin: -12px 0 0; font-weight: 600; font-size: 14.5px; line-height: 1.5; color: var(--fire-3); } .qr__warn { margin: 0 0 14px; } .qr__err:empty, .qr__warn:empty, .qr__say:empty { display: none; }
+  .qr__sets { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .qr__sets button { display: grid; justify-items: center; gap: 8px; padding: 0; border: 0; background: none; color: var(--ink-2); font: 600 13px/1 var(--body); cursor: pointer; }
+  .qr__sets span { display: grid; grid-template-columns: 1fr 1fr; align-items: center; justify-items: center; width: 100%; height: 44px; padding: 0 8px; border-radius: 12px; box-shadow: 0 0 0 1px var(--line-2); } .qr__sets i { width: 16px; height: 16px; border-radius: 4px; }
+  .qr__sets .is-on span { box-shadow: 0 0 0 3px var(--fire-2); }
+  .qr__colors { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 18px; } .qr__colors label { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+  .qr__colors input { width: 48px; height: 40px; padding: 3px; border: 1px solid var(--line-2); border-radius: 12px; background: none; cursor: pointer; }
+  .qr__logo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; } .qr__logo input { max-width: 100%; color: var(--ink-2); font: 14px/1.4 var(--body); } .qr__logo input::file-selector-button { margin-right: 12px; padding: 11px 16px; border: 1px solid var(--line-2); border-radius: 999px; background: none; color: var(--ink); font: 600 14px/1 var(--body); cursor: pointer; }
+  .qr__logo button, .qr__top button { padding: 8px 0; border: 0; background: none; color: var(--ink-2); font: 600 14px/1.3 var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .qr__res { min-width: 0; }
+  .qr__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; margin-bottom: 12px; } .qr__top .kicker { margin: 0; }
+  .qr__pic { width: min(100%, 320px); margin: 0 0 20px; overflow: hidden; border-radius: 16px; box-shadow: 0 30px 70px -30px #000; } .qr__pic :global(svg) { display: block; width: 100%; height: auto; transition: opacity .2s; }
+  .qr__pic.is-sample { background: #fff; } .qr__pic.is-sample :global(svg) { opacity: .32; }
+  .qr__say { margin: 0 0 14px; font-weight: 600; font-size: 15px; line-height: 1.5; }
+  .qr .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .qr__track { display: grid; gap: 14px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line-2); } .qr__track p { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+  .qr__track .qr__h { font: 800 clamp(19px, 1.7vw, 23px)/1.15 var(--display); color: var(--ink); } .qr__track .field label { font-weight: 700; color: var(--ink); }
+  .qr__go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; } .qr__go a { color: var(--fire-3); font-weight: 700; text-underline-offset: 3px; }
+  .qr__dialog { width: min(460px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); margin: auto; padding: 30px clamp(20px, 5vw, 34px); overflow: auto; border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--bg-2); color: var(--ink); }
+  .qr__dialog::backdrop { background: rgba(8, 7, 9, .78); } .qr__dialog :global(.si__h) { padding-right: 44px; }
+  .qr__x { position: absolute; right: 12px; top: 12px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .06); color: var(--ink); cursor: pointer; } .qr__x :global(svg) { width: 18px; height: 18px; }
+  @media (max-width: 560px) { .qr__sets { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; } .qr__pic { margin-inline: auto; } .qr .btn-row .btn, .qr__go .btn { flex: 1 1 100%; } }
+</style>
