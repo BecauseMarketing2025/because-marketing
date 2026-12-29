@@ -589,12 +589,12 @@ export const INDUSTRIES: Industry[] = [
     work: ['safe-and-sound-schools', 'averted-school-violence'],
     services: ['/websites', '/services/video-production', '/services/email-marketing'],
     clients: {
-      title: 'Nonprofits we’ve built for',
+      title: 'Nonprofits we’ve worked with',
       items: [
         { name: 'Medical Bridges', tag: 'Healthcare nonprofit', img: 'gallery/medical-bridges-home.jpg', text: 'Collects medical donations in the U.S. and sends them to healthcare workers around the world. We rebuilt the website with ways to donate money, donate items and request aid right at the top.', quoteFrom: 'Medical Bridges' },
         { name: 'Native Forests', tag: 'Environmental nonprofit', img: 'sites/g13.jpg', text: 'Offsets carbon emissions and promotes natural biodiversity. The website pairs its story with a carbon calculator and a donate link in the main menu.' },
-        { name: 'Smilin’ Rylen Foundation', tag: 'Organ donation & family support', img: 'gallery/smilin-rylen-logo.jpg', text: 'A Katy, Texas nonprofit that raises awareness about organ donation and helps families in crisis, in memory of Rylen, who saved five lives as an organ donor. Its annual Smilin’ Rylen Run brings the community together for the cause.' },
-        { name: 'ETJ Ministries', tag: 'Faith-based ministry', img: 'gallery/etjm-home.jpg', text: 'Helps churches build counseling programs and plan for crises. The website gives donors, pastors and counselors each their own way to get involved.' },
+        { name: 'Smilin’ Rylen Foundation', tag: 'Organ donation & family support', img: 'gallery/smilin-rylen-logo.jpg', text: 'A Katy, Texas nonprofit that raises awareness about organ donation and helps families in crisis, in memory of Rylen, who saved five lives as an organ donor. When COVID shut down its annual event in 2020, we helped set up its first live online auction, pro bono. The foundation raised more that year than in the years before.' },
+        { name: 'ETJ Ministries', tag: 'Faith-based ministry', img: 'gallery/etjm-home.jpg', text: 'Helps churches build counseling programs and plan for crises. Its web page makes it simple to give, learn or book a free consultation.' },
       ],
     },
     check: 'nonprofit',
@@ -605,6 +605,7 @@ export const INDUSTRIES: Industry[] = [
 <li><strong>Nonprofit website design:</strong> your story, your impact and clear ways to give, volunteer or ask for help. For Medical Bridges, we put donate money, donate items and request aid right at the top.</li>
 <li><strong>Tools that explain the mission:</strong> Native Forests pairs its story with a carbon calculator, so visitors can see the problem in their own numbers.</li>
 <li><strong>Email and fundraising campaigns:</strong> welcome messages, thank-yous, monthly stories and year-end appeals.</li>
+<li><strong>Online fundraising events:</strong> when the Smilin’ Rylen Foundation couldn’t gather in person in 2020, we helped set up its first live online auction, free of charge.</li>
 <li><strong>Video and design:</strong> short stories, event graphics, sponsor decks and annual reports.</li>
 <li><strong>Search:</strong> <a href="/services/seo">SEO</a> so people looking for your cause, your program or a place to volunteer can find you.</li>
 <li><strong>Cause partnerships:</strong> a simple offer you can take to local businesses.</li>
@@ -679,7 +680,7 @@ export const INDUSTRIES: Industry[] = [
     sections: [
       { h: 'Faith-based marketing services', html: `<p>We work with ministries, churches, faith-based nonprofits and Christian authors. Pick one piece or hand us the whole list.</p>
 <ul>
-<li><strong>Ministry and church websites:</strong> a clear mission, service or program details, and simple ways to give, visit or ask for help. For <a href="/portfolio/etj-ministries">ETJ Ministries</a>, donors, pastors and counselors each get their own path.</li>
+<li><strong>Ministry and church websites:</strong> a clear mission, service or program details, and simple ways to give, visit or ask for help. For <a href="/portfolio/etj-ministries">ETJ Ministries</a>, visitors can give, learn or book a free consultation from one page.</li>
 <li><strong>Book launches:</strong> an author website, a launch plan and direct sales. See <a href="/portfolio/my-dog-can-preach">My Dog Can Preach</a>.</li>
 <li><strong>Kickstarter campaigns:</strong> the story, the goal and the page that asks for support.</li>
 <li><strong>Brand and print:</strong> logos, sermon series and event graphics, brochures and signs.</li>

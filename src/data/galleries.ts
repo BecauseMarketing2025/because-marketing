@@ -145,7 +145,7 @@ export const CASE_GALLERIES: Record<string, Gallery> = {
     title: 'More from the site',
     items: [
       { img: 'etjm-services.jpg', size: 'full', alt: 'ETJ Ministries services: standard operating procedures and comprehensive counseling program support', caption: 'Services, sorted by what churches ask for' },
-      { img: 'etjm-involved.jpg', size: 'full', alt: 'ETJ Ministries Get Involved section with Give and Learn paths', caption: 'Give, learn or partner' },
+      { img: 'etjm-involved.jpg', size: 'full', alt: 'ETJ Ministries Get Involved section with Give and Learn cards', caption: 'Give or learn: two clear ways in' },
     ],
   },
   'etj-consulting': {
