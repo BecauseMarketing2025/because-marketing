@@ -17,8 +17,10 @@ interface Props {
   sections?: { h: string; html: string }[];
   /** Closing call to action, when the default one about estimates doesn't fit. */
   cta?: { title: string; text: string };
+  /** Keeps the page out of Google and the site search. */
+  noindex?: boolean;
 }
-const { title, seoTitle, description, path, kicker, lead, faqs, answer, sections, cta = { title: 'Want the official number?', text: 'Calculators give a ballpark. A free 15-minute call gets you a real plan and a real quote.' } } = Astro.props;
+const { title, seoTitle, description, path, kicker, lead, faqs, answer, sections, noindex, cta = { title: 'Want the official number?', text: 'Calculators give a ballpark. A free 15-minute call gets you a real plan and a real quote.' } } = Astro.props;
 const crumbs = [{ name: 'Free tools', href: '/free-resources' }, { name: seoTitle, href: path }];
 const others = TOOLS.filter((t) => t.href.split('#')[0] !== path);
 const ld = [
@@ -26,7 +28,7 @@ const ld = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 ---
-<Base title={seoTitle} description={description} path={path} crumbs={crumbs} jsonLd={ld}>
+<Base title={seoTitle} description={description} path={path} crumbs={crumbs} jsonLd={ld} noindex={noindex}>
   <PageHero kicker={kicker} title={title} lead={lead} crumbs={crumbs} compact />
   <section class="section--tight"><div class="wrap"><slot /></div></section>
   {answer && <QuickAnswer {...answer} />}

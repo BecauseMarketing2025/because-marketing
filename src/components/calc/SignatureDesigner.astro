@@ -104,12 +104,13 @@ const shapes = [['circle', 'Circle'], ['rounded', 'Rounded'], ['square', 'Square
         </div>
         <div class="sd__more">
           <button type="button" data-copy="html">Copy the HTML</button>
+          <a href="#install">How to add it</a>
           <button type="button" data-new hidden>Save as a new one</button>
           <button type="button" data-clear hidden>Start over</button>
           <button type="button" data-back hidden>Bring back what I had</button>
         </div>
         <ul class="sd__next" data-next hidden>
-          {[['gmail', 'Gmail'], ['outlook', 'Outlook'], ['apple', 'Apple Mail'], ['iphone', 'iPhone']].map(([id, l]) => <li><a href={`#install-${id}`}>{l}</a></li>)}
+          {[['gmail', 'Gmail'], ['outlook', 'Outlook'], ['classic', 'Classic Outlook'], ['apple', 'Apple Mail'], ['phone', 'Phone'], ['yahoo', 'Yahoo']].map(([id, l]) => <li><a href={`#install-${id}`}>{l}</a></li>)}
         </ul>
       </div>
     </div>
@@ -239,7 +240,7 @@ const shapes = [['circle', 'Circle'], ['rounded', 'Rounded'], ['square', 'Square
     let ok = false;
     if (b.dataset.copy === 'rich') ok = await copySignature(html);
     else try { await navigator.clipboard.writeText(html); ok = true; } catch { /* told below */ }
-    tell(!ok ? 'Your browser blocked copying. Select the signature above and copy it yourself.' : b.dataset.copy === 'rich' ? 'Copied. Now paste it into your email settings:' : 'HTML copied. Paste it where your email program takes HTML.');
+    tell(!ok ? 'Your browser blocked copying. Select the signature above and copy it yourself.' : b.dataset.copy === 'rich' ? 'Copied. Pick your email program for the steps:' : 'HTML copied. Paste it where your email program takes HTML.');
     q('[data-next]').hidden = !ok || b.dataset.copy !== 'rich';
     (window as any).gtag?.('event', 'signature_copy', { design: s.design, version: reply() ? 'reply' : 'new', as: b.dataset.copy });
   }));
@@ -350,7 +351,7 @@ const shapes = [['circle', 'Circle'], ['rounded', 'Rounded'], ['square', 'Square
   .sd__say { margin: 16px 0 0; min-height: 1.5em; font-weight: 600; font-size: 15px; line-height: 1.5; }
   .sd__go { margin-top: 12px; }
   .sd__more { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; }
-  .sd__more button { padding: 8px 0; border: 0; background: none; color: var(--ink-2); font: 600 14px/1.3 var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .sd__more button, .sd__more a { padding: 8px 0; border: 0; background: none; color: var(--ink-2); font: 600 14px/1.3 var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .sd__next { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; order: -1; }
   .sd__next a { display: block; padding: 10px 15px; border: 1px solid var(--line-2); border-radius: 999px; font-weight: 600; font-size: 14px; text-decoration: none; }
   .sd__next a:hover { border-color: var(--fire-2); }

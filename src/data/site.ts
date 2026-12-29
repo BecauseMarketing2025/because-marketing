@@ -120,6 +120,9 @@ export const EXPLAINERS_LINK = {
 };
 
 /** The website grader has its own card in the menu, so the header leaves it out of the tool list. */
+// The signature designer and member hub went up quietly first: reachable by address, but out of the menus, Google and the site
+// search. Set to true, and take "email-signature-designer" out of the sitemap filter in astro.config.mjs, to launch them.
+export const HUB_LAUNCHED = false;
 export const GRADER = '/website-grader';
 // The Tools menu's columns, two or three each; every tool below except the grader (it has the banner) names its `group`.
 export const TOOL_GROUPS = ['Budget', 'Channels', 'Website & SEO', 'Maps & AI search'] as const;
@@ -130,7 +133,7 @@ export const TOOLS = [
   { href: '/marketing-channel-finder', name: 'Marketing Channel Finder', blurb: 'SEO, ads, social, mail or billboards? Find your best bet.', icon: 'magnet', group: 'Channels' },
   { href: '/site-design-estimator', name: 'Website ROI Calculator', blurb: 'See what your website is leaving on the table.', icon: 'browser', group: 'Website & SEO' },
   { href: '/social-media-management-estimator', name: 'Social Media Time Calculator', short: 'Social Media Calculator', blurb: 'What DIY social really costs you.', icon: 'chat', group: 'Channels' },
-  { href: '/email-signature-designer', name: 'Email Signature Designer', blurb: 'Six bold designs to copy into Gmail or Outlook.', icon: 'mail', group: 'Channels' },
+  ...(HUB_LAUNCHED ? [{ href: '/email-signature-designer', name: 'Email Signature Designer', blurb: 'Six bold designs to copy into Gmail or Outlook.', icon: 'mail', group: 'Channels' }] as const : []),
   { href: '/seo-traffic-value-calculator', name: 'SEO Traffic Value Calculator', short: 'SEO Calculator', blurb: 'What ranking higher on Google is worth.', icon: 'search', group: 'Website & SEO' },
   { href: '/aeo-readiness-score', name: 'AEO Readiness Score', blurb: 'Will ChatGPT and Google’s AI recommend you?', icon: 'ai', group: 'Maps & AI search' },
   { href: '/google-review-link-generator', name: 'Google Review Link Generator', short: 'Google Review Link', blurb: 'A review link, QR code and counter card in seconds.', icon: 'star', group: 'Maps & AI search' },
@@ -144,7 +147,7 @@ export const RESOURCES = [
   { href: '/shop/marketing-strategy-guide', name: 'Free Marketing Strategy Guide', blurb: 'Our playbook. Free.' },
   { href: '/free-resources', name: 'Free Resources', blurb: 'Every free tool in one place.' },
   { href: '/happiness-guarantee', name: 'Happiness Guarantee', blurb: 'Love the concept or walk away.' },
-  { href: '/hub', name: 'Your Free Hub', blurb: 'Saved signatures, video training and every tool.' },
+  ...(HUB_LAUNCHED ? [{ href: '/hub', name: 'Your Free Hub', blurb: 'Saved signatures, video training and every tool.' }] : []),
   { href: '/site-features', name: 'What’s in Every Website', blurb: 'Speed, SEO, interactivity: standard.' },
   { href: '/questionnaire', name: 'Website Questionnaire', blurb: 'Step one of your new site.' },
 ];
