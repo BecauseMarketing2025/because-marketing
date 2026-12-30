@@ -68,7 +68,12 @@ function header() {
 function mega() {
   const megaRoot = $('[data-mega-root]');
   if (!megaRoot) return;
-  const triggers = $$<HTMLButtonElement>('[data-mega]');
+  const triggers = $$<HTMLAnchorElement>('[data-mega]'); // each one links to its section's own page
+  const toggles = $$<HTMLButtonElement>('[data-mega-toggle]');
+  const mark = (key: string | null) => {
+    toggles.forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.megaToggle === key)));
+    triggers.forEach((t) => t.classList.toggle('is-open', t.dataset.mega === key));
+  };
   const panels = $$('[data-panel]', megaRoot);
   let current: string | null = null;
   let closeTimer = 0;
@@ -97,7 +102,7 @@ function mega() {
     megaRoot.hidden = false;
     current = key;
     root.classList.add('mega-open');
-    triggers.forEach((t) => t.setAttribute('aria-expanded', String(t.dataset.mega === key)));
+    mark(key);
     panels.forEach((p) => p.classList.toggle('is-active', p.dataset.panel === key));
     // Services and Tools show their detail line on hover: keep room for the tallest one, so the panel holds its height.
     const cols = $('.is-active [data-mega-cols]', megaRoot);
@@ -117,27 +122,36 @@ function mega() {
     if (current) holdPage(false);
     current = null;
     root.classList.remove('mega-open');
-    triggers.forEach((t) => t.setAttribute('aria-expanded', 'false'));
+    mark(null);
     megaRoot.style.height = '0px';
     closeTimer = window.setTimeout(() => { if (!current) { megaRoot.hidden = true; panels.forEach((p) => p.classList.remove('is-active')); } }, 280);
   };
   triggers.forEach((t) => {
-    t.addEventListener('click', () => (current === t.dataset.mega ? close() : open(t.dataset.mega!)));
+    // A finger can't hover, so its first tap opens the dropdown and the second goes to the page.
+    let touch = false;
+    t.addEventListener('pointerdown', (e) => { touch = e.pointerType === 'touch'; });
+    t.addEventListener('click', (e) => {
+      if (touch && current !== t.dataset.mega) { e.preventDefault(); open(t.dataset.mega!); }
+      touch = false;
+    });
     if (canHover) {
       let hoverTimer = 0;
-      t.addEventListener('pointerenter', () => { hoverTimer = window.setTimeout(() => open(t.dataset.mega!), current ? 0 : 50); });
+      t.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') hoverTimer = window.setTimeout(() => open(t.dataset.mega!), current ? 0 : 50); });
       t.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
     }
   });
+  toggles.forEach((b) => b.addEventListener('click', () => (current === b.dataset.megaToggle ? close() : open(b.dataset.megaToggle!))));
+  // Coming back with the browser's Back button: don't show the page with the menu still open.
+  addEventListener('pageshow', (e) => { if (e.persisted && current) close(); });
   const hdr = $('[data-header]')!;
   if (canHover) {
-    hdr.addEventListener('pointerleave', () => { closeTimer = window.setTimeout(close, 220); });
+    hdr.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') closeTimer = window.setTimeout(close, 220); });
     hdr.addEventListener('pointerenter', () => { if (current) clearTimeout(closeTimer); });
     // Fetch the menu's pictures as the pointer nears it, so the Work panel opens with them in place.
     hdr.addEventListener('pointerenter', () => $$<HTMLImageElement>('img[loading=lazy]', megaRoot).forEach((i) => { i.loading = 'eager'; }), { once: true });
   }
   addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && current) { const t = triggers.find((x) => x.dataset.mega === current); close(); t?.focus(); }
+    if (e.key === 'Escape' && current) { const t = toggles.find((x) => x.dataset.megaToggle === current); close(); t?.focus(); }
   });
   document.addEventListener('click', (e) => { if (current && !hdr.contains(e.target as Node)) close(); });
   hdr.addEventListener('focusout', (e) => { if (current && !hdr.contains(e.relatedTarget as Node)) close(); });
@@ -920,10 +934,11 @@ function navTab() {
     kick();
   };
   const hide = () => { shown = false; svg.classList.remove('is-on'); mark(null); };
-  const expanded = () => items.find((t) => t.getAttribute('aria-expanded') === 'true');
+  const expanded = () => items.find((t) => t.classList.contains('is-open'));
   items.forEach((el) => {
     el.addEventListener('pointerenter', () => showAt(el));
     el.addEventListener('focus', () => showAt(el));
+    el.parentElement?.querySelector('[data-mega-toggle]')?.addEventListener('focus', () => showAt(el));
   });
   nav.addEventListener('pointerleave', () => { const o = expanded(); if (o) showAt(o); else hide(); });
   // Follow the mega menu: stay on the open item, and leave when it closes.
