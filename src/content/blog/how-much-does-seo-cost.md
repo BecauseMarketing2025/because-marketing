@@ -18,7 +18,7 @@ faq:
   - q: "How much should a small business pay for SEO?"
     a: "It varies with competition and scope. Local businesses in less competitive markets often pay a few hundred to a couple of thousand dollars a month, while competitive or national campaigns with heavy content needs cost more. Judge price against the leads and revenue SEO can realistically produce."
   - q: "How much does SEO cost per month?"
-    a: "In an Ahrefs poll of 439 SEO providers, local SEO averaged $1,557 a month: about $1,150 from freelancers and $1,819 from agencies. Most businesses (63%) spend between $500 and $5,000 a month. National campaigns cost more."
+    a: "In an Ahrefs poll of 439 SEO providers, local SEO from an agency averaged about $1,819 a month. Most businesses (63%) spend between $500 and $5,000 a month. National campaigns cost more."
   - q: "Is cheap SEO worth it?"
     a: "Very cheap SEO often means automated reports, little real work or risky tactics like bought links. Ask exactly what will be done each month and how results are measured before signing."
   - q: "Should SEO be a monthly expense or a one-time project?"
@@ -38,7 +38,6 @@ faq:
 <table>
 <thead><tr><th>What you're buying</th><th>Average price</th></tr></thead>
 <tbody>
-<tr><td>Local SEO, monthly, from a freelancer</td><td>About $1,150</td></tr>
 <tr><td>Local SEO, monthly, from an agency</td><td>$1,819</td></tr>
 <tr><td>SEO for a worldwide market, monthly</td><td>$3,474</td></tr>
 <tr><td>One-time project from a local provider</td><td>$5,724</td></tr>
