@@ -7,6 +7,7 @@ import FAQ from '../components/FAQ.astro';
 import Icon from '../components/Icon.astro';
 import { SITE } from '../data/site';
 import { u, canonical } from '../data/url';
+import BrandWall from '../components/BrandWall.astro';
 import Gallery from '../components/Gallery.astro';
 import { GALLERIES } from '../data/galleries';
 import { sharePicture } from '../lib/og';
@@ -71,7 +72,9 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houst
     </div>
   </section>
 
-  <Gallery {...GALLERIES.brand} id="brands" />
+  <BrandWall />
+
+  <Gallery {...GALLERIES.brand} id="brands" kicker="Out in the world" />
 
   <section class="section">
     <div class="wrap local">

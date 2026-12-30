@@ -1,0 +1,73 @@
+---
+// The Brand page's logo wall: newer brands large, on tiles in a color that suits each logo, then the best of the earlier ones
+// on white. Files: src/assets/brands/ (names are the keys below). w is how much of the tile the logo may fill, in percent.
+import { Image } from 'astro:assets';
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/brands/*.{png,svg}', { eager: true });
+const src = (f: string) => files[`../assets/brands/${f}`].default;
+const fresh = [
+  { f: 'because-marketing.png', n: 'Because Marketing', bg: 'radial-gradient(70% 90% at 50% 60%, #4a2010, #131015 75%)', w: 46, h: 84, wide: true },
+  { f: 'elvae.png', n: 'Elvaé', bg: '#393843', w: 48, h: 62 },
+  { f: 'nuwave.png', n: 'NüWave', bg: '#fff', w: 74, h: 60 },
+  { f: 'bedhead.png', n: 'Bedhead Marketing', bg: '#050506', w: 72, h: 60 },
+  { f: 'texas-pocket-springs.png', n: 'Texas Pocket Springs', bg: '#2b2c30', w: 60, h: 74 },
+  { f: 'togetherbed.png', n: 'TogetherBed', bg: '#fff', w: 66, h: 74 },
+  { f: 'moto-motion.png', n: 'Moto Motion', bg: '#fff', w: 84, h: 60 },
+  { f: 'intelligrid.svg', n: 'IntelliGrid', bg: '#17151b', w: 84, h: 60 },
+  { f: 'tumble.png', n: 'Tumble', bg: '#fff', w: 80, h: 60 },
+  { f: 'home-by-hollywood.png', n: 'Home by Hollywood', bg: '#fff', w: 60, h: 78 },
+  { f: 'humble-dreams.png', n: 'Humble Dreams Sleep Center', bg: '#fff', w: 82, h: 60 },
+];
+const best = [
+  ['crude', 'Crude Oilfield Solutions'], ['spa-inspiratus', 'The Spa Inspiratus'], ['woodlake', 'Woodlake Luxury Travel'], ['hackler-knives', 'Hackler Knives'],
+  ['bain-commercial', 'Bain Commercial'], ['streamline', 'Streamline Energy'], ['watertree', 'Watertree Richmond East'], ['extreme-motorsports', 'Extreme Motorsports'],
+  ['moore', 'Moore Control Systems'], ['jesse-peyton', 'Jesse Peyton Comedy'], ['river-oaks', 'River Oaks MRI & Diagnostic'], ['family-psychiatry', 'Family Psychiatry of The Woodlands'],
+];
+---
+<section class="section--tight bw" aria-labelledby="brand-wall-title">
+  <div class="wrap">
+    <div class="bw__head">
+      <div>
+        <p class="kicker" data-reveal>Logos and identities</p>
+        <h2 class="h2" id="brand-wall-title" data-reveal style="--d:1">Brands we’ve <span class="fire-text">created.</span></h2>
+      </div>
+      <div data-reveal style="--d:2">
+        <p class="muted">Sleep brands, energy companies, clinics, a comedian and a knife maker. Each one built to look like itself and nobody else.</p>
+        <p class="bw__credit">Some of this work was made with our sister company, Bedhead Marketing.</p>
+      </div>
+    </div>
+    <ul class="bw__new">
+      {fresh.map((b, i) => (
+        <li class:list={{ 'bw__wide': b.wide }} style={`background:${b.bg};--w:${b.w}%;--h:${b.h}%;--d:${i % 4}`} data-reveal="scale">
+          {b.f.endsWith('.svg') ? <img src={src(b.f).src} width="720" height="86" alt={`${b.n} logo`} loading="lazy" decoding="async" /> : <Image src={src(b.f)} alt={`${b.n} logo`} quality={90} loading="lazy" decoding="async" />}
+        </li>
+      ))}
+    </ul>
+    <ul class="bw__best">
+      {best.map(([f, n]) => <li><Image src={src(`${f}.png`)} alt={`${n} logo`} quality={90} loading="lazy" decoding="async" /></li>)}
+    </ul>
+  </div>
+</section>
+<style>
+  .bw__head { display: grid; grid-template-columns: 1fr minmax(0, 460px); gap: 20px 48px; align-items: end; margin-bottom: clamp(28px, 4vw, 48px); }
+  .bw__head .h2, .bw__head p { margin: 0; }
+  .bw__head .kicker { margin-bottom: 12px; }
+  .bw__head .bw__credit { margin-top: 12px; font-size: 13px; color: var(--fire-3); }
+  .bw ul { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(8px, 1.1vw, 14px); }
+  .bw__new { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bw__best { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: clamp(8px, 1.1vw, 14px) !important; }
+  .bw li { position: relative; overflow: hidden; border-radius: var(--radius-lg); border: 1px solid var(--line-2); }
+  .bw__new li { height: clamp(150px, 16vw, 212px); }
+  .bw__best li { height: clamp(104px, 11vw, 142px); background: #fff; --w: 76%; --h: 76%; }
+  .bw__wide { grid-column: span 2; }
+  .bw li :global(img) { position: absolute; inset: 0; margin: auto; width: var(--w); height: var(--h); object-fit: contain; transition: transform .5s var(--ease-out); }
+  @media (hover: hover) { .bw li:hover :global(img) { transform: scale(1.06); } }
+  @media (max-width: 960px) { .bw__head { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) {
+    .bw__new { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bw__new li { height: 34vw; }
+    .bw__new .bw__wide { height: 52vw; }
+    .bw__best { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .bw__best li { height: 27vw; border-radius: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bw li :global(img) { transition: none; } }
+</style>
