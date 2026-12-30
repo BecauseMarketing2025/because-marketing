@@ -1,5 +1,6 @@
 ---
 import CalcPage from '../components/CalcPage.astro';
+import CalcFilm from '../components/calc/CalcFilm.astro';
 import ChannelCalc from '../components/calc/ChannelCalc.astro';
 const faqs = [
   { q: 'Should I do SEO or Google Ads?', a: 'Ads buy leads today and stop the day you stop paying. SEO takes three to six months to build but keeps producing. Most local businesses do both: ads to fund the present, SEO to lower costs in the future.' },
@@ -10,4 +11,5 @@ const faqs = [
 ---
 <CalcPage title="Where should your <em>marketing dollars</em> go?" seoTitle="Marketing Channel Finder" path="/marketing-channel-finder" kicker="Channel finder" lead="SEO, ads, social, mailers, billboards? Answer nine quick questions and get a ranked plan for your business, with how to split the budget." description="Free marketing channel finder: answer nine questions about your business and get a ranked recommendation across SEO, Google Ads, social media, direct mail, billboards, email and more, with a budget split." faqs={faqs}>
   <ChannelCalc />
+  <CalcFilm slot="after" path="/marketing-channel-finder" />
 </CalcPage>

@@ -1,0 +1,33 @@
+---
+// The "wedding cake" explainer covers four calculators, so it sits on all four pages, with links to the other three.
+import ExplainerPlayer from '../ExplainerPlayer.astro';
+import { u } from '../../data/url';
+const { path } = Astro.props as { path: string };
+const FOUR = [
+  { href: '/spend-calculator', label: 'How much to spend' },
+  { href: '/marketing-channel-finder', label: 'Where to spend it' },
+  { href: '/marketing-roi-calculator', label: 'What every dollar brings back' },
+  { href: '/site-design-estimator', label: 'What your website leaves on the table' },
+];
+---
+<section class="section--tight" aria-labelledby="calc-film">
+  <div class="wrap calc-film">
+    <ExplainerPlayer slug="marketing-calculators-explainer" />
+    <div>
+      <h2 class="h2" id="calc-film">Would you bake a wedding cake without measuring?</h2>
+      <p class="muted">That’s what marketing without numbers looks like. See how our four free calculators take out the guessing, in 41 seconds.</p>
+      <p class="calc-film__more">Run the other three:</p>
+      <ul>
+        {FOUR.filter((f) => f.href !== path).map((f) => <li><a href={u(f.href)}>{f.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+<style>
+  .calc-film { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; }
+  .calc-film .h2 { font-size: clamp(30px, 3.2vw, 46px); margin-bottom: 16px; }
+  .calc-film__more { margin: 20px 0 4px; font-weight: 700; }
+  .calc-film ul { list-style: none; margin: 0; padding: 0; }
+  .calc-film li a { display: inline-block; padding: 7px 0; }
+  @media (max-width: 900px) { .calc-film { grid-template-columns: minmax(0, 1fr); } }
+</style>

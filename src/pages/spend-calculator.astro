@@ -1,5 +1,6 @@
 ---
 import CalcPage from '../components/CalcPage.astro';
+import CalcFilm from '../components/calc/CalcFilm.astro';
 import SpendCalc from '../components/calc/SpendCalc.astro';
 const faqs = [
   { q: 'How much should a small business spend on marketing?', a: 'A common guideline is 5% to 15% of revenue. Newer businesses and businesses chasing fast growth invest toward the top of that range; established businesses with steady word of mouth sit closer to 4% to 7%.' },
@@ -10,4 +11,5 @@ const faqs = [
 ---
 <CalcPage title="How much should you <em>spend?</em>" seoTitle="Marketing Budget Calculator" path="/spend-calculator" kicker="Marketing spend calculator" lead="Tell us where you are and how fast you want to grow. We’ll give you a budget range, what it means per month, and how to split it." description="Free marketing budget calculator: estimate how much to spend on marketing based on revenue, growth goals, market saturation, business age and word of mouth, with a suggested channel split." faqs={faqs}>
   <SpendCalc />
+  <CalcFilm slot="after" path="/spend-calculator" />
 </CalcPage>

@@ -1,5 +1,6 @@
 ---
 import CalcPage from '../components/CalcPage.astro';
+import CalcFilm from '../components/calc/CalcFilm.astro';
 import RoiCalc from '../components/calc/RoiCalc.astro';
 import EmailResults from '../components/calc/EmailResults.astro';
 const faqs = [
@@ -45,4 +46,5 @@ const sections = [
 <CalcPage answer={answer} sections={sections} title="What’s your marketing <em>really</em> worth?" seoTitle="Marketing ROI Calculator" path="/marketing-roi-calculator" kicker="ROI calculator" lead="Most people judge marketing on the first sale. Add margin, repeat customers and referrals, and the real return comes into view." description="Free marketing ROI calculator: see true return on marketing spend using margin, average ticket, repeat customer rate and referrals. Get break-even, ROAS, customer lifetime value and LTV:CAC." faqs={faqs}>
   <RoiCalc />
   <EmailResults />
+  <CalcFilm slot="after" path="/marketing-roi-calculator" />
 </CalcPage>
