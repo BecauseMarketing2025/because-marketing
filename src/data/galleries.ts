@@ -114,19 +114,6 @@ export const GALLERIES: Record<string, Gallery> = {
       { img: 'guide-offers.jpg', fit: 'top', alt: 'Strategy guide page about making an offer', caption: 'Playbook: make an offer they’d feel silly refusing' },
     ],
   },
-  brand: {
-    title: 'Then we put them to work',
-    lead: 'Marks, patterns and product lines, carried onto signs, merch, booths and every screen.',
-    credit: BEDHEAD,
-    items: [
-      { img: 'brick.jpg', fit: 'contain', alt: 'Because Marketing logo engraved in a brick', caption: 'A brand built to last' },
-      { img: 'nuwave.jpg', alt: 'NüWave logo with a splash of liquid', caption: 'NüWave: brand mark' },
-      { img: 'suave-pattern.jpg', alt: 'Suave brand pattern on a mattress', caption: 'Suave: brand pattern' },
-      { img: 'elvae-lineup.jpg', alt: 'Elvaé collection lineup', caption: 'Elvaé: collection lineup and naming' },
-      { img: 'woodlake.jpg', fit: 'contain', alt: 'A client brand shown on desktop, tablet and phone', caption: 'One brand on every screen' },
-      { img: 'crude-sign.jpg', alt: 'Crude Oilfield Solutions logo as a 3D wall sign', caption: 'Crude Oilfield Solutions: logo and signage' },
-    ],
-  },
 };
 
 /** Extra pictures on a case study page (/portfolio/<slug>), under the write-up. */

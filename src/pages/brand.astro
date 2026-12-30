@@ -8,8 +8,8 @@ import Icon from '../components/Icon.astro';
 import { SITE } from '../data/site';
 import { u, canonical } from '../data/url';
 import BrandWall from '../components/BrandWall.astro';
-import Gallery from '../components/Gallery.astro';
-import { GALLERIES } from '../data/galleries';
+import MockupWall from '../components/MockupWall.astro';
+import LogoMotion from '../components/LogoMotion.astro';
 import { sharePicture } from '../lib/og';
 import brandImg from '../assets/services/brand.jpg';
 import QuickAnswer from '../components/rich/QuickAnswer.astro';
@@ -18,6 +18,7 @@ import RelatedPosts from '../components/rich/RelatedPosts.astro';
 const offers = [
   { t: 'Logo design', d: 'A new mark built to work everywhere, from a favicon to a billboard.' },
   { t: 'Logo refresh', d: 'Keep the equity, lose the dated. A modern take on the logo people already know.' },
+  { t: 'Logo animation', d: 'A short moving version of your logo for videos, social posts, screens and your website.' },
   { t: 'Brand install', d: 'Roll the new identity across your website, social, signage and sales materials.' },
   { t: 'Brand interact', d: 'Tone of voice, taglines and messaging so every touchpoint sounds like you.' },
   { t: 'Brand standards', d: 'A brand guide your team and vendors can actually follow: colors, type, usage and iconography.' },
@@ -74,7 +75,9 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houst
 
   <BrandWall />
 
-  <Gallery {...GALLERIES.brand} id="brands" kicker="Out in the world" />
+  <MockupWall />
+
+  <LogoMotion />
 
   <section class="section">
     <div class="wrap local">
@@ -168,7 +171,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houst
   .play__tag { font: 600 14px/1 var(--body); letter-spacing: .3em; text-transform: uppercase; color: var(--ink-2); }
   .play__sw { display: flex; gap: 8px; } .play__sw i { width: 36px; height: 36px; border-radius: 50%; border: 2px solid rgba(255,255,255,.15); transition: background .4s; }
   @media (max-width: 900px) { .play { grid-template-columns: 1fr; } .play__stage { min-height: 260px; } }
-  .offers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 36px; }
+  .offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 24px; margin-top: 36px; }
   .offer { border-top: 2px solid var(--fire-2); padding-top: 20px; }
   .offer__n { font: 900 13px/1 var(--display); color: var(--fire-3); display: block; margin-bottom: 14px; }
   @media (max-width: 1000px) { .offers { grid-template-columns: 1fr 1fr; } }
