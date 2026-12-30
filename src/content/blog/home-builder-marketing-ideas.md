@@ -66,12 +66,12 @@ faq:
 <li><strong>Host a housewarming.</strong> Offer to cover the food for the owners' first party. Their guests see your work in person.</li>
 <li><strong>Mark the anniversary.</strong> A card, a short check-in and a simple request: "Know anyone thinking about building?"</li>
 </ol>
-<h2>Two builder websites to learn from</h2>
-<p>We've built sites for both kinds of company, and each one makes a choice you can borrow.</p>
-<figure class="pair"><img src="/blog/img/home-builder-marketing-ideas/tracon-home.jpg" alt="Home page of TRACON and Bella Olivia, luxury home builders, led by a photo of a finished house" width="800" height="500" loading="lazy" decoding="async"><img src="/blog/img/home-builder-marketing-ideas/austin-custom-pools-home.jpg" alt="Home page of Austin Custom Pools, led by a finished backyard pool at dusk" width="800" height="500" loading="lazy" decoding="async"><figcaption>TRACON and Bella Olivia (left) and Austin Custom Pools (right).</figcaption></figure>
+<h2>Two homebuilding websites to learn from</h2>
+<p>One is a luxury home builder. The other is a program that builds new homes as luxury rentals. We designed both sites, and each one makes a choice you can borrow.</p>
+<figure class="pair"><img src="/blog/img/home-builder-marketing-ideas/tracon-home.jpg" alt="Home page of TRACON and Bella Olivia, luxury home builders, led by a photo of a finished house" width="800" height="500" loading="lazy" decoding="async"><img src="/blog/img/home-builder-marketing-ideas/xtreme-living-home.jpg" alt="Home page of Xtreme Luxury Living, led by a modern home lit up at dusk" width="1200" height="750" loading="lazy" decoding="async"><figcaption>TRACON and Bella Olivia (left) and Xtreme Luxury Living (right).</figcaption></figure>
 <ul>
 <li><strong>TRACON and Bella Olivia</strong> leads with a finished house, then splits the path for homeowners, realtors and investors. Each group has different questions, so each gets its own way in.</li>
-<li><strong>Austin Custom Pools</strong> fills the first screen with a finished backyard and keeps a free quote button at the top. Testimonials and financing are one click away, because those are the next two questions.</li>
+<li><strong>Xtreme Luxury Living</strong> fills the first screen with a home at dusk, then explains a five-year program one numbered sheet at a time, like a set of blueprints. Every page leads to the same next step: check your eligibility. <a href="/portfolio/xtreme-living">See the case study</a>.</li>
 </ul>
 <p>Building a whole community or a multi-unit project? See our <a href="/post/real-estate-developer-marketing">real estate developer marketing guide</a>.</p>
 <h2>Where should you start?</h2>
