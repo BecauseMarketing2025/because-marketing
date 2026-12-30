@@ -1,5 +1,6 @@
 ---
 import CalcPage from '../components/CalcPage.astro';
+import WebsiteCostHero from '../components/tools/WebsiteCostHero.astro';
 import WebsiteCost from '../components/tools/WebsiteCost.astro';
 const faqs = [
   { q: 'Is the website cost calculator free?', a: 'Yes. You don’t need to sign up to see your range. You can have it emailed to you if you’d like to keep it.' },
@@ -35,5 +36,6 @@ const sections = [
 ];
 ---
 <CalcPage answer={answer} sections={sections} title="What should your website <em>cost?</em>" seoTitle="Website Cost Calculator" path="/website-cost-calculator" kicker="Website cost calculator" lead="Pick your pages, design and features. See what the market usually charges, how many hours it takes and what you’ll pay each month after launch." description="Free website cost calculator: choose pages, design, copywriting and features to see a typical U.S. price range, hours of work and monthly upkeep. No sign-up." faqs={faqs} cta={{ title: 'Want a real quote?', text: 'The calculator gives you a range. A free 15-minute call gets you a clear price for your site.' }}>
+  <WebsiteCostHero slot="hero" />
   <WebsiteCost />
 </CalcPage>

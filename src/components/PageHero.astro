@@ -10,10 +10,12 @@ interface Props {
   logo?: boolean;
   /** A see-through picture with no frame, shown larger than the copy (the shop's group picture). */
   art?: ImageMetadata; artAlt?: string;
+  /** Shows the "visual" slot beside the copy: a drawn or moving picture with no frame. */
+  visual?: boolean;
 }
-const { kicker, title, lead, crumbs = [], compact = false, image, imageAlt = '', imageCaption, logo = false, art, artAlt = '' } = Astro.props;
+const { kicker, title, lead, crumbs = [], compact = false, image, imageAlt = '', imageCaption, logo = false, art, artAlt = '', visual = false } = Astro.props;
 ---
-<section class:list={['ph', { 'ph--compact': compact, 'ph--media': !!image, 'ph--art': !!art }]}>
+<section class:list={['ph', { 'ph--compact': compact, 'ph--media': !!image, 'ph--art': !!art, 'ph--visual': visual }]}>
   <div class="ph__bg" aria-hidden="true"></div>
   {logo && <img class="ph__logo" src={u('/brand/because-marketing-logo-light.png')} width="854" height="1364" alt="" decoding="async" />}
   <div class="wrap ph__inner">
@@ -31,6 +33,7 @@ const { kicker, title, lead, crumbs = [], compact = false, image, imageAlt = '',
       </figure>
     )}
     {art && <Image class="ph__art" src={art} alt={artAlt} widths={[480, 760, 1100, 1620]} sizes="(max-width: 960px) 100vw, 760px" quality={82} loading="eager" fetchpriority="high" decoding="async" />}
+    {visual && <div class="ph__visual"><slot name="visual" /></div>}
   </div>
 </section>
 <style>
@@ -49,10 +52,14 @@ const { kicker, title, lead, crumbs = [], compact = false, image, imageAlt = '',
   .ph__media figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 16px 12px; font: 600 12.5px/1.35 var(--body); color: #fff; background: linear-gradient(transparent, rgba(11, 10, 12, .85)); }
   .ph--art { padding-top: calc(var(--header-h) + 28px); }
   .ph--art .ph__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 24px; align-items: center; }
+  .ph--visual { padding-top: calc(var(--header-h) + clamp(24px, 4vw, 56px)); }
+  .ph--visual .ph__inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+  .ph--visual .ph__title { max-width: none; }
+  @media (min-width: 961px) { .ph--visual .ph__title { font-size: clamp(38px, 4.7vw, 70px); } }
   .ph__art { display: block; width: 100%; height: auto; }
   @media (max-width: 960px) {
     .ph__logo { right: -6%; opacity: .16; }
-    .ph--media .ph__inner, .ph--art .ph__inner { grid-template-columns: minmax(0, 1fr); }
+    .ph--media .ph__inner, .ph--art .ph__inner, .ph--visual .ph__inner { grid-template-columns: minmax(0, 1fr); }
     .ph__media { transform: none; aspect-ratio: 16 / 10; }
   }
 </style>
