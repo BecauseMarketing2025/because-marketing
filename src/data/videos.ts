@@ -7,8 +7,8 @@
 //  - episode: full podcast interviews on other shows' YouTube channels (from data/press.ts).
 //  - explainer: explainer videos we built, self-hosted in public/gallery/explainers/. Also shown, grouped by style, on
 //             /services/explainer-videos (data/explainers.ts). The first ones there lead the page.
-//  - commercial: ads we made for our own shop, self-hosted in public/gallery/commercials/. Also shown on /commercials (vertical, so each
-//             needs a tall poster). Never name that folder "ads": ad blockers would hide it.
+//  - commercial: ads, self-hosted in public/gallery/commercials/ and shown on /commercials. COMMERCIALS are for our own shop (vertical,
+//             so each needs a tall poster). CLIENT_COMMERCIALS are wide ones for client brands, made with Bedhead Marketing (`sister`). Never name that folder "ads": ad blockers would hide it.
 //  - film:    client films from the galleries, self-hosted in public/gallery/ (made with Bedhead Marketing).
 // Only real facts: summaries come from the clip's own words, the episode's title and show, or the gallery caption.
 import { EPISODES } from './press';
@@ -27,7 +27,7 @@ export interface Video {
   file?: string;
   /** Captions file, from the site root. */
   captions?: string;
-  /** Made with Bedhead Marketing (all films are). */
+  /** Made with Bedhead Marketing (all films are, and client commercials). */
   sister?: boolean;
   /** Thumbnail in public/videos/thumbs/ (films). Episodes use i.ytimg.com; podcast clips use their title card (see cardImg). */
   thumb?: string;
@@ -247,6 +247,18 @@ const COMMERCIALS: Video[] = [
     points: ['Two short lines set the mood before you see a product name.', 'The products start as dark outlines, so you wait to see them.', 'It sells the pajamas and the mug together, as a set.'], next: { href: '/shop/lines/cant-ignore-a-fire', label: 'See the whole line' } },
 ].map((v) => ({ ...v, kind: 'commercial' as const, vertical: true, date: '2026-12-30' }));
 
+const CLIENT_COMMERCIALS: Video[] = [
+  { slug: 'suave-mattress-commercial', file: 'commercials/suave-my-bed-everywhere.mp4', captions: '/gallery/commercials/suave-my-bed-everywhere.vtt', thumb: 'commercial-suave-my-bed-everywhere.jpg', seconds: 25, title: 'Suave Mattress: “Still Thinking About It?”',
+    summary: 'She can’t get her new bed off her mind. In this 25-second Suave commercial, the mattress pattern turns up on a coat and then on a school bus, until she’s finally back in the bedroom.',
+    points: ['The mattress pattern does the acting, so you know the product before anyone names it.', 'Nobody speaks for almost 13 seconds, and that makes you wonder why.', 'It sells a feeling: a bed you can’t wait to get back into.'], next: VP },
+  { slug: 'skechers-mattress-commercial', file: 'commercials/skechers-mattress.mp4', captions: '/gallery/commercials/skechers-mattress.vtt', thumb: 'commercial-skechers-mattress.jpg', seconds: 25, title: 'Skechers: From Your Feet to Your Bed',
+    summary: 'People know Skechers for shoes. This 25-second commercial for the Skechers Sleep System starts on a morning run, takes the shoe apart in 3D, then opens up the mattress the same way.',
+    points: ['It starts with what people already trust: the shoe.', 'The shoe and the mattress come apart the same way, so the idea carries over.', 'Each layer gets one name and one job.'], next: VP },
+  { slug: 'spring-air-copper-commercial', file: 'commercials/spring-air-copper.mp4', captions: '/gallery/commercials/spring-air-copper.vtt', thumb: 'commercial-spring-air-copper.jpg', seconds: 35, title: 'Copper by Spring Air: Copper Isn’t a Color',
+    summary: 'Plenty of mattresses say copper. This 35-second commercial for Copper by Spring Air shows where the copper is, and ends on a line shoppers can take to the store: “Don’t settle for copper-colored. Demand copper-powered.”',
+    points: ['It opens on what the other mattresses do, then draws the line.', 'You see the copper in the fabric instead of taking anyone’s word for it.', 'The key words are on screen, so it works with the sound off.'], next: VP },
+].map((v) => ({ ...v, kind: 'commercial' as const, sister: true, date: '2026-12-30' }));
+
 const EXP = { href: '/services/explainer-videos', label: 'See all our explainer videos' };
 const EXPLAINERS: Video[] = [
   { slug: 'your-brand-is-more-than-a-logo', file: 'explainers/your-brand-is-more-than-a-logo.mp4', captions: '/gallery/explainers/your-brand-is-more-than-a-logo.vtt', thumb: 'explainer-your-brand-is-more-than-a-logo.jpg', seconds: 108, title: 'Your Brand Is More Than a Logo. Here’s How to Tell.',
@@ -341,7 +353,7 @@ const EXPLAINERS: Video[] = [
     points: ['Takes the product apart to show what’s inside.', 'Each layer is labeled with the job it does.'], next: EXP },
 ].map((v) => ({ ...v, kind: 'explainer' as const, date: '2026-12-28' }));
 
-export const VIDEOS: Video[] = [...EXPLAINERS, ...COMMERCIALS, ...SHORTS, ...BGD, ...NEM, ...EPISODE_VIDEOS, ...FILMS];
+export const VIDEOS: Video[] = [...EXPLAINERS, ...COMMERCIALS, ...CLIENT_COMMERCIALS, ...SHORTS, ...BGD, ...NEM, ...EPISODE_VIDEOS, ...FILMS];
 export const KIND_LABEL: Record<VideoKind, string> = { short: 'Podcast clip', episode: 'Full interview', film: 'Client film', explainer: 'Explainer video', commercial: 'Commercial' };
 /** Address of a self-hosted video, from the site root. */
 export const filePath = (v: Video) => (v.file!.startsWith('/') ? v.file! : `/gallery/${v.file}`);
