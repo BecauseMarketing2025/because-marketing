@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { SITE, PROFILES, SERVICES, SERVICE_GROUPS, type ServiceGroup, TOOLS } from '../data/site';
+import { SITE, PROFILES, SERVICES, SERVICE_GROUPS, type ServiceGroup, TOOLS, GRADER, PHONE_WORDS } from '../data/site';
 import { LISTED as WORK, CATEGORIES } from '../data/work';
 import { u } from '../data/url';
 import ShopCallout from './ShopCallout.astro';
@@ -25,10 +25,18 @@ const serviceGroups: { label: string; links: FooterLink[] }[] = [
   ] },
 ];
 
-// The calculators fold into one group; the other tools stay in view.
+// Free tools fold by what they do, so the column stays as short as Services. A new calculator joins Calculators
+// by its name; add any other new tool to a group here, or it shows as a loose link under the groups.
 const tools = TOOLS.map((t) => ({ href: t.href, name: 'short' in t ? t.short : t.name }));
-const calculators = tools.filter((t) => t.name.endsWith('Calculator'));
-const otherTools = tools.filter((t) => !t.name.endsWith('Calculator'));
+const pick = (...hrefs: string[]): FooterLink[] => tools.filter((t) => hrefs.includes(t.href));
+const toolGroups: { label: string; links: FooterLink[] }[] = [
+  { label: 'Calculators', links: [...tools.filter((t) => t.name.endsWith('Calculator')), ...pick('/marketing-channel-finder')] },
+  { label: 'Check your site', links: pick(GRADER, '/local-seo-audit', '/aeo-readiness-score') },
+  { label: 'Reviews & links', links: pick('/google-review-link-generator', '/google-review-link-generator#directory') },
+  { label: 'Make your own', links: pick('/email-signature-designer', '/qr-code-generator', PHONE_WORDS) },
+  { label: 'Learn', links: [{ href: '/shop/marketing-strategy-guide', name: 'Strategy Guide' }, { href: '/blog', name: 'Blog' }] },
+];
+const looseTools = tools.filter((t) => !toolGroups.some((g) => g.links.some((l) => l.href === t.href)));
 
 // Client names stay inside dropdowns, grouped by the /portfolio categories (plus `footerAlso`).
 const workLabels = { 'Website Design': 'Websites', 'Application Development': 'Apps', SEO: 'SEO' } as const;
@@ -83,15 +91,16 @@ const workGroups = CATEGORIES.map((c) => ({ label: workLabels[c], items: WORK.fi
     <nav class="ftr__fold" aria-label="Free tools">
       <p class="ftr__h">Free tools</p>
       <ul>
-        <li>
-          <details class="ftr__group">
-            <summary>Calculators</summary>
-            <ul>{calculators.map((t) => <li><a href={u(t.href)}>{t.name}</a></li>)}</ul>
-          </details>
-        </li>
-        {otherTools.map((t) => <li><a href={u(t.href)}>{t.name}</a></li>)}
-        <li><a href={u('/shop/marketing-strategy-guide')}>Strategy Guide</a></li>
-        <li><a href={u('/blog')}>Blog</a></li>
+        {toolGroups.map((g) => (
+          <li>
+            <details class="ftr__group" name="footer-tools">
+              <summary>{g.label}</summary>
+              <ul>{g.links.map((l) => <li><a href={u(l.href)}>{l.name}</a></li>)}</ul>
+            </details>
+          </li>
+        ))}
+        {looseTools.map((t) => <li><a href={u(t.href)}>{t.name}</a></li>)}
+        <li><a href={u('/free-resources')}>All free tools</a></li>
       </ul>
     </nav>
     <div>
