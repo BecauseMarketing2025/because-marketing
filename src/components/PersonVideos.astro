@@ -63,7 +63,7 @@ const vids = slugs.map((s) => {
     }));
     dlg.querySelector('.pv__x')?.addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener('close', () => box.replaceChildren()); // stops the sound
+    dlg.addEventListener('close', () => { if (!dlg.open) box.replaceChildren(); }); // stops the sound; a late event must not empty a clip opened since
   }
 </script>
 <style>
