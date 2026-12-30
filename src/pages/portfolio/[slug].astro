@@ -6,6 +6,7 @@ import Gallery from '../../components/Gallery.astro';
 import CTA from '../../components/CTA.astro';
 import CaseMedia from '../../components/CaseMedia.astro';
 import CaseDemo from '../../components/CaseDemo.astro';
+import FleetPlatform from '../../components/art/FleetPlatform.astro';
 import Icon from '../../components/Icon.astro';
 import { WORK, LISTED, type CaseStudy } from '../../data/work';
 import { CASE_GALLERIES } from '../../data/galleries';
@@ -74,6 +75,7 @@ const ld = [{
     </div>
 
     {demo && <CaseDemo d={demo} />}
+    {w.slug === 'texas-pro-fleet' && <FleetPlatform />}
 
     <section class="section--tight">
       <div class="wrap cs-body">
