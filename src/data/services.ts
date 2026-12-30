@@ -135,7 +135,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     outcomes: ['More page-one and map-pack rankings', 'More calls and form fills from search', 'Monthly reports in plain English'],
     faqs: [
-      { q: 'How much does SEO cost in Houston?', a: 'Nationally, local SEO from an agency averages about $1,819 a month in an Ahrefs poll of 439 providers, and freelancers average about $1,150. Houston prices vary with competition, the area you want to cover and the work your website needs. We quote after looking at your site, so you see the cost before any work starts.' },
+      { q: 'How much does SEO cost in Houston?', a: 'Nationally, local SEO from an agency averages about $1,819 a month in an Ahrefs poll of 439 providers. Houston prices vary with competition, the area you want to cover and the work your website needs. We quote after looking at your site, so you see the cost before any work starts.' },
       { q: 'How long does SEO take to work?', a: 'Technical fixes and Google Business Profile improvements can move local rankings in weeks. Competitive keywords usually take three to six months of consistent content and links, and results compound from there.' },
       { q: 'Do you only do SEO for Houston businesses?', a: 'No. We are based in Houston, TX and do a lot of local SEO for Greater Houston, but we serve businesses across the United States, including statewide and national SEO.' },
       { q: 'What is the difference between SEO, local SEO and AEO?', a: 'SEO gets your pages ranking in Google’s regular results. Local SEO gets you into the Google Maps 3-pack for searches near your customers. AEO, answer engine optimization, makes your business the source that AI tools like ChatGPT and Google AI Overviews quote and recommend.' },
@@ -157,7 +157,6 @@ export const SERVICE_PAGES: ServicePage[] = [
         h: 'What SEO costs in Houston',
         html: `<p>There’s no official Houston price list, so treat national averages as a starting point. In an <a href="https://ahrefs.com/blog/seo-pricing/" target="_blank" rel="noopener">Ahrefs poll of 439 SEO providers</a>:</p>
 <table><thead><tr><th>What you’re buying</th><th>Average price</th></tr></thead><tbody>
-<tr><td>Local SEO, monthly, from a freelancer</td><td>About $1,150</td></tr>
 <tr><td>Local SEO, monthly, from an agency</td><td>$1,819</td></tr>
 <tr><td>One-time project from a local provider</td><td>$5,724</td></tr>
 <tr><td>Hourly, most common for local SEO</td><td>$75 to $100</td></tr>
