@@ -174,6 +174,30 @@ const NEM: Video[] = [
     next: { href: '/services/marketing-consulting', label: 'Marketing consulting' } },
 ].map((v) => ({ ...v, kind: 'short' as const, vertical: true, date: '2026-12-30', show: 'Nothing Else Mattress', host: 'Kelly Charles' }));
 
+// Clips from The FAM Podcast with Mark Kinsley (2024 Vegas Market episode). Self-hosted like the BE Growth Driven clips.
+const FAM: Video[] = [
+  { slug: 'ai-is-the-new-equalizer', file: 'podcast/ai-is-the-new-equalizer.mp4', poster: 'podcast-ai-is-the-new-equalizer-tall.jpg', seconds: 41, title: 'AI Is the New Equalizer',
+    summary: 'Everyone thought the internet would put them out of business. Instead, it created more entrepreneurs, and 14-year-olds started selling on eBay. Brandon explains why AI is even bigger: you don’t have to learn to code, you just have to know how to ask.',
+    points: ['The internet opened the door for new entrepreneurs.', 'AI skips the long learning curve.', 'The skill that matters is giving it the right prompt.'],
+    next: { href: '/services/marketing-automation', label: 'Marketing automation' } },
+  { slug: 'ask-your-data-who-to-target', file: 'podcast/ask-your-data-who-to-target.mp4', poster: 'podcast-ask-your-data-who-to-target-tall.jpg', seconds: 41, title: 'Ask Your Data Who to Target',
+    summary: 'You already have a list of customers. Brandon explains how AI can use it to suggest what to sell and point out a market you didn’t realize you needed to target, so your ad spend goes to people who want what you make money on.',
+    points: ['Your customer list can shape what you sell and who you sell it to.', 'Better targeting can change your return on ad spend.', 'Take out names and personal details before you give any list to an AI tool.'],
+    next: { href: '/services/paid-advertising', label: 'Paid advertising' } },
+  { slug: 'you-have-to-earn-the-customer', file: 'podcast/you-have-to-earn-the-customer.mp4', poster: 'podcast-you-have-to-earn-the-customer-tall.jpg', seconds: 28, title: 'You Have to Earn the Customer',
+    summary: 'There was a time you could stand up a store and customers came in. That’s not the case anymore. Brandon explains why you have to earn the customer, and why it starts with a product you’re clearly committed to.',
+    points: ['Opening the doors isn’t enough anymore.', 'If you look committed to the product, customers can trust it.'],
+    next: { href: '/services/sales-training', label: 'Sales training' } },
+  { slug: 'space-makes-it-feel-worth-more', file: 'podcast/space-makes-it-feel-worth-more.mp4', poster: 'podcast-space-makes-it-feel-worth-more-tall.jpg', seconds: 25, title: 'Space Makes It Feel Worth More',
+    summary: 'Target gives its customers more space and each product more reverence, so it feels like a better experience. When everything isn’t butted up next to each other, people feel like they’re getting more value. The same goes for a web page.',
+    points: ['Room around a product makes it feel more important.', 'A better experience feels like better value.'],
+    next: { href: '/services/website-redesign', label: 'Website redesign' } },
+  { slug: 'the-power-of-networking', file: 'podcast/the-power-of-networking.mp4', poster: 'podcast-the-power-of-networking-tall.jpg', seconds: 34, title: 'The Power of Networking',
+    summary: 'Put a bunch of people who know the industry and want to help each other in one place, and good things happen. Two business owners told Brandon they changed their entire business model just from conversations they had with him.',
+    points: ['One conversation can change how you run your business.', 'You can’t predict it, but you can expect it.'],
+    next: { href: '/services/marketing-consulting', label: 'Marketing consulting' } },
+].map((v) => ({ ...v, kind: 'short' as const, vertical: true, date: '2026-12-30', show: 'The FAM Podcast', host: 'Mark Kinsley' }));
+
 const slugify = (s: string) => s.toLowerCase().replace(/[’'.!()&]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const EP_SLUGS: Record<string, string> = {
   twgPHRou8wk: FULL_GBS,
@@ -196,6 +220,11 @@ const EP_EXTRA: Record<string, Partial<Video>> = {
     host: 'Joel Buhr',
     summary: 'Brandon Bain joins Joel Buhr on BE Growth Driven for 38 minutes on picking a niche, keeping a team aligned, AI in marketing, networking and why 10x is easier than 2x. Our BE Growth Driven clips are cut from this episode.',
     points: ['Why a clear niche brings clients to you', 'Open communication and action plans that stick', 'AI as a tool for marketers', 'Following up after networking events'],
+  },
+  'viC-hqRPtmk': {
+    host: 'Mark Kinsley',
+    summary: 'Brandon Bain joins Mark Kinsley on The FAM for 37 minutes on the 2024 Las Vegas Market, earning a customer’s trust, what AI opens up for small businesses and why space makes a product feel worth more. Our FAM Podcast clips are cut from this episode.',
+    points: ['Why you have to earn the customer now', 'AI as the new equalizer', 'Using your customer data to decide who to target', 'What happens when the right people get in a room'],
   },
   GIwJ6sBqCWo: {
     host: 'Kelly Charles',
@@ -353,7 +382,7 @@ const EXPLAINERS: Video[] = [
     points: ['Takes the product apart to show what’s inside.', 'Each layer is labeled with the job it does.'], next: EXP },
 ].map((v) => ({ ...v, kind: 'explainer' as const, date: '2026-12-28' }));
 
-export const VIDEOS: Video[] = [...EXPLAINERS, ...COMMERCIALS, ...CLIENT_COMMERCIALS, ...SHORTS, ...BGD, ...NEM, ...EPISODE_VIDEOS, ...FILMS];
+export const VIDEOS: Video[] = [...EXPLAINERS, ...COMMERCIALS, ...CLIENT_COMMERCIALS, ...SHORTS, ...BGD, ...NEM, ...FAM, ...EPISODE_VIDEOS, ...FILMS];
 export const KIND_LABEL: Record<VideoKind, string> = { short: 'Podcast clip', episode: 'Full interview', film: 'Client film', explainer: 'Explainer video', commercial: 'Commercial' };
 /** Address of a self-hosted video, from the site root. */
 export const filePath = (v: Video) => (v.file!.startsWith('/') ? v.file! : `/gallery/${v.file}`);
@@ -364,7 +393,7 @@ export const cardImg = (v: Video) => (v.kind === 'short' ? `/videos/cards/${v.sl
 export const shareImg = (v: Video) => (v.kind === 'short' ? `/videos/cards/${v.slug}.jpg` : cardImg(v));
 export const thumbUrl = (v: Video, origin: string) => { const s = shareImg(v); return s.startsWith('http') ? s : `${origin}${s}`; };
 /** The full episode a podcast clip was cut from. */
-export const fullEpisode = (v: Video) => (v.show === 'BE Growth Driven' ? EP_SLUGS.jRul8kyRx4g : v.show === 'Nothing Else Mattress' ? EP_SLUGS.GIwJ6sBqCWo : FULL_GBS);
+export const fullEpisode = (v: Video) => (v.show === 'BE Growth Driven' ? EP_SLUGS.jRul8kyRx4g : v.show === 'Nothing Else Mattress' ? EP_SLUGS.GIwJ6sBqCWo : v.show === 'The FAM Podcast' ? EP_SLUGS['viC-hqRPtmk'] : FULL_GBS);
 export const embedUrl = (v: Video) => (v.youtube ? `https://www.youtube-nocookie.com/embed/${v.youtube}` : undefined);
 export const isoDuration = (s: number) => `PT${Math.floor(s / 60) ? `${Math.floor(s / 60)}M` : ''}${s % 60 ? `${s % 60}S` : ''}` || 'PT0S';
 export const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
