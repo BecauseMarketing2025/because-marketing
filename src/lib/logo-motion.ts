@@ -87,9 +87,9 @@ export function logoMotion(canvas: HTMLCanvasElement, art: LogoArt) {
     const t = ((time % LOOP) + LOOP) % LOOP, wide = w / h > 2;
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
     c.fillStyle = '#0b0a0c'; c.fillRect(0, 0, canvas.width, canvas.height);
-    // Fit: the stacked logo, or the mark with the name beside it on very wide screens.
-    const bw = wide ? 2700 : 853, bh = wide ? 1266 : 1352;
-    const s = Math.min((w * 0.8) / bw, (h * (wide ? 0.76 : 0.74)) / bh) * dpr;
+    // Fit: the stacked logo, or the official horizontal logo (BECAUSE above MARKETING, right of the mark) on very wide screens.
+    const bw = wide ? 3063 : 853, bh = wide ? 1266 : 1352;
+    const s = Math.min((w * (wide ? 0.88 : 0.8)) / bw, (h * (wide ? 0.82 : 0.74)) / bh) * dpr;
     // The camera starts close to the ember, pulls back as the fire grows, and returns at the end.
     const near = 1 - ease(at(t, 1.0, 3.3)) + ease(at(t, 9.7, LOOP)), z = s * (1 + 1.5 * near + 0.03 * at(t, 3.3, 9.2));
     const fx = bw / 2 + (GX - bw / 2) * near, fy = bh / 2 + (GY - 90 - bh / 2) * near;
@@ -99,7 +99,7 @@ export function logoMotion(canvas: HTMLCanvasElement, art: LogoArt) {
     c.globalCompositeOperation = 'lighter';
     haze(GX, 1000, 1500, 0.42 * f * flick);
     haze(427, 760, 1250, 0.24 * at(t, 2.6, 4) * live);
-    if (wide) haze(1800, 700, 1500, 0.1 * at(t, 4, 5) * live);
+    if (wide) haze(2030, 950, 1500, 0.1 * at(t, 4, 5) * live);
     ash(t, 1 - ease(at(t, 2.2, 3.4)) + ease(at(t, 9.7, 10.6)));
 
     // Big fire behind the logo.
@@ -143,10 +143,10 @@ export function logoMotion(canvas: HTMLCanvasElement, art: LogoArt) {
 
     // The name, letter by letter.
     L.forEach((l, i) => {
-      const p = at(t, 4.3 + i * 0.05, 4.85 + i * 0.05); if (p <= 0) return;
+      const from = (wide ? 3.6 : 4.3) + i * 0.05, p = at(t, from, from + 0.55); if (p <= 0) return;
       c.save(); c.globalAlpha = live * clamp(p * 1.6);
-      if (wide) { c.translate(1010, 633); c.scale(1.98, 1.98); c.translate(0, -1326.5); } else { c.translate(6, 5.5); c.scale(0.9895, 0.9895); }
-      c.translate(0, (1 - out(p)) * 60); c.fillStyle = l.fire ? word : '#F6F2EC'; c.fill(l.p); c.restore();
+      if (wide) { const top = i < 7, k = top ? 5.716 : 4.466; c.translate(1003, top ? 945 : 1262); c.scale(k, k); c.translate(top ? 0 : -389.75, -1352.2); } else { c.translate(6, 5.5); c.scale(0.9895, 0.9895); }
+      c.translate(0, (1 - out(p)) * (wide ? 24 : 60)); c.fillStyle = l.fire ? word : '#F6F2EC'; c.fill(l.p); c.restore();
     });
 
     // A bar of light crosses the finished mark.
