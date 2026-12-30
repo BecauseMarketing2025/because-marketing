@@ -14,6 +14,14 @@ import { shopVisible, GUIDE } from '../data/shop';
 const spotlight = WORK.find((w) => w.badge) ?? WORK.find((w) => w.isNew);
 const featured = WORK.filter((w) => w.image && w !== spotlight).slice(0, 4);
 const path = Astro.url.pathname;
+// Every top-level tab opens its dropdown and has a page of its own to click through to.
+const TABS = [
+  { key: 'services', name: 'Services', href: '/services' },
+  { key: 'work', name: 'Work', href: '/portfolio' },
+  { key: 'tools', name: 'Tools', href: '/free-resources' },
+  { key: 'learn', name: 'Learn', href: '/blog' },
+  { key: 'about', name: 'About', href: '/about' },
+];
 // The grader and the strategy guide have their own cards, on top of these lists.
 const tools = TOOLS.filter((t) => t.href !== GRADER);
 const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
@@ -41,11 +49,13 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
         <path class="hdr__tab-edge" d="" />
       </svg>
       <ul class="hdr__list">
-        <li><button class="hdr__trigger" aria-expanded="false" aria-controls="mega-services" data-mega="services">Services<span class="chev" aria-hidden="true"></span></button></li>
-        <li><button class="hdr__trigger" aria-expanded="false" aria-controls="mega-work" data-mega="work">Work<span class="chev" aria-hidden="true"></span></button></li>
-        <li><button class="hdr__trigger" aria-expanded="false" aria-controls="mega-tools" data-mega="tools">Tools<span class="chev" aria-hidden="true"></span></button></li>
-        <li><button class="hdr__trigger" aria-expanded="false" aria-controls="mega-learn" data-mega="learn">Learn<span class="chev" aria-hidden="true"></span></button></li>
-        <li><button class="hdr__trigger" aria-expanded="false" aria-controls="mega-about" data-mega="about">About<span class="chev" aria-hidden="true"></span></button></li>
+        {TABS.map((t) => (
+          <li>
+            <a class="hdr__trigger" href={u(t.href)} data-mega={t.key}>{t.name}<span class="chev" aria-hidden="true"></span></a>
+            {/* Opens the dropdown for keyboards and screen readers. A mouse opens it by hovering, a finger with its first tap. */}
+            <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls={`mega-${t.key}`} data-mega-toggle={t.key}><span class="sr-only">{t.name} menu</span></button>
+          </li>
+        ))}
       </ul>
     </nav>
 
@@ -221,12 +231,12 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
       </details>
       <details class="mm__group">
         <summary>Work</summary>
-        <ul>{WORK.map((w) => <li><a href={u(`/portfolio/${w.slug}`)}>{w.client}{(w.badge || w.isNew) && <span class="pill pill--fire">New</span>}{w.prototype && <span class="pill pill--proto pill--sm" title="Prototype build">Prototype</span>}</a></li>)}<li><a href={u('/websites')}>200+ sites we’ve built →</a></li></ul>
+        <ul>{WORK.map((w) => <li><a href={u(`/portfolio/${w.slug}`)}>{w.client}{(w.badge || w.isNew) && <span class="pill pill--fire">New</span>}{w.prototype && <span class="pill pill--proto pill--sm" title="Prototype build">Prototype</span>}</a></li>)}<li><a href={u('/portfolio')}>All case studies →</a></li><li><a href={u('/websites')}>200+ sites we’ve built →</a></li></ul>
       </details>
       <details class="mm__group">
         <summary>Free tools</summary>
         <GraderCallout variant="card" />
-        <ul>{tools.map((t) => <li><a href={u(t.href)}>{t.name}</a></li>)}</ul>
+        <ul>{tools.map((t) => <li><a href={u(t.href)}>{t.name}</a></li>)}<li><a href={u('/free-resources')}>All free tools →</a></li></ul>
       </details>
       <details class="mm__group">
         <summary>Learn</summary>
@@ -277,14 +287,17 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
   .hdr__tab-fill { fill: url(#hdr-tab-burn); }
   .hdr__tab-edge { fill: none; stroke: url(#hdr-tab-edge); stroke-width: 1.5; stroke-linecap: round; }
   /* The item the tab sits on reads in black on the fire fill. */
-  :global(.has-tab) .is-tab, :global(.has-tab) .is-tab:hover { color: #140700; }
+  :global(.has-tab) .hdr__trigger.is-tab, :global(.has-tab) .hdr__trigger.is-tab:hover { color: #140700; }
   /* While a dropdown is open, the header's bottom rule gives way so the tab flows straight into it. */
   :global(.mega-open) .hdr::before { border-bottom-color: transparent; background: #0e0c10; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  :global(.has-tab) .hdr__trigger:hover, :global(.has-tab) .hdr__link:hover, :global(.has-tab) .hdr__trigger[aria-expanded='true'] { background: none; }
+  :global(.has-tab) .hdr__trigger:hover, :global(.has-tab) .hdr__link:hover, :global(.has-tab) .hdr__trigger.is-open { background: none; }
   .hdr__trigger, .hdr__link { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 999px; border: 0; background: none; font-weight: 600; font-size: 15px; color: var(--ink-2); text-decoration: none; transition: color .2s, background .2s; }
-  .hdr__trigger:hover, .hdr__link:hover, .hdr__trigger[aria-expanded='true'] { color: var(--ink); background: rgba(255,255,255,.06); }
+  .hdr__trigger:hover, .hdr__link:hover, .hdr__trigger.is-open { color: var(--ink); background: rgba(255,255,255,.06); }
   .chev { width: 7px; height: 7px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--ease-out); }
-  .hdr__trigger[aria-expanded='true'] .chev { transform: translateY(1px) rotate(225deg); }
+  .hdr__list li { position: relative; }
+  .hdr__toggle { position: absolute; right: 8px; top: 10px; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: none; pointer-events: none; }
+  .hdr__toggle:focus-visible { outline: 2px solid #140700; outline-offset: 0; }
+  .hdr__trigger.is-open .chev { transform: translateY(1px) rotate(225deg); }
   .hdr__cta { display: flex; align-items: center; gap: 14px; }
   .hdr__phone { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; color: var(--ink-2); text-decoration: none; }
   .hdr__phone :global(svg) { width: 16px; height: 16px; color: var(--fire-3); }
