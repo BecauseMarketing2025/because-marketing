@@ -6,7 +6,8 @@
 // Place it as a direct child, near the end, of a positioned section with overflow: clip.
 // Clip made in Google Flow; 5 s seamless loop, two offset copies side by side.
 // The clip loads just before the section arrives and plays only while on screen. Reduced motion and
-// data saver get the still. It dies down as the section ends, so it never leaves a hard edge.
+// data saver get the still. It dies down as the section ends, so it never leaves a hard edge
+// (--fire-o on the section, 1 to 0, which anything else in the section can share).
 import { u } from '../data/url';
 const V = 1; // raise when the clip changes
 ---
@@ -16,7 +17,7 @@ const V = 1; // raise when the clip changes
 </div>
 
 <style>
-  .fireline { --fh: min(max(230px, 24vw), 42vh); --o: 1; position: sticky; bottom: 0; z-index: 3; width: 100%; height: var(--fh); margin-bottom: calc(-1 * var(--fh)); pointer-events: none; opacity: var(--o); }
+  .fireline { --fh: min(max(230px, 24vw), 42vh); position: sticky; bottom: 0; z-index: 3; width: 100%; height: var(--fh); margin-bottom: calc(-1 * var(--fh)); pointer-events: none; opacity: var(--fire-o, 1); }
   .fireline.is-near { background: var(--still) 50% 100% / cover no-repeat; }
   @media (max-width: 760px) { .fireline.is-near { background-image: var(--still-phone); } }
   .fireline.is-playing { background: none; }
@@ -68,7 +69,7 @@ const V = 1; // raise when the clip changes
     const fade = () => {
       scrollRaf = 0;
       const left = sec.getBoundingClientRect().bottom - innerHeight;
-      el.style.setProperty('--o', Math.max(0, Math.min(1, left / (innerHeight * 0.35))).toFixed(3));
+      sec.style.setProperty('--fire-o', Math.max(0, Math.min(1, left / (innerHeight * 0.35))).toFixed(3));
     };
     const onScroll = () => { if (!scrollRaf) scrollRaf = requestAnimationFrame(fade); };
 

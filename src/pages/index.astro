@@ -146,6 +146,8 @@ const process = [
 
   <!-- ================= STATEMENT ================= -->
   <section class="section statement" id="proof">
+    <!-- The phoenix, big and faint, holds still behind the words while they scroll. -->
+    <div class="statement__bird" aria-hidden="true"><img src={u('/brand/phoenix-hero.webp')} width="741" height="1100" alt="" loading="lazy" decoding="async" /></div>
     <div class="wrap">
       <p class="kicker" data-reveal>Why we exist</p>
       <p class="statement__text statement__text--body" data-words>Great businesses go unnoticed. Extraordinary products get outsold by ordinary ones. We exist to uncover what makes you different and give people a reason to care.</p>
@@ -437,6 +439,8 @@ const process = [
   {
     const pin = document.querySelector<HTMLElement>('.usp-pin'), usp = pin?.querySelector<HTMLElement>('.usp');
     if (pin && usp) {
+      const strip = () => pin.style.setProperty('--strip', getComputedStyle(usp).position === 'sticky' ? `${Math.round((parseFloat(getComputedStyle(usp).top) || 0) + usp.offsetHeight)}px` : 'var(--header-h)');
+      addEventListener('resize', strip, { passive: true }); strip(); document.fonts?.ready.then(strip);
       const check = () => pin.classList.toggle('is-stuck', usp.getBoundingClientRect().top <= parseFloat(getComputedStyle(usp).top) + 1);
       addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); check();
     }
@@ -618,6 +622,11 @@ const process = [
   /* Words fade in from the bottom of the screen too, matching the fade under the strip at the top.
      The fade sticks to the bottom of the viewport while the section scrolls past and takes no space. */
   .statement { position: relative; overflow: clip; } /* nothing inside may glow past the section edges */
+  /* Fills the space between the pinned strip (--strip, set by the script above) and the bottom of the screen. --fire-o comes from
+     FireLine.astro: bird and flames die down together at the end of the section. */
+  .statement__bird { position: sticky; top: 0; z-index: 0; height: 0; pointer-events: none; opacity: var(--fire-o, 1); }
+  .statement__bird img { --top: calc(var(--strip, var(--header-h)) + 5svh); position: absolute; left: 50%; top: var(--top); translate: -50% 0; width: auto; height: max(calc(98svh - var(--top)), 82svh); opacity: .2; }
+  @media (max-width: 1000px) { .statement__bird img { height: auto; width: min(96vw, 62svh); opacity: .16; } }
   .statement__fade { position: sticky; bottom: 0; z-index: 2; display: block; width: 100%; height: clamp(140px, 24vh, 260px); margin-bottom: calc(-1 * clamp(140px, 24vh, 260px)); pointer-events: none;
     background: linear-gradient(0deg, var(--bg) 0%, var(--bg) 14%, rgba(11, 10, 12, .8) 48%, rgba(11, 10, 12, 0) 100%); }
   /* Skip button rides along at the bottom of the screen while the statement scrolls. */
