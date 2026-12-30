@@ -197,9 +197,9 @@ export const WORK: CaseStudy[] = [
     mobileImage: shot('texas-pro-fleet-mobile'),
     video: true,
     client: 'Texas Pro Fleet',
-    title: 'Texas Pro Fleet Website Case Study',
+    title: 'Texas Pro Fleet Website & Fleet Platform Case Study',
     description:
-      'Texas Pro Fleet, led by Luke Prentiss, got a scroll-story website, an industries library, a fleet report builder and a customer portal, built on Wix Studio with custom Velo code.',
+      'Texas Pro Fleet, led by Luke Prentiss, got a scroll-story website and a backend platform to manage every client’s fleet: dashboard, vehicle records, fleet reports and a customer portal.',
     industry: 'Commercial fleet leasing',
     location: 'Texas',
     year: '2026',
@@ -209,16 +209,17 @@ export const WORK: CaseStudy[] = [
     mark: 'TPF',
     headline: 'Acquire smarter. Manage better. Replace strategically.',
     summary:
-      'Luke Prentiss helps Texas businesses lease and manage fleets. We built a site that sells the strategy, not just the vehicle, with a report builder that turns a conversation into a deliverable.',
+      'Luke Prentiss helps Texas businesses lease and manage fleets. We built a site that sells the strategy, not just the vehicle, and the backend platform he uses to manage every client’s fleet after they sign.',
     challenge:
       'Fleet leasing is a trust sale with a long cycle. Luke needed a site that proves expertise before the first call, captures serious leads with real fleet data and gives customers a reason to log in after the deal closes.',
     approach: [
       'Scroll-story homepage that walks owners from one service truck to a growing fleet.',
       'Industries library powered by a CMS so every vertical gets its own search-friendly page.',
       '“Begin your report” intake that feeds a custom fleet report builder and shareable report pages.',
-      'Customer portal with mileage logs, warranty terms and account activity.',
+      'A backend platform where Luke manages every client’s fleet: vehicle values, payoffs, warranties, replacements and follow-ups in one place.',
+      'Customer portal where clients see their own fleet, update mileage and ask questions.',
     ],
-    features: ['Fleet report builder', 'Customer portal', 'Industries CMS', 'Lead intake to CRM', '9 core pages'],
+    features: ['Fleet management platform', 'Fleet report builder', 'Customer portal', 'Industries CMS', 'Lead intake to CRM', '9 core pages'],
     services: ['Website design', 'Custom web app', 'Wix Velo development', 'Lead generation'],
     featured: true,
   },

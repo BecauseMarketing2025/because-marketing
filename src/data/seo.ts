@@ -34,7 +34,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
   '/portfolio/lakeside': { description: 'How we rebuilt the homepage for Lakeside Floors To Go, a family-owned Huffman, TX flooring showroom, with a cinematic hero and live sale countdown.' },
   '/portfolio/rohmtek': { description: 'A website redesign for RohmTek, a Houston analytical instrument rental and lab services company, with an instrument finder for every field job.' },
   '/portfolio/school-safety-solutions': { description: 'School Safety Solutions helps K-12 schools with safety assessments, training and support. We built a calm, credible Wix Studio site for school leaders.' },
-  '/portfolio/texas-pro-fleet': { description: 'Texas Pro Fleet got a scroll-story website, an industries library, a fleet report builder and a customer portal, built on Wix Studio with Velo code.' },
+  '/portfolio/texas-pro-fleet': { description: 'Texas Pro Fleet got a new website and a backend platform to manage every client’s fleet: dashboard, vehicle records, reports and a customer portal.' },
   '/portfolio/truly-guided-plumbing': { description: 'A website for Truly Guided Plumbing, a family-owned Greater Houston plumber: emergency help up front, every service explained and easy online booking.' },
   '/portfolio/xtreme-living': { description: 'An immersive dark-luxury website for Xtreme Luxury Living’s self-funded rental program: architectural storytelling and an eligibility flow.' },
   '/project-submit-form': { description: 'Tell us about your project: websites, branding, lead generation, social media or pitch decks. We reply within one business day. Houston, TX.' },

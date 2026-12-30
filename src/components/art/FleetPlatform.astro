@@ -1,0 +1,153 @@
+---
+// The Texas Pro Fleet backend platform, shown on /portfolio/texas-pro-fleet. The screens are the client's real platform
+// code filled with made-up companies and vehicles, so no client data appears.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Clip from '../Clip.astro';
+import Icon from '../Icon.astro';
+import tour from '../../assets/gallery/tpf-tour.jpg';
+import vehicles from '../../assets/gallery/tpf-vehicles.jpg';
+import vehicle from '../../assets/gallery/tpf-vehicle.jpg';
+import builder from '../../assets/gallery/tpf-builder.jpg';
+import report from '../../assets/gallery/tpf-report.jpg';
+import portal from '../../assets/gallery/tpf-portal.jpg';
+import phone from '../../assets/gallery/tpf-phone-mileage.jpg';
+
+const LOOP = [
+  { t: 'Luke adds the fleet', d: 'By VIN or from a spreadsheet.' },
+  { t: 'Every vehicle gets a plan', d: 'Keep, monitor, replace or add.' },
+  { t: 'The client logs in', d: 'Their fleet, reports and warranties.' },
+  { t: 'Mileage and questions come back', d: 'Luke’s dashboard updates.' },
+];
+const ROWS: { h: string; p: string; list: string[]; img: ImageMetadata; alt: string; url: string; phone?: ImageMetadata }[] = [
+  {
+    h: 'Every vehicle, across every client', url: 'Fleet CRM / Vehicles', img: vehicles,
+    p: 'One searchable list of all the trucks and vans Luke looks after, with a recommendation beside each one.',
+    list: ['Filter by due for replacement, warranty ending or negative equity', 'Search by vehicle, VIN or client', 'Export to Excel'],
+    alt: 'Vehicle list with a Replace label, odometer, value, equity and review date for each truck and van',
+  },
+  {
+    h: 'A full record for each truck', url: 'Fleet CRM / Vehicle', img: vehicle,
+    p: 'Open a vehicle to see what it is worth, what is still owed and what it costs to run.',
+    list: ['Value and payoff projected 36 months out', 'Basic and powertrain warranty, by date and by miles', 'Estimated cost per mile'],
+    alt: 'Record for a 2021 Ford Transit 250 with odometer, value, payoff, net equity, a value forecast and warranty status',
+  },
+  {
+    h: 'Reports built from the same data', url: 'Fleet CRM / Report builder', img: builder,
+    p: 'Luke fills in a fleet like a spreadsheet, and the platform turns it into a finished strategy report.',
+    list: ['VIN lookup fills in year, make and model', 'Excel import and export', 'Shared by private link and PIN'],
+    alt: 'Report builder with a spreadsheet-style table of 12 vehicles, VINs, colors and roles',
+  },
+  {
+    h: 'A report clients can explore', url: 'Fleet Evaluation & Strategy Report', img: report,
+    p: 'Clients can pick a truck, change the forecast and see when it is worth more than they owe.',
+    list: ['Eleven sections, from equity to a 36-month calendar', 'A one-minute guided tour', 'PDF download'],
+    alt: 'Equity forecast for a 2023 Ford F-150 with value and payoff lines crossing at the break-even point',
+  },
+  {
+    h: 'And a portal of their own', url: 'My Fleet', img: portal, phone,
+    p: 'Each client signs in to see their own fleet. They can enter mileage from a phone, and the numbers update.',
+    list: ['Fleet value, balances and equity over time', 'Quarterly or monthly mileage updates', 'Questions go straight to Luke'],
+    alt: 'Client portal welcoming Dana with vehicle count, wholesale value, balances, net equity and a fleet value chart',
+  },
+];
+---
+<section class="section--tight fp" id="platform" aria-labelledby="fp-title">
+  <div class="wrap">
+    <div class="fp__head">
+      <div><p class="kicker" data-reveal>The backend platform</p><h2 class="h2" id="fp-title" data-reveal style="--d:1">One place to run every client’s fleet</h2></div>
+      <p class="muted" data-reveal style="--d:2">After the website, we built the system behind it. Luke signs in and sees which clients to call, which trucks to replace and which warranties are running out.</p>
+    </div>
+
+    <figure class="fp__tour" data-reveal="scale">
+      <div class="fp__win">
+        <div class="fp__bar" aria-hidden="true"><i></i><i></i><i></i><span>Fleet CRM</span></div>
+        <div class="fp__view"><Clip dir="gallery" name="tpf-platform-tour" still={tour} alt="Fleet dashboard with follow-ups due, vehicles to replace, net equity and 12-month pipeline" widths={[480, 800, 1280]} sizes="(max-width: 1280px) 94vw, 1240px" /></div>
+      </div>
+      <figcaption>The real platform, shown with made-up companies and vehicles to keep client data private.</figcaption>
+    </figure>
+
+    <ol class="fp__loop" aria-label="How the platform works">
+      {LOOP.map((s, i) => (
+        <li data-reveal style={`--d:${i}`}>
+          <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <defs><linearGradient id={`fp-g${i}`} x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff3b1f" /><stop offset=".5" stop-color="#ff6a13" /><stop offset="1" stop-color="#ffc24d" /></linearGradient></defs>
+            <g fill="none" stroke={`url(#fp-g${i})`} stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+              {i === 0 && <><path d="M5 43V20h33v23M38 28h11l10 9v6h-5M24 43h16M5 43h5" /><circle cx="17" cy="45" r="6" /><circle cx="47" cy="45" r="6" /></>}
+              {i === 1 && <><path d="m8 15 4 4 7-8M8 33l4 4 7-8M8 51l4 4 7-8M29 16h27M29 34h27M29 52h17" /></>}
+              {i === 2 && <><rect x="7" y="11" width="50" height="34" rx="4" /><path d="M22 55h20M32 45v10M18 35v-7M28 35V21M38 35V25M47 35V18" /></>}
+              {i === 3 && <><path d="M12 44a22 22 0 1 1 40 0" /><path d="M32 36 42 22" /><circle cx="32" cy="37" r="3.5" /><path d="M20 54h24" /></>}
+            </g>
+          </svg>
+          <b>{s.t}</b><span>{s.d}</span>
+        </li>
+      ))}
+    </ol>
+
+    <div class="fp__rows">
+      {ROWS.map((r) => (
+        <div class="fp__row">
+          <div class="fp__text" data-reveal>
+            <h3 class="h3">{r.h}</h3>
+            <p>{r.p}</p>
+            <ul>{r.list.map((l) => <li><Icon name="check" />{l}</li>)}</ul>
+          </div>
+          <div class:list={['fp__pic', { 'fp__pic--phone': r.phone }]} data-reveal="scale">
+            <div class="fp__win">
+              <div class="fp__bar" aria-hidden="true"><i></i><i></i><i></i><span>{r.url}</span></div>
+              <Image src={r.img} alt={r.alt} widths={[480, 800, 1200, 1600]} sizes="(max-width: 960px) 94vw, 760px" loading="lazy" decoding="async" />
+            </div>
+            {r.phone && <div class="fp__phone"><Image src={r.phone} alt="Mileage update form on a phone, with an odometer box for each vehicle" widths={[220, 440]} sizes="(max-width: 960px) 28vw, 200px" loading="lazy" decoding="async" /></div>}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .fp { padding-top: clamp(64px, 8vw, 110px); }
+  .fp__head { display: grid; grid-template-columns: 1fr minmax(0, 460px); gap: 20px 48px; align-items: end; margin-bottom: clamp(28px, 4vw, 48px); }
+  .fp__head .h2, .fp__head p { margin: 0; }
+  .fp__head .kicker { margin-bottom: 12px; }
+  .fp__tour { margin: 0; }
+  .fp__tour figcaption { margin-top: 14px; font: 600 14px/1.4 var(--body); color: var(--muted); }
+  .fp__win { border-radius: clamp(14px, 2vw, 22px); overflow: hidden; border: 1px solid var(--line-2); background: #f7f5ef; box-shadow: 0 50px 110px -50px rgba(255, 90, 20, .4), var(--shadow); }
+  .fp__win > :global(img) { display: block; width: 100%; height: auto; }
+  .fp__bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: #1c191e; border-bottom: 1px solid var(--line); }
+  .fp__bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, .15); }
+  .fp__bar span { margin-left: 10px; font-size: 12px; color: #a8a097; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fp__view { position: relative; aspect-ratio: 16/10; }
+  .fp__loop { list-style: none; margin: clamp(44px, 6vw, 80px) 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .fp__loop li { position: relative; display: grid; align-content: start; gap: 6px; }
+  .fp__loop li:not(:last-child)::after { content: ''; position: absolute; left: 90px; right: -12px; top: 36px; border-top: 2px dashed rgba(255, 174, 43, .45); }
+  .fp__loop svg { width: 72px; height: 72px; padding: 14px; margin-bottom: 10px; border-radius: 20px; background: #15110f; border: 1px solid var(--line-2); }
+  .fp__loop b { font: 800 19px/1.25 var(--display); color: var(--ink); }
+  .fp__loop span { color: var(--ink-2); font-size: 16px; line-height: 1.5; }
+  .fp__rows { display: grid; gap: clamp(56px, 8vw, 112px); }
+  .fp__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .fp__row:nth-child(even) .fp__text { order: 2; }
+  .fp__row:nth-child(even) { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+  .fp__text .h3 { margin: 0 0 14px; }
+  .fp__text p { margin: 0 0 18px; color: var(--ink-2); }
+  .fp__text ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .fp__text li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; align-items: start; font-weight: 600; font-size: 15.5px; line-height: 1.45; }
+  .fp__text li :global(svg) { width: 18px; height: 18px; margin-top: 2px; color: var(--fire-3); }
+  .fp__pic { position: relative; }
+  .fp__pic--phone { padding-right: 9%; padding-bottom: 7%; }
+  .fp__phone { position: absolute; right: 0; bottom: 0; width: 25%; border-radius: clamp(14px, 1.8vw, 26px); overflow: hidden; border: clamp(3px, .5vw, 7px) solid #1c191e; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .85), 0 0 0 1px var(--line-2); }
+  .fp__phone :global(img) { display: block; width: 100%; height: auto; }
+  @media (max-width: 960px) {
+    .fp__head, .fp__row, .fp__row:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
+    .fp__row:nth-child(even) .fp__text { order: 0; }
+    .fp__loop { grid-template-columns: 1fr 1fr; }
+    .fp__loop li::after { display: none; }
+  }
+  @media (max-width: 560px) {
+    .fp__loop { grid-template-columns: 1fr; gap: 26px; }
+    .fp__loop li { grid-template-columns: 72px 1fr; column-gap: 18px; row-gap: 4px; }
+    .fp__loop svg { grid-row: span 2; margin: 0; }
+    .fp__loop b { align-self: end; }
+    .fp__loop li:not(:last-child)::after { display: block; left: 36px; right: auto; top: 76px; height: 22px; border-top: 0; border-left: 2px dashed rgba(255, 174, 43, .45); }
+    .fp__phone { width: 30%; }
+  }
+</style>
