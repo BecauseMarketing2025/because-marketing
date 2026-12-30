@@ -29,7 +29,7 @@ const extras = [['store', 'Online store'], ['booking', 'Booking'], ['tool', 'Cal
         {extras.map(([v, l]) => <><input type="checkbox" name="wc-extra" id={`wc-x-${v}`} value={v} data-x /><label for={`wc-x-${v}`}>{l}</label></>)}
       </div></fieldset>
       <input type="hidden" data-i="extras" value="" />
-      <div class="field"><label for="wc-value">Profit from one new customer <output data-o="value">$500</output></label><input class="range" id="wc-value" type="range" min="50" max="10000" step="50" value="500" data-i="value" /></div>
+      <div class="field"><label for="wc-value">Profit from one new customer <output data-o="value">$1,000</output></label><input class="range" id="wc-value" type="range" min="50" max="10000" step="50" value="1000" data-i="value" /></div>
     </form>
     <div class="calc__res" aria-live="polite">
       <p class="kicker">Typical market price</p>
@@ -40,7 +40,7 @@ const extras = [['store', 'Online store'], ['booking', 'Booking'], ['tool', 'Cal
         <li><span>New customers to pay for it</span><span data-o="even"></span></li>
       </ul>
       <a class="btn btn--fire" href={u('/websites')}>See our website packages</a>
-      <p class="calc__note">A planning range, not a quote and not our price list. It multiplies our own estimate of the hours by typical U.S. rates: $100 to $149 an hour for an agency (<a href="https://clutch.co/web-designers/pricing" target="_blank" rel="noopener">Clutch</a>) and $50 to $100 for a freelancer (our estimate, in line with <a href="https://www.goodfirms.co/resources/website-construction-cost-survey" target="_blank" rel="noopener">Goodfirms’ 2026 survey</a>). Upkeep is from <a href="https://www.godaddy.com/resources/skills/website-maintenance-cost" target="_blank" rel="noopener">GoDaddy</a>.</p>
+      <p class="calc__note">A planning range, not a quote and not our price list. It multiplies our own estimate of the hours (planning, design, building, the phone version, search setup and testing) by typical U.S. rates: $100 to $149 an hour for an agency (<a href="https://clutch.co/web-designers/pricing" target="_blank" rel="noopener">Clutch</a>) and $50 to $100 for a freelancer (our estimate, in line with <a href="https://www.goodfirms.co/resources/website-construction-cost-survey" target="_blank" rel="noopener">Goodfirms’ 2026 survey</a>). Upkeep is from <a href="https://www.godaddy.com/resources/skills/website-maintenance-cost" target="_blank" rel="noopener">GoDaddy</a>.</p>
     </div>
   </div>
   <EmailResults name="website-estimate" from="[data-wc]" prefix="web_" title="Email me my estimate" note="Get this range and what it’s based on. Optional." />

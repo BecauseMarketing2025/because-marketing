@@ -195,9 +195,9 @@ export const SEO_COST = {
 // Upkeep = GoDaddy's 2026 monthly averages. Never our own prices. forms/Code.gs webCost_() has a copy: change both together.
 export const WEB_COST = {
   rate: { freelancer: [50, 100], agency: [100, 149] },
-  pages: { one: [20, 50], few: [35, 75], mid: [60, 130], large: [110, 240] },
-  look: { template: 0.7, custom: 1, animated: 1.4 },
-  copy: { have: 1, write: 1.3 },
+  pages: { one: [35, 70], few: [60, 110], mid: [95, 170], large: [165, 290] },
+  look: { template: 0.6, custom: 1, animated: 1.3 },
+  copy: { have: 1, write: 1.25 },
   extras: { store: [30, 120], booking: [4, 10], tool: [12, 35], login: [25, 70], crm: [6, 20], move: [5, 20], language: [15, 40] },
   upkeep: { site: [50, 500], store: [300, 1000] },
 };

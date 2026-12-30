@@ -2,7 +2,7 @@
 title: "How Much Does a Website Cost? Real Prices, Monthly Bills and a Calculator"
 date: 2026-12-19T15:00:00.000Z
 updated: 2026-12-30T15:00:00.000Z
-excerpt: "A small business website can cost a few hundred dollars or tens of thousands. Here's what each price buys, what you'll pay every month after launch, and a calculator for your own site."
+excerpt: "A website can cost a few hundred dollars or tens of thousands. Here's what each price buys, what you'll pay every month after launch, and a calculator for your own site."
 description: "How much does a website cost in 2027? See DIY, freelancer and agency price ranges, monthly upkeep, what changes the price, and a free website cost calculator."
 categories: ["getting-started", "marketing-strategy"]
 cover: "/blog/covers/how-much-does-a-website-cost-in-houston.jpg"
@@ -10,45 +10,57 @@ minutes: 7
 widget: "website-cost"
 keywords: ["how much does a website cost", "website cost", "small business website cost", "how much does it cost to build a website", "website cost per month", "website cost in Houston"]
 takeaways:
-  - "Goodfirms' 2026 survey puts a basic site at $1,000 to $3,000 and a mid-sized business site at $5,000 to $20,000."
+  - "At U.S. agency rates, a custom site runs about $4,500 to $13,000 for one page and $12,000 to $31,500 for 7 to 15 pages."
   - "Hours drive the price. Page count, custom design, writing and features all add them."
   - "Budget for after launch too. GoDaddy says a small or medium business site costs $50 to $500 a month to maintain."
 tool: "/site-design-estimator"
 faq:
   - q: "How much does a website cost for a small business?"
-    a: "Goodfirms' 2026 survey of more than 300 web development firms puts a basic website at $1,000 to $3,000 and a mid-sized business website at $5,000 to $20,000. Building it yourself costs far less in cash, but takes your time."
+    a: "For a custom site from a U.S. agency, plan on about $7,500 to $20,500 for 2 to 6 pages and $12,000 to $31,500 for 7 to 15 pages, with the writing included. Those are our estimates at $100 to $149 an hour. A template or doing it yourself costs far less, but leaves more of the work to you."
   - q: "How much does it cost to build a website yourself?"
     a: "Upwork's 2026 guide puts a basic do-it-yourself site at $300 to $500 for the first year. Paid website builder plans run from about $17 to $200 a month, according to Wix."
   - q: "How much does a website cost per month?"
     a: "GoDaddy's 2026 averages are $50 to $500 a month for a small or medium business site and $300 to $1,000 a month for an online store. That covers things like hosting, security, updates and small changes."
   - q: "How much does an ecommerce website cost?"
-    a: "Goodfirms' 2026 survey puts ecommerce sites at $5,000 to $50,000. The number of products, shipping rules and connections to other software make the biggest difference."
+    a: "At U.S. agency rates, a custom 7 to 15 page site with a store runs about $15,000 to $49,500. The number of products, shipping rules and connections to other software make the biggest difference."
   - q: "How much does a website cost in Houston?"
-    a: "Houston prices follow the U.S. market. Clutch lists $100 to $149 an hour as typical for U.S. web design companies, so a 60-hour project would land around $6,000 to $9,000."
+    a: "Houston prices follow the U.S. market. Clutch lists $100 to $149 an hour as typical for U.S. web design companies, so a 100-hour project would land around $10,000 to $15,000."
   - q: "Is a cheap website a bad investment?"
     a: "Not always. A simple, fast site with clear calls to action can beat an expensive one that's hard to use. A cheap site gets expensive when visitors can't tell what you do or how to reach you."
 ---
-<p><strong>A basic website costs about $1,000 to $3,000, and a mid-sized business website costs about $5,000 to $20,000.</strong> Those ranges come from <a href="https://www.goodfirms.co/resources/website-construction-cost-survey" target="_blank" rel="noopener">Goodfirms' 2026 survey</a> of more than 300 web development firms around the world. Firms in the U.S. usually charge more per hour, so expect the upper half here.</p>
-<p>These are market prices, not ours. Use them to plan a budget and to spot a quote that's far too low or far too high.</p>
+<p><strong>A custom website from a U.S. agency costs about $4,500 to $13,000 for one page, $12,000 to $31,500 for 7 to 15 pages and $20,500 to $54,000 for 16 to 30 pages.</strong> Those are our estimates of the hours, multiplied by the $100 to $149 an hour that <a href="https://clutch.co/web-designers/pricing" target="_blank" rel="noopener">Clutch</a> lists as typical for U.S. web design companies.</p>
+<p>These are market ranges, not our price list. Use them to plan a budget and to spot a quote that leaves something out.</p>
 <!--widget-->
-<h2>Website cost by type</h2>
+<h2>Website cost by size</h2>
+<p>A custom design from a U.S. agency, with the writing included:</p>
 <table>
-<thead><tr><th>Type of website</th><th>Typical cost</th><th>Typical time</th></tr></thead>
+<thead><tr><th>Size</th><th>Hours</th><th>Typical cost</th></tr></thead>
 <tbody>
-<tr><td>Basic website</td><td>$1,000 to $3,000</td><td>2 to 4 weeks</td></tr>
-<tr><td>Mid-sized business website</td><td>$5,000 to $20,000</td><td>4 to 8 weeks</td></tr>
-<tr><td>Online store</td><td>$5,000 to $50,000</td><td>8 to 28 weeks</td></tr>
-<tr><td>Custom web application</td><td>$20,000 to $50,000</td><td>8 to 16 weeks</td></tr>
+<tr><td>One page</td><td>44 to 88</td><td>$4,500 to $13,000</td></tr>
+<tr><td>2 to 6 pages</td><td>75 to 138</td><td>$7,500 to $20,500</td></tr>
+<tr><td>7 to 15 pages</td><td>119 to 213</td><td>$12,000 to $31,500</td></tr>
+<tr><td>16 to 30 pages</td><td>206 to 363</td><td>$20,500 to $54,000</td></tr>
+<tr><td>7 to 15 pages with a store</td><td>149 to 333</td><td>$15,000 to $49,500</td></tr>
 </tbody>
 </table>
-<p>Source: Goodfirms, 2026.</p>
+<p>How does that compare? Clutch says web design agencies typically charge $2,000 to $100,000, and the average project in its reviews is about $38,000. Most of those projects come in under $10,000, so a smaller number of big builds pulls the average up.</p>
+<p>You'll see lower numbers too. <a href="https://www.goodfirms.co/resources/website-construction-cost-survey" target="_blank" rel="noopener">Goodfirms' 2026 survey</a> puts a basic site at $1,000 to $3,000 and a mid-sized one at $5,000 to $20,000. It covers firms all over the world, and many of them charge less per hour than U.S. firms do.</p>
+<h2>What a low price often leaves out</h2>
+<ul>
+<li><strong>Planning.</strong> Someone has to work out who the site is for and what it should get them to do.</li>
+<li><strong>Writing.</strong> Many quotes expect you to send the words.</li>
+<li><strong>Custom design.</strong> A template looks like the other businesses that bought it.</li>
+<li><strong>Search setup.</strong> Page titles, descriptions, redirects from your old site and Google Search Console.</li>
+<li><strong>Testing.</strong> Phones, forms, speed and links, before your customers find the problems.</li>
+</ul>
+<p>None of that makes a cheap site wrong. Just compare what's included, not only the price.</p>
 <h2>DIY, freelancer or agency?</h2>
 <h3>Build it yourself: about $300 to $500 for the first year</h3>
 <p>That's <a href="https://www.upwork.com/resources/how-much-does-it-cost-to-build-website" target="_blank" rel="noopener">Upwork's 2026 estimate</a> for a basic site. Paid builder plans run from about <a href="https://www.wix.com/blog/how-much-does-a-website-cost" target="_blank" rel="noopener">$17 to $200 a month</a>. Your real cost is time: choosing a template, writing every word and learning enough about Google to be found. It's a fine way to test a new idea.</p>
 <h3>Hire a freelancer: about $300 to $15,000</h3>
 <p>The low end buys a template with your logo on it. The high end buys an experienced designer and a custom build. Ask who writes the words, who tests it on phones and who you call if the freelancer is busy or gone.</p>
 <h3>Hire an agency: about $100 to $149 an hour</h3>
-<p>That's what <a href="https://clutch.co/web-designers/pricing" target="_blank" rel="noopener">Clutch</a> lists as typical for U.S. web design companies. You're paying for a team: someone to plan it, write it, design it, build it and check it. It makes sense when the website has to bring in business.</p>
+<p>For a custom site, that works out to about $4,500 and up. You're paying for a team: someone to plan it, write it, design it, build it and check it. It makes sense when the website has to bring in business.</p>
 <h2>What changes the price</h2>
 <ul>
 <li><strong>Number of pages.</strong> Ten service pages, each written for a different search, take far more work than a five-page brochure.</li>
@@ -69,7 +81,7 @@ faq:
 <tr><td>Online store</td><td>$300 to $1,000</td><td>$3,600 to $12,000</td></tr>
 </tbody>
 </table>
-<p>Goodfirms suggests setting aside 15% to 20% of the build price each year. So a $10,000 website needs about $1,500 to $2,000 a year for hosting, security, updates and small changes. Don't want to do it yourself? See what <a href="/services/website-maintenance">website maintenance</a> covers.</p>
+<p>Goodfirms suggests setting aside 15% to 20% of the build price each year. So a $15,000 website needs about $2,250 to $3,000 a year for hosting, security, updates and small changes. Don't want to do it yourself? See what <a href="/services/website-maintenance">website maintenance</a> covers.</p>
 <p>Before you sign, ask which of these you'll pay for separately:</p>
 <ul>
 <li>Your hosting or website builder plan</li>

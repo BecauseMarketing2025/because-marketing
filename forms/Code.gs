@@ -330,9 +330,9 @@ function confirmWeb_(form, data, first, est) {
 function webCost_(data) {
   const M = {
     who: { freelancer: [[50, 100], 'A freelancer'], agency: [[100, 149], 'An agency'] },
-    pages: { one: [[20, 50], 'Just one'], few: [[35, 75], '2 to 6'], mid: [[60, 130], '7 to 15'], large: [[110, 240], '16 to 30'] },
-    look: { template: [0.7, 'From a template'], custom: [1, 'Custom'], animated: [1.4, 'Custom and animated'] },
-    copy: { have: [1, 'You'], write: [1.3, 'Written for you'] },
+    pages: { one: [[35, 70], 'Just one'], few: [[60, 110], '2 to 6'], mid: [[95, 170], '7 to 15'], large: [[165, 290], '16 to 30'] },
+    look: { template: [0.6, 'From a template'], custom: [1, 'Custom'], animated: [1.3, 'Custom and animated'] },
+    copy: { have: [1, 'You'], write: [1.25, 'Written for you'] },
   };
   const X = {
     store: [[30, 120], 'Online store'], booking: [[4, 10], 'Booking'], tool: [[12, 35], 'Calculator or quiz'], login: [[25, 70], 'Customer login'],
