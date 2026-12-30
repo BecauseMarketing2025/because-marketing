@@ -145,6 +145,14 @@
       {"tag": "4. Sign", "h": "Are we ready?", "p": "Monthly email and a timely call."},
       {"tag": "5. Refer", "h": "Telling friends", "p": "Housewarmings and anniversaries."}
     ] },
+  {"slug": "real-estate-developer-marketing", "name": "stages", "type": "steps", "kicker": "Real estate developer marketing", "title": "Market the project before it’s built", "sub": "Each stage has one audience that matters most.",
+    "items": [
+      {"tag": "1. Land", "h": "Win support", "p": "A deck for lenders, partners and the city."},
+      {"tag": "2. Plan", "h": "Make it real", "p": "Name, renderings and an interest list."},
+      {"tag": "3. Building", "h": "Show progress", "p": "Site photos and a monthly email."},
+      {"tag": "4. Opening", "h": "Fill it", "p": "Tours, listings, ads and fast replies."},
+      {"tag": "5. After", "h": "Start the next one", "p": "Reviews, photos and a case study."}
+    ] },
   {"slug": "nonprofit-marketing-plan", "name": "year", "type": "steps", "kicker": "Nonprofit marketing plan", "title": "One main job each quarter", "sub": "Shift the pieces to fit your own busy season.",
     "items": [
       {"tag": "Jan to Mar", "h": "Thank and report", "p": "Show donors what they made possible."},

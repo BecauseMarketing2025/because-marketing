@@ -73,6 +73,7 @@ faq:
 <li><strong>TRACON and Bella Olivia</strong> leads with a finished house, then splits the path for homeowners, realtors and investors. Each group has different questions, so each gets its own way in.</li>
 <li><strong>Austin Custom Pools</strong> fills the first screen with a finished backyard and keeps a free quote button at the top. Testimonials and financing are one click away, because those are the next two questions.</li>
 </ul>
+<p>Building a whole community or a multi-unit project? See our <a href="/post/real-estate-developer-marketing">real estate developer marketing guide</a>.</p>
 <h2>Where should you start?</h2>
 <p>If you only do three things this month, do these:</p>
 <ol>

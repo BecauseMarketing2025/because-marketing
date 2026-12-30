@@ -133,6 +133,7 @@ export const TOOLS = [
   { href: '/spend-calculator', name: 'Marketing Spend Calculator', blurb: 'How much should you invest? Get a budget range.', icon: 'dial', group: 'Budget & brand' },
   { href: PHONE_WORDS, name: 'Phone Number Spelling Tool', short: 'Phone Number Speller', blurb: 'What does your phone number spell? Find the words in it.', icon: 'phone', group: 'Budget & brand' },
   { href: '/marketing-channel-finder', name: 'Marketing Channel Finder', blurb: 'SEO, ads, social, mail or billboards? Find your best bet.', icon: 'magnet', group: 'Channels' },
+  { href: '/website-cost-calculator', name: 'Website Cost Calculator', blurb: 'Pick your pages and features. See what they usually cost.', icon: 'browser', group: 'Website & SEO' },
   { href: '/site-design-estimator', name: 'Website ROI Calculator', blurb: 'See what your website is leaving on the table.', icon: 'browser', group: 'Website & SEO' },
   { href: '/social-media-management-estimator', name: 'Social Media Time Calculator', short: 'Social Media Calculator', blurb: 'What DIY social really costs you.', icon: 'chat', group: 'Channels' },
   ...(HUB_LAUNCHED ? [{ href: '/email-signature-designer', name: 'Email Signature Designer', blurb: 'Six bold designs to copy into Gmail or Outlook.', icon: 'mail', group: 'Channels' }] as const : []),

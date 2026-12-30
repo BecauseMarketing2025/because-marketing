@@ -23,9 +23,9 @@ const blog = defineCollection({
     keywords: z.array(z.string()).default([]),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     // Interactive block (see src/components/tools). Shown where the post has <!--widget-->, otherwise after the body.
-    widget: z.enum(['ideas', 'redesign-checklist', 'seo-cost', 'package-builder', 'marketing-check', 'nonprofit-plan']).optional(),
+    widget: z.enum(['ideas', 'redesign-checklist', 'seo-cost', 'package-builder', 'marketing-check', 'nonprofit-plan', 'website-cost']).optional(),
     // Short lead form after the post body, before any interactive block (see src/components/tools/CheckForm.astro).
-    check: z.enum(['marketing', 'plumber', 'video', 'b2b', 'builder', 'nonprofit']).optional(),
+    check: z.enum(['marketing', 'plumber', 'video', 'b2b', 'builder', 'nonprofit', 'realestate']).optional(),
   }),
 });
 

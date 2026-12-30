@@ -1,70 +1,104 @@
 ---
-title: "How Much Does a Website Cost in Houston? Real Ranges, No Sales Pitch"
+title: "How Much Does a Website Cost? Real Prices, Monthly Bills and a Calculator"
 date: 2026-12-19T15:00:00.000Z
-excerpt: "A small business website in Houston can cost a few hundred dollars or tens of thousands. Here is what moves the price, what you actually get at each level and how to decide what your business needs."
-description: "What a small business website costs in Houston in 2027: DIY, freelancer and agency price ranges, what drives cost, hidden fees, and how to budget for ROI."
+updated: 2026-12-30T15:00:00.000Z
+excerpt: "A small business website can cost a few hundred dollars or tens of thousands. Here's what each price buys, what you'll pay every month after launch, and a calculator for your own site."
+description: "How much does a website cost in 2027? See DIY, freelancer and agency price ranges, monthly upkeep, what changes the price, and a free website cost calculator."
 categories: ["getting-started", "marketing-strategy"]
 cover: "/blog/covers/how-much-does-a-website-cost-in-houston.jpg"
-minutes: 4
+minutes: 7
+widget: "website-cost"
+keywords: ["how much does a website cost", "website cost", "small business website cost", "how much does it cost to build a website", "website cost per month", "website cost in Houston"]
 takeaways:
-  - "Most Houston small business sites land in one of three bands: DIY builder, freelancer, or agency build. The gap is strategy, copy and lead capture, not just design."
-  - "Page count, custom features, copywriting and integrations drive the price more than the platform does."
-  - "Budget from the revenue a better site can add, not from what a competitor paid."
+  - "Goodfirms' 2026 survey puts a basic site at $1,000 to $3,000 and a mid-sized business site at $5,000 to $20,000."
+  - "Hours drive the price. Page count, custom design, writing and features all add them."
+  - "Budget for after launch too. GoDaddy says a small or medium business site costs $50 to $500 a month to maintain."
 tool: "/site-design-estimator"
 faq:
-  - q: "How much does a small business website cost in Houston?"
-    a: "Most small business sites fall into three bands: a DIY builder site costs a monthly subscription plus your time, a freelancer build often runs in the low thousands, and an agency build with strategy, copywriting and lead capture usually starts in the mid thousands and climbs with custom features. The right number depends on how many leads the site needs to produce."
-  - q: "What ongoing costs come with a website?"
-    a: "Plan for hosting or a platform subscription, your domain, any paid apps or plugins, email, and time or budget for updates, content and SEO. A site that is never updated slowly loses search visibility."
+  - q: "How much does a website cost for a small business?"
+    a: "Goodfirms' 2026 survey of more than 300 web development firms puts a basic website at $1,000 to $3,000 and a mid-sized business website at $5,000 to $20,000. Building it yourself costs far less in cash, but takes your time."
+  - q: "How much does it cost to build a website yourself?"
+    a: "Upwork's 2026 guide puts a basic do-it-yourself site at $300 to $500 for the first year. Paid website builder plans run from about $17 to $200 a month, according to Wix."
+  - q: "How much does a website cost per month?"
+    a: "GoDaddy's 2026 averages are $50 to $500 a month for a small or medium business site and $300 to $1,000 a month for an online store. That covers things like hosting, security, updates and small changes."
+  - q: "How much does an ecommerce website cost?"
+    a: "Goodfirms' 2026 survey puts ecommerce sites at $5,000 to $50,000. The number of products, shipping rules and connections to other software make the biggest difference."
+  - q: "How much does a website cost in Houston?"
+    a: "Houston prices follow the U.S. market. Clutch lists $100 to $149 an hour as typical for U.S. web design companies, so a 60-hour project would land around $6,000 to $9,000."
   - q: "Is a cheap website a bad investment?"
-    a: "Not always. A simple, fast site with clear calls to action can beat an expensive one that is hard to use. A cheap site becomes expensive when it fails to turn visitors into calls and forms, because every lost lead has a cost."
+    a: "Not always. A simple, fast site with clear calls to action can beat an expensive one that's hard to use. A cheap site gets expensive when visitors can't tell what you do or how to reach you."
 ---
-<p>"How much does a website cost?" is the first question almost every Houston business owner asks us, and the honest answer is the one nobody likes: it depends. So let's make "it depends" useful. Here is what actually moves the price, what you get at each level and how to work out the right budget for your business.</p>
-<h2>The three price bands you will run into</h2>
-<p>Quotes for a small business website in Houston are all over the map, but they cluster into three groups. These are market ranges we see, not our price list.</p>
-<h3>1. Do it yourself on a website builder</h3>
-<p>Wix, Squarespace and similar builders let you launch a decent-looking site for a monthly subscription. Your real cost is time: picking a template, writing every word, sourcing photos and learning enough SEO not to hurt yourself. For a brand-new business testing an idea, this can be the right call.</p>
-<h3>2. A freelancer build</h3>
-<p>A freelance designer typically charges somewhere in the low thousands for a small brochure site. You get a better-looking result faster than DIY. What you usually don't get is strategy: who the site is for, what it should say and how it turns a visitor into a lead. You often still write the copy yourself.</p>
-<h3>3. An agency build</h3>
-<p>Agency projects generally start in the mid thousands for a small business site and rise with page count and custom features. The difference isn't prettier buttons. It's the work around the design: positioning, copywriting, local SEO set up from day one, lead capture, tracking and someone accountable when something breaks.</p>
-<blockquote><p>A website isn't an expense line. It's a salesperson that works every hour of every day. Price it like one.</p></blockquote>
-<h2>What actually drives the price</h2>
-<p>Two sites can look similar and cost very different amounts. These are the levers:</p>
+<p><strong>A basic website costs about $1,000 to $3,000, and a mid-sized business website costs about $5,000 to $20,000.</strong> Those ranges come from <a href="https://www.goodfirms.co/resources/website-construction-cost-survey" target="_blank" rel="noopener">Goodfirms' 2026 survey</a> of more than 300 web development firms around the world. Firms in the U.S. usually charge more per hour, so expect the upper half here.</p>
+<p>These are market prices, not ours. Use them to plan a budget and to spot a quote that's far too low or far too high.</p>
+<!--widget-->
+<h2>Website cost by type</h2>
+<table>
+<thead><tr><th>Type of website</th><th>Typical cost</th><th>Typical time</th></tr></thead>
+<tbody>
+<tr><td>Basic website</td><td>$1,000 to $3,000</td><td>2 to 4 weeks</td></tr>
+<tr><td>Mid-sized business website</td><td>$5,000 to $20,000</td><td>4 to 8 weeks</td></tr>
+<tr><td>Online store</td><td>$5,000 to $50,000</td><td>8 to 28 weeks</td></tr>
+<tr><td>Custom web application</td><td>$20,000 to $50,000</td><td>8 to 16 weeks</td></tr>
+</tbody>
+</table>
+<p>Source: Goodfirms, 2026.</p>
+<h2>DIY, freelancer or agency?</h2>
+<h3>Build it yourself: about $300 to $500 for the first year</h3>
+<p>That's <a href="https://www.upwork.com/resources/how-much-does-it-cost-to-build-website" target="_blank" rel="noopener">Upwork's 2026 estimate</a> for a basic site. Paid builder plans run from about <a href="https://www.wix.com/blog/how-much-does-a-website-cost" target="_blank" rel="noopener">$17 to $200 a month</a>. Your real cost is time: choosing a template, writing every word and learning enough about Google to be found. It's a fine way to test a new idea.</p>
+<h3>Hire a freelancer: about $300 to $15,000</h3>
+<p>The low end buys a template with your logo on it. The high end buys an experienced designer and a custom build. Ask who writes the words, who tests it on phones and who you call if the freelancer is busy or gone.</p>
+<h3>Hire an agency: about $100 to $149 an hour</h3>
+<p>That's what <a href="https://clutch.co/web-designers/pricing" target="_blank" rel="noopener">Clutch</a> lists as typical for U.S. web design companies. You're paying for a team: someone to plan it, write it, design it, build it and check it. It makes sense when the website has to bring in business.</p>
+<h2>What changes the price</h2>
 <ul>
-<li><strong>Number of pages.</strong> Ten service pages, each written for a specific search, take far more work than a five-page brochure.</li>
-<li><strong>Copywriting.</strong> Professional copy that answers buyer questions and targets the right keywords is one of the biggest line items, and one of the most valuable.</li>
-<li><strong>Custom features.</strong> Booking, quote calculators, member areas, service-area maps and integrations with your CRM all add development time.</li>
-<li><strong>E-commerce.</strong> Product catalogs, payments, shipping rules and inventory make a store a different kind of project.</li>
-<li><strong>Brand readiness.</strong> If you don't have a logo, colors or photography, those need to be made first. See <a href="/brand">brand and logo design</a>.</li>
-<li><strong>Platform.</strong> Wix, WordPress, Shopify or custom code each have different build and upkeep costs. We break that down in <a href="/post/wix-vs-squarespace-vs-custom-website">Wix vs. Squarespace vs. custom</a>.</li>
+<li><strong>Number of pages.</strong> Ten service pages, each written for a different search, take far more work than a five-page brochure.</li>
+<li><strong>Who writes it.</strong> Good copy answers a buyer's questions and helps you show up on Google. It takes real time, whoever does it.</li>
+<li><strong>How custom it looks.</strong> A template is quick. A design made for your brand, with animation, is not.</li>
+<li><strong>Features.</strong> Booking is a small job. A customer portal isn't.</li>
+<li><strong>Selling online.</strong> Products, payments, shipping and sales tax make a store its own kind of project.</li>
+<li><strong>What you already have.</strong> If you need a logo, colors or photos, those come first. See <a href="/brand">brand and logo design</a>.</li>
+<li><strong>Your old website.</strong> Moving pages and redirecting old addresses protects the rankings you've earned. Here's our <a href="/post/website-redesign-seo-checklist">redesign checklist</a>.</li>
 </ul>
-<h2>The costs nobody puts in the quote</h2>
-<p>The build is only the first bill. Before you sign anything, ask about:</p>
+<h2>What a website costs per month</h2>
+<p>The build is only the first bill. <a href="https://www.godaddy.com/resources/skills/website-maintenance-cost" target="_blank" rel="noopener">GoDaddy's 2026 averages</a> show what it takes to keep a site running:</p>
+<table>
+<thead><tr><th>Kind of site</th><th>Per month</th><th>Per year</th></tr></thead>
+<tbody>
+<tr><td>Personal site or blog</td><td>$5 to $75</td><td>$60 to $900</td></tr>
+<tr><td>Small or medium business</td><td>$50 to $500</td><td>$600 to $6,000</td></tr>
+<tr><td>Online store</td><td>$300 to $1,000</td><td>$3,600 to $12,000</td></tr>
+</tbody>
+</table>
+<p>Goodfirms suggests setting aside 15% to 20% of the build price each year. So a $10,000 website needs about $1,500 to $2,000 a year for hosting, security, updates and small changes. Don't want to do it yourself? See what <a href="/services/website-maintenance">website maintenance</a> covers.</p>
+<p>Before you sign, ask which of these you'll pay for separately:</p>
 <ul>
-<li>Hosting or platform subscription fees, and who owns the account.</li>
-<li>Domain renewal and business email.</li>
-<li>Paid plugins, apps and premium fonts.</li>
-<li>Updates, security patches and backups.</li>
-<li>Ongoing SEO and content, because a site that never changes slowly sinks in search.</li>
+<li>Your hosting or website builder plan</li>
+<li>Your domain name and business email</li>
+<li>Paid apps, plugins and fonts</li>
+<li>Updates, backups and fixes</li>
+<li>New content and <a href="/post/how-much-does-seo-cost">SEO</a></li>
 </ul>
-<p>Make sure the domain and hosting accounts are in your name. We have rescued more than one Houston business whose previous web person disappeared with the keys.</p>
-<h2>How to set your budget the smart way</h2>
-<p>Instead of asking "what does a website cost?", ask "what is a better website worth?" Start with three numbers you probably already know:</p>
+<h2>What does a website cost in Houston?</h2>
+<p>About what it costs in the rest of the country. What makes Houston different is the competition. If you're one of dozens of plumbers, roofers or law firms in the same search results, a five-page template probably won't stand out. Put more of the budget into pages for each service and the parts of town you serve.</p>
+<p>And keep the domain, hosting and website accounts in your own name. If your web person moves on, you should still have the keys.</p>
+<h2>How to set your budget</h2>
+<p>Start with what a better website is worth. You need three numbers:</p>
 <ol>
 <li>How many people visit your site each month.</li>
-<li>What percentage of them call or fill out a form today.</li>
-<li>What an average new customer is worth to you.</li>
+<li>How many of them call or fill out a form.</li>
+<li>What one new customer is worth to you.</li>
 </ol>
-<p>If a better site lifts your conversion rate from 1% to 3%, the extra leads add up quickly. That is the number that should set your budget. The <a href="/site-design-estimator">Website ROI Calculator</a> does the math for you in about a minute.</p>
-<h2>Questions to ask any Houston web designer</h2>
+<p>Say 1,000 people visit each month and 1% contact you. That's 10 leads. Get to 2% and you have 20, from the same traffic. The <a href="/site-design-estimator">Website ROI Calculator</a> turns that into dollars for you.</p>
+<h2>Questions to ask before you pay anyone</h2>
 <ul>
-<li>Who writes the copy, and is it written for search?</li>
-<li>Is local SEO (titles, schema, Google Business Profile, page speed) included or extra?</li>
-<li>How will leads reach me, and can I see where each one came from?</li>
-<li>What happens if I don't like the first draft?</li>
-<li>Who owns the site, the domain and the content when we're done?</li>
+<li>How many pages are included, and who writes them?</li>
+<li>Will you set up titles, descriptions and Google Search Console?</li>
+<li>How will I know which calls and forms came from the site?</li>
+<li>How many rounds of changes do I get?</li>
+<li>What will I pay every month after launch?</li>
+<li>Who owns the site, the domain and the content?</li>
+<li>What happens if I don't like the design?</li>
 </ul>
-<p>That fourth question matters more than people think. It is why we offer the <a href="/happiness-guarantee">Happiness Guarantee</a>: if you paid the 50% deposit and don't love the design concept, you can walk away and owe nothing more.</p>
-<h2>The bottom line</h2>
-<p>The cheapest website is the one that pays for itself fastest. Decide what the site has to do, price the work that gets it there and measure it once it launches. If you want to see what's included in every site we build, start with <a href="/site-features">what's in every website</a>, browse <a href="/websites">200+ sites from our Houston web design team</a> or fill out the <a href="/questionnaire">website questionnaire</a> to get a real number for your project.</p>
+<p>Here's our answer to the last one: with the <a href="/happiness-guarantee">Happiness Guarantee</a>, if you paid the 50% deposit and don't love the design concept, you can walk away and owe nothing more.</p>
+<h2>Get a price for your own website</h2>
+<p>See <a href="/websites">what's in our website packages</a>, then fill out the <a href="/questionnaire">website questionnaire</a>. We'll send you a clear quote before any work starts. You can spread it over 6 or 12 months at 0% interest, depending on the package.</p>

@@ -863,7 +863,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
 <li>One “Services” page trying to rank for ten different services.</li>
 <li>No connection to Google Search Console, so nobody knows what’s working.</li>
 </ul>
-<p>Most of these can be fixed without a new website. <a href="#wix-check">Send us your site</a> and we’ll tell you which kind you have.</p>`,
+<p>Most of these can be fixed without a new website, and regular <a href="/services/website-maintenance">website maintenance</a> keeps them from coming back. <a href="#wix-check">Send us your site</a> and we’ll tell you which kind you have.</p>`,
       },
       {
         h: 'When Wix isn’t the right choice',
@@ -883,11 +883,112 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
       { q: 'How much does it cost to hire a Wix website designer?', a: 'It depends on the number of pages, the copy and photos you already have, and features like booking, a store or a member area. Prices across the market vary widely. We give you a clear quote before any work starts.' },
       { q: 'Can you redesign my existing Wix website?', a: 'Yes. We can redesign it in place, rebuild it in Wix Studio or fix only the parts that need work. We keep page addresses where we can and redirect the rest, so Google and your customers can still find you.' },
       { q: 'Is Wix good for SEO?', a: 'Yes, when it’s set up well. Wix lets you edit titles, descriptions, page addresses, redirects and structured data, and connects to Google Search Console. What usually holds a Wix site back is thin copy, one page for many services, or heavy images.' },
-      { q: 'Can I update the website myself?', a: 'Yes. You can change text, photos, products and blog posts from your Wix dashboard without code. If you’d rather not, we offer ongoing management with live edits.' },
+      { q: 'Can I update the website myself?', a: 'Yes. You can change text, photos, products and blog posts from your Wix dashboard without code. If you’d rather not, our website maintenance plan covers small changes for you.' },
       { q: 'Do you only work with Houston businesses?', a: 'No. We’re based in Houston, TX and build Wix websites for businesses across the United States.' },
     ],
     tool: { href: '/site-design-estimator', label: 'What’s my site worth?' },
     related: ['websites', 'seo', 'app-development'],
     posts: ['wix-vs-squarespace-vs-custom-website', 'how-much-does-a-website-cost-in-houston', 'signs-your-website-is-costing-you-leads'],
+  },
+  {
+    slug: 'website-maintenance',
+    grader: { title: 'When did someone last check your site?', text: 'Grade its phone speed, search basics and ease of use. You’ll get your top fixes in about 30 seconds.' },
+    name: 'Website Maintenance',
+    title: 'Website Maintenance Services | Updates, Fixes & Backups',
+    description:
+      'Website maintenance services for small and mid-sized businesses: small changes, health checks, updates, backups and a monthly report. Wix, WordPress and Shopify sites, month to month or one fix at a time.',
+    kicker: 'Website maintenance',
+    headline: 'Your website, <em>looked after.</em>',
+    intro:
+      'Hours change. Forms break. Photos go stale. We keep your website current, working and backed up, so you never have to wonder who to call. Pick a month-to-month plan, or send us one problem at a time.',
+    answer: {
+      q: 'What do website maintenance services include?',
+      a: 'Website maintenance keeps a site current, working and safe after it launches. It usually covers small content changes, software and app updates, backups, form and link checks, speed checks and a regular report. Our plan is month to month and includes small changes, health checks, updates, backups and a monthly report. You can also pay for a single fix without a plan.',
+      points: ['Small changes made for you', 'Forms, links and speed checked', 'Updates and backups', 'A plain-English monthly report'],
+    },
+    check: 'care',
+    deliverables: [
+      { name: 'Small changes', text: 'New hours, prices, photos, staff or a holiday notice. Send a message and we make the change.' },
+      { name: 'Health checks', text: 'We test forms, links and pages on a phone and a computer, before a customer finds the problem.' },
+      { name: 'Updates', text: 'Apps, plugins and platform changes handled, then checked so nothing breaks.' },
+      { name: 'Backups', text: 'A recent copy of your site, so a bad day doesn’t become a rebuild.' },
+      { name: 'Monthly report', text: 'What we did, how the site is doing and what we’d fix next, on one page.' },
+      { name: 'One-time fixes', text: 'No plan? Send us a single change or problem and get a price for it before we start.' },
+    ],
+    outcomes: ['Nothing quietly broken', 'Information people can trust', 'One person to call'],
+    compare: {
+      title: 'Plan, one-time fix or do it yourself?',
+      lead: 'Some sites barely change. Others need something every week. Here’s how to choose.',
+      cols: ['Monthly plan', 'One-time fix', 'Do it yourself'],
+      rows: [
+        { label: 'Best when', cells: ['The site brings in business and changes often', 'Something broke, or you need one change', 'You have a simple site and enjoy the work'] },
+        { label: 'Who notices problems', cells: ['We check regularly', 'You do, then you tell us', 'You do'] },
+        { label: 'What you pay', cells: ['The same amount each month', 'A price for that job', 'Your own time'] },
+        { label: 'Watch out for', cells: ['Paying for a plan you never use', 'Costs that add up if you need a lot', 'Updates and backups that get skipped'] },
+      ],
+    },
+    sections: [
+      {
+        h: 'Signs your website needs maintenance',
+        html: `<ul>
+<li>The hours, prices or staff photos are out of date.</li>
+<li>You haven’t tested your contact form this month.</li>
+<li>Pages load slowly on a phone.</li>
+<li>You see update warnings and don’t know if it’s safe to click.</li>
+<li>Nobody can tell you when the last backup was made.</li>
+<li>The person who built it stopped answering.</li>
+</ul>
+<p>Start with the form. Fill it out yourself today and see if the email arrives. Not sure about the rest? <a href="#care-check">Ask for a health check</a>.</p>`,
+      },
+      {
+        h: 'A simple website maintenance checklist',
+        html: `<p>Doing it yourself? This is a good routine for a small business site.</p>
+<table><thead><tr><th>How often</th><th>What to do</th></tr></thead><tbody>
+<tr><td>Every week</td><td>Check that new form messages and orders are reaching you</td></tr>
+<tr><td>Every month</td><td>Test every form, install updates, make sure a backup ran, and look at the site on your phone</td></tr>
+<tr><td>Every three months</td><td>Review hours, prices, staff and photos. Check speed and broken links. Look for errors in Google Search Console</td></tr>
+<tr><td>Every year</td><td>Renew the domain, remove old logins, refresh your best pages and decide what the site should do next year</td></tr>
+</tbody></table>
+<p>Take a backup before you update anything. If an update breaks the site, you’ll want a way back.</p>`,
+      },
+      {
+        h: 'Wix, WordPress and Shopify need different care',
+        html: `<ul>
+<li><strong>Wix.</strong> Wix looks after the hosting and security. Your part is the content, the apps, the forms and how it looks on phones.</li>
+<li><strong>WordPress.</strong> WordPress, its theme and every plugin get their own updates, and they don’t always get along. It needs the most regular attention of the three.</li>
+<li><strong>Shopify.</strong> Shopify runs the platform. You look after products, apps, shipping rules and the theme.</li>
+</ul>
+<p>We’re a <a href="/services/wix-website-design">Wix Legend Partner</a> and work on WordPress and Shopify sites too.</p>`,
+      },
+      {
+        h: 'What does website maintenance cost?',
+        html: `<p>Across the market, <a href="https://www.godaddy.com/resources/skills/website-maintenance-cost" target="_blank" rel="noopener">GoDaddy’s 2026 averages</a> are $50 to $500 a month for a small or medium business site and $300 to $1,000 a month for an online store. Those are market ranges, not our prices. Hosting may or may not be part of a quote, so ask. With us, hosting is separate and paid through your own platform plan, which keeps the account in your name.</p>
+<p>Three things move the price: how often you need changes, what the site is built on and whether it sells online. For the cost of the site itself, try the <a href="/website-cost-calculator">website cost calculator</a>.</p>`,
+      },
+      {
+        h: 'We didn’t build it? That’s fine.',
+        html: `<p>We’ll look at the site first. You’ll need to give us access through your own account, so you stay the owner. We’ll tell you what’s healthy, what needs attention and what we’d leave alone. If the site is too far gone to be worth fixing, we’ll say so and explain what a <a href="/services/website-redesign">redesign</a> would solve.</p>`,
+      },
+    ],
+    process: {
+      steps: [
+        { name: 'Look', text: 'We go through your site and note what’s broken, old or slow.' },
+        { name: 'Agree', text: 'You see the list and choose a plan or a single fix, with the price up front.' },
+        { name: 'Fix', text: 'The urgent things come first, with a backup before we touch anything.' },
+        { name: 'Look after', text: 'On a plan, we keep checking, make your changes and send a report each month.' },
+      ],
+    },
+    faqs: [
+      { q: 'What is website maintenance?', a: 'It’s the regular work that keeps a website current and working after launch: content changes, updates, backups, checking forms and links, and watching speed and search errors.' },
+      { q: 'Do I have to sign a long contract?', a: 'No. Website management is month to month. You can also skip the plan and pay for one fix at a time.' },
+      { q: 'Can you maintain a website you didn’t build?', a: 'Usually, yes. We look at how it was built first and tell you what we can take on. We work with Wix, WordPress and Shopify.' },
+      { q: 'What counts as a small change?', a: 'Swapping a photo, editing text, updating hours or prices, or adding a notice. New pages, new features and new designs are bigger jobs, so we price those separately before starting.' },
+      { q: 'Is hosting included?', a: 'No. You pay for hosting or your website platform directly, so the account stays in your name. We handle the setup and look after the site itself.' },
+      { q: 'Is SEO part of website maintenance?', a: 'Maintenance keeps the site healthy, which helps. Moving up on Google takes ongoing work on content, local listings and links, so SEO is its own service.' },
+      { q: 'Do you offer website maintenance near me?', a: 'We’re based in Houston, TX and look after websites for businesses across the United States. The work happens online, so you don’t need to be nearby.' },
+    ],
+    tool: { href: '/website-grader', label: 'Grade my website' },
+    related: ['websites', 'seo', 'marketing-automation'],
+    posts: ['signs-your-website-is-costing-you-leads', 'how-much-does-a-website-cost-in-houston', 'ways-to-use-your-website-to-grow-your-business'],
   },
 ];

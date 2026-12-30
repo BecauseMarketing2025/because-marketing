@@ -33,7 +33,7 @@ export type ServicePage = {
   /** Blog post slugs shown as related reading. */
   posts?: string[];
   /** Short lead form after "What you get"; also becomes the main hero button. */
-  check?: 'marketing' | 'redesign' | 'video' | 'wix' | 'seo';
+  check?: 'marketing' | 'redesign' | 'video' | 'wix' | 'seo' | 'care';
 };
 
 import { MORE_SERVICE_PAGES } from './services-more';
@@ -263,6 +263,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     outcomes: ['Clear, confident story', 'Faster yeses', 'Materials your team is proud to send'],
     faqs: [
       { q: 'Can you help with the financial model in a deck?', a: 'We shape how the numbers are presented and make sure the story and the model agree. We work alongside your CFO or advisor on the model itself.' },
+      { q: 'Do you make decks for real estate projects?', a: 'Yes. We build investor and lender decks for developers and investment firms, along with the website and renderings that go with them. See our real estate marketing page for examples.' },
       { q: 'How long does a pitch deck take?', a: 'Most decks take two to four weeks from kickoff, including a working session to pressure-test the story.' },
     ],
   },

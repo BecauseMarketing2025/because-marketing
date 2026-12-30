@@ -59,5 +59,5 @@ faq:
 </ul>
 <h2>Moving platforms?</h2>
 <p>The same checklist applies when moving from Wix, Squarespace or WordPress to something new. Our <a href="/post/wix-vs-squarespace-vs-custom-website">platform comparison</a> covers when a move makes sense, and <a href="/post/we-rebuilt-our-own-website">we rebuilt our own website</a> tells the story of ours.</p>
-<p>Planning a redesign? Our <a href="/services/website-redesign">website redesign service</a> handles this whole list for you. See <a href="/site-features">what's in every site we build</a>, estimate what a better site could earn with the <a href="/site-design-estimator">Website ROI Calculator</a>, or <a href="/project-submit-form">start a project</a>.</p>
+<p>Planning a redesign? Our <a href="/services/website-redesign">website redesign service</a> handles this whole list for you. See <a href="/site-features">what's in every site we build</a>, price it with the <a href="/website-cost-calculator">website cost calculator</a>, estimate what a better site could earn with the <a href="/site-design-estimator">Website ROI Calculator</a>, or <a href="/project-submit-form">start a project</a>.</p>
 <p>Moving to Wix, or fixing a site that’s already there? See <a href="/services/wix-website-design">Wix website design</a>.</p>
