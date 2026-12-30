@@ -1,0 +1,218 @@
+---
+// Hero picture for the Brand page: our own logo going from a pencil sketch to the finished mark.
+// It rests as the finished logo, plays once when seen and again on hover or with the button.
+// Shapes come from src/data/logo-draw.json (scripts/logo-draw.mjs). Everything is driven by seek(seconds), with no masks or
+// blur filters, because those broke in Safari on the logo intro.
+import logo from '../../data/logo-draw.json';
+const K = 0.35, X = 113, Y = 74; // logo units to picture units
+const r = (n: number) => Math.round(n * 1000) / 1000;
+const span = (a: number, b: number) => `${r(a)} ${r(b)}`;
+const steps = ['Sketch', 'Shape', 'Trace', 'Color', 'Type'];
+
+// Sketch, 0.4 to 2.5 s: strokes follow each other and overlap, like a quick hand.
+const skLen = logo.sketch.reduce((s, k) => s + k.len, 0);
+let l = 0;
+const sketch = logo.sketch.map((k) => { const a = 0.4 + (l / skLen) * 1.9; l += k.len; return { ...k, t: span(a, a + 0.1 + k.len / 2600) }; });
+// Construction circles, 2.5 to 3.9 s.
+const circles = logo.circles.map((c, i) => ({ c, t: span(2.5 + i * 0.055, 3.1 + i * 0.055) }));
+// Pen, 4 to 7.4 s, one outline after the other.
+const pLen = logo.pieces.reduce((s, p) => s + p.len + 260, 0);
+l = 0;
+const pieces = logo.pieces.map((p) => { const a = 4 + (l / pLen) * 3.4, b = a + (p.len / pLen) * 3.4; l += p.len + 260; return { ...p, a, b }; });
+const points = logo.points.map(([k, f, x, y, dir]) => { const p = pieces[k]; return { x, y, dir, t: p.a + (p.b - p.a) * f }; });
+const swatches = [['#FF431D', 516, 108], ['#FF7E1A', 580, 108], ['#FFB539', 516, 172], ['#F6F2EC', 580, 172]] as const;
+const tools = [
+  'M-9 9l3-9L6-12l6 6L0 6Zm3-9 6 6', // pencil
+  'M-11 0a11 11 0 1 0 22 0 11 11 0 1 0-22 0M-15 0h30M0-15v30', // compass circle
+  'M0-13 9 3 4 12h-8l-5-9ZM0-13V2', // pen nib
+  'M0-13C6-5 9-1 9 4A9 9 0 0 1-9 4c0-5 3-9 9-17Z', // color drop
+  'M-10-6v-6h20v6M0-12v24M-5 12H5', // type
+];
+---
+<div class="ld" data-ld>
+  <svg viewBox="0 0 660 640" role="img" aria-label="The Because Marketing logo being designed: a pencil sketch of the phoenix, circles that shape the feathers, a pen tool tracing the outline, brand colors filling it in, then the lettering.">
+    <defs>
+      <linearGradient id="ld-f" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1028" y2="181"><stop offset="0" stop-color="#FF431D" /><stop offset=".167" stop-color="#FF5419" /><stop offset=".333" stop-color="#FF6614" /><stop offset=".5" stop-color="#FF7E1A" /><stop offset=".75" stop-color="#FFA628" /><stop offset=".833" stop-color="#FFB539" /><stop offset=".917" stop-color="#FFC95E" /><stop offset="1" stop-color="#FFDA7E" /></linearGradient>
+      <linearGradient id="ld-c" gradientUnits="userSpaceOnUse" x1="103" y1="0" x2="363" y2="0"><stop offset="0" stop-color="#FF5419" /><stop offset="1" stop-color="#FF8A1E" /></linearGradient>
+      <linearGradient id="ld-i" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FF431D" /><stop offset="1" stop-color="#FFB539" /></linearGradient>
+      <radialGradient id="ld-g"><stop offset="0" stop-color="#ff6a13" stop-opacity=".34" /><stop offset="1" stop-color="#ff6a13" stop-opacity="0" /></radialGradient>
+      <pattern id="ld-p" width="26" height="26" patternUnits="userSpaceOnUse" x="9" y="8"><circle cx="13" cy="13" r="1.1" fill="rgba(255,255,255,.17)" /></pattern>
+      <path id="ld-m" fill-rule="evenodd" d={logo.mark} />
+      <g id="ld-t" transform="translate(6 5.5) scale(.9895)"><path d={logo.letters.map((t) => t.d).join('')} /></g>
+      <clipPath id="ld-a"><rect x="62" y="52" width="416" height="528" /></clipPath>
+      <clipPath id="ld-w"><rect data-fill x="-10" y="-10" width="880" height="1290" /></clipPath>
+    </defs>
+
+    <!-- window -->
+    <rect x="1" y="1" width="658" height="638" rx="22" fill="#0e0c10" stroke="rgba(255,255,255,.24)" stroke-width="1.5" />
+    <rect x="62" y="52" width="416" height="528" fill="#131015" /><rect x="62" y="52" width="416" height="528" fill="url(#ld-p)" />
+    <path d="M1 52h658M62 52v528M478 52v528M1 580h658" stroke="rgba(255,255,255,.13)" stroke-width="1.5" />
+    <text x="26" y="34" class="ld-h">How a logo gets made</text>
+    {tools.map((d, i) => <g transform={`translate(31.5 ${92 + i * 58})`}><rect data-tool={i} class="ld-tool" x="-21" y="-21" width="42" height="42" rx="11" fill="url(#ld-i)" /><path data-ico={i} class="ld-ico" d={d} transform="scale(.86)" /></g>)}
+
+    <g clip-path="url(#ld-a)">
+      <ellipse data-in="7.7 9" cx="270" cy="300" rx="250" ry="290" fill="url(#ld-g)" />
+      <g transform={`translate(${X} ${Y}) scale(${K})`}>
+        <!-- pencil -->
+        <g class="ld-tmp" data-out="4 6.6" data-low=".3" data-gone="7.3 7.9">
+          {sketch.map((s) => <path data-draw={s.t} d={s.d} pathLength="100" class="ld-sk" stroke-opacity={s.pass ? 0.42 : 0.85} />)}
+        </g>
+        <!-- construction -->
+        <g class="ld-tmp" data-out="7 7.8">
+          {[-30, 884].map((x) => <path data-draw="2.5 3" pathLength="100" class="ld-gd" d={`M${x} -40V1390`} />)}
+          <path data-draw="2.5 3.1" pathLength="100" class="ld-gd" d="M427 -50V1400" />
+          {[0, 986, 1266].map((y, i) => <path data-draw={span(2.6 + i * 0.1, 3.2 + i * 0.1)} pathLength="100" class="ld-gd" d={`M-130 ${y}H984`} />)}
+          {circles.map(({ c, t }) => <g><circle data-draw={t} pathLength="100" cx={c[0]} cy={c[1]} r={c[2]} class="ld-ci" /><path data-in={t} d={`M${c[0] - 9} ${c[1]}h18M${c[0]} ${c[1] - 9}v18`} class="ld-ci" /></g>)}
+        </g>
+        <!-- color -->
+        <g clip-path="url(#ld-w)"><use href="#ld-m" fill="url(#ld-f)" /></g>
+        <path data-edge class="ld-edge ld-tmp" d="M-60 0H914" />
+        <!-- pen -->
+        <g class="ld-tmp" data-out="8.2 8.9">
+          {pieces.map((p) => <path data-draw={span(p.a, p.b)} data-pen pathLength="100" d={p.d} class="ld-ln" />)}
+        </g>
+        <g class="ld-tmp" data-out="7.4 8">
+          {points.map((p) => p.dir === undefined
+            ? <rect data-pop={r(p.t)} x={p.x - 8} y={p.y - 8} width="16" height="16" class="ld-pt" />
+            : <g data-pop={r(p.t)} class="ld-hd"><g transform={`translate(${p.x} ${p.y}) rotate(${p.dir})`}><path d="M-62 0H62" class="ld-ha" /><circle cx="-62" r="7.5" class="ld-hc" /><circle cx="62" r="7.5" class="ld-hc" /><rect x="-7" y="-7" width="14" height="14" class="ld-pt" /></g></g>)}
+        </g>
+        <!-- lettering, set to the exact width of the mark -->
+        <g class="ld-tmp" data-out="10.4 10.9">
+          <path data-draw="9 9.4" pathLength="100" class="ld-gd" d="M-130 1293H984" /><path data-draw="9.1 9.5" pathLength="100" class="ld-gd" d="M-130 1343.5H984" />
+          <path data-draw="9 9.5" pathLength="100" class="ld-gd" d="M6 1220V1400" /><path data-draw="9 9.5" pathLength="100" class="ld-gd" d="M851 1220V1400" />
+        </g>
+        <g transform="translate(6 5.5) scale(.9895)">
+          {logo.letters.map((t, i) => <path data-rise={span(9.2 + i * 0.06, 9.65 + i * 0.06)} d={t.d} fill={t.fire ? 'url(#ld-c)' : '#F6F2EC'} />)}
+        </g>
+      </g>
+      <!-- the tool in hand -->
+      <g data-pencil class="ld-tmp"><path d="M0 0l5-15L31-41l10 10L15-5Z" fill="#F6F2EC" stroke="#0e0c10" stroke-width="2" stroke-linejoin="round" /><path d="M0 0l3-9 6 6Z" fill="#0e0c10" /><path d="m26-36 10 10 5-5-10-10Z" fill="#ff6a13" /></g>
+      <g data-nib class="ld-tmp"><g transform="rotate(-38)"><path d="M0 0 11 20 7 36H-7L-11 20Z" fill="#fff" stroke="#0e0c10" stroke-width="2" stroke-linejoin="round" /><path d="M0 2V19" stroke="#0e0c10" stroke-width="2" /><circle cy="21" r="3" fill="#0e0c10" /><rect x="-7" y="38" width="14" height="7" rx="2" fill="#ff6a13" /></g></g>
+    </g>
+
+    <!-- palette and versions -->
+    <text x="494" y="84" class="ld-l">COLOR</text>
+    {swatches.map(([c, x, y], i) => <g><rect x={x - 20} y={y - 10} width="52" height="52" rx="11" class="ld-slot" /><rect data-pop={7.4 + i * 0.13} x={x - 22} y={y - 12} width="56" height="56" rx="13" fill={c} /></g>)}
+    <text x="494" y="252" class="ld-l">VERSIONS</text>
+    {[0, 1, 2].map((i) => {
+      const y = 266 + i * 101;
+      return <g><rect x="496" y={y + 2} width="146" height="87" rx="11" class="ld-slot" />
+        <g data-pop={10.5 + i * 0.22}>
+          <rect x="494" y={y} width="150" height="91" rx="13" fill={['#F6F2EC', '#050405', '#1d191f'][i]} stroke="rgba(255,255,255,.2)" />
+          {i < 2
+            ? <g transform={`translate(${569 - 427 * 0.057} ${y + 7}) scale(.057)`} fill={i ? '#fff' : '#0B0A0C'}><use href="#ld-m" /><use href="#ld-t" /></g>
+            : <g><rect x="537" y={y + 13} width="64" height="64" rx="15" fill="url(#ld-i)" /><g transform={`translate(${569 - 427 * 0.039} ${y + 20.5}) scale(.039)`} fill="#fff"><use href="#ld-m" /></g></g>}
+        </g></g>;
+    })}
+
+    <!-- progress -->
+    {steps.map((s, i) => <g><rect x={26 + i * 123} y="594" width="113" height="4" rx="2" fill="rgba(255,255,255,.15)" /><rect data-bar={i} x={26 + i * 123} y="594" width="113" height="4" rx="2" fill="url(#ld-i)" /><text data-step={i} x={26 + i * 123} y="622" class="ld-s">{s}</text></g>)}
+  </svg>
+  <button type="button" class="ld-b" data-ld-b aria-label="Replay the logo animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path data-i="replay" d="M5 12a7 7 0 1 0 2.2-5.1M7.5 2.8v4.4h4.4" /><path data-i="pause" d="M9 6v12M15 6v12" /><path data-i="play" d="M8 5.5v13l10-6.5Z" /></svg></button>
+</div>
+<script>
+  const STARTS = [0.3, 2.5, 3.95, 7.4, 9], END = 11.6;
+  const clamp = (n: number) => Math.min(1, Math.max(0, n));
+  const ease = (p: number) => (p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2);
+  const pop = (p: number) => 1 + 2.7 * (p - 1) ** 3 + 1.7 * (p - 1) ** 2;
+  document.querySelectorAll<HTMLElement>('[data-ld]').forEach((root) => {
+    const all = <T extends SVGElement>(q: string) => [...root.querySelectorAll<T>(q)];
+    const nums = (s?: string) => (s ?? '').split(' ').map(Number);
+    const last = new Map<SVGElement, string>();
+    // Only touch what changed since the last frame.
+    const css = (e: SVGElement, opacity: number, rest = '') => { const v = `opacity:${opacity.toFixed(3)};${rest}`; if (last.get(e) !== v) { last.set(e, v); e.style.cssText = v; } };
+    const draws = all<SVGGeometryElement>('[data-draw]').map((e) => ({ e, t: nums(e.dataset.draw), pen: 'pen' in e.dataset, sketch: e.classList.contains('ld-sk'), len: 0 }));
+    const ins = all('[data-in]').map((e) => ({ e, t: nums(e.dataset.in) }));
+    const outs = all('[data-out]').map((e) => ({ e, t: nums(e.dataset.out), low: Number(e.dataset.low ?? 0), gone: e.dataset.gone ? nums(e.dataset.gone) : null }));
+    const pops = all('[data-pop]').map((e) => ({ e, t: Number(e.dataset.pop) }));
+    const rises = all('[data-rise]').map((e) => ({ e, t: nums(e.dataset.rise) }));
+    const tools = all('[data-tool]'), icons = all('[data-ico]'), bars = all('[data-bar]'), labels = all('[data-step]');
+    const one = (q: string) => root.querySelector<SVGElement>(q)!;
+    const fill = one('[data-fill]'), edge = one('[data-edge]'), pencil = one('[data-pencil]'), nib = one('[data-nib]');
+    const btn = root.querySelector<HTMLButtonElement>('[data-ld-b]')!;
+    const hold = (e: SVGElement, d: (typeof draws)[number] | undefined, p: number, o: number) => {
+      if (!d || o <= 0) return css(e, 0);
+      d.len ||= d.e.getTotalLength();
+      const q = d.e.getPointAtLength(d.len * p);
+      css(e, o, `transform:translate(${(113 + q.x * 0.35).toFixed(1)}px,${(74 + q.y * 0.35).toFixed(1)}px)`);
+    };
+    const seek = (t: number) => {
+      const end = t >= END;
+      let sk: (typeof draws)[number] | undefined, skP = 0, pn: typeof sk, pnP = 0;
+      for (const d of draws) {
+        const p = clamp((t - d.t[0]) / (d.t[1] - d.t[0])), v = d.pen || d.sketch ? p : ease(p);
+        css(d.e, v > 0 ? 1 : 0, `stroke-dashoffset:${(100 - v * 100).toFixed(2)}`);
+        if (p > 0 && d.sketch) { sk = d; skP = p; }
+        if (p > 0 && d.pen) { pn = d; pnP = p; }
+      }
+      for (const i of ins) css(i.e, clamp((t - i.t[0]) / (i.t[1] - i.t[0])));
+      for (const o of outs) { let v = 1 - (1 - o.low) * clamp((t - o.t[0]) / (o.t[1] - o.t[0])); if (o.gone) v *= 1 - clamp((t - o.gone[0]) / (o.gone[1] - o.gone[0])); css(o.e, end ? 0 : v); }
+      for (const i of pops) { const p = clamp((t - i.t) / 0.4); css(i.e, clamp(p * 4), `transform:scale(${p < 1 ? Math.max(0.01, pop(p)).toFixed(3) : 1})`); }
+      for (const i of rises) { const p = clamp((t - i.t[0]) / (i.t[1] - i.t[0])); css(i.e, p, `transform:translateY(${((1 - p) ** 3 * 46).toFixed(1)}px)`); }
+      const f = ease(clamp((t - 7.5) / 1.5)), y = 1280 - f * 1290;
+      fill.setAttribute('y', y.toFixed(1)); fill.setAttribute('height', Math.max(0, 1290 * f).toFixed(1));
+      css(edge, end ? 0 : Math.min(1, f * 12, (1 - f) * 12), `transform:translateY(${y.toFixed(1)}px)`);
+      hold(pencil, sk, skP, Math.min(clamp((t - 0.4) / 0.15), 1 - clamp((t - 2.5) / 0.25)));
+      hold(nib, pn, pnP, Math.min(clamp((t - 4) / 0.15), 1 - clamp((t - 7.35) / 0.25)));
+      const at = STARTS.filter((s) => t >= s).length - 1;
+      tools.forEach((e, i) => css(e, !end && i === at ? 1 : 0));
+      icons.forEach((e, i) => e.classList.toggle('is-on', !end && i === at));
+      bars.forEach((e, i) => css(e, 1, `transform:scaleX(${clamp((t - STARTS[i]) / ((STARTS[i + 1] ?? 10.6) - STARTS[i])).toFixed(3)})`));
+      labels.forEach((e, i) => e.classList.toggle('is-off', i > at));
+    };
+    let t = END, on = false, prev = 0;
+    const state = (s: string, label: string) => { btn.dataset.s = s; btn.setAttribute('aria-label', label); };
+    const frame = (now: number) => {
+      if (!on) return;
+      t += Math.min(0.05, (now - prev) / 1000); prev = now; // a slow moment pauses the drawing instead of skipping part of it
+      seek(Math.min(t, END));
+      if (t >= END) { on = false; state('replay', 'Replay the logo animation'); } else requestAnimationFrame(frame);
+    };
+    const play = () => {
+      if (on) return;
+      if (t >= END) { t = 0; seek(0); }
+      on = true; prev = performance.now(); state('pause', 'Pause the logo animation'); requestAnimationFrame(frame);
+    };
+    btn.addEventListener('click', () => { if (on) { on = false; state('play', 'Continue the logo animation'); } else play(); });
+    const html = document.documentElement;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || html.classList.contains('a11y-motion')) return; // the button still plays it on request
+    const watch = () => new IntersectionObserver((e, io) => { if (e[0].isIntersecting) { io.disconnect(); play(); } }, { threshold: 0.35 }).observe(root);
+    // Under the site's logo intro: wait with an empty board until the intro has burned away.
+    if (html.classList.contains('intro')) {
+      t = 0; seek(0);
+      const mo = new MutationObserver(() => { if (!html.classList.contains('intro')) { mo.disconnect(); watch(); } });
+      mo.observe(html, { attributes: true, attributeFilter: ['class'] });
+    } else watch();
+    root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && t >= END) play(); });
+  });
+</script>
+<style>
+  .ld { position: relative; width: 100%; max-width: 620px; margin-inline: auto; border-radius: 3.4%; box-shadow: 0 60px 120px -50px rgba(255, 90, 20, .45); }
+  .ld > svg { display: block; width: 100%; height: auto; }
+  .ld-tmp { opacity: 0; }
+  .ld-h { font: 700 19px/1 var(--body); fill: #fff; }
+  .ld-l { font: 700 15px/1 var(--body); letter-spacing: .14em; fill: #ffae2b; }
+  .ld-s { font: 700 18px/1 var(--body); fill: #fff; transition: fill .3s; }
+  .ld-s:global(.is-off) { fill: rgba(255, 255, 255, .5); }
+  .ld-ico { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .ld-ico:global(.is-on) { stroke: #1a0800; }
+  .ld-tool { opacity: 0; }
+  .ld-slot { fill: rgba(255, 255, 255, .03); stroke: rgba(255, 255, 255, .16); stroke-dasharray: 5 5; }
+  .ld-sk, .ld-gd, .ld-ci, .ld-ln { fill: none; stroke-dasharray: 100 110; }
+  .ld-sk { stroke: #e9e2d8; stroke-width: 4.6; stroke-linecap: round; }
+  .ld-gd { stroke: rgba(255, 174, 43, .5); stroke-width: 2.6; }
+  .ld-ci { stroke: rgba(255, 138, 30, .62); stroke-width: 2.8; }
+  .ld-ln { stroke: #fff; stroke-width: 6; stroke-linejoin: round; }
+  .ld-edge { stroke: #ffe9b0; stroke-width: 5; }
+  .ld-pt { fill: #131015; stroke: #ffae2b; stroke-width: 4; }
+  .ld-ha { stroke: #ffae2b; stroke-width: 2.6; fill: none; }
+  .ld-hc { fill: #ffae2b; }
+  [data-pop] { transform-box: fill-box; transform-origin: center; }
+  [data-bar] { transform-box: fill-box; transform-origin: left center; }
+  .ld-b { position: absolute; top: .5%; right: 1.4%; width: 40px; height: 40px; max-height: 8%; display: grid; place-items: center; padding: 0; border: 0; background: none; color: #ffae2b; cursor: pointer; }
+  .ld-b svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .ld-b:hover { color: #fff; }
+  .ld-b [data-i] { display: none; }
+  .ld-b:not([data-s]) [data-i='replay'], .ld-b[data-s='replay'] [data-i='replay'], .ld-b[data-s='pause'] [data-i='pause'], .ld-b[data-s='play'] [data-i='play'] { display: block; }
+  @media (max-width: 960px) { .ld { max-width: 520px; } }
+</style>
