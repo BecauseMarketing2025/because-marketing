@@ -1,11 +1,13 @@
 ---
 title: "Your Brand Is More Than a Logo: What a Real Brand Identity Includes"
 date: 2026-12-19T13:35:00.000Z
+updated: 2026-12-30T19:30:00.000Z
 excerpt: "A great logo on an inconsistent brand is like a nice suit with muddy shoes. Here's what a complete brand identity includes, and how to know when it's time for a refresh."
 description: "What a brand identity includes beyond the logo: colors, type, voice, imagery and brand standards, plus signs it's time for a logo redesign or brand refresh."
 categories: ["marketing-strategy"]
 cover: "/blog/covers/brand-identity-more-than-a-logo.jpg"
 minutes: 3
+video: "your-brand-is-more-than-a-logo"
 takeaways:
   - "A brand identity is a system: logo, colors, type, imagery, voice and the rules for using them."
   - "Consistency builds recognition. Every touchpoint should feel like the same company."
