@@ -1,7 +1,7 @@
 ---
 // The "11:47 PM" film on the home page: a wide still from the film with the hook on its dark side. A press on
 // play loads the video with sound (nothing downloads before that), and the words step aside. When it ends, the
-// still comes back with the next step. Beside it (under it on tablets and phones), the seven stages link to their
+// still comes back with the next step. The section title sits above the film. Beside the film (under it on tablets and phones), the seven stages link to their
 // service pages, each with the services in it (shown on hover on desktop). On desktop the whole section fits one screen.
 // The film lives at public/film/1147pm.mp4, its captions in 1147pm.vtt; swap both for a new cut and raise FILM_VERSION.
 import { Image } from 'astro:assets';
@@ -26,12 +26,13 @@ const src = `${u('/film/1147pm.mp4')}?v=${FILM_VERSION}`;
 ---
 <section class="film" id="build" aria-labelledby="film-title" data-film>
   <div class="wrap film__grid">
+    <h2 class="h2 film__title" id="film-title">We handle this,<br />so you don’t <span class="fire-text film__burn">burn out.</span></h2>
     <div class="film__main">
       <div class="film__frame">
         <Image class="film__still" src={still} alt="A business owner alone at his desk late at night, under a sign that reads Busy doing what? Screen print illustration in black, orange and cream." widths={[640, 1000, 1456]} sizes="(max-width: 1000px) 100vw, 62vw" loading="lazy" decoding="async" />
         <video class="film__vid" data-film-video data-src={src} playsinline preload="none" tabindex="-1" aria-label="11:47 PM, a short film by Because Marketing"><track kind="captions" srclang="en" label="English" src={`${u('/film/1147pm.vtt')}?v=${FILM_VERSION}`} /></video>
         <div class="film__copy" data-film-copy>
-          <h2 class="h2 film__h" id="film-title">It’s 11:47 PM.<br /><span class="fire-text">You’re still<br class="film__br" /> working.</span></h2>
+          <h3 class="h2 film__h">It’s 11:47 PM.<br /><span class="fire-text">You’re still<br class="film__br" /> working.</span></h3>
           <p class="film__p">You built the business to have a life. See what changes when someone you trust takes care of the marketing.</p>
           <button type="button" class="film__play" data-film-play>
             <span class="film__tri" aria-hidden="true"></span><span>Watch the film <small>One minute, with sound</small></span>
@@ -49,7 +50,6 @@ const src = `${u('/film/1147pm.mp4')}?v=${FILM_VERSION}`;
     </div>
 
     <div class="film__side">
-      <h3 class="film__sub">We handle this,<br />so you don’t <span class="fire-text film__burn">burn out.</span></h3>
       <ul class="film__stages">
         {STAGES.map((s) => (
           <li><a href={u(s.href)}><StageIcon class="film__ico" name={s.name} /><strong>{s.name}</strong><span class="film__say"><span>{SERVICES[s.name]}</span></span></a></li>
@@ -62,13 +62,23 @@ const src = `${u('/film/1147pm.mp4')}?v=${FILM_VERSION}`;
 
 <style>
   .film { padding: clamp(80px, 10vw, 120px) 0; }
-  /* Desktop: film and list side by side, centred in the space under the fixed header, so it all fits one screen. */
+  /* Desktop: the title on top, then the film with the list beside it (level with the film and the link under it), so it all fits one screen.
+     --over is everything above and below the film; the film is never taller than what the screen has left. */
+  .film__title { margin: 0 0 clamp(22px, 3.2vh, 40px); }
+  .film__burn { white-space: nowrap; }
   @media (min-width: 1001px) {
-    .film { display: grid; align-items: center; min-height: 100svh; padding: 92px 0 28px; }
-    .film__grid { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(280px, 1fr); align-items: center; gap: clamp(32px, 3.6vw, 64px); }
+    .film { --over: 325px; --say: 40px; display: grid; align-items: center; min-height: min(100svh, 1160px); padding: 96px 0 28px; }
+    .film__grid { display: grid; grid-template-columns: min(62%, (100svh - var(--over)) * 16 / 9) minmax(280px, 1fr); column-gap: clamp(32px, 3.6vw, 72px); }
+    .film__title { grid-column: 1 / -1; }
+    .film__main { display: contents; }
+    .film__frame { align-self: start; }
+    .film__side { grid-area: 2 / 2 / 4; }
+    .film__more { grid-area: 3 / 1; justify-self: start; }
   }
+  /* Short laptop screens: a smaller title leaves the list its room. */
+  @media (min-width: 1001px) and (max-height: 740px) { .film { --over: 270px; padding: 86px 0 18px; } .film__title { font-size: 42px; margin-bottom: 20px; } }
   /* Big monitors: wider than the page column, so the film gets the room. */
-  @media (min-width: 1500px) { .film__grid { width: min(1580px, 100vw - 160px); } }
+  @media (min-width: 1500px) { .film__grid { width: min(1900px, 100vw - 160px); } }
   .film__frame { container-type: inline-size; position: relative; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; background: #000; border: 1px solid var(--line-2); box-shadow: 0 50px 120px -50px rgba(255, 90, 20, .5); }
   .film__frame :global(.film__still), .film__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .film__vid { opacity: 0; pointer-events: none; transition: opacity .6s; background: #000; }
@@ -91,7 +101,6 @@ const src = `${u('/film/1147pm.mp4')}?v=${FILM_VERSION}`;
 
   .film__more { margin-top: clamp(16px, 2.2vh, 24px); }
 
-  .film__sub { margin: 0 0 clamp(10px, 1.8vh, 22px); font: 800 clamp(26px, 2.3vw, 40px)/1.08 var(--display); }
   .film__stages { list-style: none; margin: 0; padding: 0; }
   .film__stages a { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-content: start; padding: clamp(5px, 1vh, 11px) 0; border-top: 1px solid var(--line-2); color: var(--ink); text-decoration: none; transition: border-color .3s, transform .35s var(--ease-out); }
   .film__stages strong { display: block; font: 700 16px/1.3 var(--display); transition: color .3s; }
@@ -100,23 +109,30 @@ const src = `${u('/film/1147pm.mp4')}?v=${FILM_VERSION}`;
   .film__stages a:hover :global(.film__ico), .film__stages a:focus-visible :global(.film__ico) { transform: scale(1.1) rotate(-4deg); }
   .film__say { grid-column: 2; display: grid; color: var(--muted); font-size: 14px; line-height: 20px; }
   .film__say > span { min-height: 0; overflow: hidden; }
-  .film__burn { white-space: nowrap; }
-  /* With a mouse beside the film: names only, and the pointed-at (or keyboard-focused) one opens its services. The
-     list holds back two lines of space and gives them up as an item opens, so nothing around it moves. */
+  /* Beside the film: the rows share the height evenly. */
+  @media (min-width: 1001px) {
+    .film__stages { display: flex; flex-direction: column; box-sizing: border-box; height: 100%; }
+    .film__stages li { flex: 1 0 auto; }
+    .film__stages a { box-sizing: border-box; height: 100%; align-content: center; padding-block: 11px; }
+  }
+  @media (min-width: 1001px) and (max-width: 1180px) { .film { --say: 60px; } }
+  @media (min-width: 1700px) and (min-height: 900px) {
+    .film { --say: 48px; }
+    .film__stages a { column-gap: 20px; }
+    .film__stages strong { font-size: 21px; }
+    .film__stages :global(.film__ico) { width: 46px; height: 46px; }
+    .film__say { font-size: 16px; line-height: 24px; }
+  }
+  /* With a mouse: names only, and the pointed-at (or keyboard-focused) one opens its services. The list holds back
+     the room for them (--say) and gives it up as an item opens, so nothing around it moves. */
   @media (min-width: 1001px) and (hover: hover) {
-    .film__stages { padding-bottom: 40px; transition: padding-bottom .28s var(--ease-out); }
+    .film__stages { padding-bottom: var(--say); transition: padding-bottom .28s var(--ease-out); }
     .film__stages:has(a:hover, a:focus-visible) { padding-bottom: 0; }
-    .film__stages a { padding-block: clamp(9px, 1.55vh, 16px); }
-    .film__stages strong { font-size: 18px; }
     .film__stages :global(.film__ico) { grid-row: 1; margin-block: -7px; }
-    .film__say { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .28s var(--ease-out), opacity .2s; }
-    .film__stages a:hover .film__say, .film__stages:not(:has(a:hover)) a:focus-visible .film__say { grid-template-rows: 40px; opacity: 1; }
+    .film__say { grid-template-rows: 0px; opacity: 0; transition: grid-template-rows .28s var(--ease-out), opacity .2s; }
+    .film__stages a:hover .film__say, .film__stages:not(:has(a:hover)) a:focus-visible .film__say { grid-template-rows: var(--say); opacity: 1; }
   }
-  /* Small laptops and tablets on their side: the column is narrower, so the services take three lines. */
-  @media (min-width: 1001px) and (max-width: 1180px) and (hover: hover) {
-    .film__stages { padding-bottom: 60px; }
-    .film__stages a:hover .film__say, .film__stages:not(:has(a:hover)) a:focus-visible .film__say { grid-template-rows: 60px; }
-  }
+  @media (min-width: 1001px) and (max-width: 1699px) and (hover: hover) { .film__stages strong { font-size: 18px; } }
   .film__stages a:hover, .film__stages a:focus-visible { border-color: var(--fire-2); transform: translateX(6px); }
   .film__stages a:hover strong, .film__stages a:focus-visible strong { color: var(--fire-3); }
 
