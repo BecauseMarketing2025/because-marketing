@@ -1,6 +1,8 @@
 ---
 // A line of real-looking flames along the bottom of the screen while its section scrolls past.
-// The clip is flames on black, so the screen blend drops the black and the text shows through the fire.
+// The clip is flames on black. A small WebGL pass turns the black into real transparency (alpha = the
+// brightest channel), so the text shows through the fire. Don't swap this for mix-blend-mode: Safari
+// ignores it on a sticky layer and shows a black box.
 // Place it as a direct child, near the end, of a positioned section with overflow: clip.
 // Clip made in Google Flow; 5 s seamless loop, two offset copies side by side.
 // The clip loads just before the section arrives and plays only while on screen. Reduced motion and
@@ -10,38 +12,91 @@ const V = 1; // raise when the clip changes
 ---
 <div class="fireline" data-fireline aria-hidden="true" style={`--still:url(${u('/fire/fire-line.webp')}?v=${V});--still-phone:url(${u('/fire/fire-line-phone.webp')}?v=${V})`}>
   <video muted loop playsinline preload="none" tabindex="-1" data-src={`${u('/fire/fire-line.mp4')}?v=${V}`} data-phone={`${u('/fire/fire-line-phone.mp4')}?v=${V}`}></video>
+  <canvas></canvas>
 </div>
 
 <style>
-  .fireline { --fh: min(max(230px, 24vw), 42vh); --o: 1; position: sticky; bottom: 0; z-index: 3; width: 100%; height: var(--fh); margin-bottom: calc(-1 * var(--fh)); pointer-events: none;
-    mix-blend-mode: screen; opacity: var(--o); }
+  .fireline { --fh: min(max(230px, 24vw), 42vh); --o: 1; position: sticky; bottom: 0; z-index: 3; width: 100%; height: var(--fh); margin-bottom: calc(-1 * var(--fh)); pointer-events: none; opacity: var(--o); }
   .fireline.is-near { background: var(--still) 50% 100% / cover no-repeat; }
   @media (max-width: 760px) { .fireline.is-near { background-image: var(--still-phone); } }
   .fireline.is-playing { background: none; }
-  .fireline video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; opacity: 0; }
-  .fireline.is-playing video { opacity: 1; }
+  .fireline video { position: absolute; left: 0; bottom: 0; width: 2px; height: 2px; opacity: 0; }
+  .fireline canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; opacity: 0; }
+  .fireline.is-playing canvas { opacity: 1; }
   @media print { .fireline { display: none; } }
 </style>
 
 <script>
+  const VERT = 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x+1.,1.-a.y)*.5;gl_Position=vec4(a,0.,1.);}';
+  const FRAG = 'precision mediump float;varying vec2 v;uniform sampler2D t;void main(){vec3 c=texture2D(t,v).rgb;gl_FragColor=vec4(c,max(c.r,max(c.g,c.b)));}';
+
+  // Returns a function that draws the video's current frame, or null without WebGL (the still stays up).
+  function painter(c: HTMLCanvasElement, v: HTMLVideoElement) {
+    const gl = c.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
+    if (!gl) return null;
+    const prog = gl.createProgram()!;
+    ([[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]] as const).forEach(([type, src]) => {
+      const sh = gl.createShader(type)!;
+      gl.shaderSource(sh, src); gl.compileShader(sh); gl.attachShader(prog, sh);
+    });
+    gl.bindAttribLocation(prog, 0, 'a');
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
+    for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR);
+    c.width = v.videoWidth; c.height = v.videoHeight;
+    gl.viewport(0, 0, c.width, c.height);
+    return () => {
+      if (gl.isContextLost()) return false;
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      return true;
+    };
+  }
+
   document.querySelectorAll<HTMLElement>('[data-fireline]').forEach((el) => {
-    const sec = el.parentElement!, v = el.querySelector('video')!;
+    const sec = el.parentElement!, v = el.querySelector('video')!, c = el.querySelector('canvas')!;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-motion') || (navigator as any).connection?.saveData;
-    let raf = 0;
+    let on = false, scrollRaf = 0, raf = 0, last = -1, paint: ReturnType<typeof painter> | undefined;
+
     const fade = () => {
-      raf = 0;
+      scrollRaf = 0;
       const left = sec.getBoundingClientRect().bottom - innerHeight;
       el.style.setProperty('--o', Math.max(0, Math.min(1, left / (innerHeight * 0.35))).toFixed(3));
     };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(fade); };
-    v.addEventListener('playing', () => el.classList.add('is-playing'), { once: true });
+    const onScroll = () => { if (!scrollRaf) scrollRaf = requestAnimationFrame(fade); };
+
+    const frame = () => {
+      raf = on ? requestAnimationFrame(frame) : 0;
+      if (v.readyState < 2 || v.currentTime === last) return; // the clip is 24 fps: skip repeats
+      last = v.currentTime;
+      if (paint === undefined) paint = painter(c, v);
+      const ok = !!paint && paint();
+      el.classList.toggle('is-playing', ok);
+      if (!ok) { on = false; v.pause(); }
+    };
+
     new IntersectionObserver(([e]) => {
       if (e.isIntersecting) {
         el.classList.add('is-near');
         fade();
         addEventListener('scroll', onScroll, { passive: true });
-        if (!still) { if (!v.src) v.src = matchMedia('(max-width: 760px)').matches ? v.dataset.phone! : v.dataset.src!; v.play().catch(() => {}); }
-      } else { removeEventListener('scroll', onScroll); v.pause(); }
+        if (still || paint === null) return;
+        if (!v.src) v.src = matchMedia('(max-width: 760px)').matches ? v.dataset.phone! : v.dataset.src!;
+        on = true;
+        v.play().catch(() => {});
+        if (!raf) raf = requestAnimationFrame(frame);
+      } else {
+        removeEventListener('scroll', onScroll);
+        on = false;
+        v.pause();
+      }
     }, { rootMargin: '60% 0px' }).observe(sec);
   });
 </script>
