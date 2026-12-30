@@ -9,7 +9,7 @@
  *          POST action=quote-view id         the client looked at it
  *          POST action=quote-accept id rev name title email agree
  *          GET action=quote-tick             sends reminders that are due (safe to call any time)
- * Private: POST action=quote-do json sig     put online, email, withdraw, list
+ * Private: POST action=quote-do json sig     put online, email, mark accepted, undo that, withdraw, delete, list
  *          (with pics = {fingerprint: picture} for pictures he uploaded, kept in the "Quote pictures" tab)
  *          GET action=quote-admin&key=..     list, with the same key as the directory approval page
  */
@@ -23,7 +23,7 @@ function quoteGet_(q) {
   const r = QUOTE_ID.test(q.id || '') ? quoteFind_(q.id) : null;
   if (!r || r.state.withdrawn) return json_({ ok: false, gone: !!r });
   const a = r.state.accepted;
-  return json_({ ok: true, quote: Object.assign({}, r.quote, { logo: r.logo }), pics: quotePics_(quotePicIds_(r.quote)), rev: r.state.rev, expired: quoteExpired_(r), accepted: a ? { name: a.name, title: a.title, at: a.at } : null });
+  return json_({ ok: true, quote: Object.assign({}, r.quote, { logo: r.logo }), pics: quotePics_(quotePicIds_(r.quote)), rev: r.state.rev, expired: quoteExpired_(r), accepted: a ? { name: a.name, title: a.title, at: a.at, manual: !!a.manual } : null });
 }
 
 function quotePost_(one) {
@@ -78,15 +78,15 @@ function quoteLong_(s) { const p = s.split('-').map(Number); return Utilities.fo
 function quoteExpired_(r) { return !r.state.accepted && !!r.quote.expires && r.quote.expires < quoteToday_(); }
 function quoteStatus_(r) {
   const s = r.state;
-  return s.accepted ? 'accepted' : s.withdrawn ? 'withdrawn' : quoteExpired_(r) ? 'expired' : s.views ? 'viewed' : 'sent';
+  return s.removed ? 'deleted' : s.accepted ? 'accepted' : s.withdrawn ? 'withdrawn' : quoteExpired_(r) ? 'expired' : s.views ? 'viewed' : 'sent';
 }
 
 /** What the command center shows. No quote contents. */
 function quoteList_() {
-  return quoteRows_().map((r) => {
+  return quoteRows_().filter((r) => !r.state.removed).map((r) => {
     const s = r.state;
     return { id: r.id, number: r.quote.number, client: (r.quote.client || {}).company || (r.quote.client || {}).name || '', total: (s.sum || {}).total || '', status: quoteStatus_(r), rev: s.rev, views: s.views || 0, firstView: s.firstView || '',
-      lastView: s.lastView || '', sentAt: s.sentAt || '', emailedTo: s.emailedTo || '', reminders: s.reminders || [], accepted: s.accepted || null };
+      lastView: s.lastView || '', sentAt: s.sentAt || '', emailedTo: s.emailedTo || '', reminders: s.reminders || [], accepted: s.accepted || null, off: !!s.withdrawn };
   });
 }
 
@@ -104,6 +104,21 @@ function quoteDo_(json, sig, pics) {
     let r = quoteFind_(m.id);
     // The same envelope can arrive twice (browser and backup). The second one changes nothing.
     if (r && m.at <= r.state.at) { quoteKeepPics_(r.quote, pics); return { ok: true, already: true, number: r.quote.number, emailedTo: r.state.emailedTo || '', status: quoteStatus_(r), missing: quoteLost_(r.quote) }; }
+    // Deleting takes the link down for good. The sheet keeps the row, so nothing a client signed is lost.
+    if (m.op === 'remove') {
+      if (!r) return { ok: true };
+      Object.assign(r.state, { withdrawn: true, removed: true, at: m.at });
+      quoteSave_(r);
+      return { ok: true, number: r.quote.number, status: 'deleted' };
+    }
+    // Only an acceptance Brandon entered himself can be undone, never one a client signed.
+    if (m.op === 'unmark') {
+      if (!r || !r.state.accepted) return { ok: true, number: r ? r.quote.number : '' };
+      if (!r.state.accepted.manual) return { ok: false, error: `Your client accepted ${r.quote.number} online, so that can’t be undone.` };
+      delete r.state.accepted; r.state.at = m.at;
+      quoteSave_(r);
+      return { ok: true, number: r.quote.number, status: quoteStatus_(r) };
+    }
     if (r && r.state.accepted) return { ok: false, error: `${r.quote.number} was already accepted, so it can’t be changed. Make a copy instead.` };
     if (m.op === 'withdraw') {
       if (!r) return { ok: true };
@@ -111,12 +126,15 @@ function quoteDo_(json, sig, pics) {
       quoteSave_(r);
       return { ok: true, number: r.quote.number, status: 'withdrawn' };
     }
-    if (m.op !== 'put' || !m.quote || !m.quote.number) return { ok: false, error: 'Nothing to do.' };
+    const mark = m.op === 'mark' ? quoteMark_(m.accepted) : null;
+    if (m.op === 'mark' && !mark) return { ok: false, error: 'Say who accepted it and when.' };
+    if ((m.op !== 'put' && !mark) || !m.quote || !m.quote.number) return { ok: false, error: 'Nothing to do.' };
     const quote = Object.assign({}, m.quote), logo = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(quote.logo || '') ? quote.logo : '';
     delete quote.logo;
     if (JSON.stringify(quote).length > 49000 || logo.length > 49000) return { ok: false, error: 'This quote is too long to put online. Shorten the descriptions or use a smaller logo.' };
     const old = r ? r.state : {};
-    r = { row: r && r.row, id: m.id, quote, logo, state: Object.assign({}, old, { at: m.at, rev: (old.rev || 0) + 1, sum: m.sum || {}, withdrawn: false }) };
+    r = { row: r && r.row, id: m.id, quote, logo, state: Object.assign({}, old, { at: m.at, rev: (old.rev || 0) + 1, sum: m.sum || {}, withdrawn: !!mark && !!old.withdrawn, removed: false }) };
+    if (mark) { m.email = null; r.state.accepted = Object.assign(mark, { rev: r.state.rev, total: (m.sum || {}).total || '' }); }
     if (!old.sentAt || m.email) { r.state.sentAt = new Date().toISOString(); r.state.reminders = []; }
     const to = m.email ? String(m.email.to || '').trim() : '';
     if (to && !/^[^\s@<>,;]+@[^\s@<>,;]+\.[a-z]{2,}$/i.test(to)) return { ok: false, error: 'The client’s email address isn’t right.' };
@@ -127,6 +145,13 @@ function quoteDo_(json, sig, pics) {
     if (to) { quoteEmail_(r, to, m.email); r.state.emailedTo = to; quoteSave_(r); }
     return { ok: true, number: quote.number, emailedTo: to, status: quoteStatus_(r), missing: quoteLost_(quote) };
   });
+}
+
+/** An acceptance Brandon entered himself (phone, paper, email). Always marked as his, so it never passes for a client's signature. */
+function quoteMark_(a) {
+  const name = String((a && a.name) || '').replace(/\s+/g, ' ').trim().slice(0, 100), at = new Date((a && a.at) || '');
+  if (name.length < 2 || isNaN(at) || at - new Date() > 86400000) return null;
+  return { name, title: '', email: '', at: at.toISOString(), how: String(a.how || '').slice(0, 40), manual: true };
 }
 
 /* Pictures Brandon uploaded. A quote names each by its fingerprint ("u:" + the first 32 characters of its SHA-256), and

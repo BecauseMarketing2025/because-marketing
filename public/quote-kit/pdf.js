@@ -66,7 +66,7 @@ window.quotePDF = async (q, o = {}) => {
 
   const a = o.accepted;
   y += 22; room(96); d.setDrawColor(LINE); d.setLineWidth(.8);
-  if (a) { d.setFillColor('#fff3e6'); d.rect(M, y - 6, R - M, 62, 'F'); put('Accepted online', M + 14, y + 14, 12.5, 'ArchivoBlack', FIRE); put([a.name, a.title].filter(Boolean).join(', '), M + 14, y + 31, 10.5, 'InterBold'); put(new Date(a.at).toLocaleString('en-US', { timeZone: 'America/Chicago', dateStyle: 'long', timeStyle: 'short' }) + ' Central', M + 14, y + 46, 9.5, 'Inter', SUB); y += 60; }
+  if (a) { d.setFillColor('#fff3e6'); d.rect(M, y - 6, R - M, 62, 'F'); put(a.manual ? 'Accepted' : 'Accepted online', M + 14, y + 14, 12.5, 'ArchivoBlack', FIRE); put([a.name, a.title].filter(Boolean).join(', '), M + 14, y + 31, 10.5, 'InterBold'); put(a.manual ? `${K.markDay(a)}, recorded by Because Marketing` : new Date(a.at).toLocaleString('en-US', { timeZone: 'America/Chicago', dateStyle: 'long', timeStyle: 'short' }) + ' Central', M + 14, y + 46, 9.5, 'Inter', SUB); y += 60; }
   else {
     if (o.url) { put('Accept online', M, y, 12.5, 'ArchivoBlack', FIRE); d.setFont('InterBold', 'normal'); d.setFontSize(10); d.setTextColor(INK); d.textWithLink(o.url.replace('https://www.', ''), M, y + 16, { url: o.url }); y += 44; }
     d.setDrawColor('#8f877e'); d.line(M, y + 18, 300, y + 18); d.line(330, y + 18, R, y + 18); put('Signature and printed name', M, y + 31, 9, 'Inter', SUB); put('Date', 330, y + 31, 9, 'Inter', SUB); }
