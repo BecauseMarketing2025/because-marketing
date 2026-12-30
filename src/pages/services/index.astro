@@ -8,20 +8,20 @@ import { SERVICES, SERVICE_GROUPS as groups } from '../../data/site';
 import { u, canonical } from '../../data/url';
 import { Image } from 'astro:assets';
 import { sharePicture } from '../../lib/og';
-import retailFloor from '../../assets/gallery/retail-floor.jpg';
-const svcImgs = import.meta.glob<{ default: ImageMetadata }>('../../assets/services/*.jpg', { eager: true });
-import { HERO_IMAGES } from '../../data/galleries';
 import { INDUSTRIES } from '../../data/industries';
-const galImgs = import.meta.glob<{ default: ImageMetadata }>('../../assets/gallery/*.jpg', { eager: true });
-const svcImg = (slug: string) => svcImgs[`../../assets/services/${slug}.jpg`]?.default ?? (HERO_IMAGES[slug] ? galImgs[`../../assets/gallery/${HERO_IMAGES[slug].img}`]?.default : undefined) ?? (slug === 'sales-training' ? retailFloor : undefined);
+import heroArt from '../../assets/service-art/hero.jpg';
+import planArt from '../../assets/service-art/small-business.jpg';
+// Our own cartoon scenes, one per service (named by slug) and one per "And more" card (x-*).
+const arts = import.meta.glob<{ default: ImageMetadata }>('../../assets/service-art/*.jpg', { eager: true });
+const art = (name: string) => arts[`../../assets/service-art/${name}.jpg`]?.default;
 
 const extras = [
-  { name: 'Company Brochures', text: 'Presentations for investors or prospective clients.' },
-  { name: 'Print Advertising', text: 'Measurable print campaigns built for return on investment.' },
-  { name: 'Product Marketing', text: 'From brand concept to funnel building for product makers.' },
-  { name: 'Graphic Design', text: 'Ads, social graphics, iconography and everything in between.' },
-  { name: '3D Renderings', text: '3D graphics and illustrations for product makers.' },
-  { name: 'Management Service', text: 'Small changes, health checks, updates and backups, with a monthly report.' },
+  { name: 'Company Brochures', art: 'x-brochures', text: 'Presentations for investors or prospective clients.' },
+  { name: 'Print Advertising', art: 'x-print', text: 'Measurable print campaigns built for return on investment.' },
+  { name: 'Product Marketing', art: 'x-product', text: 'From brand concept to funnel building for product makers.' },
+  { name: 'Graphic Design', art: 'x-graphic', text: 'Ads, social graphics, iconography and everything in between.' },
+  { name: '3D Renderings', art: 'x-3d', text: '3D graphics and illustrations for product makers.' },
+  { name: 'Management Service', art: 'x-management', text: 'Small changes, health checks, updates and backups, with a monthly report.' },
 ];
 const groupCopy = { Build: 'The foundation: how you look and where you live online.', 'Get found': 'Be there when people search, ask and scroll.', 'Get leads': 'Turn attention into calls, and keep every one warm.', Sell: 'Close the deal, raise the round and move the product.' };
 const ld = [{
@@ -29,8 +29,8 @@ const ld = [{
   itemListElement: SERVICES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: canonical(s.href), name: s.name })),
 }];
 ---
-<Base title="Marketing Services: Websites, Branding, SEO & Lead Generation" description="Because Marketing helps small business get big results: website design, branding, SEO, content marketing, Google Ads, social media, email, marketing consulting, pitch decks, sales training, video and 3D." path="/services" crumbs={[{ name: 'Services', href: '/services' }]} jsonLd={ld} image={await sharePicture(retailFloor)}>
-  <PageHero kicker="Our services" title="Small business.<br/><em>Big results.</em>" lead="One budget-conscious, results-driven, full-stack team for everything from your logo to your lead pipeline." crumbs={[{ name: 'Services', href: '/services' }]}>
+<Base title="Marketing Services: Websites, Branding, SEO & Lead Generation" description="Because Marketing helps small business get big results: website design, branding, SEO, content marketing, Google Ads, social media, email, marketing consulting, pitch decks, sales training, video and 3D." path="/services" crumbs={[{ name: 'Services', href: '/services' }]} jsonLd={ld} image={await sharePicture(heroArt)}>
+  <PageHero kicker="Our services" title="Small business.<br/><em>Big results.</em>" lead="One budget-conscious, results-driven, full-stack team for everything from your logo to your lead pipeline." crumbs={[{ name: 'Services', href: '/services' }]} image={heroArt} imageAlt="Cartoon of a cheering envelope, package, phone and telephone riding in an orange pickup truck with our phoenix logo on the door.">
     <div class="btn-row" data-reveal style="--d:3"><a class="btn btn--fire" href={u('/project-submit-form')}>Start a project <Icon name="arrow" /></a><a class="btn btn--ghost" href={u('/free-resources')}>Free tools</a></div>
   </PageHero>
 
@@ -41,7 +41,7 @@ const ld = [{
         <div class="grid grid-4">
           {SERVICES.filter((s) => s.group === g).map((s, i) => (
             <a class="card card--glow svc-card" href={u(s.href)} data-reveal style={`--d:${i}`}>
-              {svcImg(s.slug) && <span class="svc-card__img" aria-hidden="true"><Image src={svcImg(s.slug)!} alt="" widths={[400, 640, 900]} sizes="(max-width: 760px) 92vw, 300px" loading="lazy" decoding="async" /></span>}
+              {art(s.slug) && <span class="svc-card__img" aria-hidden="true"><Image src={art(s.slug)!} alt="" widths={[400, 640, 900]} sizes="(max-width: 760px) 92vw, 300px" loading="lazy" decoding="async" /></span>}
               <span class="icon"><Icon name={s.icon} /></span>
               <h3 class="h3">{s.name}</h3>
               <p class="muted">{s.blurb}</p>
@@ -56,10 +56,11 @@ const ld = [{
   <section class="section--tight">
     <div class="wrap">
       <a class="card card--glow sbm" href={u('/services/small-business-marketing')} data-reveal>
-        <span class="kicker">Not sure where to start?</span>
+        <span class="sbm__copy"><span class="kicker">Not sure where to start?</span>
         <strong class="sbm__t">Small business marketing, done in the right order.</strong>
         <span class="muted">Build your five-step plan in 10 seconds, then let one team run it.</span>
-        <span class="btn btn--fire btn--sm">Build my plan <Icon name="arrow" /></span>
+        <span class="btn btn--fire btn--sm">Build my plan <Icon name="arrow" /></span></span>
+        <span class="sbm__img" aria-hidden="true"><Image src={planArt} alt="" widths={[480, 760, 1200]} sizes="(max-width: 960px) 92vw, 560px" loading="lazy" decoding="async" /></span>
       </a>
       <div class="grp-head" style="margin-top:56px"><h2 class="h2">By industry</h2><p class="muted">Every industry buys differently.</p></div>
       <ul class="inds" aria-label="Services by industry" data-drop="Choose an industry">{INDUSTRIES.map((it) => <li><a class="pill" href={u(`/industries/${it.slug}`)}><Icon name={it.icon} />{it.name}</a></li>)}</ul>
@@ -70,7 +71,7 @@ const ld = [{
     <div class="wrap">
       <div class="grp-head"><h2 class="h2">And more</h2><p class="muted">The rest of the toolkit.</p></div>
       <div class="grid grid-3">
-        {extras.map((e) => <div class="card extra"><h3 class="h3">{e.name}</h3><p class="muted">{e.text}</p></div>)}
+        {extras.map((e) => <div class="card svc-card extra"><span class="svc-card__img" aria-hidden="true"><Image src={art(e.art)!} alt="" widths={[400, 640, 900]} sizes="(max-width: 760px) 92vw, 400px" loading="lazy" decoding="async" /></span><h3 class="h3">{e.name}</h3><p class="muted">{e.text}</p></div>)}
       </div>
     </div>
   </section>
@@ -85,8 +86,12 @@ const ld = [{
   .svc-card__img { display: block; margin: calc(-1 * clamp(22px, 2.4vw, 34px)) calc(-1 * clamp(22px, 2.4vw, 34px)) 4px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
   .svc-card__img :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease-out); }
   .svc-card:hover .svc-card__img :global(img) { transform: scale(1.05); }
-  .extra .h3 { margin-bottom: 8px; } .extra p { margin: 0; }
-  .sbm { display: grid; gap: 12px; justify-items: start; text-decoration: none; padding: clamp(28px, 4vw, 56px); background: radial-gradient(70% 120% at 100% 0%, rgba(255,90,20,.25), transparent 60%), var(--bg-2); border-color: var(--line-2); }
+  .sbm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); text-decoration: none; padding: 0; overflow: hidden; background: var(--bg-2); border-color: var(--line-2); }
+  .sbm__copy { display: grid; gap: 12px; justify-items: start; align-content: center; padding: clamp(28px, 4vw, 56px); }
+  .sbm__img { display: block; min-height: 100%; aspect-ratio: 16 / 10; overflow: hidden; }
+  .sbm__img :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease-out); }
+  .sbm:hover .sbm__img :global(img) { transform: scale(1.04); }
+  @media (max-width: 960px) { .sbm { grid-template-columns: minmax(0, 1fr); } .sbm__img { order: -1; min-height: 0; } }
   .sbm .kicker { margin: 0; }
   .sbm__t { font: 900 clamp(28px, 3.4vw, 48px)/1 var(--display); font-stretch: 108%; text-transform: uppercase; max-width: 22ch; }
   .inds { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
