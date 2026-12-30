@@ -25,7 +25,7 @@ export type ServicePage = {
   /** Interactive tool shown under the short answer. */
   widget?: 'content' | 'ads' | 'email' | 'consult' | 'plan' | 'social-packages' | 'packages' | 'creators' | 'explainers';
   /** Long-form, answer-first sections (HTML). */
-  sections?: { h: string; html: string }[];
+  sections?: { h: string; html: string; art?: string }[];
   process?: { title?: string; lead?: string; steps: { name: string; text: string }[] };
   compare?: { title: string; lead?: string; cols: string[]; rows: { label: string; cells: string[] }[]; pick?: number };
   /** Services shown under "Related services" (defaults to others in the same menu group). */

@@ -43,6 +43,7 @@ faq:
 <tr><td>7 to 15 pages with a store</td><td>149 to 333</td><td>$15,000 to $49,500</td></tr>
 </tbody>
 </table>
+<figure><img src="/blog/img/how-much-does-a-website-cost-in-houston/by-size.jpg" alt="Typical U.S. agency prices for a custom website: one page $4,500 to $13,000, 2 to 6 pages $7,500 to $20,500, 7 to 15 pages $12,000 to $31,500, 16 to 30 pages $20,500 to $54,000." width="1800" height="849" loading="lazy" decoding="async" /><figcaption>More pages, more hours, higher price.</figcaption></figure>
 <p>How does that compare? Clutch says web design agencies typically charge $2,000 to $100,000, and the average project in its reviews is about $38,000. Most of those projects come in under $10,000, so a smaller number of big builds pulls the average up.</p>
 <p>You'll see lower numbers too. <a href="https://www.goodfirms.co/resources/website-construction-cost-survey" target="_blank" rel="noopener">Goodfirms' 2026 survey</a> puts a basic site at $1,000 to $3,000 and a mid-sized one at $5,000 to $20,000. It covers firms all over the world, and many of them charge less per hour than U.S. firms do.</p>
 <h2>What a low price often leaves out</h2>
@@ -52,7 +53,9 @@ faq:
 <li><strong>Custom design.</strong> A template looks like the other businesses that bought it.</li>
 <li><strong>Search setup.</strong> Page titles, descriptions, redirects from your old site and Google Search Console.</li>
 <li><strong>Testing.</strong> Phones, forms, speed and links, before your customers find the problems.</li>
+<li><strong>Aftercare.</strong> Updates, backups and small changes once it's live.</li>
 </ul>
+<figure><img src="/blog/img/how-much-does-a-website-cost-in-houston/left-out.jpg" alt="Six things a low website price often leaves out: planning, writing, custom design, search setup, testing and aftercare." width="1800" height="1040" loading="lazy" decoding="async" /><figcaption>Ask about each of these before you compare prices.</figcaption></figure>
 <p>None of that makes a cheap site wrong. Just compare what's included, not only the price.</p>
 <h2>DIY, freelancer or agency?</h2>
 <h3>Build it yourself: about $300 to $500 for the first year</h3>

@@ -25,7 +25,7 @@ export type Industry = {
   /** Second hero button. Defaults to the budget calculator. */
   tool?: { href: string; label: string };
   /** Long-form sections under the playbook. */
-  sections?: { h: string; html: string }[];
+  sections?: { h: string; html: string; art?: string }[];
   /** Past clients in this industry without a full case study. */
   clients?: { title: string; lead?: string; items: ClientItem[] };
   posts: string[];
@@ -311,7 +311,7 @@ export const INDUSTRIES: Industry[] = [
     check: 'realestate',
     tool: { href: '/website-cost-calculator', label: 'Price a property website' },
     sections: [
-      { h: 'Marketing for real estate developers', html: `<p>You’re selling something people can’t walk through yet. The job is to make it feel real, then make the next step easy.</p>
+      { h: 'Marketing for real estate developers', art: 're-developers', html: `<p>You’re selling something people can’t walk through yet. The job is to make it feel real, then make the next step easy.</p>
 <ul>
 <li><strong>A website for the project.</strong> Location, floor plans, finishes, timeline and a way to join the interest list.</li>
 <li><strong>Renderings and video.</strong> <a href="/services/video-production">3D pictures and walk-throughs</a> show the finished place while it’s still dirt.</li>
@@ -319,12 +319,12 @@ export const INDUSTRIES: Industry[] = [
 <li><strong>Progress updates.</strong> A short email with new site photos keeps interested people warm until you’re ready to sell or lease.</li>
 </ul>
 <p>Our guide to <a href="/post/real-estate-developer-marketing">real estate developer marketing</a> walks through each stage of a project.</p>` },
-      { h: 'Marketing for real estate investors and investment firms', html: `<p>People who hand you money check everything. They want to know who you are, how the investment works, what could go wrong and what you’ve done before. Your deck, website and follow-up should answer those questions in the same words.</p>
+      { h: 'Marketing for real estate investors and investment firms', art: 're-investors', html: `<p>People who hand you money check everything. They want to know who you are, how the investment works, what could go wrong and what you’ve done before. Your deck, website and follow-up should answer those questions in the same words.</p>
 <p>For <a href="/portfolio/xtreme-living">Xtreme Luxury Living</a>, we turned a five-year, fifteen-home rental program into a sheet-by-sheet story with one clear next step: check your eligibility.</p>
 <p>Raising money from investors? The rules on public advertising depend on how your offering is set up. The SEC explains <a href="https://www.sec.gov/resources-small-businesses/exempt-offerings/general-solicitation-rule-506c" target="_blank" rel="noopener">when you can advertise to investors</a>. We write and design. Your securities attorney approves what goes out.</p>` },
-      { h: 'Marketing for commercial brokers and property managers', html: `<p>Leasing needs clear listings, a fast way to ask about a space and follow-up that doesn’t stall. It helps to give each kind of tenant a page of their own, because a dentist and a retailer look for different things.</p>
+      { h: 'Marketing for commercial brokers and property managers', art: 're-brokers', html: `<p>Leasing needs clear listings, a fast way to ask about a space and follow-up that doesn’t stall. It helps to give each kind of tenant a page of their own, because a dentist and a retailer look for different things.</p>
 <p>Our clients include <a href="https://promedrealty.com/" target="_blank" rel="noopener">ProMed Realty Services</a>, a commercial brokerage that leases, manages and sells medical offices, retail and other business space.</p>` },
-      { h: 'Real estate ads have their own rules', html: `<p>In the U.S., Google doesn’t let housing ads target people by <a href="https://support.google.com/adspolicy/answer/143465" target="_blank" rel="noopener">age, gender, marital status, parental status or ZIP code</a>. Meta has a special category for housing ads with limits of its own. So the ad and the page it leads to have to do the sorting: say who the property is for by describing the property, not the person.</p>` },
+      { h: 'Real estate ads have their own rules', art: 're-rules', html: `<p>In the U.S., Google doesn’t let housing ads target people by <a href="https://support.google.com/adspolicy/answer/143465" target="_blank" rel="noopener">age, gender, marital status, parental status or ZIP code</a>. Meta has a special category for housing ads with limits of its own. So the ad and the page it leads to have to do the sorting: say who the property is for by describing the property, not the person.</p>` },
     ],
     services: ['/services/pitch-decks-sales-materials', '/websites', '/services/video-production'],
     posts: ['real-estate-developer-marketing', 'pitch-deck-slide-by-slide', 'landing-pages-that-convert'],

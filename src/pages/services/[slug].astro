@@ -33,6 +33,7 @@ import PersonVideos from '../../components/PersonVideos.astro';
 import ServiceFilm from '../../components/ServiceFilm.astro';
 import ExplainerShowcase from '../../components/ExplainerShowcase.astro';
 import PackageBuilder from '../../components/tools/PackageBuilder.astro';
+import CareHero from '../../components/art/CareHero.astro';
 import SocialSamples from '../../components/tools/SocialSamples.astro';
 
 export function getStaticPaths() {
@@ -47,6 +48,8 @@ const relatedPicks = others.filter((x) => s.related?.includes(x.slug));
 const related = [...relatedPicks, ...others.filter((x) => x.group === myGroup), ...others.filter((x) => x.group !== myGroup)].filter((x, i, all) => all.indexOf(x) === i).slice(0, 3);
 const picked = (s.work ?? []).map((slug) => WORK.find((w) => w.slug === slug)).filter((w) => !!w);
 const work = [...picked, ...LISTED.filter((w) => !picked.includes(w))].slice(0, 3);
+// Pages with a drawn hero of their own, in place of a picture.
+const HeroArt = ({ 'website-maintenance': CareHero } as Record<string, typeof CareHero>)[s.slug];
 const heroOverride = HERO_IMAGES[s.slug];
 const heroImg = heroOverride ? galImgs[`../../assets/gallery/${heroOverride.img}`]?.default : svcImgs[`../../assets/services/${s.slug}.jpg`]?.default;
 // Shared links show the hero picture, except these: they're screenshots and charts whose words get cut off in the wide crop.
@@ -72,7 +75,8 @@ const ld = [
 ];
 ---
 <Base title={s.title} description={s.description} path={path} crumbs={crumbs} jsonLd={ld} image={share}>
-  <PageHero kicker={s.kicker} title={s.headline} lead={s.intro} crumbs={crumbs} image={heroImg} imageAlt={s.name} imageCaption={heroOverride?.caption}>
+  <PageHero kicker={s.kicker} title={s.headline} lead={s.intro} crumbs={crumbs} image={heroImg} imageAlt={s.name} imageCaption={heroOverride?.caption} visual={!!HeroArt}>
+    {HeroArt && <HeroArt slot="visual" />}
     <div class="btn-row" data-reveal style="--d:3">
       {s.check
         ? <a class="btn btn--fire" href={`#${CHECKS[s.check].id}`}>{CHECKS[s.check].title} <Icon name="arrow" /></a>
