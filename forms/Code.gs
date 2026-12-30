@@ -328,11 +328,12 @@ function confirmWeb_(form, data, first, est) {
 
 /** Same math as WEB_COST in src/data/calculators.ts. Returns null for any choice that isn't on the page. */
 function webCost_(data) {
+  const RATE = [100, 149];
+  const GOALS = { leads: 'Get calls and leads', book: 'Book appointments', sell: 'Sell online', trust: 'Build trust' };
   const M = {
-    who: { freelancer: [[50, 100], 'A freelancer'], agency: [[100, 149], 'An agency'] },
-    pages: { one: [[20, 50], 'Just one'], few: [[35, 75], '2 to 6'], mid: [[60, 130], '7 to 15'], large: [[110, 240], '16 to 30'] },
-    look: { template: [0.7, 'From a template'], custom: [1, 'Custom'], animated: [1.4, 'Custom and animated'] },
-    copy: { have: [1, 'You'], write: [1.3, 'Written for you'] },
+    pages: { one: [[35, 70], 'Just one'], few: [[60, 110], '2 to 6'], mid: [[95, 170], '7 to 15'], large: [[165, 290], '16 to 30'] },
+    look: { template: [0.6, 'From a template'], custom: [1, 'Custom'], animated: [1.3, 'Custom and animated'] },
+    copy: { have: [1, 'You'], write: [1.25, 'Written for you'] },
   };
   const X = {
     store: [[30, 120], 'Online store'], booking: [[4, 10], 'Booking'], tool: [[12, 35], 'Calculator or quiz'], login: [[25, 70], 'Customer login'],
@@ -352,7 +353,7 @@ function webCost_(data) {
   const value = Math.min(10000, Math.max(50, raw));
   const money = (n) => '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   const hours = [0, 1].map((i) => pick.pages[0][i] * pick.look[0] * pick.copy[0] + extras.reduce((sum, x) => sum + X[x][0][i], 0));
-  const cost = hours.map((h, i) => Math.max(500, Math.round((h * pick.who[0][i]) / 500) * 500));
+  const cost = hours.map((h, i) => Math.max(500, Math.round((h * RATE[i]) / 500) * 500));
   const up = extras.indexOf('store') > -1 ? [300, 1000] : [50, 500];
   const a = Math.ceil(cost[0] / value), b = Math.ceil(cost[1] / value);
   const range = `${money(cost[0])}–${money(cost[1])}`;
@@ -364,7 +365,7 @@ function webCost_(data) {
       ['Hours of work', `${Math.round(hours[0])} to ${Math.round(hours[1])}`],
       ['Monthly upkeep after launch', `${money(up[0])}–${money(up[1])}`],
       ['New customers to pay for it', `${a === b ? a : `${a} to ${b}`} at ${money(value)} profit each`],
-      ['Who builds it', pick.who[1]],
+      ...(has(GOALS, String(data.web_goal)) ? [['Main goal', GOALS[data.web_goal]]] : []),
       ['Pages', pick.pages[1]],
       ['Design', pick.look[1]],
       ['Who writes the words', pick.copy[1]],

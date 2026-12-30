@@ -14,7 +14,7 @@ interface Props {
   /** Answer-first box under the calculator (for Google AI Overviews and AI assistants). */
   answer?: { q: string; a: string; points?: string[] };
   /** How-to / formula sections under the calculator. */
-  sections?: { h: string; html: string }[];
+  sections?: { h: string; html: string; art?: string }[];
   /** Closing call to action, when the default one about estimates doesn't fit. */
   cta?: { title: string; text: string };
   /** Keeps the page out of Google and the site search. */
@@ -29,7 +29,7 @@ const ld = [
 ];
 ---
 <Base title={seoTitle} description={description} path={path} crumbs={crumbs} jsonLd={ld} noindex={noindex}>
-  <PageHero kicker={kicker} title={title} lead={lead} crumbs={crumbs} compact />
+  <PageHero kicker={kicker} title={title} lead={lead} crumbs={crumbs} compact visual={Astro.slots.has('hero')}><slot name="hero" slot="visual" /></PageHero>
   <section class="section--tight"><div class="wrap"><slot /></div></section>
   {answer && <QuickAnswer {...answer} />}
   <slot name="after" />

@@ -930,7 +930,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
     sections: [
       {
         h: 'Signs your website needs maintenance',
-        html: `<ul>
+        art: 'care-signs', html: `<ul>
 <li>The hours, prices or staff photos are out of date.</li>
 <li>You haven’t tested your contact form this month.</li>
 <li>Pages load slowly on a phone.</li>
@@ -942,7 +942,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
       },
       {
         h: 'A simple website maintenance checklist',
-        html: `<p>Doing it yourself? This is a good routine for a small business site.</p>
+        art: 'care-calendar', html: `<p>Doing it yourself? This is a good routine for a small business site.</p>
 <table><thead><tr><th>How often</th><th>What to do</th></tr></thead><tbody>
 <tr><td>Every week</td><td>Check that new form messages and orders are reaching you</td></tr>
 <tr><td>Every month</td><td>Test every form, install updates, make sure a backup ran, and look at the site on your phone</td></tr>
@@ -953,7 +953,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
       },
       {
         h: 'Wix, WordPress and Shopify need different care',
-        html: `<ul>
+        art: 'care-platforms', html: `<ul>
 <li><strong>Wix.</strong> Wix looks after the hosting and security. Your part is the content, the apps, the forms and how it looks on phones.</li>
 <li><strong>WordPress.</strong> WordPress, its theme and every plugin get their own updates, and they don’t always get along. It needs the most regular attention of the three.</li>
 <li><strong>Shopify.</strong> Shopify runs the platform. You look after products, apps, shipping rules and the theme.</li>
@@ -962,12 +962,12 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
       },
       {
         h: 'What does website maintenance cost?',
-        html: `<p>Across the market, <a href="https://www.godaddy.com/resources/skills/website-maintenance-cost" target="_blank" rel="noopener">GoDaddy’s 2026 averages</a> are $50 to $500 a month for a small or medium business site and $300 to $1,000 a month for an online store. Those are market ranges, not our prices. Hosting may or may not be part of a quote, so ask. With us, hosting is separate and paid through your own platform plan, which keeps the account in your name.</p>
+        art: 'care-cost', html: `<p>Across the market, <a href="https://www.godaddy.com/resources/skills/website-maintenance-cost" target="_blank" rel="noopener">GoDaddy’s 2026 averages</a> are $50 to $500 a month for a small or medium business site and $300 to $1,000 a month for an online store. Those are market ranges, not our prices. Hosting may or may not be part of a quote, so ask. With us, hosting is separate and paid through your own platform plan, which keeps the account in your name.</p>
 <p>Three things move the price: how often you need changes, what the site is built on and whether it sells online. For the cost of the site itself, try the <a href="/website-cost-calculator">website cost calculator</a>.</p>`,
       },
       {
         h: 'We didn’t build it? That’s fine.',
-        html: `<p>We’ll look at the site first. You’ll need to give us access through your own account, so you stay the owner. We’ll tell you what’s healthy, what needs attention and what we’d leave alone. If the site is too far gone to be worth fixing, we’ll say so and explain what a <a href="/services/website-redesign">redesign</a> would solve.</p>`,
+        art: 'care-keys', html: `<p>We’ll look at the site first. You’ll need to give us access through your own account, so you stay the owner. We’ll tell you what’s healthy, what needs attention and what we’d leave alone. If the site is too far gone to be worth fixing, we’ll say so and explain what a <a href="/services/website-redesign">redesign</a> would solve.</p>`,
       },
     ],
     process: {

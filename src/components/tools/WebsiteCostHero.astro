@@ -1,0 +1,64 @@
+---
+// Hero picture for the website cost calculator: a website that builds itself while the market price climbs.
+// It rests as a finished picture, plays once when seen and again on hover or tap. Same math as the calculator.
+import { WEB_COST as M } from '../../data/calculators';
+const money = (n: number) => '$' + n.toLocaleString('en-US');
+const range = (pages: number[], look: number, copy: number) => [0, 1].map((i) => money(Math.round((pages[i] * look * copy * M.rate[i]) / 500) * 500)).join('–');
+// The last step is what the calculator shows when the page opens.
+const totals = [range(M.pages.one, M.look.template, M.copy.have), range(M.pages.few, M.look.template, M.copy.have), range(M.pages.few, M.look.custom, M.copy.have), range(M.pages.few, M.look.custom, M.copy.write)];
+const tags = [[500, 268, 'Home page'], [36, 0, 'More pages'], [524, 146, 'Design'], [-20, 196, 'Words']] as const;
+---
+<div class="wh" data-wh data-totals={JSON.stringify(totals)}>
+  <svg viewBox="-24 -4 690 406" role="img" aria-label={`A website being built piece by piece: home page, more pages, design and words. Typical market price ${totals[3]}.`}>
+    <defs>
+      <linearGradient id="wh-f" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff3b1f" /><stop offset=".5" stop-color="#ff6a13" /><stop offset="1" stop-color="#ffc24d" /></linearGradient>
+      <radialGradient id="wh-g"><stop offset="0" stop-color="#ff6a13" stop-opacity=".5" /><stop offset="1" stop-color="#ff6a13" stop-opacity="0" /></radialGradient>
+      <clipPath id="wh-c"><rect x="292" y="262" width="218" height="150" rx="12" /></clipPath>
+    </defs>
+    <ellipse class="wh-glow" cx="320" cy="195" rx="370" ry="250" fill="url(#wh-g)" />
+    <g transform="translate(0 -160)">
+    <!-- pages stacked behind -->
+    <g class="wh-p" data-p="1"><rect x="128" y="176" width="384" height="270" rx="16" fill="#1d1518" stroke="rgba(255,174,43,.35)" stroke-width="1.5" /><rect x="110" y="192" width="420" height="270" rx="16" fill="#171114" stroke="rgba(255,174,43,.5)" stroke-width="1.5" /></g>
+    <!-- the site -->
+    <rect x="92" y="210" width="456" height="290" rx="18" fill="#0e0c10" stroke="rgba(255,255,255,.26)" stroke-width="1.5" />
+    <path d="M92 246h456" stroke="rgba(255,255,255,.14)" stroke-width="1.5" /><g fill="rgba(255,255,255,.28)"><circle cx="114" cy="228" r="5" /><circle cx="131" cy="228" r="5" /><circle cx="148" cy="228" r="5" /></g><rect x="178" y="220" width="180" height="16" rx="8" fill="rgba(255,255,255,.08)" />
+    <!-- wireframe that the pieces cover -->
+    <g fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1.5" stroke-dasharray="6 6"><rect class="wh-p is-off" data-w="2" x="292" y="262" width="218" height="150" rx="12" /><rect class="wh-p is-off" data-w="3" x="116" y="272" width="154" height="138" rx="8" /><rect class="wh-p is-off" data-w="0" x="116" y="426" width="394" height="50" rx="10" /></g>
+    <g class="wh-p" data-p="2"><g clip-path="url(#wh-c)"><rect x="292" y="262" width="218" height="150" fill="url(#wh-f)" /><path d="M292 412v-46l52-44 40 34 46-58 80 76v38Z" fill="#7a1f08" opacity=".55" /><path d="M292 412v-22l70-34 60 30 88-40v66Z" fill="#2b0b05" opacity=".7" /><circle cx="462" cy="298" r="17" fill="#ffe9b0" /></g></g>
+    <g class="wh-p" data-p="3"><text x="116" y="298" class="wh-h">Your brand</text><text x="116" y="327" class="wh-h" fill="url(#wh-f)">on fire.</text><g fill="rgba(255,255,255,.42)"><rect x="116" y="344" width="146" height="7" rx="3.5" /><rect x="116" y="358" width="118" height="7" rx="3.5" /></g><rect x="116" y="380" width="104" height="30" rx="15" fill="url(#wh-f)" /><rect x="138" y="392" width="60" height="6" rx="3" fill="#1a0800" /></g>
+    <g class="wh-p" data-p="0">{[0, 1, 2].map((i) => <><rect x={116 + i * 136} y="426" width="122" height="50" rx="10" fill="#1a1517" stroke="rgba(255,174,43,.4)" stroke-width="1.5" /><circle cx={140 + i * 136} cy="451" r="11" fill="url(#wh-f)" /><rect x={160 + i * 136} y="441" width="62" height="7" rx="3.5" fill="rgba(255,255,255,.45)" /><rect x={160 + i * 136} y="454" width="44" height="7" rx="3.5" fill="rgba(255,255,255,.2)" /></>)}</g>
+    </g>
+    {tags.map(([x, y, t], i) => <g class="wh-p wh-tag" data-p={i}><rect x={x} y={y} width={t.length > 7 ? 162 : 120} height="40" rx="20" fill="#120d10" stroke="#ff8a1e" stroke-width="1.5" /><circle cx={x + 21} cy={y + 20} r="10" fill="url(#wh-f)" /><path d={`M${x + 16} ${y + 20}h10m-5-5v10`} stroke="#1a0800" stroke-width="2.5" stroke-linecap="round" /><text x={x + 39} y={y + 26.5} class="wh-t">{t}</text></g>)}
+    <g class="wh-sum"><rect x="150" y="328" width="340" height="70" rx="18" fill="#120d10" stroke="url(#wh-f)" stroke-width="2" /><text x="320" y="349" text-anchor="middle" class="wh-k">TYPICAL MARKET PRICE</text><text x="320" y="385" text-anchor="middle" class="wh-n" fill="url(#wh-f)" data-n>{totals[3]}</text></g>
+  </svg>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-wh]').forEach((root) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const totals = JSON.parse(root.dataset.totals!) as string[], n = root.querySelector('[data-n]')!, parts = [...root.querySelectorAll<SVGElement>('[data-p]')], wires = [...root.querySelectorAll<SVGElement>('[data-w]')];
+    let busy = false;
+    const show = (k: number) => { parts.forEach((p) => p.classList.toggle('is-off', Number(p.dataset.p) > k)); wires.forEach((w) => w.classList.toggle('is-off', Number(w.dataset.w) <= k)); n.textContent = k < 0 ? '$0' : totals[k]; };
+    const play = () => {
+      if (busy) return;
+      busy = true; show(-1);
+      totals.forEach((_, k) => setTimeout(() => { show(k); if (k === totals.length - 1) setTimeout(() => (busy = false), 900); }, 500 + k * 850));
+    };
+    new IntersectionObserver((e, io) => { if (e[0].isIntersecting) { io.disconnect(); play(); } }, { threshold: 0.35 }).observe(root);
+    root.addEventListener('pointerenter', play);
+    root.addEventListener('click', play);
+  });
+</script>
+<style>
+  .wh { width: 100%; max-width: 660px; margin-inline: auto; }
+  .wh svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .wh-h { font: 900 25px/1 var(--display); fill: #fff; }
+  .wh-h[fill] { fill: url(#wh-f); }
+  .wh-t { font: 700 19px/1 var(--body); fill: #fff; }
+  .wh-k { font: 700 13px/1 var(--body); letter-spacing: .16em; fill: #ffae2b; }
+  .wh-n { font: 900 34px/1 var(--display); }
+  .wh-p { transition: opacity .35s, transform .6s cubic-bezier(.2, 1.3, .4, 1); transform-box: fill-box; transform-origin: center; }
+  .wh-p.is-off { opacity: 0; transform: translateY(-22px) scale(.94); }
+  .wh-tag.is-off { transform: scale(.5); }
+  @media (prefers-reduced-motion: no-preference) { .wh-glow { animation: wh 4s ease-in-out 3; } @keyframes wh { 50% { opacity: .6; } } }
+  @media (max-width: 960px) { .wh { max-width: 440px; } }
+</style>

@@ -1,0 +1,93 @@
+---
+// Drawn pictures that sit under a section's heading (see rich/Sections.astro). One per section, in the brand's dark and fire look.
+// Decorative unless it carries numbers: those repeat what the text beside it says.
+interface Props { name: string }
+const { name } = Astro.props;
+const id = `sa-${name}`, fire = `url(#${id})`;
+const panel = '#0e0c10', edge = 'rgba(255,255,255,.24)', dim = 'rgba(255,255,255,.14)', soft = 'rgba(255,255,255,.4)', gold = '#ffae2b', ink = '#1a0800';
+const tick = (x: number, y: number, c = gold) => ({ d: `m${x} ${y} 6 6 11-13`, fill: 'none', stroke: c, 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } as const);
+const dollars = (n: number) => 60 + (n / 1000) * 320;
+const hours = (n: number) => 170 + (n / 120) * 226;
+---
+<svg class="sa" viewBox="0 0 420 270" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id={id} x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff3b1f" /><stop offset=".5" stop-color="#ff6a13" /><stop offset="1" stop-color="#ffc24d" /></linearGradient>
+    <radialGradient id={`${id}-g`} cx=".85" cy="0" r="1"><stop offset="0" stop-color="#ff6a13" stop-opacity=".3" /><stop offset=".7" stop-color="#ff6a13" stop-opacity="0" /></radialGradient>
+  </defs>
+  <rect x=".75" y=".75" width="418.5" height="268.5" rx="20" fill="#120f12" stroke="rgba(255,255,255,.1)" stroke-width="1.5" /><rect width="420" height="270" rx="20" fill={`url(#${id}-g)`} />
+
+  {name === 'care-signs' && <>
+    <rect x="62" y="40" width="296" height="196" rx="14" fill={panel} stroke={edge} stroke-width="1.5" /><path d="M62 70h296" stroke={dim} stroke-width="1.5" /><g fill={soft}><circle cx="80" cy="55" r="4" /><circle cx="94" cy="55" r="4" /><circle cx="108" cy="55" r="4" /></g>
+    <g stroke="rgba(255,255,255,.34)" stroke-width="1.5" fill="none"><path d="M358 70 262 90M358 70l-56 62M358 70l-14 96" /><path d="M284 86q22 10 27 36M284 86q36-2 74 58M310 80q12 8 16 26q12 4 24 14" /></g><path d="M330 106v32" stroke="rgba(255,255,255,.34)" stroke-width="1.5" /><circle cx="330" cy="143" r="6" fill={soft} /><path d="m324 140-7-4m7 8-8 2m20-6 7-4m-7 8 8 2" stroke={soft} stroke-width="1.5" />
+    <text x="84" y="108" class="sa-t">Last updated</text><text x="84" y="138" class="sa-b" fill={fire}>2 years ago</text>
+    <rect x="84" y="160" width="150" height="14" rx="7" fill={dim} /><rect x="84" y="184" width="112" height="14" rx="7" fill={dim} />
+    <path d="M300 176 338 242a7 7 0 0 1-6 10h-76a7 7 0 0 1-6-10l38-66a7 7 0 0 1 12 0Z" fill={fire} /><path d="M294 198v24" stroke={ink} stroke-width="8" stroke-linecap="round" /><circle cx="294" cy="237" r="5" fill={ink} />
+  </>}
+
+  {name === 'care-calendar' && <>
+    <rect x="78" y="46" width="264" height="188" rx="16" fill={panel} stroke={edge} stroke-width="1.5" /><path d="M78 88V62a16 16 0 0 1 16-16h232a16 16 0 0 1 16 16v26Z" fill={fire} /><g fill="#fff"><rect x="130" y="32" width="9" height="30" rx="4.5" /><rect x="281" y="32" width="9" height="30" rx="4.5" /></g><text x="210" y="76" text-anchor="middle" class="sa-t" fill={ink} style={`fill:${ink}`}>Every month</text>
+    {Array.from({ length: 21 }, (_, i) => { const x = 94 + (i % 7) * 34, y = 102 + Math.floor(i / 7) * 42, on = [1, 8, 15, 11, 19].includes(i); return <><rect x={x} y={y} width="28" height="34" rx="7" fill={on ? 'rgba(255,106,19,.22)' : 'rgba(255,255,255,.06)'} stroke={on ? gold : 'none'} stroke-width="1.5" />{on && <path {...tick(x + 6, y + 18)} />}</>; })}
+  </>}
+
+  {name === 'care-platforms' && <>
+    {[['Wix', 1, 44], ['WordPress', 3, 166], ['Shopify', 1, 288]].map(([t, n, x], i) => <><rect x={Number(x) - 12} y="44" width="112" height="182" rx="14" fill={panel} stroke={i === 1 ? gold : edge} stroke-width="1.5" />{[0, 1, 2].map((k) => <rect x={Number(x) + 8} y={150 - k * 38} width="72" height="30" rx="8" fill={k < Number(n) ? fire : 'rgba(255,255,255,.07)'} />)}<text x={Number(x) + 44} y="208" text-anchor="middle" class="sa-s">{t}</text></>)}
+    <text x="210" y="252" text-anchor="middle" class="sa-k">HOW MUCH REGULAR CARE</text>
+  </>}
+
+  {name === 'care-cost' && <>
+    <text x="60" y="58" class="sa-s">Small or medium site</text><rect x="60" y="72" width="320" height="26" rx="13" fill="rgba(255,255,255,.07)" /><rect x={dollars(50)} y="72" width={dollars(500) - dollars(50)} height="26" rx="13" fill={fire} /><text x={dollars(500) + 12} y="92" class="sa-t">$50–$500</text>
+    <text x="60" y="140" class="sa-s">Online store</text><rect x="60" y="154" width="320" height="26" rx="13" fill="rgba(255,255,255,.07)" /><rect x={dollars(300)} y="154" width={dollars(1000) - dollars(300)} height="26" rx="13" fill={fire} /><text x={(dollars(300) + dollars(1000)) / 2} y="174" text-anchor="middle" class="sa-t" style={`fill:${ink}`}>$300–$1,000</text>
+    <path d="M60 208h320" stroke={edge} stroke-width="1.5" />{[0, 500, 1000].map((v) => <><path d={`M${dollars(v)} 208v8`} stroke={edge} stroke-width="1.5" /><text x={dollars(v)} y="236" text-anchor="middle" class="sa-x">${v.toLocaleString('en-US')}</text></>)}
+  </>}
+
+  {name === 'care-keys' && <>
+    <rect x="40" y="52" width="210" height="150" rx="14" fill={panel} stroke={edge} stroke-width="1.5" /><path d="M40 82h210" stroke={dim} stroke-width="1.5" /><g fill={soft}><circle cx="58" cy="67" r="4" /><circle cx="72" cy="67" r="4" /><circle cx="86" cy="67" r="4" /></g><rect x="62" y="102" width="110" height="14" rx="7" fill="#fff" /><rect x="62" y="126" width="84" height="10" rx="5" fill={dim} /><rect x="62" y="144" width="96" height="10" rx="5" fill={dim} /><rect x="62" y="168" width="70" height="20" rx="10" fill={fire} />
+    <g fill="none" stroke={fire} stroke-width="13"><circle cx="276" cy="112" r="32" /></g><path d="m299 135 74 74m-30-30-18 18m36 0-14 14" fill="none" stroke={fire} stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="150" y="206" width="150" height="38" rx="19" fill="#120d10" stroke={gold} stroke-width="1.5" /><path {...tick(166, 225)} /><text x="193" y="231" class="sa-s">You own it</text>
+  </>}
+
+  {name === 're-developers' && <>
+    <path d="M40 226h340" stroke={edge} stroke-width="2" stroke-linecap="round" />
+    <g fill="none" stroke={soft} stroke-width="1.5" stroke-dasharray="6 6"><path d="M130 226V58h150v168M130 100h150M130 142h150M130 184h150M205 58v168" /></g>
+    <rect x="130" y="142" width="150" height="84" fill={fire} />{[0, 1].map((r) => [0, 1, 2, 3].map((c) => <rect x={141 + c * 34} y={152 + r * 42} width="24" height="24" rx="3" fill={ink} opacity=".65" />))}
+    <g stroke={gold} stroke-width="5" stroke-linecap="round" fill="none"><path d="M326 226V36M180 48h180M326 36l-70 12M326 36l28 12" /><path d="M206 48v38" stroke-width="2.5" /></g><rect x="184" y="86" width="44" height="26" rx="4" fill="#fff" /><path d="M64 226v-46" stroke={soft} stroke-width="4" /><rect x="38" y="142" width="72" height="42" rx="7" fill={panel} stroke={gold} stroke-width="1.5" /><text x="74" y="160" text-anchor="middle" class="sa-x" style="fill:#fff">Coming</text><text x="74" y="176" text-anchor="middle" class="sa-x" style={`fill:${gold}`}>soon</text>
+  </>}
+
+  {name === 're-investors' && <>
+    <rect x="112" y="34" width="262" height="160" rx="12" fill="#1a1517" stroke="rgba(255,174,43,.35)" stroke-width="1.5" /><rect x="82" y="52" width="262" height="160" rx="12" fill={panel} stroke={edge} stroke-width="1.5" />
+    <text x="104" y="86" class="sa-t">How it works</text>{[['Who we are', 0], ['The plan', 1], ['The risks', 2]].map(([t, i]) => <><circle cx="114" cy={114 + Number(i) * 30} r="10" fill={fire} /><path d={`m109 ${114 + Number(i) * 30} 4 4 7-8`} fill="none" stroke={ink} stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /><text x="134" y={120 + Number(i) * 30} class="sa-s">{t}</text></>)}
+    {[[254, 34], [278, 54], [302, 80]].map(([x, h]) => <rect x={x} y={190 - h} width="18" height={h} rx="4" fill={fire} />)}
+    <rect x="196" y="204" width="172" height="40" rx="20" fill={fire} /><text x="282" y="230" text-anchor="middle" class="sa-s" style={`fill:${ink}`}>Check eligibility</text>
+  </>}
+
+  {name === 're-brokers' && <>
+    <path d="M36 226h348" stroke={edge} stroke-width="2" stroke-linecap="round" /><rect x="60" y="56" width="118" height="170" rx="6" fill={panel} stroke={edge} stroke-width="1.5" />{Array.from({ length: 12 }, (_, i) => <rect x={74 + (i % 3) * 32} y={72 + Math.floor(i / 3) * 34} width="24" height="22" rx="3" fill={[1, 3, 5, 6, 10].includes(i) ? gold : 'rgba(255,255,255,.1)'} />)}
+    <rect x="190" y="126" width="92" height="100" rx="6" fill={panel} stroke={edge} stroke-width="1.5" /><path d="M184 126h104l-9 24h-86Z" fill={fire} /><rect x="204" y="166" width="34" height="60" rx="3" fill="rgba(255,255,255,.12)" /><rect x="248" y="166" width="24" height="28" rx="3" fill={gold} />
+    <path d="M334 226V88" stroke={soft} stroke-width="5" stroke-linecap="round" /><rect x="292" y="50" width="98" height="70" rx="9" fill={fire} /><text x="341" y="80" text-anchor="middle" class="sa-t" style={`fill:${ink}`}>For</text><text x="341" y="104" text-anchor="middle" class="sa-t" style={`fill:${ink}`}>lease</text>
+  </>}
+
+  {name === 're-rules' && <>
+    {['Age', 'Marital status', 'ZIP code'].map((t, i) => <><rect x="34" y={52 + i * 58} width="158" height="42" rx="21" fill={panel} stroke={edge} stroke-width="1.5" /><path d={`m52 ${67 + i * 58} 12 12m0-12-12 12`} stroke="#ff5a2b" stroke-width="4" stroke-linecap="round" /><text x="78" y={79 + i * 58} class="sa-s" style="fill:rgba(255,255,255,.55)">{t}</text></>)}
+    <rect x="226" y="40" width="160" height="190" rx="14" fill={panel} stroke={gold} stroke-width="1.5" /><rect x="240" y="54" width="132" height="70" rx="8" fill={fire} /><path d="m270 112 36-32 36 32v12h-72Z" fill={ink} opacity=".7" />{['3 bedrooms', 'New kitchen', 'Near parks'].map((t, i) => <><path {...tick(242, 146 + i * 28)} stroke-width="3" /><text x="268" y={151 + i * 28} class="sa-s">{t}</text></>)}
+  </>}
+
+  {name === 'cost-features' && <>
+    {[['Online store', 30, 120], ['Login', 25, 70], ['Language', 15, 40], ['Calculator', 12, 35], ['CRM', 6, 20], ['Booking', 4, 10]].map(([t, a, b], i) => <><text x="156" y={54 + i * 31} text-anchor="end" class="sa-s">{t}</text><rect x="170" y={38 + i * 31} width="226" height="20" rx="10" fill="rgba(255,255,255,.06)" /><rect x={hours(Number(a))} y={38 + i * 31} width={hours(Number(b)) - hours(Number(a))} height="20" rx="10" fill={fire} /></>)}
+    {[0, 60, 120].map((v) => <text x={hours(v)} y="244" text-anchor={v === 120 ? 'end' : v ? 'middle' : 'start'} class="sa-x">{v === 120 ? '120 hours' : v}</text>)}
+  </>}
+
+  {name === 'cost-down' && <>
+    {[[44, 70, 'Now'], [150, 118, 'Your photos'], [256, 166, 'A clear plan']].map(([x, y], i) => <rect x={x} y={y} width="106" height={234 - Number(y)} rx="8" fill={i === 2 ? fire : 'rgba(255,255,255,.1)'} stroke={i === 2 ? 'none' : edge} stroke-width="1.5" />)}
+    <path d="M64 46c70 4 106 36 128 48s60 24 104 40" fill="none" stroke={gold} stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12" /><path d="m284 118 16 17-23 5" fill="none" stroke={gold} stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="97" y="104" text-anchor="middle" class="sa-n">$$$</text><text x="203" y="152" text-anchor="middle" class="sa-n">$$</text><text x="309" y="206" text-anchor="middle" class="sa-n" style={`fill:${ink}`}>$</text>
+  </>}
+</svg>
+<style>
+  .sa { display: block; width: 100%; height: auto; }
+  .sa-t { font: 800 19px/1 var(--body); fill: #fff; }
+  .sa-s { font: 700 16px/1 var(--body); fill: #fff; }
+  .sa-x { font: 600 14px/1 var(--body); fill: rgba(255, 255, 255, .62); }
+  .sa-k { font: 700 13px/1 var(--body); letter-spacing: .14em; fill: #ffae2b; }
+  .sa-b { font: 900 27px/1 var(--display); }
+  .sa-n { font: 900 28px/1 var(--display); fill: #fff; }
+</style>
