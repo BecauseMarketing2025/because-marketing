@@ -242,7 +242,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: 'marketing-consulting',
-    clips: { kicker: 'In Brandon’s words', title: 'Good ideas need <span class="fire-text">a date and an owner.</span>', lead: 'Two short clips on staying ahead of the competition and getting the idea done.', slugs: ['never-leave-the-scene-of-a-good-idea', 'what-would-put-us-out-of-business'] },
+    clips: { kicker: 'In Brandon’s words', title: 'Good ideas need <span class="fire-text">a date and an owner.</span>', lead: 'Three short clips on getting the idea done, staying ahead of the competition and getting the right people talking.', slugs: ['never-leave-the-scene-of-a-good-idea', 'what-would-put-us-out-of-business', 'the-power-of-networking'] },
     film: { slug: 'marketing-consulting-explainer', kicker: 'Watch: 46 seconds', title: 'Are you throwing darts <span class="fire-text">with a blindfold on?</span>',
       text: 'You’re doing a lot of marketing, but you can’t tell what’s working. Here’s what guessing costs you, and how we build a plan and run it with you.' },
     name: 'Marketing Consulting',
@@ -702,6 +702,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
         { name: 'Launch & watch', text: 'We go live, submit the sitemap and follow the first weeks.' },
       ],
     },
+    clips: { kicker: 'In Brandon’s words', title: 'Give it room. <span class="fire-text">It feels worth more.</span>', lead: 'Two short clips on what people notice when they walk in. The same goes for the people who land on your site.', slugs: ['space-makes-it-feel-worth-more', 'shoppers-want-it-solved-today'] },
     faqs: [
       { q: 'Will a website redesign hurt my SEO?', a: 'It can, if URLs change without redirects or ranking content disappears. Google says to expect temporary ranking movement with any significant change to a site. Careful URL mapping, redirects and preserved content lower the risk, but no one can honestly promise zero movement.' },
       { q: 'How long does Google take to pick up a redesigned site?', a: 'Google says a medium-sized site can take a few weeks or more to show new URLs in place of old ones, and larger sites take longer. If your URLs stay the same, there is less for Google to relearn.' },

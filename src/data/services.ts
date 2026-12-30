@@ -235,6 +235,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { name: 'Reporting dashboards', text: 'One place to see what is working and what isn’t.' },
     ],
     outcomes: ['No more lost leads', 'Shorter sales cycles', 'Hours back every week'],
+    clips: { kicker: 'In Brandon’s words', title: 'Let AI do <span class="fire-text">the heavy lifting.</span>', lead: 'Two short clips on what AI opens up for small businesses, and what your own customer list can tell you.', slugs: ['ai-is-the-new-equalizer', 'ask-your-data-who-to-target'] },
     faqs: [
       { q: 'Which tools do you work with?', a: 'Wix Automations, Mailchimp, Constant Contact, HubSpot and most mainstream CRMs. We recommend the simplest tool that does the job.' },
       { q: 'Is automation impersonal?', a: 'Done right, it’s the opposite. Automation makes sure the personal touch happens on time, every time.' },
@@ -268,7 +269,7 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: 'sales-training',
-    clips: { kicker: 'In Brandon’s words', title: 'Listen first. <span class="fire-text">Then sell.</span>', lead: 'Two short clips on earning a customer’s trust before you ask for the sale.', slugs: ['first-seek-to-understand', 'dont-just-take-the-order'] },
+    clips: { kicker: 'In Brandon’s words', title: 'Listen first. <span class="fire-text">Then sell.</span>', lead: 'Three short clips on earning a customer’s trust before you ask for the sale.', slugs: ['first-seek-to-understand', 'dont-just-take-the-order', 'you-have-to-earn-the-customer'] },
     film: { slug: 'sales-training-explainer', kicker: 'Watch: 44 seconds', title: 'Is your team throwing <span class="fire-text">the fish back?</span>',
       text: 'Your phone is ringing, but the sales aren’t coming in. Here’s what winging it costs you, and how we help your team ask, listen and close.' },
     name: 'Sales Training',
