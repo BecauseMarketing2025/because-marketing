@@ -54,7 +54,7 @@ const V = 1; // raise when the clip changes
     gl.viewport(0, 0, c.width, c.height);
     return () => {
       if (gl.isContextLost()) return false;
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v);
+      try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v); } catch { return false; }
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       return true;
     };
