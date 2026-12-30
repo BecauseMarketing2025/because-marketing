@@ -14,6 +14,7 @@ import brandImg from '../assets/services/brand.jpg';
 import QuickAnswer from '../components/rich/QuickAnswer.astro';
 import ServiceFilm from '../components/ServiceFilm.astro';
 import RelatedPosts from '../components/rich/RelatedPosts.astro';
+import BrandBook from '../components/BrandBook.astro';
 const offers = [
   { t: 'Logo design', d: 'A new mark built to work everywhere, from a favicon to a billboard.' },
   { t: 'Logo refresh', d: 'Keep the equity, lose the dated. A modern take on the logo people already know.' },
@@ -108,6 +109,8 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houst
       </div>
     </div>
   </section>
+
+  <BrandBook />
 
   <section class="section section--line">
     <div class="wrap">
