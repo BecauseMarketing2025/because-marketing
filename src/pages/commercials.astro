@@ -14,6 +14,8 @@ import { u, canonical } from '../data/url';
 const path = '/commercials';
 const crumbs = [{ name: 'Commercials', href: path }];
 const [lead, ...rest] = VIDEOS.filter((v) => v.kind === 'commercial');
+// Our cartoon ad sells a service instead of a product. It's listed as an explainer everywhere else, and it's wide, so it gets its own row.
+const service = VIDEOS.find((v) => v.slug === 'freelancer-agency-or-big-firm')!;
 const others = ['busy-doing-what', 'suave-vertical-social-campaign', 'skechers-comfort-technology-film', 'spring-air-copper-product-film'].map((s) => VIDEOS.find((v) => v.slug === s)!);
 const sections = [
   { h: 'How 28 seconds gets spent', art: 'ad-clock', html: `<p>An ad doesn’t need to say everything. It needs to hold on to people long enough to say one thing. Here’s how the tumbler commercial above spends its time.</p>
@@ -34,15 +36,15 @@ const sections = [
 const faqs = [
   { q: 'Are the people in these commercials real?', a: 'Not in the three shop commercials. The person and the voice were made with AI, and we label them that way when we post them. The artwork on every product is our own.' },
   { q: 'Can you make one for my product?', a: 'Yes. Send us your product photos and tell us what you want people to do. We’ll write it, build it and show it to you before anything goes out.' },
-  { q: 'How long should a commercial be?', a: 'Long enough to say one thing well. Ours run 21 to 28 seconds. If you’re paying to run it, plan on a shorter cut too.' },
+  { q: 'How long should a commercial be?', a: 'Long enough to say one thing well. Ours run 21 to 45 seconds. If you’re paying to run it, plan on a shorter cut too.' },
   { q: 'What’s the difference between a commercial and an explainer video?', a: 'A commercial makes people want something. An explainer video helps them understand it. If your product is easy to get, start with a commercial. If people always ask how it works, start with an explainer.' },
   { q: 'Can you film real people instead?', a: 'Yes. We shoot across Greater Houston and direct remote shoots for clients across the US.' },
 ];
-const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Commercials by Because Marketing', itemListElement: [lead, ...rest].map((v, i) => ({ '@type': 'ListItem', position: i + 1, url: canonical(`/videos/${v.slug}`), name: v.title })) },
+const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Commercials by Because Marketing', itemListElement: [lead, ...rest, service].map((v, i) => ({ '@type': 'ListItem', position: i + 1, url: canonical(`/videos/${v.slug}`), name: v.title })) },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
 ---
 <Base title="Product Commercials & Video Ads We’ve Made" description="Watch the short product commercials we’ve made, see how each one is built second by second, and find out what it takes to make a video ad for your business." path={path} crumbs={crumbs} jsonLd={ld} image={cardImg(lead)}>
-  <PageHero kicker="Commercials" title="Ads people <em>actually watch.</em>" lead="Short commercials that stop the scroll, make people want it and tell them where to get it. We made these for our own shop. We can make one for you." crumbs={crumbs} visual>
+  <PageHero kicker="Commercials" title="Ads people <em>actually watch.</em>" lead="Short commercials that stop the scroll, make people want it and tell them where to get it. We made these for our own business. We can make one for you." crumbs={crumbs} visual>
     <CommercialHero slot="visual" />
     <div class="btn-row" data-reveal style="--d:3"><a class="btn btn--fire" href="#watch">Watch them <Icon name="play" /></a><a class="btn btn--ghost" href={u('/project-submit-form')}>Make one for me</a></div>
   </PageHero>
@@ -70,6 +72,15 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Comm
             </div>
           </article>
         ))}
+      </div>
+      <div class="cmr__wide">
+        <ExplainerPlayer slug={service.slug} />
+        <div>
+          <p class="kicker">When you sell a service</p>
+          <h2 class="h2">{service.title}</h2>
+          <p class="lead">There’s no product to hold up, so we drew one: a house. In 45 seconds, a cartoon Brandon shows who to hire, and when.</p>
+          <a class="btn btn--ghost" href={u(service.next.href)}>{service.next.label} <Icon name="arrow" /></a>
+        </div>
       </div>
     </div>
   </section>
@@ -104,7 +115,10 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Comm
   .cmr__rest { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); margin-top: clamp(48px, 6vw, 80px); }
   .cmr__card { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: 26px; align-items: center; }
   .cmr__card p { color: var(--ink-2); font-size: 16px; }
-  @media (max-width: 1040px) { .cmr__rest { grid-template-columns: minmax(0, 1fr); } }
+  .cmr__wide { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; margin-top: clamp(48px, 6vw, 80px); }
+  .cmr__wide .h2 { font-size: clamp(30px, 3.2vw, 46px); margin-bottom: 18px; }
+  .cmr__wide .btn { margin-top: 26px; }
+  @media (max-width: 1040px) { .cmr__wide { grid-template-columns: minmax(0, 1fr); } .cmr__rest { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 760px) {
     .cmr__lead { grid-template-columns: minmax(0, 1fr); } .cmr__film { max-width: 320px; margin-inline: auto; }
   }
