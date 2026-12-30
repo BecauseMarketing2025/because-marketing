@@ -2,7 +2,7 @@
 // The "11:47 PM" film on the home page: a wide still from the film with the hook on its dark side. A press on
 // play loads the video with sound (nothing downloads before that), and the words step aside. When it ends, the
 // still comes back with the next step. Beside it (under it on tablets and phones), the seven stages link to their
-// service pages, each with the late-night thought it takes away (shown on hover on desktop). On desktop the whole section fits one screen.
+// service pages, each with the services in it (shown on hover on desktop). On desktop the whole section fits one screen.
 // The film lives at public/film/1147pm.mp4, its captions in 1147pm.vtt; swap both for a new cut and raise FILM_VERSION.
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
@@ -12,15 +12,15 @@ import { SITE } from '../data/site';
 import { u } from '../data/url';
 import still from '../assets/film/office.jpg';
 const FILM_VERSION = 6;
-// The thought that keeps an owner up, by stage name.
-const THOUGHTS: Record<string, string> = {
-  'Brand strategy': 'What makes us different, anyway?',
-  'Brand identity': 'That logo has to go.',
-  'Sales materials': 'The proposal is due at 8 AM.',
-  'Sales training': 'Why aren’t we closing these?',
-  'Website': 'I’ll fix it this weekend.',
-  'Demand generation': 'Where will the next job come from?',
-  'Automation & growth': 'Did anyone call them back?',
+// What we actually do under each stage, by stage name. Keep each to two lines beside the film (about 85 characters).
+const SERVICES: Record<string, string> = {
+  'Brand strategy': 'Positioning, messaging, audience and competitor research, brand story and voice',
+  'Brand identity': 'Logo design and refreshes, colors, typography, taglines, brand guidelines',
+  'Sales materials': 'Pitch decks, brochures, presentations, business cards, trade show booths',
+  'Sales training': 'Sales process, scripts, objection handling, live workshops, coaching',
+  'Website': 'Custom design, redesigns, Wix, WordPress and Shopify, web apps, maintenance',
+  'Demand generation': 'SEO, AI search, Google and Meta ads, social media, video, influencers',
+  'Automation & growth': 'CRM setup, email campaigns, lead routing, smart forms, reporting dashboards',
 };
 const src = `${u('/film/1147pm.mp4')}?v=${FILM_VERSION}`;
 ---
@@ -49,12 +49,12 @@ const src = `${u('/film/1147pm.mp4')}?v=${FILM_VERSION}`;
     </div>
 
     <div class="film__side">
-      <h3 class="film__sub">You’re burned out.<br /><span class="fire-text">Put these down.</span></h3>
+      <h3 class="film__sub">We handle this,<br />so you don’t <span class="fire-text film__burn">burn out.</span></h3>
       <ul class="film__stages">
         {STAGES.map((s) => (
-          <li><a href={u(s.href)}><StageIcon class="film__ico" name={s.name} /><strong>{s.name}</strong><span class="film__say"><span>“{THOUGHTS[s.name]}”</span></span></a></li>
+          <li><a href={u(s.href)}><StageIcon class="film__ico" name={s.name} /><strong>{s.name}</strong><span class="film__say"><span>{SERVICES[s.name]}</span></span></a></li>
         ))}
-        <li><a href={u('/project-submit-form')}><StageIcon class="film__ico" name="Not sure where to start?" /><strong>Not sure where to start?</strong><span class="film__say"><span>Tell us what’s keeping you up.</span></span></a></li>
+        <li><a href={u('/project-submit-form')}><StageIcon class="film__ico" name="Not sure where to start?" /><strong>Not sure where to start?</strong><span class="film__say"><span>Marketing consulting, a 90-day plan, fractional CMO, team coaching</span></span></a></li>
       </ul>
     </div>
   </div>
@@ -100,16 +100,22 @@ const src = `${u('/film/1147pm.mp4')}?v=${FILM_VERSION}`;
   .film__stages a:hover :global(.film__ico), .film__stages a:focus-visible :global(.film__ico) { transform: scale(1.1) rotate(-4deg); }
   .film__say { grid-column: 2; display: grid; color: var(--muted); font-size: 14px; line-height: 20px; }
   .film__say > span { min-height: 0; overflow: hidden; }
-  /* With a mouse beside the film: names only, and the pointed-at (or keyboard-focused) one opens its thought. The
-     list holds back one line of space and gives it up as a thought opens, so nothing around it moves. */
+  .film__burn { white-space: nowrap; }
+  /* With a mouse beside the film: names only, and the pointed-at (or keyboard-focused) one opens its services. The
+     list holds back two lines of space and gives them up as an item opens, so nothing around it moves. */
   @media (min-width: 1001px) and (hover: hover) {
-    .film__stages { padding-bottom: 20px; transition: padding-bottom .28s var(--ease-out); }
+    .film__stages { padding-bottom: 40px; transition: padding-bottom .28s var(--ease-out); }
     .film__stages:has(a:hover, a:focus-visible) { padding-bottom: 0; }
     .film__stages a { padding-block: clamp(9px, 1.55vh, 16px); }
     .film__stages strong { font-size: 18px; }
     .film__stages :global(.film__ico) { grid-row: 1; margin-block: -7px; }
     .film__say { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .28s var(--ease-out), opacity .2s; }
-    .film__stages a:hover .film__say, .film__stages:not(:has(a:hover)) a:focus-visible .film__say { grid-template-rows: 1fr; opacity: 1; }
+    .film__stages a:hover .film__say, .film__stages:not(:has(a:hover)) a:focus-visible .film__say { grid-template-rows: 40px; opacity: 1; }
+  }
+  /* Small laptops and tablets on their side: the column is narrower, so the services take three lines. */
+  @media (min-width: 1001px) and (max-width: 1180px) and (hover: hover) {
+    .film__stages { padding-bottom: 60px; }
+    .film__stages a:hover .film__say, .film__stages:not(:has(a:hover)) a:focus-visible .film__say { grid-template-rows: 60px; }
   }
   .film__stages a:hover, .film__stages a:focus-visible { border-color: var(--fire-2); transform: translateX(6px); }
   .film__stages a:hover strong, .film__stages a:focus-visible strong { color: var(--fire-3); }
