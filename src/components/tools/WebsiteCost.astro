@@ -96,6 +96,17 @@ const extras = [['store', 'Online store'], ['booking', 'Booking'], ['tool', 'Cal
 <style>
   .wc__big { font-size: clamp(30px, 4.4vw, 60px); white-space: nowrap; margin-bottom: 14px; }
   .wc__tip { margin: 12px 0 0; font-size: 15px; color: var(--muted); }
+  /* Side by side, both boxes are the same height on every step. The result tiles take up the extra room. */
+  @media (min-width: 901px) {
+    .wc:not(.wc--post) .wc__calc { align-items: stretch; }
+    .wc:not(.wc--post) .calc__form { display: flex; flex-direction: column; }
+    .wc:not(.wc--post) .calc__form :global(.cstep__nav) { margin-top: auto; }
+    .wc:not(.wc--post) .calc__res { position: relative; top: 0; display: flex; flex-direction: column; }
+    .wc:not(.wc--post) .calc__rows { flex: 1; grid-auto-rows: 1fr; }
+    .wc:not(.wc--post) .calc__rows li { justify-content: center; }
+    .wc:not(.wc--post) .calc__rows li span:last-child { font-size: clamp(22px, 2vw, 30px); }
+    .wc:not(.wc--post) .calc__res .btn { align-self: flex-start; }
+  }
   .wc--post { margin: 2.4em 0; }
   .wc--post .wc__calc { grid-template-columns: minmax(0, 1fr); }
   .wc--post .wc__calc .calc__res { position: relative; top: 0; }
