@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { u } from '../data/url';
+import Smoke from '../components/Smoke.astro';
+import WayCards from '../components/WayCards.astro';
+import Icon from '../components/Icon.astro';
 import { wildcardRedirects } from '../data/redirects.mjs';
 // GitHub Pages can't run server rules, so old Wix URL patterns are forwarded here.
 const rules = wildcardRedirects.map(([from, to]) => [from.replace(/\*$/, ''), to]);
@@ -18,7 +20,25 @@ const rules = wildcardRedirects.map(([from, to]) => [from.replace(/\*$/, ''), to
       if (p.length > 1 && p.slice(-1) === '/') location.replace(p.replace(/\/+$/, '') + location.search);
     })();
   </script>
-  <PageHero kicker="404" title="This page went<br/><em>up in smoke.</em>" lead="It may have moved when we rebuilt the site. Try one of these instead.">
-    <div class="btn-row"><button class="btn btn--fire" type="button" data-search-open aria-haspopup="dialog">Search the site</button><a class="btn btn--ghost" href={u('/')}>Home</a><a class="btn btn--ghost" href={u('/services')}>Services</a><a class="btn btn--ghost" href={u('/portfolio')}>Work</a><a class="btn btn--ghost" href={u('/blog')}>Blog</a></div>
-  </PageHero>
+  <div class="lost">
+    <Smoke />
+    <PageHero kicker="404" title="This page went<br/><em>up in smoke.</em>" lead="It may have moved when we rebuilt the site. Search for it, or pick where to go next." compact>
+      <button class="lost__search" type="button" data-search-open aria-haspopup="dialog"><Icon name="search" /><span>Search the site</span><b>Search</b></button>
+    </PageHero>
+    <WayCards />
+  </div>
 </Base>
+
+<style>
+  /* The smoke sticks to the screen behind the page. No background here, or it would cover the page's own. */
+  .lost { position: relative; overflow: clip; }
+  .lost::after { content: ''; position: absolute; inset: auto 0 0; height: 180px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+  .lost > :global(section) { position: relative; z-index: 1; }
+  /* Only the top glow: the hero's lower one would end in a hard line across the smoke. */
+  .lost :global(.ph__bg) { background: radial-gradient(60% 70% at 85% 0%, rgba(255, 90, 20, .22), transparent 65%); }
+  .lost__search { display: flex; align-items: center; gap: 14px; width: min(520px, 100%); margin-top: 8px; padding: 7px 7px 7px 22px; border: 1px solid var(--line-2); border-radius: 999px; background: rgba(18, 16, 20, .88); color: var(--ink-2); text-align: left; transition: border-color .2s, box-shadow .3s; }
+  .lost__search:hover, .lost__search:focus-visible { border-color: var(--fire-2); box-shadow: 0 0 34px rgba(255, 90, 20, .35); }
+  .lost__search :global(svg) { flex: none; width: 20px; height: 20px; color: var(--fire-3); }
+  .lost__search span { flex: 1; }
+  .lost__search b { padding: 13px 22px; border-radius: 999px; background: var(--fire); color: #140700; font: 700 15px/1 var(--body); }
+</style>

@@ -1,21 +1,22 @@
 ---
 // Card with a slow band of fire running around its border. ShopCallout and GuideCallout fill it in.
 // `strip` sits in a mega menu, `card` in the phone menu and `banner` on top of the footer.
+// `tile` is one of a grid (the 404 page): picture on top, no tag, and its fire turns only while pointed at.
 // The `art` slot holds the pictures; --w on an <img> is its share of the art size.
 import Icon from './Icon.astro';
 import { u } from '../data/url';
 
-interface Props { variant: 'strip' | 'card' | 'banner'; href: string; tag: string; title: string; text: string; go: string; class?: string }
+interface Props { variant: 'strip' | 'card' | 'banner' | 'tile'; href: string; tag?: string; title: string; text: string; go?: string; class?: string }
 const { variant, href, tag, title, text, go, class: cls } = Astro.props;
 ---
 <a class:list={['callout', `callout--${variant}`, cls]} href={u(href)}>
   <span class="callout__art" aria-hidden="true"><slot name="art" /></span>
   <span class="callout__text">
-    <span class="callout__new">{tag}</span>
+    {tag && <span class="callout__new">{tag}</span>}
     <strong>{title}</strong>
     <small>{text}</small>
   </span>
-  <span class="callout__go">{go} <Icon name="arrow" /></span>
+  <span class="callout__go">{go && `${go} `}<Icon name="arrow" /></span>
 </a>
 
 <style>
@@ -53,6 +54,16 @@ const { variant, href, tag, title, text, go, class: cls } = Astro.props;
   .callout--card .callout__text { padding-block: 14px; }
   .callout--card .callout__new, .callout--card strong { grid-column: 1 / -1; justify-self: start; }
 
+  .callout--tile { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0 14px; padding: 2px 22px 22px; }
+  .callout--tile::before { width: 150%; animation-play-state: paused; }
+  .callout--tile:hover::before, .callout--tile:focus-visible::before { animation-play-state: running; }
+  .callout--tile::after { background: radial-gradient(80% 80% at 50% 34%, rgba(255, 106, 19, .42), rgba(255, 90, 20, .1) 62%, transparent), #17110f; }
+  .callout--tile .callout__art { grid-column: 1 / -1; align-items: center; height: 168px; padding: 0; transition: transform .5s var(--ease-out); }
+  .callout--tile:hover .callout__art { transform: translateY(-4px) scale(1.04); }
+  .callout--tile .callout__text { grid-template-columns: 1fr; padding: 0; }
+  .callout--tile strong { font-size: 24px; }
+  .callout--tile .callout__go { padding: 11px; }
+
   /* Short laptop windows: a slim strip, so it stays in view in the About menu. */
   @media (max-height: 760px) {
     .callout--strip { --art: 60px; } .callout--strip .callout__art { padding-top: 6px; }
@@ -66,5 +77,11 @@ const { variant, href, tag, title, text, go, class: cls } = Astro.props;
     .callout--banner .callout__text { padding-block: 16px; }
   }
   @media (max-width: 760px) { .callout__go { justify-self: stretch; justify-content: center; } }
+  @media (max-width: 760px) {
+    .callout--tile { grid-template-columns: 1fr; padding: 2px 14px 16px; align-content: start; }
+    .callout--tile .callout__art { height: 112px; }
+    .callout--tile strong { font-size: 18px; } .callout--tile small { font-size: 13.5px; }
+    .callout--tile .callout__go { display: none; }
+  }
   @media (prefers-reduced-motion: reduce) { .callout::before { animation: none; rotate: 200deg; } }
 </style>
