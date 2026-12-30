@@ -3,16 +3,17 @@ import { Image } from 'astro:assets';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { SERVICES, SERVICE_GROUPS as groups, TOOLS, TOOL_GROUPS, GRADER, EXPLAINERS_LINK as xp, HUB_LAUNCHED, RESOURCES, SITE } from '../data/site';
-import { LISTED as WORK } from '../data/work';
+import { LISTED as WORK, HOME_RAIL } from '../data/work';
 import { u } from '../data/url';
 import ShopCallout from './ShopCallout.astro';
 import GuideCallout from './GuideCallout.astro';
 import GraderCallout from './GraderCallout.astro';
 import { shopVisible, GUIDE } from '../data/shop';
 
-// The case study highlighted in the Work menu's right column. It isn't repeated in the four cards beside it.
+// The case study highlighted in the Work menu's right column. It isn't repeated in the cards beside it.
 const spotlight = WORK.find((w) => w.badge) ?? WORK.find((w) => w.isNew);
-const featured = WORK.filter((w) => w.image && w !== spotlight).slice(0, 4);
+// Two rows of four, from the case studies in the home page's rail (Brandon, Dec 30 2026).
+const featured = WORK.filter((w) => w.image && w !== spotlight && HOME_RAIL.includes(w)).slice(0, 8);
 const path = Astro.url.pathname;
 // Every top-level tab opens its dropdown and has a page of its own to click through to.
 const TABS = [
@@ -387,7 +388,7 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
   .mega__embers span { position: absolute; bottom: -10px; width: 6px; height: 6px; border-radius: 50%; background: var(--fire-3); box-shadow: 0 0 12px var(--fire-2); animation: ember 4s linear infinite; opacity: 0; }
   .mega__embers span:nth-child(1) { right: 20%; animation-delay: 0s; } .mega__embers span:nth-child(2) { right: 40%; animation-delay: 1.2s; } .mega__embers span:nth-child(3) { right: 12%; animation-delay: 2.1s; } .mega__embers span:nth-child(4) { right: 30%; animation-delay: 2.9s; } .mega__embers span:nth-child(5) { right: 55%; animation-delay: 3.4s; }
   @keyframes ember { 0% { transform: translate(0,0) scale(1); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(-30px,-220px) scale(.2); opacity: 0; } }
-  .mega__work { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .mega__work { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 18px; }
   .mega__pills { display: flex; flex-wrap: wrap; gap: 8px; justify-self: start; }
   .mega__case { text-decoration: none; display: grid; gap: 4px; align-content: start; }
   .mega__thumb { position: relative; display: block; aspect-ratio: 16/10; border-radius: 14px; overflow: hidden; margin-bottom: 8px; background: var(--bg-3); border: 1px solid var(--line); }
@@ -395,6 +396,8 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
   .mega__case:hover .mega__thumb :global(img) { transform: scale(1.06); }
   .mega__case strong { font-size: 15px; } .mega__case small { color: var(--muted); font-size: 13px; }
   .mega__side { display: grid; gap: 10px; align-content: start; }
+  /* The spotlight grows so the column ends level with the two rows of cards. */
+  #mega-work .mega__side { grid-template-rows: 1fr auto auto; align-content: stretch; }
   .mega__new { display: grid; gap: 6px; padding: 20px; border-radius: var(--radius); text-decoration: none; background: linear-gradient(135deg, rgba(232,165,152,.18), rgba(255,106,19,.12)); border: 1px solid var(--line); justify-items: start; }
   /* The spotlight's picture (work.ts menuImage) fills the card. */
   .mega__new { position: relative; overflow: hidden; isolation: isolate; }
