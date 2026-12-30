@@ -63,7 +63,7 @@ export const SERVICE_LIST = [
     ['Extra pages', 'Services, locations, team members or landing pages for ads.'],
   ] },
   { icon: 'rocket', title: 'After launch', lead: 'Keep it working, then grow it.', items: [
-    ['Website management', 'Small changes, health checks, updates, backups and a monthly report. Month to month.'],
+    ['Website management', 'Small changes, health checks, updates, backups and a monthly report. Month to month.', '/services/website-maintenance'],
     ['One-time fixes', 'No plan? Send us a single change or problem and get a price for it.'],
     ['Basic SEO', 'Keeps a healthy site tuned, with a monthly report.'],
     ['Standard SEO', 'Adds new content, Google profile posts and listings.'],

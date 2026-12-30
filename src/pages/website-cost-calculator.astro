@@ -1,0 +1,39 @@
+---
+import CalcPage from '../components/CalcPage.astro';
+import WebsiteCost from '../components/tools/WebsiteCost.astro';
+const faqs = [
+  { q: 'Is the website cost calculator free?', a: 'Yes. You don’t need to sign up to see your range. You can have it emailed to you if you’d like to keep it.' },
+  { q: 'Are these Because Marketing’s prices?', a: 'No. The calculator shows what the U.S. market usually charges, so you can plan a budget and judge the quotes you get. We quote every website after a free 15-minute call.' },
+  { q: 'Why is the range so wide?', a: 'Two sites with the same number of pages can take very different amounts of work. How much custom design, writing, photography and testing goes in changes the hours. A clear list of what you need narrows the range fast.' },
+  { q: 'How much does a one-page website cost?', a: 'A custom one-page site takes roughly 20 to 50 hours before copywriting or animation. At typical U.S. agency rates of $100 to $149 an hour, that’s about $2,000 to $7,500. Writing the words and adding animation raise it.' },
+  { q: 'How much more does an online store cost?', a: 'Plan on roughly 30 to 120 extra hours for products, payments, shipping and sales tax, depending on the size of your catalog. Goodfirms’ 2026 survey puts most ecommerce sites between $5,000 and $50,000. Upkeep is higher too.' },
+  { q: 'What should I ask for in a website quote?', a: 'Ask for the number of pages, who writes the copy, what each feature does, how many rounds of changes are included, what you’ll pay every month after launch and who owns the site and domain.' },
+];
+const answer = {
+  q: 'How do you calculate the cost of a website?',
+  a: 'Multiply the hours of work by the hourly rate. Hours depend on the number of pages, how custom the design is, who writes the words and which features you need. A 2 to 6 page custom site takes roughly 35 to 75 hours before copywriting, which is about $3,500 to $11,000 at typical U.S. agency rates of $100 to $149 an hour.',
+  points: ['Pages: more pages, more hours', 'Design: template, custom or animated', 'Words: yours or written for you', 'Features: store, booking, logins'],
+};
+const sections = [
+  { h: 'What each feature adds', html: `<p>These are our own estimates of the extra hours, on top of the pages themselves.</p>
+<table><thead><tr><th>Feature</th><th>Extra hours</th><th>What takes the time</th></tr></thead><tbody>
+<tr><td>Online store</td><td>30 to 120</td><td>Products, photos, payments, shipping and tax</td></tr>
+<tr><td>Customer login</td><td>25 to 70</td><td>Accounts, private pages and what each person can see</td></tr>
+<tr><td>Second language</td><td>15 to 40</td><td>Translating, checking and laying out every page again</td></tr>
+<tr><td>Calculator or quiz</td><td>12 to 35</td><td>The math, the design and testing odd answers</td></tr>
+<tr><td>CRM connection</td><td>6 to 20</td><td>Getting each form to the right person, every time</td></tr>
+<tr><td>Moving old pages</td><td>5 to 20</td><td>Copying content and redirecting old addresses</td></tr>
+<tr><td>Booking</td><td>4 to 10</td><td>Services, calendar and reminders</td></tr>
+</tbody></table>` },
+  { h: 'Three ways to bring the price down', html: `<ul>
+<li><strong>Launch in two steps.</strong> Start with the pages that bring in money, then add the rest.</li>
+<li><strong>Bring your own pictures.</strong> Good photos of your team and your work save design time and look better than stock.</li>
+<li><strong>Decide before you start.</strong> Changing direction halfway is one of the quickest ways to run up hours.</li>
+</ul>
+<p>Don’t cut the writing or the phone layout. Those are what turn a visitor into a call.</p>
+<p>Want the full picture? Read <a href="/post/how-much-does-a-website-cost-in-houston">how much a website costs</a>, including monthly bills. Then see <a href="/site-design-estimator">what a better website could earn you</a>.</p>` },
+];
+---
+<CalcPage answer={answer} sections={sections} title="What should your website <em>cost?</em>" seoTitle="Website Cost Calculator" path="/website-cost-calculator" kicker="Website cost calculator" lead="Pick your pages, design and features. See what the market usually charges, how many hours it takes and what you’ll pay each month after launch." description="Free website cost calculator: choose pages, design, copywriting and features to see a typical U.S. price range, hours of work and monthly upkeep. No sign-up." faqs={faqs} cta={{ title: 'Want a real quote?', text: 'The calculator gives you a range. A free 15-minute call gets you a clear price for your site.' }}>
+  <WebsiteCost />
+</CalcPage>

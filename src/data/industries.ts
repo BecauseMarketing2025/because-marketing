@@ -30,7 +30,7 @@ export type Industry = {
   clients?: { title: string; lead?: string; items: ClientItem[] };
   posts: string[];
   /** Short lead form above the FAQ, also the first hero button. */
-  check?: 'plumber' | 'b2b' | 'builder' | 'nonprofit';
+  check?: 'plumber' | 'b2b' | 'builder' | 'nonprofit' | 'realestate';
   faqs: { q: string; a: string }[];
 };
 
@@ -279,10 +279,10 @@ export const INDUSTRIES: Industry[] = [
     name: 'Real Estate & Investment',
     icon: 'chart',
     img: 'xtreme-living-home.jpg',
-    title: 'Real Estate Marketing Agency | Marketing for Investors, Brokers & Developers',
+    title: 'Real Estate Marketing Agency for Developers, Investors & Brokers',
     description: 'Marketing for real estate investment firms, brokers, developers and property companies: investor decks, websites, video and lead generation that build trust with buyers and backers.',
     headline: 'Raise trust. <em>Then raise capital.</em>',
-    intro: 'Whether you’re courting investors, buyers or tenants, real estate runs on confidence. We build the decks, websites, video and campaigns that make a firm look as solid as its numbers.',
+    intro: 'Whether you’re courting investors, buyers or tenants, real estate runs on confidence. We’re a Houston real estate marketing agency that builds the decks, websites, video and campaigns that make a firm look as solid as its numbers.',
     answer: {
       q: 'What marketing does a real estate company need?',
       a: 'Real estate firms usually need a credible website, an investor or buyer presentation, professional property visuals and video, local SEO for the markets they work in, and lead capture with follow-up. Investment firms lean on decks and thought leadership; brokers and developers lean on listings, ads and local search.',
@@ -308,12 +308,29 @@ export const INDUSTRIES: Industry[] = [
       { name: 'Capture and follow up', text: 'Forms, CRM and a follow-up rhythm for every lead.' },
     ],
     work: ['xtreme-living'],
+    check: 'realestate',
+    tool: { href: '/website-cost-calculator', label: 'Price a property website' },
     sections: [
-      { h: 'Commercial real estate, too', html: `<p>Leasing and property management need the same basics: clear listings, a fast way to ask about a space and follow-up that doesn’t stall. Our clients include <a href="https://promedrealty.com/" target="_blank" rel="noopener">ProMed Realty Services</a>, a commercial brokerage that leases, manages and sells medical offices, retail and other business space.</p>` },
+      { h: 'Marketing for real estate developers', html: `<p>You’re selling something people can’t walk through yet. The job is to make it feel real, then make the next step easy.</p>
+<ul>
+<li><strong>A website for the project.</strong> Location, floor plans, finishes, timeline and a way to join the interest list.</li>
+<li><strong>Renderings and video.</strong> <a href="/services/video-production">3D pictures and walk-throughs</a> show the finished place while it’s still dirt.</li>
+<li><strong>A deck for each audience.</strong> Lenders, partners, the city and buyers all ask different questions.</li>
+<li><strong>Progress updates.</strong> A short email with new site photos keeps interested people warm until you’re ready to sell or lease.</li>
+</ul>
+<p>Our guide to <a href="/post/real-estate-developer-marketing">real estate developer marketing</a> walks through each stage of a project.</p>` },
+      { h: 'Marketing for real estate investors and investment firms', html: `<p>People who hand you money check everything. They want to know who you are, how the investment works, what could go wrong and what you’ve done before. Your deck, website and follow-up should answer those questions in the same words.</p>
+<p>For <a href="/portfolio/xtreme-living">Xtreme Luxury Living</a>, we turned a five-year, fifteen-home rental program into a sheet-by-sheet story with one clear next step: check your eligibility.</p>
+<p>Raising money from investors? The rules on public advertising depend on how your offering is set up. The SEC explains <a href="https://www.sec.gov/resources-small-businesses/exempt-offerings/general-solicitation-rule-506c" target="_blank" rel="noopener">when you can advertise to investors</a>. We write and design. Your securities attorney approves what goes out.</p>` },
+      { h: 'Marketing for commercial brokers and property managers', html: `<p>Leasing needs clear listings, a fast way to ask about a space and follow-up that doesn’t stall. It helps to give each kind of tenant a page of their own, because a dentist and a retailer look for different things.</p>
+<p>Our clients include <a href="https://promedrealty.com/" target="_blank" rel="noopener">ProMed Realty Services</a>, a commercial brokerage that leases, manages and sells medical offices, retail and other business space.</p>` },
+      { h: 'Real estate ads have their own rules', html: `<p>In the U.S., Google doesn’t let housing ads target people by <a href="https://support.google.com/adspolicy/answer/143465" target="_blank" rel="noopener">age, gender, marital status, parental status or ZIP code</a>. Meta has a special category for housing ads with limits of its own. So the ad and the page it leads to have to do the sorting: say who the property is for by describing the property, not the person.</p>` },
     ],
     services: ['/services/pitch-decks-sales-materials', '/websites', '/services/video-production'],
-    posts: ['pitch-deck-slide-by-slide', 'how-to-choose-a-crm-for-small-business', 'landing-pages-that-convert'],
+    posts: ['real-estate-developer-marketing', 'pitch-deck-slide-by-slide', 'landing-pages-that-convert'],
     faqs: [
+      { q: 'What does a real estate marketing agency do?', a: 'A real estate marketing agency helps property companies find buyers, tenants or investors. The work usually includes a website, presentations, renderings, photos and video, search and ads, and follow-up with the people who ask for details.' },
+      { q: 'Do you work with individual real estate agents?', a: 'Our real estate work is mostly for developers, investment firms and brokerages. If you’re an agent or a small team with your own brand to build, tell us what you need and we’ll say honestly if we’re a good fit.' },
       { q: 'Do you build investor pitch decks for real estate firms?', a: 'Yes. We write and design investor decks and offering presentations. Our clients have raised more than $20 million in private equity with materials we built.' },
       { q: 'What makes a good real estate website?', a: 'Clear positioning, a strong track record or listings section, great visuals, fast mobile performance and an obvious way to get in touch or request information.' },
       { q: 'Can you help with real estate ads?', a: 'Yes. We run Google and Meta campaigns for real estate and follow the platforms’ special-category rules for housing ads.' },

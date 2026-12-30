@@ -188,3 +188,16 @@ export const SEO_COST = {
   site: { good: 1, work: 1.1 },
   spread: 0.25,
 };
+
+// ---------- What does a website cost? (/website-cost-calculator and the website cost post) ----------
+// Range = hours x hourly rate. Hours are our own estimates. Rates: agency = Clutch's typical US web design rate
+// ($100-$149/hour, Dec 2026); freelancer = our estimate, in line with Goodfirms' US, UK and Canada range ($50-$100/hour, 2026).
+// Upkeep = GoDaddy's 2026 monthly averages. Never our own prices. forms/Code.gs webCost_() has a copy: change both together.
+export const WEB_COST = {
+  rate: { freelancer: [50, 100], agency: [100, 149] },
+  pages: { one: [20, 50], few: [35, 75], mid: [60, 130], large: [110, 240] },
+  look: { template: 0.7, custom: 1, animated: 1.4 },
+  copy: { have: 1, write: 1.3 },
+  extras: { store: [30, 120], booking: [4, 10], tool: [12, 35], login: [25, 70], crm: [6, 20], move: [5, 20], language: [15, 40] },
+  upkeep: { site: [50, 500], store: [300, 1000] },
+};

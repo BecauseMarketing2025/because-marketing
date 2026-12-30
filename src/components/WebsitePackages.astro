@@ -35,7 +35,7 @@ import { u } from '../data/url';
     {SERVICE_LIST.map((g) => (
       <div class="ws">
         <div class="ws__h"><span class="icon"><Icon name={g.icon} /></span><h3 class="h3">{g.title}</h3><p class="muted">{g.lead}</p></div>
-        <ul class="ws__l">{g.items.map(([n, d]) => <li><strong>{n}</strong><span>{d}</span></li>)}</ul>
+        <ul class="ws__l">{g.items.map(([n, d, href]) => <li><strong>{href ? <a href={u(href)}>{n}</a> : n}</strong><span>{d}</span></li>)}</ul>
       </div>
     ))}
     <a class="btn btn--fire ws__cta" href={u('/project-submit-form')}>Get my quote <Icon name="arrow" /></a>

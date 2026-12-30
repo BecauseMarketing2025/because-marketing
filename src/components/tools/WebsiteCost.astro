@@ -1,0 +1,83 @@
+---
+// Website cost calculator: /website-cost-calculator and /post/how-much-does-a-website-cost-in-houston.
+// Hours x hourly rate = a market price range (WEB_COST in data/calculators.ts), never our own prices.
+import { drop } from '../../data/drop';
+import { u } from '../../data/url';
+import { WEB_COST } from '../../data/calculators';
+import EmailResults from '../calc/EmailResults.astro';
+interface Props { inPost?: boolean }
+const { inPost = false } = Astro.props;
+const qs = [
+  { k: 'who', q: 'Who would build it?', o: [['freelancer', 'A freelancer'], ['agency', 'An agency']], on: 'agency' },
+  { k: 'pages', q: 'How many pages?', o: [['one', 'Just one'], ['few', '2 to 6'], ['mid', '7 to 15'], ['large', '16 to 30']], on: 'few' },
+  { k: 'look', q: 'What kind of design?', o: [['template', 'From a template'], ['custom', 'Custom'], ['animated', 'Custom and animated']], on: 'custom' },
+  { k: 'copy', q: 'Who writes the words?', o: [['have', 'I will'], ['write', 'Write them for me']], on: 'write' },
+];
+const extras = [['store', 'Online store'], ['booking', 'Booking'], ['tool', 'Calculator or quiz'], ['login', 'Customer login'], ['crm', 'CRM connection'], ['move', 'Move my old pages'], ['language', 'Second language']];
+---
+<section class:list={['wc', { 'wc--post': inPost }]} aria-labelledby="website-cost-calculator">
+  <h2 id="website-cost-calculator" class={inPost ? undefined : 'sr-only'}>Website cost calculator</h2>
+  {inPost && <p>Pick what your site needs and see what the market usually charges for it.</p>}
+  <div class="calc wc__calc" data-wc data-m={JSON.stringify(WEB_COST)}>
+    <form class="calc__form card" onsubmit="return false">
+      {qs.map((f) => (
+        <fieldset><legend>{f.q}</legend><div class="seg" data-drop={drop(f.o.map((o) => o[1]))}>
+          {f.o.map(([v, l]) => <><input type="radio" name={`wc-${f.k}`} id={`wc-${f.k}-${v}`} value={v} data-i={f.k} checked={v === f.on} /><label for={`wc-${f.k}-${v}`}>{l}</label></>)}
+        </div></fieldset>
+      ))}
+      <fieldset><legend>Anything extra? Pick all you need.</legend><div class="seg" data-drop>
+        {extras.map(([v, l]) => <><input type="checkbox" name="wc-extra" id={`wc-x-${v}`} value={v} data-x /><label for={`wc-x-${v}`}>{l}</label></>)}
+      </div></fieldset>
+      <input type="hidden" data-i="extras" value="" />
+      <div class="field"><label for="wc-value">Profit from one new customer <output data-o="value">$500</output></label><input class="range" id="wc-value" type="range" min="50" max="10000" step="50" value="500" data-i="value" /></div>
+    </form>
+    <div class="calc__res" aria-live="polite">
+      <p class="kicker">Typical market price</p>
+      <p class="calc__big wc__big" data-o="range"></p>
+      <ul class="calc__rows">
+        <li><span>Hours of work</span><span data-o="hours"></span></li>
+        <li><span>Monthly upkeep after launch</span><span data-o="upkeep"></span></li>
+        <li><span>New customers to pay for it</span><span data-o="even"></span></li>
+      </ul>
+      <a class="btn btn--fire" href={u('/websites')}>See our website packages</a>
+      <p class="calc__note">A planning range, not a quote and not our price list. It multiplies our own estimate of the hours by typical U.S. rates: $100 to $149 an hour for an agency (<a href="https://clutch.co/web-designers/pricing" target="_blank" rel="noopener">Clutch</a>) and $50 to $100 for a freelancer (our estimate, in line with <a href="https://www.goodfirms.co/resources/website-construction-cost-survey" target="_blank" rel="noopener">Goodfirms’ 2026 survey</a>). Upkeep is from <a href="https://www.godaddy.com/resources/skills/website-maintenance-cost" target="_blank" rel="noopener">GoDaddy</a>.</p>
+    </div>
+  </div>
+  <EmailResults name="website-estimate" from="[data-wc]" prefix="web_" title="Email me my estimate" note="Get this range and what it’s based on. Optional." />
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-wc]');
+  if (root) {
+    type Two = [number, number];
+    const M = JSON.parse(root.dataset.m!) as { rate: Record<string, Two>; pages: Record<string, Two>; look: Record<string, number>; copy: Record<string, number>; extras: Record<string, Two>; upkeep: Record<string, Two> };
+    const v = (k: string) => root.querySelector<HTMLInputElement>(`[data-i="${k}"]:checked`)!.value;
+    const o = (k: string) => root.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+    const value = root.querySelector<HTMLInputElement>('[data-i="value"]')!;
+    const picked = root.querySelector<HTMLInputElement>('[data-i="extras"]')!;
+    const $ = (x: number) => '$' + x.toLocaleString('en-US');
+    const calc = () => {
+      const extras = [...root.querySelectorAll<HTMLInputElement>('[data-x]:checked')].map((x) => x.value);
+      picked.value = extras.join(',');
+      const hours = [0, 1].map((i) => M.pages[v('pages')][i] * M.look[v('look')] * M.copy[v('copy')] + extras.reduce((sum, x) => sum + M.extras[x][i], 0));
+      const [lo, hi] = hours.map((h, i) => Math.max(500, Math.round((h * M.rate[v('who')][i]) / 500) * 500));
+      const up = M.upkeep[extras.includes('store') ? 'store' : 'site'];
+      const each = +value.value, a = Math.ceil(lo / each), b = Math.ceil(hi / each);
+      o('range').textContent = `${$(lo)}–${$(hi)}`;
+      o('hours').textContent = `${Math.round(hours[0])} to ${Math.round(hours[1])}`;
+      o('upkeep').textContent = `${$(up[0])}–${$(up[1])}`;
+      o('even').textContent = a === b ? String(a) : `${a} to ${b}`;
+      o('value').textContent = $(each);
+      value.style.setProperty('--p', `${((each - +value.min) / (+value.max - +value.min)) * 100}%`);
+    };
+    root.addEventListener('input', calc); root.addEventListener('change', calc); calc();
+  }
+</script>
+<style>
+  .wc__big { font-size: clamp(30px, 4.4vw, 60px); white-space: nowrap; margin-bottom: 14px; }
+  .wc--post { margin: 2.4em 0; }
+  .wc--post .wc__calc { grid-template-columns: minmax(0, 1fr); }
+  .wc--post .wc__calc .calc__res { position: relative; top: 0; }
+  .wc .calc__res .btn { color: #140700; text-decoration: none; }
+  .wc__calc ul { list-style: none; padding: 0; }
+  .wc__calc li { margin: 0; }
+</style>

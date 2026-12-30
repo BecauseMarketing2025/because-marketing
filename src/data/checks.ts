@@ -8,6 +8,8 @@ export const CHECKS = {
   b2b: { id: 'b2b-check', title: 'Get a B2B marketing check' },
   builder: { id: 'builder-check', title: 'Get a builder marketing check' },
   wix: { id: 'wix-check', title: 'Get a Wix website check' },
+  care: { id: 'care-check', title: 'Get a website health check' },
+  realestate: { id: 'real-estate-check', title: 'Get a real estate marketing check' },
   seo: { id: 'seo-check', title: 'Get a Houston SEO check' },
   nonprofit: { id: 'nonprofit-check', title: 'Get a nonprofit marketing check' },
   area: { id: 'area-check', title: 'Get a local marketing check' }, // the page passes its own title, e.g. "Get a Pearland marketing check"
