@@ -2,49 +2,19 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CTA from '../components/CTA.astro';
-import Icon from '../components/Icon.astro';
 import ToolHero from '../components/tools/ToolHero.astro';
-import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
+import ToolCards from '../components/tools/ToolCards.astro';
 import { TOOLS, SITE } from '../data/site';
-import { u } from '../data/url';
 const extra = [
-  { href: '/shop/marketing-strategy-guide', name: 'Marketing Strategy Guide', blurb: 'Our full playbook, free.', icon: 'book', art: 'guide' },
-  { href: SITE.calendly, name: 'Free 15-minute consultation', blurb: 'Talk to a strategist. No pitch.', icon: 'calendar', ext: true, art: 'call' },
-  { href: '/blog', name: 'Marketing Cheat Codes', blurb: 'Tactics you can use this week.', icon: 'spark', art: 'blog' },
+  { href: '/shop/marketing-strategy-guide', name: 'Marketing Strategy Guide', blurb: 'Our full playbook, free.', art: 'guide' },
+  { href: SITE.calendly, name: 'Free 15-minute consultation', blurb: 'Talk to a strategist. No pitch.', ext: true, art: 'call' },
+  { href: '/blog', name: 'Marketing Cheat Codes', blurb: 'Tactics you can use this week.', art: 'blog' },
 ];
-// Still pictures of each tool's moving hero (components/tools/heroes.ts), named after its page.
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/tool-art/cards/*.webp', { eager: true });
-const art = (name: string) => files[`../assets/tool-art/cards/${name}.webp`]?.default;
-const cards = [...TOOLS, ...extra].map((t) => ({ ...t, ext: 'ext' in t && t.ext, pic: art('art' in t ? t.art : t.href.includes('#directory') ? 'backlink' : t.href.slice(1)) }));
 ---
 <Base title="Free Marketing Tools & Resources" description="Free marketing tools from Because Marketing: website grader, marketing spend calculator, ROI calculator, marketing channel finder, website ROI calculator, social media time calculator, SEO traffic value calculator, AEO readiness score, local map pack calculator, local SEO audit, phone number spelling tool, a free strategy guide and a free 15-minute consultation." path="/free-resources" crumbs={[{ name: 'Free resources', href: '/free-resources' }]}>
   <PageHero kicker="Free resources" title="Free tools.<br/><em>Real answers.</em>" lead="We give first. Use these to plan, price and prove your marketing. The calculators don’t ask for your email." crumbs={[{ name: 'Free resources', href: '/free-resources' }]} visual><ToolHero slot="visual" tool="free-resources" /></PageHero>
   <section class="section--tight">
-    <div class="wrap grid grid-3">
-      {cards.map((t, i) => (
-        <a class="card card--glow res" href={t.ext ? t.href : u(t.href)} target={t.ext ? '_blank' : undefined} rel={t.ext ? 'noopener' : undefined} data-reveal style={`--d:${i % 3}`}>
-          {t.pic && <Image class="res__pic" src={t.pic} alt="" widths={[420, 840]} sizes="(max-width: 700px) 92vw, 400px" loading="lazy" />}
-          <span class="res__text"><strong class="h3">{t.name}</strong><span class="muted">{t.blurb}</span></span>
-          <Icon name="arrow" class="res__go" />
-        </a>
-      ))}
-    </div>
+    <div class="wrap"><ToolCards cards={[...TOOLS, ...extra]} /></div>
   </section>
   <CTA />
 </Base>
-<style>
-  .res { display: grid; grid-template-columns: 1fr 58px; grid-template-rows: auto 1fr; padding: 0; overflow: hidden; text-decoration: none; }
-  .res :global(.res__pic) { grid-column: 1 / -1; display: block; width: 100%; height: auto; transition: transform .5s var(--ease-out); }
-  .res:hover :global(.res__pic) { transform: scale(1.04); }
-  .res__text { padding: 18px 0 24px 22px; }
-  .res strong { display: block; margin-bottom: 4px; }
-  .res :global(.res__go) { width: 22px; margin: 22px 0 0 14px; color: var(--fire-3); transition: transform .3s var(--ease-out); }
-  .res:hover :global(.res__go) { transform: translateX(4px); }
-  /* A card left alone on the last row of three fills it. */
-  @media (min-width: 1020px) {
-    .res:last-child:nth-child(3n + 1) { grid-column: 1 / -1; grid-template: auto / calc((100% - 58px) * .36) 1fr 58px; align-items: center; }
-    .res:last-child:nth-child(3n + 1) :global(.res__pic) { grid-column: 1; }
-    .res:last-child:nth-child(3n + 1) :global(.res__go) { margin-top: 0; }
-  }
-</style>
