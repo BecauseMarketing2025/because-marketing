@@ -3,6 +3,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import PostCard from '../../components/PostCard.astro';
+import ExplainerPlayer from '../../components/ExplainerPlayer.astro';
 import CTA from '../../components/CTA.astro';
 import { CATEGORIES, TOOLS } from '../../data/blog';
 import IdeaPicker from '../../components/tools/IdeaPicker.astro';
@@ -136,6 +137,7 @@ const ld = [{
             <ul>{p.data.takeaways.map((t) => <li>{t}</li>)}</ul>
           </aside>
         )}
+        {p.data.video && <div class="pv"><ExplainerPlayer slug={p.data.video} /></div>}
         <div class="prose" data-prose>
           <Fragment set:html={before} />
           {p.data.check && <CheckForm kind={p.data.check} inPost />}
@@ -291,6 +293,7 @@ const ld = [{
 </script>
 
 <style>
+  .pv { margin: 0 0 clamp(28px, 4vw, 44px); }
   /* Reading progress bar, pinned under the header. */
   .rp { position: fixed; top: var(--header-h); left: 0; right: 0; height: 3px; z-index: 90; pointer-events: none; }
   .rp i { display: block; height: 100%; background: var(--fire); transform-origin: 0 50%; transform: scaleX(0); }

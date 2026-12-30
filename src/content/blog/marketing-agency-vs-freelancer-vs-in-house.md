@@ -1,6 +1,7 @@
 ---
 title: "Agency vs. Freelancer vs. In-House: How to Choose Your Marketing Help"
 date: 2026-12-19T13:40:00.000Z
+updated: 2026-12-30T17:30:00.000Z
 excerpt: "Hiring marketing help is a big decision with a lot of ways to get it wrong. Here's an honest comparison of agencies, freelancers and in-house hires, written by an agency that will tell you when you don't need one."
 description: "Marketing agency vs. freelancer vs. in-house hire for small business: cost, skills, speed, control and risk, plus questions to ask before you sign."
 categories: ["marketing-strategy", "getting-started"]
@@ -10,6 +11,7 @@ takeaways:
   - "Freelancers are great for defined tasks, agencies for multi-skill strategy and execution, in-house for daily, ongoing work."
   - "Compare the total cost, including management time, tools and turnover, not just the hourly rate."
   - "Many growing businesses use a mix: one in-house owner of marketing plus outside specialists."
+video: "freelancer-agency-or-big-firm"
 tool: "/spend-calculator"
 faq:
   - q: "Is it better to hire a marketing agency or a freelancer?"
