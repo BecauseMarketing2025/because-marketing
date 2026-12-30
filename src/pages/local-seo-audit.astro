@@ -1,5 +1,6 @@
 ---
 import CalcPage from '../components/CalcPage.astro';
+import ExplainerPlayer from '../components/ExplainerPlayer.astro';
 import LocalAudit from '../components/calc/LocalAudit.astro';
 const faqs = [
   { q: 'Is the local SEO audit really free?', a: 'Yes. You see your score and your top fixes right away, with no email and no sign-up. You only give us an email if you want the full audit sent to you.' },
@@ -16,4 +17,19 @@ const sections = [
 ---
 <CalcPage title="Can customers <em>near you find you?</em>" seoTitle="Free Local SEO Audit" path="/local-seo-audit" kicker="Local SEO audit" lead="Enter your website, service and city. We’ll check your site while you answer nine quick questions, then give you one score and what to fix first." description="Free local SEO audit for small businesses: we check your website while you answer nine quick questions, then you get one score out of 100 and your top fixes." faqs={faqs} sections={sections} cta={{ title: 'Want help with that list?', text: 'Bring your score to a free 15-minute call. We’ll tell you which fixes matter most for your business.' }}>
   <LocalAudit />
+  <section slot="after" class="section--tight" aria-labelledby="audit-film">
+    <div class="wrap audit-film">
+      <ExplainerPlayer slug="local-seo-audit-explainer" />
+      <div>
+        <h2 class="h2" id="audit-film">Did you send the wrong address?</h2>
+        <p class="muted">Old hours and an old address send customers somewhere else. See what it costs you, and what to do about it, in 44 seconds.</p>
+      </div>
+    </div>
+  </section>
 </CalcPage>
+
+<style>
+  .audit-film { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; }
+  .audit-film .h2 { font-size: clamp(30px, 3.2vw, 46px); margin-bottom: 16px; }
+  @media (max-width: 900px) { .audit-film { grid-template-columns: minmax(0, 1fr); } }
+</style>
