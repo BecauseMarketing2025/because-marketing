@@ -695,10 +695,16 @@ function showDirectoryLink() {
  */
 function leadsAdmin_(key) {
   if (key !== dirKey_()) return json_({ ok: false });
-  const values = book_().getSheets()[0].getDataRange().getValues();
+  const range = book_().getSheets()[0].getDataRange();
+  const values = range.getValues();
+  const formulas = range.getFormulas();
   const header = (values[0] || []).map(String);
   const iso = (v) => (v instanceof Date ? v.toISOString() : String(v));
-  const leads = values.slice(1).filter((r) => r.some(String)).map((r) => r.map(iso));
+  // Rows saved before the apostrophe fix: typed text starting with + or = became a formula (#ERROR!).
+  // Hand back what the visitor typed, which is the formula without its "=".
+  const typed = (v, f) => (f && /^#[A-Z\/0-9!?]+$/.test(String(v)) ? f.replace(/^=/, '') : v);
+  const leads = values.slice(1).map((r, i) => r.map((v, j) => typed(v, (formulas[i + 1] || [])[j])))
+    .filter((r) => r.some(String)).map((r) => r.map(iso));
   const dir = dirRows_(dirSheet_()).map((r) => ({ id: r.id, received: iso(r.received), status: r.status, business: r.business,
     website: r.website, category: r.category, contact: r.contact, email: r.email }));
   return json_({ ok: true, header, leads, directory: dir });
@@ -817,7 +823,10 @@ function log_(formName, data, source) {
     const header = ['Received', 'Form', 'Page'].concat(FIELDS.map((f) => f[1]));
     if (sh.getLastRow() === 0) { sh.appendRow(header); sh.setFrozenRows(1); }
     else if (sh.getLastColumn() < header.length) sh.getRange(1, 1, 1, header.length).setValues([header]); // new fields go on the end
-    sh.appendRow([new Date(), FORMS[formName].label, source].concat(FIELDS.map((f) => data[f[0]] || '')));
+    // A leading apostrophe keeps Sheets from reading typed text as a formula: a phone typed as "+44 20 ..."
+    // was saved as a formula and showed #ERROR!. The apostrophe isn't part of the value Sheets hands back.
+    const text = (v) => (/^[=+\-@]/.test(String(v)) ? "'" + v : v);
+    sh.appendRow([new Date(), FORMS[formName].label, source].concat(FIELDS.map((f) => text(data[f[0]] || ''))));
   } catch (err) {
     console.error('Sheet log failed', err); // never block the emails on the backup log
   }
