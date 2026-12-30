@@ -3,7 +3,7 @@
 // Kinds:
 //  - short:   Brandon's podcast clips on the Because Marketing YouTube channel (@BecauseMarketing).
 //             Only add a clip once it is public on YouTube (ids read from the channel's Shorts tab),
-//             or self-host it (the BE Growth Driven clips).
+//             or self-host it (the BE Growth Driven clips, My First Client Quit).
 //  - episode: full podcast interviews on other shows' YouTube channels (from data/press.ts).
 //  - explainer: explainer videos we built, self-hosted in public/gallery/explainers/. Also shown, grouped by style, on
 //             /services/explainer-videos (data/explainers.ts). The first ones there lead the page.
@@ -47,6 +47,11 @@ const GBS_HOST = 'Clint Strahm, Lone Star Community Radio';
 const FULL_GBS = 'genuine-business-stories-episode-13';
 
 const SHORTS: Video[] = [
+  // Self-hosted: the same file /social plays.
+  { slug: 'my-first-client-quit', file: '/social/2026-12-28-clip.mp4', poster: 'podcast-my-first-client-quit-tall.jpg', seconds: 57, title: 'My First Client Quit in Week One',
+    summary: 'Brandon started a marketing agency with no marketing background and one client, a friend who canceled in the first week. Six months of grinding later, he had about six customers paying every month. There wasn’t a plan. It was just “don’t die, get out there and get busy.”',
+    points: ['The first client canceled in week one.', 'Six months of grinding brought in about six paying customers.', 'There wasn’t a plan, just “don’t die.”'],
+    next: { href: '/about/brandon-bain', label: 'Meet Brandon Bain' } },
   { slug: 'give-your-kids-the-struggle', youtube: '6qsiNhn3ytw', seconds: 32, title: 'Give Your Kids the Struggle, Not Just the Stuff',
     summary: 'We give our kids everything we didn’t have. The mistake is forgetting to give them what we did have: struggle. That’s what builds the character and the muscle to go out and earn.',
     points: ['Comfort doesn’t build work ethic. Struggle does.', 'Let the next generation earn something the hard way.'],

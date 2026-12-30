@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PersonHero from '../../components/PersonHero.astro';
 import PersonPath from '../../components/PersonPath.astro';
+import PersonVideos from '../../components/PersonVideos.astro';
 import PersonQuote from '../../components/PersonQuote.astro';
 import PersonTricks from '../../components/PersonTricks.astro';
 import PersonNext from '../../components/PersonNext.astro';
@@ -56,6 +57,10 @@ const ld = [{
   </PersonHero>
 
   <PersonPath kicker="His story" title={'Sales first. <span class="fire-text">Then marketing.</span>'} stops={stops} />
+
+  <PersonVideos kicker="In his own words" title={'There wasn’t a plan. <span class="fire-text">Just don’t die.</span>'}
+    lead="Brandon on starting the business, raising kids and what success looks like now."
+    slugs={['my-first-client-quit', 'give-your-kids-the-struggle', 'how-i-define-success']} />
 
   <PersonQuote quote={INTERVIEW.quote} cite={INTERVIEW.url} note={`Brandon in ${INTERVIEW.outlet}.`}>
     <a href={INTERVIEW.url} target="_blank" rel="noopener">Read the interview</a> or <a href={u('/about#press')}>see his podcasts</a>.

@@ -1,0 +1,96 @@
+---
+// A person's own videos: the first one large, the rest beside it. Each title card links to the video's watch page;
+// the script opens the tall player over the page instead. No <video> tag or YouTube player loads until someone presses play.
+import { VIDEOS, KIND_LABEL, cardImg, clock, embedUrl, filePath } from '../data/videos';
+import { u } from '../data/url';
+interface Props { kicker: string; title: string; lead: string; slugs: string[] }
+const { kicker, title, lead, slugs } = Astro.props;
+const vids = slugs.map((s) => {
+  const v = VIDEOS.find((x) => x.slug === s);
+  if (!v || v.kind !== 'short') throw new Error(`Podcast clip not found in data/videos.ts: ${s}`);
+  return v;
+});
+---
+<section class="section pv" id="videos" aria-labelledby="pv-title">
+  <div class="wrap">
+    <p class="kicker">{kicker}</p>
+    <h2 class="h2" id="pv-title" set:html={title} />
+    <p class="lead">{lead}</p>
+    <ul class="pv__list">
+      {vids.map((v, i) => (
+        <li>
+          <a class="pv__card" href={u(`/videos/${v.slug}`)} data-pv={v.file ? u(filePath(v)) : undefined} data-pv-yt={v.youtube && embedUrl(v)} data-pv-poster={v.poster && u(`/videos/thumbs/${v.poster}`)} data-pv-name={v.title} aria-label={`Play ${v.title}, ${clock(v.seconds)}`}>
+            <span class="pv__img">
+              <img src={u(cardImg(v))} srcset={i === 0 ? `${u(cardImg(v))} 800w, ${u(`/videos/cards/${v.slug}.jpg`)} 1200w` : undefined} sizes={i === 0 ? '(max-width: 900px) 92vw, 760px' : undefined} alt="" width="800" height="500" loading="lazy" decoding="async" />
+              <span class="pv__play" aria-hidden="true"></span>
+              <span class="pv__time" aria-hidden="true">{clock(v.seconds)}</span>
+            </span>
+            <strong>{v.title}</strong>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="pv__more">{KIND_LABEL.short}s from {vids[0].show}. <a href={u('/videos#short')}>Watch all of Brandon’s clips</a>.</p>
+  </div>
+  <dialog class="pv__dlg" aria-label="Video">
+    <button class="pv__x" type="button" aria-label="Close video">&times;</button>
+    <div class="pv__box"></div>
+  </dialog>
+</section>
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('.pv__dlg');
+  const box = dlg?.querySelector<HTMLElement>('.pv__box');
+  if (dlg && box && typeof dlg.showModal === 'function') {
+    document.querySelectorAll<HTMLAnchorElement>('.pv__card').forEach((a) => a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const name = a.dataset.pvName || 'Video';
+      dlg.setAttribute('aria-label', name);
+      if (a.dataset.pvYt) {
+        const f = document.createElement('iframe');
+        f.src = `${a.dataset.pvYt}?autoplay=1&rel=0&playsinline=1`; f.title = name;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        box.replaceChildren(f);
+      } else {
+        const v = document.createElement('video');
+        v.controls = true; v.playsInline = true; v.poster = a.dataset.pvPoster || ''; v.src = a.dataset.pv || '';
+        v.setAttribute('aria-label', name);
+        box.replaceChildren(v);
+        v.play().catch(() => {});
+      }
+      dlg.showModal();
+    }));
+    dlg.querySelector('.pv__x')?.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => box.replaceChildren()); // stops the sound
+  }
+</script>
+<style>
+  .pv .h2 { margin-bottom: 18px; } .pv .lead { margin: 0; }
+  .pv__list { list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: 24px clamp(20px, 2.4vw, 32px); align-items: start; }
+  .pv__list li:first-child { grid-row: span 2; }
+  .pv__card { display: block; color: inherit; text-decoration: none; }
+  .pv__img { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: var(--radius-lg); overflow: hidden; background: #0b0a0c; border: 1px solid var(--line-2); }
+  .pv__img img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .8s var(--ease-out); }
+  .pv__card:hover img { transform: scale(1.025); }
+  .pv__card:focus-visible { outline: none; } .pv__card:focus-visible .pv__img { outline: 3px solid var(--fire-3); outline-offset: 3px; }
+  .pv__card strong { display: block; margin-top: 12px; font: 750 18px/1.3 var(--display); }
+  .pv__list li:first-child strong { font-size: clamp(20px, 2vw, 26px); margin-top: 16px; }
+  /* Bottom right, clear of his face and the lettering on the card. */
+  .pv__play { position: absolute; right: 16px; bottom: 16px; width: 52px; aspect-ratio: 1; border-radius: 50%; background: var(--fire); box-shadow: 0 10px 30px rgba(0, 0, 0, .5); transition: transform .3s var(--ease-out); }
+  .pv__play::after { content: ''; position: absolute; left: 39%; top: 30%; width: 31%; height: 40%; background: #140700; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .pv__list li:first-child .pv__play { width: clamp(56px, 6vw, 80px); right: 24px; bottom: 24px; }
+  .pv__card:hover .pv__play { transform: scale(1.08); }
+  .pv__time { position: absolute; left: 12px; top: 12px; padding: 6px 9px; border-radius: 8px; background: rgba(0, 0, 0, .78); color: #fff; font: 700 13px/1 var(--body); }
+  .pv__more { margin: 28px 0 0; color: var(--ink-2); }
+  .pv__dlg { margin: auto; padding: 0; border: 0; background: none; overflow: visible; max-width: none; max-height: none; width: min(92vw, calc((100dvh - 120px) * 9 / 16), 460px); }
+  .pv__dlg::backdrop { background: rgba(6, 5, 7, .88); }
+  .pv__box { aspect-ratio: 9 / 16; border-radius: var(--radius-lg); overflow: hidden; background: #000; }
+  .pv__box :global(video), .pv__box :global(iframe) { width: 100%; height: 100%; display: block; border: 0; }
+  .pv__x { position: absolute; right: 0; top: -52px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #f6f2ec; color: #140700; font: 700 26px/1 var(--body); cursor: pointer; }
+  .pv__x:focus-visible { outline: 3px solid var(--fire-3); outline-offset: 3px; }
+  @media (max-width: 900px) { .pv__list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .pv__list li:first-child { grid-row: auto; grid-column: 1 / -1; } }
+  @media (max-width: 560px) { .pv__list { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .pv__img img, .pv__play { transition: none; } }
+</style>
