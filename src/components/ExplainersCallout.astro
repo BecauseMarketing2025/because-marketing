@@ -1,0 +1,23 @@
+---
+// The explainer videos card, in the same style as the grader's and the strategy guide's. Used on the 404 page.
+import FireCallout from './FireCallout.astro';
+import { EXPLAINERS_LINK as xp } from '../data/site';
+import { u } from '../data/url';
+
+interface Props { variant: 'strip' | 'card' }
+const { variant } = Astro.props;
+---
+<FireCallout class="xp-callout" variant={variant} href={xp.href} tag="Now offering" title={xp.name} text={`${xp.tag}.`} go="Watch them">
+  <Fragment slot="art">
+    {['xtreme-living', 'texas-pro-fleet', 'busy'].map((n) => <img src={u(`/videos/thumbs/explainer-${n}-s.jpg`)} alt="" width="152" height="86" loading="lazy" decoding="async" />)}
+  </Fragment>
+</FireCallout>
+
+<style is:global>
+  .xp-callout.callout { --w: 1.3; }
+  .xp-callout .callout__art { padding-block: 16px; }
+  .xp-callout .callout__art img { aspect-ratio: 16 / 9; object-fit: cover; margin-inline: 0; border-radius: 10px; }
+  .xp-callout .callout__art img + img { margin-left: calc(var(--art) * -.5); }
+  .xp-callout .callout__art img:nth-child(2) { position: relative; z-index: 1; }
+  .xp-callout .callout__art img:nth-child(3) { z-index: 2; }
+</style>
