@@ -114,20 +114,6 @@ export const GALLERIES: Record<string, Gallery> = {
       { img: 'guide-offers.jpg', fit: 'top', alt: 'Strategy guide page about making an offer', caption: 'Playbook: make an offer they’d feel silly refusing' },
     ],
   },
-  brand: {
-    title: 'Brands we’ve built',
-    lead: 'Logos, marks, patterns and product lines, carried onto signs, merch, booths and every screen.',
-    credit: BEDHEAD,
-    items: [
-      { img: 'logos-wall.jpg', size: 'big', fit: 'contain', alt: 'Grid of logos designed by Because Marketing', caption: 'Logo work from the portfolio' },
-      { img: 'brick.jpg', size: 'tall', fit: 'contain', alt: 'Because Marketing logo engraved in a brick', caption: 'A brand built to last' },
-      { img: 'nuwave.jpg', alt: 'Nu Wave logo with a splash of liquid', caption: 'Nu Wave: brand mark' },
-      { img: 'suave-pattern.jpg', alt: 'Suave brand pattern on a mattress', caption: 'Suave: brand pattern' },
-      { img: 'elvae-lineup.jpg', alt: 'Elvaé collection lineup', caption: 'Elvaé: collection lineup and naming' },
-      { img: 'woodlake.jpg', size: 'wide', fit: 'contain', alt: 'A client brand shown on desktop, tablet and phone', caption: 'One brand on every screen' },
-      { img: 'crude-sign.jpg', alt: 'Crude Oilfield Solutions logo as a 3D wall sign', caption: 'Crude Oilfield Solutions: logo and signage' },
-    ],
-  },
 };
 
 /** Extra pictures on a case study page (/portfolio/<slug>), under the write-up. */

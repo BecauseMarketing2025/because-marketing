@@ -1,0 +1,63 @@
+---
+// The Brand page's mockup wall: logos we made, shown on real-looking objects. The pictures are AI mockups made from the logo
+// files (src/assets/mockups/), so the text on the page calls them mockups. Never present them as photos of the client's items.
+import { Image } from 'astro:assets';
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/mockups/*.jpg', { eager: true });
+const items = [
+  { f: 'because-lobby-sign', size: 'big', alt: 'Mockup of the Because Marketing phoenix logo as a glowing sign on a dark brick lobby wall', c: 'Because Marketing: lobby sign' },
+  { f: 'elvae-gift-box', alt: 'Mockup of the Elvaé logo in champagne foil on a dark gift box lying on linen', c: 'Elvaé: foil on a gift box' },
+  { f: 'nuwave-carton', alt: 'Mockup of the NüWave logo on a white mattress carton in a bright bedroom', c: 'NüWave: mattress carton' },
+  { f: 'intelligrid-mattress', alt: 'Mockup of the IntelliGrid logo embroidered on the side of a charcoal mattress in a dim bedroom', c: 'IntelliGrid: stitched on the mattress' },
+  { f: 'hackler-knives-roll', alt: 'Mockup of the Hackler Knives logo as an embroidered patch on a canvas knife roll', c: 'Hackler Knives: sewn patch' },
+  { f: 'home-by-hollywood-bag', alt: 'Mockup of the Home by Hollywood logo on a white shopping bag in a furniture showroom', c: 'Home by Hollywood: shopping bag' },
+  { f: 'moto-motion-booth', alt: 'Mockup of the Moto Motion logo as raised letters on a trade show wall above a reclining sofa', c: 'Moto Motion: trade show wall' },
+  { f: 'bedhead-sleep-mask', size: 'wide', alt: 'Mockup of the Bedhead Marketing logo embroidered in white on a black silk sleep mask', c: 'Bedhead Marketing: embroidery' },
+];
+---
+<section class="section--tight mw" id="brands" aria-labelledby="mockups-title">
+  <div class="wrap">
+    <div class="mw__head">
+      <div>
+        <p class="kicker" data-reveal>Out in the world</p>
+        <h2 class="h2" id="mockups-title" data-reveal style="--d:1">Then we put them <span class="fire-text">to work.</span></h2>
+      </div>
+      <div data-reveal style="--d:2">
+        <p class="muted">A logo has to survive thread, foil, vinyl and cardboard. We mock it up on the things it will live on, so you can judge it there before anything gets made.</p>
+        <p class="mw__credit">Mockups of logos we created, some of them with our sister company, Bedhead Marketing.</p>
+      </div>
+    </div>
+    <div class="mw__grid">
+      {items.map((it, i) => (
+        <figure class:list={['mw__item', it.size && `mw__item--${it.size}`]} data-reveal="scale" style={`--d:${i % 4}`}>
+          <div class="mw__pic"><Image src={files[`../assets/mockups/${it.f}.jpg`].default} alt={it.alt} widths={[400, 720, 1086]} sizes={it.size ? '(max-width: 760px) 92vw, 620px' : '(max-width: 760px) 46vw, 310px'} quality={82} loading="lazy" decoding="async" /></div>
+          <figcaption>{it.c}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .mw__head { display: grid; grid-template-columns: 1fr minmax(0, 460px); gap: 20px 48px; align-items: end; margin-bottom: clamp(28px, 4vw, 48px); }
+  .mw__head .h2, .mw__head p { margin: 0; }
+  .mw__head .kicker { margin-bottom: 12px; }
+  .mw__head .mw__credit { margin-top: 12px; font-size: 13px; color: var(--fire-3); }
+  .mw__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); }
+  .mw__item { margin: 0; display: flex; flex-direction: column; }
+  .mw__pic { position: relative; flex: 1; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-lg); border: 1px solid var(--line-2); background: var(--bg-2); }
+  .mw__item--big { grid-column: span 2; grid-row: span 2; }
+  .mw__item--wide { grid-column: span 2; }
+  .mw__item--big .mw__pic, .mw__item--wide .mw__pic { aspect-ratio: auto; }
+  .mw__pic :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease-out); }
+  .mw__item--wide :global(img) { object-position: 50% 38%; }
+  .mw__item figcaption { padding: 9px 4px 6px; font: 500 13.5px/1.35 var(--body); color: var(--text-2, #d8d2cb); }
+  @media (hover: hover) { .mw__item:hover :global(img) { transform: scale(1.045); } }
+  @media (max-width: 960px) { .mw__head { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) {
+    .mw__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mw__item--big { grid-row: auto; }
+    .mw__item--big .mw__pic { aspect-ratio: 1; }
+    .mw__item--wide .mw__pic { aspect-ratio: 2 / 1.1; }
+    .mw__item figcaption { font-size: 12.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .mw__pic :global(img) { transition: none; } }
+</style>
