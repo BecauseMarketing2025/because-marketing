@@ -17,7 +17,7 @@ const V = 1; // raise when the clip changes
 </div>
 
 <style>
-  .fireline { --fh: min(max(230px, 24vw), 42vh); position: sticky; bottom: 0; z-index: 3; width: 100%; height: var(--fh); margin-bottom: calc(-1 * var(--fh)); pointer-events: none; opacity: var(--fire-o, 1); }
+  .fireline { --fh: var(--fire-h, min(max(230px, 24vw), 42vh)); position: sticky; bottom: 0; z-index: 3; width: 100%; height: var(--fh); margin-bottom: calc(-1 * var(--fh)); pointer-events: none; opacity: var(--fire-o, 1); }
   .fireline.is-near { background: var(--still) 50% 100% / cover no-repeat; }
   @media (max-width: 760px) { .fireline.is-near { background-image: var(--still-phone); } }
   .fireline.is-playing { background: none; }
@@ -69,7 +69,9 @@ const V = 1; // raise when the clip changes
     const fade = () => {
       scrollRaf = 0;
       const left = sec.getBoundingClientRect().bottom - innerHeight;
-      sec.style.setProperty('--fire-o', Math.max(0, Math.min(1, left / (innerHeight * 0.35))).toFixed(3));
+      const o = Math.max(0, Math.min(1, left / (innerHeight * 0.35)));
+      sec.style.setProperty('--fire-o', o.toFixed(3));
+      sec.classList.toggle('is-fire-out', o < 0.05); // nothing invisible stays clickable
     };
     const onScroll = () => { if (!scrollRaf) scrollRaf = requestAnimationFrame(fade); };
 

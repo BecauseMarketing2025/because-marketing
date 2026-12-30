@@ -29,7 +29,7 @@ import AeoCalc from '../components/calc/AeoCalc.astro';
 import MapPackCalc from '../components/calc/MapPackCalc.astro';
 import { SITE, STATS, SERVICES, TOOLS } from '../data/site';
 import { shopVisible } from '../data/shop';
-import { LISTED as WORK } from '../data/work';
+import { HOME_RAIL } from '../data/work';
 import { u } from '../data/url';
 import happyImg from '../assets/gallery/celebrate-logo.jpg';
 import bhDesk from '../assets/work/bedhead-marketing.jpg';
@@ -183,7 +183,7 @@ const process = [
       </div>
       <div class="work__rail" data-hscroll-rail>
         <ul class="work__track" data-hscroll-track>
-          {WORK.filter((w) => w.categories.includes('Website Design')).map((w, i) => (
+          {HOME_RAIL.map((w, i) => (
             <li class:list={['wc', { 'wc--bedhead': w.slug === 'bedhead-marketing' }]} style={`--i:${i}`}>
               <a href={u(`/portfolio/${w.slug}`)} class="wc__link">
                 <div class="wc__media">
@@ -621,7 +621,7 @@ const process = [
   .statement .wrap { display: grid; justify-items: center; text-align: center; }
   /* Words fade in from the bottom of the screen too, matching the fade under the strip at the top.
      The fade sticks to the bottom of the viewport while the section scrolls past and takes no space. */
-  .statement { position: relative; overflow: clip; } /* nothing inside may glow past the section edges */
+  .statement { --fire-h: min(max(230px, 24vw), 42vh); position: relative; overflow: clip; } /* nothing inside may glow past the section edges */
   /* Fills the space between the pinned strip (--strip, set by the script above) and the bottom of the screen. --fire-o comes from
      FireLine.astro: bird and flames die down together at the end of the section. */
   .statement__bird { position: sticky; top: 0; z-index: 0; height: 0; pointer-events: none; opacity: var(--fire-o, 1); }
@@ -630,7 +630,9 @@ const process = [
   .statement__fade { position: sticky; bottom: 0; z-index: 2; display: block; width: 100%; height: clamp(140px, 24vh, 260px); margin-bottom: calc(-1 * clamp(140px, 24vh, 260px)); pointer-events: none;
     background: linear-gradient(0deg, var(--bg) 0%, var(--bg) 14%, rgba(11, 10, 12, .8) 48%, rgba(11, 10, 12, 0) 100%); }
   /* Skip button rides along at the bottom of the screen while the statement scrolls. */
-  .statement__skipbar { position: sticky; bottom: 0; z-index: 4; height: 0; pointer-events: none; }
+  /* Pinned to the flames: same sticky box as .fireline, so it stays put with the fire and dies down with it (--fire-o). */
+  .statement__skipbar { position: sticky; bottom: 0; z-index: 4; height: var(--fire-h); margin-bottom: calc(-1 * var(--fire-h)); pointer-events: none; opacity: var(--fire-o, 1); }
+  .statement.is-fire-out .statement__skipbar { visibility: hidden; }
   .statement__skip { position: absolute; left: 50%; bottom: clamp(18px, 3vh, 32px); transform: translateX(-50%); pointer-events: auto; display: inline-flex; align-items: center; gap: 10px;
     padding: 11px 20px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(20, 18, 22, .86); backdrop-filter: blur(8px); color: var(--ink-2); font: 700 14px/1 var(--body); text-decoration: none; transition: color .3s, border-color .3s, box-shadow .3s; }
   .statement__skip span { color: var(--fire-3); display: inline-block; animation: skipBob 1.8s ease-in-out infinite; }

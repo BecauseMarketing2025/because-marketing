@@ -6,15 +6,17 @@
 // Scroll position drives everything through CSS variables set by the script below. Reduced motion
 // gets a static version: no pinning, the finished site and the three steps as a plain list.
 import { Image } from 'astro:assets';
-import { WORK } from '../data/work';
+import { HOME_RAIL } from '../data/work';
 import { STATS } from '../data/site';
 import { u } from '../data/url';
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import logo from '../assets/logos/elvae.png';
+import logo from '../assets/logos/austin.png';
 import Embers from './Embers.astro';
 
-const w = WORK.find((x) => x.slug === 'elvae-sleep')!;
+// Always the first card of the case study rail below (the finished site flies down into it). The logo import and the
+// type card ("Display serif") belong to this client too, so change them with it.
+const w = HOME_RAIL[0];
 const ver = (file: string) => {
   const path = `${process.cwd()}/public/work/${file}`;
   return existsSync(path) ? createHash('sha1').update(readFileSync(path)).digest('hex').slice(0, 8) : '0';
@@ -46,7 +48,7 @@ const stats = STATS.filter((s) => !s.text);
 
       <div class="story__vis" aria-hidden="true">
         <div class="sf">
-          <div class="sf__chrome"><i></i><i></i><i></i><span class="sf__url"><span class="sf__u1">yourbusiness.com</span><span class="sf__u2">elvaesleep.com</span></span></div>
+          <div class="sf__chrome"><i></i><i></i><i></i><span class="sf__url"><span class="sf__u1">yourbusiness.com</span><span class="sf__u2">{w.urlLabel}</span></span></div>
           <div class="sf__view">
             <!-- Before: a generic grey template -->
             <div class="sf__before">
@@ -61,7 +63,7 @@ const stats = STATS.filter((s) => !s.text);
             <div class="sf__after">
               <Image src={w.image!} alt={`${w.client} website by Because Marketing`} widths={[560, 900, 1200]} sizes="(max-width: 900px) 92vw, 640px" loading="lazy" decoding="async" />
               <video class="sf__vid" data-story-video muted loop playsinline preload="none" tabindex="-1"
-                data-webm={`${u('/work/elvae-sleep.webm')}?v=${ver('elvae-sleep.webm')}`} data-mp4={`${u('/work/elvae-sleep.mp4')}?v=${ver('elvae-sleep.mp4')}`}></video>
+                data-webm={`${u(`/work/${w.slug}.webm`)}?v=${ver(`${w.slug}.webm`)}`} data-mp4={`${u(`/work/${w.slug}.mp4`)}?v=${ver(`${w.slug}.mp4`)}`}></video>
             </div>
             <Embers id="story-embers" class="sf__embers" />
             {w.prototype && <span class="pill pill--proto pill--float sf__proto">Prototype</span>}
@@ -165,7 +167,7 @@ const stats = STATS.filter((s) => !s.text);
   .bp--pal { display: flex; gap: 6px; padding: 10px; top: 8%; left: -7%; transform: translate(calc((1 - var(--k)) * -120px), calc((1 - var(--k)) * -40px)) rotate(calc(-6deg + var(--k) * 2deg)); }
   .bp--pal i { width: 34px; height: 34px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .15); }
   .bp--type { display: flex; align-items: center; gap: 12px; padding: 10px 14px; right: -5%; top: 30%; transform: translate(calc((1 - var(--k)) * 140px), 0) rotate(calc(5deg - var(--k) * 2deg)); }
-  .bp--type span { font: italic 500 34px/1 Georgia, 'Times New Roman', serif; color: #f6f1ea; } .bp--type small { font-size: 11px; color: var(--muted); line-height: 1.3; }
+  .bp--type span { font: 400 34px/1 Georgia, 'Times New Roman', serif; color: #f6f1ea; } .bp--type small { font-size: 11px; color: var(--muted); line-height: 1.3; }
   .bp--logo { padding: 14px 18px; right: 8%; bottom: -9%; transform: translate(calc((1 - var(--k)) * 60px), calc((1 - var(--k)) * 120px)) rotate(calc(3deg - var(--k) * 3deg)); }
   .bp--logo img { width: 150px; height: auto; display: block; }
   .story__glow { position: absolute; inset: -20% -15%; z-index: -1; pointer-events: none; background: radial-gradient(50% 50% at 50% 60%, rgba(255, 80, 20, .35), transparent 70%); opacity: var(--f); }
