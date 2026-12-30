@@ -4,6 +4,8 @@ import Base from '../layouts/Base.astro';
 import PageHero from './PageHero.astro';
 import CTA from './CTA.astro';
 import FAQ from './FAQ.astro';
+import ToolHero from './tools/ToolHero.astro';
+import { HEROES } from './tools/heroes';
 import Icon from './Icon.astro';
 import { TOOLS, SITE } from '../data/site';
 import { u, canonical } from '../data/url';
@@ -22,6 +24,8 @@ interface Props {
 }
 const { title, seoTitle, description, path, kicker, lead, faqs, answer, sections, noindex, cta = { title: 'Want the official number?', text: 'Calculators give a ballpark. A free 15-minute call gets you a real plan and a real quote.' } } = Astro.props;
 const crumbs = [{ name: 'Free tools', href: '/free-resources' }, { name: seoTitle, href: path }];
+/** Each tool has its own moving picture (tools/heroes.ts), unless the page passes one in the "hero" slot. */
+const tool = path.slice(1), drawn = !Astro.slots.has('hero') && tool in HEROES;
 const others = TOOLS.filter((t) => t.href.split('#')[0] !== path);
 const ld = [
   { '@context': 'https://schema.org', '@type': 'WebApplication', name: seoTitle, url: canonical(path), applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, provider: { '@id': `${SITE.canonical}/#org` }, description },
@@ -29,7 +33,7 @@ const ld = [
 ];
 ---
 <Base title={seoTitle} description={description} path={path} crumbs={crumbs} jsonLd={ld} noindex={noindex}>
-  <PageHero kicker={kicker} title={title} lead={lead} crumbs={crumbs} compact visual={Astro.slots.has('hero')}><slot name="hero" slot="visual" /></PageHero>
+  <PageHero kicker={kicker} title={title} lead={lead} crumbs={crumbs} compact visual={drawn || Astro.slots.has('hero')}><Fragment slot="visual">{drawn ? <ToolHero tool={tool} /> : <slot name="hero" />}</Fragment></PageHero>
   <section class="section--tight"><div class="wrap"><slot /></div></section>
   {answer && <QuickAnswer {...answer} />}
   <slot name="after" />

@@ -1,0 +1,81 @@
+---
+// Plays one of the cartoons in heroes.ts beside a free tool's headline.
+// It rests as a finished picture, plays once when seen and again on hover or tap (like WebsiteCostHero).
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import { HEROES, type Pic } from './heroes';
+interface Props { tool: string }
+const { tool } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/tool-art/*.webp', { eager: true });
+const all: Record<string, Pic> = {};
+for (const [path, m] of Object.entries(files)) all[path.split('/').pop()!.replace('.webp', '')] = { src: (await getImage({ src: m.default, format: 'webp', quality: 80 })).src, w: m.default.width, h: m.default.height };
+const hero = HEROES[tool](all);
+---
+<div class="th" data-th data-steps={hero.steps} data-pace={hero.pace ?? 850}>
+  <svg viewBox="-4 0 668 442" role="img" aria-label={hero.alt}>
+    <defs>
+      <linearGradient id="th-f" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff3b1f" /><stop offset=".5" stop-color="#ff6a13" /><stop offset="1" stop-color="#ffc24d" /></linearGradient>
+      <radialGradient id="th-g"><stop offset="0" stop-color="#ff6a13" stop-opacity=".5" /><stop offset="1" stop-color="#ff6a13" stop-opacity="0" /></radialGradient>
+    </defs>
+    <Fragment set:html={hero.body} />
+  </svg>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-th]').forEach((root) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const steps = Number(root.dataset.steps), pace = Number(root.dataset.pace);
+    const all = (a: string) => [...root.querySelectorAll<SVGElement>(`[data-${a}]`)];
+    const come = all('p'), go = all('w'), words = all('n').map((e) => [e, JSON.parse(e.dataset.n!)] as const), moves = all('at').map((e) => [e, JSON.parse(e.dataset.at!)] as const), turns = all('r').map((e) => [e, JSON.parse(e.dataset.r!)] as const);
+    let busy = false;
+    const show = (k: number) => {
+      come.forEach((e) => e.classList.toggle('is-off', Number(e.dataset.p) > k));
+      go.forEach((e) => e.classList.toggle('is-off', Number(e.dataset.w) <= k));
+      words.forEach(([e, l]) => (e.textContent = l[k + 1]));
+      moves.forEach(([e, l]) => (e.style.transform = `translate(${l[k + 1][0]}px,${l[k + 1][1]}px)`));
+      turns.forEach(([e, l]) => (e.style.transform = `rotate(${l[k + 1]}deg)`));
+    };
+    const play = () => {
+      if (busy) return;
+      busy = true;
+      // Jump back to the start without running everything in reverse.
+      root.classList.add('is-reset', 'is-playing'); show(-1); void root.getBoundingClientRect(); root.classList.remove('is-reset');
+      for (let k = 0; k < steps; k++) setTimeout(() => { show(k); if (k === steps - 1) setTimeout(() => { busy = false; root.classList.remove('is-playing'); }, 1000); }, 600 + k * pace);
+    };
+    new IntersectionObserver((e, io) => { if (e[0].isIntersecting) { io.disconnect(); play(); } }, { threshold: 0.35 }).observe(root);
+    root.addEventListener('pointerenter', play);
+    root.addEventListener('click', play);
+  });
+</script>
+<style is:global>
+  .th { width: 100%; max-width: 660px; margin-inline: auto; }
+  .th svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .th-d { font: 900 20px/1 var(--display); font-stretch: 108%; }
+  .th-b { font: 700 18px/1 var(--body); }
+  .th-k { font: 700 13px/1 var(--body); letter-spacing: .14em; fill: #ffae2b; }
+  .th-n { font: 900 32px/1 var(--display); }
+  .th-p { transition: opacity .3s, transform .55s cubic-bezier(.2, 1.3, .4, 1); transform-box: fill-box; transform-origin: center; }
+  .th-p.is-off { opacity: 0; }
+  .th-pop.is-off { transform: scale(.4); }
+  .th-drop.is-off { transform: translateY(-46px); }
+  .th-grow { transform-box: view-box; } .th-grow.is-off { opacity: 1; transform: scaleX(.06); } .th-new.is-off { opacity: 0; }
+  .th-flip { transform-box: view-box; } .th-flip.is-off { transform: scaleY(0); }
+  .th-m { transition: transform .75s cubic-bezier(.3, 1.15, .4, 1); }
+  .th-p[data-w]:not(.is-off) { opacity: 1; }
+  .th:not(.is-playing) .th-p[data-w], .th:not(.is-playing) .th-coin { opacity: 0; }
+  .th.is-reset * { transition: none !important; }
+  .th-coin { opacity: 0; }
+  .th-leak { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .th-glow { animation: th-glow 4s ease-in-out 3; }
+    .th-bob { animation: th-bob 1.5s ease-in-out 6; transform-box: fill-box; transform-origin: 50% 100%; }
+    .is-playing .th-coin:not(.is-off) { animation: th-coin .7s ease-in both; }
+    .is-playing .th-leak { animation: th-leak .9s ease-in infinite; }
+    .is-playing .th-dot { animation: th-dot .6s ease-in-out infinite alternate; }
+    @keyframes th-glow { 50% { opacity: .6; } }
+    @keyframes th-bob { 50% { transform: translateY(-9px) rotate(1.4deg); } }
+    @keyframes th-coin { 0% { opacity: 0; transform: translateY(-70px); } 20%, 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(78px); } }
+    @keyframes th-leak { 0% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), 118px); } }
+    @keyframes th-dot { to { transform: translateY(-9px); } }
+  }
+  @media (max-width: 960px) { .th { max-width: 440px; } }
+</style>
