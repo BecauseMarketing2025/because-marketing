@@ -15,6 +15,8 @@ export type ServicePage = {
   grader?: { title: string; text: string };
   /** The service's own explainer video, shown right under the quick answer. */
   film?: { slug: string; kicker: string; title: string; text: string };
+  /** Podcast clips of Brandon on this subject, shown after "What you get". */
+  clips?: { kicker: string; title: string; lead: string; slugs: string[] };
   work?: string[]; // case study slugs to show under "Recent work"
   /** Case studies shown as large cards right under the hero (replaces "Recent work"). Can include unlisted case studies. */
   showcase?: { title: string; lead: string; slugs: string[] };
@@ -266,6 +268,7 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: 'sales-training',
+    clips: { kicker: 'In Brandon’s words', title: 'Listen first. <span class="fire-text">Then sell.</span>', lead: 'Two short clips on earning a customer’s trust before you ask for the sale.', slugs: ['first-seek-to-understand', 'dont-just-take-the-order'] },
     film: { slug: 'sales-training-explainer', kicker: 'Watch: 44 seconds', title: 'Is your team throwing <span class="fire-text">the fish back?</span>',
       text: 'Your phone is ringing, but the sales aren’t coming in. Here’s what winging it costs you, and how we help your team ask, listen and close.' },
     name: 'Sales Training',
