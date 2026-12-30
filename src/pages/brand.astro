@@ -55,6 +55,41 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houst
 
   <ServiceFilm slug="brand-design-explainer" kicker="Watch: 46 seconds" title={'Is your brand showing up in <span class="fire-text">flip-flops?</span>'} text="You do great work, but an old, homemade or forgettable logo makes people think otherwise. Here’s what that costs you, and how we build a brand people remember." />
 
+  {/* Page order: why it matters (film), what we do, the work (logos, on things, moving, the guide), how it goes, your turn, then Houston and questions. */}
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">What we do</p>
+      <h2 class="h2">Design a brand.<br/><span class="fire-text">Re-design a brand.</span></h2>
+      <div class="offers">
+        {offers.map((o, i) => (
+          <div class="offer" data-reveal style={`--d:${i}`}>
+            <span class="offer__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h3">{o.t}</h3>
+            <p class="muted">{o.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <BrandWall />
+
+  <MockupWall />
+
+  <LogoMotion />
+
+  <BrandBook />
+
+  <section class="section section--line">
+    <div class="wrap">
+      <p class="kicker">Our process</p>
+      <h2 class="h2">Four steps to fire.</h2>
+      <ol class="proc">
+        {steps.map((s, i) => <li data-reveal style={`--d:${i}`}><span>{i + 1}</span><h3 class="h3">{s.t}</h3><p class="muted">{s.d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
   <section class="section--tight">
     <div class="wrap play card" data-play>
       <div class="play__ctrl">
@@ -74,12 +109,6 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houst
     </div>
   </section>
 
-  <BrandWall />
-
-  <MockupWall />
-
-  <LogoMotion />
-
   <section class="section">
     <div class="wrap local">
       <div>
@@ -97,34 +126,6 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houst
           <li><Icon name="check" />Rollout to web, signage &amp; print</li>
         </ul>
       </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <p class="kicker">What we do</p>
-      <h2 class="h2">Design a brand.<br/><span class="fire-text">Re-design a brand.</span></h2>
-      <div class="offers">
-        {offers.map((o, i) => (
-          <div class="offer" data-reveal style={`--d:${i}`}>
-            <span class="offer__n">{String(i + 1).padStart(2, '0')}</span>
-            <h3 class="h3">{o.t}</h3>
-            <p class="muted">{o.d}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <BrandBook />
-
-  <section class="section section--line">
-    <div class="wrap">
-      <p class="kicker">Our process</p>
-      <h2 class="h2">Four steps to fire.</h2>
-      <ol class="proc">
-        {steps.map((s, i) => <li data-reveal style={`--d:${i}`}><span>{i + 1}</span><h3 class="h3">{s.t}</h3><p class="muted">{s.d}</p></li>)}
-      </ol>
     </div>
   </section>
   <FAQ items={faqs} />
