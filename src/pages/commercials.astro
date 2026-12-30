@@ -1,0 +1,112 @@
+---
+// /commercials: the ads we've made, how one is built and where they can run. The videos live in data/videos.ts (kind "commercial"),
+// so a new one shows up here, on /videos and on its own page. The address isn't "/ads" because ad blockers hide those.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CommercialHero from '../components/art/CommercialHero.astro';
+import ExplainerPlayer from '../components/ExplainerPlayer.astro';
+import Sections from '../components/rich/Sections.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import Icon from '../components/Icon.astro';
+import { VIDEOS, KIND_LABEL, cardImg, clock } from '../data/videos';
+import { u, canonical } from '../data/url';
+const path = '/commercials';
+const crumbs = [{ name: 'Commercials', href: path }];
+const [lead, ...rest] = VIDEOS.filter((v) => v.kind === 'commercial');
+const others = ['busy-doing-what', 'suave-vertical-social-campaign', 'skechers-comfort-technology-film', 'spring-air-copper-product-film'].map((s) => VIDEOS.find((v) => v.slug === s)!);
+const sections = [
+  { h: 'How 28 seconds gets spent', art: 'ad-clock', html: `<p>An ad doesn’t need to say everything. It needs to hold on to people long enough to say one thing. Here’s how the tumbler commercial above spends its time.</p>
+<table><thead><tr><th>Seconds</th><th>What happens</th><th>Why</th></tr></thead><tbody>
+<tr><td>0 to 3.5</td><td>“Eight tumblers. Which one are you?”</td><td>A question makes people want the answer.</td></tr>
+<tr><td>3.5 to 19.7</td><td>One personality for each design. The music stops for the seventh.</td><td>Short lines keep it moving. Silence makes people look up.</td></tr>
+<tr><td>19.7 to 24.8</td><td>All eight drop in together.</td><td>Now they can compare and choose.</td></tr>
+<tr><td>24.8 to 28</td><td>The web address.</td><td>If they like it, they know where to go.</td></tr>
+</tbody></table>
+<p>Every word is also on screen, so it still works with the sound off.</p>` },
+  { h: 'What we need to start', art: 'ad-start', html: `<p>Less than you’d think. These commercials started with the product photos already in our shop. We didn’t rent a studio, and we didn’t ship anything.</p>
+<ul><li><strong>Clear photos of your product.</strong> The sharper the photo, the closer the ad looks to the real thing.</li><li><strong>One thing to say.</strong> Not five. If you’re not sure what it is, we’ll help you find it.</li><li><strong>A place to send people.</strong> A product page, a booking page or a phone number.</li></ul>
+<p>We use AI for the people and the voice in these, and we say so when we post them. Would you rather have real people on camera? See our <a href="/services/video-production">video production</a> and <a href="/services/influencer-marketing">influencer marketing</a>.</p>` },
+  { h: 'Where it can run', art: 'ad-places', html: `<p>We made these vertical, because that’s how people hold a phone. The same tall video works on Instagram, Facebook, TikTok and YouTube Shorts.</p>
+<ul><li><strong>On your social pages.</strong> See ours in the <a href="/social">social feed</a>.</li><li><strong>On your product pages.</strong> The tumbler commercial plays <a href="/shop#tumblers">right in our shop</a>, next to the tumblers.</li><li><strong>As a paid ad.</strong> Our <a href="/services/paid-advertising">paid advertising team</a> puts it in front of the people most likely to buy, and tracks what comes back.</li></ul>
+<p>A great ad gets people to click. Then your <a href="/websites">website</a> needs to finish the job.</p>` },
+];
+const faqs = [
+  { q: 'Are the people in these commercials real?', a: 'Not in the three shop commercials. The person and the voice were made with AI, and we label them that way when we post them. The artwork on every product is our own.' },
+  { q: 'Can you make one for my product?', a: 'Yes. Send us your product photos and tell us what you want people to do. We’ll write it, build it and show it to you before anything goes out.' },
+  { q: 'How long should a commercial be?', a: 'Long enough to say one thing well. Ours run 21 to 28 seconds. If you’re paying to run it, plan on a shorter cut too.' },
+  { q: 'What’s the difference between a commercial and an explainer video?', a: 'A commercial makes people want something. An explainer video helps them understand it. If your product is easy to get, start with a commercial. If people always ask how it works, start with an explainer.' },
+  { q: 'Can you film real people instead?', a: 'Yes. We shoot across Greater Houston and direct remote shoots for clients across the US.' },
+];
+const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Commercials by Because Marketing', itemListElement: [lead, ...rest].map((v, i) => ({ '@type': 'ListItem', position: i + 1, url: canonical(`/videos/${v.slug}`), name: v.title })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title="Product Commercials & Video Ads We’ve Made" description="Watch the short product commercials we’ve made, see how each one is built second by second, and find out what it takes to make a video ad for your business." path={path} crumbs={crumbs} jsonLd={ld} image={cardImg(lead)}>
+  <PageHero kicker="Commercials" title="Ads people <em>actually watch.</em>" lead="Short commercials that stop the scroll, make people want it and tell them where to get it. We made these for our own shop. We can make one for you." crumbs={crumbs} visual>
+    <CommercialHero slot="visual" />
+    <div class="btn-row" data-reveal style="--d:3"><a class="btn btn--fire" href="#watch">Watch them <Icon name="play" /></a><a class="btn btn--ghost" href={u('/project-submit-form')}>Make one for me</a></div>
+  </PageHero>
+
+  <section class="section--tight cmr" id="watch">
+    <div class="wrap">
+      <div class="cmr__lead">
+        <div class="cmr__film"><ExplainerPlayer slug={lead.slug} tall /></div>
+        <div>
+          <p class="kicker">Latest commercial</p>
+          <h2 class="h2">{lead.title}</h2>
+          <p class="lead">{lead.summary}</p>
+          <ul class="cmr__pts">{lead.points!.map((p) => <li><Icon name="check" /><span>{p}</span></li>)}</ul>
+          <a class="btn btn--ghost" href={u(lead.next.href)}>{lead.next.label} <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <div class="cmr__rest">
+        {rest.map((v) => (
+          <article class="card cmr__card">
+            <div class="cmr__film"><ExplainerPlayer slug={v.slug} tall /></div>
+            <div>
+              <h2 class="h3">{v.title}</h2>
+              <p>{v.summary}</p>
+              <a class="link-arrow" href={u(v.next.href)}>{v.next.label} <Icon name="arrow" /></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Sections sections={sections} />
+
+  <section class="section--tight">
+    <div class="wrap">
+      <h2 class="h2">More work that sells</h2>
+      <p class="muted" style="max-width:640px">Our own film, and product and social videos made for brands with our sister company, Bedhead Marketing.</p>
+      <ul class="vgrid">
+        {others.map((v) => (
+          <li><a class="vcard" href={u(`/videos/${v.slug}`)}>
+            <span class="vcard__img"><img src={u(cardImg(v))} alt="" loading="lazy" decoding="async" width="480" height="300" /><i>{clock(v.seconds)}</i></span>
+            <small>{v.slug === 'busy-doing-what' ? 'Our film' : KIND_LABEL[v.kind]}</small><strong>{v.title}</strong>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <FAQ items={faqs} title="Before you make one." />
+  <CTA title="Got something to sell?" text="Show us the product. We’ll tell you what we’d say about it, in a free 15-minute call." />
+</Base>
+<style>
+  .cmr { scroll-margin-top: 20px; }
+  .cmr__film { width: 100%; max-width: 380px; }
+  .cmr__lead { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: clamp(28px, 6vw, 88px); align-items: center; }
+  .cmr__lead .h2 { margin-bottom: 18px; }
+  .cmr__pts { list-style: none; margin: 24px 0 30px; padding: 0; display: grid; gap: 14px; }
+  .cmr__pts li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; }
+  .cmr__pts :global(svg) { width: 24px; height: 24px; color: var(--fire-3); }
+  .cmr__rest { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); margin-top: clamp(48px, 6vw, 80px); }
+  .cmr__card { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: 26px; align-items: center; }
+  .cmr__card p { color: var(--ink-2); font-size: 16px; }
+  @media (max-width: 1040px) { .cmr__rest { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) {
+    .cmr__lead { grid-template-columns: minmax(0, 1fr); } .cmr__film { max-width: 320px; margin-inline: auto; }
+  }
+  @media (max-width: 520px) { .cmr__card { grid-template-columns: minmax(0, 1fr); } }
+</style>
