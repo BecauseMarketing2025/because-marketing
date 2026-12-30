@@ -263,8 +263,10 @@ function confirmSeo_(form, data, first, est) {
 
 /** Same math as SEO_COST in src/data/calculators.ts. Each choice is [multiplier, label]; returns null for anything else. */
 function seoCost_(data) {
+  const BASE = 1819; // average agency price, same as SEO_COST.base
+  const GOALS = { leads: 'Get more calls', visits: 'Bring in local visitors', sales: 'Sell more online', known: 'Be the name people know' };
+  const goal = String(data.seo_goal || '');
   const M = {
-    who: { freelancer: [1150, 'A freelancer'], agency: [1819, 'An agency'] },
     area: { city: [1, 'One city or town'], metro: [1.4, 'A big metro or state'], national: [2.2, 'Nationwide'] },
     comp: { low: [0.75, 'Few rivals'], mid: [1, 'Average'], high: [1.4, 'Very crowded'] },
     content: { none: [0.8, 'None'], some: [1, '1 to 3 a month'], lots: [1.35, '4 or more a month'] },
@@ -272,7 +274,7 @@ function seoCost_(data) {
   };
   const pick = {};
   const keys = Object.keys(M);
-  let mid = 1;
+  let mid = BASE;
   for (let i = 0; i < keys.length; i++) {
     const v = String(data['seo_' + keys[i]] || '');
     if (!Object.prototype.hasOwnProperty.call(M[keys[i]], v)) return null;
@@ -293,7 +295,7 @@ function seoCost_(data) {
       ['Typical monthly cost', range],
       ['First year', `${money(lo * 12)}–${money(hi * 12)}`],
       ['Customers a month to cover it', `${a === b ? a : `${a} to ${b}`} at ${money(value)} profit each`],
-      ['Who does the work', pick.who],
+      ...(Object.prototype.hasOwnProperty.call(GOALS, goal) ? [['Main goal', GOALS[goal]]] : []),
       ['Customers are in', pick.area],
       ['Market', pick.comp],
       ['New pages or articles', pick.content],
