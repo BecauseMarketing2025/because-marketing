@@ -321,6 +321,8 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
   {
     slug: 'ai-search-optimization',
     name: 'AI Search Optimization',
+    film: { slug: 'the-great-seo-reset', kicker: 'Watch: 84 seconds', title: 'SEO just hit the <span class="fire-text">reset button.</span>',
+      text: 'If you’ve never ranked on Google, that’s great news for you. See why, and three things you can do to show up in AI answers.' },
     title: 'AI Search Optimization (AEO & GEO) Agency | Because Marketing',
     description:
       'AI search optimization services: AEO and GEO that help ChatGPT, Google AI Overviews, Gemini, Copilot and Perplexity find, quote and recommend your business. Houston, TX, serving the US.',
@@ -714,7 +716,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
     name: 'Explainer Videos',
     title: 'Explainer Video Company in Houston | Because Marketing',
     description:
-      'We write, design and animate explainer videos that make your product, program or process easy to understand. Watch ones we’ve built in five styles and plan yours.',
+      'We write, design and animate explainer videos that make your product, program or process easy to understand. Watch ones we’ve built in six styles and plan yours.',
     kicker: 'Explainer videos',
     headline: 'Make it <em>click.</em>',
     intro:
@@ -722,7 +724,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
     answer: {
       q: 'What is an explainer video?',
       a: 'An explainer video is a short video that shows what a product, service or process is, how it works and why it matters. Most run one to two minutes and use animation, motion graphics or 3D with narration or on-screen text. Because Marketing is a Houston company that writes, designs and animates explainer videos for businesses across the United States.',
-      points: ['Usually one to two minutes', 'Script, design, animation and sound', 'Five styles you can watch below', 'Made to match your brand'],
+      points: ['Usually one to two minutes', 'Script, design, animation and sound', 'Six styles you can watch below', 'Made to match your brand'],
     },
     widget: 'explainers',
     check: 'video',
@@ -780,7 +782,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
     ],
     faqs: [
       { q: 'How long should an explainer video be?', a: 'One to two minutes suits most explainers. The ones on this page run from just under a minute to a little over two. If the subject needs more, a short series is often better than one long video.' },
-      { q: 'What styles of explainer video do you make?', a: 'Line-drawn animation, motion graphics, illustrated stories, 3D product videos and 3D cutaways. You can watch an example of each on this page. We can also film real people or combine footage with graphics.' },
+      { q: 'What styles of explainer video do you make?', a: 'Line-drawn animation, motion graphics, illustrated stories, cartoon hosts, 3D product videos and 3D cutaways. You can watch an example of each on this page. We can also film real people or combine footage with graphics.' },
       { q: 'How much does an explainer video cost?', a: 'It depends on the length, the style, how much of the artwork already exists and how many versions you need. You get a clear quote before any work starts.' },
       { q: 'Do you write the script?', a: 'Yes. We write it with you and you approve it before we design anything. You know your customers’ questions, and we turn the answers into something short and clear.' },
       { q: 'Does an explainer video need a voiceover?', a: 'No. Several of the videos on this page tell the story with music and on-screen text. Narration helps when there are many steps or details to follow. We add captions either way when there’s speech.' },

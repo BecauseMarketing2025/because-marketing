@@ -1,6 +1,7 @@
 ---
 import CalcPage from '../components/CalcPage.astro';
 import AeoCalc from '../components/calc/AeoCalc.astro';
+import ExplainerPlayer from '../components/ExplainerPlayer.astro';
 const faqs = [
   { q: 'What is AEO (answer engine optimization)?', a: 'AEO is making your business the answer that AI tools give. When someone asks ChatGPT, Google’s AI Overviews, Perplexity or Copilot who to hire or how something works, those tools quote and link a handful of sources. AEO is the work of being one of them.' },
   { q: 'How is AEO different from SEO?', a: 'SEO earns a spot in a list of links. AEO earns a mention inside the answer itself. They share a foundation, like a crawlable site and helpful content, but AEO leans harder on direct answers, structured data, reviews and being mentioned on other trusted sites.' },
@@ -10,4 +11,18 @@ const faqs = [
 ---
 <CalcPage title="Will AI <em>recommend you?</em>" seoTitle="AEO Readiness Score" path="/aeo-readiness-score" kicker="AEO checker" lead="Answer 12 quick questions to see how likely ChatGPT, Google AI Overviews and Perplexity are to cite your business, and the fixes that would move your score most." description="Free AEO readiness score: check how likely ChatGPT, Google AI Overviews, Perplexity and Copilot are to cite your business, with your top answer engine optimization fixes." faqs={faqs}>
   <AeoCalc />
+  <section slot="after" class="section--tight" aria-labelledby="aeo-film">
+    <div class="wrap aeo-film">
+      <ExplainerPlayer slug="the-great-seo-reset" />
+      <div>
+        <h2 class="h2" id="aeo-film">SEO just hit the reset button</h2>
+        <p class="muted">If you’ve never ranked on Google, that’s great news for you. See why, and three things you can do to show up in AI answers, in 84 seconds.</p>
+      </div>
+    </div>
+  </section>
 </CalcPage>
+<style>
+  .aeo-film { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; }
+  .aeo-film .h2 { font-size: clamp(30px, 3.2vw, 46px); margin-bottom: 16px; }
+  @media (max-width: 900px) { .aeo-film { grid-template-columns: minmax(0, 1fr); } }
+</style>
