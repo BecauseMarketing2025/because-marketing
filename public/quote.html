@@ -23,7 +23,7 @@ form :focus-visible{outline:3px solid #ff5a14!important;outline-offset:3px}.ck{d
 </style></head><body><div id="own"></div>
 <main id="m"><div class="msg"><img src="/quote-kit/logo.png" alt="Because Marketing"><p role="status">Opening your quote…</p></div></main>
 <noscript><p style="padding:24px">This page needs JavaScript. Please call us at 281.940.4104.</p></noscript>
-<script src="/quote-kit/core.js?v=6"></script>
+<script src="/quote-kit/core.js?v=7"></script>
 <script>
 {
 const K = window.QK, m = document.getElementById('m'), qs = new URLSearchParams(location.search), id = qs.get('q') || '';
@@ -41,7 +41,7 @@ function draw() {
   const q = data.quote, A = data.accepted, who = K.esc(q.client?.company || 'the client');
   document.title = `Quote ${q.number} | Because Marketing`;
   const ask = `<p class="foot">Questions? ${contact}</p>`;
-  const act = A ? `<h2>Quote accepted.</h2><p>Accepted by ${K.esc([A.name, A.title].filter(Boolean).join(', '))} on ${K.esc(stamp(A.at))}. We’ll be in touch about next steps.</p><button type="button" class="go" data-pdf>Download your signed copy</button>${ask}`
+  const act = A ? `<h2>Quote accepted.</h2><p>${A.manual ? `Accepted by ${K.esc(A.name)} on ${K.esc(K.markDay(A))}, recorded by Because Marketing.` : `Accepted by ${K.esc([A.name, A.title].filter(Boolean).join(', '))} on ${K.esc(stamp(A.at))}.`} We’ll be in touch about next steps.</p><button type="button" class="go" data-pdf>Download your ${A.manual ? '' : 'signed '}copy</button>${ask}`
     : data.expired ? `<h2>This quote has expired.</h2><p>It was good until ${K.esc(K.day(q.expires))}. Want a fresh one?</p>${ask}`
     : `<h2>Ready? Strike the match.</h2><p>Type your name to accept. It works as your signature.</p>
       <form id="f" novalidate><label>Full name<input id="name" name="name" autocomplete="name" required maxlength="100"></label><label>Job title (optional)<input id="title" name="title" autocomplete="organization-title" maxlength="100"></label>
@@ -91,7 +91,7 @@ const js = (src) => new Promise((ok, no) => { const s = document.createElement('
 async function pdf(b) {
   const was = b.textContent; b.disabled = true; b.textContent = 'Making your PDF…';
   try {
-    if (!window.quotePDF) { await js('/quote-kit/jspdf.js?v=3'); await js('/quote-kit/fonts.js?v=3'); await js('/quote-kit/pdf.js?v=3'); }
+    if (!window.quotePDF) { await js('/quote-kit/jspdf.js?v=4'); await js('/quote-kit/fonts.js?v=3'); await js('/quote-kit/pdf.js?v=3'); }
     const r = await window.quotePDF(data.quote, { accepted: data.accepted, url: data.accepted || data.expired ? '' : K.link(id) });
     const a = document.createElement('a'); a.href = URL.createObjectURL(r.blob); a.download = r.file; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     b.textContent = was;

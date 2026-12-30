@@ -263,7 +263,7 @@ function view(q, o = {}) {
   return `<div class="qv${A ? ' won' : ''}"><section class="qhero"><img class="bird" src="${b}phoenix.webp" alt=""><div class="w"><div class="top"><img src="${b}logo.png" alt="Because Marketing">${A ? '<span class="qpill">Accepted</span>' : q.expires ? `<span class="qpill">Good through ${esc(day(q.expires))}</span>` : ''}</div>
   <div class="c">${logo ? `<div class="them"><img src="${logo}" alt="${esc(cl.company || 'Client')} logo"></div>` : ''}<h1 class="${tight(A ? 'It’s lit.' : h)}">${A ? `It’s lit${fn ? `, ${esc(fn)}` : ''}.` : esc(h)}</h1>
   <p>${A ? 'Your quote is accepted. Brandon will reach out about next steps.' : `${fn ? esc(fn) + ', here’s' : 'Here’s'} your plan${q.title ? ': ' + esc(q.title.replace(/[.\s]+$/, '')) : ''}.`}</p>
-  <div class="qbtn">${A ? '<button type="button" class="go" data-pdf>Download your signed copy</button><button type="button" data-go="lines">See the quote</button>' : `${o.closed ? '' : '<button type="button" class="go" data-go="act">Accept this quote</button>'}<button type="button" data-go="lines">See it line by line</button>`}</div></div></div></section>
+  <div class="qbtn">${A ? `<button type="button" class="go" data-pdf>Download your ${A.manual ? '' : 'signed '}copy</button><button type="button" data-go="lines">See the quote</button>` : `${o.closed ? '' : '<button type="button" class="go" data-go="act">Accept this quote</button>'}<button type="button" data-go="lines">See it line by line</button>`}</div></div></div></section>
   <section class="price"><div class="w"><div class="pg" style="--m:${P.length - 1}">${P.map(([l, v, n], k) => `<div class="${k ? 'mo' : 'one'}"><span>${esc(l)}</span><b style="--c:${v.length}">${esc(v)}</b>${n ? `<em>${esc(n)}</em>` : ''}</div>`).join('')}</div>${c.saved ? `<p class="sv">${saveLabel('You save', c)}: ${money(c.saved)}</p>` : ''}</div></section>
   ${L.big && its.length ? `<section class="acc">${its.map(chapter).join('')}</section>` : ''}
   <section class="pay"><div class="w"><h2>${esc(payHead(q, c))}</h2>${!c.fin && q.terms?.id === 'custom' && q.terms.custom ? `<p class="cu">${nl(q.terms.custom)}</p>` : ''}${sch.length ? `<ol class="path" style="--n:${sch.length};--c:${Math.max(...sch.map((x) => x[1].length))}">${sch.map(([l, v]) => `<li><span>${esc(l)}</span><b>${esc(v)}</b></li>`).join('')}</ol>` : ''}</div></section>
@@ -342,9 +342,11 @@ const unzip = async (s) => new TextDecoder().decode(await pipe(unb64(s), new Dec
 // Uploaded pictures ride along after a "~". They aren't signed: the quote names each one by its fingerprint.
 const pack = async (json, sig, pics) => sig + '.' + (await zip(json)) + (pics && Object.keys(pics).length ? '~' + (await zip(JSON.stringify(pics))) : '');
 const unpack = async (s) => { const [a, b] = s.slice(65).split('~'); return { sig: s.slice(0, 64), json: await unzip(a), pics: b ? await unzip(b) : '' }; };
+/** The day of an acceptance Brandon entered himself. It has no real time of day. */
+const markDay = (a) => new Date(a.at).toLocaleDateString('en-US', { timeZone: 'America/Chicago', dateStyle: 'long' });
 const hash = async (t) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map((x) => x.toString(16).padStart(2, '0')).join('').slice(0, 32);
 const newId = () => b64(crypto.getRandomValues(new Uint8Array(16)));
 const link = (id) => `${SITE}/quote?q=${id}`;
 
-window.QK = { ICONS, PLANS, icon, safeUrl, showUrl, extras, bigLabel, billed, termsName, mailRows, saveLabel, SITE, APP, SERVICES, FREQ, PER, TERMS, DISC, esc, num, pos, cents, money, day, todayCT, addDays, calc, schedule, headline, sumRows, stdNotes, safeLogo, PICS, picOf, picSrc, spot, upPics, look, heroText, NOTE, hash, wire, watchBar, view, css, sign, pack, unpack, newId, link };
+window.QK = { ICONS, PLANS, icon, safeUrl, showUrl, extras, bigLabel, billed, termsName, mailRows, saveLabel, SITE, APP, SERVICES, FREQ, PER, TERMS, DISC, esc, num, pos, cents, money, day, todayCT, addDays, calc, schedule, headline, sumRows, stdNotes, safeLogo, PICS, picOf, picSrc, spot, upPics, look, heroText, NOTE, markDay, hash, wire, watchBar, view, css, sign, pack, unpack, newId, link };
 })();

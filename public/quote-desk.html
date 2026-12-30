@@ -15,7 +15,7 @@ p{color:#c9c2b9;max-width:36em;margin:0 0 16px;overflow-wrap:anywhere}a{color:#f
 .r{display:grid;grid-template-columns:2fr 1fr 2fr;gap:4px 20px;padding:16px 0;border-top:1px solid #3a343c;overflow-wrap:anywhere}.r b{display:block;color:#f6f2ec}.r span{color:#c9c2b9;font-size:15px}.r .s{font-weight:700;color:#ffae2b}
 @media(max-width:600px){h1{font-size:34px}.r{grid-template-columns:1fr}}
 </style></head><body><main id="m"><img src="/quote-kit/logo.png" alt="Because Marketing"><h1>One moment…</h1></main>
-<script src="/quote-kit/core.js?v=6"></script>
+<script src="/quote-kit/core.js?v=7"></script>
 <script>
 {
 // Opened by the Quotes tab of the command center, with a signed envelope after the #. Useless without one.
@@ -26,24 +26,27 @@ let pack = location.hash.slice(1), last = '';
 const word = { sent: 'Not opened yet', viewed: 'Opened', accepted: 'Accepted', expired: 'Expired', withdrawn: 'Withdrawn' };
 function list(qs) {
   const rows = [...qs].reverse().map((q) => `<div class="r"><div><b>${K.esc(q.client || 'No name')}</b><span>${K.esc(q.number)} · ${K.esc(q.total)}</span></div><div class="s">${word[q.status] || ''}</div>
-    <span>${q.accepted ? `${K.esc(q.accepted.name)}, ${K.esc(when(q.accepted.at))}` : q.views ? `${K.esc(q.views)} visit${q.views > 1 ? 's' : ''}, last ${K.esc(when(q.lastView))}` : `Online since ${K.esc(when(q.sentAt))}`}${q.reminders.length ? `<br>${new Set(q.reminders.map((r) => r.at)).size} reminder${new Set(q.reminders.map((r) => r.at)).size > 1 ? 's' : ''} sent` : ''}</span></div>`).join('');
+    <span>${q.accepted ? `${K.esc(q.accepted.name)}, ${K.esc(q.accepted.manual ? K.markDay(q.accepted) + ', marked by you' : when(q.accepted.at))}` : q.views ? `${K.esc(q.views)} visit${q.views > 1 ? 's' : ''}, last ${K.esc(when(q.lastView))}` : `Online since ${K.esc(when(q.sentAt))}`}${q.reminders.length ? `<br>${new Set(q.reminders.map((r) => r.at)).size} reminder${new Set(q.reminders.map((r) => r.at)).size > 1 ? 's' : ''} sent` : ''}</span></div>`).join('');
   m.innerHTML = `${logo}<h1>Quotes right now</h1>${rows || '<p>No quotes are online yet.</p>'}<div class="b"><button id="again" class="go">Refresh</button></div>`;
   document.getElementById('again').onclick = go;
 }
 async function go() {
   if (!pack) return say('Quote desk', 'Open this page from the Quotes tab in your command center.');
-  let e, j; try { e = await K.unpack(pack); j = JSON.parse(e.json); } catch (x) { return say('This link got cut off', 'Go back to the Quotes tab. Your quote is saved there, and Claude will put it online for you within a few minutes.'); }
+  let e, j; try { e = await K.unpack(pack); j = JSON.parse(e.json); } catch (x) { return say('This link got cut off', 'Go back to the Quotes tab. Your change is saved there, and Claude will finish it for you within the hour, 7 AM to 9 PM.'); }
   try { localStorage.setItem('bm-quote-owner', '1'); } catch (x) {}
   try {
     const r = await fetch(app, { method: 'POST', body: new URLSearchParams({ action: 'quote-do', json: e.json, sig: e.sig, ...(e.pics ? { pics: e.pics } : {}) }) }).then((x) => x.json());
     if (!r.ok) return say('That didn’t work', K.esc(r.error || 'Please try again from the Quotes tab.'));
     if (j.op === 'list') return list(r.quotes);
+    if (j.op === 'mark') return say(`${K.esc(r.number)} is marked as accepted`, 'Reminders have stopped. Nobody was emailed.');
+    if (j.op === 'unmark') return say(`${K.esc(r.number || 'The quote')} is open again`, 'It’s no longer marked as accepted. Nobody was emailed.');
+    if (j.op === 'remove') return say(`${K.esc(r.number || 'The quote')} is deleted`, 'The client’s link no longer works, and reminders have stopped.');
     if (j.op === 'withdraw') return say(`${K.esc(r.number || 'The quote')} is offline`, 'The link no longer shows the quote, and reminders have stopped.');
     const url = K.link(j.id), on = (j.quote.remind || {}).on && (r.emailedTo || j.quote.client?.email);
     say(`Quote ${K.esc(r.number)} is ${r.emailedTo ? 'sent' : 'online'}`, `${r.emailedTo ? `Emailed to ${K.esc(r.emailedTo)}. ` : 'Nobody was emailed. Share the link below. '}You’ll get an email when they open it and when they accept.${on ? ' Reminders are on.' : ''}${r.missing ? ' One of your uploaded pictures didn’t make it, so an ember picture shows in its place. Send it again to fix that.' : ''}</p><p><a href="${url}&preview=1">${url}</a>`,
       `<button class="go" id="copy">Copy client link</button><a href="${url}&preview=1">See what they see</a>`);
     document.getElementById('copy').onclick = async (ev) => { try { await navigator.clipboard.writeText(url); ev.target.textContent = 'Copied'; } catch (x) { ev.target.textContent = 'Select the link above'; } };
-  } catch (x) { console.error(x); say('Couldn’t reach the quote service', 'Your quote is saved in the Quotes tab. Try again now, or leave it: Claude picks it up within the hour, 7 AM to 9 PM.', '<button class="go" id="again">Try again</button>'); document.getElementById('again').onclick = go; }
+  } catch (x) { console.error(x); say('Couldn’t reach the quote service', 'Your change is saved in the Quotes tab. Try again now, or leave it: Claude picks it up within the hour, 7 AM to 9 PM.', '<button class="go" id="again">Try again</button>'); document.getElementById('again').onclick = go; }
 }
 go();
 history.replaceState(null, '', location.pathname); // the quote shouldn't stay in the address bar
