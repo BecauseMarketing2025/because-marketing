@@ -3,7 +3,7 @@ title: "How Much Does a Website Cost? Real Prices, Monthly Bills and a Calculato
 date: 2026-12-19T15:00:00.000Z
 updated: 2026-12-30T15:00:00.000Z
 excerpt: "A website can cost a few hundred dollars or tens of thousands. Here's what each price buys, what you'll pay every month after launch, and a calculator for your own site."
-description: "How much does a website cost in 2027? See DIY, freelancer and agency price ranges, monthly upkeep, what changes the price, and a free website cost calculator."
+description: "How much does a website cost in 2027? See typical U.S. agency prices, DIY costs, monthly upkeep, what changes the price, and a free website cost calculator."
 categories: ["getting-started", "marketing-strategy"]
 cover: "/blog/covers/how-much-does-a-website-cost-in-houston.jpg"
 minutes: 7
@@ -57,11 +57,9 @@ faq:
 </ul>
 <figure><img src="/blog/img/how-much-does-a-website-cost-in-houston/left-out.jpg" alt="Six things a low website price often leaves out: planning, writing, custom design, search setup, testing and aftercare." width="1800" height="1040" loading="lazy" decoding="async" /><figcaption>Ask about each of these before you compare prices.</figcaption></figure>
 <p>None of that makes a cheap site wrong. Just compare what's included, not only the price.</p>
-<h2>DIY, freelancer or agency?</h2>
+<h2>Do it yourself or hire an agency?</h2>
 <h3>Build it yourself: about $300 to $500 for the first year</h3>
 <p>That's <a href="https://www.upwork.com/resources/how-much-does-it-cost-to-build-website" target="_blank" rel="noopener">Upwork's 2026 estimate</a> for a basic site. Paid builder plans run from about <a href="https://www.wix.com/blog/how-much-does-a-website-cost" target="_blank" rel="noopener">$17 to $200 a month</a>. Your real cost is time: choosing a template, writing every word and learning enough about Google to be found. It's a fine way to test a new idea.</p>
-<h3>Hire a freelancer: about $300 to $15,000</h3>
-<p>The low end buys a template with your logo on it. The high end buys an experienced designer and a custom build. Ask who writes the words, who tests it on phones and who you call if the freelancer is busy or gone.</p>
 <h3>Hire an agency: about $100 to $149 an hour</h3>
 <p>For a custom site, that works out to about $4,500 and up. You're paying for a team: someone to plan it, write it, design it, build it and check it. It makes sense when the website has to bring in business.</p>
 <h2>What changes the price</h2>

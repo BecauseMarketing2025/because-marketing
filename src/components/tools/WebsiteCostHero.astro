@@ -3,7 +3,7 @@
 // It rests as a finished picture, plays once when seen and again on hover or tap. Same math as the calculator.
 import { WEB_COST as M } from '../../data/calculators';
 const money = (n: number) => '$' + n.toLocaleString('en-US');
-const range = (pages: number[], look: number, copy: number) => [0, 1].map((i) => money(Math.round((pages[i] * look * copy * M.rate.agency[i]) / 500) * 500)).join('–');
+const range = (pages: number[], look: number, copy: number) => [0, 1].map((i) => money(Math.round((pages[i] * look * copy * M.rate[i]) / 500) * 500)).join('–');
 // The last step is what the calculator shows when the page opens.
 const totals = [range(M.pages.one, M.look.template, M.copy.have), range(M.pages.few, M.look.template, M.copy.have), range(M.pages.few, M.look.custom, M.copy.have), range(M.pages.few, M.look.custom, M.copy.write)];
 const tags = [[500, 268, 'Home page'], [36, 0, 'More pages'], [524, 146, 'Design'], [-20, 196, 'Words']] as const;
