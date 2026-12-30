@@ -334,7 +334,7 @@ export const SERVICE_PAGES: ServicePage[] = [
 <li><strong>Explainer videos:</strong> how your product or process works, <a href="/services/explainer-videos">animated in the style that fits</a>.</li>
 <li><strong>Testimonials:</strong> real customers, real stories. Still the most persuasive video there is.</li>
 <li><strong>Short-form social:</strong> tips, behind the scenes and finished work, batched so you always have something to post.</li>
-<li><strong>Ads:</strong> scroll-stopping creative for Meta, YouTube and connected TV.</li>
+<li><strong>Ads:</strong> scroll-stopping creative for Meta, YouTube and connected TV. <a href="/commercials">Watch the commercials we’ve made</a>.</li>
 </ul>
 <p>Read <a href="/post/video-marketing-for-small-business">video marketing for business</a> for which video to make first, see our <a href="/services/explainer-videos">explainer videos</a>, or watch our <a href="/videos#film">client films</a>.</p>`,
       },

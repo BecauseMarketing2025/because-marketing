@@ -1,0 +1,83 @@
+---
+// Hero picture for /commercials: a commercial plays on a phone while its four beats light up one by one: a question, the product, the reveal, the address.
+// It rests as the finished picture (the last beat), plays once when seen and again on hover or tap.
+const beats = [['The hook', 'A question'], ['The story', 'One short line'], ['The reveal', 'All of it, lit up'], ['The address', 'Where to buy it']] as const;
+const cup = 'M-26-58h52l-6 112a8 8 0 0 1-8 8h-24a8 8 0 0 1-8-8Z';
+const flame = 'M0 26c-15 0-22-10-22-21 0-13 11-18 12-32 9 5 12 13 12 19 4-3 5-7 5-11 9 7 15 15 15 25 0 12-8 20-22 20Z';
+---
+<div class="cm" data-cm>
+  <svg viewBox="0 0 660 470" role="img" aria-label="A commercial playing on a phone, with its four parts lit up in order: the hook, the story, the reveal and the address.">
+    <defs>
+      <linearGradient id="cm-f" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff3b1f" /><stop offset=".5" stop-color="#ff6a13" /><stop offset="1" stop-color="#ffc24d" /></linearGradient>
+      <radialGradient id="cm-g"><stop offset="0" stop-color="#ff6a13" stop-opacity=".5" /><stop offset="1" stop-color="#ff6a13" stop-opacity="0" /></radialGradient>
+      <clipPath id="cm-c"><rect x="392" y="22" width="224" height="410" rx="26" /></clipPath>
+    </defs>
+    <ellipse cx="480" cy="230" rx="300" ry="250" fill="url(#cm-g)" />
+    <!-- the four beats -->
+    <path d="M52 70v294" stroke="rgba(255,255,255,.16)" stroke-width="4" stroke-linecap="round" />
+    <path class="cm-line" d="M52 70v294" stroke="url(#cm-f)" stroke-width="4" stroke-linecap="round" pathLength="100" />
+    {beats.map(([t, s], i) => { const y = 34 + i * 98; return (
+      <g class="cm-beat" data-beat={i}>
+        <rect class="cm-card" x="88" y={y} width="252" height="76" rx="16" />
+        <circle class="cm-dot" cx="52" cy={y + 38} r="17" /><text x="52" y={y + 44.5} text-anchor="middle" class="cm-num">{i + 1}</text>
+        <text x="110" y={y + 34} class="cm-t">{t}</text><text x="110" y={y + 58} class="cm-s">{s}</text>
+      </g>); })}
+    <!-- the phone -->
+    <rect x="382" y="12" width="244" height="430" rx="36" fill="#0e0c10" stroke="rgba(255,255,255,.34)" stroke-width="2" />
+    <g clip-path="url(#cm-c)">
+      <rect x="392" y="22" width="224" height="410" fill="#17110f" />
+      <g class="cm-shot" data-shot="0"><rect x="392" y="22" width="224" height="410" fill="#2a1712" /><text x="504" y="262" text-anchor="middle" class="cm-q">?</text><text x="504" y="336" text-anchor="middle" class="cm-cap">Which one</text><text x="504" y="364" text-anchor="middle" class="cm-cap" fill="#ffae2b">are you?</text></g>
+      <g class="cm-shot" data-shot="1"><rect x="392" y="22" width="224" height="410" fill="#33190e" /><circle cx="504" cy="236" r="96" fill="#ff8a1e" opacity=".28" /><g transform="translate(504 246) scale(1.5)"><path d="M12-60 20-92" stroke="#ddd" stroke-width="5" stroke-linecap="round" /><rect x="-29" y="-66" width="58" height="10" rx="5" fill="#8d8d92" /><path d={cup} fill="#0b0a0c" stroke="rgba(255,255,255,.4)" stroke-width="1.5" /><path d={flame} fill="url(#cm-f)" /></g><text x="504" y="84" text-anchor="middle" class="cm-cap">The show-off.</text></g>
+      <g class="cm-shot" data-shot="2"><rect x="392" y="22" width="224" height="410" fill="#0b0a0c" /><ellipse cx="504" cy="330" rx="130" ry="70" fill="url(#cm-g)" />{[-72, -24, 24, 72].flatMap((x) => [170, 296].map((y) => <g transform={`translate(${504 + x} ${y}) scale(.72)`}><path d="M12-60 18-82" stroke="#ddd" stroke-width="5" stroke-linecap="round" /><rect x="-29" y="-66" width="58" height="10" rx="5" fill="#8d8d92" /><path d={cup} fill="#141216" stroke="rgba(255,174,43,.7)" stroke-width="1.8" /><path d={flame} fill="url(#cm-f)" /></g>))}<text x="504" y="84" text-anchor="middle" class="cm-cap">All of them.</text></g>
+      <g class="cm-shot is-on" data-shot="3"><rect x="392" y="22" width="224" height="410" fill="#0b0a0c" /><ellipse cx="504" cy="190" rx="150" ry="130" fill="url(#cm-g)" /><g transform="translate(504 204) scale(1.35)"><path d="M12-60 20-92" stroke="#ddd" stroke-width="5" stroke-linecap="round" /><rect x="-29" y="-66" width="58" height="10" rx="5" fill="#8d8d92" /><path d={cup} fill="#141216" stroke="rgba(255,174,43,.8)" stroke-width="1.5" /><path d={flame} fill="url(#cm-f)" /></g><rect x="424" y="326" width="160" height="48" rx="24" fill="url(#cm-f)" /><text x="504" y="356" text-anchor="middle" class="cm-btn">Get yours</text><path d="m562 358 6 38 9-11 14-1Z" fill="#fff" stroke="#0b0a0c" stroke-width="2" stroke-linejoin="round" /></g>
+      <rect x="412" y="412" width="184" height="5" rx="2.5" fill="rgba(255,255,255,.25)" /><rect class="cm-bar" x="412" y="412" width="184" height="5" rx="2.5" fill="#ffae2b" />
+    </g>
+    <rect x="474" y="30" width="60" height="13" rx="6.5" fill="#0e0c10" />
+  </svg>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-cm]').forEach((root) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const shots = [...root.querySelectorAll('[data-shot]')], beats = [...root.querySelectorAll('[data-beat]')];
+    let busy = false;
+    const show = (k: number) => {
+      shots.forEach((s, i) => s.classList.toggle('is-on', i === k));
+      beats.forEach((b, i) => b.classList.toggle('is-off', i > k));
+    };
+    const play = () => {
+      if (busy) return;
+      busy = true; show(0);
+      root.classList.remove('is-playing'); void root.offsetWidth; root.classList.add('is-playing');
+      [1, 2, 3].forEach((k) => setTimeout(() => show(k), k * 1300));
+      setTimeout(() => { busy = false; root.classList.remove('is-playing'); }, 5200);
+    };
+    new IntersectionObserver((e, io) => { if (e[0].isIntersecting) { io.disconnect(); play(); } }, { threshold: 0.35 }).observe(root);
+    root.addEventListener('pointerenter', play);
+    root.addEventListener('click', play);
+  });
+</script>
+<style>
+  .cm { width: 100%; max-width: 660px; margin-inline: auto; }
+  .cm svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .cm-card { fill: #171114; stroke: #ff8a1e; stroke-width: 1.5; transition: stroke .35s, fill .35s; }
+  .cm-dot { fill: #ff8a1e; transition: fill .35s; }
+  .cm-num { font: 900 18px/1 var(--display); fill: #1a0800; transition: fill .35s; }
+  .cm-t { font: 850 23px/1 var(--display); fill: #fff; transition: fill .35s; }
+  .cm-s { font: 600 17px/1 var(--body); fill: #ffcf8a; transition: fill .35s; }
+  .cm-beat:global(.is-off) .cm-card { stroke: rgba(255, 255, 255, .18); fill: #120f12; }
+  .cm-beat:global(.is-off) .cm-dot { fill: #3a2f33; }
+  .cm-beat:global(.is-off) :is(.cm-num, .cm-t, .cm-s) { fill: rgba(255, 255, 255, .45); }
+  .cm-shot { opacity: 0; transition: opacity .25s; }
+  .cm-shot:global(.is-on) { opacity: 1; }
+  .cm-q { font: 900 170px/1 var(--display); fill: #ff8a1e; }
+  .cm-cap { font: 900 25px/1 var(--display); fill: #fff; }
+  .cm-cap[fill] { fill: #ffae2b; }
+  .cm-btn { font: 800 20px/1 var(--body); fill: #1a0800; }
+  .cm-line { stroke-dasharray: 100; }
+  .cm-bar { transform-box: fill-box; transform-origin: left; }
+  .cm:global(.is-playing) .cm-line { animation: cm-line 3.9s linear both; }
+  .cm:global(.is-playing) .cm-bar { animation: cm-bar 5.2s linear both; }
+  @keyframes cm-line { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+  @keyframes cm-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (max-width: 960px) { .cm { max-width: 460px; } }
+</style>

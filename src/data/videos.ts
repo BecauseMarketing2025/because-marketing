@@ -7,11 +7,13 @@
 //  - episode: full podcast interviews on other shows' YouTube channels (from data/press.ts).
 //  - explainer: explainer videos we built, self-hosted in public/gallery/explainers/. Also shown, grouped by style, on
 //             /services/explainer-videos (data/explainers.ts). The first ones there lead the page.
+//  - commercial: ads we made for our own shop, self-hosted in public/gallery/commercials/. Also shown on /commercials (vertical, so each
+//             needs a tall poster). Never name that folder "ads": ad blockers would hide it.
 //  - film:    client films from the galleries, self-hosted in public/gallery/ (made with Bedhead Marketing).
 // Only real facts: summaries come from the clip's own words, the episode's title and show, or the gallery caption.
 import { EPISODES } from './press';
 
-export type VideoKind = 'short' | 'episode' | 'film' | 'explainer';
+export type VideoKind = 'short' | 'episode' | 'film' | 'explainer' | 'commercial';
 export interface Video {
   slug: string;
   kind: VideoKind;
@@ -233,6 +235,18 @@ const FILMS: Video[] = [
     summary: 'Walkthrough of an interactive 3D showroom, where shoppers explore products in 3D.', next: { href: '/services/app-development', label: 'App development' } },
 ].map((v) => ({ ...v, kind: 'film' as const, date: '2026-12-20' }));
 
+const COMMERCIALS: Video[] = [
+  { slug: 'eight-tumblers-commercial', file: 'commercials/eight-tumblers.mp4', thumb: 'commercial-eight-tumblers.jpg', poster: 'commercial-eight-tumblers-tall.jpg', seconds: 28, title: 'Eight Tumblers. Which One Are You?',
+    summary: 'The romantic, the sunshine, the mystery, the flirt, the show-off, the troublemaker, the one who walks in, and the one who owns the place. In 28 seconds, all eight of our tumblers get a personality, and you get to pick yours.',
+    points: ['It opens with a question, so people stay to find their answer.', 'Every design gets one short line. Nobody has to remember a list of features.', 'All eight stand side by side at the end, right above the address.'], next: { href: '/shop#tumblers', label: 'Find your tumbler' } },
+  { slug: 'your-brand-on-fire-tumbler-commercial', file: 'commercials/your-brand-on-fire-tumbler.mp4', thumb: 'commercial-your-brand-on-fire-tumbler.jpg', poster: 'commercial-your-brand-on-fire-tumbler-tall.jpg', seconds: 22, title: 'Most Tumblers Just Hold Your Coffee',
+    summary: 'This one does the talking. A 22-second commercial for the Your Brand On Fire tumbler: set it on the conference table, and let them ask. The code in the video, TUMBLER15, works through January 31, 2027.',
+    points: ['It starts with what every other tumbler does, then breaks the rule.', 'It shows where you’d use it, not what it’s made of.', 'One offer, one code and one address close it out.'], next: { href: '/shop/your-brand-on-fire-tumbler', label: 'See the tumbler' } },
+  { slug: 'cant-ignore-a-fire-commercial', file: 'commercials/cant-ignore-a-fire.mp4', thumb: 'commercial-cant-ignore-a-fire.jpg', poster: 'commercial-cant-ignore-a-fire-tall.jpg', seconds: 21, title: 'Some Mornings Need a Fire',
+    summary: 'Some mornings need coffee. Some mornings need a fire. A 21-second commercial for the Can’t Ignore a Fire pajamas and matching mug, with a reveal that lights up out of the dark.',
+    points: ['Two short lines set the mood before you see a product name.', 'The products start as dark outlines, so you wait to see them.', 'It sells the pajamas and the mug together, as a set.'], next: { href: '/shop/lines/cant-ignore-a-fire', label: 'See the whole line' } },
+].map((v) => ({ ...v, kind: 'commercial' as const, vertical: true, date: '2026-12-30' }));
+
 const EXP = { href: '/services/explainer-videos', label: 'See all our explainer videos' };
 const EXPLAINERS: Video[] = [
   { slug: 'the-great-seo-reset', file: 'explainers/the-great-seo-reset.mp4', captions: '/gallery/explainers/the-great-seo-reset.vtt', thumb: 'explainer-great-seo-reset.jpg', seconds: 84, title: 'The Great SEO Reset: 3 Ways to Show Up in AI Answers',
@@ -321,8 +335,8 @@ const EXPLAINERS: Video[] = [
     points: ['Takes the product apart to show what’s inside.', 'Each layer is labeled with the job it does.'], next: EXP },
 ].map((v) => ({ ...v, kind: 'explainer' as const, date: '2026-12-28' }));
 
-export const VIDEOS: Video[] = [...EXPLAINERS, ...SHORTS, ...BGD, ...NEM, ...EPISODE_VIDEOS, ...FILMS];
-export const KIND_LABEL: Record<VideoKind, string> = { short: 'Podcast clip', episode: 'Full interview', film: 'Client film', explainer: 'Explainer video' };
+export const VIDEOS: Video[] = [...EXPLAINERS, ...COMMERCIALS, ...SHORTS, ...BGD, ...NEM, ...EPISODE_VIDEOS, ...FILMS];
+export const KIND_LABEL: Record<VideoKind, string> = { short: 'Podcast clip', episode: 'Full interview', film: 'Client film', explainer: 'Explainer video', commercial: 'Commercial' };
 /** Address of a self-hosted video, from the site root. */
 export const filePath = (v: Video) => (v.file!.startsWith('/') ? v.file! : `/gallery/${v.file}`);
 

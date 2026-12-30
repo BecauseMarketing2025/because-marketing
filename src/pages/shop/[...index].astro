@@ -7,6 +7,7 @@ import ShopRows from '../../components/ShopRows.astro';
 import LineTiles from '../../components/LineTiles.astro';
 import ViewSwitch from '../../components/ViewSwitch.astro';
 import Icon from '../../components/Icon.astro';
+import TumblerMatch from '../../components/TumblerMatch.astro';
 import GuideCard from '../../components/GuideCard.astro';
 import FAQ from '../../components/FAQ.astro';
 import { BLANKS, GROUPS, MENU, PRODUCTS, SHIPPING, SHOP, SHOP_FAQS, shopVisible, WALL, type Product } from '../../data/shop';
@@ -44,6 +45,7 @@ const faqs = SHOP_FAQS.filter((f) => !SHOP.live || !f.open);
         <h2 class="h2 wrap" id={`${g.id}-title`}>{g.name}</h2>
         <ShopRows items={g.items} on={/Shirts|Hoodies/.test(g.name) ? 'rack' : g.name === 'Hats' ? 'ground' : WALL[g.name] ? 'wall' : 'shelf'} across={WALL[g.name]} first={FIRST} models />
       </section>
+      {g.name === 'Mugs & drinkware' && <TumblerMatch />}
       {i === 0 && (
         <section class="shop__lines wrap" id="lines" aria-labelledby="lines-title">
           <h2 class="h2" id="lines-title">Shop by line</h2>

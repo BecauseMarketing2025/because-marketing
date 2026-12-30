@@ -25,7 +25,7 @@ const ld = [{
   name: v.title, description: v.summary, thumbnailUrl: [thumb], uploadDate: `${v.date}T12:00:00-06:00`,
   duration: isoDuration(v.seconds),
   ...(v.youtube ? { embedUrl: embedUrl(v), url: canonical(path) } : { contentUrl: fileUrl, url: canonical(path) }),
-  ...(v.kind === 'film' || v.kind === 'explainer' ? { creator: { '@type': 'Organization', name: 'Because Marketing', url: SITE.canonical } } : {}),
+  ...(v.kind === 'film' || v.kind === 'explainer' || v.kind === 'commercial' ? { creator: { '@type': 'Organization', name: 'Because Marketing', url: SITE.canonical } } : {}),
   ...(v.kind === 'short' || v.kind === 'episode' ? { actor: { '@type': 'Person', name: 'Brandon Bain', url: canonical('/about/brandon-bain') } } : {}),
   publisher: { '@type': 'Organization', name: 'Because Marketing', logo: { '@type': 'ImageObject', url: `${SITE.canonical}/logo.png` } },
 }];
@@ -48,6 +48,7 @@ const desc = `${v.summary.length > 150 ? v.summary.slice(0, 147).replace(/\s\S*$
         {v.points && <ul class="watch__pts">{v.points.map((p) => <li>{p}</li>)}</ul>}
         {v.kind === 'film' && <p class="watch__credit">Made with our sister company, Bedhead Marketing. {v.next.href !== '/services/video-production' && <>See our <a href={u('/services/video-production')}>Houston video production</a>.</>}</p>}
         {v.kind === 'explainer' && <p class="watch__credit">{v.sister && <>Made with our sister company, Bedhead Marketing. </>}Want one like this? See our <a href={u('/services/explainer-videos')}>explainer video service</a>.</p>}
+        {v.kind === 'commercial' && <p class="watch__credit">The person and the voice in this video were made with AI. The artwork on the products is ours. <a href={u('/commercials')}>See how we make commercials</a>.</p>}
         {v.kind === 'short' && <p class="watch__credit">From Brandon’s interview on {v.show}. <a href={u(`/videos/${fullEpisode(v)}`)}>Watch the full episode</a>.</p>}
         <div class="btn-row"><a class="btn btn--fire" href={u(v.next.href)}>{v.next.label} <Icon name="arrow" /></a><a class="btn btn--ghost" href={u('/videos')}>All videos</a></div>
       </div>

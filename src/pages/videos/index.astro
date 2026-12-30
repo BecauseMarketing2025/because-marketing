@@ -10,6 +10,7 @@ const img = (v: Video) => { const s = cardImg(v); return s.startsWith('http') ? 
 const crumbs = [{ name: 'Videos', href: path }];
 const groups: { kind: VideoKind; title: string; lead: string }[] = [
   { kind: 'explainer', title: 'Explainer videos', lead: 'Animated videos that make a product, a program or a process easy to understand.' },
+  { kind: 'commercial', title: 'Commercials', lead: 'Short ads we made for our own shop, built for phones first.' },
   { kind: 'short', title: 'Podcast clips', lead: 'One-minute lessons from Brandon’s interviews on Genuine Business Stories, BE Growth Driven and Nothing Else Mattress: niches, pricing, sales, teams, AI and building a business you still like running.' },
   { kind: 'episode', title: 'Full interviews', lead: 'Long-form podcast conversations with Brandon Bain on marketing, sales and growing a brand.' },
   { kind: 'film', title: 'Client films', lead: 'Product films, 3D animation and social video, made with our sister company, Bedhead Marketing.' },
@@ -25,7 +26,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Beca
       <div class="wrap">
         <p class="kicker">{KIND_LABEL[g.kind]}s</p>
         <h2 class="h2">{g.title}</h2>
-        <p class="muted" style="max-width:640px">{g.lead}{g.kind === 'film' && <> Want one for your business? See our <a href={u('/services/video-production')}>Houston video production</a>.</>}{g.kind === 'explainer' && <> <a href={u('/services/explainer-videos')}>Compare the styles and plan yours</a>.</>}</p>
+        <p class="muted" style="max-width:640px">{g.lead}{g.kind === 'film' && <> Want one for your business? See our <a href={u('/services/video-production')}>Houston video production</a>.</>}{g.kind === 'explainer' && <> <a href={u('/services/explainer-videos')}>Compare the styles and plan yours</a>.</>}{g.kind === 'commercial' && <> <a href={u('/commercials')}>See how we build one</a>.</>}</p>
         <ul class="vgrid">
           {VIDEOS.filter((v) => v.kind === g.kind).map((v) => (
             <li><a class="vcard" href={u(`/videos/${v.slug}`)}>

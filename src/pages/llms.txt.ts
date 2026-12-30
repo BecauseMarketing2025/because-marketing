@@ -31,7 +31,7 @@ export async function GET() {
   L.push(`- [Free marketing strategy guide](${canonical('/shop/marketing-strategy-guide')})`);
   L.push('', '## Case studies');
   LISTED.forEach((w) => L.push(`- [${w.client}](${canonical(`/portfolio/${w.slug}`)}): ${w.industry}${w.prototype ? ' (prototype build)' : ''}. ${w.summary}`));
-  L.push('', '## Videos', `- [All videos](${canonical('/videos')}): explainer videos, podcast clips, full interviews and client films`, `- [Social feed](${canonical('/social')}): every post we have shared on social media, no login needed`);
+  L.push('', '## Videos', `- [All videos](${canonical('/videos')}): explainer videos, commercials, podcast clips, full interviews and client films`, `- [Commercials](${canonical('/commercials')}): short product ads we made, and how each one is built`, `- [Social feed](${canonical('/social')}): every post we have shared on social media, no login needed`);
   VIDEOS.forEach((v) => L.push(`- [${v.title}](${canonical(`/videos/${v.slug}`)}): ${v.summary}`));
   L.push('', '## Articles');
   posts.forEach((p) => L.push(`- [${p.data.title}](${canonical(`/post/${p.id}`)}): ${p.data.description}`));

@@ -5,6 +5,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Fav from '../../components/Fav.astro';
 import ShopRows from '../../components/ShopRows.astro';
 import { getImage, Image } from 'astro:assets';
+import TumblerMatch from '../../components/TumblerMatch.astro';
 import ItemGallery from '../../components/ItemGallery.astro';
 import Icon from '../../components/Icon.astro';
 import { BLANKS, LINES, pricesNow, pricesWas, priceVaries, PRODUCTS, SAME_ART, SHIPPING, SHOP, shopOpen, shopVisible, WALL, type Product } from '../../data/shop';
@@ -121,6 +122,7 @@ const jsonLd = SHOP.live ? [productSchema(item)] : [];
     <p><b>{item.name}</b><span data-bar-price>{pricesNow(item)[start]}</span></p>
     <button class="btn btn--fire" type="button" data-bar-add>Add to cart</button>
   </div>
+  {item.blank === 'tumbler' && <TumblerMatch current={item.slug} />}
   <section class="more" aria-labelledby="more-title">
     <div class="wrap more__top"><h2 class="h2" id="more-title">More from the shop</h2><a class="link-arrow" href={u('/shop')}>See them all <Icon name="arrow" /></a></div>
     <ShopRows items={more} on={on} />
