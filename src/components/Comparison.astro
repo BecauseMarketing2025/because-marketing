@@ -1,7 +1,9 @@
 ---
+// The cartoon beside the headline says freelancer, agency (us) and big firm, so the table uses the same words.
 import Icon from './Icon.astro';
-const cols = ['Because Marketing', 'Freelancer', 'Agency', 'In-house team'];
-const short = ['Us', 'Freelancer', 'Agency', 'In-house'];
+import ExplainerPlayer from './ExplainerPlayer.astro';
+const cols = ['Because Marketing', 'Freelancer', 'Big firm', 'In-house team'];
+const short = ['Us', 'Freelancer', 'Big firm', 'In-house'];
 const rows: { label: string; vals: (string | boolean)[] }[] = [
   { label: 'Complete strategy (brand, web, leads, sales)', vals: [true, false, true, false] },
   { label: 'Senior-level expertise', vals: [true, 'Varies', true, 'Varies'] },
@@ -13,14 +15,19 @@ const rows: { label: string; vals: (string | boolean)[] }[] = [
 ---
 <section class="section cmp" aria-labelledby="cmp-title">
   <div class="wrap">
+    <div class="cmp__top">
     <div class="cmp__head">
       <p class="kicker" data-reveal>Why Because Marketing?</p>
       <h2 class="h2" id="cmp-title" data-reveal style="--d:1">Agency firepower.<br /><span class="fire-text">On your budget.</span></h2>
-      <p class="lead" data-reveal style="--d:2">Every business needs marketing. We built a model that fits your budget: senior expertise without the agency overhead or the cost of a full in-house team.</p>
+      <p class="lead" data-reveal style="--d:2">Every business needs marketing. We built a model that fits your budget: senior expertise without the big-firm overhead or the cost of a full in-house team.</p>
+    </div>
+    <div class="cmp__film" data-reveal style="--d:3">
+      <ExplainerPlayer slug="freelancer-agency-or-big-firm" />
+    </div>
     </div>
     <div class="cmp__scroll" data-reveal style="--d:2">
       <table class="cmp__table">
-        <caption class="sr-only">Because Marketing compared with freelancers, agencies and in-house teams</caption>
+        <caption class="sr-only">Because Marketing compared with freelancers, big firms and in-house teams</caption>
         <thead><tr><th scope="col"><span class="sr-only">Feature</span></th>{cols.map((c, i) => <th scope="col" class:list={{ us: i === 0 }}>{c}</th>)}</tr></thead>
         <tbody>
           {rows.map((r) => (
@@ -41,7 +48,11 @@ const rows: { label: string; vals: (string | boolean)[] }[] = [
   </div>
 </section>
 <style>
-  .cmp__head { max-width: 760px; margin-bottom: 40px; }
+  .cmp__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 60px); align-items: center; margin-bottom: 44px; }
+  .cmp__head { max-width: 760px; }
+  /* Beside the video, the headline is sized to stay on three lines. */
+  @media (min-width: 1041px) { .cmp__head .h2 { font-size: clamp(38px, 3.9vw, 56px); } .cmp__head .fire-text { white-space: nowrap; } }
+  @media (max-width: 1040px) { .cmp__top { grid-template-columns: minmax(0, 1fr); gap: 30px; } .cmp__film { max-width: 760px; } }
   .cmp__scroll { overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--bg-2); }
   .cmp__table { width: 100%; min-width: 680px; border-collapse: collapse; }
   /* Tablets: the feature names stay pinned on the left while the columns swipe. */
