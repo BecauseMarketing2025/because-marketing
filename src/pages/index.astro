@@ -29,7 +29,7 @@ import AeoCalc from '../components/calc/AeoCalc.astro';
 import MapPackCalc from '../components/calc/MapPackCalc.astro';
 import { SITE, STATS, SERVICES, TOOLS } from '../data/site';
 import { shopVisible } from '../data/shop';
-import { LISTED as WORK } from '../data/work';
+import { HOME_RAIL } from '../data/work';
 import { u } from '../data/url';
 import happyImg from '../assets/gallery/celebrate-logo.jpg';
 import bhDesk from '../assets/work/bedhead-marketing.jpg';
@@ -183,7 +183,7 @@ const process = [
       </div>
       <div class="work__rail" data-hscroll-rail>
         <ul class="work__track" data-hscroll-track>
-          {WORK.filter((w) => w.categories.includes('Website Design')).map((w, i) => (
+          {HOME_RAIL.map((w, i) => (
             <li class:list={['wc', { 'wc--bedhead': w.slug === 'bedhead-marketing' }]} style={`--i:${i}`}>
               <a href={u(`/portfolio/${w.slug}`)} class="wc__link">
                 <div class="wc__media">

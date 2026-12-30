@@ -125,6 +125,7 @@ export const WORK: CaseStudy[] = [
     badge: 'Just launched',
     categories: ['Website Design'],
     image: shot('austin-custom-pools'),
+    focus: '0% 50%', // narrow crops keep the headline
     mobileImage: shot('austin-custom-pools-mobile'),
     menuImage: shot('austin-custom-pools-menu'),
     video: true,
@@ -711,3 +712,13 @@ export const LISTED = WORK.filter((w) => !w.unlisted);
 export const PORTFOLIO = WORK.filter((w) => !w.unlisted || w.inPortfolio);
 
 export const workHref = (slug: string) => `/portfolio/${slug}`;
+
+/** The home page's case study rail: Austin Custom Pools leads and Elvaé takes its old third spot (Brandon, Dec 30 2026).
+ *  Menus, /websites and /portfolio keep the order above. The "From spark to fire" story shows the first one, because its
+ *  finished site flies down into the first card. */
+export const HOME_RAIL = (() => {
+  const list = LISTED.filter((w) => w.categories.includes('Website Design'));
+  const a = list.findIndex((w) => w.slug === 'elvae-sleep'), b = list.findIndex((w) => w.slug === 'austin-custom-pools');
+  [list[a], list[b]] = [list[b], list[a]];
+  return list;
+})();

@@ -457,7 +457,8 @@ function flight() {
   const fly = document.createElement('div');
   fly.className = 'flyer';
   fly.setAttribute('aria-hidden', 'true');
-  fly.innerHTML = '<div class="flyer__chrome"><i></i><i></i><i></i><span>elvaesleep.com</span></div><div class="flyer__view"><img alt="" decoding="async"></div>';
+  fly.innerHTML = '<div class="flyer__chrome"><i></i><i></i><i></i><span></span></div><div class="flyer__view"><img alt="" decoding="async"></div>';
+  fly.querySelector('.flyer__chrome span')!.textContent = $('.sf__u2', story)?.textContent || '';
   document.body.append(fly);
   const chrome = fly.firstElementChild as HTMLElement;
   const img = fly.querySelector('img')!;
@@ -485,7 +486,7 @@ function flight() {
     if (!(t > 0 && t < 1)) { if (on) { fly.classList.remove('is-on'); on = false; } return; }
     if (!on) {
       img.src = srcImg.currentSrc || srcImg.src;
-      const ti = media.querySelector('img'); if (ti) ti.loading = 'eager';
+      const ti = media.querySelector('img'); if (ti) { ti.loading = 'eager'; img.style.objectPosition = getComputedStyle(ti).objectPosition; }
       fly.classList.add('is-on'); on = true;
     }
     const a = frame.getBoundingClientRect(), b = media.getBoundingClientRect();
