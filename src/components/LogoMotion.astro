@@ -2,16 +2,18 @@
 // Logo animation section on the Brand page: our own animated logo (lib/logo-motion.ts) shown inside the places it gets used.
 // It moves on to the next place after each play until someone picks one. Everything is readable without the animation.
 import logo from '../data/logo-draw.json';
-import { Image } from 'astro:assets';
-import hall from '../assets/logo-motion/event-hall.jpg'; // an AI-made event hall with an empty screen; our animation plays on that screen
+import { Image, getImage } from 'astro:assets';
+import hall from '../assets/logo-motion/theater.jpg'; // Brandon's theater picture, with more ceiling and seats so it fills the square
+import fire from '../assets/logo-motion/theater-fire.jpg'; // the same screen without the logo; our animation is drawn over it
 import Icon from './Icon.astro';
 import { u } from '../data/url';
+const fireWall = await getImage({ src: fire, width: 1294, format: 'webp', quality: 82 });
 const art = JSON.stringify({ pieces: logo.pieces.map((p) => p.d), letters: logo.letters.map((l) => ({ d: l.d, fire: l.fire })) });
 const uses = [
   { k: 'video', t: 'Video openers and endings', d: 'The first and last seconds of an ad, a how-to or a podcast clip, so every video is clearly yours.' },
   { k: 'social', t: 'Social posts and stories', d: 'Movement stops a thumb. Cut it tall for reels and stories, square for the feed.' },
   { k: 'web', t: 'Websites and apps', d: 'A short moment while the page or app opens. Our own site starts this way.' },
-  { k: 'event', t: 'Trade shows and events', d: 'A loop for booth screens, stage walls and lobby TVs. On a very wide screen the name stacks big beside the mark.' },
+  { k: 'event', t: 'Trade shows and events', d: 'A loop for booth screens, stages, theaters and lobby TVs. On a very wide screen the name stacks big beside the mark.' },
   { k: 'email', t: 'Email signatures', d: 'A small, light loop. Some email apps show only one frame, so that frame has to be the finished logo.' },
 ];
 ---
@@ -25,9 +27,9 @@ const uses = [
       <p class="muted" data-reveal style="--d:2">A still logo tells people who you are. A moving one shows them. Ours starts as one small ember in the ashes. It grows into a fire, and a phoenix rises out of it. That is what we do for small businesses: find the ember and help it grow. Yours should tell your story.</p>
     </div>
     <div class="lm__grid">
-      <div class="lm__stage" data-stage data-k="video" role="img" aria-label="The Because Marketing logo animated: an ember glows in the ashes, grows into a fire, the letters BCM form in the flames, a phoenix opens its wings and the name rises underneath.">
+      <div class="lm__stage" data-stage data-k="video" data-fire={fireWall.src} role="img" aria-label="The Because Marketing logo animated: an ember glows in the ashes, grows into a fire, the letters BCM form in the flames, a phoenix opens its wings and the name rises underneath.">
         <div class="lm__frame" data-frame>
-          <Image class="lm__hall" src={hall} alt="" widths={[480, 800, 1086]} sizes="(max-width: 960px) 94vw, 720px" loading="lazy" />
+          <Image class="lm__hall" src={hall} alt="" widths={[480, 800, 1400]} sizes="(max-width: 960px) 94vw, 720px" loading="lazy" />
           <div class="lm__bar" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
           <div class="lm__mail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <div class="lm__screen" data-screen><canvas data-canvas></canvas></div>
@@ -58,7 +60,9 @@ const uses = [
     const draw = logoMotion(canvas, JSON.parse(q('[data-art]').textContent!));
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-motion');
     let t = REST, w = 0, h = 0, dpr = 1, want = !still, seen = false, run = false, prev = 0, auto = true, i = 0, busy = false;
-    const paint = () => { if (!w) return; draw(t, w, h, dpr); lines.forEach((l) => { l.style.transform = `scaleX(${(Math.min(t, LOOP) / LOOP).toFixed(4)})`; }); };
+    const wall = new Image(); // the theater screen's fire, fetched when the section comes near
+    wall.onload = () => paint();
+    const paint = () => { if (!w) return; draw(t, w, h, dpr, stage.dataset.k === 'event' ? wall : undefined); lines.forEach((l) => { l.style.transform = `scaleX(${(Math.min(t, LOOP) / LOOP).toFixed(4)})`; }); };
     const size = () => {
       w = screen.clientWidth; h = screen.clientHeight; dpr = Math.min(2, devicePixelRatio || 1);
       const a = Math.round(w * dpr), b = Math.round(h * dpr);
@@ -94,6 +98,7 @@ const uses = [
     new ResizeObserver(size).observe(screen);
     let first = true;
     new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; if (seen && first && want) { first = false; t = 0; } sync(); }, { threshold: 0.3 }).observe(stage);
+    new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { wall.src = stage.dataset.fire!; q<HTMLImageElement>('.lm__hall').loading = 'eager'; o.disconnect(); } }, { rootMargin: '600px' }).observe(stage);
     size(); sync();
   });
 </script>
@@ -127,10 +132,10 @@ const uses = [
   .lm__bar b { flex: 1; max-width: 56%; height: 16px; margin-inline: auto; border-radius: 9px; background: rgba(255, 255, 255, .1); }
   [data-k='web'] .lm__screen { aspect-ratio: 16 / 10.4; border-radius: 0 0 11px 11px; }
 
-  /* The photo is square and fills the stage; the canvas sits exactly on its empty screen. */
-  [data-k='event'] .lm__frame { position: absolute; left: 0; top: 50%; width: 100%; aspect-ratio: 1; margin-top: -50%; border-radius: 0; box-shadow: none; }
+  /* The photo is square and fills the stage; the canvas sits exactly on its screen, whose outline is drawn in lib/logo-motion.ts. */
+  [data-k='event'] .lm__frame { position: absolute; left: 0; top: 50%; width: 100%; aspect-ratio: 1; margin-top: -53%; border-radius: 0; box-shadow: none; }
   [data-k='event'] .lm__hall { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
-  [data-k='event'] .lm__screen { position: absolute; left: 4.2%; top: 21.3%; width: 91.8%; height: 37.6%; aspect-ratio: auto; border-radius: 0; }
+  [data-k='event'] .lm__screen { position: absolute; left: 3.786%; top: 31.071%; width: 92.429%; height: 38.571%; aspect-ratio: auto; border-radius: 0; background: none; }
 
   [data-k='email'] .lm__frame { width: 78%; padding: 7% 7% 6%; background: #fbf8f4; border-radius: 14px; display: grid; grid-template-columns: 34% 1fr; gap: 7% 6%; }
   [data-k='email'] .lm__mail { display: grid; gap: 11px; grid-column: 1 / -1; }
@@ -159,6 +164,6 @@ const uses = [
   .lm__uses strong { display: block; font-size: 16.5px; line-height: 1.3; color: #fff; }
   .lm__uses span { display: block; margin-top: 3px; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
   @media (max-width: 960px) { .lm__head, .lm__grid { grid-template-columns: 1fr; } }
-  @media (max-width: 760px) { .lm__stage { aspect-ratio: 1; } [data-k='social'] .lm__frame { height: 94%; padding: 6px; border-radius: 26px; } [data-k='social'] .lm__screen { border-radius: 21px; } [data-k='social'] .lm__story { inset: 15px 18px auto; } }
+  @media (max-width: 760px) { .lm__stage { aspect-ratio: 1; } [data-k='event'] .lm__frame { margin-top: -50%; } [data-k='social'] .lm__frame { height: 94%; padding: 6px; border-radius: 26px; } [data-k='social'] .lm__screen { border-radius: 21px; } [data-k='social'] .lm__story { inset: 15px 18px auto; } }
   @media (prefers-reduced-motion: reduce) { .lm__frame { transition: none; } }
 </style>

@@ -83,13 +83,28 @@ export function logoMotion(canvas: HTMLCanvasElement, art: LogoArt) {
     for (let i = 0; i < 12; i++) glow(GX + (rnd(i, 41) - 0.5) * 210, GY + 6 - 16 * rnd(i, 42), 9 + 8 * rnd(i, 43), a * (0.35 + 0.35 * Math.sin(t * (2 + 3 * rnd(i, 44)) + i * 2)));
   };
 
-  return function draw(time: number, w: number, h: number, dpr = 1) {
+  // The theater screen: its outline (the top edge bows) and its fire, a photo stretched slowly upward in two overlapping passes so the flames keep moving.
+  const EDGE = [[18, 7], [90, 17], [170, 26], [250, 33], [330, 39], [450, 46], [650, 53], [900, 57], [1130, 55], [1278, 47], [1288, 532], [6, 532]].map(([x, y]) => [x / 1294, y / 540]);
+  const theater = (t: number, W: number, H: number, fire: HTMLImageElement) => {
+    c.clearRect(0, 0, W, H);
+    c.beginPath(); EDGE.forEach(([x, y]) => c.lineTo(x * W, y * H)); c.closePath(); c.clip();
+    c.fillStyle = '#060506'; c.fillRect(0, 0, W, H);
+    const up = ease(at(t, 2.2, 4.4)) * (1 - ease(at(t, 9.2, 10.6))); if (up <= 0 || !fire.complete || !fire.naturalWidth) return;
+    const bottom = H * 0.988, rise = (p: number, a: number) => { const k = 1 + 0.07 * p; c.globalAlpha = a; c.drawImage(fire, 0, bottom - bottom * k, W, H * k); };
+    const p = (t / 2.75) % 1, q = (p + 0.5) % 1;
+    rise(p, 1); rise(q, 1 - Math.abs(2 * q - 1));
+    c.globalCompositeOperation = 'lighter'; rise(q, 0.1 + 0.09 * Math.sin(t * 9.1) * Math.sin(t * 5.3)); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+    if (up < 1) { const y = H * (1.25 - 1.6 * up), g = c.createLinearGradient(0, y - H * 0.1, 0, y + H * 0.35); g.addColorStop(0, 'rgba(6,5,6,1)'); g.addColorStop(1, 'rgba(6,5,6,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+  };
+
+  return function draw(time: number, w: number, h: number, dpr = 1, fireWall?: HTMLImageElement) {
     const t = ((time % LOOP) + LOOP) % LOOP, wide = w / h > 2;
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
-    c.fillStyle = '#0b0a0c'; c.fillRect(0, 0, canvas.width, canvas.height);
+    c.save();
+    if (fireWall) theater(t, canvas.width, canvas.height, fireWall); else { c.fillStyle = '#0b0a0c'; c.fillRect(0, 0, canvas.width, canvas.height); }
     // Fit: the stacked logo, or the official horizontal logo (BECAUSE above MARKETING, right of the mark) on very wide screens.
     const bw = wide ? 3063 : 853, bh = wide ? 1266 : 1352;
-    const s = Math.min((w * (wide ? 0.88 : 0.8)) / bw, (h * (wide ? 0.82 : 0.74)) / bh) * dpr;
+    const s = fireWall ? (w * 0.5634 * dpr) / bw : Math.min((w * (wide ? 0.88 : 0.8)) / bw, (h * (wide ? 0.82 : 0.74)) / bh) * dpr;
     // The camera starts close to the ember, pulls back as the fire grows, and returns at the end.
     const near = 1 - ease(at(t, 1.0, 3.3)) + ease(at(t, 9.7, LOOP)), z = s * (1 + 1.5 * near + 0.03 * at(t, 3.3, 9.2));
     const fx = bw / 2 + (GX - bw / 2) * near, fy = bh / 2 + (GY - 90 - bh / 2) * near;
@@ -172,6 +187,6 @@ export function logoMotion(canvas: HTMLCanvasElement, art: LogoArt) {
       const x = rnd(i, 11) * 853, y = 1266 * rnd(i, 13), e = q * q;
       glow(x + (GX - x) * e * 0.8 + Math.sin(q * 6 + i) * 30, y + (GY - y) * e, 10 + 20 * rnd(i, 14), Math.sin(q * Math.PI) * 0.8);
     }
-    c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+    c.restore(); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
   };
 }
