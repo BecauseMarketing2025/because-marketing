@@ -21,7 +21,7 @@ export const EPISODES: Episode[] = [
     youtube: 'CJKZbNbBU7Y', url: 'https://www.youtube.com/watch?v=CJKZbNbBU7Y' },
   { show: 'Bedding News Now', title: 'Bedhead Marketing’s Brandon Bain on strategic marketing', date: '2024-07-08', minutes: 12,
     youtube: 'T3BAfFNCLZg', url: 'https://www.youtube.com/watch?v=T3BAfFNCLZg' },
-  { show: 'Nothing Else Mattress', title: 'Brandon Bain', date: '2024-05-20', minutes: 46,
+  { show: 'Nothing Else Mattress', host: 'Kelly Charles', title: 'Brandon Bain', date: '2024-05-20', minutes: 46,
     youtube: 'GIwJ6sBqCWo', url: 'https://www.youtube.com/watch?v=GIwJ6sBqCWo' },
   { show: 'BE Growth Driven', title: 'Niche Marketing Insights From Bedhead Marketing', date: '2024-05-04', minutes: 38,
     youtube: 'jRul8kyRx4g', url: 'https://www.youtube.com/watch?v=jRul8kyRx4g' },

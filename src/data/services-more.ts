@@ -242,6 +242,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: 'marketing-consulting',
+    clips: { kicker: 'In Brandon’s words', title: 'Good ideas need <span class="fire-text">a date and an owner.</span>', lead: 'Two short clips on staying ahead of the competition and getting the idea done.', slugs: ['never-leave-the-scene-of-a-good-idea', 'what-would-put-us-out-of-business'] },
     film: { slug: 'marketing-consulting-explainer', kicker: 'Watch: 46 seconds', title: 'Are you throwing darts <span class="fire-text">with a blindfold on?</span>',
       text: 'You’re doing a lot of marketing, but you can’t tell what’s working. Here’s what guessing costs you, and how we build a plan and run it with you.' },
     name: 'Marketing Consulting',

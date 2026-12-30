@@ -3,7 +3,7 @@
 // Kinds:
 //  - short:   Brandon's podcast clips on the Because Marketing YouTube channel (@BecauseMarketing).
 //             Only add a clip once it is public on YouTube (ids read from the channel's Shorts tab),
-//             or self-host it (the BE Growth Driven clips, My First Client Quit).
+//             or self-host it (the BE Growth Driven and Nothing Else Mattress clips, My First Client Quit).
 //  - episode: full podcast interviews on other shows' YouTube channels (from data/press.ts).
 //  - explainer: explainer videos we built, self-hosted in public/gallery/explainers/. Also shown, grouped by style, on
 //             /services/explainer-videos (data/explainers.ts). The first ones there lead the page.
@@ -137,6 +137,41 @@ const BGD: Video[] = [
     next: { href: '/services/video-production', label: 'Video, 3D & graphic design' } },
 ].map((v) => ({ ...v, kind: 'short' as const, vertical: true, date: '2026-12-27', show: 'BE Growth Driven', host: 'Joel Buhr' }));
 
+// Clips from Nothing Else Mattress with Kelly Charles. Self-hosted like the BE Growth Driven clips.
+const NEM: Video[] = [
+  { slug: 'my-first-client-lost-his-only-client', file: 'podcast/my-first-client-lost-his-only-client.mp4', poster: 'podcast-my-first-client-lost-his-only-client-tall.jpg', seconds: 40, title: 'My First Client Lost His Only Client',
+    summary: 'A buddy promised Brandon several grand a month to be his first marketing client. The week Brandon opened the business, that buddy lost his only account. Brandon never got one paycheck from him, had never held a marketing job and said, “I can do it.”',
+    points: ['The first client was gone the week the business opened.', 'No marketing class, no marketing job, just “I can do it.”'],
+    next: { href: '/about/brandon-bain', label: 'Meet Brandon Bain' } },
+  { slug: 'dont-just-take-the-order', file: 'podcast/dont-just-take-the-order.mp4', poster: 'podcast-dont-just-take-the-order-tall.jpg', seconds: 38, title: 'Don’t Just Take the Order',
+    summary: 'When someone walks in asking for something by name, you can ring it up, or you can first make sure they’re getting it for the right reasons. Brandon explains why we run our agency the second way.',
+    points: ['Make sure it’s right for them before you sell it.', 'Know your expertise well enough to do more than take an order.'],
+    next: { href: '/services/sales-training', label: 'Sales training' } },
+  { slug: 'newborn-twins-and-a-6m-deal-gone', file: 'podcast/newborn-twins-and-a-6m-deal-gone.mp4', poster: 'podcast-newborn-twins-and-a-6m-deal-gone-tall.jpg', seconds: 44, title: 'Newborn Twins and a $6 Million Deal, Gone',
+    summary: 'Newborn twins, a more expensive house and a $6 million a year account Brandon had worked on for four months. When the first order came in, the company he worked for was insolvent and couldn’t fill it.',
+    points: ['Four months of work went into landing the account.', 'The company became insolvent and couldn’t fill the first order.', '“How are we going to feed the babies?”'],
+    next: { href: '/about/brandon-bain', label: 'Meet Brandon Bain' } },
+  { slug: 'first-seek-to-understand', file: 'podcast/first-seek-to-understand.mp4', poster: 'podcast-first-seek-to-understand-tall.jpg', seconds: 28, title: 'First Seek to Understand, Then to Be Understood',
+    summary: 'Salespeople want to be understood first: how smart they are, and why you need to listen. Take the opposite approach and customers feel heard, feel like you care, and trust you.',
+    points: ['Understand your customer before you explain yourself.', 'People who feel heard are more likely to trust you.'],
+    next: { href: '/services/sales-training', label: 'Sales training' } },
+  { slug: 'you-only-have-to-work-half-days', file: 'podcast/you-only-have-to-work-half-days.mp4', poster: 'podcast-you-only-have-to-work-half-days-tall.jpg', seconds: 18, title: 'You Only Have to Work Half Days',
+    summary: 'However long you think it’s going to take, double it, triple it, quadruple it. Brandon says entrepreneurship is great because you only have to work half days: any 12 hours of the day you want.',
+    next: { href: '/about/brandon-bain', label: 'Meet Brandon Bain' } },
+  { slug: 'what-would-put-us-out-of-business', file: 'podcast/what-would-put-us-out-of-business.mp4', poster: 'podcast-what-would-put-us-out-of-business-tall.jpg', seconds: 31, title: 'What Would Put Us Out of Business?',
+    summary: 'Brandon is always asking what the next company that could put us out of business would look like, what they’d be doing, and how we do it first. It’s how we look for the next big way to support our partners.',
+    points: ['Picture the company that could beat you.', 'Ask what they’d be doing, then how you can do it.'],
+    next: { href: '/services/marketing-consulting', label: 'Marketing consulting' } },
+  { slug: 'the-good-kind-of-stress', file: 'podcast/the-good-kind-of-stress.mp4', poster: 'podcast-the-good-kind-of-stress-tall.jpg', seconds: 35, title: 'The Good Kind of Stress',
+    summary: 'Overwhelmed with orders? Brandon remembers when it was stressful because there weren’t any. Having your back against the wall isn’t just character building, it’s character revealing, and it gives you a reference point for the next hard thing.',
+    points: ['Hard times give you a reference point.', 'Getting through something difficult builds the muscle for what’s next.'],
+    next: { href: '/about/brandon-bain', label: 'Meet Brandon Bain' } },
+  { slug: 'never-leave-the-scene-of-a-good-idea', file: 'podcast/never-leave-the-scene-of-a-good-idea.mp4', poster: 'podcast-never-leave-the-scene-of-a-good-idea-tall.jpg', seconds: 18, title: 'Never Leave the Scene of a Good Idea',
+    summary: 'Not without some action toward getting it done. Write it down, put a date on it and make it somebody’s job.',
+    points: ['Write it down.', 'Set a date you want it done by.', 'Assign it to somebody.'],
+    next: { href: '/services/marketing-consulting', label: 'Marketing consulting' } },
+].map((v) => ({ ...v, kind: 'short' as const, vertical: true, date: '2026-12-30', show: 'Nothing Else Mattress', host: 'Kelly Charles' }));
+
 const slugify = (s: string) => s.toLowerCase().replace(/[’'.!()&]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const EP_SLUGS: Record<string, string> = {
   twgPHRou8wk: FULL_GBS,
@@ -159,6 +194,11 @@ const EP_EXTRA: Record<string, Partial<Video>> = {
     host: 'Joel Buhr',
     summary: 'Brandon Bain joins Joel Buhr on BE Growth Driven for 38 minutes on picking a niche, keeping a team aligned, AI in marketing, networking and why 10x is easier than 2x. Our BE Growth Driven clips are cut from this episode.',
     points: ['Why a clear niche brings clients to you', 'Open communication and action plans that stick', 'AI as a tool for marketers', 'Following up after networking events'],
+  },
+  GIwJ6sBqCWo: {
+    host: 'Kelly Charles',
+    summary: 'Brandon Bain joins Kelly Charles on Nothing Else Mattress for 46 minutes on losing his first client, a $6 million deal that fell apart, earning a customer’s trust and planning for what’s next. Our Nothing Else Mattress clips are cut from this episode.',
+    points: ['Starting an agency with no marketing background', 'Why you shouldn’t just take the order', 'Seeking to understand before being understood', 'Asking what would put you out of business'],
   },
 };
 const EPISODE_VIDEOS: Video[] = EPISODES.filter((e) => e.youtube).map((e) => ({
@@ -281,7 +321,7 @@ const EXPLAINERS: Video[] = [
     points: ['Takes the product apart to show what’s inside.', 'Each layer is labeled with the job it does.'], next: EXP },
 ].map((v) => ({ ...v, kind: 'explainer' as const, date: '2026-12-28' }));
 
-export const VIDEOS: Video[] = [...EXPLAINERS, ...SHORTS, ...BGD, ...EPISODE_VIDEOS, ...FILMS];
+export const VIDEOS: Video[] = [...EXPLAINERS, ...SHORTS, ...BGD, ...NEM, ...EPISODE_VIDEOS, ...FILMS];
 export const KIND_LABEL: Record<VideoKind, string> = { short: 'Podcast clip', episode: 'Full interview', film: 'Client film', explainer: 'Explainer video' };
 /** Address of a self-hosted video, from the site root. */
 export const filePath = (v: Video) => (v.file!.startsWith('/') ? v.file! : `/gallery/${v.file}`);
@@ -292,7 +332,7 @@ export const cardImg = (v: Video) => (v.kind === 'short' ? `/videos/cards/${v.sl
 export const shareImg = (v: Video) => (v.kind === 'short' ? `/videos/cards/${v.slug}.jpg` : cardImg(v));
 export const thumbUrl = (v: Video, origin: string) => { const s = shareImg(v); return s.startsWith('http') ? s : `${origin}${s}`; };
 /** The full episode a podcast clip was cut from. */
-export const fullEpisode = (v: Video) => (v.show === 'BE Growth Driven' ? EP_SLUGS.jRul8kyRx4g : FULL_GBS);
+export const fullEpisode = (v: Video) => (v.show === 'BE Growth Driven' ? EP_SLUGS.jRul8kyRx4g : v.show === 'Nothing Else Mattress' ? EP_SLUGS.GIwJ6sBqCWo : FULL_GBS);
 export const embedUrl = (v: Video) => (v.youtube ? `https://www.youtube-nocookie.com/embed/${v.youtube}` : undefined);
 export const isoDuration = (s: number) => `PT${Math.floor(s / 60) ? `${Math.floor(s / 60)}M` : ''}${s % 60 ? `${s % 60}S` : ''}` || 'PT0S';
 export const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
