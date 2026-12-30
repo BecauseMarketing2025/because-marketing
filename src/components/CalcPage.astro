@@ -6,9 +6,9 @@ import CTA from './CTA.astro';
 import FAQ from './FAQ.astro';
 import ToolHero from './tools/ToolHero.astro';
 import { HEROES } from './tools/heroes';
-import Icon from './Icon.astro';
+import ToolCards from './tools/ToolCards.astro';
 import { TOOLS, SITE } from '../data/site';
-import { u, canonical } from '../data/url';
+import { canonical } from '../data/url';
 import QuickAnswer from './rich/QuickAnswer.astro';
 import Sections from './rich/Sections.astro';
 interface Props {
@@ -41,13 +41,11 @@ const ld = [
   <FAQ items={faqs} />
   <section class="section--tight">
     <div class="wrap">
-      <h2 class="h3">More free tools</h2>
-      <div class="grid grid-3">
-        {others.map((t) => <a class="card card--glow tl" href={u(t.href)}><span class="icon"><Icon name={t.icon} /></span><strong>{t.name}</strong><span class="muted">{t.blurb}</span></a>)}
-      </div>
+      <h2 class="h3 more">More free tools</h2>
+      <ToolCards cards={others} compact />
     </div>
   </section>
   <CTA {...cta} />
   <slot name="end" />
 </Base>
-<style>.tl { display: grid; gap: 10px; text-decoration: none; align-content: start; }</style>
+<style>.more { margin-bottom: 20px; }</style>
