@@ -13,6 +13,7 @@ import LogoWall from '../components/LogoWall.astro';
 import HeroReel from '../components/HeroReel.astro';
 import HeroMatch from '../components/HeroMatch.astro';
 import StoryScroll from '../components/StoryScroll.astro';
+import FireLine from '../components/FireLine.astro';
 import BuildStory from '../components/BuildStory.astro';
 import FilmStory from '../components/FilmStory.astro';
 import StoreRack from '../components/StoreRack.astro';
@@ -150,7 +151,9 @@ const process = [
       <p class="statement__text statement__text--body" data-words>Great businesses go unnoticed. Extraordinary products get outsold by ordinary ones. We exist to uncover what makes you different and give people a reason to care.</p>
       <p class="statement__text statement__text--punch" data-words>You built something worth believing in.<br />We help it catch fire.</p>
     </div>
-    <div class="statement__fade">
+    <div class="statement__fade" aria-hidden="true"></div>
+    <FireLine />
+    <div class="statement__skipbar">
       <a class="statement__skip" href="#story" data-skip-story>Skip ahead <span aria-hidden="true">↓</span></a>
     </div>
   </section>
@@ -618,6 +621,7 @@ const process = [
   .statement__fade { position: sticky; bottom: 0; z-index: 2; display: block; width: 100%; height: clamp(140px, 24vh, 260px); margin-bottom: calc(-1 * clamp(140px, 24vh, 260px)); pointer-events: none;
     background: linear-gradient(0deg, var(--bg) 0%, var(--bg) 14%, rgba(11, 10, 12, .8) 48%, rgba(11, 10, 12, 0) 100%); }
   /* Skip button rides along at the bottom of the screen while the statement scrolls. */
+  .statement__skipbar { position: sticky; bottom: 0; z-index: 4; height: 0; pointer-events: none; }
   .statement__skip { position: absolute; left: 50%; bottom: clamp(18px, 3vh, 32px); transform: translateX(-50%); pointer-events: auto; display: inline-flex; align-items: center; gap: 10px;
     padding: 11px 20px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(20, 18, 22, .7); backdrop-filter: blur(8px); color: var(--ink-2); font: 700 14px/1 var(--body); text-decoration: none; transition: color .3s, border-color .3s, box-shadow .3s; }
   .statement__skip span { color: var(--fire-3); display: inline-block; animation: skipBob 1.8s ease-in-out infinite; }

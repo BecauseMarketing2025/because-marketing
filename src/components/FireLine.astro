@@ -1,0 +1,45 @@
+---
+// A line of real-looking flames along the bottom of the screen while its section scrolls past.
+// The clip is flames on black, so the screen blend drops the black and the text shows through the fire.
+// Place it as a direct child, near the end, of a positioned section with overflow: clip.
+// The clip loads just before the section arrives and plays only while on screen. Reduced motion and
+// data saver get the still. It dies down as the section ends, so it never leaves a hard edge.
+import { u } from '../data/url';
+const V = 1; // raise when the clip changes
+---
+<div class="fireline" data-fireline aria-hidden="true" style={`--still:url(${u('/fire/fire-line.webp')}?v=${V})`}>
+  <video muted loop playsinline preload="none" tabindex="-1" data-src={`${u('/fire/fire-line.mp4')}?v=${V}`}></video>
+</div>
+
+<style>
+  .fireline { --fh: clamp(150px, 27vh, 320px); --o: 1; position: sticky; bottom: 0; z-index: 3; width: 100%; height: var(--fh); margin-bottom: calc(-1 * var(--fh)); pointer-events: none;
+    mix-blend-mode: screen; opacity: var(--o); }
+  .fireline.is-near { background: var(--still) 50% 100% / cover no-repeat; }
+  .fireline.is-playing { background: none; }
+  .fireline video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; opacity: 0; }
+  .fireline.is-playing video { opacity: 1; }
+  @media print { .fireline { display: none; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-fireline]').forEach((el) => {
+    const sec = el.parentElement!, v = el.querySelector('video')!;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-motion') || (navigator as any).connection?.saveData;
+    let raf = 0;
+    const fade = () => {
+      raf = 0;
+      const left = sec.getBoundingClientRect().bottom - innerHeight;
+      el.style.setProperty('--o', Math.max(0, Math.min(1, left / (innerHeight * 0.35))).toFixed(3));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(fade); };
+    v.addEventListener('playing', () => el.classList.add('is-playing'), { once: true });
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        el.classList.add('is-near');
+        fade();
+        addEventListener('scroll', onScroll, { passive: true });
+        if (!still) { if (!v.src) v.src = v.dataset.src!; v.play().catch(() => {}); }
+      } else { removeEventListener('scroll', onScroll); v.pause(); }
+    }, { rootMargin: '60% 0px' }).observe(sec);
+  });
+</script>
