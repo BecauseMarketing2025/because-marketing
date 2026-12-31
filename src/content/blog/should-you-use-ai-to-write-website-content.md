@@ -6,6 +6,7 @@ description: "Can you use AI to write website content? What Google's guidance sa
 categories: ["marketing-strategy", "marketing-cheat-codes"]
 cover: "/blog/covers/should-you-use-ai-to-write-website-content.jpg"
 minutes: 3
+video: "is-it-okay-to-use-ai-for-seo"
 takeaways:
   - "Google judges content by quality and purpose, not by whether a person or AI typed it."
   - "Mass-producing pages mainly to rank, by any method, can violate Google's scaled content abuse policy."
