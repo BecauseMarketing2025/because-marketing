@@ -38,6 +38,8 @@ window.quotePDF = async (q, o = {}) => {
 
   const para = (s, size, color, w = R - M, lh = 1.5) => { for (const l of wrap(s, w, size)) { room(size * lh); put(l, M, y, size, 'Inter', color); y += size * lh; } };
   const h2 = (s, keep = 60) => { y += 16; room(keep); put(s, M, y, 14.5, 'ArchivoBlack'); y += 14; };
+  const [v1, v2] = K.vsLines(q);
+  if (v1) { for (const l of wrap(v1, R - M, 13, 'InterBold')) { room(19); put(l, M, y, 13, 'InterBold', FIRE); y += 19; } if (v2) para(v2, 10, SUB); y += 10; }
   if (q.intro) { para(q.intro, 11, INK); y += 2; }
   h2('What’s included');
   for (const [k, i] of (q.items || []).entries()) {
