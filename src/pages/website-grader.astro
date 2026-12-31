@@ -1,5 +1,6 @@
 ---
 import CalcPage from '../components/CalcPage.astro';
+import ExplainerPlayer from '../components/ExplainerPlayer.astro';
 import WebsiteGrader from '../components/calc/WebsiteGrader.astro';
 const faqs = [
   { q: 'Is the website grader really free?', a: 'Yes. Enter your web address and you’ll see your grade and top fixes right away. You only give us an email if you want the full report sent to you.' },
@@ -16,4 +17,19 @@ const sections = [
 ---
 <CalcPage title="How does your <em>website score?</em>" seoTitle="Free Website Grader" path="/website-grader" kicker="Website grader" lead="Enter your web address. In about 30 seconds you’ll see a grade for speed, search and ease of use, and what to fix first." description="Free website grader for small businesses: enter your web address and get a grade for phone speed, search basics, ease of use and security, plus what to fix first." faqs={faqs} sections={sections} cta={{ title: 'Want help with that list?', text: 'Bring your grade to a free 15-minute call. We’ll tell you which fixes matter most for your business.' }}>
   <WebsiteGrader />
+  <section slot="after" class="section--tight" aria-labelledby="grader-film">
+    <div class="wrap grader-film">
+      <ExplainerPlayer slug="website-grader-explainer" />
+      <div>
+        <h2 class="h2" id="grader-film">Is there toilet paper on your shoe?</h2>
+        <p class="muted">When a website is slow or hard to read, people leave and nobody says a word. See what it costs you, and what to do about it, in 47 seconds.</p>
+      </div>
+    </div>
+  </section>
 </CalcPage>
+
+<style>
+  .grader-film { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; }
+  .grader-film .h2 { font-size: clamp(30px, 3.2vw, 46px); margin-bottom: 16px; }
+  @media (max-width: 900px) { .grader-film { grid-template-columns: minmax(0, 1fr); } }
+</style>
