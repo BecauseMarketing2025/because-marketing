@@ -101,3 +101,4 @@ faq:
 <p>Three yeses and you're in good shape, whether AI helped or not.</p>
 <h2>Start with one page</h2>
 <p>Pick the service you want more of and run its page through the five steps this week. For more on the writing itself, read <a href="/post/should-you-use-ai-to-write-website-content">Should You Use AI to Write Website Content?</a> If you want to show up inside AI answers as well, start with <a href="/post/how-to-show-up-in-ai-overviews-and-chatgpt">how to show up in AI Overviews and ChatGPT</a>. And if you'd like someone to handle all of it, that's what our <a href="/services/seo">SEO service</a> is for.</p>
+<p><em>We used AI to help research, draft and illustrate this article. Brandon Bain reviewed it before it went live.</em></p>
