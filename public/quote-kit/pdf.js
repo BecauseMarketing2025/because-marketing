@@ -70,6 +70,24 @@ window.quotePDF = async (q, o = {}) => {
   else {
     if (o.url) { put('Accept online', M, y, 12.5, 'ArchivoBlack', FIRE); d.setFont('InterBold', 'normal'); d.setFontSize(10); d.setTextColor(INK); d.textWithLink(o.url.replace('https://www.', ''), M, y + 16, { url: o.url }); y += 44; }
     d.setDrawColor('#8f877e'); d.line(M, y + 18, 300, y + 18); d.line(330, y + 18, R, y + 18); put('Signature and printed name', M, y + 31, 9, 'Inter', SUB); put('Date', 330, y + 31, 9, 'Inter', SUB); }
+  const cal = K.look(q).cal === 'off' ? null : K.roadmap(q);
+  if (cal) {
+    page(); put('Your roadmap', M, y, 14.5, 'ArchivoBlack'); y += 20; para(`${cal.span}. ${K.calNote(!!a)}`, 10, SUB); y += 6;
+    const mark = (e, x, yy, w, h, t, r = 2) => { d.setFillColor(e.color); d.roundedRect(x, yy, w, h, r, r, 'F'); if (t) put(String(e.no), x + (w > 12 ? 3.5 : w / 2), yy + h - 2, 6.5, 'InterBold', '#160600', w > 12 ? 'left' : 'center'); };
+    for (const e of cal.list) { const t = wrap(e.name + (e.of ? `, ${e.of}` : ''), 245, 10, 'InterBold'), w = wrap(e.words, 236, 9), h = Math.max(t.length * 13, w.length * 12) + 6; room(h); d.setFillColor(e.color); d.roundedRect(M, y - 9, 15, 13, 3, 3, 'F'); put(String(e.no), M + 7.5, y + .5, 8, 'InterBold', '#160600', 'center'); t.forEach((l, i) => put(l, M + 24, y + i * 13, 10, 'InterBold')); w.forEach((l, i) => put(l, R, y + i * 12, 9, 'Inter', SUB, 'right')); y += h; }
+    y += 14;
+    // Two months to a row. A week grows taller when it holds more.
+    const CW = 34, MW = CW * 7, G = R - M - 2 * MW, high = (w) => { const c = w.filter(Boolean); return Math.max(26, 13 + Math.max(...c.map((x) => x.bars.length)) * 10 + Math.max(...c.map((x) => Math.ceil(x.dots.length / 3))) * 11 + 3); };
+    for (let k = 0; k < cal.months.length; k += 2) {
+      const pair = cal.months.slice(k, k + 2), tall = Math.max(...pair.map((m) => 26 + m.weeks.reduce((s, w) => s + high(w), 0))); room(tall); const top = y;
+      pair.forEach((m, j) => {
+        const X = M + j * (MW + G); let v = top; put(m.name, X, v, 11, 'ArchivoBlack'); v += 14; K.WD.forEach((n, i) => put(n.slice(0, 3), X + i * CW + CW / 2, v, 7, 'Inter', SUB, 'center')); v += 5;
+        for (const w of m.weeks) { const h = high(w); w.forEach((c, i) => { if (!c) return; const x = X + i * CW; d.setDrawColor(LINE); d.setLineWidth(.6); d.rect(x, v, CW, h); put(String(c.d), x + 3.5, v + 8.5, 7, 'Inter', SUB); });
+          w.forEach((c, i) => { if (!c) return; const x = X + i * CW; c.bars.forEach((b, r) => { if (!b) return; const l = b.s ? 2 : 0; mark(b.e, x + l, v + 12 + r * 10, CW - l - (b.z ? 2 : 0), 8, b.no, 0); }); c.dots.forEach((e, r) => mark(e, x + 2 + (r % 3) * 10.3, v + 13 + c.bars.length * 10 + Math.floor(r / 3) * 11, 9.4, 9.4, true, 4.7)); }); v += h; }
+      });
+      y = top + tall + 14;
+    }
+  }
   const n = d.getNumberOfPages();
   for (let p = 1; p <= n; p++) { d.setPage(p); d.setDrawColor(LINE); d.setLineWidth(.8); d.line(M, H - 42, R, H - 42); put('Because Marketing  ·  Houston, TX  ·  281.940.4104  ·  becausemarketing.net', M, H - 27, 8.5, 'Inter', SUB); put(n > 1 ? `Quote ${q.number}, page ${p} of ${n}` : `Quote ${q.number}`, R, H - 27, 8.5, 'Inter', SUB, 'right'); }
   d.setProperties({ title: `Quote ${q.number} from Because Marketing`, author: 'Because Marketing' });

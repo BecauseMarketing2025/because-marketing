@@ -23,7 +23,7 @@ form :focus-visible{outline:3px solid #ff5a14!important;outline-offset:3px}.ck{d
 </style></head><body><div id="own"></div>
 <main id="m"><div class="msg"><img src="/quote-kit/logo.png" alt="Because Marketing"><p role="status">Opening your quote…</p></div></main>
 <noscript><p style="padding:24px">This page needs JavaScript. Please call us at 281.940.4104.</p></noscript>
-<script src="/quote-kit/core.js?v=7"></script>
+<script src="/quote-kit/core.js?v=8"></script>
 <script>
 {
 const K = window.QK, m = document.getElementById('m'), qs = new URLSearchParams(location.search), id = qs.get('q') || '';
@@ -91,7 +91,7 @@ const js = (src) => new Promise((ok, no) => { const s = document.createElement('
 async function pdf(b) {
   const was = b.textContent; b.disabled = true; b.textContent = 'Making your PDF…';
   try {
-    if (!window.quotePDF) { await js('/quote-kit/jspdf.js?v=4'); await js('/quote-kit/fonts.js?v=3'); await js('/quote-kit/pdf.js?v=3'); }
+    if (!window.quotePDF) { await js('/quote-kit/jspdf.js?v=5'); await js('/quote-kit/fonts.js?v=3'); await js('/quote-kit/pdf.js?v=5'); }
     const r = await window.quotePDF(data.quote, { accepted: data.accepted, url: data.accepted || data.expired ? '' : K.link(id) });
     const a = document.createElement('a'); a.href = URL.createObjectURL(r.blob); a.download = r.file; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     b.textContent = was;
