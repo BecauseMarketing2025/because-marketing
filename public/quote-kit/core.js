@@ -221,7 +221,73 @@ const spot = (i) => { const c = (v, d, a, b) => Math.min(b, Math.max(a, v === un
 const picHTML = (i, o) => { const s = picSrc(i, o), p = spot(i); return s ? `<span class="pic"><img src="${esc(s)}" alt="" style="object-position:${p.x}% ${p.y}%;transform-origin:${p.x}% ${p.y}%;transform:scale(${p.z})"></span>` : '<span class="pic no"></span>'; };
 /** The pictures Brandon uploaded that this quote uses. */
 const upPics = (q) => [...new Set((q.items || []).map(picOf).filter((p) => p[0] === 'u').map((p) => p.slice(2)))];
-const LOOK = { svc: 'none', lines: 'open', big: true };
+/* ---------- roadmap calendar ---------- */
+// Each line can hold a few sets of dates: { kind, start, end, days: [0-6, Sunday first], every: 1 or 2 weeks, label }.
+const CAL = { daily: 'Every day', weekly: 'Weekly', monthly: 'Monthly', once: 'One day' };
+const CALC = ['#ff8a3d', '#6cc4ff', '#ffd45e', '#7fe0a0', '#ff8fb3', '#b9a2ff', '#4fd8cc', '#ff7467', '#c8e86a', '#e8c9a8'];
+const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+// Days as whole numbers since 1970, so no time zone or clock change can move one.
+const dayN = (s) => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''), t = m && Date.UTC(+m[1], m[2] - 1, +m[3]); return m && new Date(t).toISOString().slice(0, 10) === s ? t / 864e5 : null; };
+const isoN = (n) => new Date(n * 864e5).toISOString().slice(0, 10);
+const dow = (n) => (n + 4) % 7;
+const monthsOn = (s, k) => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1 + k, Math.min(d, new Date(Date.UTC(y, m + k, 0)).getUTCDate()))).toISOString().slice(0, 10); };
+const and = (l) => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1]);
+/** What is wrong with a set of dates, in words, or ''. */
+function calBad(e) {
+  const a = dayN(e.start), z = dayN(e.end);
+  if (a === null) return e.kind === 'once' ? 'Pick a day.' : 'Pick a start date.';
+  if (e.kind === 'once') return '';
+  if (z === null) return 'Pick an end date.';
+  if (z < a) return 'The end date is before the start date.';
+  if (z - a > 1096) return 'Three years is the longest a set of dates can run.';
+  if (e.kind === 'weekly' && !(e.days || []).length) return 'Pick at least one weekday.';
+  return calDays(e).length ? '' : 'None of those weekdays fall between these dates.';
+}
+function calDays(e) {
+  const a = dayN(e.start), z = e.kind === 'once' ? a : dayN(e.end), o = [], days = (e.days || []).map(Number); if (a === null || z === null || z - a > 1096) return o;
+  let base = null; const D = +e.start.slice(8);
+  for (let n = a; n <= z; n++) {
+    if (e.kind === 'weekly') { if (!days.includes(dow(n))) continue; if (base === null) base = n - dow(n); if (+e.every === 2 && Math.floor((n - base) / 7) % 2) continue; }
+    else if (e.kind === 'monthly') { const t = new Date(n * 864e5); if (t.getUTCDate() !== Math.min(D, new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate())) continue; }
+    o.push(n);
+  }
+  return o;
+}
+const nth = (n) => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+/** "Every Tuesday, Jan 5 to Mar 30, 2027" */
+function calWords(e) {
+  const md = { month: 'short', day: 'numeric' }, full = { ...md, year: 'numeric' }; if (e.kind === 'once') return day(e.start, { weekday: 'long', ...full });
+  const days = [...new Set((e.days || []).map(Number))].sort(), two = +e.every === 2, names = and(days.map((d) => WD[d]));
+  const what = e.kind === 'weekly' ? (days.join('') === '12345' && !two ? 'Every weekday' : `Every ${two ? 'other week on ' : ''}${names}`) : e.kind === 'monthly' ? `Every month on the ${nth(+e.start.slice(8))}` : 'Every day';
+  return `${what}, ${day(e.start, e.start.slice(0, 4) === e.end.slice(0, 4) ? md : full)} to ${day(e.end, full)}`;
+}
+/** Everything on the calendar, or null when no line has dates. Lines saved with unfinished dates are left out. */
+function roadmap(q) {
+  const list = [];
+  (q.items || []).forEach((i) => (Array.isArray(i.cal) ? i.cal : []).forEach((e) => { if (!CAL[e.kind] || calBad(e)) return; const on = calDays(e), name = i.name || 'Service', label = String(e.label || '').trim(); list.push({ no: list.length + 1, color: CALC[list.length % CALC.length], bar: e.kind === 'daily', name: label || name, of: label && label !== name ? name : '', words: calWords(e), on: new Set(on), a: on[0], z: on[on.length - 1] }); }));
+  if (!list.length) return null;
+  const a = isoN(Math.min(...list.map((e) => e.a))), z = isoN(Math.max(...list.map((e) => e.z))), months = [];
+  for (let y = +a.slice(0, 4), m = +a.slice(5, 7) - 1; months.length < 60 && (y < +z.slice(0, 4) || (y === +z.slice(0, 4) && m < +z.slice(5, 7))); m === 11 ? (y++, m = 0) : m++) {
+    const f = Date.UTC(y, m, 1) / 864e5, l = Date.UTC(y, m + 1, 0) / 864e5, weeks = [];
+    for (let w = f - dow(f); w <= l; w += 7) { const ds = Array.from({ length: 7 }, (_, k) => (w + k >= f && w + k <= l ? w + k : null)), bars = list.filter((e) => e.bar && ds.some((n) => e.on.has(n)));
+      weeks.push(ds.map((n, k) => (n === null ? null : { d: n - f + 1, bars: bars.map((e) => (e.on.has(n) ? { e, s: n === e.a, z: n === e.z, x: n === l, no: n === e.a || !k || n === f } : null)), dots: list.filter((e) => !e.bar && e.on.has(n)) }))); }
+    months.push({ name: new Date(f * 864e5).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', year: 'numeric' }), weeks, any: list.some((e) => [...e.on].some((n) => n >= f && n <= l)) });
+  }
+  const [p, r] = [months[0].name, months[months.length - 1].name], span = p === r ? p : p.slice(-4) === r.slice(-4) ? `${p.slice(0, -5)} to ${r}` : `${p} to ${r}`;
+  return { list, months, span };
+}
+const calNote = (done) => (done ? 'These are the planned dates. We’ll tell you if any need to move.' : 'These are proposed dates. We’ll confirm them with you once you accept.');
+function calView(q, done) {
+  const r = look(q).cal === 'off' ? null : roadmap(q); if (!r) return '';
+  const mo = (m) => `<div class="cm"><h3>${m.name}</h3><div class="wk dn">${WD.map((d) => `<span>${d.slice(0, 3)}</span>`).join('')}</div>${m.weeks.map((w) => `<div class="wk">${w.map((c) => (c ? `<div class="dy"><span>${c.d}</span>${c.bars.map((b) => (b ? `<i class="br${b.s ? ' s' : ''}${b.z ? ' z' : b.x ? ' x' : ''}" data-n="${b.e.no}" style="--k:${b.e.color}">${b.no ? b.e.no : ''}</i>` : '<i class="br o"></i>')).join('')}${c.dots.length ? `<div class="ds">${c.dots.map((e) => `<i data-n="${e.no}" style="--k:${e.color}">${e.no}</i>`).join('')}</div>` : ''}</div>` : '<div class="dy x"></div>')).join('')}</div>`).join('')}</div>`;
+  const M = r.months, n = M.length > 5 ? 4 : M.length;
+  return `<section class="cal"><div class="w"><details data-cal${look(q).cal === 'closed' ? '' : ' open'}><summary><span><span class="h">Your roadmap.</span><span class="sm">${esc(r.span)}</span></span><span class="tg"><u class="a">Show</u><u class="z">Hide</u><i class="a">+</i><i class="z">−</i></span></summary>
+  <p class="cn">${calNote(done)}${r.list.length > 1 ? ' Tap a service to see just its days.' : ''}</p>
+  <ul class="key">${r.list.map((e) => `<li><button type="button" data-hl="${e.no}" aria-pressed="false"><i style="--k:${e.color}">${e.no}</i><span><b>${esc(e.name)}</b>${e.of ? `<em>${esc(e.of)}</em>` : ''}<em>${esc(e.words)}</em></span></button></li>`).join('')}</ul>
+  <div class="mos" aria-hidden="true">${M.slice(0, n).map(mo).join('')}</div>${M.length > n ? `<details class="mr"><summary><span class="a">Show ${M.length - n} more months</span><span class="z">Show fewer months</span></summary><div class="mos" aria-hidden="true">${M.slice(n).map(mo).join('')}</div></details>` : ''}</details></div></section>`;
+}
+
+const LOOK = { svc: 'none', lines: 'open', big: true, cal: 'open' };
 const look = (q) => ({ ...LOOK, ...(q.look || {}) });
 
 const first = (q) => String(q.client?.name || '').trim().split(/\s+/)[0] || '';
@@ -272,7 +338,7 @@ function view(q, o = {}) {
   ${its.map(line).join('') || '<p class="m none">No services added yet.</p>'}
   <div class="bt"><div class="fp"><h3>Payment terms</h3><p>${nl(termsName(q, c))}</p>${sch.length ? `<ul>${sch.map(([l, v]) => `<li>${esc(l)}: <b>${esc(v)}</b></li>`).join('')}</ul>` : ''}${q.notes ? `<h3>The fine print</h3><p>${nl(q.notes)}</p>` : ''}</div>
   <dl>${sumRows(q, c).map(([l, v, k]) => `<div class="${k}"><dt>${esc(l)}</dt><dd${k === 'tot' ? ` style="--c:${v.length}"` : ''}>${esc(v)}</dd></div>`).join('')}${c.commit !== null && c.commit !== c.total.month ? `<div><dt>Full ${c.months}-month value</dt><dd>${money(c.commit)}</dd></div>` : ''}${c.saved ? `<div class="off"><dt>${saveLabel('You save', c)}</dt><dd>${money(c.saved)}</dd></div>` : ''}</dl></div><button type="button" class="go qon" data-go="act" hidden>Continue to sign</button></div></details></div></section>
-  <section class="qhi"><div class="w"><img src="${b}brandon.webp" alt="Brandon Bain"><div><p class="say${(q.intro || '').length > 260 ? ' long' : ''}">${nl(q.intro || NOTE)}</p><p class="by"><strong>Brandon Bain</strong><br>Because Marketing, <a href="tel:+12819404104">281.940.4104</a></p></div></div></section>
+  ${calView(q, !!A)}<section class="qhi"><div class="w"><img src="${b}brandon.webp" alt="Brandon Bain"><div><p class="say${(q.intro || '').length > 260 ? ' long' : ''}">${nl(q.intro || NOTE)}</p><p class="by"><strong>Brandon Bain</strong><br>Because Marketing, <a href="tel:+12819404104">281.940.4104</a></p></div></div></section>
   <section class="end" id="act"><img src="${b}match.webp" alt=""><div class="w"><div class="r" aria-live="polite">${o.act || '<h2>Ready? Strike the match.</h2><p>Your client types their name here to accept. It works as their signature.</p>'}</div></div></section>
   ${A || o.closed ? '' : `<div class="qdock"><div><b>${esc(headline(c, true))}</b></div><button type="button" class="qln" data-go="lines">See it line by line</button><button type="button" class="go" data-go="act">Accept quote</button></div>`}</div>`;
 }
@@ -280,6 +346,8 @@ function view(q, o = {}) {
 /** Buttons that jump around the quote. Works on the page and inside the command center's preview. */
 function wire(root, o = {}) {
   root.addEventListener('click', (e) => {
+    const h = e.target.closest('[data-hl]');
+    if (h && root.contains(h)) { const box = h.closest('.cal'), on = h.getAttribute('aria-pressed') !== 'true'; box.querySelectorAll('[data-hl]').forEach((x) => x.setAttribute('aria-pressed', x === h && on)); box.classList.toggle('one', on); box.querySelectorAll('[data-n]').forEach((x) => x.classList.toggle('me', on && x.dataset.n === h.dataset.hl)); return; }
     const b = e.target.closest('[data-go]'); if (!b || !root.contains(b)) return;
     const t = root.querySelector(b.dataset.go === 'act' ? '.end .r' : '[data-lines]'); if (!t) return; if (t.tagName === 'DETAILS') t.open = true;
     t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
@@ -316,17 +384,24 @@ const css = `.qv{--fire:linear-gradient(100deg,#ff4a12,#ff7a1a 45%,#ffb52e 80%,#
 .qv .it{display:grid;grid-template-columns:56px 1fr auto;gap:24px;padding:26px 0;border-top:1px solid #eadfd6}.qv .it .ic{width:56px;height:56px;border-radius:16px}.qv .it .ic svg{width:30px;height:30px}.qv .it .tx:first-child{grid-column:1/3}.qv h3{font-size:22px;line-height:1.2;letter-spacing:-.01em}.qv .it p,.qv .fp p,.qv .fp ul{color:#5d4a3f;font-size:17px;margin:6px 0 8px;max-width:640px}.qv .it .m,.qv .none{font-size:15px;color:#6a564b}.qv .it a{font-size:16px;display:inline-block;padding:6px 0}
 .qv .am{text-align:right;font-size:15px;color:#6a564b}.qv .am b{display:block;font-size:28px;line-height:1.2;color:#170a04;white-space:nowrap}.qv .am s,.qv .am span{display:block}
 .qv .bt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;border-top:3px solid #170a04;padding-top:28px}.qv .fp h3{font-size:18px}.qv .fp p,.qv .fp ul{font-size:16px}.qv .fp p,.qv .fp ul{margin-bottom:20px}.qv .fp p+ul{margin-top:-14px}.qv .fp ul{list-style:none}.qv .fp li b{font:650 16px Inter,Arial,sans-serif}.qv dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:7px 0}.qv dd{font-weight:650;text-align:right;font-variant-numeric:tabular-nums}.qv dl .off{color:#b83200;font-weight:600}.qv dl .sub,.qv .tot dt{font-weight:700}.qv .tot{border-bottom:1px solid #eadfd6}.qv dl{container-type:inline-size;min-width:0}.qv .tot{flex-wrap:wrap;row-gap:0}.qv .tot dt{flex:1 1 100px}.qv .tot dd{margin-left:auto;font:850 min(36px,max(20px,calc((100cqi - 120px)/(var(--c)*.72))))/1.15 Archivo,Arial,sans-serif;font-stretch:112%;white-space:nowrap}.qv .qon{margin-top:30px}
+.qv .cal{background:#050303;padding:112px 0 72px}.qv .cal>.w>details>summary{display:flex;justify-content:space-between;align-items:center;gap:20px}.qv .cal .h{font-size:min(72px,6cqi)}.qv .cal span.sm{display:block;color:#c9beb7;font-size:20px;margin-top:14px}.qv .cal details[open]>summary .a,.qv .cal details:not([open])>summary .z{display:none}.qv .cn{color:#e6dbd3;margin:26px 0 30px!important;max-width:44em}
+.qv .key{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}.qv .key button{display:flex;justify-content:flex-start;align-items:flex-start;gap:16px;width:100%;height:100%;min-height:0;padding:16px 18px;border:1.5px solid #ffffff2b;border-radius:18px;background:#130d0a;text-align:left;font:400 16px/1.45 Inter,Arial,sans-serif;font-stretch:100%}.qv .key button[aria-pressed=true]{border-color:#ffd15c;background:#2a1a10}.qv .key span{flex:1}.qv .key b{display:block;font-size:18px;line-height:1.3}.qv .key em{display:block;font-style:normal;color:#d8ccc3;margin-top:3px}
+.qv .cal i[style]{background:var(--k);color:#160600;font:800 14px/1 Inter,Arial,sans-serif;font-style:normal;display:grid;place-items:center}.qv .key i{flex:none;width:34px;height:34px;border-radius:10px;font-size:17px!important}
+.qv .mos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 44px;margin-top:48px}.qv .cm h3{font-size:26px;margin-bottom:18px}.qv .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:5px}.qv .dn span{text-align:center;font-size:14px;color:#c9beb7}.qv .dy{min-height:58px;background:#17100d;border-radius:9px;padding:5px 0 6px}.qv .dy.x{background:none}.qv .dy>span{display:block;padding-left:8px;font-size:14px;line-height:1.4;color:#d8ccc3}
+.qv .cal .br{display:block;height:17px;margin:3px -5px 0 0;position:relative;font-size:12px!important;transition:opacity .2s}.qv .cal .br[style]{place-items:center start;padding-left:8px}.qv .br.s{margin-left:4px!important;border-radius:6px 0 0 6px}.qv .br.z{margin-right:4px!important;border-radius:0 6px 6px 0}.qv .br.s.z{border-radius:6px}.qv .cal .br.x{margin-right:0!important}.qv .dy:last-child .br:not(.z){margin-right:0!important}.qv .ds{display:flex;flex-wrap:wrap;gap:4px;padding:5px 5px 0}.qv .cal .ds i{width:24px;height:24px;border-radius:50%;transition:opacity .2s}.qv .cal.one [data-n]:not(.me){opacity:.13}
+.qv .mr>summary{margin:36px auto 0;width:max-content;max-width:100%;border:1.5px solid #ffffff5e;border-radius:99px;padding:15px 28px;font:750 18px/1.2 Archivo,Arial,sans-serif}.qv .mr[open]{display:flex;flex-direction:column-reverse}
 .qv .end{position:relative;background:#000;overflow:hidden;min-height:860px;scroll-margin-top:0}.qv .end>img{position:absolute;left:max(0px,calc(50% - 700px));bottom:0;height:860px;width:auto}.qv .end .w{position:relative;display:flex;justify-content:flex-end;padding-top:100px;padding-bottom:110px}.qv .r{width:min(640px,54cqi);scroll-margin-top:50px}.qv .end h2{font-size:min(80px,6.4cqi)}.qv .end p{color:#e6dbd3;margin:20px 0 30px}
 .qv .qdock{position:sticky;bottom:16px;z-index:9;width:min(1000px,calc(100% - 32px));margin:-90px auto 16px;background:#17100cf0;border:1px solid #ffffff33;border-radius:99px;padding:10px 11px 10px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;transition:opacity .25s,visibility .25s}.qv .qdock b{font-size:23px;line-height:1.15;display:block}.qv .qdock button{min-height:54px;flex:none}.qv .qdock .qln{border:0;font:600 17px Inter,Arial,sans-serif;text-decoration:underline;text-decoration-color:#ff7a1a;text-decoration-thickness:2px;text-underline-offset:5px}.qv .qdock.off{opacity:0;visibility:hidden}
-@container (max-width:900px){.qv .qhi .w{grid-template-columns:180px 1fr;gap:36px}.qv .say{font-size:26px}.qv .bt{grid-template-columns:1fr;gap:16px}.qv .bt dl{order:-1}.qv .pg{display:block}.qv .one b,.qv .one:only-child b{font-size:min(150px,calc((100cqi - 2*var(--g))/(var(--c)*.68)))}.qv .mo{border-left:0;border-top:3px solid #160600;padding:22px 0 0;margin-top:30px}.qv .path{grid-auto-flow:row;grid-auto-columns:auto;gap:34px;margin-top:44px}.qv .path:before{width:8px;height:auto;top:10px;bottom:50px;left:25px;right:auto;background:linear-gradient(#ff4a12,#ffd15c)}.qv .path li{padding:2px 0 0 84px}.qv .path b{font-size:min(50px,calc((100cqi - 130px)/(var(--c)*.68)))}}
+@container (max-width:900px){.qv .qhi .w{grid-template-columns:180px 1fr;gap:36px}.qv .say{font-size:26px}.qv .bt{grid-template-columns:1fr;gap:16px}.qv .bt dl{order:-1}.qv .mos{gap:44px 24px}.qv .pg{display:block}.qv .one b,.qv .one:only-child b{font-size:min(150px,calc((100cqi - 2*var(--g))/(var(--c)*.68)))}.qv .mo{border-left:0;border-top:3px solid #160600;padding:22px 0 0;margin-top:30px}.qv .path{grid-auto-flow:row;grid-auto-columns:auto;gap:34px;margin-top:44px}.qv .path:before{width:8px;height:auto;top:10px;bottom:50px;left:25px;right:auto;background:linear-gradient(#ff4a12,#ffd15c)}.qv .path li{padding:2px 0 0 84px}.qv .path b{font-size:min(50px,calc((100cqi - 130px)/(var(--c)*.68)))}}
 @container (max-width:640px){.qv>*{--g:20px;font-size:17px}.qv .qhero{min-height:min(844px,max(680px,100svh))}.qv .bird{width:min(480px,122cqi);right:-11cqi;top:44px}.qv .top{justify-content:space-between;padding-top:20px}.qv .top img{height:50px}.qv .qpill{font-size:13px;padding:7px 13px}.qv .qhero>.w{padding-bottom:120px}.qv .c{width:auto;margin:auto 0 0;padding-top:300px;position:relative}.qv .c:before{content:"";position:absolute;inset:230px -20px -140px;background:linear-gradient(#0000,#000d 30%,#000)}.qv .c>*{position:relative}.qv .them{padding:8px 13px;margin-bottom:16px;border-radius:12px}.qv .them img{max-height:40px;max-width:150px}.qv h1{font-size:12cqi}.qv h1.sm{font-size:10cqi}.qv h1.xs{font-size:8cqi}.qv .qhero p{font-size:17px;margin:14px 0 0}.qv .qhero .qbtn{display:none}.qv.won .qhero .qbtn{display:flex;margin-top:22px}
 .qv .price{padding:70px 0 52px}.qv .pg span{font-size:18px;margin-bottom:12px}.qv .mo b{font-size:min(58px,calc((100cqi - 40px)/(var(--c)*.68)))}.qv .qhi{padding:68px 0 10px}.qv .qhi .w{grid-template-columns:1fr;gap:24px}.qv .qhi img{width:130px}.qv .say.long{font-size:20px}
 .qv .ch{display:block;min-height:0}.qv .ch:after{display:none}.qv .ch .pic{position:relative;display:block;inset:auto;height:300px;-webkit-mask:none;mask:none}.qv .ch .pic.no{height:90px}.qv .ch .w{padding-top:0;padding-bottom:48px;margin-top:-38px}.qv .ch .ic{width:70px;height:70px;margin-bottom:20px}.qv .ch h2{font-size:42px}.qv .ch h2.sm{font-size:34px}.qv .ch h2.xs{font-size:28px}.qv .pr b{font-size:38px}.qv .hide{top:14px;right:14px;font-size:15px;padding:5px 5px 5px 16px}.qv .tg i{width:44px;height:44px;font-size:27px}
 .qv .strip .w{min-height:110px;gap:14px}.qv .strip .ic{width:48px;height:48px;border-radius:15px}.qv .strip .ic svg{width:27px;height:27px}.qv .nm{font-size:21px}.qv .strip b{font-size:20px;text-align:right}.qv .strip small{display:block;font-size:13px}.qv .strip .tg u,.qv .full summary u{display:none!important}
 .qv .pay{padding:68px 0 48px}.qv .pay h2{font-size:40px}.qv .full{padding:20px 0 68px}.qv .full .w{padding:0 12px}.qv .h{font-size:34px;padding-left:8px}.qv [data-lines]:not([open]) summary{padding:22px 18px}.qv [data-lines]:not([open]) .h{font-size:25px;padding:0}.qv span.sm{font-size:15px}.qv .sheet{padding:24px 18px;border-radius:20px;margin-top:24px}.qv .hd{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;font-size:15px;padding-bottom:24px}.qv .hd img{height:64px}.qv .hd div+div,.qv .hd button{grid-column:1/-1;margin:0}.qv .hd b{font-size:19px}
 .qv .it{grid-template-columns:44px 1fr;gap:4px 14px;padding:22px 0}.qv .it .ic{width:44px;height:44px;border-radius:13px}.qv .it .ic svg{width:24px;height:24px}.qv h3{font-size:19px}.qv .it p{font-size:16px}.qv .am{grid-column:2;text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:6px}.qv .it .tx:first-child,.qv .it .tx:first-child+.am{grid-column:1/-1}.qv .am b{font-size:25px}.qv .am s{order:2}.qv .am span{order:3}.qv .qon{width:100%}
+.qv .cal{padding:68px 0 40px}.qv .cal .h{font-size:40px;padding:0}.qv .cal span.sm{font-size:17px;margin-top:8px}.qv .cal summary u{display:none!important}.qv .cn{margin:18px 0 22px!important}.qv .mos{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:36px}.qv .wk{gap:3px;margin-bottom:3px}.qv .dy{min-height:46px}.qv .dy>span{padding-left:6px}.qv .cal .br{margin-right:-3px}.qv .ds{padding:4px 3px 0;gap:3px}.qv .cal .ds i{width:20px;height:20px;font-size:12px}
 .qv .end{min-height:0}.qv .end>img{height:auto;width:100%;left:0;top:0;bottom:auto}.qv .end .w{display:block;padding-top:90cqi;padding-bottom:70px}.qv .r{width:auto;position:relative;scroll-margin-top:20px}.qv .end h2{font-size:50px;position:relative}.qv .r:before{content:"";position:absolute;inset:-90px -20px 0;background:linear-gradient(#0000,#000 130px)}.qv .r>*{position:relative}.qv .qdock{padding:8px 8px 8px 22px;bottom:12px;gap:12px}.qv .qdock b{font-size:18px}.qv .qdock .qln{display:none}.qv .qdock button{font-size:16px;padding:12px 20px;min-height:50px;white-space:nowrap}}
-@media print{.qv .qdock,.qv button,.qv .tg,.qv .end>img{display:none!important}.qv{print-color-adjust:exact;-webkit-print-color-adjust:exact}}`;
+@media print{.qv .qdock,.qv button,.qv .tg,.qv .end>img{display:none!important}.qv .key button{display:flex!important}.qv{print-color-adjust:exact;-webkit-print-color-adjust:exact}}`;
 
 // A signed envelope is how the command center tells the website's quote service to do something. The page
 // can't call out itself, so it hands the envelope over in a link (after the #, which never reaches a server).
@@ -348,5 +423,5 @@ const hash = async (t) => [...new Uint8Array(await crypto.subtle.digest('SHA-256
 const newId = () => b64(crypto.getRandomValues(new Uint8Array(16)));
 const link = (id) => `${SITE}/quote?q=${id}`;
 
-window.QK = { ICONS, PLANS, icon, safeUrl, showUrl, extras, bigLabel, billed, termsName, mailRows, saveLabel, SITE, APP, SERVICES, FREQ, PER, TERMS, DISC, esc, num, pos, cents, money, day, todayCT, addDays, calc, schedule, headline, sumRows, stdNotes, safeLogo, PICS, picOf, picSrc, spot, upPics, look, heroText, NOTE, markDay, hash, wire, watchBar, view, css, sign, pack, unpack, newId, link };
+window.QK = { ICONS, PLANS, icon, safeUrl, showUrl, extras, bigLabel, billed, termsName, mailRows, saveLabel, SITE, APP, SERVICES, FREQ, PER, TERMS, DISC, esc, num, pos, cents, money, day, todayCT, addDays, calc, schedule, headline, sumRows, stdNotes, safeLogo, PICS, picOf, picSrc, spot, upPics, look, CAL, WD, calBad, calWords, roadmap, calNote, dayN, isoN, monthsOn, heroText, NOTE, markDay, hash, wire, watchBar, view, css, sign, pack, unpack, newId, link };
 })();
