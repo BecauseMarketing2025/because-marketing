@@ -85,7 +85,7 @@ const stats = STATS.filter((s) => !s.text);
         ))}
       </ul>
     </div>
-    <a class="skip-ahead story__skip" href="#work-title" data-story-skip>Skip ahead <span aria-hidden="true">↓</span></a>
+    <a class="skip-ahead story__skip" href="#dv-title" data-story-skip>Skip ahead <span aria-hidden="true">↓</span></a>
   </div>
 </section>
 
@@ -215,12 +215,13 @@ const stats = STATS.filter((s) => !s.text);
 </style>
 
 <script>
-  // Skip ahead lands where the hand-off is finished (one screen into the pinned rail), not at the hidden start of it.
+  // Skip ahead lands on "Pixel-perfect. Everywhere." (Brandon's pick), past the case study rail. That scene is the end of
+  // the pinned rail (app.ts hscroll()): stop just short of it, where everything has arrived and its video still plays.
   document.querySelector('[data-story-skip]')?.addEventListener('click', (e) => {
     const work = document.querySelector<HTMLElement>('.work--handoff');
     if (!work) return;
     e.preventDefault();
-    scrollTo({ top: work.getBoundingClientRect().top + scrollY + innerHeight + 2 });
+    scrollTo({ top: work.getBoundingClientRect().bottom + scrollY - innerHeight * 1.06 });
   });
   const s = document.querySelector<HTMLElement>('[data-story]');
   if (s && !(matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-motion'))) {
