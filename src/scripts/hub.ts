@@ -14,7 +14,8 @@ const GOOGLE = '0e6a50f5-b523-4e29-990d-f37fa2ffdd69'; // Wix's connection ID fo
 const CAPTCHA = '6LdoPaUfAAAAAJphvHoUoOob7mx0KDlXyXlgrx5v'; // Wix's own invisible reCAPTCHA key, the one its sign-in accepts
 const KEY = 'bm-hub', FLOW = 'bm-hub-flow';
 
-export type Member = { id: string; email: string; firstName: string };
+/** `photo` is the picture on their account (Google's, or one they gave Wix), or ''. `at` is when we last asked. */
+export type Member = { id: string; email: string; firstName: string; photo?: string; at?: number };
 export type Saved = { id: string; name: string; design: Signature; updated: string };
 export type Profile = { firstName: string; tips: boolean; watched: string[]; business: Business; favorites: string[] };
 type Session = { refresh: string; access: string; until: number; member?: Member };
@@ -173,9 +174,12 @@ export function signOut() { write(null); setFavs([], ''); }
 
 // ---- The member's own things ----
 export async function me(): Promise<Member> {
-  if (session?.member) return session.member;
+  return session?.member ?? fresh();
+}
+/** Asks again, for a name or picture that changed since they signed in. */
+export async function fresh(): Promise<Member> {
   const { member } = await mine('GET', '/members/v1/members/my?fieldsets=FULL');
-  const m = { id: member.id, email: member.loginEmail ?? '', firstName: member.contact?.firstName || member.profile?.nickname?.split(' ')[0] || '' };
+  const m = { id: member.id, email: member.loginEmail ?? '', firstName: member.contact?.firstName || member.profile?.nickname?.split(' ')[0] || '', photo: member.profile?.photo?.url ?? '', at: Date.now() };
   write({ ...session!, member: m });
   return m;
 }
