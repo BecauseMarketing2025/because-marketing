@@ -50,7 +50,7 @@ const img = (f = '') => {
     )}
     {items.length > 0 && <div class="gal__grid">
       {items.map((it, i) => (
-        <figure class:list={['gal__item', `gal__item--${it.size ?? 'std'}`, { 'gal__item--contain': it.fit === 'contain', 'gal__item--top': it.fit === 'top', 'gal__item--mfull': it.mobile === 'full', 'gal__item--chart': !!it.chart }]} data-reveal="scale" style={`--d:${i % 3}`}>
+        <figure class:list={['gal__item', `gal__item--${it.size ?? 'std'}`, { 'gal__item--contain': it.fit === 'contain', 'gal__item--top': it.fit === 'top', 'gal__item--mfull': it.mobile === 'full', 'gal__item--msq': it.mobile === 'square', 'gal__item--chart': !!it.chart }]} data-reveal="scale" style={`--d:${i % 3}`}>
           {it.chart ? <EmberChart alt={it.alt} caption={it.caption} /> : <Image src={img(it.img)} alt={it.alt} widths={[480, 800, 1200]} sizes={it.size === 'wide' || it.size === 'big' ? '(max-width: 760px) 92vw, 760px' : '(max-width: 760px) 46vw, 400px'} loading="lazy" decoding="async" />}
           {it.video && (
             <video class="gal__vid" data-gal-video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src={u(`/gallery/${it.video}`)}></video>
@@ -112,6 +112,7 @@ const img = (f = '') => {
     .gal__item--big { grid-row: span 2; }
     .gal__item--tall, .gal__item--chart { grid-row: span 2; }
     .gal__item--mfull { grid-column: span 2; grid-row: span 1; }
+    .gal__item--msq { grid-column: span 2; grid-row: span 2; }
     .gal__item figcaption { padding: 28px 10px 9px; font-size: 11.5px; }
   }
   @media (prefers-reduced-motion: reduce) { .gal__vid { display: none; } }

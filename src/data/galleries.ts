@@ -15,7 +15,7 @@ export type GalleryItem = {
   /** contain: show the whole image (cut-out mockups). top: crop from the top (phones, emails, pages). */
   fit?: 'contain' | 'top';
   /** full: span both columns on phones (use on a last tile that would sit alone). */
-  mobile?: 'full';
+  mobile?: 'full' | 'square';
 };
 export type Gallery = { title: string; lead?: string; credit?: string; items: GalleryItem[]; /** Optional definition box above the work. */ note?: { title: string; text: string } };
 
@@ -62,7 +62,7 @@ export const GALLERIES: Record<string, Gallery> = {
       { img: 'reel-suave.jpg', video: 'suave-see-it-everywhere.mp4', size: 'tall', alt: 'Vertical social video for Suave', caption: 'Suave: vertical social campaign' },
       { img: 'our-pajamas-mug.jpg', video: 'our-pajamas-mug.mp4', alt: 'Our product video: a woman in Can’t Ignore a Fire pajamas drinking from the matching mug', caption: 'Our shop: product video for the feed' },
       { img: 'our-cartoon-brandon.jpg', video: 'our-cartoon-brandon.mp4', alt: 'Our cartoon explainer with Brandon as the host', caption: 'Our channels: cartoon explainer' },
-      { img: 'our-podcast-clip.jpg', video: 'our-podcast-clip.mp4', mobile: 'full', alt: 'A clip of Brandon speaking on a podcast, cut for social', caption: 'Our channels: podcast clip, cut for social' },
+      { img: 'our-podcast-clip.jpg', video: 'our-podcast-clip.mp4', mobile: 'square', alt: 'Our branded podcast clip: Brandon on The FAM Podcast under the headline You have to earn the customer, with captions', caption: 'Our channels: podcast clip, cut for social' },
     ],
   },
   'lead-generation': {
