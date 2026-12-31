@@ -37,7 +37,7 @@ mkdirSync('public/social', { recursive: true });
 const added = [], relinked = [];
 
 for (const { id, data: d } of docs) {
-  if (!d || d.status !== 'posted' || d.siteSkip) continue; // siteSkip: goes on social only, for example a reaction to someone else's clip
+  if (!d || d.status !== 'posted') continue;
   const links = linksIn(d.result);
   const known = posts.find((p) => p.id === id);
   if (known) {
