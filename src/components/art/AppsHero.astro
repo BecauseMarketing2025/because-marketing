@@ -1,0 +1,82 @@
+---
+// Hero for /services/app-development: the apps we've built, stacked like windows, with a phone that keeps up.
+// The front window drops to the back until Texas Pro Fleet is on top, and rests there. Plays once when seen and again on hover or tap.
+import { Image } from 'astro:assets';
+import bednet from '../../assets/services/app-development.jpg';
+import bednetPhone from '../../assets/work/bednet-mobile.jpg';
+import golf from '../../assets/work/coach-laurie-golf.jpg';
+import golfPhone from '../../assets/work/coach-laurie-golf-mobile.jpg';
+import isa from '../../assets/work/isa-handicap-app.jpg';
+import isaPhone from '../../assets/work/isa-handicap-app-mobile.jpg';
+import fleet from '../../assets/gallery/tpf-tour.jpg';
+import fleetPhone from '../../assets/gallery/tpf-phone-mileage.jpg';
+const apps = [
+  { name: 'Private member network', img: bednet, phone: bednetPhone, pos: '100% 12%' },
+  { name: 'Golf hours portal', img: golf, phone: golfPhone, pos: '0 0' },
+  { name: 'Shooting handicap app', img: isa, phone: isaPhone, pos: '50% 0' },
+  { name: 'Fleet management platform', img: fleet, phone: fleetPhone, pos: '0 0' },
+];
+const last = apps.length - 1;
+---
+<div class="ap" data-ap role="img" aria-label="Web apps Because Marketing built: a fleet management platform in front, with a member network, a golf hours portal and a shooting handicap app behind it">
+  <div class="ap__deck" aria-hidden="true">
+    {apps.map((a, i) => (
+      <div class="ap__win" data-p={(i - last + apps.length) % apps.length}>
+        <div class="ap__bar"><i></i><i></i><i></i><span>{a.name}</span></div>
+        <Image src={a.img} alt="" widths={[480, 760, 960]} sizes="(max-width: 960px) 84vw, 540px" quality={76} loading="eager" decoding="async" style={`object-position:${a.pos}`} />
+      </div>
+    ))}
+  </div>
+  <div class="ap__phone" aria-hidden="true">
+    <div class="ap__screen">
+      <div class="ap__strip">{apps.map((a) => <Image src={a.phone} alt="" widths={[240, 420]} sizes="(max-width: 960px) 28vw, 180px" quality={76} loading="eager" decoding="async" />)}</div>
+    </div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ap]').forEach((root) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const wins = [...root.querySelectorAll<HTMLElement>('.ap__win')];
+    const n = wins.length;
+    let busy = false;
+    const go = (k: number, move = true) => {
+      root.style.setProperty('--k', String(k));
+      wins.forEach((w, i) => { w.dataset.p = String((i - k + n) % n); w.classList.toggle('is-out', move && i === k - 1); });
+    };
+    const play = () => {
+      if (busy) return;
+      busy = true; root.classList.add('is-reset'); go(0, false); void root.offsetWidth; root.classList.remove('is-reset');
+      for (let k = 1; k < n; k++) setTimeout(() => { go(k); if (k === n - 1) setTimeout(() => (busy = false), 1000); }, k * 1400 - 400);
+    };
+    new IntersectionObserver((e, io) => { if (e[0].isIntersecting) { io.disconnect(); play(); } }, { threshold: 0.35 }).observe(root);
+    root.addEventListener('pointerenter', play);
+    root.addEventListener('click', play);
+  });
+</script>
+<style>
+  /* --k is the app in front, 0 to 3. data-p is a window's place in the stack, 0 in front. Everything is sized off the hero's own width. */
+  .ap { --k: 3; position: relative; width: 100%; max-width: 640px; margin-inline: auto; aspect-ratio: 1 / .98; container-type: inline-size; }
+  .ap::before { content: ''; position: absolute; inset: 4% -8% 0; background: radial-gradient(closest-side, rgba(255, 106, 19, .42), #0000); }
+  .ap__deck { position: absolute; inset: 0; }
+  .ap__win { --p: 0; position: absolute; left: 0; top: 25.5cqw; width: 88cqw; overflow: hidden; border-radius: 2.6cqw; border: 1px solid rgba(255, 255, 255, .2); background: #1c191e; box-shadow: 0 26px 60px -22px #000; z-index: calc(4 - var(--p)); transform-origin: 100% 0;
+    transform: translate(calc(var(--p) * 4cqw), calc(var(--p) * -8.2cqw)) scale(calc(1 - var(--p) * .05)); transition: transform .8s cubic-bezier(.3, 0, .15, 1); }
+  .ap__win[data-p='1'] { --p: 1; } .ap__win[data-p='2'] { --p: 2; } .ap__win[data-p='3'] { --p: 3; }
+  .ap__win::after { content: ''; position: absolute; inset: 0; background: #0b0a0c; opacity: calc(var(--p) * .16); transition: opacity .8s; pointer-events: none; }
+  .ap__bar { display: flex; align-items: center; gap: 1.1cqw; height: 6.6cqw; padding: 0 2.6cqw; font: 700 2.7cqw/1 var(--body); color: #fff; }
+  .ap__bar i { width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: #ff3b1f; } .ap__bar i:nth-child(2) { background: #ff8a1f; } .ap__bar i:nth-child(3) { background: #ffc04a; }
+  .ap__bar span { margin-left: 1.4cqw; }
+  .ap__win :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+  .ap__win.is-out { animation: ap-out .95s cubic-bezier(.5, 0, .3, 1); }
+  @keyframes ap-out {
+    0% { z-index: 5; opacity: 1; transform: none; }
+    50% { z-index: 5; opacity: 0; transform: translate(-8cqw, 16cqw) rotate(-5deg); }
+    51% { z-index: 1; opacity: 0; transform: translate(12cqw, -18cqw) scale(.85); }
+    100% { z-index: 1; opacity: 1; }
+  }
+  .ap__phone { position: absolute; z-index: 6; right: 0; bottom: 0; width: 27cqw; padding: 1.1cqw; border-radius: 4.8cqw; rotate: 3deg; background: linear-gradient(145deg, #4a4148, #17131a 30%, #0b0a0c 70%, #3a3238); box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 30px 60px -16px #000, 0 0 70px -12px rgba(255, 106, 19, .6); }
+  .ap__screen { aspect-ratio: 780 / 1688; overflow: hidden; border-radius: 3.8cqw; background: #0b0a0c; }
+  .ap__strip { height: 100%; transform: translateY(calc(var(--k) * -100%)); transition: transform .8s cubic-bezier(.6, 0, .15, 1); }
+  .ap__strip :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .is-reset .ap__win, .is-reset .ap__win::after, .is-reset .ap__strip { transition: none; animation: none; }
+  @media (max-width: 960px) { .ap { max-width: 520px; } }
+</style>

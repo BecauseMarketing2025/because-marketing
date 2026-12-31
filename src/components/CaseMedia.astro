@@ -12,17 +12,19 @@ const ver = (file: string) => {
   const path = `${process.cwd()}/public/work/${file}`;
   return existsSync(path) ? createHash('sha1').update(readFileSync(path)).digest('hex').slice(0, 8) : '0';
 };
-interface Props { w: CaseStudy; widths: number[]; sizes: string; eager?: boolean; large?: boolean }
-const { w, widths, sizes, eager = false, large = false } = Astro.props;
+interface Props { w: CaseStudy; widths: number[]; sizes: string; eager?: boolean; large?: boolean; /** Show the client's app instead of their website. */ app?: boolean }
+const { w, widths, sizes, eager = false, large = false, app = false } = Astro.props;
+const picture = app && w.app ? w.app.image : w.image;
+const clip = app ? w.app?.clip : undefined;
 const built = w.categories.some((c) => c !== 'SEO');
-const alt = built ? `${w.client} ${w.categories.includes('Application Development') && !w.categories.includes('Website Design') ? 'web app' : 'website'} by Because Marketing` : `${w.client} website`;
+const alt = clip ? `${w.client} backend web app by Because Marketing` : built ? `${w.client} ${w.categories.includes('Application Development') && !w.categories.includes('Website Design') ? 'web app' : 'website'} by Because Marketing` : `${w.client} website`;
 ---
-{w.image
-  ? <Image src={w.image} alt={alt} widths={widths} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" style={w.focus && `object-position:${w.focus}`} />
+{picture
+  ? <Image src={picture} alt={alt} widths={widths} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" style={!clip && w.focus && `object-position:${w.focus}`} />
   : <CaseCover w={w} large={large} />}
 {w.video && (
   <video class="case-vid" data-case-video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
-    data-webm={`${u(`/work/${w.slug}.webm`)}?v=${ver(`${w.slug}.webm`)}`} data-mp4={`${u(`/work/${w.slug}.mp4`)}?v=${ver(`${w.slug}.mp4`)}`}></video>
+    data-webm={clip ? undefined : `${u(`/work/${w.slug}.webm`)}?v=${ver(`${w.slug}.webm`)}`} data-mp4={clip ? u(clip) : `${u(`/work/${w.slug}.mp4`)}?v=${ver(`${w.slug}.mp4`)}`}></video>
 )}
 {w.video && <span class="case-vid__hint" aria-hidden="true"><i></i>Hover to preview</span>}
 <style>
