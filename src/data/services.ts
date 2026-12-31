@@ -51,7 +51,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     description:
       'Because Marketing designs and builds custom web applications: member portals, private networks, dashboards, booking and quoting tools, with sign-in, approvals and integrations done right.',
     kicker: 'App Development',
-    headline: 'When a website isn’t enough.',
+    headline: 'When a website <em>isn’t enough.</em>',
     intro:
       'Some ideas need more than pages. Member portals, private networks, quoting tools and dashboards. We design and build custom web apps that look as good as your brand and work as hard as your team, from the first wireframe to launch day and beyond.',
     deliverables: [
@@ -72,8 +72,8 @@ export const SERVICE_PAGES: ServicePage[] = [
     work: ['bednet', 'coach-laurie-golf', 'texas-pro-fleet'],
     showcase: {
       title: 'Apps we’ve built',
-      lead: 'A private industry network, a coaching portal and a sports handicap system. Three very different problems, each solved with a custom web app.',
-      slugs: ['bednet', 'coach-laurie-golf', 'isa-handicap-app'],
+      lead: 'A private industry network, a fleet management platform, a coaching portal and a sports handicap system. Four very different problems, each solved with a custom web app.',
+      slugs: ['bednet', 'texas-pro-fleet', 'coach-laurie-golf', 'isa-handicap-app'],
     },
   },
   {

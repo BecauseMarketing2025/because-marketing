@@ -4,6 +4,8 @@ import type { ImageMetadata } from 'astro';
 // Hover videos live in public/work/<slug>.webm|.mp4 (960x600, 10 s slow scroll, muted; elvae-sleep and austin-custom-pools run 12.5 s).
 const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/work/*.jpg', { eager: true });
 const shot = (name: string) => shots[`../assets/work/${name}.jpg`]?.default;
+const screens = import.meta.glob<{ default: ImageMetadata }>('../assets/gallery/tpf-*.jpg', { eager: true });
+const screen = (name: string) => screens[`../assets/gallery/${name}.jpg`]?.default;
 
 export const CATEGORIES = ['Website Design', 'Application Development', 'SEO'] as const;
 export type Category = (typeof CATEGORIES)[number];
@@ -49,6 +51,8 @@ export type CaseStudy = {
   unlisted?: boolean;
   /** Show an unlisted case study in the /portfolio grid anyway. */
   inPortfolio?: boolean;
+  /** For a website client who also has an app: what the App Development page shows in place of the website. */
+  app?: { headline: string; summary: string; features: string[]; image: ImageMetadata; mobileImage: ImageMetadata; label: string; clip: string; note: string; anchor: string };
 };
 
 export const WORK: CaseStudy[] = [
@@ -221,6 +225,17 @@ export const WORK: CaseStudy[] = [
       'Customer portal where clients see their own fleet, update mileage and ask questions.',
     ],
     features: ['Fleet management platform', 'Fleet report builder', 'Customer portal', 'Industries CMS', 'Lead intake to CRM', '9 core pages'],
+    app: {
+      headline: 'One place to run every client’s fleet.',
+      summary: 'Luke Prentiss manages trucks and vans for businesses across Texas. We built the backend web app he works in: he signs in and sees which clients to call, which vehicles to replace and which warranties are running out.',
+      features: ['Dashboard for every client’s fleet', 'Vehicle values, payoffs & warranties', 'Fleet report builder', 'Client portal with mileage updates'],
+      image: screen('tpf-tour'),
+      mobileImage: screen('tpf-phone-mileage'),
+      label: 'Fleet CRM',
+      clip: '/gallery/tpf-platform-tour.mp4',
+      note: 'Shown with made-up companies and vehicles to keep client data private.',
+      anchor: '#platform',
+    },
     services: ['Website design', 'Custom web app', 'Wix Velo development', 'Lead generation'],
     featured: true,
   },

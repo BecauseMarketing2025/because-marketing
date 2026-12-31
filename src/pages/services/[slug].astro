@@ -37,6 +37,7 @@ import CareHero from '../../components/art/CareHero.astro';
 import ContractorHero from '../../components/art/ContractorHero.astro';
 import SocialHero from '../../components/art/SocialHero.astro';
 import PackageHero from '../../components/art/PackageHero.astro';
+import AppsHero from '../../components/art/AppsHero.astro';
 import PlanHero from '../../components/art/PlanHero.astro';
 import SamplePlan from '../../components/tools/SamplePlan.astro';
 import SocialPackages from '../../components/tools/SocialPackages.astro';
@@ -55,7 +56,7 @@ const related = [...relatedPicks, ...others.filter((x) => x.group === myGroup), 
 const picked = (s.work ?? []).map((slug) => WORK.find((w) => w.slug === slug)).filter((w) => !!w);
 const work = [...picked, ...LISTED.filter((w) => !picked.includes(w))].slice(0, 3);
 // Pages with a drawn hero of their own, in place of a picture.
-const HeroArt = ({ 'website-maintenance': CareHero, 'contractor-website-design': ContractorHero, 'marketing-consulting': PlanHero, 'social-media-marketing': SocialHero, 'social-media-packages': PackageHero } as Record<string, typeof CareHero>)[s.slug];
+const HeroArt = ({ 'app-development': AppsHero, 'website-maintenance': CareHero, 'contractor-website-design': ContractorHero, 'marketing-consulting': PlanHero, 'social-media-marketing': SocialHero, 'social-media-packages': PackageHero } as Record<string, typeof CareHero>)[s.slug];
 const heroOverride = HERO_IMAGES[s.slug];
 const heroImg = heroOverride ? galImgs[`../../assets/gallery/${heroOverride.img}`]?.default : svcImgs[`../../assets/services/${s.slug}.jpg`]?.default;
 // Shared links show the hero picture, except these: they're screenshots and charts whose words get cut off in the wide crop.
@@ -115,27 +116,28 @@ const ld = [
           <p class="muted">{s.showcase.lead}</p>
         </div>
         <div class="apps__list">
-          {showcase.map((w, i) => (
+          {showcase.map((w, i) => { const app = s.slug === 'app-development' ? w.app : undefined; const v = app ?? w; const href = u(`/portfolio/${w.slug}`) + (app?.anchor ?? ''); return (
             <article class:list={['app', { 'app--flip': i % 2 === 1 }]}>
-              <a class="app__shot" href={u(`/portfolio/${w.slug}`)} tabindex="-1" aria-hidden="true" data-reveal="scale">
+              <a class="app__shot" href={href} tabindex="-1" aria-hidden="true" data-reveal="scale">
                 <span class="app__frame">
-                  <span class="app__bar"><i></i><i></i><i></i><span>{w.urlLabel ?? w.client}</span></span>
-                  <span class="app__media"><CaseMedia w={w} widths={[600, 900, 1300]} sizes="(max-width: 960px) 92vw, 760px" /></span>
+                  <span class="app__bar"><i></i><i></i><i></i><span>{app?.label ?? w.urlLabel ?? w.client}</span></span>
+                  <span class="app__media"><CaseMedia w={w} app={!!app} widths={[600, 900, 1300]} sizes="(max-width: 960px) 92vw, 760px" /></span>
                 </span>
-                {w.mobileImage && (
-                  <span class="app__phone"><Image src={w.mobileImage} alt="" widths={[180, 300]} sizes="(max-width: 960px) 26vw, 190px" loading="lazy" decoding="async" /></span>
+                {v.mobileImage && (
+                  <span class="app__phone"><Image src={v.mobileImage} alt="" widths={[180, 300]} sizes="(max-width: 960px) 26vw, 190px" loading="lazy" decoding="async" /></span>
                 )}
               </a>
               <div class="app__body" data-reveal style="--d:1">
                 <span class="app__n">{String(i + 1).padStart(2, '0')}</span>
-                <p class="kicker">{w.client}</p>
-                <h3 class="app__title">{w.headline}</h3>
-                <p class="muted">{w.summary}</p>
-                <ul class="app__feat">{w.features.slice(0, 4).map((f) => <li><Icon name="check" />{f}</li>)}</ul>
-                <a class="btn btn--ghost" href={u(`/portfolio/${w.slug}`)}>See the case study <Icon name="arrow" /></a>
+                <p class="kicker">{w.client}{app && " · Backend web app"}</p>
+                <h3 class="app__title">{v.headline}</h3>
+                <p class="muted">{v.summary}</p>
+                <ul class="app__feat">{v.features.slice(0, 4).map((f) => <li><Icon name="check" />{f}</li>)}</ul>
+                <a class="btn btn--ghost" href={href}>See the case study <Icon name="arrow" /></a>
+                {app && <p class="app__note">{app.note}</p>}
               </div>
             </article>
-          ))}
+          ); })}
         </div>
       </div>
     </section>
@@ -226,6 +228,7 @@ const ld = [
   .app__feat { list-style: none; padding: 0; margin: 22px 0 28px; display: grid; gap: 10px; }
   .app__feat li { display: flex; align-items: center; gap: 10px; font-weight: 600; }
   .app__feat :global(svg) { width: 16px; height: 16px; color: var(--fire-2); flex: none; }
+  .app__note { margin: 16px 0 0; font: 600 13px/1.4 var(--body); color: var(--muted); }
   @media (max-width: 960px) {
     .apps__head { grid-template-columns: 1fr; }
     .app, .app--flip { grid-template-columns: 1fr; }
