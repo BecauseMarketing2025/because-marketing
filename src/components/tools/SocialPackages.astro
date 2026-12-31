@@ -28,6 +28,13 @@ import { u } from '../../data/url';
         </article>
       ))}
     </div>
+    <div class="card sp__custom">
+      <div>
+        <h3>Custom pricing</h3>
+        <p>Need something different? We can work with you! Pick what you want and we’ll price it.</p>
+      </div>
+      <a class="btn btn--ghost" href="#package-builder">Build my package <Icon name="arrow" /></a>
+    </div>
     <p class="sp__msg" data-msg role="status"></p>
     <p class="sp__alt" data-alt>Rather not make an account? <a href="#package-builder">Tell us what you need</a> and we’ll send you a price.</p>
 
@@ -106,7 +113,8 @@ import { u } from '../../data/url';
   .sp__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 34px; align-items: stretch; }
   .sp__card { position: relative; display: flex; flex-direction: column; padding: 30px 26px 28px; }
   .sp__card--pick { border-color: var(--fire-2); box-shadow: 0 40px 90px -50px rgba(255, 106, 19, .7); }
-  .sp__card .pill { position: absolute; top: -13px; left: 24px; }
+  /* Solid, so the card's border doesn't show through the label. */
+  .sp__card .pill { position: absolute; top: -13px; left: 24px; background: #33190d; border-color: var(--fire-2); }
   .sp__card h3 { margin: 0; font: 900 clamp(28px, 2.6vw, 38px)/1.05 var(--display); }
   .sp__for { margin: 10px 0 0; color: var(--ink-2); line-height: 1.5; }
   .sp__price { display: grid; align-content: end; gap: 14px; min-height: 128px; margin: 18px 0 24px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
@@ -115,6 +123,7 @@ import { u } from '../../data/url';
   .sp__amount { margin: 0; font: 900 clamp(34px, 3.4vw, 48px)/1 var(--display); color: var(--ink); } .sp__amount :global(small) { font: 600 16px/1 var(--body); color: var(--muted); }
   .sp__card ul, .sp__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
   .sp__card li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; line-height: 1.45; color: var(--ink-2); } .sp__card li :global(svg) { width: 18px; height: 18px; margin-top: 2px; color: var(--fire-3); } .sp__card li :global(strong) { color: var(--ink); }
+  .sp__custom { display: flex; align-items: center; justify-content: space-between; gap: 18px 40px; margin-top: 20px; padding: 26px; } .sp__custom h3 { margin: 0; font: 900 clamp(24px, 2.2vw, 32px)/1.1 var(--display); } .sp__custom p { margin: 8px 0 0; color: var(--ink-2); line-height: 1.5; } .sp__custom .btn { flex: none; }
   .sp__msg { margin: 18px 0 0; min-height: 1.5em; color: var(--fire-3); font-weight: 600; } .sp__alt { margin: 0; color: var(--ink-2); }
   .sp__more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px clamp(28px, 5vw, 72px); margin-top: 44px; }
   .sp__more h3 { margin: 0 0 16px; font: 800 clamp(20px, 1.8vw, 25px)/1.2 var(--display); } .sp__more p { margin: 16px 0 0; font-size: 15px; }
@@ -125,4 +134,5 @@ import { u } from '../../data/url';
   .sp__x { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; }
   .sp__x :global(svg) { width: 20px; height: 20px; }
   @media (max-width: 960px) { .sp__grid, .sp__more { grid-template-columns: minmax(0, 1fr); } .sp__grid { gap: 28px; } .sp__price { min-height: 0; } }
+  @media (max-width: 760px) { .sp__custom { flex-direction: column; align-items: stretch; } .sp__custom .btn { justify-content: center; } }
 </style>
