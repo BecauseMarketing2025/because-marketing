@@ -1,0 +1,26 @@
+---
+// A shop owner stuck on "Why?" beside the same owner with a cape: what finding the Because does.
+import { getImage } from 'astro:assets';
+import ask from '../../assets/about-hero/ask.webp';
+import answer from '../../assets/about-hero/answer.webp';
+const [a, b] = await Promise.all([ask, answer].map((src) => getImage({ src, width: src.width, format: 'webp', quality: 82 })));
+const rays = Array.from({ length: 14 }, (_, i) => { const p = (d: number) => `${470 + 420 * Math.cos((d * Math.PI) / 180)} ${270 + 420 * Math.sin((d * Math.PI) / 180)}`, s = (i * 360) / 14; return `M470 270L${p(s)}L${p(s + 360 / 28)}Z`; }).join('');
+const fit = (i: ImageMetadata, h: number) => (i.width / i.height) * h;
+---
+<svg class="bca" viewBox="0 0 660 500" role="img" aria-label="On the left, a shop owner with crossed arms wonders why. On the right, the same owner jumps for joy in a superhero cape, with the word Because in front.">
+  <defs><clipPath id="bca-r"><rect x="292" y="14" width="356" height="472" rx="26" /></clipPath></defs>
+  <rect x="12" y="66" width="250" height="372" rx="22" fill="#1a171c" stroke="rgba(255,255,255,.14)" stroke-width="2" />
+  <g class="bca__q" fill="#4a4048"><text x="30" y="136" font-size="44" transform="rotate(-8 30 136)">Why?</text><text x="176" y="122" font-size="22" transform="rotate(9 176 122)">Why?</text><text x="26" y="222" font-size="20" transform="rotate(8 26 222)">Why?</text><text x="178" y="204" font-size="24" transform="rotate(-7 178 204)">Why?</text><text x="186" y="330" font-size="19" transform="rotate(6 186 330)">Why?</text></g>
+  <image href={a.src} x={137 - fit(ask, 290) / 2} y="142" width={fit(ask, 290)} height="290" />
+  <g clip-path="url(#bca-r)"><rect x="292" y="14" width="356" height="472" fill="#fbe3c0" /><path d={rays} fill="#ff6a13" /></g>
+  <rect x="292" y="14" width="356" height="472" rx="26" fill="none" stroke="#0b0a0c" stroke-width="7" /><rect x="288" y="10" width="364" height="480" rx="30" fill="none" stroke="#fbe3c0" stroke-width="4" />
+  <path d="M452 134C430 196 408 262 398 330C414 336 428 334 442 324C462 346 492 350 514 332C536 352 566 350 584 326C604 332 622 322 634 300C604 268 580 226 556 186C540 160 522 142 502 132Z" fill="#ff3b1f" stroke="#0b0a0c" stroke-width="6" stroke-linejoin="round" />
+  <path d="M442 322C446 290 452 262 460 236M514 330C516 290 510 250 498 216M584 324C566 276 544 226 520 180" fill="none" stroke="#8f1d0c" stroke-width="6" stroke-linecap="round" />
+  <image href={b.src} x={470 - fit(answer, 340) / 2} y="52" width={fit(answer, 340)} height="340" />
+  <g transform="rotate(-4 470 432)"><rect x="312" y="394" width="316" height="72" rx="14" fill="#0b0a0c" stroke="#fbe3c0" stroke-width="4" /><text class="bca__b" x="470" y="446" text-anchor="middle">Because.</text></g>
+</svg>
+<style>
+  .bca { display: block; width: 100%; height: auto; overflow: visible; }
+  .bca__q { font-family: var(--display); font-weight: 900; } .bca__q text { text-transform: uppercase; }
+  .bca__b { font: 900 45px/1 var(--display); font-stretch: 108%; text-transform: uppercase; fill: #ffc24d; }
+</style>

@@ -1,5 +1,5 @@
 ---
-// The About hero: cartoon Brandon in the fire, with his name lighting up letter by letter ("There's a name in the fire").
+// The About hero: people ask why, and cartoon Brandon in the fire has the answer. BECAUSE lights up letter by letter.
 // It rests finished, plays once when seen and again on hover or tap. Pictures are remade with project files about-hero/source/cut.py.
 import { Image } from 'astro:assets';
 import brandon from '../../assets/about-hero/brandon.webp';
@@ -10,14 +10,17 @@ const FLAMES = [
   [36, 90, 88, -2, 0, 4.1, 0], [65, 90, 92, 3, 1, 3.5, 0], [50, 90, 98, 0, 0, 3.9, 0],
   [14, 97, 34, -7, 1, 2.6, 1], [86, 97, 36, 7, 0, 2.8, 1], [31, 98, 27, -3, 0, 2.4, 1], [70, 98, 29, 4, 1, 2.7, 1], [50, 98, 24, 0, 1, 2.5, 1],
 ] as const;
-const NAME = [...'BRANDON'];
+const NAME = [...'BECAUSE'];
+// The questions: words, and where the bubble sits (% of the box, tail side).
+const ASKS = [['Why do we exist?', 'left:-3%;top:19%', 'r'], ['What’s our purpose?', 'right:-5%;top:9%', 'l'], ['How are we different?', 'right:-6%;top:42%', 'l']] as const;
 ---
-<div class="abf" data-abf role="img" aria-label="Cartoon of founder Brandon Bain smiling in front of tall flames, with the name BRANDON glowing in the fire">
+<div class="abf" data-abf role="img" aria-label="Cartoon of founder Brandon Bain smiling in front of tall flames, with questions around him: why do we exist, what’s our purpose, how are we different. The word BECAUSE glows below as the answer">
   <div class="abf__glow"></div>
   {[0, 1].map((front) => <>
     {front === 1 && <Image class="abf__man" src={brandon} alt="" widths={[420, 640, brandon.width]} sizes="(max-width: 960px) 78vw, 440px" quality={84} loading="eager" fetchpriority="high" decoding="async" />}
     {FLAMES.filter((f) => f[6] === front).map(([x, y, h, tilt, flip, t], i) => <span class="abf__f" style={`left:${x}%;bottom:${100 - y}%;height:${h}%;--r:${tilt}deg;--t:${t}s;--w:${-i * 0.7}s;--k:${i}`}><Image src={flame} alt="" width={190} densities={[1, 2]} quality={80} loading="eager" decoding="async" style={flip ? 'transform:scaleX(-1)' : undefined} /></span>)}
   </>)}
+  {ASKS.map(([q, at, side]) => <span class:list={['abf__ask', `abf__ask--${side}`]} style={at} data-ask aria-hidden="true">{q}</span>)}
   <svg class="abf__name" viewBox="0 0 660 150" aria-hidden="true">
     {['abf__edge', 'abf__ink', 'abf__fill'].map((c) => <text class={c} x="341" y="108" text-anchor="middle">{NAME.map((l, i) => <tspan data-l={c === 'abf__fill' ? i : undefined}>{l}</tspan>)}</text>)}
   </svg>
@@ -25,16 +28,18 @@ const NAME = [...'BRANDON'];
 <script>
   document.querySelectorAll<HTMLElement>('[data-abf]').forEach((root) => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const letters = [...root.querySelectorAll<SVGElement>('[data-l]')];
+    const asks = [...root.querySelectorAll<HTMLElement>('[data-ask]')], letters = [...root.querySelectorAll<SVGElement>('[data-l]')];
     let busy = false;
     const play = () => {
       if (busy) return;
       busy = true;
-      letters.forEach((l) => l.classList.add('is-out'));
+      [...asks, ...letters].forEach((l) => l.classList.add('is-out'));
       root.classList.remove('is-lit');
-      letters.forEach((l, i) => setTimeout(() => l.classList.remove('is-out'), 450 + i * 170));
-      setTimeout(() => root.classList.add('is-lit'), 450 + letters.length * 170);
-      setTimeout(() => (busy = false), 2900);
+      // The three questions come first, then the answer lights up.
+      asks.forEach((a, i) => setTimeout(() => a.classList.remove('is-out'), 400 + i * 650));
+      letters.forEach((l, i) => setTimeout(() => l.classList.remove('is-out'), 2700 + i * 130));
+      setTimeout(() => root.classList.add('is-lit'), 2700 + letters.length * 130);
+      setTimeout(() => (busy = false), 4400);
     };
     // The flames only move while the picture is on screen.
     let seen = false;
@@ -49,6 +54,10 @@ const NAME = [...'BRANDON'];
   .abf__f { position: absolute; aspect-ratio: 270 / 900; transform: translateX(-50%) rotate(var(--r)); transform-origin: 50% 100%; }
   .abf__f :global(img) { display: block; width: 100%; height: 100%; }
   .abf :global(.abf__man) { position: absolute; left: 47%; bottom: 4%; height: 82%; width: auto; max-width: none; transform: translateX(-50%); }
+  .abf__ask { position: absolute; z-index: 1; width: max-content; max-width: 31%; padding: .6em .8em; border: 3px solid #0b0a0c; border-radius: 16px; outline: 3px solid #fbe3c0; background: #fff6e6; color: #0b0a0c; font: 800 clamp(12.5px, 1.4vw, 19px)/1.15 var(--body); text-align: center; transition: opacity .25s, transform .45s cubic-bezier(.2, 1.5, .4, 1); }
+  .abf__ask::after { content: ''; position: absolute; top: 100%; width: 16px; height: 16px; margin-top: -8px; background: inherit; border: solid #0b0a0c; border-width: 0 3px 3px 0; box-shadow: 3px 3px 0 #fbe3c0; }
+  .abf__ask--r::after { left: 24%; transform: rotate(45deg) skew(12deg, 12deg); } .abf__ask--l::after { right: 24%; transform: rotate(45deg) skew(12deg, 12deg); }
+  .abf__ask.is-out { opacity: 0; transform: scale(.6); }
   .abf__name { position: absolute; left: -2%; bottom: -5%; width: 104%; overflow: visible; }
   .abf__name text { font: 900 106px/1 var(--display); font-stretch: 112%; stroke-linejoin: round; }
   .abf__edge { fill: #fbe3c0; stroke: #fbe3c0; stroke-width: 34px; } .abf__ink { fill: #0b0a0c; stroke: #0b0a0c; stroke-width: 24px; } .abf__fill { fill: #ffc24d; }
