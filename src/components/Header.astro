@@ -263,7 +263,7 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
   type Who = { firstName?: string; photo?: string; at?: number };
   let shown: string | undefined, asked = false;
   const face = (who?: Who) => {
-    const photo = /^https:\/\//.test(who?.photo ?? '') ? who!.photo! : '', letter = [...(who?.firstName ?? '').trim()][0]?.toUpperCase() ?? '';
+    const photo = /^(https:\/\/|data:image\/jpeg;base64,)/.test(who?.photo ?? '') ? who!.photo! : '', letter = [...(who?.firstName ?? '').trim()][0]?.toUpperCase() ?? '';
     if (shown === photo + '|' + letter) return;
     shown = photo + '|' + letter;
     document.querySelectorAll<HTMLElement>('[data-hub-face]').forEach((spot) => {

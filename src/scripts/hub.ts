@@ -14,10 +14,10 @@ const GOOGLE = '0e6a50f5-b523-4e29-990d-f37fa2ffdd69'; // Wix's connection ID fo
 const CAPTCHA = '6LdoPaUfAAAAAJphvHoUoOob7mx0KDlXyXlgrx5v'; // Wix's own invisible reCAPTCHA key, the one its sign-in accepts
 const KEY = 'bm-hub', FLOW = 'bm-hub-flow';
 
-/** `photo` is the picture on their account (Google's, or one they gave Wix), or ''. `at` is when we last asked. */
+/** `photo` is the picture they added in the hub, else the one on their account (Google's, or one they gave Wix), else ''. `at` is when we last asked. */
 export type Member = { id: string; email: string; firstName: string; photo?: string; at?: number };
 export type Saved = { id: string; name: string; design: Signature; updated: string };
-export type Profile = { firstName: string; tips: boolean; watched: string[]; business: Business; favorites: string[] };
+export type Profile = { firstName: string; tips: boolean; watched: string[]; business: Business; favorites: string[]; photo: string };
 type Session = { refresh: string; access: string; until: number; member?: Member };
 
 export class HubError extends Error {
@@ -176,10 +176,15 @@ export function signOut() { write(null); setFavs([], ''); }
 export async function me(): Promise<Member> {
   return session?.member ?? fresh();
 }
+/** A picture added in the hub: a small JPEG kept as text in the member's own row, so it has no public address. */
+const ownPhoto = (x: unknown) => (typeof x === 'string' && x.length < 120_000 && /^data:image\/jpeg;base64,[\w+/=]+$/.test(x) ? x : '');
 /** Asks again, for a name or picture that changed since they signed in. */
 export async function fresh(): Promise<Member> {
-  const { member } = await mine('GET', '/members/v1/members/my?fieldsets=FULL');
-  const m = { id: member.id, email: member.loginEmail ?? '', firstName: member.contact?.firstName || member.profile?.nickname?.split(' ')[0] || '', photo: member.profile?.photo?.url ?? '', at: Date.now() };
+  const [{ member }, own] = await Promise.all([
+    mine('GET', '/members/v1/members/my?fieldsets=FULL'),
+    query('HubProfiles').then((rows) => ownPhoto(rows[0]?.data.photo), () => ownPhoto(session?.member?.photo)),
+  ]);
+  const m = { id: member.id, email: member.loginEmail ?? '', firstName: member.contact?.firstName || member.profile?.nickname?.split(' ')[0] || '', photo: own || (member.profile?.photo?.url ?? ''), at: Date.now() };
   write({ ...session!, member: m });
   return m;
 }
@@ -276,7 +281,7 @@ async function readRow(): Promise<{ profile: Profile; isNew: boolean }> {
   const m = await me(), row = (await query('HubProfiles'))[0]?.data, watched = parse(row?.watched ?? '[]');
   return { isNew: !row, profile: {
     firstName: row?.firstName || m.firstName, tips: !!row?.tips, watched: Array.isArray(watched) ? watched : [],
-    business: row?.business ? readBusiness(parse(row.business)) : { ...BLANK_BUSINESS }, favorites: cleanFavs(parse(row?.favorites ?? '[]')),
+    business: row?.business ? readBusiness(parse(row.business)) : { ...BLANK_BUSINESS }, favorites: cleanFavs(parse(row?.favorites ?? '[]')), photo: ownPhoto(row?.photo),
   } };
 }
 let queue: Promise<unknown> = Promise.resolve();
@@ -285,13 +290,32 @@ function change(next: (p: Profile, isNew: boolean) => Partial<Profile> | null): 
     const m = await me(), { profile, isNew } = await readRow(), diff = next(profile, isNew);
     if (!diff) return profile;
     const p = { ...profile, ...diff };
-    await save('HubProfiles', m.id, { email: m.email, firstName: p.firstName, tips: p.tips, watched: JSON.stringify(p.watched), business: JSON.stringify(p.business), favorites: JSON.stringify(p.favorites) });
+    await save('HubProfiles', m.id, { email: m.email, firstName: p.firstName, tips: p.tips, watched: JSON.stringify(p.watched), business: JSON.stringify(p.business), favorites: JSON.stringify(p.favorites), photo: p.photo });
     return p;
   });
   queue = run;
   return run;
 }
 export const updateProfile = (diff: Partial<Profile>) => change(() => diff);
+/** `photo` from `smallPhoto`, or '' to go back to the account's own picture. */
+export async function savePhoto(photo: string): Promise<Profile> {
+  const p = await updateProfile({ photo: ownPhoto(photo) });
+  if (p.photo) write({ ...session!, member: { ...session!.member!, photo: p.photo } }); else await fresh();
+  return p;
+}
+/** Makes the picked picture a small square. Redrawing it also drops anything hidden in the file, like where it was taken. */
+export async function smallPhoto(file: File): Promise<string> {
+  const img = await createImageBitmap(file, { imageOrientation: 'from-image' }), size = 256, { width: w, height: h } = img;
+  const c = document.createElement('canvas'), x = c.getContext('2d')!;
+  c.width = c.height = size;
+  x.fillStyle = '#fff'; x.fillRect(0, 0, size, size);
+  x.imageSmoothingQuality = 'high';
+  // A wide logo is shown whole. Anything else fills the circle, kept a little above the middle, where faces are.
+  const k = w > h * 1.9 ? (size * 0.84) / w : size / Math.min(w, h);
+  x.drawImage(img, (size - w * k) / 2, h > w ? (size - h * k) / 3 : (size - h * k) / 2, w * k, h * k);
+  img.close();
+  return c.toDataURL('image/jpeg', 0.86);
+}
 export const saveFavorite = (slug: string, on: boolean) => change((p) => ({ favorites: cleanFavs(on ? [slug, ...p.favorites] : p.favorites.filter((s) => s !== slug)) }));
 /** The member's row, made on their first visit. `tips` counts only when they ticked the box themselves. Hearts tapped before
     signing in join the ones in their hub. */
@@ -302,6 +326,7 @@ export async function loadProfile(tips = false): Promise<Profile> {
     return isNew || (tips && !now.tips) || grew ? { tips: now.tips || tips, favorites } : null;
   });
   setFavs(p.favorites, m.id);
+  if (p.photo && session?.member && session.member.photo !== p.photo) write({ ...session, member: { ...session.member, photo: p.photo } });
   return p;
 }
 /** Removes everything we hold for this member, then the account. */

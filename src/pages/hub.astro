@@ -101,6 +101,16 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
           <p class="muted">Fill this in once. It starts your email signature and QR codes, and builds your reviews page. Only you and our team can see it.</p>
           <div class="prof">
             <form class="card prof__form" data-profile novalidate>
+              <div class="pic">
+                <span class="pic__face" data-hub-face><Icon name="hub" /></span>
+                <div>
+                  <strong>Profile picture</strong>
+                  <p>You’ll see it in the menu bar. Square pictures work best.</p>
+                  <div class="pic__go"><button class="btn btn--ghost btn--sm" type="button" data-pic>Add a picture</button><button class="hub__link" type="button" data-pic-off hidden>Remove</button></div>
+                  <p class="hub__say" role="status" data-say="photo"></p>
+                </div>
+                <input type="file" accept="image/*" data-pic-file hidden aria-label="Choose a profile picture" />
+              </div>
               {FIELDS.map(([k, label, ph, ac, max]) => (
                 <div class="field">
                   <label for={`pf-${k}`}>{label}</label>
@@ -286,7 +296,7 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
   import { download, fileName, png, QR_TOOL, scanUrl, svg, type QrCode } from '../data/qr';
   import { favs } from '../scripts/fav-store';
   import { copySignature } from '../scripts/copy-signature';
-  import { deleteAccount, finishGoogle, guidePdf, HubError, letGo, loadProfile, me, purchases, qrCodes, removeQr, removeSignature, savePurchase, signatures, signedIn, signOut, updateProfile, waitingPurchases, type Member, type Profile, type Purchase } from '../scripts/hub';
+  import { deleteAccount, finishGoogle, guidePdf, HubError, letGo, loadProfile, me, purchases, qrCodes, removeQr, removeSignature, savePhoto, savePurchase, signatures, signedIn, signOut, smallPhoto, updateProfile, waitingPurchases, type Member, type Profile, type Purchase } from '../scripts/hub';
   import { say, signInForm, track } from '../scripts/hub-signin';
 
   const root = document.querySelector<HTMLElement>('[data-hub]')!, base = root.dataset.base!;
@@ -489,7 +499,24 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
   const typed = () => ({ firstName: box1('firstName').value.trim(), business: readBusiness({ ...Object.fromEntries(new FormData(pf)), color: colored ? box1('color').value : '' }) });
   let colored = false; // the color box always holds a color, so remember whether they picked one
   const missing = () => FIELDS.filter(([k]) => !(k === 'firstName' ? profile.firstName : profile.business[k]).trim());
+  // ---- Profile picture: the header's script draws it everywhere, this only changes it. ----
+  const picGo = q<HTMLButtonElement>('[data-pic]'), picOff = q<HTMLButtonElement>('[data-pic-off]'), picFile = q<HTMLInputElement>('[data-pic-file]');
+  function drawPicture() { picOff.hidden = !profile.photo; me().then((m) => { picGo.textContent = m.photo ? 'Change picture' : 'Add a picture'; }, () => { /* signed out */ }); }
+  async function setPicture(make: () => Promise<string>, done: string) {
+    picGo.disabled = picOff.disabled = true;
+    tell('photo', 'Saving…');
+    try {
+      const photo = await make().catch(() => null);
+      if (photo === null) { tell('photo', 'That picture didn’t open. Try a JPG or PNG.'); return; }
+      profile = { ...profile, photo: (await savePhoto(photo)).photo };
+      drawPicture(); tell('photo', done); track('photo_saved');
+    } catch (err) { failed('photo', err); } finally { picGo.disabled = picOff.disabled = false; }
+  }
+  picGo.addEventListener('click', () => picFile.click());
+  picFile.addEventListener('change', () => { const f = picFile.files?.[0]; picFile.value = ''; if (f) setPicture(() => smallPhoto(f), 'Saved.'); });
+  picOff.addEventListener('click', async () => { await setPicture(async () => '', 'Removed.'); if (picOff.hidden) picGo.focus(); });
   function drawProfile(fill = true) {
+    drawPicture();
     if (fill) {
       FIELDS.forEach(([k]) => { const i = box1(k); i.value = k === 'firstName' ? profile.firstName : profile.business[k]; i.removeAttribute('aria-invalid'); });
       colored = !!profile.business.color;
@@ -801,6 +828,11 @@ const pages = Object.fromEntries([...PRODUCTS.map((p) => [p.wixProductId, `/shop
   .prof .field { align-content: start; min-width: 0; } .prof small { color: var(--muted); font-size: 13.5px; line-height: 1.45; } .prof small a { color: var(--fire-3); }
   .prof .input[aria-invalid='true'] { border-color: var(--fire-3); }
   .prof__color { grid-column: 1 / -1; grid-template-columns: auto 1fr; align-items: center; gap: 14px; } .prof__color input { width: 64px; height: 44px; padding: 4px; border: 1px solid var(--line-2); border-radius: 12px; background: transparent; cursor: pointer; }
+  .pic { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; padding-bottom: 22px; border-bottom: 1px solid var(--line-2); } .pic p { margin: 4px 0 0; color: var(--ink-2); font-size: 15px; } .pic .hub__say:empty { display: none; }
+  .pic__face { position: relative; flex: none; display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; overflow: hidden; background: rgba(255, 106, 19, .12); color: var(--fire-3); box-shadow: 0 0 0 2px var(--fire-3); } .pic__face :global(svg) { width: 38px; height: 38px; }
+  .pic__face:global(.has-face) { background: var(--fire); } .pic__face:global(.has-face) > :global(svg) { visibility: hidden; }
+  .pic__face :global(.face) { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; height: 100%; object-fit: cover; font: 850 38px/1 var(--display); color: #140700; }
+  .pic__go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; }
   .prof__go { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
   .prof__side { display: grid; gap: 20px; }
   .prof__done { display: grid; gap: 12px; padding: 24px; } .prof__done strong { font: 850 24px/1.1 var(--display); } .prof__done p { margin: 0; color: var(--ink-2); }
