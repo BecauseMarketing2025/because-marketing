@@ -6,6 +6,7 @@ description: "Is AI okay to use for SEO? Yes, if it helps your reader. See which
 categories: ["marketing-cheat-codes", "marketing-strategy"]
 cover: "/blog/img/is-ai-okay-to-use-for-seo/cover.jpg"
 minutes: 6
+video: "is-it-okay-to-use-ai-for-seo"
 keywords: ["is ai okay to use for seo", "can you use ai for seo", "ai for seo", "does google penalize ai content", "is ai content bad for seo"]
 takeaways:
   - "Google has no rule against using AI. It has rules against mass-made pages that help nobody."

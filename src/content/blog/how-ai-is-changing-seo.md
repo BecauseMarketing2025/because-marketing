@@ -6,6 +6,7 @@ description: "How AI is changing SEO for small businesses: AI Overviews, AI Mode
 categories: ["industry-news", "marketing-strategy"]
 cover: "/blog/covers/how-ai-is-changing-seo.jpg"
 minutes: 3
+video: "is-it-okay-to-use-ai-for-seo"
 takeaways:
   - "AI answers sit on top of search, not instead of it. Google says its AI features are rooted in its core ranking systems."
   - "Fewer clicks per search is real, so visibility, brand mentions and conversion rate matter more than raw traffic."
