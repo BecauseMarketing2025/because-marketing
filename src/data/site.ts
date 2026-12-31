@@ -37,8 +37,15 @@ export const SITE = {
     instagram: 'https://www.instagram.com/becausemarketing/',
     tiktok: 'https://www.tiktok.com/@because.marketing',
   },
-  // Clutch directory profile. In the schema only: the page lists competing agencies, so it isn't linked for visitors.
+  // Listings and agency directories. Shown on /about only (Brandon, Dec 31 2026: list every profile there) and in the schema.
   clutch: 'https://clutch.co/profile/because-marketing',
+  wixProfile: 'https://www.wix.com/studio/community/partners/because-marketing',
+  designrush: 'https://www.designrush.com/agency/profile/because-marketing',
+  goodfirms: 'https://www.goodfirms.co/company/because-marketing',
+  sortlist: 'https://www.sortlist.com/agency/because-marketing',
+  nextdoor: 'https://nextdoor.com/pages/because-marketing-montgomery-tx/',
+  yelp: 'https://www.yelp.com/biz/because-marketing-houston',
+  bing: 'https://www.bing.com/maps?ss=ypid.YN412A0B544E6DC1ED',
   // Alignable profile, linked from the badge in the home page reviews.
   alignable: 'https://www.alignable.com/katy-tx/because-marketing',
   // Google Business Profile on Maps (the reviews live here).
@@ -47,7 +54,7 @@ export const SITE = {
   ogImage: '/og/default.png',
 };
 
-// Every public profile, in display order. Used by the footer, /about and /contact.
+// The main profiles, in display order. Used by the footer, /social and /contact. /about shows every one: PROFILE_GROUPS below.
 export const PROFILES = [
   { icon: 'google', name: 'Google reviews', note: 'See what clients say.', href: SITE.google, label: 'Because Marketing reviews on Google' },
   { icon: 'linkedin', name: 'LinkedIn', note: 'Because Marketing', href: SITE.social.linkedin, label: 'Because Marketing on LinkedIn' },
@@ -55,6 +62,27 @@ export const PROFILES = [
   { icon: 'instagram', name: 'Instagram', note: '@becausemarketing', href: SITE.social.instagram, label: 'Because Marketing on Instagram' },
   { icon: 'tiktok', name: 'TikTok', note: '@because.marketing', href: SITE.social.tiktok, label: 'Because Marketing on TikTok' },
   { icon: 'youtube', name: 'YouTube', note: '@BecauseMarketing', href: SITE.social.youtube, label: 'Because Marketing on YouTube' },
+];
+
+// Every public profile, for /about. Keep the columns even. Add a new one here once its page is live
+// (BBB: https://www.bbb.org/us/tx/montgomery/profile/marketing-consultant/because-marketing-0915-90081138, held until it shows the accreditation).
+const main = (icon: string) => PROFILES.find((p) => p.icon === icon)!;
+export const PROFILE_GROUPS = [
+  { name: 'Follow us', items: ['linkedin', 'facebook', 'instagram', 'tiktok', 'youtube'].map(main) },
+  { name: 'Local & reviews', items: [
+    main('google'),
+    { icon: 'yelp', name: 'Yelp', note: 'Hours, photos and reviews', href: SITE.yelp, label: 'Because Marketing on Yelp' },
+    { icon: 'nextdoor', name: 'Nextdoor', note: 'Say hi, neighbor.', href: SITE.nextdoor, label: 'Because Marketing on Nextdoor' },
+    { icon: 'alignable', name: 'Alignable', note: 'Highly Recommended badge', href: SITE.alignable, label: 'Because Marketing on Alignable' },
+    { icon: 'bing', name: 'Bing Maps', note: 'Find us on the map', href: SITE.bing, label: 'Because Marketing on Bing Maps' },
+  ] },
+  { name: 'Agency profiles', items: [
+    { icon: 'wix', name: 'Wix Partners', note: 'Wix Legend Partner', href: SITE.wixProfile, label: 'Because Marketing on Wix Partners' },
+    { icon: 'clutch', name: 'Clutch', note: 'Services, clients and focus', href: SITE.clutch, label: 'Because Marketing on Clutch' },
+    { icon: 'goodfirms', name: 'GoodFirms', note: 'See our portfolio', href: SITE.goodfirms, label: 'Because Marketing on GoodFirms' },
+    { icon: 'sortlist', name: 'Sortlist', note: 'Projects and services', href: SITE.sortlist, label: 'Because Marketing on Sortlist' },
+    { icon: 'designrush', name: 'DesignRush', note: 'How we work', href: SITE.designrush, label: 'Because Marketing on DesignRush' },
+  ] },
 ];
 
 export const STATS = [
