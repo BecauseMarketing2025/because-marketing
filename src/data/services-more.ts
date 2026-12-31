@@ -246,20 +246,21 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
     film: { slug: 'marketing-consulting-explainer', kicker: 'Watch: 46 seconds', title: 'Are you throwing darts <span class="fire-text">with a blindfold on?</span>',
       text: 'You’re doing a lot of marketing, but you can’t tell what’s working. Here’s what guessing costs you, and how we build a plan and run it with you.' },
     name: 'Marketing Consulting',
-    title: 'Marketing Consultant for Small Business | Strategy & Fractional CMO',
+    title: 'Small Business Marketing Consultant | 90-Day Plan & Help',
     description:
-      'Marketing consulting for small and mid-sized businesses: audits, 90-day plans, budgets and fractional CMO leadership from a Houston marketing consultant who has built 200+ websites and sales systems.',
-    kicker: 'Marketing Consulting',
+      'A small business marketing consultant who finds what’s wasted, writes a one-page 90-day plan and helps you carry it out. See a sample plan. Houston-based, serving the U.S.',
+    kicker: 'Small business marketing consultant',
     headline: 'A plan before <em>the spend.</em>',
     intro:
-      'Most marketing problems aren’t effort problems. They’re direction problems: the wrong channel, the wrong message or no way to tell what’s working. We step in as your outside marketing department, build the plan, set the numbers and help your team (or ours) carry it out.',
+      'You run the business. You also run the marketing, usually at 9 p.m. A small business marketing consultant gives you a second pair of eyes: what’s working, what’s wasted and what to do next. We write the plan with you, then your team or ours carries it out.',
     answer: {
-      q: 'What does a marketing consultant do?',
-      a: 'A marketing consultant audits how a business gets customers today, finds what’s working and what’s wasted, then builds a plan: who to target, what to say, which channels to use, how much to spend and how to measure it. Some consultants stop at the plan; a fractional CMO stays on to lead it. Because Marketing offers both, and can carry out the plan with its own team.',
+      q: 'What does a small business marketing consultant do?',
+      a: 'A small business marketing consultant audits how a business gets customers today, finds what’s working and what’s wasted, then builds a plan: who to target, what to say, which channels to use, how much to spend and how to measure it. Some consultants stop at the plan; a fractional CMO stays on to lead it. Because Marketing offers both, and can carry out the plan with its own team.',
       points: ['Marketing audit and 90-day plan', 'Budget and channel recommendations', 'Fractional CMO leadership', 'Coaching for your in-house team'],
     },
     widget: 'consult',
     check: 'marketing',
+    checkFirst: true,
     deliverables: [
       { name: 'Marketing audit', text: 'Website, Google presence, ads, social, email, reviews and sales follow-up, scored with what to fix first.' },
       { name: '90-day plan', text: 'A one-page plan with goals, channels, budget, owners and the numbers to watch each week.' },
@@ -271,8 +272,8 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
     outcomes: ['Clarity on what to do next', 'Budget spent on what works', 'A team that knows the plan'],
     sections: [
       {
-        h: 'When to hire a marketing consultant',
-        html: `<ul>
+        h: 'When a small business should hire a marketing consultant',
+        art: 'mc-signs', html: `<ul>
 <li>You’re spending on marketing but can’t say what it returns.</li>
 <li>You’ve tried a few agencies or freelancers and nothing stuck.</li>
 <li>You have one in-house marketer who needs direction and backup.</li>
@@ -283,12 +284,22 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
       },
       {
         h: 'Consultant, agency or fractional CMO?',
-        html: `<p>A <strong>consultant</strong> diagnoses and plans. An <strong>agency</strong> executes. A <strong>fractional CMO</strong> leads, part-time, for a monthly fee instead of an executive salary. Many small businesses need a bit of all three, which is why we do all three under one roof.</p>
+        art: 'mc-who', html: `<p>A <strong>consultant</strong> diagnoses and plans. An <strong>agency</strong> executes. A <strong>fractional CMO</strong> leads, part-time, for a monthly fee instead of an executive salary. Many small businesses need a bit of all three, which is why we do all three under one roof.</p>
 <p>Not sure which you need? Use the picker above, or read <a href="/post/what-does-a-marketing-consultant-do">what a marketing consultant does</a> and <a href="/post/marketing-agency-vs-freelancer-vs-in-house">agency vs. freelancer vs. in-house</a>.</p>`,
       },
       {
+        h: 'What a marketing consultant costs',
+        art: 'mc-cost', html: `<p>MarketerHire’s 2026 rate guide puts marketing consultants at $100 to $300 an hour, $3,000 to $15,000 a month or $5,000 to $50,000 and up for a project. Those are market figures, not our prices. Where you land depends on three things:</p>
+<ul>
+<li><strong>Scope.</strong> A second opinion costs less than someone leading your marketing every week.</li>
+<li><strong>Who does the work.</strong> A plan is one price. A plan plus the website, ads and emails to carry it out is another.</li>
+<li><strong>How clear your numbers are.</strong> If nobody knows where calls come from, that gets fixed first.</li>
+</ul>
+<p>We agree on the scope and price before any work starts. For your whole budget, try the <a href="/spend-calculator">marketing spend calculator</a>.</p>`,
+      },
+      {
         h: 'Sales strategy, not just marketing',
-        html: `<p>Founder Brandon Bain is a sales strategist first. That matters, because a lot of “marketing problems” are really follow-up problems: leads that wait two days for a callback, quotes nobody chases, a website that never asks for the sale. Our consulting looks at the whole path from first click to signed contract, including <a href="/services/sales-training">sales process and training</a>.</p>`,
+        art: 'mc-sales', html: `<p>Founder Brandon Bain is a sales strategist first. That matters, because a lot of “marketing problems” are really follow-up problems: leads that wait two days for a callback, quotes nobody chases, a website that never asks for the sale. Our consulting looks at the whole path from first click to signed contract, including <a href="/services/sales-training">sales process and training</a>.</p>`,
       },
     ],
     process: {
@@ -310,12 +321,12 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
       ],
     },
     faqs: [
-      { q: 'How much does a marketing consultant cost?', a: 'Consultants typically charge by the project, by the hour or as a monthly retainer. Upwork lists freelance marketing consultants at about $20 to $60 an hour, and senior strategists and agencies usually charge more. We scope every engagement after a free 15-minute call so you know the cost before any work starts.' },
+      { q: 'How much does a marketing consultant cost?', a: 'Consultants typically charge by the project, by the hour or as a monthly retainer. MarketerHire’s 2026 rate guide lists $100 to $300 an hour or $3,000 to $15,000 a month across the market. Those aren’t our prices. We scope every engagement after a free 15-minute call so you know the cost before any work starts.' },
       { q: 'What is a fractional CMO?', a: 'A fractional chief marketing officer is an experienced marketing leader who works with your business part-time for a monthly fee. You get senior strategy, planning and team leadership without a full-time executive salary.' },
       { q: 'Do you only consult, or also do the work?', a: 'Both. Some clients want a plan their team carries out; others want us to run it. Because Marketing has designers, developers, writers and ad specialists in-house, so the plan never has to change hands.' },
       { q: 'Do you offer marketing consulting near me in Katy or Houston?', a: 'Yes. We meet in person across the Houston area, including Katy, Cypress and Sugar Land, and work remotely with clients across the country.' },
     ],
-    tool: { href: '/marketing-channel-finder', label: 'Find your best channels' },
+    tool: { href: '#sample-plan', label: 'See a sample plan' },
     work: ['rohmtek', 'school-safety-solutions', 'texas-pro-fleet'],
     posts: ['what-does-a-marketing-consultant-do', 'marketing-agency-vs-freelancer-vs-in-house', 'how-to-choose-a-marketing-agency'],
   },
@@ -991,5 +1002,107 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
     tool: { href: '/website-grader', label: 'Grade my website' },
     related: ['websites', 'seo', 'marketing-automation'],
     posts: ['signs-your-website-is-costing-you-leads', 'how-much-does-a-website-cost-in-houston', 'ways-to-use-your-website-to-grow-your-business'],
+  },
+  {
+    slug: 'contractor-website-design',
+    grader: { title: 'Already have a website?', text: 'Check its phone speed, search basics and ease of use. You’ll get a grade and your top fixes in about 30 seconds.' },
+    name: 'Contractor Website Design',
+    title: 'Contractor Website Design That Wins Quote Requests',
+    description:
+      'Contractor website design for general contractors, remodelers and trades: real project photos, a page for each kind of job and a quote form people finish. Houston-based, serving the U.S.',
+    kicker: 'Contractor website design',
+    headline: 'Built to get you <em>the bid.</em>',
+    intro:
+      'Your work is solid. Your website should prove it before you ever shake hands. We design websites for general contractors, remodelers and trades that show the work, answer the first questions and make it easy to ask for a quote.',
+    answer: {
+      q: 'What should a contractor website have?',
+      a: 'A contractor website should say what you build and where you work in the first screen, show real photos of finished jobs, give each main service its own page, and put your license, insurance and reviews where people can see them. Every page needs a phone number to tap and a short quote form. Most visitors are comparing a few companies, so the site has to answer their questions faster than the next one.',
+      points: ['Real photos of your own jobs', 'One page for each kind of work', 'License, insurance and reviews in view', 'Tap to call, or a short quote form'],
+    },
+    check: 'contractor',
+    showcase: {
+      title: 'Two we’ve built',
+      lead: 'A custom pool builder and a family plumbing company. One sells a big project people think about for months. The other gets the call when water is on the floor.',
+      slugs: ['austin-custom-pools', 'truly-guided-plumbing'],
+    },
+    deliverables: [
+      { name: 'Project pages', text: 'Your best jobs with photos, the problem, what you did and where. They sell better than any slogan.' },
+      { name: 'Service pages', text: 'A page for each kind of work you want more of, so Google and homeowners both find the right one.' },
+      { name: 'Quote form', text: 'A short form that asks what you need to know: the job, the place, the timing and a few photos.' },
+      { name: 'Copy that sounds like you', text: 'We interview you and write it. No “quality craftsmanship since” filler.' },
+      { name: 'Phone-first layout', text: 'Big buttons, quick pages and a number to tap, for people standing in the room they want to change.' },
+      { name: 'Search setup', text: 'Titles, service areas, structured data and Google Search Console connected before launch.' },
+    ],
+    outcomes: ['Better quote requests', 'Fewer tire kickers', 'Proof you can send anyone'],
+    sections: [
+      {
+        h: 'What homeowners check before they call',
+        art: 'ct-visit', html: `<p>People hiring a contractor are nervous. They’re about to hand a stranger their house and a large check. They look for the same few things:</p>
+<ul>
+<li><strong>Do you do this kind of job?</strong> “General contracting” is too vague. “Kitchen remodels in Cypress” is an answer.</li>
+<li><strong>Have you done it before?</strong> They want photos of your work, not stock photos of somebody in a clean hard hat.</li>
+<li><strong>Can I trust you?</strong> License, insurance, reviews and the names of the people who will show up.</li>
+<li><strong>What happens after I call?</strong> A visit? A quote by email? How soon? Tell them.</li>
+<li><strong>What will it cost?</strong> You don’t have to list prices. Explain what moves the price, and they’ll arrive with a better idea.</li>
+</ul>
+<p>Look at your own site on your phone. If you can’t answer all five in a minute, neither can they. <a href="#contractor-check">Ask us to look with you</a>.</p>`,
+      },
+      {
+        h: 'General contractor, trade or outdoor work?',
+        art: 'ct-trades', html: `<p>One layout doesn’t fit every contractor. The site should match how people hire you.</p>
+<table><thead><tr><th>You are</th><th>How people decide</th><th>What the site leads with</th></tr></thead><tbody>
+<tr><td>A general contractor or remodeler</td><td>Slowly, comparing two or three companies</td><td>Project pages, your process and what affects the budget</td></tr>
+<tr><td>A trade, such as plumbing, electrical or roofing</td><td>Quickly, often on a phone</td><td>A number to tap, services, areas you cover and reviews</td></tr>
+<tr><td>Outdoor work, such as pools, decks and land clearing</td><td>By picturing the result</td><td>Before-and-after photos, video and design ideas</td></tr>
+<tr><td>A commercial contractor</td><td>By checking whether you qualify</td><td>Capabilities, safety record, equipment and past clients</td></tr>
+</tbody></table>
+<p>We’ve also built sites for <strong>TRACON &amp; Bella Olivia</strong>, a luxury home builder, and <strong>Brown Land Services</strong>, a dirt contractor in Leon County, Texas. Building homes? Start with our <a href="/industries/home-builders-remodelers">home builder marketing</a> page. We have pages for <a href="/industries/plumbers">plumbers</a> and <a href="/industries/hvac">HVAC companies</a> too.</p>`,
+      },
+      {
+        h: 'Your photos do most of the selling',
+        art: 'ct-photos', html: `<p>You don’t need a film crew. You need a habit. Ask your crew lead to take four photos on every job:</p>
+<ol>
+<li>The space before anyone touches it.</li>
+<li>The part nobody sees later: framing, waterproofing, wiring.</li>
+<li>The finished job from the same spot as the first photo.</li>
+<li>One close detail you’re proud of.</li>
+</ol>
+<p>Turn the phone sideways, wipe the lens and move the trash can. Get the owner’s OK before you post it. In a year you’ll have a library no competitor can copy, and we can help you turn it into <a href="/services/video-production">short videos</a>.</p>`,
+      },
+      {
+        h: 'What affects the cost of a contractor website',
+        art: 'ct-cost', html: `<ul>
+<li><strong>How many pages.</strong> Each service, area and project page takes design and writing.</li>
+<li><strong>Photos and words.</strong> Good job photos save time. We write the copy either way.</li>
+<li><strong>Quote tools.</strong> A short form is simple. A calculator or a design tool, like the 3D pool designer we built for Austin Custom Pools, takes more work.</li>
+<li><strong>Your old site.</strong> Pages that already rank need redirects, so you don’t lose the calls they bring.</li>
+</ul>
+<p>For market ranges, try the <a href="/website-cost-calculator">website cost calculator</a> or read <a href="/post/how-much-does-a-website-cost-in-houston">how much a website costs</a>. You get a clear quote from us before any work starts.</p>`,
+      },
+      {
+        h: 'You should own all of it',
+        art: 'ct-own', html: `<p>Some companies rent contractors a website. Stop paying and it’s gone, along with the pages that brought in calls. Before you sign with anyone, ask who owns the domain, the website, the photos and the Google profile, and what happens if you leave.</p>
+<p>With us, the accounts are in your name. If you want someone to keep the site current after launch, there’s <a href="/services/website-maintenance">website maintenance</a>, month to month.</p>`,
+      },
+    ],
+    process: {
+      steps: [
+        { name: 'Talk', text: 'Free, 15 minutes. The jobs you want, where you work and what your site does today.' },
+        { name: 'Concept', text: 'We design the main page first, with your photos, so you can react early.' },
+        { name: 'Build', text: 'Service pages, project pages, the quote form and search setup, on phone and desktop.' },
+        { name: 'Launch', text: 'We connect your domain, test every form and submit the site to Google.' },
+      ],
+    },
+    faqs: [
+      { q: 'How much does a contractor website cost?', a: 'It depends on the number of service and project pages, the photos and copy you already have, and tools such as a quote calculator. Prices across the market vary widely. We give you a clear quote after a free 15-minute call.' },
+      { q: 'Do contractors really need a website if they get work from referrals?', a: 'Yes, because people look up the name they were given. A referral who finds no website, or an old one, may call the next name on the list. A good site makes the referral stick.' },
+      { q: 'Can I use my own job photos?', a: 'Please do. Real photos from your own jobs beat stock photos. We’ll tell you which ones work, clean them up and give your crew a short list of shots to take next time.' },
+      { q: 'Will my website show up on Google?', a: 'We build in the basics: a page for each service, clear service areas, fast pages and structured data. Moving up in a busy market also takes a complete Google Business Profile, reviews and ongoing SEO.' },
+      { q: 'Should I put my prices on my website?', a: 'You don’t have to. Explaining what changes the price, such as size, materials, access and permits, helps people budget and cuts down on calls that were never going to work out.' },
+      { q: 'Do you only work with contractors in Houston?', a: 'No. We’re based in Houston, TX and build contractor websites for companies across the United States.' },
+    ],
+    tool: { href: '/website-cost-calculator', label: 'Website cost calculator' },
+    related: ['websites', 'seo', 'lead-generation'],
+    posts: ['signs-your-website-is-costing-you-leads', 'home-builder-marketing-ideas', 'local-seo-for-plumbers-and-home-service-businesses'],
   },
 ];

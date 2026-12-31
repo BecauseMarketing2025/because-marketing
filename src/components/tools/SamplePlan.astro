@@ -1,0 +1,71 @@
+---
+// A finished 90-day marketing plan people can look through on /services/marketing-consulting. The company is made up and labeled that way.
+// Every panel is in the HTML; the tabs are radio buttons, so it works without JavaScript.
+const panels = [
+  { tab: 'Weeks 1 to 2', h: 'Find what’s wasted', rows: [
+    ['Ask the last 20 customers how they found us', 'Owner', '20 answers'],
+    ['Put call tracking on the website, the Google profile and the ads', 'Consultant', 'Every call has a source'],
+    ['Call our own number at noon and at 6 p.m.', 'Consultant', 'Calls answered'],
+    ['List every tool and ad we pay for each month', 'Office manager', 'One list, one total'],
+  ], out: 'You find out which money brings in jobs and which doesn’t. Nothing new gets bought yet.' },
+  { tab: 'Weeks 3 to 4', h: 'Agree on the plan', rows: [
+    ['Pick the one job we want more of: patios', 'Owner', 'One clear answer'],
+    ['Write one sentence on why people should choose us', 'Consultant and owner', 'The whole crew can say it'],
+    ['Stop the ads that brought no calls', 'Consultant', 'Money freed up'],
+    ['Set the monthly budget and who owns each task', 'Owner', 'Signed off'],
+  ], out: 'The plan fits on one page. Every line has a name next to it.' },
+  { tab: 'Month 2', h: 'Fix the follow-up', rows: [
+    ['Answer every new request the same day', 'Office manager', 'Reply time'],
+    ['Call back every quote after three days', 'Owner', 'Quotes won'],
+    ['Build a patio page with real photos and a quote form', 'Web team', 'Form requests'],
+    ['Text a review link when the job is done', 'Crew leads', 'New reviews'],
+  ], out: 'You win more of the people who already call, before paying to find new ones.' },
+  { tab: 'Month 3', h: 'Grow one channel', rows: [
+    ['Add patio projects to the Google profile every week', 'Office manager', 'Calls from Google'],
+    ['Write a page for each of our two best towns', 'Web team', 'Visits from those towns'],
+    ['Email past customers one spring offer', 'Consultant', 'Replies and bookings'],
+    ['Look at the numbers together and set the next 90 days', 'Everyone', 'Cost per booked job'],
+  ], out: 'One channel, done well. The next one starts when this one pays for itself.' },
+];
+---
+<section class="section--tight" id="sample-plan" aria-labelledby="sp-title">
+  <div class="wrap">
+    <div class="tool-head"><p class="kicker">See one</p><h2 class="h2" id="sp-title">A sample 90&#8209;day plan</h2><p class="muted">This is the kind of plan you’d get. The company, a two-crew landscaper, is made up. Yours starts with your own numbers.</p></div>
+    <div class="sp card">
+      {panels.map((p, i) => <input class="sp__in" type="radio" name="sample-plan" id={`sp-${i}`} checked={i === 0} />)}
+      <div class="sp__tabs">{panels.map((p, i) => <label for={`sp-${i}`}>{p.tab}</label>)}</div>
+      {panels.map((p) => (
+        <div class="sp__p">
+          <h3 class="h3">{p.h}</h3>
+          <div class="sp__rows">
+            <div class="sp__r sp__r--h" aria-hidden="true"><span>What happens</span><span>Who does it</span><span>What we watch</span></div>
+            {p.rows.map(([a, b, c]) => <div class="sp__r"><strong>{a}</strong><span data-l="Who">{b}</span><span data-l="Watch">{c}</span></div>)}
+          </div>
+          <p class="sp__o">{p.out}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .sp { position: relative; }
+  .sp__in { position: absolute; opacity: 0; pointer-events: none; }
+  .sp__tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 26px; }
+  .sp__tabs label { cursor: pointer; text-align: center; padding: 13px 12px; border-radius: 12px; border: 1px solid var(--line-2); font-weight: 700; font-size: 15px; color: var(--ink-2); transition: border-color .2s; }
+  .sp__tabs label:hover { border-color: var(--fire-2); }
+  .sp__p { display: none; }
+  #sp-0:checked ~ .sp__tabs label:nth-child(1), #sp-1:checked ~ .sp__tabs label:nth-child(2), #sp-2:checked ~ .sp__tabs label:nth-child(3), #sp-3:checked ~ .sp__tabs label:nth-child(4) { background: var(--fire); color: #140700; border-color: transparent; }
+  #sp-0:focus-visible ~ .sp__tabs label:nth-child(1), #sp-1:focus-visible ~ .sp__tabs label:nth-child(2), #sp-2:focus-visible ~ .sp__tabs label:nth-child(3), #sp-3:focus-visible ~ .sp__tabs label:nth-child(4) { outline: 2px solid var(--fire-3); outline-offset: 2px; }
+  #sp-0:checked ~ .sp__p:nth-of-type(2), #sp-1:checked ~ .sp__p:nth-of-type(3), #sp-2:checked ~ .sp__p:nth-of-type(4), #sp-3:checked ~ .sp__p:nth-of-type(5) { display: block; }
+  .sp .h3 { margin: 0 0 14px; }
+  .sp__r { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px 24px; padding: 15px 0; border-top: 1px solid var(--line); color: var(--ink-2); }
+  .sp__r strong { color: var(--ink); font-weight: 650; }
+  .sp__r--h { border: 0; padding: 0 0 10px; font-size: 13px; color: var(--muted); }
+  .sp__o { margin: 8px 0 0; padding: 16px 18px; border-radius: 12px; background: rgba(255, 106, 19, .1); color: var(--ink); }
+  @media (max-width: 760px) {
+    .sp__tabs { grid-template-columns: 1fr 1fr; }
+    .sp__r--h { display: none; }
+    .sp__r { grid-template-columns: 1fr; gap: 5px; }
+    .sp__r span::before { content: attr(data-l) ': '; color: var(--fire-3); font-weight: 700; }
+  }
+</style>

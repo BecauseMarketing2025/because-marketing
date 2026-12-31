@@ -30,7 +30,7 @@ export type Industry = {
   clients?: { title: string; lead?: string; items: ClientItem[] };
   posts: string[];
   /** Short lead form above the FAQ, also the first hero button. */
-  check?: 'plumber' | 'b2b' | 'builder' | 'nonprofit' | 'realestate';
+  check?: 'hvac' | 'plumber' | 'b2b' | 'builder' | 'nonprofit' | 'realestate';
   faqs: { q: string; a: string }[];
 };
 
@@ -72,7 +72,7 @@ export const INDUSTRIES: Industry[] = [
     work: ['truly-guided-plumbing'],
     services: ['/services/lead-generation', '/services/paid-advertising', '/websites'],
     sections: [
-      { h: 'Run a plumbing company?', html: `<p>Plumbing has its own searches, its own urgency and its own best channels. We put the details on one page: <a href="/industries/plumbers">SEO and marketing for plumbers</a>.</p>` },
+      { h: 'Run a plumbing or HVAC company?', html: `<p>Each trade has its own searches, seasons and best channels. We put the details on their own pages: <a href="/industries/plumbers">SEO and marketing for plumbers</a> and <a href="/industries/hvac">HVAC marketing and SEO</a>.</p>\n<p>Need a better website first? See <a href="/services/contractor-website-design">contractor website design</a>.</p>` },
     ],
     posts: ['local-seo-for-plumbers-and-home-service-businesses', 'speed-to-lead-lead-response-time', 'google-business-profile-checklist'],
     faqs: [
@@ -138,7 +138,8 @@ export const INDUSTRIES: Industry[] = [
 <li>A room-by-room explorer, so homeowners find their exact problem.</li>
 <li>Separate paths for homeowners and commercial customers.</li>
 <li>An interactive service-area map and city list built for local search.</li>
-</ul>` },
+</ul>
+<p>See what goes into <a href="/services/contractor-website-design">contractor website design</a>.</p>` },
     ],
     work: ['truly-guided-plumbing'],
     services: ['/services/seo', '/services/paid-advertising', '/websites'],
@@ -150,6 +151,97 @@ export const INDUSTRIES: Industry[] = [
       { q: 'How long does SEO take for a plumbing company?', a: 'Profile and website fixes can show movement within weeks. Steady rankings usually build over several months of pages, reviews and consistent listings. Ads can bring in calls while that happens.' },
       { q: 'Is SEO or Google Ads better for plumbers?', a: 'They do different jobs. Ads bring calls quickly but stop when you stop paying. SEO takes longer and keeps working. Many plumbers start with both, then shift budget as organic calls grow.' },
       { q: 'Do you only work with plumbers in Houston?', a: 'No. We’re based in Houston, TX, and work with businesses across the United States remotely.' },
+      { q: 'Can you guarantee the top spot on Google?', a: 'No, and be careful with anyone who does. Nobody controls Google’s results. We can control the quality of your profile, pages, reviews and tracking, and show you what changed each month.' },
+    ],
+  },
+  {
+    slug: 'hvac',
+    name: 'HVAC',
+    icon: 'bolt',
+    img: 'hvac-marketing.jpg',
+    title: 'HVAC Marketing Agency | SEO & Marketing for HVAC Companies',
+    description: 'HVAC marketing and SEO that keeps the calendar full in spring and fall, not just in July: Google Maps, service and city pages, reviews and maintenance plan reminders.',
+    headline: 'Busy in July. <em>Booked in October.</em>',
+    intro: 'When it’s 98 degrees, the phone rings by itself. The hard part is the rest of the year, and getting the calls you want instead of whatever comes in. We help heating and air companies show up on Google, look like the safe choice and stay in touch between seasons.',
+    answer: {
+      q: 'What is the best marketing for an HVAC company?',
+      a: 'For most HVAC companies, the best marketing is a complete Google Business Profile with steady reviews, a website page for each service and main city, fast answers to every call, and reminders that bring past customers back for tune-ups each spring and fall. Search brings in people with a problem today. Reminders and maintenance plans fill the slower months in between.',
+      points: ['Show up on Google Maps', 'A page for each service and city', 'Tune-up reminders before each season', 'Every call tracked to its source'],
+    },
+    challenges: [
+      { name: 'The weather runs your calendar', text: 'Too many calls in a heat wave, too few in a mild month. Marketing has to work ahead of the season, not during it.' },
+      { name: 'Every company says the same thing', text: '“Fast, reliable, affordable.” Homeowners can’t tell you apart, so they choose by reviews or price.' },
+      { name: 'The best jobs need trust', text: 'A new system is a big purchase, often made in a hurry. People pick the company that explained it clearly.' },
+    ],
+    channels: [
+      { name: 'Google Business Profile & reviews', weight: 95, why: 'No-cool and no-heat searches are urgent and local. A strong profile with recent reviews gets the call.' },
+      { name: 'SEO & service pages', weight: 85, why: 'Separate pages for AC repair, heating repair, replacement and tune-ups let you show up for each one.' },
+      { name: 'Email & text reminders', weight: 80, why: 'Your past customers are the cheapest tune-ups you’ll ever book. Most of them only need a nudge.' },
+      { name: 'Website & booking', weight: 75, why: 'Tap to call for emergencies, online booking for tune-ups, straight answers for replacements.' },
+      { name: 'Local Services Ads', weight: 45, why: 'You pay per lead. Useful when you have open slots, easy to switch off when you don’t.' },
+    ],
+    playbook: [
+      { name: 'Stop the leaks', text: 'Answer or text back every call, fix the Google profile and track where calls come from.' },
+      { name: 'Pick the calls you want', text: 'Replacements, maintenance plans, commercial work: choose what to grow, then build around it.' },
+      { name: 'Build the pages', text: 'One for each service and each main city, written before the season that needs it.' },
+      { name: 'Remind past customers', text: 'A tune-up email and text each spring and fall, with a link that books it.' },
+      { name: 'Count booked jobs', text: 'See which searches, pages and reminders turn into work, then do more of those.' },
+    ],
+    sections: [
+      { h: 'An HVAC marketing calendar', art: 'hv-calendar', html: `<p>Homeowners are told to get the cooling system checked in spring and the heating system in fall, because <a href="https://www.energystar.gov/saveathome/heating-cooling/maintenance-checklist" target="_blank" rel="noopener">contractors get busy once summer and winter come</a>. That’s ENERGY STAR’s advice, and it’s a marketing plan too.</p>
+<table><thead><tr><th>When</th><th>What people need</th><th>What to send and post</th></tr></thead><tbody>
+<tr><td>Late winter</td><td>Nothing yet</td><td>Update your AC pages and photos. Call back old replacement quotes</td></tr>
+<tr><td>Spring</td><td>An AC check</td><td>Tune-up email and text to every past customer, with online booking</td></tr>
+<tr><td>Summer</td><td>Cold air, today</td><td>Answer fast. Post open slots on Google. Ask for a review after every repair</td></tr>
+<tr><td>Early fall</td><td>A heating check</td><td>Heating tune-up reminder, plus a follow-up to everyone you patched up in summer</td></tr>
+<tr><td>Winter</td><td>Heat, today</td><td>Emergency info up top. A short “what to do before we get there” post</td></tr>
+</tbody></table>
+<p>Your dates depend on your weather. In Houston, the AC season starts early and hangs on. Want more to work with? Read <a href="/post/hvac-marketing-ideas">24 HVAC marketing ideas</a>.</p>` },
+      { h: 'SEO for HVAC companies, in plain English', art: 'hv-maps', html: `<p>HVAC SEO is the work that gets you found when someone nearby searches “AC repair” or “furnace not working.” Most of it comes down to four jobs:</p>
+<ul>
+<li><strong>Google Business Profile.</strong> The right categories, every service, the areas you cover, real photos and hours that are true.</li>
+<li><strong>Reviews.</strong> Ask after every job, while the house is comfortable again. Our free <a href="/google-review-link-generator">review link maker</a> gives you a link and a QR code for the truck.</li>
+<li><strong>Your website.</strong> Quick on a phone, with a page for each service you want calls about.</li>
+<li><strong>Matching details.</strong> The same name, phone and address everywhere you’re listed.</li>
+</ul>
+<p>See what a spot on the map could be worth with the <a href="/local-map-pack-calculator">map pack calculator</a>.</p>` },
+      { h: 'Service pages and city pages that earn their place', art: 'hv-pages', html: `<p>A single “Services” page can’t rank for everything. Start with the pages that match your best work:</p>
+<ul>
+<li>AC repair, AC replacement and AC tune-ups</li>
+<li>Furnace and heat pump repair</li>
+<li>Ductwork, thermostats and indoor air quality</li>
+<li>Maintenance plans</li>
+<li>Commercial service, if you want it</li>
+</ul>
+<p>Then add a page for each main city, but only where you really send trucks. Mention the kinds of homes, the systems you see most and jobs you’ve done there. Ten copies of one page with the city name swapped won’t help you.</p>` },
+      { h: 'Make the maintenance plan do the work', art: 'hv-plan', html: `<p>A plan member calls you first, books in the slow months and is easier to talk to when the old system finally quits. Treat the plan like a product:</p>
+<ul>
+<li>Give it its own page with what’s included, in one short list.</li>
+<li>Have the tech mention it at the end of every repair.</li>
+<li>Send the reminder with a link that books the visit, not just a phone number.</li>
+<li>Tell members what you checked and what to watch, every time.</li>
+</ul>
+<p>We set up the page, the emails and the texts. See <a href="/services/email-marketing">email marketing</a> and <a href="/services/marketing-automation">marketing automation</a>.</p>` },
+      { h: 'A home service website we built', art: 'hv-proof', html: `<p><a href="/portfolio/truly-guided-plumbing">Truly Guided Plumbing</a> is a plumbing company, not an HVAC company. The problem is the same: a homeowner with a broken house, a phone and five tabs open. We built their site with:</p>
+<ul>
+<li>An emergency phone number and license in a bar on every page.</li>
+<li>Call Now and Book Online always in reach.</li>
+<li>A room-by-room explorer, so people find their exact problem.</li>
+<li>An interactive service-area map and city list built for local search.</li>
+</ul>
+<p>Need a new site first? See <a href="/services/contractor-website-design">contractor website design</a>.</p>` },
+    ],
+    work: ['truly-guided-plumbing'],
+    services: ['/services/seo', '/services/email-marketing', '/websites'],
+    tool: { href: '/local-map-pack-calculator', label: 'What’s a map spot worth?' },
+    check: 'hvac',
+    posts: ['hvac-marketing-ideas', 'google-business-profile-checklist', 'speed-to-lead-lead-response-time'],
+    faqs: [
+      { q: 'How much does HVAC marketing cost?', a: 'It depends on your market, how many services and cities you want to be found for, and the shape your website and Google profile are in. We quote after a free 15-minute call. As a check, compare the monthly cost to the profit on the extra jobs you’d need to cover it.' },
+      { q: 'How long does SEO take for an HVAC company?', a: 'Profile and website fixes can show movement within weeks. Steady rankings usually build over several months, so start on AC pages in winter and heating pages in summer.' },
+      { q: 'How do HVAC companies get more customers in the slow season?', a: 'Start with people who already know you. Send past customers a tune-up reminder before each season, offer a maintenance plan and follow up on replacement quotes that went quiet.' },
+      { q: 'What should an HVAC website include?', a: 'A phone number to tap, online booking for tune-ups, a page for each service and main city, your license, reviews, real photos of your team and clear information about replacement and financing if you offer it.' },
+      { q: 'Do you only work with HVAC companies in Houston?', a: 'No. We’re based in Houston, TX, and work with businesses across the United States.' },
       { q: 'Can you guarantee the top spot on Google?', a: 'No, and be careful with anyone who does. Nobody controls Google’s results. We can control the quality of your profile, pages, reviews and tracking, and show you what changed each month.' },
     ],
   },
@@ -255,7 +347,7 @@ export const INDUSTRIES: Industry[] = [
 <li><strong>Follow-up for the long haul:</strong> a monthly <a href="/services/email-marketing">email</a> with progress photos and new plans, plus a call list that never goes cold.</li>
 <li><strong>Tracking:</strong> every call and form tied to the page or project that prompted it.</li>
 </ul>
-<p>Looking for things to try this month? See <a href="/post/home-builder-marketing-ideas">25 home builder marketing ideas</a>.</p>` },
+<p>Is the website the weak spot? See <a href="/services/contractor-website-design">contractor website design</a>. Looking for things to try this month? See <a href="/post/home-builder-marketing-ideas">25 home builder marketing ideas</a>.</p>` },
       { h: 'Custom builder, remodeler or production builder?', html: `<p>The plan changes with what you sell:</p>
 <table><thead><tr><th>You are</th><th>Buyers want to know</th><th>Start with</th></tr></thead><tbody>
 <tr><td>A custom home builder</td><td>Can you build my idea, on my lot?</td><td>Project stories, your process, an allowances and budget guide</td></tr>

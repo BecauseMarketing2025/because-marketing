@@ -99,6 +99,85 @@ const hours = (n: number) => 170 + (n / 120) * 226;
     <rect x="152" y="98" width="108" height="108" rx="12" fill={panel} stroke={edge} stroke-width="1.5" /><path d="m194 135 28 17-28 17Z" fill={fire} /><text x="206" y="234" text-anchor="middle" class="sa-s">Feeds</text>
     <rect x="280" y="140" width="112" height="66" rx="10" fill={panel} stroke={edge} stroke-width="1.5" /><path d="m325 157 28 16-28 16Z" fill={fire} /><text x="336" y="234" text-anchor="middle" class="sa-s">Screens</text>
   </>}
+  {name === 'ct-visit' && <>
+    <rect x="128" y="24" width="164" height="222" rx="22" fill={panel} stroke={edge} stroke-width="2" /><rect x="142" y="42" width="136" height="70" rx="9" fill={fire} /><path d="m170 102 40-32 40 32v10h-80Z" fill={ink} opacity=".7" />
+    <text x="146" y="138" class="sa-s">Kitchens</text><rect x="146" y="150" width="104" height="9" rx="4.5" fill={dim} /><rect x="146" y="166" width="82" height="9" rx="4.5" fill={dim} /><rect x="142" y="192" width="136" height="38" rx="19" fill={fire} /><text x="210" y="217" text-anchor="middle" class="sa-s" style={`fill:${ink}`}>Get a quote</text>
+    {[['What', 66, 60], ['Where', 66, 118], ['Proof', 354, 60], ['Next', 354, 118]].map(([t, x, y]) => <><rect x={Number(x) - 44} y={y} width="88" height="38" rx="19" fill="#120d10" stroke={gold} stroke-width="1.5" /><text x={x} y={Number(y) + 25} text-anchor="middle" class="sa-s">{t}</text></>)}
+  </>}
+
+  {name === 'ct-trades' && <>
+    {[['Builders', 'Projects', 30], ['Trades', 'Call now', 154], ['Outdoor', 'Before, after', 278]].map(([t, s, x], i) => <><rect x={x} y="46" width="112" height="176" rx="14" fill={panel} stroke={i === 1 ? gold : edge} stroke-width="1.5" /><text x={Number(x) + 56} y="180" text-anchor="middle" class="sa-s">{t}</text><text x={Number(x) + 56} y="204" text-anchor="middle" class="sa-x">{s}</text></>)}
+    <path d="M52 136V96l34-26 34 26v40Z" fill={fire} /><rect x="76" y="108" width="20" height="28" fill={ink} opacity=".7" />
+    <g transform="translate(210 104) rotate(42)"><rect x="-7" y="2" width="14" height="44" rx="7" fill={fire} /><path d="M-18-6A18 18 0 0 1-7-23V-9L0-4 7-9V-23A18 18 0 0 1 18-6 18 18 0 0 1-18-6Z" fill={fire} /></g>
+    <path d="M302 136q32-18 64 0v-6q-32-18-64 0Z" fill={gold} /><path d="M334 130V98" stroke={gold} stroke-width="5" /><path d="M334 62c16 10 24 20 24 30a24 16 0 0 1-48 0c0-10 8-20 24-30Z" fill={fire} />
+  </>}
+
+  {name === 'ct-photos' && <>
+    <rect x="46" y="44" width="328" height="164" rx="14" fill="#3a1509" /><path d="M210 44h150a14 14 0 0 1 14 14v136a14 14 0 0 1-14 14H210Z" fill="#7a2a0c" />
+    <path d="M86 194v-60l58-36 48 30v66Z" fill="none" stroke={soft} stroke-width="3" stroke-dasharray="7 7" /><path d="M116 194v-52m36 52v-86" stroke={soft} stroke-width="3" />
+    <path d="M238 194v-58h104v58Z" fill="#ffe9cf" /><path d="m226 140 64-44 64 44Z" fill={fire} /><rect x="280" y="156" width="22" height="38" fill="#5a1c08" /><rect x="250" y="152" width="18" height="18" fill={gold} /><rect x="314" y="152" width="18" height="18" fill={gold} />
+    <path d="M210 44v164" stroke="#fff" stroke-width="4" /><circle cx="210" cy="126" r="19" fill="#fff" /><path d="m204 119-7 7 7 7m12-14 7 7-7 7" fill="none" stroke={ink} stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="126" y="240" text-anchor="middle" class="sa-s">Before</text><text x="292" y="240" text-anchor="middle" class="sa-s">After</text>
+  </>}
+
+  {name === 'ct-cost' && <>
+    {[['Pages', 250], ['Photos and words', 190], ['Quote tools', 220], ['Service areas', 150]].map(([t, w], i) => <><text x="48" y={54 + i * 54} class="sa-s">{t}</text><rect x="48" y={64 + i * 54} width="324" height="16" rx="8" fill="rgba(255,255,255,.07)" /><rect x="48" y={64 + i * 54} width={w} height="16" rx="8" fill={fire} /><circle cx={48 + Number(w)} cy={72 + i * 54} r="12" fill="#fff" /></>)}
+  </>}
+
+  {name === 'ct-own' && <>
+    <path d="M210 28 318 64v66c0 62-46 96-108 116-62-20-108-54-108-116V64Z" fill={panel} stroke={gold} stroke-width="2" />
+    {['Domain', 'Google profile', 'Website', 'Photos'].map((t, i) => <><path {...tick(130, 92 + i * 33)} /><text x="162" y={97 + i * 33} class="sa-t">{t}</text></>)}
+  </>}
+
+  {name === 'hv-calendar' && <>
+    {['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'].map((m, i) => { const h = [92, 74, 40, 44, 70, 116, 138, 134, 84, 42, 50, 86][i], slow = [2, 3, 9, 10].includes(i), x = 36 + i * 29.4; return <><rect x={x} y={200 - h} width="22" height={h} rx="5" fill={slow ? 'rgba(255,255,255,.12)' : fire} stroke={slow ? gold : 'none'} stroke-width="1.5" stroke-dasharray="4 4" /><text x={x + 11} y="222" text-anchor="middle" class="sa-x">{m}</text></>; })}
+    <text x="210" y="40" text-anchor="middle" class="sa-s">Fill the gaps with tune-ups</text><text x="210" y="248" text-anchor="middle" class="sa-k">AN EXAMPLE YEAR</text>
+  </>}
+
+  {name === 'hv-maps' && <>
+    <rect x="30" y="34" width="180" height="202" rx="14" fill="#1a1517" stroke={edge} stroke-width="1.5" /><g stroke={dim} stroke-width="7" fill="none"><path d="M30 96h180M30 176h180M88 34v202M154 34v202M30 214 210 60" /></g>
+    {[[88, 88, 1], [154, 134, .72], [62, 176, .72]].map(([x, y, s], i) => <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M0 34C-22 8-26-2-26-14a26 26 0 0 1 52 0C26-2 22 8 0 34Z" fill={i ? 'rgba(255,255,255,.4)' : fire} /><circle cy="-14" r="10" fill={i ? '#1a1517' : ink} /></g>)}
+    {['Your company', 'Another one', 'Another one'].map((t, i) => <><rect x="228" y={38 + i * 67} width="164" height="58" rx="12" fill={panel} stroke={i ? edge : gold} stroke-width="1.5" /><text x="242" y={62 + i * 67} class="sa-s" style={i ? 'fill:rgba(255,255,255,.5)' : undefined}>{t}</text>{Array.from({ length: 5 }, (_, k) => <circle cx={248 + k * 18} cy={78 + i * 67} r="6" fill={k < 5 - i ? gold : dim} />)}</>)}
+  </>}
+
+  {name === 'hv-pages' && <>
+    <rect x="146" y="28" width="128" height="44" rx="12" fill={fire} /><text x="210" y="56" text-anchor="middle" class="sa-s" style={`fill:${ink}`}>Your website</text><path d="M210 72v22M86 116V94h248v22M210 94v22" fill="none" stroke={edge} stroke-width="2" />
+    {[['AC', 'repair', 34], ['Furnace', 'repair', 158], ['New', 'systems', 282]].map(([a, b, x]) => <><rect x={x} y="116" width="104" height="58" rx="12" fill={panel} stroke={gold} stroke-width="1.5" /><text x={Number(x) + 52} y="140" text-anchor="middle" class="sa-s">{a}</text><text x={Number(x) + 52} y="161" text-anchor="middle" class="sa-s">{b}</text></>)}
+    {['Katy', 'Cypress', 'Spring', 'Humble'].map((t, i) => <><rect x={30 + i * 92} y="198" width="84" height="36" rx="18" fill="rgba(255,255,255,.07)" stroke={edge} stroke-width="1.5" /><text x={72 + i * 92} y="221" text-anchor="middle" class="sa-s">{t}</text></>)}
+  </>}
+
+  {name === 'hv-plan' && <>
+    <rect x="136" y="22" width="148" height="226" rx="22" fill={panel} stroke={edge} stroke-width="2" />
+    <path d="M150 56h112a12 12 0 0 1 12 12v44a12 12 0 0 1-12 12H162l-12 12Z" fill="rgba(255,255,255,.12)" /><text x="164" y="84" class="sa-s">AC tune-up</text><text x="164" y="106" class="sa-s">due in April</text>
+    <path d="M270 152h-54a12 12 0 0 0-12 12v18a12 12 0 0 0 12 12h42l12 12Z" fill={fire} /><text x="237" y="179" text-anchor="middle" class="sa-s" style={`fill:${ink}`}>Book it</text>
+    {[['Spring', 34], ['Fall', 312]].map(([t, x]) => <><rect x={x} y="96" width="74" height="70" rx="10" fill={panel} stroke={gold} stroke-width="1.5" /><path d={`M${x} 118v-12a10 10 0 0 1 10-10h54a10 10 0 0 1 10 10v12Z`} fill={fire} /><text x={Number(x) + 37} y="147" text-anchor="middle" class="sa-s">{t}</text></>)}
+  </>}
+
+  {name === 'hv-proof' && <>
+    <path d="M36 214h348" stroke={edge} stroke-width="2" stroke-linecap="round" /><path d="M66 112h152v84H66Z" fill={fire} /><path d="M218 128h58l36 36v32h-94Z" fill="#fff" /><path d="M234 140h36l22 24h-58Z" fill={panel} />
+    <path d="M142 128c10 13 21 20 21 35a21 21 0 0 1-42 0c0-9 5-13 8-20 5 4 6 7 7 11 4-7 7-15 6-26Z" fill={ink} />{[112, 262].map((x) => <><circle cx={x} cy="198" r="21" fill={ink} stroke={soft} stroke-width="4" /><circle cx={x} cy="198" r="7" fill={soft} /></>)}
+    <rect x="196" y="38" width="184" height="54" rx="27" fill="#120d10" stroke={gold} stroke-width="1.5" /><text x="288" y="71" text-anchor="middle" class="sa-t">Book online</text><path d="m270 92 10 18 14-18" fill="#120d10" stroke={gold} stroke-width="1.5" />
+  </>}
+
+  {name === 'mc-signs' && <>
+    <path d="M70 54h280l-96 88v62l-88 34v-96Z" fill={panel} stroke={edge} stroke-width="2" stroke-linejoin="round" /><path d="M94 66h232l-22 20H116Z" fill={fire} />
+    {[[146, 124], [280, 112], [150, 186], [268, 176]].map(([x, y]) => <><circle cx={x} cy={y} r="7" fill={ink} /><path d={`M${x} ${y}q${Number(x) < 210 ? -34 : 34} 8 ${Number(x) < 210 ? -44 : 44} 46`} fill="none" stroke={gold} stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9" /></>)}
+    <text x="210" y="40" text-anchor="middle" class="sa-s">What you spend</text><text x="338" y="246" text-anchor="middle" class="sa-s">Where it goes?</text>
+  </>}
+
+  {name === 'mc-who' && <>
+    {[['Plans it', 'Consultant', 88], ['Does it', 'Agency', 210], ['Leads it', 'Fractional CMO', 332]].map(([a, b, x], i) => <><circle cx={x} cy="104" r="46" fill={i === 1 ? fire : panel} stroke={gold} stroke-width="2" /><text x={x} y="180" text-anchor="middle" class="sa-t">{a}</text><text x={x} y="204" text-anchor="middle" class="sa-x">{b}</text></>)}
+    <path d="M70 84h36M70 102h36M70 120h22" stroke={gold} stroke-width="6" stroke-linecap="round" /><g transform="translate(210 100) rotate(42)"><rect x="-7" y="0" width="14" height="38" rx="7" fill={ink} /><path d="M-17-6A17 17 0 0 1-7-22V-9L0-4 7-9V-22A17 17 0 0 1 17-6 17 17 0 0 1-17-6Z" fill={ink} /></g><path d="M314 132V78l38 14-38 14" fill="none" stroke={gold} stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  </>}
+
+  {name === 'mc-cost' && <>
+    {[['By the hour', '$100 to $300'], ['By the month', '$3,000 to $15,000'], ['By the project', '$5,000 to $50,000+']].map(([a, b], i) => <><rect x="34" y={34 + i * 68} width="352" height="56" rx="14" fill={panel} stroke={i === 1 ? gold : edge} stroke-width="1.5" /><text x="54" y={68 + i * 68} class="sa-s">{a}</text><text x="368" y={69 + i * 68} text-anchor="end" class="sa-t" style={`fill:${gold}`}>{b}</text></>)}
+  </>}
+
+  {name === 'mc-sales' && <>
+    {[['Click', 100], ['Call', 78], ['Quote', 56], ['Signed', 34]].map(([t, h], i) => { const x = 34 + i * 91; return <><rect x={x} y={126 - Number(h)} width="78" height={Number(h) * 2} rx="10" fill={i === 3 ? fire : panel} stroke={i === 3 ? 'none' : edge} stroke-width="1.5" /><text x={x + 39} y="132" text-anchor="middle" class="sa-s" style={i === 3 ? `fill:${ink}` : undefined}>{t}</text></>; })}
+    <text x="210" y="252" text-anchor="middle" class="sa-k">EVERY STEP CAN LEAK</text>
+  </>}
 </svg>
 <style>
   .sa { display: block; width: 100%; height: auto; }

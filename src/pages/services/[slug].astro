@@ -34,6 +34,9 @@ import ServiceFilm from '../../components/ServiceFilm.astro';
 import ExplainerShowcase from '../../components/ExplainerShowcase.astro';
 import PackageBuilder from '../../components/tools/PackageBuilder.astro';
 import CareHero from '../../components/art/CareHero.astro';
+import ContractorHero from '../../components/art/ContractorHero.astro';
+import PlanHero from '../../components/art/PlanHero.astro';
+import SamplePlan from '../../components/tools/SamplePlan.astro';
 import SocialSamples from '../../components/tools/SocialSamples.astro';
 
 export function getStaticPaths() {
@@ -49,7 +52,7 @@ const related = [...relatedPicks, ...others.filter((x) => x.group === myGroup), 
 const picked = (s.work ?? []).map((slug) => WORK.find((w) => w.slug === slug)).filter((w) => !!w);
 const work = [...picked, ...LISTED.filter((w) => !picked.includes(w))].slice(0, 3);
 // Pages with a drawn hero of their own, in place of a picture.
-const HeroArt = ({ 'website-maintenance': CareHero } as Record<string, typeof CareHero>)[s.slug];
+const HeroArt = ({ 'website-maintenance': CareHero, 'contractor-website-design': ContractorHero, 'marketing-consulting': PlanHero } as Record<string, typeof CareHero>)[s.slug];
 const heroOverride = HERO_IMAGES[s.slug];
 const heroImg = heroOverride ? galImgs[`../../assets/gallery/${heroOverride.img}`]?.default : svcImgs[`../../assets/services/${s.slug}.jpg`]?.default;
 // Shared links show the hero picture, except these: they're screenshots and charts whose words get cut off in the wide crop.
@@ -75,7 +78,7 @@ const ld = [
 ];
 ---
 <Base title={s.title} description={s.description} path={path} crumbs={crumbs} jsonLd={ld} image={share}>
-  <PageHero kicker={s.kicker} title={s.headline} lead={s.intro} crumbs={crumbs} image={heroImg} imageAlt={s.name} imageCaption={heroOverride?.caption} visual={!!HeroArt}>
+  <PageHero kicker={s.kicker} title={s.headline} lead={s.intro} crumbs={crumbs} image={HeroArt ? undefined : heroImg} imageAlt={s.name} imageCaption={heroOverride?.caption} visual={!!HeroArt}>
     {HeroArt && <HeroArt slot="visual" />}
     <div class="btn-row" data-reveal style="--d:3">
       {s.check
@@ -87,13 +90,14 @@ const ld = [
 
   {s.answer && <QuickAnswer {...s.answer} />}
 
+  {s.check && s.checkFirst && <CheckForm kind={s.check} />}
   {s.film && <ServiceFilm {...s.film} />}
 
   {s.grader && <GraderForm {...s.grader} />}
   {s.widget === 'content' && <ContentPlanner />}
   {s.widget === 'ads' && <AdsBudget />}
   {s.widget === 'email' && <EmailRevenue />}
-  {s.widget === 'consult' && <HelpPicker />}
+  {s.widget === 'consult' && <><SamplePlan /><HelpPicker /></>}
   {s.widget === 'plan' && <PlanBuilder />}
   {s.widget === 'packages' && <>{s.compare && <CompareTable {...s.compare} />}<PackageBuilder mode="full" /></>}
   {s.widget === 'creators' && <CreatorProgram />}
@@ -154,7 +158,7 @@ const ld = [
   )}
 
   {s.clips && <PersonVideos {...s.clips} />}
-  {s.check && <CheckForm kind={s.check} />}
+  {s.check && !s.checkFirst && <CheckForm kind={s.check} />}
   {s.sections && <Sections sections={s.sections} />}
   {s.process && <Steps {...s.process} />}
   {s.compare && s.widget !== 'packages' && <CompareTable {...s.compare} />}

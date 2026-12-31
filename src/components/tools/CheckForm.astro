@@ -9,6 +9,7 @@
 // wix = /services/wix-website-design. seo = /services/seo.
 // nonprofit = /industries/nonprofits and the nonprofit marketing plan post.
 // care = /services/website-maintenance. realestate = /industries/real-estate and the developer marketing post.
+// contractor = /services/contractor-website-design. hvac = /industries/hvac and the HVAC marketing ideas post.
 // area = every /<area>-marketing-agency page; pass `area` for the name.
 // All of these send the marketing-check form; the email says which page it came from.
 // redesign = /services/website-redesign and the redesign checklist post.
@@ -46,6 +47,14 @@ const COPY: Record<CheckKind, { lead: string; ask?: string; hint?: string; cta?:
   care: {
     lead: 'Send us your website and tell us what’s bugging you. We’ll check it on a phone and a computer and reply within one business day with what’s broken, what’s old and what we’d fix first.',
     ask: 'What’s bugging you about your website? *', hint: 'The form stopped working, our hours are wrong and nobody knows the login…',
+  },
+  contractor: {
+    lead: 'Send us your website, or tell us you don’t have one yet. We’ll look at it the way a homeowner would and reply within one business day with what we’d fix first.',
+    ask: 'What work do you do, and what do you want more of? *', hint: 'Remodeling in Cypress and Katy. We want more kitchens and fewer small repairs…',
+  },
+  hvac: {
+    lead: 'Tell us where you work and which calls you want more of. We’ll look at your website and Google presence and reply within one business day with what we’d fix first.',
+    ask: 'What do you want more of? *', hint: 'More system replacements in Spring, more maintenance plans before summer…',
   },
   realestate: {
     lead: 'Tell us what you’re building, leasing or raising money for. We’ll look at your website and materials and reply within one business day with what we’d fix first.',

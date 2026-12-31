@@ -1,0 +1,38 @@
+---
+// Frame for a drawn page hero that builds up in steps. The drawing rests finished, plays once when seen and again on hover or tap.
+// Inside the svg: data-on="2" shows from step 2, data-off="2" hides from step 2 (use it for the "before" state).
+interface Props { steps: number }
+const { steps } = Astro.props;
+---
+<div class="hs" data-hs={steps}><slot /></div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-hs]').forEach((root) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const on = [...root.querySelectorAll<SVGElement>('[data-on]')], off = [...root.querySelectorAll<SVGElement>('[data-off]')], n = Number(root.dataset.hs);
+    let busy = false;
+    const show = (k: number) => {
+      on.forEach((e) => e.classList.toggle('is-out', Number(e.dataset.on) > k));
+      off.forEach((e) => e.classList.toggle('is-in', Number(e.dataset.off) > k));
+    };
+    const play = () => {
+      if (busy) return;
+      busy = true; show(0);
+      for (let k = 1; k <= n; k++) setTimeout(() => { show(k); if (k === n) setTimeout(() => (busy = false), 900); }, 200 + k * 700);
+    };
+    new IntersectionObserver((e, io) => { if (e[0].isIntersecting) { io.disconnect(); play(); } }, { threshold: 0.35 }).observe(root);
+    root.addEventListener('pointerenter', play);
+    root.addEventListener('click', play);
+  });
+</script>
+<style is:global>
+  .hs { width: 100%; max-width: 660px; margin-inline: auto; }
+  .hs svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .hs-t { font: 700 19px/1 var(--body); fill: #fff; }
+  .hs-s { font: 700 15px/1 var(--body); fill: #fff; }
+  .hs-k { font: 700 13px/1 var(--body); letter-spacing: .16em; fill: #ffae2b; }
+  .hs-n { font: 900 25px/1 var(--display); fill: #fff; }
+  .hs [data-on], .hs [data-off] { transition: opacity .35s, transform .55s cubic-bezier(.2, 1.4, .4, 1); transform-box: fill-box; transform-origin: center; }
+  .hs [data-off] { opacity: 0; } .hs [data-off].is-in { opacity: 1; }
+  .hs [data-on].is-out { opacity: 0; transform: scale(.9); }
+  @media (max-width: 960px) { .hs { max-width: 440px; } }
+</style>

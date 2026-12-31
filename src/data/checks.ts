@@ -8,6 +8,8 @@ export const CHECKS = {
   b2b: { id: 'b2b-check', title: 'Get a B2B marketing check' },
   builder: { id: 'builder-check', title: 'Get a builder marketing check' },
   wix: { id: 'wix-check', title: 'Get a Wix website check' },
+  contractor: { id: 'contractor-check', title: 'Get a contractor website check' },
+  hvac: { id: 'hvac-check', title: 'Get an HVAC marketing check' },
   care: { id: 'care-check', title: 'Get a website health check' },
   realestate: { id: 'real-estate-check', title: 'Get a real estate marketing check' },
   seo: { id: 'seo-check', title: 'Get a Houston SEO check' },
