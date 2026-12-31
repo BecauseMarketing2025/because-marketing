@@ -63,6 +63,9 @@ export const GALLERIES: Record<string, Gallery> = {
       { img: 'our-pajamas-mug.jpg', video: 'our-pajamas-mug.mp4', alt: 'Our product video: a woman in Can’t Ignore a Fire pajamas drinking from the matching mug', caption: 'Our shop: product video for the feed' },
       { img: 'our-cartoon-brandon.jpg', video: 'our-cartoon-brandon.mp4', alt: 'Our cartoon explainer with Brandon as the host', caption: 'Our channels: cartoon explainer' },
       { img: 'our-podcast-clip.jpg', video: 'our-podcast-clip.mp4', mobile: 'square', alt: 'Our branded podcast clip: Brandon on The FAM Podcast under the headline You have to earn the customer, with captions', caption: 'Our channels: podcast clip, cut for social' },
+      { img: 'our-illustrated-explainer.jpg', video: 'our-illustrated-explainer.mp4', mobile: 'square', alt: 'Our illustrated explainer: Are you selling brisket to vegans? A cook carries a brisket to a vegan cookout', caption: 'Our channels: illustrated explainer' },
+      { img: 'our-weekly-tip.jpg', video: 'our-weekly-tip.mp4', mobile: 'square', alt: 'Our Website Fix of the Week post: Build it for phones first, with a phone showing the fixed page', caption: 'Our channels: weekly tip series' },
+      { img: 'our-review-post.jpg', mobile: 'square', alt: 'Our client review post: a five-star Google review from Mike Willcox calling us the best marketing firm they have worked with on their website', caption: 'Our channels: client review post' },
     ],
   },
   'lead-generation': {
