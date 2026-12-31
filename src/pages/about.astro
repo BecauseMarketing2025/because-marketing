@@ -4,6 +4,8 @@ import PageHero from '../components/PageHero.astro';
 import Tagline from '../components/Tagline.astro';
 import CTA from '../components/CTA.astro';
 import Icon from '../components/Icon.astro';
+import AboutHero from '../components/art/AboutHero.astro';
+import BecauseArt from '../components/art/BecauseArt.astro';
 import BedheadSister from '../components/BedheadSister.astro';
 import PersonCard from '../components/PersonCard.astro';
 import brandon from '../assets/brandon-bain-circle.png';
@@ -12,8 +14,15 @@ import Press from '../components/Press.astro';
 import { EPISODES, INTERVIEW, thumb } from '../data/press';
 import { SITE, STATS, PROFILE_GROUPS } from '../data/site';
 import { u, canonical } from '../data/url';
+const answers = [
+  { q: 'Why do we exist?', a: 'is your purpose.' },
+  { q: 'Why does the work matter?', a: 'is your mission.' },
+  { q: 'Why keep going?', a: 'is your vision.' },
+  { q: 'Why do it this way?', a: 'is your values.' },
+  { q: 'Why should I pick you?', a: 'is what makes you different.' },
+];
 const values = [
-  { t: 'Because', d: 'Every company has to ask “why do we do this?” The ones with a real BECAUSE are the ones that truly connect with their audience. We help you find yours and say it out loud.' },
+  { t: 'Everyone has a superpower', d: 'Every business does something nobody else can do quite the same way. Most just haven’t put it into words yet. We help you find it, say it out loud and stand out because of it.' },
   { t: 'Give first', d: 'Reciprocity built this company. We teach, share tools and give away calculators for free, because trust is the primary driver of buying behavior.' },
   { t: 'Measure everything', d: 'If it can’t be measured, it doesn’t matter. Every campaign is tracked from click to client so you know what’s working.' },
   { t: 'Done beats perfect', d: 'Launch, learn, iterate. You don’t know what you don’t know until real customers tell you.' },
@@ -35,11 +44,26 @@ const ld = [{
   worksFor: { '@type': 'Organization', name: SITE.sister.name, url: SITE.sister.url },
 }, { '@context': 'https://schema.org', '@type': 'AboutPage', url: canonical('/about'), about: { '@id': `${SITE.canonical}/#org` } }];
 ---
-<Base title="About Because Marketing & Founder Brandon Bain" description="Because Marketing was founded by Brandon Bain, a sales optimization strategist masquerading as a marketer. Meet the Houston, TX team behind 200+ websites, $20MM+ raised and the Happiness Guarantee." path="/about" crumbs={[{ name: 'About', href: '/about' }]} jsonLd={ld} image="/og/brandon-bain.jpg">
-  <PageHero kicker="About us" title="There’s a name<br/>in the <em>fire.</em>" lead="Look closely at our tagline. YOUR BRAND ON FIRE. Right in the middle: BRANDON. That’s not an accident. It’s a promise from the founder that your brand gets his name on it." crumbs={[{ name: 'About', href: '/about' }]} />
+<Base title="About Because Marketing & Founder Brandon Bain" description="Why are we called Because Marketing? Anyone can ask why. We help you find your Because: the answer that sets you apart. Meet founder Brandon Bain and the Houston, TX team behind 200+ websites." path="/about" crumbs={[{ name: 'About', href: '/about' }]} jsonLd={ld} image="/og/brandon-bain.jpg">
+  <PageHero kicker="About us" title="Anyone can<br/>ask why.<br/>Find your<br/><em>Because.</em>" lead="Why do we exist? What’s our purpose? How are we different? Any company can ask. The Because is the answer. We help you find yours, and that’s why we’re called Because Marketing." crumbs={[{ name: 'About', href: '/about' }]} visual><AboutHero slot="visual" /></PageHero>
+
+  <section class="section--tight" id="because">
+    <div class="wrap bc">
+      <div>
+        <p class="kicker" data-reveal>Why we’re called Because Marketing</p>
+        <h2 class="h2" data-reveal>Why is the question.<br/><span class="fire-text">Because is the answer.</span></h2>
+        <p class="lead" data-reveal>We started this company to help people unlock their superpowers: the thing you do that nobody else can. Plenty of people will tell you the “why” matters most. We flipped that on its head. A question is only the beginning. To win, you have to answer it!</p>
+        <dl class="bc__list" data-reveal>
+          {answers.map((a) => <div><dt>{a.q}</dt><dd><strong>Because</strong> {a.a}</dd></div>)}
+        </dl>
+      </div>
+      <div data-reveal><BecauseArt /></div>
+    </div>
+  </section>
 
   <section class="section--tight">
     <div class="wrap reveal-tg card" data-glow>
+      <div class="about__name"><h2 class="h3">There’s a name in the fire.</h2><p class="muted">Look closely at our tagline. Right in the middle is our founder. It’s a promise that your brand gets his name on it.</p></div>
       <Tagline class="about__tg" stacked={false} hover />
       <p class="muted about__tap">Hover or tap to find him.</p>
     </div>
@@ -115,6 +139,12 @@ const ld = [{
   .about__tap { margin: 4.6em 0 0; font-size: 14px; transition: opacity .4s; }
   /* Once he's found, the hint steps aside for BAIN / Founder. */
   .reveal-tg:has(:global(.tg.is-brandon)) .about__tap { opacity: 0; }
+  .bc { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .bc .lead { margin-top: 20px; }
+  .bc__list { margin: 28px 0 0; } .bc__list div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 6px 20px; padding: 13px 0; border-top: 1px solid var(--line); }
+  .bc__list dt { color: var(--ink-2); } .bc__list dd { margin: 0; font-weight: 600; } .bc__list strong { color: var(--fire-3); font-weight: 800; }
+  .about__name { max-width: 620px; margin-bottom: clamp(28px, 4vw, 52px); } .about__name .h3 { margin-bottom: 8px; } .about__name p { margin: 0; }
+  @media (max-width: 960px) { .bc { grid-template-columns: minmax(0, 1fr); } }
   .people { display: grid; gap: clamp(20px, 2.4vw, 32px); }
   .founder-photo { margin: 0 auto clamp(40px, 6vw, 72px); }
   .founder-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--line); box-shadow: 0 30px 80px -30px rgba(0,0,0,.6); }

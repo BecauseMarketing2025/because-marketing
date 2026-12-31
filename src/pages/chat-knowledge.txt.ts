@@ -15,6 +15,7 @@ export function GET() {
   lines.push(
     `Name: ${SITE.name}. Tagline: "${SITE.tagline}".`,
     SITE.description,
+    'Why we are called Because Marketing: anyone can ask "Why?" (why do we exist, what is our purpose, how are we different). The "Because" is the answer: a clear brand purpose, mission, vision, values and unique sales proposition. The company was started to help people unlock their superpowers and stand out through marketing. We help you find your Because.',
     `Based in ${SITE.city}, ${SITE.region}. Serves in person: ${SITE.areaServed.slice(0, 5).join(', ')}; works remotely anywhere in the United States.`,
     `Phone: ${SITE.phone}. Email: ${SITE.email}. Free 15-minute call: ${SITE.calendly}.`,
     `Follow us: Facebook ${SITE.social.facebook}, LinkedIn ${SITE.social.linkedin}, Instagram ${SITE.social.instagram}, TikTok ${SITE.social.tiktok}, YouTube ${SITE.social.youtube}.`,
