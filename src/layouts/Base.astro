@@ -27,6 +27,9 @@ interface Props {
 }
 const { image = SITE.ogImage, type = 'website', jsonLd = [], crumbs, published } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// Pages Microsoft Clarity never loads on. They draw what people type, or their account and orders, in ways its text masking can't hide
+// (QR code shapes, mailto links), or they promise that what you type stays in your browser.
+const NO_CLARITY = ['/hub', '/qr-code-generator', '/email-signature-designer', '/strategy-guide-live', '/shop/order-received'];
 const path = Astro.props.path ?? (Astro.url.pathname.replace(base, '') || '/');
 const canon = canonical(path === '/' ? '' : path);
 // Search titles / descriptions: a tuned override from data/seo.ts wins over the page's own.
@@ -136,6 +139,19 @@ const ld = [org, ...(path === '/' ? [website] : []), ...(breadcrumb ? [breadcrum
           try { if (/(^|\.)calendly\.com$/.test(new URL(e.origin).hostname) && e.data && e.data.event === 'calendly.event_scheduled') gtag('event', 'book_call', { method: 'calendly_embed' }); } catch (_) {}
         });
       }
+    </script>
+  )}
+  {SITE.clarity && !NO_CLARITY.includes(path) && (
+    <script is:inline define:vars={{ clarityId: SITE.clarity }}>
+      /* Microsoft Clarity: heat maps and visit recordings. Nothing loads until the visitor accepts the cookie banner that mentions it
+         (CookieConsent.astro calls bmClarity() on Accept). Skipped when an address or order number typed elsewhere is in the URL. */
+      window.bmClarity = function () {
+        if (window.clarity || location.hostname !== 'www.becausemarketing.net' || /[?&](site|orderId)=/.test(location.search)) return;
+        window.clarity = function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+        clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+        var s = document.createElement('script'); s.async = true; s.src = 'https://www.clarity.ms/tag/' + clarityId; document.head.appendChild(s);
+      };
+      try { if (localStorage.getItem('bm-consent') === 'granted' && localStorage.getItem('bm-consent-rec')) bmClarity(); } catch (e) {}
     </script>
   )}
   <slot name="head" />

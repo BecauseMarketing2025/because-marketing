@@ -39,7 +39,7 @@ const POPULAR = [
         <p class="srch__label">Popular</p>
         <ul>{POPULAR.map((p) => <li><a href={u(p.href)}>{p.name}</a></li>)}</ul>
       </div>
-      <p class="srch__status" data-status role="status"></p>
+      <p class="srch__status" data-status data-clarity-mask="true" role="status"></p>
       <div data-results></div>
       <div class="srch__none" data-none hidden>
         <p>Try fewer words, or just ask us.</p>
