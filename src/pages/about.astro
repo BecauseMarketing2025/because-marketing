@@ -5,6 +5,7 @@ import Tagline from '../components/Tagline.astro';
 import CTA from '../components/CTA.astro';
 import Icon from '../components/Icon.astro';
 import AboutHero from '../components/art/AboutHero.astro';
+import ExplainerPlayer from '../components/ExplainerPlayer.astro';
 import BecauseArt from '../components/art/BecauseArt.astro';
 import BedheadSister from '../components/BedheadSister.astro';
 import PersonCard from '../components/PersonCard.astro';
@@ -46,6 +47,17 @@ const ld = [{
 ---
 <Base title="About Because Marketing & Founder Brandon Bain" description="Why are we called Because Marketing? Anyone can ask why. We help you find your Because: the answer that sets you apart. Meet founder Brandon Bain and the Houston, TX team behind 200+ websites." path="/about" crumbs={[{ name: 'About', href: '/about' }]} jsonLd={ld} image="/og/brandon-bain.jpg">
   <PageHero kicker="About us" title="Anyone can<br/>ask why.<br/>Find your<br/><em>Because.</em>" lead="Why do we exist? What’s our purpose? How are we different? Any company can ask. The Because is the answer. We help you find yours, and that’s why we’re called Because Marketing." crumbs={[{ name: 'About', href: '/about' }]} visual><AboutHero slot="visual" /></PageHero>
+
+  <section class="section--tight" id="because-video" aria-labelledby="bcv-title">
+    <div class="wrap bcv">
+      <div>
+        <p class="kicker" data-reveal>Press play</p>
+        <h2 class="h2" id="bcv-title" data-reveal>The story behind <span class="fire-text">the name.</span></h2>
+        <p class="lead" data-reveal>One minute with a cartoon Brandon: why anyone can ask why, and what we do about it.</p>
+      </div>
+      <div data-reveal><ExplainerPlayer slug="why-were-called-because-marketing" /></div>
+    </div>
+  </section>
 
   <section class="section--tight" id="because">
     <div class="wrap bc">
@@ -141,6 +153,8 @@ const ld = [{
   .reveal-tg:has(:global(.tg.is-brandon)) .about__tap { opacity: 0; }
   .bc { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
   .bc .lead { margin-top: 20px; }
+  .bcv { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 60px); align-items: center; }
+  @media (max-width: 960px) { .bcv { grid-template-columns: minmax(0, 1fr); } }
   .bc__list { margin: 28px 0 0; } .bc__list div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 6px 20px; padding: 13px 0; border-top: 1px solid var(--line); }
   .bc__list dt { color: var(--ink-2); } .bc__list dd { margin: 0; font-weight: 600; } .bc__list strong { color: var(--fire-3); font-weight: 800; }
   .about__name { max-width: 620px; margin-bottom: clamp(28px, 4vw, 52px); } .about__name .h3 { margin-bottom: 8px; } .about__name p { margin: 0; }

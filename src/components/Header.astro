@@ -63,7 +63,7 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
     <div class="hdr__cta">
       <button class="hdr__search" type="button" data-search-open aria-haspopup="dialog" aria-label="Search the site" title="Search"><Icon name="search" /></button>
       {/* Until the hub launches, only people already signed in see it. */}
-      <a class="hdr__hub" href={u('/hub')} data-hub-link hidden={!HUB_LAUNCHED} title="Your free hub"><Icon name="hub" /><span class="sr-only" data-hub-label>Your free hub: sign in</span></a>
+      <a class="hdr__hub" href={u('/hub')} data-hub-link data-hub-face hidden={!HUB_LAUNCHED} title="Your free hub"><Icon name="hub" /><span class="sr-only" data-hub-label>Your free hub: sign in</span></a>
       <a class="hdr__phone" href={SITE.phoneHref}><Icon name="phone" /><span>{SITE.phone}</span></a>
       <a class="btn btn--fire btn--sm hdr__start" href={u('/project-submit-form')} aria-label="Start a project"><Icon name="rocket" /><span>Start a project</span></a>
       {shopVisible && <button class="hdr__cart" type="button" data-cart-open hidden><Icon name="bag" /><span data-cart-count></span></button>}
@@ -224,7 +224,7 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
         <button type="button" data-chat-open aria-haspopup="dialog" aria-expanded="false" aria-controls="bmc-panel"><Icon name="chat" /> Chat with us</button>
         <button type="button" data-a11y-open aria-haspopup="dialog" aria-expanded="false" aria-controls="a11y-panel"><Icon name="access" /> Accessibility</button>
       </div>
-      <a class="mm__hub" href={u('/hub')} data-hub-link hidden={!HUB_LAUNCHED}><span class="icon"><Icon name="hub" /></span><span><strong>My hub</strong><small>Free guide, Fire Insights videos and your signatures</small></span><Icon name="arrow" /></a>
+      <a class="mm__hub" href={u('/hub')} data-hub-link hidden={!HUB_LAUNCHED}><span class="icon" data-hub-face><Icon name="hub" /></span><span><strong>My hub</strong><small>Free guide, Fire Insights videos and your signatures</small></span><Icon name="arrow" /></a>
       {shopVisible && <ShopCallout variant="card" />}
       <details class="mm__group">
         <summary>Services</summary>
@@ -259,10 +259,32 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
 </header>
 
 <script>
-  // The hub icon lights up for somebody who's signed in on this browser.
+  // The hub icon turns into the member's picture for somebody who's signed in on this browser, or their initial without one.
+  type Who = { firstName?: string; photo?: string; at?: number };
+  let shown: string | undefined, asked = false;
+  const face = (who?: Who) => {
+    const photo = /^(https:\/\/|data:image\/jpeg;base64,)/.test(who?.photo ?? '') ? who!.photo! : '', letter = [...(who?.firstName ?? '').trim()][0]?.toUpperCase() ?? '';
+    if (shown === photo + '|' + letter) return;
+    shown = photo + '|' + letter;
+    document.querySelectorAll<HTMLElement>('[data-hub-face]').forEach((spot) => {
+      spot.querySelectorAll('.face').forEach((x) => x.remove());
+      spot.classList.toggle('has-face', !!letter);
+      if (letter) { const i = document.createElement('span'); i.className = 'face'; i.ariaHidden = 'true'; i.textContent = letter; spot.append(i); }
+      if (!photo) return;
+      // Goes on top once it has loaded, so a slow or broken picture still leaves the initial.
+      const img = new Image(), key = shown;
+      img.className = 'face'; img.alt = ''; img.referrerPolicy = 'no-referrer';
+      img.onload = () => { if (shown === key) { spot.append(img); spot.classList.add('has-face'); } };
+      img.src = photo;
+    });
+  };
   const mark = () => {
-    let on = false;
-    try { on = !!localStorage.getItem('bm-hub'); } catch { /* private window */ }
+    let s: { member?: Who } | null = null;
+    try { s = JSON.parse(localStorage.getItem('bm-hub') ?? 'null'); } catch { /* private window */ }
+    const on = !!s;
+    face(s?.member);
+    // Once a day, ask whether they changed their picture.
+    if (s?.member && !asked && Date.now() - (s.member.at ?? 0) > 864e5) { asked = true; import('../scripts/hub').then((h) => h.fresh()).catch(() => { /* next page */ }); }
     document.querySelectorAll<HTMLElement>('[data-hub-link]').forEach((a) => { a.classList.toggle('is-in', on); if (on) a.hidden = false; });
     const l = document.querySelector('[data-hub-label]');
     if (l) l.textContent = on ? 'Your hub' : 'Your free hub: sign in';
@@ -310,6 +332,9 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
   .hdr__hub:hover { background: rgba(255,255,255,.09); border-color: rgba(255,106,19,.6); }
   .hdr__hub :global(svg) { width: 21px; height: 21px; }
   .hdr__hub.is-in { border-color: transparent; background: var(--fire); color: #140700; }
+  [data-hub-face] { position: relative; overflow: hidden; } [data-hub-face].has-face { background: var(--fire); color: #140700; } [data-hub-face].has-face > :global(svg) { visibility: hidden; }
+  [data-hub-face] :global(.face) { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; height: 100%; border-radius: inherit; font: 850 19px/1 var(--display); color: #140700; } [data-hub-face] :global(img.face) { object-fit: cover; }
+  .hdr__hub.has-face { border-color: rgba(255, 106, 19, .75); } .mm__hub .has-face { border-radius: 50%; }
   .mm__hub { display: grid; grid-template-columns: 44px 1fr 18px; align-items: center; gap: 14px; margin-bottom: 14px; padding: 14px 18px 14px 14px; border: 1px solid rgba(255, 106, 19, .5); border-radius: 18px; background: rgba(255, 106, 19, .12); text-decoration: none; }
   .mm__hub strong { display: block; font: 850 19px/1.2 var(--display); } .mm__hub small { color: var(--ink-2); font-size: 14px; line-height: 1.35; } .mm__hub > :global(svg) { width: 18px; height: 18px; color: var(--fire-3); }
   .hdr__cart { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); color: var(--ink); cursor: pointer; }
