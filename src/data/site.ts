@@ -191,10 +191,13 @@ export const RESOURCES = [
 // Testimonials. `source` says where each quote was published; quotes are verbatim
 // excerpts (trimmed with "…") from that source. Never add a quote that isn't public.
 // source: 'site' = the old Wix site; 'google' = Google Business Profile review (5★).
-// All 18 five-star Google reviews are here (checked Dec 19 2026); the one 3★ review is left out on purpose.
+// All 19 five-star Google reviews are here (checked Dec 31 2026); the one 3★ review is left out on purpose.
 // 'linkedin' / 'facebook' = recommendations (no star rating, so no stars shown).
 export type Testimonial = { name: string; role: string; company: string; quote: string; source: 'site' | 'google' | 'linkedin' | 'facebook' | 'alignable'; /** Picture file in assets/people, when it isn't the person's name. */ photo?: string };
 export const TESTIMONIALS: Testimonial[] = [
+  // Posted Dec 31 2026 under the Google name "jesseisfunny comedy".
+  { name: 'Jesse Peyton', role: 'Comedian', company: 'Jesse Peyton Comedy', source: 'google',
+    quote: 'Brandon is AAAmazing! Absolutely five stars. Working with Because Marketing has been easy from start to finish. They’re responsive, professional, and they actually follow through on what they say they’ll do, which is rarer than it should be…' },
   { name: 'Walter Ulrich', role: 'President & CEO', company: 'Medical Bridges', source: 'site',
     quote: 'Red hot BeCAuse Marketing upgraded Medical Bridge’s website from the stone age to state of the art…' },
   { name: 'George Claude', role: '', company: '', source: 'google',
