@@ -229,9 +229,9 @@ export async function guidePdf(): Promise<string> {
   return link;
 }
 
-/** Social media package prices, by package or add-on. Only signed-in members can read them, so they aren't in this public code either. */
-export async function packagePrices(): Promise<Record<string, string>> {
-  const list = parse((await query('HubGifts')).find((i: any) => i.id === 'social-packages')?.data.link);
+/** Package prices, by package or add-on. `row` is 'social-packages' or 'website-packages'. Only signed-in members can read them, so they aren't in this public code either. */
+export async function packagePrices(row: string): Promise<Record<string, string>> {
+  const list = parse((await query('HubGifts')).find((i: any) => i.id === row)?.data.link);
   if (!list?.basic) throw new HubError('other', 'No package prices');
   return list;
 }

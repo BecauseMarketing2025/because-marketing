@@ -1,0 +1,15 @@
+---
+// The sign-in pop-up behind "Unlock pricing". The logic is in src/scripts/unlock-pricing.ts.
+import Icon from '../Icon.astro';
+import SignIn from './SignIn.astro';
+---
+<dialog class="ud" data-dialog aria-label="Sign in to unlock pricing">
+  <button type="button" class="ud__x" data-close aria-label="Close"><Icon name="close" /></button>
+  <SignIn heading="Unlock package pricing" level="h3" />
+</dialog>
+<style>
+  .ud { width: min(460px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); margin: auto; padding: 30px clamp(20px, 5vw, 34px); overflow: auto; border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--bg-2); color: var(--ink); }
+  .ud::backdrop { background: rgba(8, 7, 9, .78); } .ud :global(.si__h) { padding-right: 44px; }
+  .ud__x { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; }
+  .ud__x :global(svg) { width: 20px; height: 20px; }
+</style>
