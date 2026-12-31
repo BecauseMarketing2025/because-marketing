@@ -9,6 +9,7 @@ import Steps from '../../components/rich/Steps.astro';
 import Sections from '../../components/rich/Sections.astro';
 import RelatedPosts from '../../components/rich/RelatedPosts.astro';
 import ClientProof from '../../components/rich/ClientProof.astro';
+import HvacHero from '../../components/art/HvacHero.astro';
 import WorkCards from '../../components/rich/WorkCards.astro';
 import CheckForm from '../../components/tools/CheckForm.astro';
 import { CHECKS } from '../../data/checks';
@@ -27,6 +28,8 @@ const { it } = Astro.props as { it: Industry };
 const path = `/industries/${it.slug}`;
 const crumbs = [{ name: 'Industries', href: '/industries' }, { name: it.name, href: path }];
 const img = galImgs[`../../assets/gallery/${it.heroImg?.img ?? it.img}`]?.default;
+// Pages with a drawn hero of their own, in place of a picture.
+const HeroArt = ({ hvac: HvacHero } as Record<string, typeof HvacHero>)[it.slug];
 const allSvc = [...SERVICES, ...MORE_SERVICE_PAGES.filter((m) => !SERVICES.some((s) => s.slug === m.slug)).map((m) => ({ href: `/services/${m.slug}`, name: m.name, icon: 'flame', blurb: m.description.split('.')[0] + '.' }))];
 const svcs = it.services.map((h) => allSvc.find((s) => s.href === h)).filter((s) => !!s);
 const others = INDUSTRIES.filter((x) => x.slug !== it.slug);
@@ -37,7 +40,8 @@ const ld = [
 ];
 ---
 <Base title={it.title} description={it.description} path={path} crumbs={crumbs} jsonLd={ld} image={await sharePicture(img)}>
-  <PageHero kicker={`Industries · ${it.name}`} title={it.headline} lead={it.intro} crumbs={crumbs} image={img} imageAlt={it.heroImg?.alt ?? it.name}>
+  <PageHero kicker={`Industries · ${it.name}`} title={it.headline} lead={it.intro} crumbs={crumbs} image={HeroArt ? undefined : img} imageAlt={it.heroImg?.alt ?? it.name} visual={!!HeroArt}>
+    {HeroArt && <HeroArt slot="visual" />}
     <div class="btn-row" data-reveal style="--d:3">
       {it.check
         ? <a class="btn btn--fire" href={`#${CHECKS[it.check].id}`}>{CHECKS[it.check].title} <Icon name="arrow" /></a>

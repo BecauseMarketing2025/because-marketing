@@ -1,0 +1,35 @@
+---
+// Hero for /services/contractor-website-design: a website goes up like a house, from the plans to the first quote request.
+import HeroStage from './HeroStage.astro';
+const jobs = ['Additions', 'Kitchens', 'Roofing'];
+const star = (x: number, y: number) => `M${x} ${y - 9}l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3-5.6-3.1-5.6 3.1 1.2-6.3-4.6-4.3 6.3-.8Z`;
+---
+<HeroStage steps={5}>
+  <svg viewBox="-24 -34 692 424" role="img" aria-label="A contractor's website being built like a house: a call button, a photo of finished work, a page for each kind of job and reviews. Then a quote request comes in.">
+    <defs>
+      <linearGradient id="cth-f" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff3b1f" /><stop offset=".5" stop-color="#ff6a13" /><stop offset="1" stop-color="#ffc24d" /></linearGradient>
+      <radialGradient id="cth-g"><stop offset="0" stop-color="#ff6a13" stop-opacity=".5" /><stop offset="1" stop-color="#ff6a13" stop-opacity="0" /></radialGradient>
+      <pattern id="cth-p" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="rgba(255,255,255,.07)" /></pattern>
+      <clipPath id="cth-c"><rect x="104" y="98" width="432" height="118" rx="10" /></clipPath>
+    </defs>
+    <ellipse cx="320" cy="180" rx="370" ry="240" fill="url(#cth-g)" />
+    <rect x="84" y="10" width="472" height="318" rx="18" fill="#0e0c10" stroke="rgba(255,255,255,.26)" stroke-width="1.5" /><rect x="86" y="44" width="468" height="282" fill="url(#cth-p)" />
+    <path d="M84 44h472" stroke="rgba(255,255,255,.14)" stroke-width="1.5" /><g fill="rgba(255,255,255,.28)"><circle cx="106" cy="27" r="5" /><circle cx="123" cy="27" r="5" /><circle cx="140" cy="27" r="5" /></g>
+    {/* the plans */}
+    <g fill="none" stroke="rgba(255,255,255,.34)" stroke-width="1.5" stroke-dasharray="6 6">
+      <rect data-off="1" x="104" y="56" width="432" height="30" rx="8" /><rect data-off="2" x="104" y="98" width="432" height="118" rx="10" />{jobs.map((_, i) => <rect data-off="3" x={104 + i * 148} y="228" width="136" height="44" rx="10" />)}<rect data-off="4" x="104" y="284" width="432" height="30" rx="8" />
+    </g>
+    {/* call button */}
+    <g data-on="1"><path d="m106 78 14-13 14 13v5h-28Z" fill="url(#cth-f)" /><text x="144" y="79" class="hs-s">Your Company</text><rect x="424" y="57" width="112" height="28" rx="14" fill="url(#cth-f)" /><text x="480" y="76" text-anchor="middle" class="hs-s" style="fill:#1a0800">Call now</text></g>
+    {/* finished work */}
+    <g data-on="2"><g clip-path="url(#cth-c)"><rect x="104" y="98" width="432" height="118" fill="#3a1509" /><circle cx="466" cy="136" r="20" fill="#ffe0a0" /><path d="M104 190q110-22 216-8t216-14v52H104Z" fill="#7a2a0c" /><path d="M186 216v-54h148v54Z" fill="#ffe9cf" /><path d="M172 166 260 112l88 54Z" fill="url(#cth-f)" /><path d="M334 216v-38h96v38Z" fill="#f6cfa2" /><path d="M326 180l54-26 62 26Z" fill="#c93312" /><rect x="246" y="178" width="28" height="38" fill="#5a1c08" /><rect x="204" y="174" width="26" height="22" fill="#ffae2b" /><rect x="292" y="174" width="26" height="22" fill="#ffae2b" /><rect x="352" y="190" width="60" height="26" fill="#8a3412" /></g></g>
+    {/* a page per job */}
+    {jobs.map((t, i) => <g data-on="3"><rect x={104 + i * 148} y="228" width="136" height="44" rx="10" fill="#1f171a" stroke="#ff8a1e" stroke-width="1.5" /><text x={172 + i * 148} y="256" text-anchor="middle" class="hs-t">{t}</text></g>)}
+    {/* trust */}
+    <g data-on="4"><rect x="104" y="284" width="432" height="30" rx="8" fill="#1a1517" />{[0, 1, 2, 3, 4].map((k) => <path d={star(124 + k * 23, 298)} fill="#ffae2b" />)}<text x="250" y="304" class="hs-s">Real reviews</text><path d="m386 298 6 6 11-13" fill="none" stroke="#ffae2b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" /><text x="412" y="304" class="hs-s">Licensed</text></g>
+    {/* hard hat */}
+    <g transform="translate(556 8) rotate(14)"><path d="M-46 14a46 44 0 0 1 92 0Z" fill="url(#cth-f)" /><path d="M-11-29a11 8 0 0 1 22 0v28h-22Z" fill="#ffcf73" /><rect x="-60" y="12" width="120" height="13" rx="6.5" fill="#ff8a1e" /></g>
+    {/* result */}
+    <g data-on="5"><rect x="150" y="318" width="340" height="68" rx="18" fill="#120d10" stroke="url(#cth-f)" stroke-width="2" /><circle cx="190" cy="352" r="20" fill="url(#cth-f)" /><path d="M179 344h22v16h-22Zm0 0 11 9 11-9" fill="none" stroke="#1a0800" stroke-width="2.6" stroke-linejoin="round" /><text x="226" y="344" class="hs-k">NEW QUOTE REQUEST</text><text x="226" y="371" class="hs-n">Kitchen addition</text></g>
+  </svg>
+</HeroStage>

@@ -90,4 +90,4 @@ faq:
 </table>
 <p>That example is for the math only. It isn't our price or a promised result.</p>
 <p>A single water heater replacement or repipe can pay for months of SEO, and a customer who calls you for the next ten years is worth far more. Plug your average ticket and repeat rate into the <a href="/marketing-roi-calculator">Marketing ROI Calculator</a> to see what a few extra calls a week are worth. When you're ready, our <a href="/industries/plumbers">SEO and marketing for plumbers</a> covers the whole system.</p>
-<p>Run a different kind of home service company? Our <a href="/services/seo">Houston SEO services</a> follow the same steps for HVAC, electrical, roofing and more.</p>
+<p>Run a different kind of home service company? Our <a href="/services/seo">Houston SEO services</a> follow the same steps for <a href="/industries/hvac">HVAC</a>, electrical, roofing and more.</p>

@@ -32,8 +32,10 @@ export type ServicePage = {
   related?: string[];
   /** Blog post slugs shown as related reading. */
   posts?: string[];
+  /** Puts that form right under the short answer, ahead of everything else. */
+  checkFirst?: boolean;
   /** Short lead form after "What you get"; also becomes the main hero button. */
-  check?: 'marketing' | 'redesign' | 'video' | 'wix' | 'seo' | 'care';
+  check?: 'contractor' | 'marketing' | 'redesign' | 'video' | 'wix' | 'seo' | 'care';
 };
 
 import { MORE_SERVICE_PAGES } from './services-more';

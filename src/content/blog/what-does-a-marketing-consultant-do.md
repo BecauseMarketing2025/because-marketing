@@ -1,7 +1,7 @@
 ---
 title: "What Does a Marketing Consultant Do? (And When You Need One)"
 date: 2026-12-20T14:10:00.000Z
-updated: 2026-12-24T15:00:00.000Z
+updated: 2026-12-31T15:00:00.000Z
 excerpt: "A marketing consultant diagnoses what's working, cuts what isn't and builds a plan. Here's what they actually do, how they differ from an agency or fractional CMO and when hiring one pays off."
 description: "What does a marketing consultant do for a small business? What you get, what it costs, the questions to ask and when you don't need one."
 categories: ["marketing-strategy"]
@@ -17,14 +17,14 @@ faq:
   - q: "What is the difference between a marketing consultant and a marketing agency?"
     a: "A marketing consultant focuses on diagnosis and strategy: what to do, in what order and with what budget. A marketing agency focuses on execution: designing, writing, building and running campaigns. Some firms, including Because Marketing, offer both."
   - q: "How much does a marketing consultant cost?"
-    a: "Consultants usually charge by the project, by the hour or by monthly retainer. Upwork lists freelance marketing consultants at about $20 to $60 an hour, and senior strategists and agencies usually charge more. A focused audit and 90-day plan is a common starting point because it has a clear deliverable and price."
+    a: "Consultants usually charge by the project, by the hour or by monthly retainer. MarketerHire's 2026 rate guide lists $100 to $300 an hour or $3,000 to $15,000 a month across the market. A focused audit and 90-day plan is a common starting point because it has a clear deliverable and price."
   - q: "Do small businesses need a marketing consultant?"
     a: "Not always. If you're just starting out, claim your Google Business Profile, get a clear website and ask for reviews first. A consultant pays off once you're spending real money and can't tell what it returns, or when growth has stalled."
   - q: "What is a fractional CMO?"
     a: "A fractional chief marketing officer is a senior marketing leader who works with your company part-time for a monthly fee. They set strategy, manage vendors and in-house staff and report to ownership, without the cost of a full-time executive."
 ---
 <p><strong>A marketing consultant looks at how your business gets customers today, figures out what's working and what's wasted, and builds a plan for what to do next.</strong> Think of them as a doctor for your marketing: diagnosis first, then a treatment plan.</p>
-<p>Want that second pair of eyes? See our <a href="/services/marketing-consulting">marketing consulting services</a>, or <a href="#marketing-check">tell us where you're stuck</a>.</p>
+<p>Want that second pair of eyes? See how we work as a <a href="/services/marketing-consulting">small business marketing consultant</a>, or <a href="#marketing-check">tell us where you're stuck</a>.</p>
 <h2>What a marketing consultant actually does</h2>
 <ul>
 <li><strong>Audits</strong> your website, Google presence, ads, social media, email, reviews and sales follow-up.</li>
@@ -69,7 +69,7 @@ faq:
 <tr><td>Monthly retainer</td><td>A set fee for ongoing advice or leadership</td><td>Steady guidance, or a fractional CMO</td></tr>
 </tbody>
 </table>
-<p>For scale, Upwork listed its freelance marketing consultants at about $20 to $60 an hour in December 2026. Senior strategists and agencies usually charge more. Those are market figures, not our prices.</p>
+<p>For scale, MarketerHire's 2026 rate guide puts marketing consultants at $100 to $300 an hour, $3,000 to $15,000 a month or $5,000 to $50,000 and up for a project. Those are market figures, not our prices.</p>
 <p>Compare the fee with what you'd stop wasting. If you spend $2,000 a month on ads you can't trace to a sale, finding that out quickly is worth more than a cheap hourly rate.</p>
 <h2>Seven questions to ask before you hire</h2>
 <ol>
@@ -87,3 +87,4 @@ faq:
 <!--widget-->
 <h2>What to expect from the first 90 days</h2>
 <p>Weeks one and two: audit and interviews. Weeks three and four: the plan and budget. Months two and three: the highest-impact fixes, usually tracking, website conversion, Google presence and follow-up, then the first growth channel. By day 90 you should know your cost per lead and which channel to scale.</p>
+<p>Want to see one? Our <a href="/services/marketing-consulting#sample-plan">sample 90-day plan</a> shows the tasks, who does each one and what to watch.</p>
