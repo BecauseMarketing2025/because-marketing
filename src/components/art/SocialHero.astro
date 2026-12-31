@@ -1,0 +1,71 @@
+---
+// Hero for /services/social-media-marketing: our own posts scrolling past, with a phone swiping through four of them.
+// Rests on the last post. Plays once when seen and again on hover or tap.
+import { Image } from 'astro:assets';
+const imgs = import.meta.glob<{ default: ImageMetadata }>('../../assets/social-hero/*.jpg', { eager: true });
+const pic = (n: string) => imgs[`../../assets/social-hero/${n}.jpg`].default;
+const columns = [
+  ['brisket', 'review', 'crew', 'podcast'],
+  ['ads', 'rohmtek', 'spoon', 'reviews-stat'],
+  ['knives', 'fish', 'tumblers', 'fleet'],
+];
+const phone = ['phone-social', 'phone-pajamas', 'phone-brandon', 'phone-tumbler'];
+---
+<div class="sh" data-sh role="img" aria-label="Posts Because Marketing made: cartoon explainers, podcast clips, client work, reviews and product videos, with one open on a phone">
+  <div class="sh__wall" aria-hidden="true">
+    {columns.map((c, i) => (
+      <div class={`sh__col sh__col--${i + 1}`}>
+        {c.map((n) => <Image src={pic(n)} alt="" widths={[240, 400]} sizes="(max-width: 960px) 30vw, 200px" quality={72} loading="eager" decoding="async" />)}
+      </div>
+    ))}
+  </div>
+  <div class="sh__phone" aria-hidden="true">
+    <div class="sh__screen">
+      <div class="sh__strip">
+        {phone.map((n) => <Image src={pic(n)} alt="" widths={[320, 540]} sizes="(max-width: 960px) 38vw, 250px" quality={76} loading="eager" decoding="async" />)}
+      </div>
+      <div class="sh__ui">
+        <svg viewBox="0 0 92 24"><path d="M12 21C4 15 2 11 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 3-2 7-10 13Z" class="sh__heart" /><path d="M36 4h20v13H45l-5 5v-5h-4Z" /><path d="M69 10 90 3l-7 18-4-7Z" /></svg>
+        <span>@becausemarketing</span>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sh]').forEach((root) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let busy = false;
+    const go = (k: number) => root.style.setProperty('--k', String(k));
+    const play = () => {
+      if (busy) return;
+      busy = true; root.classList.add('is-reset'); go(0); void root.offsetWidth; root.classList.remove('is-reset');
+      for (let k = 1; k <= 3; k++) setTimeout(() => { go(k); if (k === 3) setTimeout(() => (busy = false), 900); }, k * 1250 - 350);
+    };
+    new IntersectionObserver((e, io) => { if (e[0].isIntersecting) { io.disconnect(); play(); } }, { threshold: 0.35 }).observe(root);
+    root.addEventListener('pointerenter', play);
+    root.addEventListener('click', play);
+  });
+</script>
+<style>
+  /* --k is the step, 0 to 3. Everything is sized off the hero's own width. */
+  .sh { --k: 3; position: relative; width: 100%; max-width: 640px; margin-inline: auto; aspect-ratio: 1 / 1.04; container-type: inline-size; }
+  .sh__wall { position: absolute; inset: -6% -22% -6% -4%; overflow: hidden;
+    -webkit-mask: linear-gradient(#0000, #000 14%, #000 84%, #0000), linear-gradient(90deg, #0000, #000 7%, #000 78%, #0000); -webkit-mask-composite: source-in;
+    mask: linear-gradient(#0000, #000 14%, #000 84%, #0000), linear-gradient(90deg, #0000, #000 7%, #000 78%, #0000); mask-composite: intersect; }
+  .sh__col { position: absolute; top: 0; width: 33cqw; display: grid; gap: 2.6cqw; rotate: 5deg; transform: translateY(calc(var(--from) + var(--k) * var(--by))); transition: transform .95s cubic-bezier(.6, 0, .15, 1); }
+  .sh__col--1 { left: 6cqw; --from: -40cqw; --by: -9cqw; }
+  .sh__col--2 { left: 66cqw; --from: -52cqw; --by: 10cqw; }
+  .sh__col--3 { left: 101.6cqw; --from: -40cqw; --by: -9cqw; }
+  .sh__col :global(img) { display: block; width: 100%; height: auto; border-radius: 2.6cqw; border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 18px 40px -18px #000; }
+  .sh__phone { position: absolute; left: 29cqw; top: 9cqw; width: 43cqw; padding: 1.5cqw; border-radius: 7cqw; rotate: -4deg; background: linear-gradient(145deg, #4a4148, #17131a 30%, #0b0a0c 70%, #3a3238);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 40px 80px -20px #000, 0 0 110px -10px rgba(255, 106, 19, .6); }
+  .sh__screen { position: relative; aspect-ratio: 9 / 18.4; overflow: hidden; border-radius: 5.6cqw; background: #0b0a0c; }
+  .sh__screen::before { content: ''; position: absolute; z-index: 2; top: 1.5cqw; left: 50%; width: 11cqw; height: 3cqw; border-radius: 9cqw; background: #000; translate: -50%; }
+  .sh__strip { height: 100%; transform: translateY(calc(var(--k) * -100%)); transition: transform .7s cubic-bezier(.6, 0, .15, 1); }
+  .sh__strip :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .sh__ui { position: absolute; inset: auto 0 0; padding: 12cqw 3.4cqw 3.6cqw; display: grid; gap: 1.8cqw; background: linear-gradient(#0000, rgba(11, 10, 12, .8)); font: 700 2.3cqw/1 var(--body); color: #fff; }
+  .sh__ui svg { width: 14cqw; height: auto; overflow: visible; fill: none; stroke: #fff; stroke-width: 2; stroke-linejoin: round; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .7)); }
+  .sh__ui .sh__heart { fill: #ff3b1f; stroke: #ff3b1f; }
+  .is-reset .sh__col, .is-reset .sh__strip { transition: none; }
+  @media (max-width: 960px) { .sh { max-width: 520px; } .sh__wall { inset-inline: -6%; } }
+</style>
