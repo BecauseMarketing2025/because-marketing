@@ -18,6 +18,7 @@ import BuildStory from '../components/BuildStory.astro';
 import FilmStory from '../components/FilmStory.astro';
 import StoreRack from '../components/StoreRack.astro';
 import GraderForm from '../components/GraderForm.astro';
+import ExplainerPlayer from '../components/ExplainerPlayer.astro';
 import PostCard from '../components/PostCard.astro';
 import RoiCalc from '../components/calc/RoiCalc.astro';
 import SpendCalc from '../components/calc/SpendCalc.astro';
@@ -151,6 +152,11 @@ const process = [
     <div class="wrap">
       <p class="kicker" data-reveal>Why we exist</p>
       <p class="statement__text statement__text--body" data-words>Great businesses go unnoticed. Extraordinary products get outsold by ordinary ones. Anyone can ask why. We help you find your Because: what makes you different, and the reason people should care.</p>
+      <!-- The story of the name (Brandon, Dec 31: "best video yet"). It answers the line right above it. -->
+      <div class="statement__film" data-reveal>
+        <p class="statement__film-t">Why we’re called <span class="fire-text">Because Marketing</span></p>
+        <ExplainerPlayer slug="why-were-called-because-marketing" />
+      </div>
       <p class="statement__text statement__text--punch" data-words>You built something worth believing in.<br />We help it catch fire.</p>
     </div>
     <div class="statement__fade" aria-hidden="true"></div>
@@ -638,6 +644,8 @@ const process = [
   /* Both paragraphs share one size, measure and leading; the gap between them is one line. */
   .statement__text--body, .statement__text--punch { font-size: clamp(42px, 8.6vw, 136px); line-height: 1.4; max-width: 15ch; }
   .statement__text--punch { margin-top: 1.4em; }
+  .statement__film { width: min(100%, 1040px, max(320px, (100svh - 400px) * 1.7778)); /* fits between the strip and the flames */ margin-top: clamp(56px, 7vw, 110px); }
+  .statement__film-t { margin: 0 0 clamp(18px, 2vw, 28px); font: 800 clamp(22px, 2.6vw, 38px)/1.15 var(--display); font-stretch: 104%; text-wrap: balance; }
   /* The last two words, "catch fire.", stay lit in the fire gradient. */
   .statement__text--punch :global(.sw.on:nth-last-child(-n+2)) { background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
   /* Unlit words only dim (no shrinking), so the word spacing stays even while it lights up. */
