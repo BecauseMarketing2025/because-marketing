@@ -24,10 +24,11 @@ faq:
     a: "Start with what's free. Answer every lead faster, follow up on old quotes and ask happy customers for reviews. Then use outside help for one clear job before you take on a full-time salary."
 ---
 <p><strong>Hire marketing first if too few people are contacting you. Hire sales first if plenty of people contact you and too few of them buy.</strong> That's the short answer, and your last 30 days of calls and emails can tell you which one you are.</p>
-<p>It's a fun argument, though. We shared a Brad Lea clip about it on the LinkedIn page of our sister company, Bedhead, and it became our top performing post.</p>
+<p>It's a fun argument, though. We shared a Brad Lea clip about it on the LinkedIn page of our sister company, Bedhead, and it became our top performing post. So Brandon sat down (as a cartoon) and gave it his take. Brad makes his case first, and Brandon's advice starts at 0:35.</p>
+<figure class="tall"><video controls playsinline preload="none" poster="/blog/img/sales-or-marketing-who-to-hire-first/brandon-reacts.jpg" width="720" height="1280" aria-label="Brandon Bain, drawn as a cartoon, reacts to Brad Lea's clip on sales versus marketing. One minute, with captions on screen." src="/blog/img/sales-or-marketing-who-to-hire-first/brandon-reacts.mp4"></video><figcaption>One minute, with sound. Clip: @therealbradlea.</figcaption></figure>
 <h2>The case for marketing first</h2>
 <p>Lea's argument goes something like this. Say you have ten of the best salespeople in the world and nobody for them to talk to. They sell nothing. Now take ten decent salespeople and a great marketing team bringing them thousands of customers. Who's winning?</p>
-<p>He's right, and that's coming from a sales guy at heart. A great closer with an empty calendar is an expensive way to have a quiet office.</p>
+<p>He's right, and that's coming from a team led by a sales guy at heart. A great closer with an empty calendar is an expensive way to have a quiet office.</p>
 <h2>What that argument leaves out</h2>
 <p>Turn it around. Send a thousand leads to a team that can't close, and you just paid to disappoint a thousand people. You bought the ads, the phone rang, and nobody called back. Those people remember.</p>
 <p>So here's how we see it: <strong>marketing fills the room, and sales earns the yes.</strong> The real question isn't which one matters more. It's which one you're missing today.</p>
