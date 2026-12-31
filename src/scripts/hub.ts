@@ -229,6 +229,13 @@ export async function guidePdf(): Promise<string> {
   return link;
 }
 
+/** Social media package prices, by package or add-on. Only signed-in members can read them, so they aren't in this public code either. */
+export async function packagePrices(): Promise<Record<string, string>> {
+  const list = parse((await query('HubGifts')).find((i: any) => i.id === 'social-packages')?.data.link);
+  if (!list?.basic) throw new HubError('other', 'No package prices');
+  return list;
+}
+
 // ---- Purchases ----
 // Wix lets a buyer's browser read an order only for a short while after checkout, so the thank-you page keeps a copy of what was
 // bought (never the address or payment). Signed in, it goes straight to the member's own list. Otherwise it waits in this browser

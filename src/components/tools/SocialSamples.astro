@@ -5,7 +5,7 @@ type Post = [kind: string, idea: string];
 interface Sample { id: string; name: string; who: string; where: string; pace: string; also: string; weeks: Post[][] }
 const samples: Sample[] = [
   {
-    id: 'starter', name: 'Starter', who: 'An air conditioning company', where: 'Facebook and Instagram', pace: '2 posts a week, 8 a month', also: 'Monthly calendar for your OK, scheduling and a one-page report',
+    id: 'basic', name: 'Basic', who: 'An air conditioning company', where: 'Facebook and Instagram', pace: '2 posts a week, 8 a month', also: 'Monthly calendar for your OK, scheduling and a one-page report',
     weeks: [
       [['Photo', 'Before and after: a clogged coil, then a clean one'], ['Tip', 'How often to change your filter, by filter type']],
       [['Photo', 'Meet the technician: name, years on the job, favorite tool'], ['Review', 'A customer review, shared with permission']],
@@ -14,21 +14,21 @@ const samples: Sample[] = [
     ],
   },
   {
-    id: 'growth', name: 'Growth', who: 'A real estate agent', where: 'Instagram, Facebook and YouTube', pace: '4 posts a week, 16 a month, 4 of them short videos', also: 'Offers planned by season, video editing and a report that counts inquiries',
+    id: 'standard', name: 'Standard', who: 'A real estate agent', where: 'Instagram, Facebook and YouTube', pace: '3 posts a week, 12 a month, 2 of them short videos', also: 'Posts planned around your offers and seasons, a report with what to change next and a 30-minute call',
     weeks: [
-      [['Video', '30-second walk-through of a new listing'], ['Carousel', 'Five costs first-time buyers forget'], ['Photo', 'A coffee shop near the listing'], ['Offer', 'Free home value estimate']],
-      [['Video', 'What $400,000 looks like in two neighborhoods'], ['Tip', 'What to fix before you list, and what to leave'], ['Story', 'Just sold, told with the seller’s permission'], ['Question', 'Pool or bigger yard?']],
-      [['Video', 'One day in the life of a closing'], ['Carousel', 'A neighborhood guide: parks, commute, weekend spots'], ['Tip', 'What “pending” means'], ['Offer', 'Open house this Saturday']],
-      [['Video', 'Three questions to ask at every showing'], ['Review', 'A client’s words on a photo of their new front door'], ['Photo', 'Behind the scenes on photo day'], ['Offer', 'Get the first-time buyer checklist']],
+      [['Video', '30-second walk-through of a new listing'], ['Carousel', 'Five costs first-time buyers forget'], ['Offer', 'Free home value estimate']],
+      [['Carousel', 'What $400,000 looks like in two neighborhoods'], ['Tip', 'What to fix before you list, and what to leave'], ['Story', 'Just sold, told with the seller’s permission']],
+      [['Video', 'One day in the life of a closing'], ['Carousel', 'A neighborhood guide: parks, commute, weekend spots'], ['Tip', 'What “pending” means']],
+      [['Tip', 'Three questions to ask at every showing'], ['Review', 'A client’s words on a photo of their new front door'], ['Offer', 'Get the first-time buyer checklist']],
     ],
   },
   {
-    id: 'full', name: 'Full service', who: 'A neighborhood restaurant', where: 'Instagram, TikTok, Facebook and YouTube', pace: '5 posts a week, 20 a month, 8 of them short videos', also: 'Replies to comments and messages, two paid campaigns, a monthly filming day and a planning call',
+    id: 'premium', name: 'Premium', who: 'A neighborhood restaurant', where: 'Instagram, TikTok, Facebook and YouTube', pace: '5 posts a week, 20 a month, 6 of them short videos', also: 'Comments and messages answered every business day, campaigns planned 90 days ahead and a 60-minute call',
     weeks: [
-      [['Video', 'The dish everyone orders, from pan to plate'], ['Photo', 'New menu item, close up'], ['Video', 'The chef’s one rule for good salsa'], ['Offer', 'Tuesday family special'], ['Story', 'How the restaurant got its name']],
+      [['Video', 'The dish everyone orders, from pan to plate'], ['Photo', 'New menu item, close up'], ['Tip', 'The chef’s one rule for good salsa'], ['Offer', 'Tuesday family special'], ['Story', 'How the restaurant got its name']],
       [['Video', 'Kitchen opening routine in 20 seconds'], ['Review', 'A guest’s review over their favorite dish'], ['Photo', 'Meet the host who remembers your name'], ['Video', 'Guess the secret ingredient'], ['Offer', 'Book the patio for Friday']],
       [['Video', 'Fresh delivery morning'], ['Question', 'Which retired dish should come back?'], ['Photo', 'The winner’s table from last week’s giveaway'], ['Video', 'Dessert being torched, slowly'], ['Offer', 'Order online, skip the line']],
-      [['Video', 'The vote is in: the dish that’s coming back'], ['Photo', 'Catering set up for an office lunch'], ['Tip', 'What to order for a table of six'], ['Video', 'Closing time, lights out'], ['Offer', 'Join the email list for a birthday treat']],
+      [['Video', 'The vote is in: the dish that’s coming back'], ['Photo', 'Catering set up for an office lunch'], ['Tip', 'What to order for a table of six'], ['Photo', 'Closing time, lights out'], ['Offer', 'Join the email list for a birthday treat']],
     ],
   },
 ];

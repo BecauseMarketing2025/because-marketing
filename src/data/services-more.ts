@@ -559,11 +559,11 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
     name: 'Social Media Packages',
     title: 'Social Media Marketing Packages for Small Business',
     description:
-      'Social media marketing packages for small business: choose your platforms, posting pace, video and ads, then get a price built around it. Houston-based, serving the U.S.',
+      'Social media marketing packages for small business: Basic, Standard and Premium, with platforms, posts, video and engagement spelled out. Houston-based, serving the U.S.',
     kicker: 'Social Media Packages',
     headline: 'Social media packages <em>that fit.</em>',
     intro:
-      'You shouldn’t pay for five platforms when your buyers use two. Pick what you need below, see the package it makes and get a price for exactly that.',
+      'You shouldn’t pay for five platforms when your buyers use two. Compare Basic, Standard and Premium, unlock the pricing with a free account, or build your own.',
     answer: {
       q: 'What is included in a social media marketing package?',
       a: 'A social media marketing package usually includes a content calendar, designed posts and captions, scheduling and a monthly report. Larger packages add short video, replies to comments and messages, and paid ads. The right size depends on how many platforms your buyers use, how often you post and whether you need video.',
@@ -573,22 +573,13 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
     deliverables: [
       { name: 'Content calendar', text: 'A monthly plan tied to your offers, seasons and goals.' },
       { name: 'Posts & captions', text: 'Graphics and copy made to match your brand.' },
-      { name: 'Reels & short video', text: 'Vertical clips for Instagram, Facebook, TikTok and YouTube.' },
-      { name: 'Community management', text: 'Comments and messages answered, so no lead sits waiting.' },
-      { name: 'Paid social ads', text: 'Targeted campaigns and retargeting on Facebook and Instagram.' },
-      { name: 'Monthly report', text: 'Reach, engagement and leads, in a report you’ll actually read.' },
+      { name: 'Reels & short video', text: 'In Standard and Premium: vertical clips for Instagram, Facebook, TikTok and YouTube.' },
+      { name: 'Engagement', text: 'In Premium: comments and messages answered, so no lead sits waiting.' },
+      { name: 'Paid social ads', text: 'An add-on: targeted campaigns and retargeting on Facebook and Instagram.' },
+      { name: 'Monthly report', text: 'What went out, how it did and what comes next, in a report you’ll actually read.' },
     ],
     outcomes: ['Pages that look alive', 'Hours back every week', 'Leads from social'],
     sections: [
-      {
-        h: 'Social media packages compared',
-        html: `<table><thead><tr><th>Package</th><th>Usually includes</th><th>Good fit when</th></tr></thead><tbody>
-<tr><td><strong>Starter</strong></td><td>One or two platforms, a content calendar, designed posts and a monthly report</td><td>You want to look active and professional without doing it yourself</td></tr>
-<tr><td><strong>Growth</strong></td><td>More frequent posting, short video or replies handled, and offers planned around your seasons</td><td>You have the basics and want social to bring in leads</td></tr>
-<tr><td><strong>Full service</strong></td><td>Several platforms, regular video, community management and paid ads</td><td>You want one team to run all of it</td></tr>
-</tbody></table>
-<p>These are starting points. The builder above lets you mix them, and the <a href="#sample-month">sample months</a> show what each one looks like in practice. Need more than social? See our <a href="/services/marketing-packages">small business marketing packages</a>.</p>`,
-      },
       {
         h: 'How much do social media packages cost?',
         html: `<p>Across the market, Sprout Social puts small business packages at about <strong>$500 to $3,000 a month from freelancers</strong> and <strong>$2,000 to $10,000 or more from agencies</strong> (<a href="https://sproutsocial.com/insights/social-media-packages-small-business/" target="_blank" rel="noopener">source</a>). Those are market ranges, not our prices.</p>
@@ -634,12 +625,12 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
       },
     ],
     faqs: [
-      { q: 'How much does a social media package cost for a small business?', a: 'Sprout Social puts typical packages at $500 to $3,000 a month from freelancers and $2,000 to $10,000 or more from agencies. Ours are priced around the platforms, pace and extras you choose, so you get a number for your exact package.' },
+      { q: 'How much does a social media package cost for a small business?', a: 'Sprout Social puts typical packages at $500 to $3,000 a month from freelancers and $2,000 to $10,000 or more from agencies. Ours come in three sizes: Basic, Standard and Premium. Sign in to your free member hub on this page to see each price, or build your own package and we’ll price it.' },
       { q: 'What’s the difference between social media management and social media marketing packages?', a: 'Management keeps your pages active: a calendar, posts, scheduling and replies. Marketing adds the parts that bring in leads, such as offers, video, landing pages and paid ads. Many agencies use the names loosely, so compare the monthly to-do list.' },
-      { q: 'Can I see a sample social media package?', a: 'Yes. This page has a sample month for a Starter, a Growth and a Full service package, with the posts for each week. You can print any of them.' },
+      { q: 'Can I see a sample social media package?', a: 'Yes. This page has a sample month for the Basic, Standard and Premium packages, with the posts for each week. You can print any of them.' },
       { q: 'How many times a week should a small business post?', a: 'Pick a pace you can keep up all year. For many small businesses that’s a few good posts a week on one or two platforms. Quality and consistency matter more than volume.' },
-      { q: 'Does the package price include ads?', a: 'Managing the ads can be part of your package. The ad spend itself is separate and is paid to the platform, such as Meta or LinkedIn.' },
-      { q: 'Can I change my package later?', a: 'Yes. Many businesses start with one or two platforms and add video or ads once they see what works.' },
+      { q: 'Does the package price include ads?', a: 'No. Managed ads can be added to any package. The ad spend itself is separate and is paid to the platform, such as Meta or LinkedIn.' },
+      { q: 'Can I change my package later?', a: 'Yes. Many businesses start with Basic and move up once they see what works.' },
       { q: 'Do you only work with Houston businesses?', a: 'No. We’re based in Houston, TX and run social media for businesses across the United States.' },
     ],
     tool: { href: '/services/social-media-packages#package-builder', label: 'Build my package' },

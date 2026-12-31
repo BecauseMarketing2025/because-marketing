@@ -7,11 +7,11 @@ interface Props { mode: 'social' | 'full'; inPost?: boolean }
 const { mode, inPost = false } = Astro.props;
 type Group = { k: string; q: string; type: 'checkbox' | 'radio'; o: string[]; on: string[]; pts: number[] };
 const goal = (o: string[]): Group => ({ k: 'Goal', q: 'What do you want most?', type: 'radio', o, on: [o[0]], pts: [] });
-// pts: how much each choice adds to the size of the package.
+// pts, full: how much each choice adds to the size of the package. Social: the smallest package that includes it (0 Basic, 1 Standard, 2 Premium).
 const groups: Group[] = mode === 'social' ? [
-  { k: 'Platforms', q: 'Which platforms?', type: 'checkbox', o: ['Facebook', 'Instagram', 'LinkedIn', 'TikTok', 'YouTube', 'Not sure yet'], on: ['Facebook', 'Instagram'], pts: [1, 1, 1, 1, 1, 1] },
-  { k: 'Posting', q: 'How often should you post?', type: 'radio', o: ['1 to 2 times a week', '3 to 4 times a week', '5 or more times a week'], on: ['3 to 4 times a week'], pts: [0, 2, 4] },
-  { k: 'Extras', q: 'What else do you need?', type: 'checkbox', o: ['Reels and short video', 'Replies and comments handled', 'Paid social ads', 'Help with brand look'], on: [], pts: [2, 2, 2, 1] },
+  { k: 'Platforms', q: 'Which platforms?', type: 'checkbox', o: ['Facebook', 'Instagram', 'LinkedIn', 'TikTok', 'YouTube', 'Not sure yet'], on: ['Facebook', 'Instagram'], pts: [] },
+  { k: 'Posting', q: 'How often should you post?', type: 'radio', o: ['1 to 2 times a week', '3 to 4 times a week', '5 or more times a week'], on: ['3 to 4 times a week'], pts: [0, 1, 2] },
+  { k: 'Extras', q: 'What else do you need?', type: 'checkbox', o: ['Reels and short video', 'Replies and comments handled', 'Paid social ads', 'Help with brand look'], on: [], pts: [1, 2, 0, 0] },
   goal(['More leads', 'Be better known', 'More online sales', 'Save my time']),
 ] : [
   { k: 'Services', q: 'What do you need?', type: 'checkbox', o: ['Logo or brand refresh', 'Website', 'Google Business Profile', 'SEO and content', 'Google or Meta ads', 'Social media', 'Email follow-up', 'Video'], on: ['Website', 'Google Business Profile'], pts: [1, 1, 1, 2, 2, 2, 1, 2] },
@@ -19,14 +19,15 @@ const groups: Group[] = mode === 'social' ? [
   goal(['More calls and leads', 'More online sales', 'Be better known', 'Look more professional']),
 ];
 const levels = mode === 'social' ? [
-  { max: 4, name: 'Starter', text: 'A steady, on-brand presence on the platforms that matter, so your pages never look abandoned.' },
-  { max: 8, name: 'Growth', text: 'Regular content with a purpose, planned around your offers and measured in leads, not just likes.' },
-  { max: 99, name: 'Full service', text: 'One team runs your social: content, video, replies and ads working together.' },
+  { max: 0, name: 'Basic', text: 'A steady, on-brand presence on the platforms that matter, so your pages never look abandoned.' },
+  { max: 1, name: 'Standard', text: 'Regular content with a purpose, planned around your offers and measured in leads, not just likes.' },
+  { max: 2, name: 'Premium', text: 'One team runs your social: content, video and engagement working together.' },
 ] : [
   { max: 4, name: 'Foundation', text: 'The basics done right, so people can find you and trust what they see.' },
   { max: 9, name: 'Growth', text: 'Solid basics plus the channels that bring in new leads each month.' },
   { max: 99, name: 'Full-service', text: 'One team runs all of your marketing, with one plan and one report.' },
 ];
+// Social: the package that covers the most demanding choice. Two platforms fit Basic, three need Standard, four or more Premium.
 const title = mode === 'social' ? 'Build my social media package' : 'Build my package';
 const form = 'package-request';
 ---
@@ -71,6 +72,10 @@ const form = 'package-request';
         on.forEach((i) => { pts += +i.dataset.pts!; });
         return [g.dataset.g!, on.map((i) => i.value).join(', ')];
       }).filter((r) => r[1]);
+      if (root.dataset.kind === 'Social media package') {
+        const platforms = root.querySelectorAll('[data-g="Platforms"] input:checked:not([value="Not sure yet"])').length;
+        pts = Math.max(platforms > 3 ? 2 : platforms > 2 ? 1 : 0, ...[...root.querySelectorAll<HTMLInputElement>('[data-g] input:checked')].map((i) => +i.dataset.pts!));
+      }
       const lv = levels.find((l) => pts <= l.max)!;
       o('name').textContent = lv.name; o('text').textContent = lv.text;
       o('sum').replaceChildren(...rows.map(([k, v]) => {

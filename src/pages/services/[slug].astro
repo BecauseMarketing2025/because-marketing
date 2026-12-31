@@ -38,6 +38,7 @@ import ContractorHero from '../../components/art/ContractorHero.astro';
 import SocialHero from '../../components/art/SocialHero.astro';
 import PlanHero from '../../components/art/PlanHero.astro';
 import SamplePlan from '../../components/tools/SamplePlan.astro';
+import SocialPackages from '../../components/tools/SocialPackages.astro';
 import SocialSamples from '../../components/tools/SocialSamples.astro';
 
 export function getStaticPaths() {
@@ -103,7 +104,7 @@ const ld = [
   {s.widget === 'packages' && <>{s.compare && <CompareTable {...s.compare} />}<PackageBuilder mode="full" /></>}
   {s.widget === 'creators' && <CreatorProgram />}
   {s.widget === 'explainers' && <ExplainerShowcase />}
-  {s.widget === 'social-packages' && <><PackageBuilder mode="social" /><SocialSamples /></>}
+  {s.widget === 'social-packages' && <><SocialPackages /><PackageBuilder mode="social" /><SocialSamples /></>}
 
   {s.showcase && showcase.length > 0 && (
     <section class="section--tight apps" aria-labelledby="apps-title">
