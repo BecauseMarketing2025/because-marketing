@@ -16,6 +16,9 @@ export const SITE = {
   calendly: 'https://calendly.com/because-marketing/15min',
   // Google Analytics 4 (gtag.js). Loads only on the production domain.
   ga4: 'G-P09F569B10',
+  // Microsoft Clarity project ID (heat maps and visit recordings). Loads only on the production domain, only after a visitor accepts the
+  // cookie banner, and never on the pages in Base.astro's NO_CLARITY list. Empty = off, and the banner doesn't mention it.
+  clarity: '',
   // Website forms backend (Google Apps Script web app, source in /forms/Code.gs).
   formEndpoint: 'https://script.google.com/macros/s/AKfycbzMBXNmfBXpiHGrgygEZfaaIUDGdD6QzT1gNIICfLbRBy6zYol6D9GZ_9gx-VZfhi2V/exec',
   // Google PageSpeed Insights key for /website-grader. Public by design: Google only accepts it from our own site and for that one service.

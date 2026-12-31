@@ -8,7 +8,7 @@ const pad = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'];
 const examples = [['1-800-356-9377', '1-800-356-9377'], ['281-555-7663', '281-555-7663'], ['1-800-468-5865', '1-800-468-5865']];
 const codes = ['800', '888', '877', '866', '855', '844', '833'];
 ---
-<div class="calc pw" data-phone-words data-wordlist={u('/tools/phone-words.txt')}>
+<div class="calc pw" data-phone-words data-clarity-mask="true" data-wordlist={u('/tools/phone-words.txt')}>
   <div class="card pw__form">
     <fieldset class="pw__modes">
       <legend class="sr-only">What do you want to do?</legend>

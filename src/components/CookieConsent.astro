@@ -2,12 +2,17 @@
 // Cookie consent banner. Google Analytics starts in Consent Mode with analytics cookies denied (see Base.astro),
 // so no analytics cookie is set until the visitor presses Accept. The choice is saved in localStorage under
 // "bm-consent" ("granted" or "denied") and the banner stays away once answered. Any element with
+// Microsoft Clarity (heat maps and recordings) doesn't load at all until Accept. "bm-consent-rec" marks an answer given to the wording that
+// mentions recordings: anyone who accepted before that is asked once more, and isn't recorded until they accept again.
 // [data-cookie-settings] (the footer's "Cookie settings" link) opens the banner again.
+import { SITE } from '../data/site';
 import { u } from '../data/url';
 ---
-<div class="cc" data-cc role="region" aria-label="Cookie consent" hidden>
+<div class="cc" data-cc data-rec={SITE.clarity ? '' : undefined} role="region" aria-label="Cookie consent" hidden>
   <p class="cc__txt">
-    <strong>We use cookies.</strong> With your OK, Google Analytics cookies help us see which pages are useful.
+    <strong>We use cookies.</strong> {SITE.clarity
+      ? 'With your OK, Google Analytics and Microsoft Clarity show us which pages are useful and record clicks and scrolling, never what you type.'
+      : 'With your OK, Google Analytics cookies help us see which pages are useful.'}
     The site works either way. <a href={u('/privacy#cookies')}>Cookie details</a>
   </p>
   <div class="cc__btns">
@@ -29,7 +34,7 @@ import { u } from '../data/url';
 </style>
 
 <script>
-  const KEY = 'bm-consent';
+  const KEY = 'bm-consent', REC = 'bm-consent-rec';
   const cc = document.querySelector<HTMLElement>('[data-cc]');
   if (cc) {
     const root = document.documentElement;
@@ -37,16 +42,19 @@ import { u } from '../data/url';
     const lift = () => root.style.setProperty('--cc-h', cc.hidden ? '0px' : `${cc.offsetHeight + 12}px`);
     const show = (yes: boolean) => { cc.hidden = !yes; lift(); };
     let saved: string | null = null;
-    try { saved = localStorage.getItem(KEY); } catch {}
+    try { saved = localStorage.getItem(KEY); if (saved === 'granted' && 'rec' in cc.dataset && !localStorage.getItem(REC)) saved = null; } catch {}
     show(!saved);
     addEventListener('resize', lift, { passive: true });
     cc.querySelectorAll<HTMLButtonElement>('[data-cc-choice]').forEach((b) => b.addEventListener('click', () => {
       const v = b.dataset.ccChoice as 'granted' | 'denied';
-      try { localStorage.setItem(KEY, v); } catch {}
-      const gtag = (window as any).gtag;
+      try { localStorage.setItem(KEY, v); if ('rec' in cc.dataset) localStorage.setItem(REC, '1'); } catch {}
+      const w = window as any;
+      // Stop Clarity before Google's consent update, which it listens to: told "denied", it would restart without cookies.
+      if (v === 'granted') w.bmClarity?.(); else w.clarity?.('stop');
+      const gtag = w.gtag;
       if (gtag) gtag('consent', 'update', { analytics_storage: v });
-      // Declining after an earlier Accept also clears the Google Analytics cookies already set.
-      if (v === 'denied') document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => n.startsWith('_ga'))
+      // Declining after an earlier Accept also clears the Google Analytics and Clarity cookies already set.
+      if (v === 'denied') document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^(_ga|_clck$|_clsk$)/.test(n))
         .forEach((n) => { [location.hostname, location.hostname.replace(/^www\./, '.')].forEach((d) => { document.cookie = `${n}=; Max-Age=0; path=/; domain=${d}`; }); document.cookie = `${n}=; Max-Age=0; path=/`; });
       show(false);
     }));
