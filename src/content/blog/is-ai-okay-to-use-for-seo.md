@@ -11,6 +11,7 @@ takeaways:
   - "Google has no rule against using AI. It has rules against mass-made pages that help nobody."
   - "Give AI the sorting, outlining and tidying. Keep the facts, prices, photos and opinions yours."
   - "Never use it for fake reviews, copied city pages or anything you can't back up."
+  - "AI is only as good as the person directing it. That's the part we do."
 tool: "/website-grader"
 faq:
   - q: "Is it okay to use AI for SEO?"
@@ -76,6 +77,21 @@ faq:
 <p>Here's a prompt that keeps AI in its lane:</p>
 <blockquote><p>Turn my notes below into a clear outline and first draft for a customer who has never bought this before. Use only facts in my notes. Where something is missing, write [ASK ME] and don't fill it in.</p></blockquote>
 <p>The [ASK ME] part is the trick. It turns AI's guesses into a list of questions for you.</p>
+<section class="direct">
+<img src="/blog/img/is-ai-okay-to-use-for-seo/director.jpg" alt="Brandon Bain, drawn as a cartoon, points a robot toward a sign that says more calls" width="1800" height="840" loading="lazy" decoding="async">
+<div class="direct__in">
+<h2>AI is only as good as the person directing it</h2>
+<p>Give two people the same AI tool and you'll get two very different results. One types "write a blog about roofing." The other knows which jobs pay, who buys them and what worries people before they call.</p>
+<p><strong>That second person is our job at Because Marketing.</strong> AI can do the typing. We decide what's worth typing.</p>
+<ul>
+<li><strong>We aim it.</strong> We pick the service, the customer and the search worth winning first.</li>
+<li><strong>We feed it.</strong> We ask you for the stories, prices and photos AI can't know.</li>
+<li><strong>We cut it.</strong> Out goes anything generic, wrong or not in your voice.</li>
+<li><strong>We answer for it.</strong> We watch calls and leads, then change what isn't working.</li>
+</ul>
+<p class="direct__cta"><a class="btn" href="https://calendly.com/because-marketing/15min" target="_blank" rel="noopener">Book a 15-minute call</a><a href="/services/seo">See our SEO service</a></p>
+</div>
+</section>
 <h2>Three questions before you publish</h2>
 <ol>
 <li>Would this help someone even if Google didn't exist?</li>
