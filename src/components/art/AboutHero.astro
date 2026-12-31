@@ -55,7 +55,7 @@ const ASKS = [['Why do we exist?', 'left:-3%;top:19%', 'r'], ['What’s our purp
   .abf__f :global(img) { display: block; width: 100%; height: 100%; }
   .abf :global(.abf__man) { position: absolute; left: 47%; bottom: 4%; height: 82%; width: auto; max-width: none; transform: translateX(-50%); }
   .abf__ask { position: absolute; z-index: 1; width: max-content; max-width: 31%; padding: .6em .8em; border: 3px solid #0b0a0c; border-radius: 16px; outline: 3px solid #fbe3c0; background: #fff6e6; color: #0b0a0c; font: 800 clamp(12.5px, 1.4vw, 19px)/1.15 var(--body); text-align: center; transition: opacity .25s, transform .45s cubic-bezier(.2, 1.5, .4, 1); }
-  .abf__ask::after { content: ''; position: absolute; top: 100%; width: 16px; height: 16px; margin-top: -8px; background: inherit; border: solid #0b0a0c; border-width: 0 3px 3px 0; box-shadow: 3px 3px 0 #fbe3c0; }
+  .abf__ask::after { content: ''; position: absolute; top: 100%; width: 16px; height: 16px; margin-top: -8px; background: inherit; border: solid #0b0a0c; border-width: 0 3px 3px 0; box-shadow: 3px 3px 0 #fbe3c0; clip-path: polygon(130% -30%, 130% 130%, -30% 130%); }
   .abf__ask--r::after { left: 24%; transform: rotate(45deg) skew(12deg, 12deg); } .abf__ask--l::after { right: 24%; transform: rotate(45deg) skew(12deg, 12deg); }
   .abf__ask.is-out { opacity: 0; transform: scale(.6); }
   .abf__name { position: absolute; left: -2%; bottom: -5%; width: 104%; overflow: visible; }
