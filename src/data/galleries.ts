@@ -55,14 +55,14 @@ export const GALLERIES: Record<string, Gallery> = {
   },
   'social-media-marketing': {
     title: 'Made for the feed',
-    lead: 'Short video, paid social creative and branded pages that look like one brand everywhere they show up.',
+    lead: 'Client video up top, our own posts below. Different looks, and each one looks like one brand everywhere it shows up.',
     credit: BEDHEAD,
     items: [
       { img: 'reel-tumble-topper.jpg', video: 'tumble-topper.mp4', size: 'big', alt: 'Tumble mattress topper video ad', caption: 'Tumble: topper video ad' },
       { img: 'reel-suave.jpg', video: 'suave-see-it-everywhere.mp4', size: 'tall', alt: 'Vertical social video for Suave', caption: 'Suave: vertical social campaign' },
-      { img: 'fb-ads.jpg', fit: 'contain', alt: 'Facebook ad on a phone', caption: 'Paid social: one idea, one image, one next step' },
-      { img: 'feels-ad.jpg', alt: 'Social graphic showing a mattress feel scale', caption: 'Product graphic: the feel scale, made shareable' },
-      { img: 'fb-page-imac.jpg', mobile: 'full', fit: 'contain', alt: 'A branded Facebook page on a desktop screen', caption: 'A Facebook page built out in brand' },
+      { img: 'our-pajamas-mug.jpg', video: 'our-pajamas-mug.mp4', alt: 'Our product video: a woman in Can’t Ignore a Fire pajamas drinking from the matching mug', caption: 'Our shop: product video for the feed' },
+      { img: 'our-cartoon-brandon.jpg', video: 'our-cartoon-brandon.mp4', alt: 'Our cartoon explainer with Brandon as the host', caption: 'Our channels: cartoon explainer' },
+      { img: 'our-podcast-clip.jpg', video: 'our-podcast-clip.mp4', mobile: 'full', alt: 'A clip of Brandon speaking on a podcast, cut for social', caption: 'Our channels: podcast clip, cut for social' },
     ],
   },
   'lead-generation': {
