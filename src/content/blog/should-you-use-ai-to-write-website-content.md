@@ -67,4 +67,4 @@ faq:
 <li>Would we be comfortable if a customer asked, "Who wrote this, and is it true?"</li>
 </ul>
 <p>If the answer is yes to all three, you're on solid ground.</p>
-<p>Wondering whether good content is worth the investment? Put your numbers into the <a href="/marketing-roi-calculator">Marketing ROI Calculator</a>. If you'd rather have experienced humans run it, with AI as a tool and not the author, that's our <a href="/services/ai-search-optimization">AI search optimization service</a>. You might also like <a href="/post/what-is-geo-generative-engine-optimization">What Is GEO?</a></p>
+<p>Wondering whether good content is worth the investment? Put your numbers into the <a href="/marketing-roi-calculator">Marketing ROI Calculator</a>. If you'd rather have experienced humans run it, with AI as a tool and not the author, that's our <a href="/services/ai-search-optimization">AI search optimization service</a>. Writing is only one part of it: see <a href="/post/is-ai-okay-to-use-for-seo">which SEO jobs are safe to give AI</a>. You might also like <a href="/post/what-is-geo-generative-engine-optimization">What Is GEO?</a></p>

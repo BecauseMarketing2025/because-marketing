@@ -52,7 +52,7 @@ faq:
 <p>If clicks dip but calls and form fills hold or grow, you're winning. Set up tracking by source and watch for visits from AI tools. Here's <a href="/post/how-to-track-traffic-from-ai-search">how to track traffic from AI search</a>.</p>
 <h2>What not to do</h2>
 <ul>
-<li><strong>Don't mass-produce AI pages.</strong> Google's spam policies cover scaled content made mainly to rank, however it's produced. More on that in <a href="/post/should-you-use-ai-to-write-website-content">Should you use AI to write website content?</a></li>
+<li><strong>Don't mass-produce AI pages.</strong> Google's spam policies cover scaled content made mainly to rank, however it's produced. More on that in <a href="/post/should-you-use-ai-to-write-website-content">Should you use AI to write website content?</a> For keywords, titles, schema and the rest, see <a href="/post/is-ai-okay-to-use-for-seo">Is AI Okay to Use for SEO?</a></li>
 <li><strong>Don't chase hacks.</strong> Hidden text aimed at AI crawlers, fake reviews and keyword stuffing carry the same risks they always did.</li>
 <li><strong>Don't panic-redesign.</strong> If you change your site, protect what already ranks with our <a href="/post/website-redesign-seo-checklist">redesign SEO checklist</a>.</li>
 </ul>
