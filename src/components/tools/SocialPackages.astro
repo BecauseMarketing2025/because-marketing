@@ -2,7 +2,7 @@
 // The three social media packages on /services/social-media-packages. Everything shows except the price: "Unlock pricing" asks for the
 // free hub sign-in, then reads the prices from a list only signed-in members can read. This code is public, so never put a price in it.
 import Icon from '../Icon.astro';
-import SignIn from '../hub/SignIn.astro';
+import UnlockDialog from '../hub/UnlockDialog.astro';
 import CompareTable from '../rich/CompareTable.astro';
 import { SOCIAL_ADDONS, SOCIAL_COMPARE, SOCIAL_PACKAGES } from '../../data/social-packages';
 import { u } from '../../data/url';
@@ -20,7 +20,7 @@ import { u } from '../../data/url';
           <h3 id={`sp-${p.id}`}>{p.name}</h3>
           <p class="sp__for">{p.line}</p>
           <div class="sp__price">
-            <p class="sp__amount" data-price={p.id} hidden></p>
+            <p class="sp__amount" data-price={p.id} data-per="a month" hidden></p>
             <button type="button" class:list={['btn', p.pick ? 'btn--fire' : 'btn--ghost']} data-unlock aria-label={`Unlock pricing for ${p.name}`}><Icon name="lock" /> Unlock pricing</button>
             <a class:list={['btn', p.pick ? 'btn--fire' : 'btn--ghost']} href={u('/project-submit-form')} data-start hidden aria-label={`Start with ${p.name}`}>Start with {p.name} <Icon name="arrow" /></a>
           </div>
@@ -58,54 +58,12 @@ import { u } from '../../data/url';
       </div>
     </div>
   </div>
-  <dialog class="sp__dialog" data-dialog aria-label="Sign in to unlock pricing">
-    <button type="button" class="sp__x" data-close aria-label="Close"><Icon name="close" /></button>
-    <SignIn heading="Unlock package pricing" level="h3" />
-  </dialog>
+  <UnlockDialog />
 </section>
 <CompareTable title="Compare the packages" cols={SOCIAL_PACKAGES.map((p) => p.name)} rows={SOCIAL_COMPARE} pick={1} />
 <script>
-  import { packagePrices, signedIn } from '../../scripts/hub';
-  import { say, signInForm, track } from '../../scripts/hub-signin';
-  const root = document.querySelector<HTMLElement>('[data-sp]')!;
-  const all = <T extends HTMLElement>(s: string) => [...root.querySelectorAll<T>(s)];
-  const dialog = root.querySelector<HTMLDialogElement>('[data-dialog]')!, msg = root.querySelector<HTMLElement>('[data-msg]')!, unlocks = all<HTMLButtonElement>('[data-unlock]');
-
-  function lock() {
-    all('[data-price]').forEach((e) => { if (e.dataset.locked) e.textContent = e.dataset.locked; else if (e.classList.contains('sp__amount')) { e.textContent = ''; e.hidden = true; } });
-    unlocks.forEach((b) => { b.hidden = false; });
-    all('[data-start]').forEach((a) => { a.hidden = true; });
-    root.querySelector<HTMLElement>('[data-alt]')!.hidden = false;
-  }
-  async function open(asked: boolean) {
-    msg.textContent = asked ? 'Getting your prices…' : '';
-    unlocks.forEach((b) => { b.disabled = true; });
-    try {
-      const list = await packagePrices();
-      all('[data-price]').forEach((e) => {
-        const price = list[e.dataset.price!];
-        if (!price) return;
-        e.textContent = price;
-        if (e.classList.contains('sp__amount')) { const per = document.createElement('small'); per.textContent = ' a month'; e.append(per); }
-        e.hidden = false;
-      });
-      unlocks.forEach((b) => { b.hidden = true; });
-      all('[data-start]').forEach((a) => { a.hidden = false; });
-      root.querySelector<HTMLElement>('[data-alt]')!.hidden = true;
-      msg.textContent = asked ? 'Pricing unlocked.' : '';
-      if (asked) track('unlock_pricing');
-    } catch (err) {
-      console.warn('Package prices:', err);
-      if (asked) msg.textContent = say(err);
-    } finally { unlocks.forEach((b) => { b.disabled = false; }); }
-  }
-  // Google sends people away and back, so the address says to unlock on return.
-  const panel = signInForm(root.querySelector<HTMLElement>('[data-signin]')!, { returnTo: '/services/social-media-packages?unlock=1#packages', done: async () => { dialog.close(); await open(true); } });
-  unlocks.forEach((b) => b.addEventListener('click', () => { if (signedIn()) open(true); else { panel.go('up', false); dialog.showModal(); } }));
-  root.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
-  addEventListener('bm-hub', () => { if (!signedIn()) lock(); });
-  if (signedIn()) open(new URLSearchParams(location.search).has('unlock'));
+  import { unlockPricing } from '../../scripts/unlock-pricing';
+  unlockPricing(document.querySelector<HTMLElement>('[data-sp]')!, { row: 'social-packages', returnTo: '/services/social-media-packages?unlock=1#packages' });
 </script>
 <style>
   .sp { scroll-margin-top: var(--header-h); }
@@ -129,10 +87,6 @@ import { u } from '../../data/url';
   .sp__more h3 { margin: 0 0 16px; font: 800 clamp(20px, 1.8vw, 25px)/1.2 var(--display); } .sp__more p { margin: 16px 0 0; font-size: 15px; }
   .sp__list li { color: var(--ink-2); line-height: 1.5; } .sp__list strong { color: var(--ink); }
   .sp__add { margin: 0; } .sp__add div { display: flex; justify-content: space-between; gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--line); } .sp__add dt { color: var(--ink); font-weight: 600; } .sp__add dd { margin: 0; flex: none; text-align: right; color: var(--ink-2); }
-  .sp__dialog { width: min(460px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); margin: auto; padding: 30px clamp(20px, 5vw, 34px); overflow: auto; border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--bg-2); color: var(--ink); }
-  .sp__dialog::backdrop { background: rgba(8, 7, 9, .78); } .sp__dialog :global(.si__h) { padding-right: 44px; }
-  .sp__x { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; }
-  .sp__x :global(svg) { width: 20px; height: 20px; }
   @media (max-width: 960px) { .sp__grid, .sp__more { grid-template-columns: minmax(0, 1fr); } .sp__grid { gap: 28px; } .sp__price { min-height: 0; } }
   @media (max-width: 760px) { .sp__custom { flex-direction: column; align-items: stretch; } .sp__custom .btn { justify-content: center; } }
 </style>

@@ -1,12 +1,13 @@
-// Website packages and services on /websites. No prices on purpose (Brandon, Dec 29 2026): every "price" is a quote.
+// Website packages and services on /websites. Prices are NOT here on purpose: this code is public. They sit in the member hub's HubGifts
+// list, row "website-packages", which only signed-in members can read (Brandon, Dec 31 2026). A package's `id` is its key in that row.
 export const PACKAGES = [
-  { name: 'Basic', best: 'Launch fast', size: 'One custom home page', time: '2 to 4 weeks',
+  { id: 'basic', name: 'Basic', best: 'Launch fast', size: 'One custom home page', time: '2 to 4 weeks',
     text: 'One page that does the work of a whole website.',
     points: ['Strategy, copywriting and custom graphics', 'Animated opening and scroll effects', '30 days of website management'] },
-  { name: 'Standard', best: 'Most popular', hot: true, size: 'Home page + 10 pages', time: '6 to 10 weeks',
+  { id: 'standard', name: 'Standard', best: 'Most popular', hot: true, size: 'Home page + 10 pages', time: '6 to 10 weeks',
     text: 'A page for each thing you sell, plus a tool that turns visitors into leads.',
     points: ['1 interactive tool, such as a calculator', '1 connection, such as booking or your CRM', '6 months of website management'] },
-  { name: 'Premium', best: 'Built to dominate', size: 'Home page + 25 pages', time: '8 to 12 weeks',
+  { id: 'premium', name: 'Premium', best: 'Built to dominate', size: 'Home page + 25 pages', time: '8 to 12 weeks',
     text: 'An interactive site people remember, looked after for a year.',
     points: ['Scroll-through story and 2 interactive tools', '12 months of website management', '12 months of Basic SEO'] },
 ];
