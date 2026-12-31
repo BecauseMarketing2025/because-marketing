@@ -337,3 +337,11 @@ lite-yt iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: var(
 
 /* An open menu holds the page behind it still (see mega() in app.ts), so nothing competes with the menu for frames. */
 .mega-open :is(.hero__bird, .bmc__fab, .bmc__halo, .bmc__bird, .bmc__embers i) { animation-play-state: paused; }
+
+/* "Skip ahead" pill: rides the bottom centre of a pinned home page section (Why we exist, From spark to fire). */
+.skip-ahead { position: absolute; left: 50%; bottom: clamp(18px, 3vh, 32px); transform: translateX(-50%); pointer-events: auto; display: inline-flex; align-items: center; gap: 10px;
+  padding: 11px 20px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(20, 18, 22, .86); backdrop-filter: blur(8px); color: var(--ink-2); font: 700 14px/1 var(--body); text-decoration: none; transition: color .3s, border-color .3s, box-shadow .3s; }
+.skip-ahead span { color: var(--fire-3); display: inline-block; animation: skipBob 1.8s ease-in-out infinite; }
+.skip-ahead:hover, .skip-ahead:focus-visible { color: var(--ink); border-color: rgba(255, 106, 19, .6); box-shadow: 0 0 30px -6px rgba(255, 106, 19, .6); }
+@keyframes skipBob { 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .skip-ahead span { animation: none; } }

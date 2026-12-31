@@ -85,6 +85,7 @@ const stats = STATS.filter((s) => !s.text);
         ))}
       </ul>
     </div>
+    <a class="skip-ahead story__skip" href="#work-title" data-story-skip>Skip ahead <span aria-hidden="true">↓</span></a>
   </div>
 </section>
 
@@ -172,6 +173,10 @@ const stats = STATS.filter((s) => !s.text);
   .bp--logo img { width: 150px; height: auto; display: block; }
   .story__glow { position: absolute; inset: -20% -15%; z-index: -1; pointer-events: none; background: radial-gradient(50% 50% at 50% 60%, rgba(255, 80, 20, .35), transparent 70%); opacity: var(--f); }
 
+  /* Skip ahead: stays put through all three scenes, fades out as the case studies take over. */
+  .story__skip { z-index: 6; opacity: clamp(0, calc(1 - var(--h, 0) * 4), 1); }
+  .story.is-flown .story__skip { pointer-events: none; }
+
   /* Numbers */
   .story__stats { container-type: inline-size; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: clamp(14px, 5cqi, 40px); opacity: var(--f); transform: translateY(calc((1 - var(--f)) * 16px)); }
   .story:not([data-lit]) .story__stats { visibility: hidden; }
@@ -195,7 +200,8 @@ const stats = STATS.filter((s) => !s.text);
     .story__stats b { font-size: clamp(16px, 6.6cqi, 32px); }
     .story__stats small { font-size: 12px; }
   }
-  @media (max-height: 700px) and (max-width: 900px) { .story__d { display: none; } }
+  /* Short phones: a shorter frame keeps the numbers clear of the Skip ahead button. */
+  @media (max-height: 700px) and (max-width: 900px) { .story__d { display: none; } .story__grid { row-gap: 16px; } .sf__view { aspect-ratio: 2 / 1; } }
   @media (max-width: 900px) and (prefers-reduced-motion: no-preference) { .story[data-handoff] { height: 360vh; } }
 
   /* Reduced motion: no pinning, show the finished site and all three steps */
@@ -203,12 +209,19 @@ const stats = STATS.filter((s) => !s.text);
     .story { height: auto; --p: 1; --r: 1; --k: 0; --f: 1; padding-block: clamp(72px, 9vw, 120px); }
     .story__stage { position: static; height: auto; padding-top: 0; }
     .story__caps { gap: 28px; } .story__cap { grid-area: auto; opacity: 1; transform: none; }
-    .story__bar, .bp, .sf__tag--before { display: none; }
+    .story__bar, .bp, .sf__tag--before, .story__skip { display: none; }
     .sf__tag--after, .sf__u2, .sf__proto { opacity: 1; } .sf__u1 { opacity: 0; }
   }
 </style>
 
 <script>
+  // Skip ahead lands where the hand-off is finished (one screen into the pinned rail), not at the hidden start of it.
+  document.querySelector('[data-story-skip]')?.addEventListener('click', (e) => {
+    const work = document.querySelector<HTMLElement>('.work--handoff');
+    if (!work) return;
+    e.preventDefault();
+    scrollTo({ top: work.getBoundingClientRect().top + scrollY + innerHeight + 2 });
+  });
   const s = document.querySelector<HTMLElement>('[data-story]');
   if (s && !(matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-motion'))) {
     const clamp = (x: number) => Math.max(0, Math.min(1, x));
