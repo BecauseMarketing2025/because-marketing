@@ -150,17 +150,16 @@ const process = [
     <!-- The phoenix, big and faint, holds still behind the words while they scroll. -->
     <div class="statement__bird" aria-hidden="true"><img src={u('/brand/phoenix-hero.webp')} width="741" height="1100" alt="" loading="lazy" decoding="async" /></div>
     <div class="wrap">
-      <!-- One screen: Brandon's own words (Dec 31) beside the story of the name. -->
-      <div class="statement__copy">
-        <p class="kicker" data-reveal>Why we exist</p>
-        <p class="statement__text" data-words>Your Business is Different.</p>
-        <p class="statement__but" data-reveal>But it’s hard to stand out in a crowd.</p>
-        <p class="statement__how" data-reveal>We exist to help you discover and amplify it with brand, marketing and sales support.</p>
-        <p class="statement__name" data-reveal>We are <span class="fire-text">Because Marketing</span></p>
-      </div>
+      <p class="kicker" data-reveal>Why we exist</p>
+      <!-- Brandon's own words (Dec 31), lighting up one by one as they scroll (he asked to keep that, Jan 1). -->
+      <p class="statement__text" data-words>Your Business is Different.</p>
+      <p class="statement__text" data-words>But it’s hard to stand out in a crowd.</p>
+      <p class="statement__text" data-words>We exist to help you discover and amplify it with brand, marketing and sales support.</p>
+      <p class="statement__text statement__text--name" data-words>We are<br />Because Marketing</p>
+      <!-- The story of the name (Brandon, Dec 31: "best video yet"). It follows the line that says the name. -->
       <div class="statement__film" data-reveal>
+        <p class="statement__film-t">Why we’re called <span class="fire-text">Because Marketing</span></p>
         <ExplainerPlayer slug="why-were-called-because-marketing" />
-        <p class="statement__film-t">Why we’re called Because Marketing</p>
       </div>
     </div>
     <div class="statement__fade" aria-hidden="true"></div>
@@ -449,6 +448,8 @@ const process = [
   {
     const pin = document.querySelector<HTMLElement>('.usp-pin'), usp = pin?.querySelector<HTMLElement>('.usp');
     if (pin && usp) {
+      const strip = () => pin.style.setProperty('--strip', getComputedStyle(usp).position === 'sticky' ? `${Math.round((parseFloat(getComputedStyle(usp).top) || 0) + usp.offsetHeight)}px` : 'var(--header-h)');
+      addEventListener('resize', strip, { passive: true }); strip(); document.fonts?.ready.then(strip);
       const check = () => pin.classList.toggle('is-stuck', usp.getBoundingClientRect().top <= parseFloat(getComputedStyle(usp).top) + 1);
       addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); check();
     }
@@ -598,9 +599,9 @@ const process = [
     .usp { position: sticky; top: var(--header-h); z-index: 5; background: var(--bg-2); }
     .usp::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--header-h); background: var(--bg); pointer-events: none; opacity: 0; }
     .usp-pin.is-stuck .usp::before { opacity: 1; }
-    .statement { padding-block: clamp(120px, 17vh, 190px) calc(var(--fire-h) + 40px); }
+    .statement { padding-block: clamp(200px, 24vw, 380px); }
     /* Text scrolling up under the pinned strip fades to black before it reaches it. */
-    .usp::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: clamp(60px, 9vh, 96px); pointer-events: none; background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 18%, rgba(11, 10, 12, .8) 50%, rgba(11, 10, 12, 0) 100%); }
+    .usp::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: clamp(160px, 26vh, 260px); pointer-events: none; background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 18%, rgba(11, 10, 12, .8) 50%, rgba(11, 10, 12, 0) 100%); }
   }
   .usp__grid { list-style: none; padding: 0; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
   .usp__item { display: flex; min-width: 0; }
@@ -626,29 +627,29 @@ const process = [
   .logos__head { margin-bottom: clamp(32px, 4vw, 56px); }
 
   /* Statement */
-  /* Words on the left, film on the right; stacked and centred on smaller screens. */
-  .statement .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 84px); align-items: center; }
-  @media (max-width: 1000px) { .statement .wrap { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; } .statement { padding-bottom: calc(var(--fire-h) * .7); } }
+  .statement .wrap { display: grid; justify-items: center; text-align: center; }
   /* Words fade in from the bottom of the screen too, matching the fade under the strip at the top.
      The fade sticks to the bottom of the viewport while the section scrolls past and takes no space. */
   .statement { --fire-h: min(max(230px, 24vw), 42vh); position: relative; overflow: clip; } /* nothing inside may glow past the section edges */
-  /* Stands behind the gap between the words and the film. --fire-o comes from FireLine.astro: bird and
-     flames die down together at the end of the section. */
+  /* Fills the space between the pinned strip (--strip, set by the script above) and the bottom of the screen. --fire-o comes from
+     FireLine.astro: bird and flames die down together at the end of the section. */
   .statement__bird { position: sticky; top: 0; z-index: 0; height: 0; pointer-events: none; opacity: var(--fire-o, 1); }
-  .statement__bird img { position: absolute; left: 50%; top: -6svh; translate: -50% 0; width: auto; height: 84svh; opacity: .2; }
-  @media (max-width: 1000px) { .statement__bird img { top: calc(var(--header-h) + 5svh); height: auto; width: min(96vw, 62svh); opacity: .16; } }
+  .statement__bird img { --top: calc(var(--strip, var(--header-h)) + 5svh); position: absolute; left: 50%; top: var(--top); translate: -50% 0; width: auto; height: max(calc(98svh - var(--top)), 82svh); opacity: .2; }
+  @media (max-width: 1000px) { .statement__bird img { height: auto; width: min(96vw, 62svh); opacity: .16; } }
   .statement__fade { position: sticky; bottom: 0; z-index: 2; display: block; width: 100%; height: clamp(140px, 24vh, 260px); margin-bottom: calc(-1 * clamp(140px, 24vh, 260px)); pointer-events: none;
     background: linear-gradient(0deg, var(--bg) 0%, var(--bg) 14%, rgba(11, 10, 12, .8) 48%, rgba(11, 10, 12, 0) 100%); }
   /* Skip button rides along at the bottom of the screen while the statement scrolls. */
   /* Pinned to the flames: same sticky box as .fireline, so it stays put with the fire and dies down with it (--fire-o). */
   .statement__skipbar { position: sticky; bottom: 0; z-index: 4; height: var(--fire-h); margin-bottom: calc(-1 * var(--fire-h)); pointer-events: none; opacity: var(--fire-o, 1); }
   .statement.is-fire-out .statement__skipbar { visibility: hidden; }
-  .statement__text { font: 800 clamp(40px, 4.9vw, 70px)/1.08 var(--display); font-stretch: 104%; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
-  .statement__but { margin: clamp(14px, 1.4vw, 22px) 0 0; font: 700 clamp(21px, 1.9vw, 28px)/1.25 var(--display); text-wrap: balance; }
-  .statement__how { margin: clamp(14px, 1.4vw, 22px) 0 0; max-width: 34ch; font-size: clamp(18px, 1.35vw, 23px); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
-  .statement__name { margin: clamp(22px, 2.2vw, 36px) 0 0; font: 800 clamp(25px, 2.5vw, 37px)/1.15 var(--display); font-stretch: 104%; letter-spacing: -0.015em; }
-  .statement__film { width: 100%; max-width: 760px; }
-  .statement__film-t { margin: 16px 0 0; text-align: center; font-weight: 700; font-size: 16px; color: var(--ink-2); }
+  .statement__text { font: 800 clamp(42px, 8.6vw, 136px)/1.4 var(--display); font-stretch: 104%; letter-spacing: -0.015em; max-width: 15ch; margin: 0 auto; text-align: center; text-wrap: balance; }
+  /* Words still to read sit small and faint; they grow to full size as they light, and the few at the reading edge glow. */
+  /* All four lines share one size, measure and leading; the gap between them is about half a line. */
+  .statement__text + .statement__text { margin-top: .7em; }
+  .statement__film { width: min(100%, 1040px, max(320px, (100svh - 400px) * 1.7778)); /* fits between the strip and the flames */ margin-top: clamp(56px, 7vw, 110px); }
+  .statement__film-t { margin: 0 0 clamp(18px, 2vw, 28px); font: 800 clamp(22px, 2.6vw, 38px)/1.15 var(--display); font-stretch: 104%; text-wrap: balance; }
+  /* The name, the last two words, stays lit in the fire gradient. */
+  .statement__text--name :global(.sw.on:nth-last-child(-n+2)) { background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
   /* Unlit words only dim (no shrinking), so the word spacing stays even while it lights up. */
   .statement__text :global(.sw) { --base: rgba(246, 242, 236, .3); --h: 0; display: inline-block; color: color-mix(in srgb, var(--base), #ffae2b calc(var(--h) * 100%));
     text-shadow: 0 0 calc(var(--h) * 34px) rgba(255, 106, 19, calc(var(--h) * .85)), 0 0 calc(var(--h) * 8px) rgba(255, 224, 138, calc(var(--h) * .6));
