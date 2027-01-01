@@ -36,6 +36,12 @@ faq:
 <p>The verse Stephen lives by is Matthew 5:16: "Let your light shine before others, so that they may see your good works and give glory to your Father who is in heaven." (ESV)</p>
 </div>
 </div>
+<p>It shows up in the music, too. Brandon Bain, our founder, writes songs as B41N, and several of them are about God and faith. Press play on any of these three.</p>
+<ul class="songs">
+<li><a class="songs__play" href="/b41n/?song=leave-room-for-jesus" data-song="https://static.wixstatic.com/mp3/d12b1c_d4c29aef67a8494880b0126941a35d37.mp3" data-song-name="Leave Room for Jesus" aria-label="Play Leave Room for Jesus, 5:20"><img src="/b41n/img/songs/leave-room-for-jesus.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><i aria-hidden="true"></i><b aria-hidden="true"></b></a><strong>Leave Room for Jesus</strong><span>A couple learns to make room for faith when love alone feels thin.</span><a href="/b41n/?song=leave-room-for-jesus" aria-label="Lyrics and story: Leave Room for Jesus">Lyrics and story</a></li>
+<li><a class="songs__play" href="/b41n/?song=gods-plan" data-song="https://static.wixstatic.com/mp3/d12b1c_08bff85769ea4a788da6d235f641428e.mp3" data-song-name="God's Plan" aria-label="Play God's Plan, 3:45"><img src="/b41n/img/songs/gods-plan.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><i aria-hidden="true"></i><b aria-hidden="true"></b></a><strong>God's Plan</strong><span>Too many signs for it all to be chance.</span><a href="/b41n/?song=gods-plan" aria-label="Lyrics and story: God's Plan">Lyrics and story</a></li>
+<li><a class="songs__play" href="/b41n/?song=heaven-bound" data-song="/b41n/audio/heaven-bound.mp3" data-song-name="Heaven Bound" aria-label="Play Heaven Bound, 3:38"><img src="/blog/img/why-we-are-a-faith-based-marketing-company/heaven-bound.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><i aria-hidden="true"></i><b aria-hidden="true"></b></a><strong>Heaven Bound</strong><span>A worn-out man prays out loud and finds he was never alone.</span><a href="/b41n/?song=heaven-bound" aria-label="Lyrics and story: Heaven Bound">Lyrics and story</a></li>
+</ul>
 <h2>Why do we tell you the hard truth?</h2>
 <p>Because the truth puts a problem in the past. A lie puts it in the future.</p>
 <p>If your website isn't the problem, we'd rather say so than sell you a new one. If an idea won't work, you should hear it before you've paid for it. Those talks can be uncomfortable for a few minutes. Finding out a year later is worse.</p>
