@@ -12,20 +12,26 @@ export const CATEGORIES = [
   'Technology', 'Travel & events', 'Other',
 ];
 
-/** Clients Brandon picked (Dec 29 2026). They're listed here instead of the Sheet, because approving one there emails the business. */
+/** Clients Brandon picked (Dec 29 2026, more added Jan 1 2027). They're listed here instead of the Sheet, because approving one there emails the business. */
 const CLIENTS: Listing[] = [
+  { name: '72 Concepts', url: 'https://www.72concepts.com/', category: 'Manufacturing & industrial' },
   { name: 'Austin Custom Pools', url: 'https://www.austincustompools.net/', category: 'Construction & remodeling' },
   { name: 'Brown Land Services', url: 'https://www.brownlandservicesllc.com/', category: 'Construction & remodeling' },
   { name: 'Capital Bedding', url: 'https://www.capitalbedding.net/', category: 'Manufacturing & industrial' },
+  { name: 'DBS Allergy', url: 'https://www.dbsallergy.com/', category: 'Health & wellness' },
   { name: 'Elevate Construction', url: 'https://www.elevateconstructionevents.com/', category: 'Construction & remodeling' },
   { name: 'Elvaé Sleep', url: 'https://www.elvaesleep.com/', category: 'Retail & shopping' },
   { name: 'ETJ Consulting', url: 'https://www.etjconsultingllc.com/', category: 'Education & childcare' },
   { name: 'ETJ Ministries', url: 'https://www.etjconsultingllc.com/etj-ministries', category: 'Nonprofits & community' },
   { name: 'Family Psychiatry of the Woodlands', url: 'https://www.woodlandsfamilypsychiatry.com/', category: 'Health & wellness' },
+  { name: 'Four Oaks', url: 'https://fouroaksatmoundcre.wixsite.com/fouroaks', category: 'Travel & events' },
   { name: 'Genuine Insurance Solutions', url: 'https://www.genuineinsurancesolutions.com/', category: 'Legal & financial' },
   { name: 'Golden Dreams Mattress', url: 'https://www.goldendreamsmattress.com/', category: 'Retail & shopping' },
   { name: 'Gunsmoke Salsa', url: 'https://www.gunsmokesalsa.com/', category: 'Restaurants & food' },
+  { name: 'Haidamous Tax', url: 'https://www.hataxgroup.com/', category: 'Legal & financial' },
   { name: 'Halstead', url: 'https://www.halstead.ca/', category: 'Retail & shopping' },
+  { name: 'Henson’s Designs', url: 'https://info7169680.wixsite.com/hensonsdesigns', category: 'Home services' },
+  { name: 'Hope and Glory Ministries', url: 'https://roxanne287.wixsite.com/mysite', category: 'Nonprofits & community' },
   { name: 'HS2', url: 'https://www.hs2springs.com/', category: 'Manufacturing & industrial' },
   { name: 'Levitate Sleep', url: 'https://www.levitate-sleep.com/', category: 'Retail & shopping' },
   { name: 'Moore Control Systems', url: 'https://www.moore-control.com/', category: 'Manufacturing & industrial' },
@@ -33,11 +39,15 @@ const CLIENTS: Listing[] = [
   { name: 'Plant & Machinery, Inc.', url: 'https://www.pmi-auction.com/', category: 'Manufacturing & industrial' },
   { name: 'Precise Power Systems', url: 'https://www.precisepowersystems.com/', category: 'Manufacturing & industrial' },
   { name: 'ProMed Realty', url: 'https://promedrealty.com/', category: 'Real estate' },
+  { name: 'Pulmonary Critical Care & Sleep Associates', url: 'https://www.txlungdoc.com/', category: 'Health & wellness' },
   { name: 'School Safety Solutions', url: 'https://www.schoolsafetysolutionsllc.com/', category: 'Education & childcare' },
   { name: 'SMFAD Law', url: 'https://www.smfadlaw.com/', category: 'Legal & financial' },
   { name: 'Tennille, Inc.', url: 'https://www.tennilletx.com/', category: 'Manufacturing & industrial' },
   { name: 'Texas Pro Fleet', url: 'https://www.texasprofleet.com/', category: 'Automotive' },
   { name: 'Third Coast', url: 'https://www.third-coast.com/', category: 'Manufacturing & industrial' },
+  { name: 'Thrive Psychotherapy', url: 'https://www.thrivepsychotherapy.net/', category: 'Health & wellness' },
+  { name: 'Tom Wilson Elementary PTA', url: 'https://webmaster4903.wixsite.com/twepta', category: 'Nonprofits & community' },
+  { name: 'Total Wellness Medicine', url: 'https://mmiller844.wixsite.com/totalwellness', category: 'Health & wellness' },
   { name: 'Truly Guided Plumbing', url: 'https://www.trulyguidedplumbing.com/', category: 'Home services' },
 ];
 

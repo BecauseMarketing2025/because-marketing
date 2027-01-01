@@ -70,6 +70,12 @@ export const INDUSTRIES: Industry[] = [
       { name: 'Answer in minutes', text: 'Call tracking, instant text-back and a simple follow-up script.' },
     ],
     work: ['truly-guided-plumbing'],
+    clients: {
+      title: 'Another home company we’ve built for',
+      items: [
+        { name: 'Henson’s Designs', tag: 'Custom window coverings', img: 'sites/hensons-designs.jpg', text: 'A woman-owned company in Katy, Texas that makes custom blinds, shades, shutters and curtains. Finished rooms sell the work, and scheduling a call is the next step.', url: 'https://info7169680.wixsite.com/hensonsdesigns' },
+      ],
+    },
     services: ['/services/lead-generation', '/services/paid-advertising', '/websites'],
     sections: [
       { h: 'Run a plumbing or HVAC company?', html: `<p>Each trade has its own searches, seasons and best channels. We put the details on their own pages: <a href="/industries/plumbers">SEO and marketing for plumbers</a> and <a href="/industries/hvac">HVAC marketing and SEO</a>.</p>\n<p>Need a better website first? See <a href="/services/contractor-website-design">contractor website design</a>.</p>` },
@@ -285,6 +291,12 @@ export const INDUSTRIES: Industry[] = [
       items: [
         { name: 'Family Psychiatry of the Woodlands', tag: 'Psychiatry', img: 'sites/family-psychiatry-woodlands.jpg', text: 'A practice for patients age five and up. New patients can request an appointment from the first screen, and forms and references are one tap away.', url: 'https://www.woodlandsfamilypsychiatry.com/' },
         { name: 'Magnolia Counseling of Pearland', tag: 'Counseling', img: 'sites/g16.jpg', text: 'A Pearland, Texas practice that helps people heal from stress and emotional trauma.' },
+        { name: 'Thrive Psychotherapy', tag: 'Individual & couples therapy', img: 'sites/thrive-psychotherapy.jpg', text: 'A practice in The Woodlands, Texas. Couples, individuals and groups each find their own way in, and free resources and recommended readings help before the first visit.', url: 'https://www.thrivepsychotherapy.net/' },
+        { name: 'Pulmonary Critical Care & Sleep Associates', tag: 'Lung & sleep medicine', img: 'sites/pulmonary-critical-care.jpg', text: 'A lung and sleep practice in Conroe, Texas. Scheduling and insurance sit at the top, with separate sections for pulmonary, sleep and allergies.', url: 'https://www.txlungdoc.com/' },
+        { name: 'DBS Allergy', tag: 'Allergy testing', img: 'sites/dbs-allergy.jpg', text: 'Allergy testing and immunotherapy offered through physician partners. The home page answers the first questions patients ask: how long, how soon and does it hurt.', url: 'https://www.dbsallergy.com/' },
+        { name: 'Total Wellness Medicine', tag: 'Pain management', img: 'sites/total-wellness-medicine.jpg', text: 'A pain management clinic focused on regenerative therapies. The menu sorts the site by conditions, services and technology, with a button to find a treatment up front.', url: 'https://mmiller844.wixsite.com/totalwellness' },
+        { name: 'Houston Medical ER', tag: 'Emergency rooms', img: 'sites/houston-medical-er.jpg', text: 'A website for emergency rooms in Houston, Clear Lake and Spring. Every address is at the top of the page, because nobody in an emergency wants to hunt for one.' },
+        { name: 'Community Imaging at Clear Lake', tag: 'Breast imaging', img: 'sites/community-imaging.jpg', text: 'A breast center in the Clear Lake area. We built a soft, welcoming site for an appointment many people put off.' },
       ],
     },
     services: ['/services/lead-generation', '/services/content-marketing', '/websites'],
@@ -615,6 +627,7 @@ export const INDUSTRIES: Industry[] = [
         { name: 'Precise Power Systems', tag: 'Engineered fluid systems', img: 'sites/precise-power-systems.jpg', text: 'Designs and builds equipment skids for marine propulsion, power generation and industry. Visitors choose their application first, then see what fits.', url: 'https://www.precisepowersystems.com/' },
         { name: 'Plant & Machinery, Inc.', tag: 'Industrial auctions', img: 'sites/plant-and-machinery.jpg', text: 'Houston auctioneers for plant and machinery liquidations. Buyers go to current auctions, and sellers go straight to a confidential conversation.', url: 'https://www.pmi-auction.com/' },
         { name: 'HS2', tag: 'Mattress spring manufacturer', img: 'sites/hs2.jpg', text: 'Springs and microcoils for mattress manufacturers, made in the USA. The site sorts the products and makes it easy to request a sample.', url: 'https://www.hs2springs.com/' },
+        { name: '72 Concepts', tag: 'Engineering & prototyping', img: 'sites/72-concepts.jpg', text: 'A Houston engineering company that designs custom machines and products. Visitors pick the help they need: a custom design, a product to get into production or a process to improve.', url: 'https://www.72concepts.com/' },
       ],
     },
     sections: [
@@ -738,6 +751,7 @@ export const INDUSTRIES: Industry[] = [
         { name: 'Native Forests', tag: 'Environmental nonprofit', img: 'sites/g13.jpg', text: 'Offsets carbon emissions and promotes natural biodiversity. The website pairs its story with a carbon calculator and a donate link in the main menu.' },
         { name: 'Smilin’ Rylen Foundation', tag: 'Organ donation & family support', img: 'gallery/smilin-rylen-logo.jpg', text: 'A Katy, Texas nonprofit that raises awareness about organ donation and helps families in crisis, in memory of Rylen, who saved five lives as an organ donor. When COVID shut down its annual event in 2020, we helped set up its first live online auction, pro bono. The foundation raised more that year than in the years before.' },
         { name: 'ETJ Ministries', tag: 'Faith-based ministry', img: 'gallery/etjm-home.jpg', text: 'Helps churches build counseling programs and plan for crises. Its web page makes it simple to give, learn or book a free consultation.' },
+        { name: 'Cub Scout Pack 548', tag: 'Scouting', img: 'sites/cub-scout-pack-548.jpg', text: 'One place for a busy pack: the calendar, forms, Pinewood Derby details, updates and popcorn sales.' },
       ],
     },
     check: 'nonprofit',
@@ -818,6 +832,12 @@ export const INDUSTRIES: Industry[] = [
       { name: 'Stay in touch', text: 'A regular email that thanks, teaches and invites.' },
     ],
     work: ['my-dog-can-preach', 'etj-ministries'],
+    clients: {
+      title: 'Another ministry we’ve built for',
+      items: [
+        { name: 'Hope and Glory Ministries', tag: 'Healing ministry', img: 'sites/hope-and-glory.jpg', text: 'Roxanne Worsham’s ministry of hope and healing. The site shares her story, devotionals and testimonies, with simple ways to donate or sign up for monthly updates.', url: 'https://roxanne287.wixsite.com/mysite' },
+      ],
+    },
     services: ['/websites', '/services/video-production', '/services/email-marketing'],
     tool: { href: '/post/nonprofit-marketing-plan#plan-builder', label: 'Build a one-page plan' },
     sections: [
@@ -877,6 +897,12 @@ export const INDUSTRIES: Industry[] = [
       { name: 'Follow the calendar', text: 'Campaigns timed to enrollment, budgets and back to school.' },
     ],
     work: ['my-place-early-learning', 'safe-and-sound-schools', 'averted-school-violence', 'school-safety-solutions', 'etj-consulting'],
+    clients: {
+      title: 'Another school community we’ve built for',
+      items: [
+        { name: 'Tom Wilson Elementary PTA', tag: 'Parent-teacher association', img: 'sites/tom-wilson-pta.jpg', text: 'A PTA in Katy, Texas. Parents can join, volunteer, log their hours and shop the spirit store from one site.', url: 'https://webmaster4903.wixsite.com/twepta' },
+      ],
+    },
     services: ['/websites', '/services/app-development', '/services/pitch-decks-sales-materials'],
     sections: [
       { h: 'Education marketing services', html: `<p>We work on both sides of the school door: with the schools parents choose, and with the organizations that keep schools safe.</p>
