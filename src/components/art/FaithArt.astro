@@ -1,6 +1,6 @@
 ---
 // A lantern hung in an oak tree at night. The bars of its window make a cross.
-// verse: adds a small plate with 1 John 4:19 under the lantern.
+// verse: adds a small plate with Joshua 24:15 under the lantern.
 import { getImage } from 'astro:assets';
 import night from '../../assets/about-hero/night.webp';
 interface Props { verse?: boolean }
@@ -41,14 +41,14 @@ const ray = (r: number, n: number, w: number) => Array.from({ length: n }, (_, i
       </g>
       <path d="M264 529H340" stroke="#ffae2b" stroke-width="5" stroke-linecap="round" />
     </g>
-    {verse && <g><rect x="70" y="672" width="500" height="106" rx="16" fill="#0b0a0c" stroke="#fbe3c0" stroke-width="4" /><text class="fa__v" x="320" y="720" text-anchor="middle">“We love <tspan fill="#ffc24d">because</tspan></text><text class="fa__v" x="320" y="756" text-anchor="middle">he first loved us.”</text></g>}
+    {verse && <g><rect x="52" y="660" width="536" height="120" rx="16" fill="#0b0a0c" stroke="#fbe3c0" stroke-width="4" /><text class="fa__v" x="320" y="711" text-anchor="middle" fill="#fbe3c0">“As for me and my house,</text><text class="fa__v" x="320" y="752" text-anchor="middle" fill="#ffc24d">we will serve the <tspan style="font-variant-caps:small-caps">Lord</tspan>.”</text></g>}
   </g>
   <rect x="8" y="8" width="624" height={H - 16} rx="28" fill="none" stroke="#0b0a0c" stroke-width="8" /><rect x="3" y="3" width="634" height={H - 6} rx="32" fill="none" stroke="#fbe3c0" stroke-width="5" />
 </svg>
-{verse && <p class="fa__ref">1 John 4:19</p>}
+{verse && <p class="fa__ref">Joshua 24:15 (ESV)</p>}
 <style>
   .fa { display: block; width: 100%; max-width: 500px; height: auto; margin-inline: auto; }
-  .fa__v { font: 900 31px/1 var(--display); font-stretch: 108%; fill: #fbe3c0; }
+  .fa__v { font: 900 31px/1 var(--display); font-stretch: 108%; }
   .fa__ref { max-width: 500px; margin: 12px auto 0; text-align: center; font-size: 14px; color: var(--ink-2); }
   .fa__flame { transform-origin: 356px 503px; animation: fa-flame 2.6s ease-in-out infinite; }
   .fa__glow { transform-origin: 356px 392px; animation: fa-glow 5.2s ease-in-out infinite; }
