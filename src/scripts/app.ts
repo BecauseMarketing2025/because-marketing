@@ -304,7 +304,8 @@ function statementBubble() {
   const measure = () => {
     words = [];
     paras.forEach((p) => {
-      const pcx = p.offsetLeft + p.offsetWidth / 2;
+      // Lines grow from the middle, or from the left edge when the text is set to the left.
+      const pcx = p.offsetLeft + (getComputedStyle(p).textAlign === 'center' ? p.offsetWidth / 2 : 0);
       $$('.sw', p).forEach((el) => words.push({ el, cx: el.offsetLeft + el.offsetWidth / 2, cy: el.offsetTop + el.offsetHeight / 2, pcx, s: 0 }));
     });
   };
