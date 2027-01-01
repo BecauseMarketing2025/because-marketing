@@ -78,6 +78,7 @@ const process = [
 ];
 ---
 <Base
+  promo
   title="Because Marketing | Houston Marketing Agency · Websites, Branding & Lead Generation"
   description="Your Brand On Fire. Because Marketing builds high-converting websites, bold brands, lead generation and pitch decks for small and mid-sized businesses. Wix Legend Partner, 200+ sites launched. Houston, TX."
   path={preview ?? '/'}
@@ -151,13 +152,15 @@ const process = [
     <div class="statement__bird" aria-hidden="true"><img src={u('/brand/phoenix-hero.webp')} width="741" height="1100" alt="" loading="lazy" decoding="async" /></div>
     <div class="wrap">
       <p class="kicker" data-reveal>Why we exist</p>
-      <p class="statement__text statement__text--body" data-words>Great businesses go unnoticed. Extraordinary products get outsold by ordinary ones. Anyone can ask why. We help you find your Because: what makes you different, and the reason people should care.</p>
-      <!-- The story of the name (Brandon, Dec 31: "best video yet"). It answers the line right above it. -->
+      <!-- Brandon's own words (Dec 31), lighting up one by one as they scroll (he asked to keep that, Jan 1). -->
+      <p class="statement__text" data-words>Your Business is Different.</p>
+      <p class="statement__text" data-words>But it’s hard to stand out in a crowd.</p>
+      <p class="statement__text" data-words>We exist to help you discover and amplify it with brand, marketing and sales support.</p>
+      <p class="statement__text statement__text--name" data-words>We are<br />Because Marketing</p>
+      <!-- The story of the name (Brandon, Dec 31: "best video yet"). It follows the line that says the name. -->
       <div class="statement__film" data-reveal>
-        <p class="statement__film-t">Why we’re called <span class="fire-text">Because Marketing</span></p>
         <ExplainerPlayer slug="why-were-called-because-marketing" />
       </div>
-      <p class="statement__text statement__text--punch" data-words>You built something worth believing in.<br />We help it catch fire.</p>
     </div>
     <div class="statement__fade" aria-hidden="true"></div>
     <FireLine />
@@ -408,6 +411,7 @@ const process = [
             <li><span class="icon"><Icon name="browser" /></span><span><strong>Websites and projects</strong>Paid a 50% deposit and don’t love the concept? Walk away and owe nothing more.</span></li>
             <li><span class="icon"><Icon name="calendar" /></span><span><strong>Monthly services</strong>End early for half of what’s left. We hold it for 12 months as credit toward a new 12-month service.</span></li>
           </ul>
+          <p class="g-card__who">We’re a <a href={u('/about#faith')}>proud faith-based company</a>. A guarantee is only as valuable as the people behind it.</p>
           <a class="link-arrow" href={u('/happiness-guarantee')}>See how the guarantee works <Icon name="arrow" /></a>
         </div>
         <Image class="g-card__pic" src={happyImg} alt="Five happy people seen from above, arms raised around the Because Marketing phoenix" widths={[480, 760, 1100]} sizes="(max-width: 860px) 92vw, 560px" loading="lazy" decoding="async" />
@@ -556,13 +560,13 @@ const process = [
   /* Desktop: the hero ends where the feature strip begins, so the strip sits at the bottom of the first screen.
      Short screens keep a usable hero and show only the top of the strip. */
   @media (min-width: 1001px) {
-    .hero { min-height: max(600px, calc(100svh - var(--usp-h, 220px))); padding-top: calc(var(--header-h) + 10px); padding-bottom: clamp(20px, 3vh, 40px); }
+    .hero { min-height: max(600px, calc(100svh - var(--promo-h) - var(--usp-h, 220px))); padding-top: calc(var(--header-h) + 10px); padding-bottom: clamp(20px, 3vh, 40px); }
     :global(.hero__tg) { font-size: clamp(54px, min(6.8vw, 10.8svh), 124px); }
     .hero__foot { margin-top: clamp(20px, 3vh, 40px); gap: 22px; }
     .hero__scroll { display: none; }
   }
   @media (max-width: 1000px) {
-    .hero { min-height: 100svh; align-items: flex-end; }
+    .hero { min-height: calc(100svh - var(--promo-h)); align-items: flex-end; }
     .hero__inner { grid-template-columns: minmax(0, 1fr); }
     .hero__phoenix { grid-area: 1 / 1; justify-self: center; align-self: start; height: min(42svh, 440px); margin: 0 0 20px; }
     .hero__copy { grid-area: 2 / 1; }
@@ -639,15 +643,13 @@ const process = [
   /* Pinned to the flames: same sticky box as .fireline, so it stays put with the fire and dies down with it (--fire-o). */
   .statement__skipbar { position: sticky; bottom: 0; z-index: 4; height: var(--fire-h); margin-bottom: calc(-1 * var(--fire-h)); pointer-events: none; opacity: var(--fire-o, 1); }
   .statement.is-fire-out .statement__skipbar { visibility: hidden; }
-  .statement__text { font: 800 clamp(30px, 4.4vw, 64px)/1.08 var(--display); font-stretch: 104%; letter-spacing: -0.015em; max-width: 22ch; margin: 0 auto; text-align: center; text-wrap: balance; }
+  .statement__text { font: 800 clamp(42px, 8.6vw, 136px)/1.4 var(--display); font-stretch: 104%; letter-spacing: -0.015em; max-width: 15ch; margin: 0 auto; text-align: center; text-wrap: balance; }
   /* Words still to read sit small and faint; they grow to full size as they light, and the few at the reading edge glow. */
-  /* Both paragraphs share one size, measure and leading; the gap between them is one line. */
-  .statement__text--body, .statement__text--punch { font-size: clamp(42px, 8.6vw, 136px); line-height: 1.4; max-width: 15ch; }
-  .statement__text--punch { margin-top: 1.4em; }
+  /* All four lines share one size, measure and leading; the gap between them is about half a line. */
+  .statement__text + .statement__text { margin-top: .7em; }
   .statement__film { width: min(100%, 1040px, max(320px, (100svh - 400px) * 1.7778)); /* fits between the strip and the flames */ margin-top: clamp(56px, 7vw, 110px); }
-  .statement__film-t { margin: 0 0 clamp(18px, 2vw, 28px); font: 800 clamp(22px, 2.6vw, 38px)/1.15 var(--display); font-stretch: 104%; text-wrap: balance; }
-  /* The last two words, "catch fire.", stay lit in the fire gradient. */
-  .statement__text--punch :global(.sw.on:nth-last-child(-n+2)) { background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  /* The name, the last two words, stays lit in the fire gradient. */
+  .statement__text--name :global(.sw.on:nth-last-child(-n+2)) { background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
   /* Unlit words only dim (no shrinking), so the word spacing stays even while it lights up. */
   .statement__text :global(.sw) { --base: rgba(246, 242, 236, .3); --h: 0; display: inline-block; color: color-mix(in srgb, var(--base), #ffae2b calc(var(--h) * 100%));
     text-shadow: 0 0 calc(var(--h) * 34px) rgba(255, 106, 19, calc(var(--h) * .85)), 0 0 calc(var(--h) * 8px) rgba(255, 224, 138, calc(var(--h) * .6));
@@ -973,6 +975,8 @@ const process = [
   .g-card .lead { margin: 0 0 24px; }
   .g-card__terms { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 16px; }
   .g-card__terms li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: start; color: var(--ink-2); font-size: 15.5px; line-height: 1.5; }
+  .g-card__who { margin: 0 0 24px; padding-top: 18px; border-top: 1px solid var(--line-2); color: var(--ink); font-weight: 600; }
+  .g-card__who a { color: var(--fire-3); text-underline-offset: 3px; }
   .g-card__terms strong { display: block; color: var(--ink); font-size: 17px; }
   /* The picture's own backdrop is the card's color, so its edges melt into the card. */
   .g-card :global(.g-card__pic) { width: 100%; height: 100%; max-height: 460px; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%); mask-image: linear-gradient(90deg, transparent, #000 12%); }

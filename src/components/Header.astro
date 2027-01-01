@@ -298,6 +298,9 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
   .hdr-blur { position: fixed; inset: 0; z-index: 99; visibility: hidden; opacity: 0; background: rgba(8, 7, 9, .62); transition: opacity .2s var(--ease-out), visibility 0s .2s; }
   :global(.mega-open) .hdr-blur { visibility: visible; opacity: 1; transition-delay: 0s; }
   .hdr { position: fixed; inset: 0 0 auto; z-index: 100; transition: transform .45s var(--ease-out); }
+  /* Under the message bar the menu starts below it, then sticks to the top once the bar has scrolled away. */
+  :global(.has-promo) .hdr { position: sticky; top: 0; margin-bottom: calc(-1 * var(--header-h)); }
+  :global(.menu-open .promo) { display: none; }
   .hdr::before { content: ''; position: absolute; inset: 0; background: rgba(11,10,12,.72); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--line); opacity: 0; transition: opacity .3s; }
   :global(.is-scrolled) .hdr::before, :global(.mega-open) .hdr::before, :global(.menu-open) .hdr::before { opacity: 1; }
   .hdr__bar { zoom: var(--a11y-iz, 1); position: relative; height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }

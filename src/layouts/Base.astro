@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
+import PromoBar from '../components/PromoBar.astro';
 import Footer from '../components/Footer.astro';
 import Intro from '../components/Intro.astro';
 import CookieConsent from '../components/CookieConsent.astro';
@@ -24,8 +25,10 @@ interface Props {
   crumbs?: { name: string; href: string }[];
   published?: string;
   noindex?: boolean;
+  /** Show the slim message bar above the menu (PromoBar.astro). */
+  promo?: boolean;
 }
-const { image = SITE.ogImage, type = 'website', jsonLd = [], crumbs, published } = Astro.props;
+const { image = SITE.ogImage, type = 'website', jsonLd = [], crumbs, published, promo = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // Pages Microsoft Clarity never loads on. They draw what people type, or their account and orders, in ways its text masking can't hide
 // (QR code shapes, mailto links), or they promise that what you type stays in your browser.
@@ -156,9 +159,10 @@ const ld = [org, ...(path === '/' ? [website] : []), ...(breadcrumb ? [breadcrum
   )}
   <slot name="head" />
 </head>
-<body>
+<body class:list={[{ 'has-promo': promo }]}>
   <a class="skip" href="#main">Skip to content</a>
   <Intro />
+  {promo && <PromoBar />}
   <Header />
   <main id="main"><slot /></main>
   <Footer />
