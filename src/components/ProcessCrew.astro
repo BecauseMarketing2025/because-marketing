@@ -13,9 +13,15 @@ import napo from '../assets/team/napo.webp';
 import erica from '../assets/team/erica.webp';
 import ben from '../assets/team/ben.webp';
 
-type Who = { name: string; img: ImageMetadata };
-const S: Who = { name: 'Stephen', img: stephen }, B: Who = { name: 'Brandon', img: brandon }, R: Who = { name: 'Ray', img: ray },
-  P: Who = { name: 'Patrick', img: patrick }, N: Who = { name: 'Napo', img: napo }, E: Who = { name: 'Erica', img: erica }, T: Who = { name: 'Ben', img: ben };
+// full + does: shown when someone on step 4 is pointed at. hx: where the head is, as a share of the picture's width.
+type Who = { name: string; full: string; does: string; hx: number; img: ImageMetadata };
+const S: Who = { name: 'Stephen', full: 'Stephen Ferguson', does: 'Understand Your Business', hx: 0.487, img: stephen },
+  B: Who = { name: 'Brandon', full: 'Brandon Bain', does: 'Architect Your Growth Plan', hx: 0.597, img: brandon },
+  R: Who = { name: 'Ray', full: 'Ray Younkin', does: 'Oversight of Product Implementation', hx: 0.494, img: ray },
+  P: Who = { name: 'Patrick', full: 'Patrick Hubbard', does: 'Oversight of Product Implementation', hx: 0.505, img: patrick },
+  N: Who = { name: 'Napo', full: 'Napo Ghonda', does: 'Website & SEO', hx: 0.486, img: napo },
+  E: Who = { name: 'Erica', full: 'Erica Batterman', does: 'Social Media', hx: 0.524, img: erica },
+  T: Who = { name: 'Ben', full: 'Ben Silverstein', does: 'Technology', hx: 0.459, img: ben };
 const crews: Who[][] = [[S], [B], [R, P], [N, E, T, B, S, P, R]];
 // Name and role shown beside each crew (Brandon's wording).
 const says: [string, string][] = [
@@ -28,12 +34,33 @@ const label = (c: Who[]) => `Cartoon of ${c.length > 1 ? `${c.slice(0, -1).map((
 ---
 <div class="crew">
   {crews.map((c, i) => (
-    <div class:list={['crew__set', `crew__set--${i + 1}`]} role="img" aria-label={label(c)}>
-      {c.map((w, k) => <span class="crew__who" style={`--k:${k};--z:${c.length - Math.abs(k - (c.length - 1) / 2) * 2}`}><Image src={w.img} alt="" height={460} loading="lazy" /></span>)}
+    <div class:list={['crew__set', `crew__set--${i + 1}`]} role={i === 3 ? 'group' : 'img'} aria-label={label(c)}>
+      {c.map((w, k) => <span class="crew__who" style={`--k:${k};--z:${c.length - Math.abs(k - (c.length - 1) / 2) * 2}`}><Image src={w.img} alt="" height={460} loading="lazy" />{i === 3 && <button type="button" class="crew__tag" style={`--hx:${w.hx * 100}%`} data-hx={w.hx}><b>{w.full}</b><i>{w.does}</i></button>}</span>)}
     </div>
   ))}
   {says.map(([who, role], i) => <p class:list={['crew__say', `crew__say--${i + 1}`]}><b>{who}</b><span>{role}</span></p>)}
 </div>
+
+<script>
+  // Step 4: whoever's head is nearest the pointer lights up with name and role, the rest darken. Tap on touch, Tab on a keyboard.
+  const set = document.querySelector<HTMLElement>('.crew__set--4');
+  if (set) {
+    const who = [...set.querySelectorAll<HTMLElement>('.crew__who')];
+    const pick = (on?: HTMLElement) => { set.classList.toggle('is-picked', !!on); who.forEach((w) => w.classList.toggle('is-star', w === on)); };
+    const nearest = (x: number) => {
+      const off = (w: HTMLElement) => { const r = w.querySelector('img')!.getBoundingClientRect(); return Math.abs(x - r.left - r.width * Number(w.querySelector<HTMLElement>('.crew__tag')!.dataset.hx)); };
+      return who.reduce((a, b) => (off(b) < off(a) ? b : a));
+    };
+    set.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') pick(nearest(e.clientX)); });
+    set.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') pick(); });
+    document.addEventListener('click', (e) => {
+      if ((e as PointerEvent).pointerType !== 'touch') return;
+      const w = set.contains(e.target as Node) ? nearest(e.clientX) : undefined;
+      pick(w?.classList.contains('is-star') ? undefined : w);
+    });
+    who.forEach((w) => { const b = w.querySelector('button')!; b.addEventListener('focus', () => { if (b.matches(':focus-visible')) pick(w); }); b.addEventListener('blur', () => pick()); });
+  }
+</script>
 
 <style>
   /* The bottom edge sits behind the fire line, so everyone rises from it. --crew (height) and --node are set on .proc (index.astro). */
@@ -66,6 +93,15 @@ const label = (c: Who[]) => `Cartoon of ${c.length > 1 ? `${c.slice(0, -1).map((
   :global(.proc[data-step='1']) .crew__set--1 .crew__who, :global(.proc[data-step='2']) .crew__set--2 .crew__who, :global(.proc[data-step='3']) .crew__set--3 .crew__who, :global(.proc[data-step='4']) .crew__set--4 .crew__who {
     transform: none; transition: transform .6s cubic-bezier(.3, 1.4, .5, 1) calc(.1s + var(--k) * .08s); }
   :global(.proc:not(.is-live)) .crew__set--4 .crew__who { transform: none; }
+  /* Step 4, one person picked: name and role over their head, everyone else goes dark. */
+  :global(.proc[data-step='4']) .crew__set--4, :global(.proc:not(.is-live)) .crew__set--4 { pointer-events: auto; }
+  .crew__set--4 :global(img) { transition: filter .25s; }
+  .crew__set--4.is-picked .crew__who:not(.is-star) :global(img) { filter: brightness(.28) saturate(.6); }
+  .crew__tag { position: absolute; z-index: 9; bottom: calc(100% + 2px); left: var(--hx); translate: -50% 0; width: max-content; padding: 0; border: 0; background: none; color: inherit; display: grid; gap: 3px; justify-items: center; text-align: center; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .crew__tag b { font: 900 clamp(14px, 1.5cqw, 20px)/1 var(--display); text-transform: uppercase; color: var(--ink); }
+  .crew__tag i { font: 600 clamp(13px, 1.3cqw, 17px)/1.15 var(--body, inherit); font-style: normal; color: var(--fire-3); }
+  .is-star .crew__tag { opacity: 1; }
+  .crew:has(.is-picked) .crew__say--4 { opacity: 0 !important; transition: opacity .15s !important; }
   /* Phones: shoulder to shoulder, every other one a little taller so all seven faces show. */
   @media (max-width: 960px) {
     .crew { --team: min((var(--crew) + var(--node) / 2 - 56px) / 1.14, 31cqw); }
@@ -80,6 +116,9 @@ const label = (c: Who[]) => `Cartoon of ${c.length > 1 ? `${c.slice(0, -1).map((
     .crew__set--4 .crew__who:nth-child(even) { height: calc(var(--team) * 1.14); z-index: 0; }
     .crew__set--4 .crew__who { display: flex; justify-content: center; width: 14.3cqw; }
     .crew__set--4 .crew__who + .crew__who { margin-left: 0; }
+    .crew__set--4 .crew__who { position: static; } /* so the name centers over the whole row */
+    .crew__tag { left: 0; right: 0; width: auto; translate: none; bottom: calc(100% + 8px); }
+    .crew__tag b { font-size: clamp(15px, 4.6cqw, 24px); } .crew__tag i { font-size: clamp(14px, 4cqw, 20px); }
     .crew::after { left: 87.5%; }
     /* Steps stacked down the page (reduced motion, no script, very short screens): the team stands above the list. */
     :global(.proc:not(.is-live)) .crew, :global(.proc--v) .crew { height: var(--crew); --team: min((var(--crew) - 56px) / 1.14, 31cqw); }
