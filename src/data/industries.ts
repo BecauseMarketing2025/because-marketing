@@ -71,9 +71,12 @@ export const INDUSTRIES: Industry[] = [
     ],
     work: ['truly-guided-plumbing'],
     clients: {
-      title: 'Another home company we’ve built for',
+      title: 'Local companies we’ve built for',
       items: [
         { name: 'Henson’s Designs', tag: 'Custom window coverings', img: 'sites/hensons-designs.jpg', text: 'A woman-owned company in Katy, Texas that makes custom blinds, shades, shutters and curtains. Finished rooms sell the work, and scheduling a call is the next step.', url: 'https://info7169680.wixsite.com/hensonsdesigns' },
+        { name: 'Ace Water Purification', tag: 'Home water systems', img: 'sites/ace-water-purification.jpg', text: 'Whole home filters, well water softeners and purification systems. The site explains what’s in tap water, then offers a free water exam.', url: 'https://www.acewaterpurification.com/' },
+        { name: 'Verdant Tree Farm & Landscape', tag: 'Tree farm', img: 'sites/verdant-tree-farm.jpg', text: 'A Houston tree farm for homeowners and commercial buyers. We built a site that opens with a walk through the trees, with separate paths for each kind of customer.' },
+        { name: 'Forthebirds Farms', tag: 'Dog training', img: 'sites/forthebirds-farms.jpg', text: 'Training for family and hunting dogs. “We live and breathe dogs” says it all, and the training programs are one click away.', url: 'https://www.forthebirdsfarms.net/' },
       ],
     },
     services: ['/services/lead-generation', '/services/paid-advertising', '/websites'],
@@ -348,6 +351,7 @@ export const INDUSTRIES: Industry[] = [
         { name: 'Austin Custom Pools', tag: 'Custom pool builder', img: 'sites/g11.jpg', text: 'New pools, remodels and 3D designs. Homeowners watch a pool get built as they scroll, then design their own in 3D and send it in with a quote request.', url: 'https://www.austincustompools.net/' },
         { name: 'Brown Land Services', tag: 'Heavy equipment dirt contractor', img: 'sites/brown-land-services.jpg', text: 'A Leon County, Texas dirt contractor with 25 years in the industry. The home page puts the equipment to work and leads straight to services and projects.', url: 'https://www.brownlandservicesllc.com/' },
         { name: 'Elevate Construction', tag: 'Construction training', img: 'sites/elevate-construction.jpg', text: 'Consulting, training and coaching for the people who run jobsites. Superintendents and project managers can find the next boot camp and sign up from the top of the page.', url: 'https://www.elevateconstructionevents.com/' },
+        { name: 'The Takt Guide', tag: 'Construction planning', img: 'sites/takt-guide.jpg', text: 'A free library about Takt planning for construction teams. We built a site that turns a deep subject into nine clear topics.' },
       ],
     },
     sections: [
@@ -412,6 +416,12 @@ export const INDUSTRIES: Industry[] = [
       { name: 'Capture and follow up', text: 'Forms, CRM and a follow-up rhythm for every lead.' },
     ],
     work: ['xtreme-living'],
+    clients: {
+      title: 'A commercial client we’ve built for',
+      items: [
+        { name: 'ProMed Realty Services', tag: 'Medical & professional property', img: 'sites/promed-realty.jpg', text: 'Leases, manages and sells medical and professional buildings from Conroe, Texas. We built a site with separate pages for space for sale, space for lease and current tenants.' },
+      ],
+    },
     check: 'realestate',
     tool: { href: '/website-cost-calculator', label: 'Price a property website' },
     sections: [
@@ -574,6 +584,9 @@ export const INDUSTRIES: Industry[] = [
         { name: 'Levitate Sleep', tag: 'Bedding brand', img: 'sites/levitate.jpg', text: 'Sheets and sleep products sold through retailers. The home page makes you feel the promise first, then helps you find a store.', url: 'https://www.levitate-sleep.com/' },
         { name: 'Capital Bedding', tag: 'Mattress manufacturer', img: 'sites/capital-bedding.jpg', text: 'A Mississippi mattress manufacturer serving retailers and institutions. Each audience gets its own path, plus a catalog to browse.', url: 'https://www.capitalbedding.net/' },
         { name: 'Nüwave', tag: 'Natural latex foam', img: 'sites/nuwave.jpg', text: 'A natural latex foam supplier. The site tells the story from the land to the lab to the finished product options.', url: 'https://www.nuwavelatex.com/' },
+        { name: 'Keystone Textiles', tag: 'Pillows & bedding', img: 'sites/keystone-textiles.jpg', text: 'Pillows, protectors and toppers for retailers. The products lead the page, and “Partner With Us” stays in reach for buyers.', url: 'https://www.keystone-tex.com/' },
+        { name: 'Hollywood Bed', tag: 'Bed frames & bases', img: 'sites/hollywood-bed.jpg', text: 'Bed frames and bases for homes and hotels. We built a site that splits home and hospitality buyers on the first screen and lets retailers download product files.' },
+        { name: 'Amaze N Play', tag: 'Product launch', img: 'sites/amazenplay.jpg', text: 'A coming-soon page for a launch: one playful picture, the logo and a place to sign up for news.' },
       ],
     },
     services: ['/brand', '/services/video-production', '/services/pitch-decks-sales-materials'],
@@ -628,6 +641,11 @@ export const INDUSTRIES: Industry[] = [
         { name: 'Plant & Machinery, Inc.', tag: 'Industrial auctions', img: 'sites/plant-and-machinery.jpg', text: 'Houston auctioneers for plant and machinery liquidations. Buyers go to current auctions, and sellers go straight to a confidential conversation.', url: 'https://www.pmi-auction.com/' },
         { name: 'HS2', tag: 'Mattress spring manufacturer', img: 'sites/hs2.jpg', text: 'Springs and microcoils for mattress manufacturers, made in the USA. The site sorts the products and makes it easy to request a sample.', url: 'https://www.hs2springs.com/' },
         { name: '72 Concepts', tag: 'Engineering & prototyping', img: 'sites/72-concepts.jpg', text: 'A Houston engineering company that designs custom machines and products. Visitors pick the help they need: a custom design, a product to get into production or a process to improve.', url: 'https://www.72concepts.com/' },
+        { name: 'Chemostrat', tag: 'Geological data', img: 'sites/chemostrat.jpg', text: 'Geological data and lab services for oil and gas companies, based in Houston. Large picture buttons sort a very technical business into five clear choices.', url: 'https://www.chemostratus.com/' },
+        { name: 'Taube Family of Companies', tag: 'Industrial group', img: 'sites/taube.jpg', text: 'Five manufacturing, distribution and engineering companies under one roof. Each has its own place in the menu, so buyers go straight to the one they need.', url: 'https://www.taubeco.com/' },
+        { name: 'Custom Energy, Inc.', tag: 'Renewable energy', img: 'sites/custom-energy.jpg', text: 'Designs, finances and builds solar, wind and biogas projects. The home page puts the business case first: renewable energy that’s easy and profitable.', url: 'https://www.customenergyinc.com/' },
+        { name: 'Theophilus Operating', tag: 'Oil & gas operator', img: 'sites/theophilus.jpg', text: 'A minority-owned independent energy company. Visitors create a login, which keeps its project information behind a front door.', url: 'https://www.theophilusoperating.com/' },
+        { name: 'Texas Pocket Springs', tag: 'Mattress spring manufacturer', img: 'sites/texas-pocket-springs.jpg', text: 'Pocket springs made in Alvarado, Texas. One simple drawing explains the product, and mattress makers can request samples from the first screen.', url: 'https://www.texaspocketsprings.com/' },
       ],
     },
     sections: [
@@ -700,6 +718,12 @@ export const INDUSTRIES: Industry[] = [
       { name: 'Keep it going', text: 'Monthly email, video and merch between releases.' },
     ],
     work: ['my-dog-can-preach', 'cowboy-jack'],
+    clients: {
+      title: 'A performer we’ve built for',
+      items: [
+        { name: 'Jesse Peyton Comedy', tag: 'Stand-up comedian', img: 'gallery/jesse-peyton-home.jpg', text: 'A website with as much personality as the act, built to help people find the show and book it.', quoteFrom: 'Jesse Peyton Comedy', url: 'https://www.jesseisfunny.com/' },
+      ],
+    },
     services: ['/websites', '/brand', '/services/social-media-marketing'],
     posts: ['short-form-video-for-small-business', 'best-social-media-platforms-for-small-business', 'email-marketing-for-small-business'],
     faqs: [
@@ -898,9 +922,10 @@ export const INDUSTRIES: Industry[] = [
     ],
     work: ['my-place-early-learning', 'safe-and-sound-schools', 'averted-school-violence', 'school-safety-solutions', 'etj-consulting'],
     clients: {
-      title: 'Another school community we’ve built for',
+      title: 'More education clients we’ve built for',
       items: [
         { name: 'Tom Wilson Elementary PTA', tag: 'Parent-teacher association', img: 'sites/tom-wilson-pta.jpg', text: 'A PTA in Katy, Texas. Parents can join, volunteer, log their hours and shop the spirit store from one site.', url: 'https://webmaster4903.wixsite.com/twepta' },
+        { name: 'Spring Strategies', tag: 'Leadership coaching', img: 'sites/spring-strategies.jpg', text: 'Coaching for small businesses, schools and ministries. Visitors can book online, ask for a free consultation or listen to a podcast.', url: 'https://www.playmoretoday.org/' },
       ],
     },
     services: ['/websites', '/services/app-development', '/services/pitch-decks-sales-materials'],
