@@ -1,0 +1,30 @@
+---
+// Hero for /services/small-business-website-design: a little storefront on a phone-and-laptop street. The lights come on and customers arrive.
+import HeroStage from './HeroStage.astro';
+const star = (x: number, y: number) => `M${x} ${y - 9}l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3-5.6-3.1-5.6 3.1 1.2-6.3-4.6-4.3 6.3-.8Z`;
+---
+<HeroStage steps={5}>
+  <svg viewBox="-24 -14 692 414" role="img" aria-label="A website that is also a small shop: the awning opens, the window shows what it sells, reviews go up and the sign turns to open. Then a call, a booking and a quote request come in.">
+    <defs>
+      <linearGradient id="sbh-f" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff3b1f" /><stop offset=".5" stop-color="#ff6a13" /><stop offset="1" stop-color="#ffc24d" /></linearGradient>
+      <radialGradient id="sbh-g"><stop offset="0" stop-color="#ff6a13" stop-opacity=".5" /><stop offset="1" stop-color="#ff6a13" stop-opacity="0" /></radialGradient>
+      <linearGradient id="sbh-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0a0" /><stop offset="1" stop-color="#ffae2b" /></linearGradient>
+    </defs>
+    <ellipse cx="320" cy="190" rx="370" ry="240" fill="url(#sbh-g)" />
+    {/* the browser window is the building */}
+    <rect x="130" y="6" width="380" height="356" rx="18" fill="#0e0c10" stroke="rgba(255,255,255,.26)" stroke-width="1.5" /><path d="M130 40h380" stroke="rgba(255,255,255,.14)" stroke-width="1.5" /><g fill="rgba(255,255,255,.28)"><circle cx="152" cy="23" r="5" /><circle cx="169" cy="23" r="5" /><circle cx="186" cy="23" r="5" /></g><rect x="212" y="15" width="200" height="16" rx="8" fill="rgba(255,255,255,.08)" />
+    <text x="320" y="82" text-anchor="middle" style="font:900 30px/1 var(--display);fill:#fff">Your Business</text>
+    {/* unlit shop */}
+    <g fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.5" stroke-dasharray="6 6"><rect data-off="1" x="150" y="102" width="340" height="52" rx="8" /><rect data-off="2" x="162" y="172" width="196" height="118" rx="8" /><rect data-off="3" x="162" y="304" width="196" height="38" rx="8" /><rect data-off="4" x="378" y="172" width="100" height="170" rx="8" /></g>
+    {/* awning */}
+    <g data-on="1">{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <path d={`M${160 + i * 40} 100h40l${(i - 3) * 1.5} 42a20 14 0 0 1-${40 + 3} 0Z`} fill={i % 2 ? '#fff3e2' : 'url(#sbh-f)'} />)}</g>
+    {/* window: what it sells */}
+    <g data-on="2"><rect x="162" y="172" width="196" height="118" rx="8" fill="url(#sbh-w)" /><path d="M162 252h196" stroke="#7a2a0c" stroke-width="5" /><path d="M182 252v-30a18 18 0 0 1 36 0v30Z" fill="#c93312" /><rect x="236" y="212" width="40" height="40" rx="5" fill="#7a2a0c" /><path d="M256 212v40M236 230h40" stroke="#ffae2b" stroke-width="4" /><path d="M296 252v-22h40v22Z" fill="#ff6a13" /><path d="M306 230v-10a10 10 0 0 1 20 0v10" fill="none" stroke="#ff6a13" stroke-width="5" /><text x="260" y="278" text-anchor="middle" class="hs-s" style="fill:#3a1509">What we do</text></g>
+    {/* reviews */}
+    <g data-on="3"><rect x="162" y="304" width="196" height="38" rx="10" fill="#1a1517" />{[0, 1, 2, 3, 4].map((k) => <path d={star(182 + k * 21, 322)} fill="#ffae2b" />)}<text x="290" y="328" class="hs-s">Reviews</text></g>
+    {/* door and sign */}
+    <g data-on="4"><rect x="378" y="172" width="100" height="170" rx="8" fill="#7a2a0c" /><rect x="390" y="184" width="76" height="92" rx="5" fill="url(#sbh-w)" /><circle cx="464" cy="300" r="5" fill="#ffc24d" /><path d="m404 214 24-16 24 16" fill="none" stroke="#3a1509" stroke-width="2.5" /><rect x="396" y="212" width="64" height="32" rx="7" fill="#120d10" stroke="#ffae2b" stroke-width="2" /><text x="428" y="234" text-anchor="middle" class="hs-s" style="fill:#ffae2b">Open</text></g>
+    {/* customers arrive */}
+    {[['Call', 'Right now', -20, 96, 'M-8-9h6l3 7-4 3a14 14 0 0 0 7 7l3-4 7 3v6q-3 3-7 2Q-8 11-10-5Z'], ['Booking', 'Tuesday 10:00', 484, 70, 'M-10-7h20v17h-20Zm0 6h20M-4-11v6M4-11v6'], ['Quote request', 'Two offices', 472, 268, 'M-11-8h22v16h-22Zm0 0 11 9 11-9']].map(([a, b, x, y, d], i) => <g data-on="5"><rect x={x} y={y} width={i ? 180 : 166} height="62" rx="18" fill="#120d10" stroke="url(#sbh-f)" stroke-width="2" /><circle cx={Number(x) + 32} cy={Number(y) + 31} r="19" fill="url(#sbh-f)" /><path transform={`translate(${Number(x) + 32} ${Number(y) + 31})`} d={d as string} fill={i ? 'none' : '#1a0800'} stroke="#1a0800" stroke-width="2.5" stroke-linejoin="round" /><text x={Number(x) + 60} y={Number(y) + 27} class="hs-s">{a}</text><text x={Number(x) + 60} y={Number(y) + 47} style="font:600 13px/1 var(--body);fill:rgba(255,255,255,.65)">{b}</text></g>)}
+  </svg>
+</HeroStage>

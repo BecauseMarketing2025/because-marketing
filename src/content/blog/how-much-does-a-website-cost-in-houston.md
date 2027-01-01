@@ -114,4 +114,5 @@ faq:
 </ul>
 <p>Here's our answer to the last one: with the <a href="/happiness-guarantee">Happiness Guarantee</a>, if you paid the 50% deposit and don't love the design concept, you can walk away and owe nothing more.</p>
 <h2>Get a price for your own website</h2>
+<p>Running a small company? See how we approach <a href="/services/small-business-website-design">small business website design</a>.</p>
 <p>See <a href="/websites">what's in our website packages</a>, then fill out the <a href="/questionnaire">website questionnaire</a>. We'll send you a clear quote before any work starts. You can spread it over 6 or 12 months at 0% interest, depending on the package.</p>

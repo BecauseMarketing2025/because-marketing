@@ -35,7 +35,7 @@ export type ServicePage = {
   /** Puts that form right under the short answer, ahead of everything else. */
   checkFirst?: boolean;
   /** Short lead form after "What you get"; also becomes the main hero button. */
-  check?: 'contractor' | 'marketing' | 'redesign' | 'video' | 'wix' | 'seo' | 'care';
+  check?: 'contractor' | 'small' | 'school' | 'app' | 'marketing' | 'redesign' | 'video' | 'wix' | 'seo' | 'care';
 };
 
 import { MORE_SERVICE_PAGES } from './services-more';
@@ -66,9 +66,48 @@ export const SERVICE_PAGES: ServicePage[] = [
     faqs: [
       { q: 'What kind of apps do you build?', a: 'Web applications that run in the browser on any device: member portals, private communities, client dashboards, quoting and booking tools, and internal tools that replace spreadsheets.' },
       { q: 'How long does a custom app take?', a: 'A focused first version usually takes eight to sixteen weeks, depending on features and integrations. We scope a launch version first, then add to it in planned releases.' },
+      { q: 'How much does a custom web app cost?', a: 'At typical U.S. agency rates of $100 to $149 an hour, a first version with one kind of user runs roughly $18,000 to $71,500, depending on what it does. Those are market estimates, not our prices. Our free app cost calculator gives you a range for your own idea, and we quote every project after a call.' },
+      { q: 'Do you build iPhone and Android apps?', a: 'We build web apps, which open in the browser on any phone, tablet or computer. There’s nothing to install, and people can save one to their home screen. If your idea truly needs an app store app, we’ll say so.' },
       { q: 'Can it connect to the tools we already use?', a: 'Usually, yes. We regularly connect apps to CRMs, payment processors, email platforms, calendars and sign-in providers such as LinkedIn and Google.' },
     ],
-    tool: { href: '/marketing-roi-calculator', label: 'Run your ROI' },
+    answer: {
+      q: 'What is custom web application development?',
+      a: 'Custom web application development is designing and building software that runs in a web browser and fits the way one business works. People sign in, see what belongs to them and get a job done: book, quote, approve, track or report. It works on a phone or a computer with nothing to install. It makes sense when the software you can buy forces your team into workarounds.',
+      points: ['Runs in any browser', 'Each person sees their own information', 'Connects to tools you already use', 'Starts with one job, then grows'],
+    },
+    check: 'app',
+    sections: [
+      { h: 'Website, web app or phone app?', art: 'ap-kinds', html: `<p>We build web apps. Here’s how they differ from the other two.</p>
+<table><thead><tr><th>Type</th><th>What it does</th><th>A good fit when</th></tr></thead><tbody>
+<tr><td>Website</td><td>Explains, persuades and collects leads</td><td>Visitors read, then call or fill out a form</td></tr>
+<tr><td><strong>Web app</strong></td><td>People sign in and do something</td><td>Customers or staff need their own information, on any device</td></tr>
+<tr><td>Phone app from an app store</td><td>Installs on a phone</td><td>It must work offline, or depends on the phone itself</td></tr>
+</tbody></table>
+<p>Most business ideas that start with “we need an app” work well in a browser. Not sure which one you need? Read <a href="/post/does-your-business-need-a-custom-web-app">does your business need a custom web app</a>. Just need a better site? See <a href="/websites">website design</a>.</p>` },
+      { h: 'What a custom web app costs', art: 'ap-cost', html: `<p>Cost is hours times an hourly rate. <a href="https://clutch.co/web-developers/pricing" target="_blank" rel="noopener">Clutch</a> lists $100 to $149 an hour as average for U.S. web development companies, and about $66,500 as the average web development project. These are market figures, not our prices.</p>
+<table><thead><tr><th>First version</th><th>Our estimate of the hours</th><th>At those rates</th></tr></thead><tbody>
+<tr><td>Quoting tool</td><td>180 to 340</td><td>$18,000 to $50,500</td></tr>
+<tr><td>Booking system</td><td>200 to 380</td><td>$20,000 to $56,500</td></tr>
+<tr><td>Tool that replaces spreadsheets</td><td>200 to 400</td><td>$20,000 to $59,500</td></tr>
+<tr><td>Dashboard</td><td>220 to 420</td><td>$22,000 to $62,500</td></tr>
+<tr><td>Customer or member portal</td><td>260 to 480</td><td>$26,000 to $71,500</td></tr>
+</tbody></table>
+<p>That’s for one kind of user and no extras. Payments, more kinds of users and links to other software add to it. <a href="/app-cost-calculator">Price your own app</a> in about a minute.</p>` },
+      { h: 'How long it takes', art: 'ap-time', html: `<p>A focused first version usually takes eight to sixteen weeks:</p>
+<ol>
+<li><strong>Map the job.</strong> Who uses it, what they do today and where it goes wrong.</li>
+<li><strong>Draw every screen.</strong> You click through it before we write code, while changes are cheap.</li>
+<li><strong>Build in pieces.</strong> You try working parts as they’re finished.</li>
+<li><strong>Test with a few real people.</strong> They’ll find what we all missed.</li>
+<li><strong>Launch and watch.</strong> Then decide what the next release needs.</li>
+</ol>
+<p>Two things slow projects down most: old data that needs cleaning and decisions that wait for a meeting.</p>` },
+      { h: 'Start with one job', art: 'ap-start', html: `<p>Pick the task that eats the most time or annoys customers the most. Build that first. A first version that does one job well gets used, and the people using it will tell you what to add.</p>
+<p>Luke Prentiss manages trucks and vans for businesses across Texas. The <a href="/portfolio/texas-pro-fleet">Texas Pro Fleet platform</a> we built shows him which clients to call, which vehicles to replace and which warranties are running out. That’s a job spreadsheets do badly.</p>
+<p>Sometimes the right answer is software you can buy today. If so, <a href="#app-plan">we’ll tell you</a>.</p>` },
+    ],
+    posts: ['does-your-business-need-a-custom-web-app', 'the-problem-with-perfect-the-minimally-viable-product', 'how-to-choose-a-crm-for-small-business'],
+    tool: { href: '/app-cost-calculator', label: 'App cost calculator' },
     work: ['bednet', 'coach-laurie-golf', 'texas-pro-fleet'],
     showcase: {
       title: 'Apps we’ve built',

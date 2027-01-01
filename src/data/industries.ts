@@ -886,7 +886,8 @@ export const INDUSTRIES: Industry[] = [
 <li><strong>Databases and member tools:</strong> private forms, reviewed access and search, like <a href="/portfolio/averted-school-violence">Averted School Violence</a>.</li>
 <li><strong>Websites for school consultants:</strong> <a href="/portfolio/school-safety-solutions">School Safety Solutions</a> and <a href="/portfolio/etj-consulting">ETJ Consulting</a> both speak to school leaders without alarming them.</li>
 <li><strong>Sales materials:</strong> brochures, one-pagers and <a href="/services/pitch-decks-sales-materials">decks</a> a principal can hand to the district.</li>
-</ul>` },
+</ul>
+<p>Need the website first? See <a href="/services/school-website-design">school website design</a>.</p>` },
       { h: 'Marketing school safety with care', html: `<p>School safety is one of the hardest subjects to market, because fear is the easy shortcut. We don’t take it. The work we’ve done in this field follows a few rules:</p>
 <ol>
 <li><strong>Lead with prevention.</strong> Show what works and who it helps.</li>
