@@ -7,6 +7,7 @@ import Icon from '../components/Icon.astro';
 import AboutHero from '../components/art/AboutHero.astro';
 import ExplainerPlayer from '../components/ExplainerPlayer.astro';
 import BecauseArt from '../components/art/BecauseArt.astro';
+import FaithArt from '../components/art/FaithArt.astro';
 import BedheadSister from '../components/BedheadSister.astro';
 import PersonCard from '../components/PersonCard.astro';
 import brandon from '../assets/brandon-bain-circle.png';
@@ -21,6 +22,12 @@ const answers = [
   { q: 'Why keep going?', a: 'is your vision.' },
   { q: 'Why do it this way?', a: 'is your values.' },
   { q: 'Why should I pick you?', a: 'is what makes you different.' },
+];
+const faith = [
+  { q: 'Why tell you the hard truth?', a: 'honesty matters more than a sale.' },
+  { q: 'Why put a guarantee in writing?', a: 'our word should mean something.' },
+  { q: 'Why give so much away?', a: 'we’ve been given so much.' },
+  { q: 'Why work with everyone?', a: 'everyone deserves respect.' },
 ];
 const values = [
   { t: 'Everyone has a superpower', d: 'Every business does something nobody else can do quite the same way. Most just haven’t put it into words yet. We help you find it, say it out loud and stand out because of it.' },
@@ -110,6 +117,21 @@ const ld = [{
     </div>
   </section>
 
+  <section class="section" id="faith" aria-labelledby="faith-title">
+    <div class="wrap bc fth">
+      <div class="fth__art" data-reveal><FaithArt /></div>
+      <div>
+        <p class="kicker" data-reveal>Our faith</p>
+        <h2 class="h2" id="faith-title" data-reveal>Our Because<br/><span class="fire-text">starts with faith.</span></h2>
+        <p class="lead" data-reveal>Because Marketing is a Christian-owned company. We won’t preach on a sales call. We’d rather you see what we believe in the way we treat you.</p>
+        <dl class="bc__list" data-reveal>
+          {faith.map((a) => <div><dt>{a.q}</dt><dd><strong>Because</strong> {a.a}</dd></div>)}
+        </dl>
+        <p class="fth__all" data-reveal>Whatever you believe, you’re welcome here.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap">
       <p class="kicker" id="values">What we believe</p>
@@ -157,6 +179,8 @@ const ld = [{
   @media (max-width: 960px) { .bcv { grid-template-columns: minmax(0, 1fr); } }
   .bc__list { margin: 28px 0 0; } .bc__list div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 6px 20px; padding: 13px 0; border-top: 1px solid var(--line); }
   .bc__list dt { color: var(--ink-2); } .bc__list dd { margin: 0; font-weight: 600; } .bc__list strong { color: var(--fire-3); font-weight: 800; }
+  .fth { grid-template-columns: minmax(0, .8fr) minmax(0, 1.1fr); } .fth__all { margin: 26px 0 0; font-weight: 700; }
+  @media (max-width: 960px) { .fth { grid-template-columns: minmax(0, 1fr); } .fth__art { order: 2; } }
   .about__name { max-width: 620px; margin-bottom: clamp(28px, 4vw, 52px); } .about__name .h3 { margin-bottom: 8px; } .about__name p { margin: 0; }
   @media (max-width: 960px) { .bc { grid-template-columns: minmax(0, 1fr); } }
   .people { display: grid; gap: clamp(20px, 2.4vw, 32px); }
