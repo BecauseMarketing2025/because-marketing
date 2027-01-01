@@ -29,6 +29,7 @@
   --wrap: min(1240px, 100% - 2 * var(--gutter));
   --gutter: clamp(18px, 4vw, 40px);
   --header-h: 72px;
+  --promo-h: 0px; /* height of PromoBar.astro on pages that have it */
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: dark;
@@ -336,6 +337,7 @@ lite-yt iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: var(
 .vcard strong { font-size: 16px; line-height: 1.35; }
 
 /* An open menu holds the page behind it still (see mega() in app.ts), so nothing competes with the menu for frames. */
+body.has-promo { --promo-h: 36px; }
 .mega-open :is(.hero__bird, .bmc__fab, .bmc__halo, .bmc__bird, .bmc__embers i) { animation-play-state: paused; }
 
 /* "Skip ahead" pill: rides the bottom centre of a pinned home page section (Why we exist, From spark to fire). */
