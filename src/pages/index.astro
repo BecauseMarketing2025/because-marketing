@@ -32,7 +32,7 @@ import { SITE, STATS, SERVICES, TOOLS } from '../data/site';
 import { shopVisible } from '../data/shop';
 import { HOME_RAIL } from '../data/work';
 import { u } from '../data/url';
-import happyImg from '../assets/gallery/celebrate-logo.jpg';
+import happyImg from '../assets/gallery/celebrate-badge.webp';
 import bhDesk from '../assets/work/bedhead-marketing.jpg';
 import bhPhone from '../assets/work/bedhead-marketing-mobile.jpg';
 const bhPoster = await getImage({ src: bhDesk, width: 1100, format: 'webp' });
@@ -414,7 +414,7 @@ const process = [
           <p class="g-card__who">We’re a <a href={u('/post/why-we-are-a-faith-based-marketing-company')}>proud faith-based company</a>. A guarantee is only as valuable as the people behind it.</p>
           <a class="link-arrow" href={u('/happiness-guarantee')}>See how the guarantee works <Icon name="arrow" /></a>
         </div>
-        <Image class="g-card__pic" src={happyImg} alt="Five happy people seen from above, arms raised around the Because Marketing phoenix" widths={[480, 760, 1100]} sizes="(max-width: 860px) 92vw, 560px" loading="lazy" decoding="async" />
+        <Image class="g-card__pic" src={happyImg} alt="Five happy people seen from above, arms raised, standing on the round Because Marketing badge" widths={[480, 760, 1100, 1400]} sizes="(max-width: 860px) 88vw, 560px" loading="lazy" decoding="async" />
       </div>
     </div>
     <GraderForm />
@@ -978,14 +978,14 @@ const process = [
   .g-card__who { margin: 0 0 24px; padding-top: 18px; border-top: 1px solid var(--line-2); color: var(--ink); font-weight: 600; }
   .g-card__who a { color: var(--fire-3); text-underline-offset: 3px; }
   .g-card__terms strong { display: block; color: var(--ink); font-size: 17px; }
-  /* The picture's own backdrop is the card's color, so its edges melt into the card. */
-  .g-card :global(.g-card__pic) { width: 100%; height: 100%; max-height: 460px; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%); mask-image: linear-gradient(90deg, transparent, #000 12%); }
+  /* Cut-out picture: the round badge has to show whole, so it is never cropped. */
+  .g-card :global(.g-card__pic) { justify-self: center; width: calc(100% - clamp(20px, 2.4vw, 36px)); max-width: 580px; height: auto; margin-block: 24px; margin-right: clamp(20px, 2.4vw, 36px); border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 90, 20, .26), transparent 72%); }
   .guarantee > :global(.section--tight) { padding-block: 24px 0; }
   .g-all { margin-block: 22px 0; text-align: center; }
   @media (max-width: 860px) {
     .g-card { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .g-card__copy { padding: 0 22px 28px; }
-    .g-card :global(.g-card__pic) { order: -1; height: auto; max-height: none; -webkit-mask-image: none; mask-image: none; }
+    .g-card :global(.g-card__pic) { order: -1; width: calc(100% - 32px); max-width: 480px; margin: 20px 16px 24px; }
   }
 
   /* Blog cards */
