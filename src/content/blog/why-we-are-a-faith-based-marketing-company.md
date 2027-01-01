@@ -10,14 +10,14 @@ video: "why-we-are-a-faith-based-marketing-company"
 keywords: ["faith-based marketing company", "christian owned marketing agency", "christian marketing agency", "christian owned business houston", "faith based marketing agency"]
 takeaways:
   - "Because Marketing is Christian-owned. Our beliefs shape how we treat people and how we do business."
-  - "You don't have to share our faith to work with us. You'll be treated the same way."
+  - "Whatever drives you, know that you'll be treated with the highest care."
   - "Honesty comes before the sale, and our guarantee is in writing."
   - "We're looking for partners, not customers."
 faq:
   - q: "Is Because Marketing a Christian company?"
     a: "Yes. Because Marketing is a Christian-owned marketing agency based in Houston, Texas. Our beliefs shape the way we treat people and do business."
   - q: "Do I have to be a Christian to work with Because Marketing?"
-    a: "No. You don't have to share our faith to work with us, and you'll be treated the same way. We work in every industry, with businesses of every size."
+    a: "No. Whatever drives you, you'll be treated with the highest care. We work in every industry, with businesses of every size."
   - q: "Do you work with churches and ministries?"
     a: "Yes. Our faith-based work includes the website for ETJ Ministries and the book launch, Kickstarter campaign and website for Christian author Roxanne Worsham. We also work with nonprofits, schools and businesses of every kind."
 ---
@@ -52,7 +52,7 @@ faq:
 <p>That purpose doesn't have to be a religious one. It might be the crew you keep employed, the families you serve or the town you're proud of. If there's a real "Because" behind your business, we want to help people hear it.</p>
 <h2>What this means if you work with us</h2>
 <ul>
-<li><strong>You don't have to share our faith.</strong> You'll be treated the same way.</li>
+<li><strong>You'll be treated with the highest care.</strong> That's true whatever drives you.</li>
 <li><strong>Your brand stays yours.</strong> Our beliefs guide how we act. Your marketing should sound like you.</li>
 <li><strong>You can hold us to it.</strong> If we ever fall short of what's on this page, tell us. We'd want to know.</li>
 </ul>
