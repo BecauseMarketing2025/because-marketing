@@ -1,0 +1,88 @@
+---
+// The team as cartoon characters, popping up from behind the fire line in "From spark to wildfire" on the home page.
+// One crew per step; only the step the flame last reached is up (data-step on .proc, set by app.ts processLine()).
+// Without the script, or with reduced motion, only the whole team shows.
+// To add someone: cut-out picture (see-through, cut flat at the waist) in src/assets/team/, then a line here.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import stephen from '../assets/team/stephen.webp';
+import brandon from '../assets/team/brandon.webp';
+import ray from '../assets/team/ray.webp';
+import patrick from '../assets/team/patrick.webp';
+import napo from '../assets/team/napo.webp';
+import erica from '../assets/team/erica.webp';
+import ben from '../assets/team/ben.webp';
+
+type Who = { name: string; img: ImageMetadata };
+const S: Who = { name: 'Stephen', img: stephen }, B: Who = { name: 'Brandon', img: brandon }, R: Who = { name: 'Ray', img: ray },
+  P: Who = { name: 'Patrick', img: patrick }, N: Who = { name: 'Napo', img: napo }, E: Who = { name: 'Erica', img: erica }, T: Who = { name: 'Ben', img: ben };
+const crews: Who[][] = [[S], [B], [R, P], [N, E, T, B, S, P, R]];
+// Name and role shown beside each crew (Brandon's wording).
+const says: [string, string][] = [
+  ['Stephen Ferguson', 'Understand Your Business'],
+  ['Brandon Bain', 'Architect Your Growth Plan'],
+  ['Ray Younkin & Patrick Hubbard', 'Oversight of Product Implementation'],
+  ['Napo, Erica, Ben, Brandon, Stephen, Patrick & Ray', 'Make It Happen!'],
+];
+const label = (c: Who[]) => `Cartoon of ${c.length > 1 ? `${c.slice(0, -1).map((w) => w.name).join(', ')} and ${c[c.length - 1].name}` : c[0].name}`;
+---
+<div class="crew">
+  {crews.map((c, i) => (
+    <div class:list={['crew__set', `crew__set--${i + 1}`]} role="img" aria-label={label(c)}>
+      {c.map((w, k) => <span class="crew__who" style={`--k:${k};--z:${c.length - Math.abs(k - (c.length - 1) / 2) * 2}`}><Image src={w.img} alt="" height={460} loading="lazy" /></span>)}
+    </div>
+  ))}
+  {says.map(([who, role], i) => <p class:list={['crew__say', `crew__say--${i + 1}`]}><b>{who}</b><span>{role}</span></p>)}
+</div>
+
+<style>
+  /* The bottom edge sits behind the fire line, so everyone rises from it. --crew (height) and --node are set on .proc (index.astro). */
+  .crew { --team: min(var(--crew) + var(--node) / 2 - 46px, 20.5cqw); position: absolute; left: 0; right: 0; top: 0; height: calc(var(--crew) + var(--node) / 2); pointer-events: none; container-type: inline-size; }
+  .crew__set { position: absolute; bottom: 0; width: max-content; display: flex; align-items: flex-end; clip-path: inset(-60px -60px 0); visibility: hidden; transition: visibility 0s .45s; }
+  /* Steps 1 to 3 stand over their own column; the whole team takes the whole line. */
+  .crew__set--1 { left: 12.5%; } .crew__set--2 { left: 37.5%; } .crew__set--3 { left: 62.5%; } .crew__set--4 { left: 50%; }
+  .crew__set { translate: -50% 0; }
+  .crew__who { position: relative; z-index: var(--z); flex: none; height: var(--crew); transform: translateY(112%); transition: transform .38s cubic-bezier(.5, 0, .9, .4); }
+  .crew__who :global(img) { display: block; height: 100%; width: auto; max-width: none; }
+  .crew__who + .crew__who { margin-left: calc(var(--crew) * -.3); }
+  .crew__set--4 .crew__who { height: var(--team); }
+  .crew__set--4 .crew__who + .crew__who { margin-left: calc(var(--team) * -.45); }
+  @media (min-width: 961px) { .crew__set--4 .crew__who:nth-child(2) { margin-left: calc(var(--team) * -.34); } } /* keeps Erica's wave off Napo's chin */
+  /* Name and role: beside steps 1 to 3, in one row above the whole team on step 4. */
+  .crew__say { position: absolute; margin: 0; bottom: max(var(--crew) * .42, 84px); width: max-content; max-width: 34cqw; translate: 0 50%; display: grid; gap: 6px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .25s, transform .25s, visibility 0s .25s; }
+  .crew__say b { font: 900 clamp(19px, 2.2cqw, 30px)/1.05 var(--display); text-transform: uppercase; color: var(--ink); }
+  .crew__say span { font: 600 clamp(15px, 1.5cqw, 20px)/1.25 var(--body, inherit); color: var(--fire-3); }
+  .crew__say--1 { left: calc(12.5% + var(--crew) * .56); } .crew__say--2 { left: calc(37.5% + var(--crew) * .6); }
+  .crew__say--3 { right: calc(37.5% + var(--crew) * 1.02); text-align: right; max-width: 30cqw; }
+  .crew__say--4 { left: 0; right: 0; bottom: auto; top: 12px; width: auto; max-width: none; translate: none; display: flex; justify-content: center; align-items: baseline; gap: 14px; }
+  .crew__say--4 b { font-size: clamp(14px, 1.5cqw, 20px); } .crew__say--4 span { font-size: clamp(15px, 1.6cqw, 22px); }
+  :global(.proc[data-step='1']) .crew__say--1, :global(.proc[data-step='2']) .crew__say--2, :global(.proc[data-step='3']) .crew__say--3, :global(.proc[data-step='4']) .crew__say--4,
+  :global(.proc:not(.is-live)) .crew__say--4 { opacity: 1; visibility: visible; transform: none; transition: opacity .4s .35s, transform .5s .35s var(--ease-out), visibility 0s; }
+  /* The fire line stops at the last icon: this carries it on under the rest of the team. */
+  .crew::after { content: ''; position: absolute; left: 75%; right: 0; bottom: -2px; height: 4px; border-radius: 3px; background: linear-gradient(90deg, #ffe08a, #ff6a13 60%, rgba(255, 59, 31, 0)); transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--ease-out); }
+  :global(.proc[data-step='4']) .crew::after { transform: none; }
+  :global(.proc[data-step='1']) .crew__set--1, :global(.proc[data-step='2']) .crew__set--2, :global(.proc[data-step='3']) .crew__set--3, :global(.proc[data-step='4']) .crew__set--4,
+  :global(.proc:not(.is-live)) .crew__set--4 { visibility: visible; transition-delay: 0s; }
+  :global(.proc[data-step='1']) .crew__set--1 .crew__who, :global(.proc[data-step='2']) .crew__set--2 .crew__who, :global(.proc[data-step='3']) .crew__set--3 .crew__who, :global(.proc[data-step='4']) .crew__set--4 .crew__who {
+    transform: none; transition: transform .6s cubic-bezier(.3, 1.4, .5, 1) calc(.1s + var(--k) * .08s); }
+  :global(.proc:not(.is-live)) .crew__set--4 .crew__who { transform: none; }
+  /* Phones: shoulder to shoulder, every other one a little taller so all seven faces show. */
+  @media (max-width: 960px) {
+    .crew { --team: min((var(--crew) + var(--node) / 2 - 56px) / 1.14, 31cqw); }
+    .crew__say { max-width: none; gap: 3px; bottom: max(var(--crew) * .42, 64px); } .crew__say b { font-size: clamp(18px, 5.4cqw, 26px); } .crew__say span { font-size: clamp(14px, 4cqw, 18px); }
+    .crew__say--1, .crew__say--2 { left: calc(var(--crew) * 1.02); right: 0; width: auto; }
+    .crew__set--2 { left: -6px; translate: none; }
+    .crew__set--3 { left: 50%; } .crew__set--3 .crew__who { height: calc(var(--crew) + var(--node) / 2 - 58px); } .crew__set--3 .crew__who + .crew__who { margin-left: calc(var(--crew) * -.12); }
+    .crew__say--3, .crew__say--4 { left: 0; right: 0; top: 10px; bottom: auto; width: auto; translate: none; display: grid; gap: 2px; text-align: center; justify-content: stretch; }
+    .crew__say--3 b { font-size: clamp(15px, 4.5cqw, 24px); } .crew__say--4 b { font: 700 clamp(11.5px, 3.6cqw, 20px)/1.3 var(--body); text-transform: none; } .crew__say--4 span { font-size: clamp(16px, 4.6cqw, 22px); }
+    .crew__set--1 { left: -6px; translate: none; }
+    .crew__who :global(img) { flex: none; }
+    .crew__set--4 .crew__who:nth-child(even) { height: calc(var(--team) * 1.14); z-index: 0; }
+    .crew__set--4 .crew__who { display: flex; justify-content: center; width: 14.3cqw; }
+    .crew__set--4 .crew__who + .crew__who { margin-left: 0; }
+    .crew::after { left: 87.5%; }
+    /* Steps stacked down the page (reduced motion, no script, very short screens): the team stands above the list. */
+    :global(.proc:not(.is-live)) .crew, :global(.proc--v) .crew { height: var(--crew); --team: min((var(--crew) - 56px) / 1.14, 31cqw); }
+  }
+  @media (min-width: 700px) and (max-width: 960px) { .crew { --team: min((var(--crew) + var(--node) / 2 - 78px) / 1.14, 31cqw); } }
+</style>

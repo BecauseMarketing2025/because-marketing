@@ -570,6 +570,8 @@ function processLine() {
     // The step the flame last reached (phones show only this one's details).
     const cur = Math.max(0, steps.reduce((k, st, i) => (st.classList.contains('is-lit') ? i : k), 0));
     steps.forEach((st, i) => st.classList.toggle('is-current', i === cur));
+    // Who pops up (ProcessCrew.astro): nobody until the section is in view.
+    proc.dataset.step = r.top < vh * 0.75 ? String(cur + 1) : '0';
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(update); };
   proc.classList.add('is-live');
