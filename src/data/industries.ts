@@ -586,7 +586,6 @@ export const INDUSTRIES: Industry[] = [
         { name: 'Nüwave', tag: 'Natural latex foam', img: 'sites/nuwave.jpg', text: 'A natural latex foam supplier. The site tells the story from the land to the lab to the finished product options.', url: 'https://www.nuwavelatex.com/' },
         { name: 'Keystone Textiles', tag: 'Pillows & bedding', img: 'sites/keystone-textiles.jpg', text: 'Pillows, protectors and toppers for retailers. The products lead the page, and “Partner With Us” stays in reach for buyers.', url: 'https://www.keystone-tex.com/' },
         { name: 'Hollywood Bed', tag: 'Bed frames & bases', img: 'sites/hollywood-bed.jpg', text: 'Bed frames and bases for homes and hotels. We built a site that splits home and hospitality buyers on the first screen and lets retailers download product files.' },
-        { name: 'Amaze N Play', tag: 'Product launch', img: 'sites/amazenplay.jpg', text: 'A coming-soon page for a launch: one playful picture, the logo and a place to sign up for news.' },
       ],
     },
     services: ['/brand', '/services/video-production', '/services/pitch-decks-sales-materials'],
