@@ -5,6 +5,7 @@ import PersonHero from '../../components/PersonHero.astro';
 import PersonPath from '../../components/PersonPath.astro';
 import PersonVideos from '../../components/PersonVideos.astro';
 import PersonQuote from '../../components/PersonQuote.astro';
+import PersonVerse from '../../components/PersonVerse.astro';
 import PersonTricks from '../../components/PersonTricks.astro';
 import PersonNext from '../../components/PersonNext.astro';
 import BrandonMusic from '../../components/BrandonMusic.astro';
@@ -78,6 +79,7 @@ const ld = [{
     </div>
     <div class="wrap"><BrandonMusic /></div>
   </section>
+  <PersonVerse verse='As for me and my house, <span class="fire-text">we will serve the <span class="sc">Lord</span>.</span>' cite="Joshua 24:15 (ESV)" />
   <section class="section tricks"><div class="wrap"><PersonTricks story={story} tricks={tricks}>
     <figure class="dance">
       <video controls playsinline preload="none" poster="/about/brandon-dance-poster.webp" width="1280" height="720" aria-label="Video of Brandon Bain dancing with his two daughters at their 2023 father-daughter dance">

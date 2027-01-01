@@ -1,0 +1,24 @@
+---
+// "A quote we live by": one Bible verse beside the lantern from the About page.
+import FaithArt from './art/FaithArt.astro';
+interface Props { verse: string; cite: string }
+const { verse, cite } = Astro.props;
+---
+<section class="section pv-live" aria-labelledby="live-by">
+  <div class="wrap pvs">
+    <div class="pvs__art" data-reveal><FaithArt /></div>
+    <figure data-reveal>
+      <h2 class="kicker" id="live-by">A quote we live by</h2>
+      <blockquote class:list={{ long: verse.length > 120 }}><p>“<Fragment set:html={verse} />”</p></blockquote>
+      <figcaption>{cite}</figcaption>
+    </figure>
+  </div>
+</section>
+<style>
+  .pvs { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1.3fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .pvs figure, .pvs blockquote { margin: 0; }
+  .pvs blockquote p { margin: 18px 0 0; font: 900 clamp(30px, 4.3vw, 60px)/1.06 var(--display); font-stretch: 108%; letter-spacing: -.01em; text-wrap: balance; }
+  .pvs .long p { font-size: clamp(25px, 3.1vw, 44px); line-height: 1.14; } .pvs :global(.sc) { font-variant-caps: small-caps; }
+  .pvs figcaption { margin-top: 24px; color: var(--fire-3); font-weight: 700; font-size: 18px; }
+  @media (max-width: 800px) { .pvs { grid-template-columns: minmax(0, 1fr); } .pvs__art { max-width: 300px; } }
+</style>
