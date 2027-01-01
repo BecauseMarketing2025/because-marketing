@@ -328,7 +328,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
     ],
     tool: { href: '#sample-plan', label: 'See a sample plan' },
     work: ['rohmtek', 'school-safety-solutions', 'texas-pro-fleet'],
-    posts: ['what-does-a-marketing-consultant-do', 'marketing-agency-vs-freelancer-vs-in-house', 'how-to-choose-a-marketing-agency'],
+    posts: ['we-have-always-done-it-that-way', 'what-does-a-marketing-consultant-do', 'marketing-agency-vs-freelancer-vs-in-house'],
   },
   {
     slug: 'ai-search-optimization',

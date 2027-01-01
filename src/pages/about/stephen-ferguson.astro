@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PersonHero from '../../components/PersonHero.astro';
+import ExplainerPlayer from '../../components/ExplainerPlayer.astro';
 import PersonPath from '../../components/PersonPath.astro';
 import PersonQuote from '../../components/PersonQuote.astro';
 import PersonVideos from '../../components/PersonVideos.astro';
@@ -55,6 +56,18 @@ const ld = [{
     alt="Stephen Ferguson, co-founder and president of Bedhead Marketing" linkedin={SITE.partner.linkedin}
     lead="An entrepreneur, creator and lifelong student of how products, brands and people connect. Nearly 25 years in the mattress business taught him every side of it, from the sales floor to the buyer’s desk."
     stats={[{ n: '7', t: 'businesses owned' }, { n: '#1', t: 'salesperson nationwide at Mattress Firm' }, { n: '$1B+', t: 'in annual buying managed' }, { n: '40K+', t: 'salespeople trained' }]} />
+
+  <section class="section--tight" id="so-what" aria-labelledby="sw-title">
+    <div class="wrap sw">
+      <div>
+        <p class="kicker" data-reveal>Press play</p>
+        <h2 class="h2" id="sw-title" data-reveal>He always plays the <span class="fire-text">“So what?” game.</span></h2>
+        <p class="lead" data-reveal>Got a new client? So what? In 87 seconds, a cartoon Stephen takes on the seven deadliest words in business.</p>
+        <p data-reveal><a class="btn btn--ghost" href={u('/post/we-have-always-done-it-that-way')}>Play it with your team</a></p>
+      </div>
+      <div data-reveal><ExplainerPlayer slug="the-so-what-game" eager /></div>
+    </div>
+  </section>
 
   <PersonPath kicker="His career" title={'He’s done every job <span class="fire-text">in the store.</span>'} stops={stops} />
 
@@ -113,6 +126,9 @@ const ld = [{
   <CTA />
 </Base>
 <style>
+  .sw { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 60px); align-items: center; }
+  .sw .btn { margin-top: 8px; }
+  @media (max-width: 960px) { .sw { grid-template-columns: minmax(0, 1fr); } }
   .why-top { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(24px, 5vw, 80px); align-items: end; }
   .why-top .h2 { margin: 0; } .why-top p { color: var(--ink-2); } .why-top p:last-child { margin: 0; }
   .steps { list-style: none; margin: clamp(40px, 5vw, 72px) 0 clamp(32px, 4vw, 52px); padding: 0; display: grid; grid-template-columns: repeat(4, 1fr) 1.45fr; border-top: 3px solid; border-image: var(--fire) 1; }
