@@ -6,6 +6,7 @@ description: "Because Marketing is a Christian-owned marketing agency in Houston
 categories: ["announcements", "your-community"]
 cover: "/blog/img/why-we-are-a-faith-based-marketing-company/cover.jpg"
 minutes: 5
+video: "why-we-are-a-faith-based-marketing-company"
 keywords: ["faith-based marketing company", "christian owned marketing agency", "christian marketing agency", "christian owned business houston", "faith based marketing agency"]
 takeaways:
   - "Because Marketing is Christian-owned. Our beliefs shape how we treat people and how we do business."
