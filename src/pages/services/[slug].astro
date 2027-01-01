@@ -35,6 +35,8 @@ import ExplainerShowcase from '../../components/ExplainerShowcase.astro';
 import PackageBuilder from '../../components/tools/PackageBuilder.astro';
 import CareHero from '../../components/art/CareHero.astro';
 import ContractorHero from '../../components/art/ContractorHero.astro';
+import SmallBizHero from '../../components/art/SmallBizHero.astro';
+import SchoolHero from '../../components/art/SchoolHero.astro';
 import SocialHero from '../../components/art/SocialHero.astro';
 import PackageHero from '../../components/art/PackageHero.astro';
 import AppsHero from '../../components/art/AppsHero.astro';
@@ -56,7 +58,7 @@ const related = [...relatedPicks, ...others.filter((x) => x.group === myGroup), 
 const picked = (s.work ?? []).map((slug) => WORK.find((w) => w.slug === slug)).filter((w) => !!w);
 const work = [...picked, ...LISTED.filter((w) => !picked.includes(w))].slice(0, 3);
 // Pages with a drawn hero of their own, in place of a picture.
-const HeroArt = ({ 'app-development': AppsHero, 'website-maintenance': CareHero, 'contractor-website-design': ContractorHero, 'marketing-consulting': PlanHero, 'social-media-marketing': SocialHero, 'social-media-packages': PackageHero } as Record<string, typeof CareHero>)[s.slug];
+const HeroArt = ({ 'app-development': AppsHero, 'website-maintenance': CareHero, 'contractor-website-design': ContractorHero, 'small-business-website-design': SmallBizHero, 'school-website-design': SchoolHero, 'marketing-consulting': PlanHero, 'social-media-marketing': SocialHero, 'social-media-packages': PackageHero } as Record<string, typeof CareHero>)[s.slug];
 const heroOverride = HERO_IMAGES[s.slug];
 const heroImg = heroOverride ? galImgs[`../../assets/gallery/${heroOverride.img}`]?.default : svcImgs[`../../assets/services/${s.slug}.jpg`]?.default;
 // Shared links show the hero picture, except these: they're screenshots and charts whose words get cut off in the wide crop.

@@ -10,12 +10,12 @@ takeaways:
   - "Buy off-the-shelf software when it fits your process. Build custom when your process is your advantage."
   - "Signs you need custom: copy-and-paste between tools, workarounds everywhere and a customer experience you can't deliver with existing software."
   - "Start small. Build the core workflow first, launch, learn and add from there."
-tool: "/marketing-roi-calculator"
+tool: "/app-cost-calculator"
 faq:
   - q: "When should a business build a custom web app?"
     a: "Consider a custom web app when off-the-shelf tools force constant workarounds, your team copies data between systems by hand, you need a customer or member experience no product offers, or your process is a competitive advantage worth protecting."
   - q: "How much does a custom web app cost?"
-    a: "Cost depends on the number of user types, screens, integrations and how complex the data and permissions are. A focused first version that solves one core workflow costs far less than a full platform, which is why most projects start there."
+    a: "Cost depends on the number of user types, screens, integrations and how complex the data and permissions are. At typical U.S. agency rates of $100 to $149 an hour, a first version with one kind of user and no extras runs roughly $18,000 to $71,500, depending on what it does. A full platform costs far more, which is why most projects start small."
   - q: "What is the difference between a website and a web app?"
     a: "A website mainly presents information to visitors. A web app lets people sign in and do things: manage data, collaborate, book, buy, track or communicate, usually with accounts, permissions and a database behind it."
 ---
@@ -56,6 +56,7 @@ faq:
 <li>Integrations with other systems.</li>
 <li>Security, compliance and data complexity.</li>
 </ul>
+<p>Want a number? The <a href="/app-cost-calculator">app cost calculator</a> turns these choices into a market price range.</p>
 <h2>Start small</h2>
 <p>The biggest mistake is trying to build everything at once. Identify the one workflow that causes the most pain or creates the most value, build that first, launch it and learn. We call it the minimally viable product, and we wrote about why it beats perfect in <a href="/post/the-problem-with-perfect-the-minimally-viable-product">The Problem with Perfect</a>.</p>
 <h2>Will it pay for itself?</h2>

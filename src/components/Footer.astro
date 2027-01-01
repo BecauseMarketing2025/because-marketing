@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
 type FooterLink = { href: string; name: string };
 const inGroup = (g: ServiceGroup): FooterLink[] => SERVICES.filter((s) => s.group === g);
 const serviceGroups: { label: string; links: FooterLink[] }[] = [
-  ...SERVICE_GROUPS.map((g) => ({ label: g, links: g === 'Build' ? [...inGroup(g), { href: '/services/explainer-videos', name: 'Explainer Videos' }, { href: '/services/website-redesign', name: 'Website Redesign' }, { href: '/services/wix-website-design', name: 'Wix Website Design' }, { href: '/services/website-maintenance', name: 'Website Maintenance' }, { href: '/services/contractor-website-design', name: 'Contractor Websites' }] : inGroup(g) })),
+  ...SERVICE_GROUPS.map((g) => ({ label: g, links: g === 'Build' ? [...inGroup(g), { href: '/services/explainer-videos', name: 'Explainer Videos' }, { href: '/services/website-redesign', name: 'Website Redesign' }, { href: '/services/wix-website-design', name: 'Wix Website Design' }, { href: '/services/website-maintenance', name: 'Website Maintenance' }, { href: '/services/small-business-website-design', name: 'Small Business Websites' }, { href: '/services/contractor-website-design', name: 'Contractor Websites' }, { href: '/services/school-website-design', name: 'School Websites' }] : inGroup(g) })),
   { label: 'Who we help', links: [
     { href: '/services/small-business-marketing', name: 'Small Business Marketing' },
     { href: '/services/marketing-packages', name: 'Marketing Packages' },

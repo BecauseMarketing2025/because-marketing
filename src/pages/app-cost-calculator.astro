@@ -1,0 +1,43 @@
+---
+import CalcPage from '../components/CalcPage.astro';
+import AppCostHero from '../components/tools/AppCostHero.astro';
+import AppCost from '../components/tools/AppCost.astro';
+const faqs = [
+  { q: 'Is the app cost calculator free?', a: 'Yes. You don’t need to sign up to see your range. You can have it emailed to you if you’d like to keep it.' },
+  { q: 'Are these Because Marketing’s prices?', a: 'No. The calculator shows what U.S. web development companies typically charge, so you can plan a budget and judge the quotes you get. We quote every app after a call.' },
+  { q: 'Does this cover iPhone and Android apps?', a: 'It covers web apps, which open in the browser on any phone or computer. An app you download from Apple’s or Google’s store needs extra work for each kind of phone, plus store reviews, so plan on more.' },
+  { q: 'Why is the range so wide?', a: 'Two apps with the same name can work very differently. The rules behind each screen, the number of special cases and the state of your old data all change the hours. A clear list of who does what narrows the range quickly.' },
+  { q: 'What does an app cost after launch?', a: 'Plan on hosting, security updates, fixes and small improvements. The calculator uses 15% to 20% of the build price a year. New features are extra.' },
+  { q: 'How can I lower the cost of an app?', a: 'Build one job first, for one group of people, with a clean standard look. Keep payments, reports and other extras for the next release, once people use the first one.' },
+  { q: 'Is it cheaper to buy software instead?', a: 'Often, yes. If a product you can subscribe to does most of what you need, start there. Custom makes sense when the workarounds cost more than the build, or when the way you work is your advantage.' },
+];
+const answer = {
+  q: 'How much does it cost to develop an app?',
+  a: 'A first version of a custom web app takes roughly 180 to 480 hours for one kind of user, which is about $18,000 to $71,500 at the $100 to $149 an hour U.S. web development companies average. More kinds of users, custom design, payments and links to other software raise it. Clutch puts the average web development project at about $66,500.',
+  points: ['What it does: one job or many', 'Who signs in: your team, customers or both', 'Extras: payments, reports, connections', 'Upkeep: 15% to 20% of the build a year'],
+};
+const sections = [
+  { h: 'What each extra adds', art: 'ac-features', html: `<p>These are our own estimates of the extra hours, on top of the first version itself.</p>
+<table><thead><tr><th>Extra</th><th>Hours</th><th>What takes the time</th></tr></thead><tbody>
+<tr><td>AI assistant</td><td>40 to 120</td><td>Teaching it your information and testing bad answers</td></tr>
+<tr><td>Connecting another tool</td><td>30 to 90</td><td>Learning its rules and handling the days it’s down</td></tr>
+<tr><td>Reports</td><td>30 to 90</td><td>Agreeing on what each number means</td></tr>
+<tr><td>Payments</td><td>30 to 80</td><td>Refunds, failed cards and receipts</td></tr>
+<tr><td>Bringing in old data</td><td>20 to 70</td><td>Cleaning up years of typos and duplicates</td></tr>
+<tr><td>Email or text alerts</td><td>15 to 40</td><td>Who gets what, when, and how to stop it</td></tr>
+<tr><td>File uploads</td><td>15 to 40</td><td>Storage, size limits and who can see each file</td></tr>
+</tbody></table>` },
+  { h: 'Spend less on the first version', art: 'ac-first', html: `<ul>
+<li><strong>Start with one job.</strong> Pick the task that wastes the most time and build only that.</li>
+<li><strong>Start with one group.</strong> Let your team use it before you open it to customers.</li>
+<li><strong>Clean your data now.</strong> Fixing a messy spreadsheet yourself is cheaper than paying someone to guess.</li>
+<li><strong>Name one person who decides.</strong> Waiting for answers costs weeks.</li>
+</ul>
+<p>Don’t cut testing or sign-in security. Those cost far more to fix later.</p>
+<p>See <a href="/services/app-development">the web apps we’ve built</a>, or read <a href="/post/does-your-business-need-a-custom-web-app">whether your business needs a custom web app</a>. Only need a website? Use the <a href="/website-cost-calculator">website cost calculator</a>.</p>` },
+];
+---
+<CalcPage answer={answer} sections={sections} title="What would your app <em>cost?</em>" seoTitle="App Cost Calculator" path="/app-cost-calculator" kicker="App development cost calculator" lead="Tell us the job you want off your plate. See what a custom web app usually costs, how long it takes and how soon the time it saves could cover it." description="Free app development cost calculator for custom web apps: pick what it does, who signs in and the extras. See a U.S. market price range, timeline and payback." faqs={faqs} cta={{ title: 'Want a real quote?', text: 'The calculator gives you a range. A free 15-minute call gets you a clear next step for your idea.' }}>
+  <AppCostHero slot="hero" />
+  <AppCost />
+</CalcPage>
