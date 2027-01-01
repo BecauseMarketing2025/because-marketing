@@ -44,7 +44,7 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
   },
   '/services/app-development': {
     title: 'Custom Web App Development | Because Marketing',
-    description: 'Custom web apps built right: member portals, private networks, dashboards, booking and quoting tools, with sign-in, approvals and integrations.',
+    description: 'Custom web application development for growing businesses: portals, dashboards, booking and quoting tools. See real apps, typical costs and timelines.',
   },
   '/services/lead-generation': { description: 'Get found and turn clicks into clients with measurable lead generation: local SEO, Google Business, paid ads, landing pages and call tracking.' },
   '/services/marketing-automation': { description: 'Follow-up that never forgets: email drip campaigns, CRM workflows, lead routing and reporting so your marketing runs consistently and measurably.' },
@@ -54,6 +54,9 @@ export const SEO: Record<string, { title?: string; description?: string }> = {
   },
   '/services/social-media-marketing': { description: 'Social media that pays off: on-brand content, community management and ads across Facebook, Instagram, LinkedIn, TikTok and YouTube.' },
   '/services/video-production': { title: 'Houston Video Production Company | Because Marketing', description: 'Houston video production for websites, ads and social: brand films, testimonials, product films, short-form video and 3D renderings. Get a video plan.' },
+  '/app-cost-calculator': { title: 'App Development Cost Calculator: Free 2027 Estimate' },
+  '/services/small-business-website-design': { title: 'Small Business Website Design That Brings In Calls', description: 'Small business website design with your words written for you, a phone layout people can use and search setup built in. See real sites and get a free check.' },
+  '/services/school-website-design': { title: 'School Website Design for Preschools & Private Schools', description: 'School website design that helps parents picture their child there: easy tour booking, real photos, clear enrollment steps and pages your office can update.' },
   '/website-cost-calculator': { title: 'Website Cost Calculator: Free 2027 Price Estimate' },
   '/site-design-estimator': { title: 'Website ROI Calculator: What Is Your Website Worth?', description: 'Free website ROI calculator: estimate what your site earns today and what a redesign could add in leads and revenue, before you budget a new one.' },
   '/site-features': { description: 'What goes into every Because Marketing website: custom, interactive, fast, built to rank and built to sell.' },

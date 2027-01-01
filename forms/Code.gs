@@ -39,7 +39,8 @@ const FORMS = {
   'roi-results': { label: 'ROI calculator results', subject: (f) => `Your marketing ROI results, ${f}`, calc: roi_, field: 'roi_summary', email: confirmRoi_ },
   // SEO cost calculator: same idea, seoCost_() works out the range here.
   'seo-estimate': { label: 'SEO cost calculator', subject: (f) => `Your SEO cost estimate, ${f}`, calc: seoCost_, field: 'seo_summary', email: confirmSeo_ },
-  // Website cost calculator: same idea, webCost_() works out the range here.
+  // Website and app cost calculators: same idea, webCost_() and appCost_() work out the range here.
+  'app-estimate': { label: 'App cost calculator', subject: (f) => `Your app cost estimate, ${f}`, calc: appCost_, field: 'app_summary', email: confirmApp_ },
   'website-estimate': { label: 'Website cost calculator', subject: (f) => `Your website cost estimate, ${f}`, calc: webCost_, field: 'web_summary', email: confirmWeb_ },
   // Website grader: the page posts its four scores and the ids of the fixes, grade_() rebuilds the report here.
   'website-grade': { label: 'Website grader', subject: (f) => `Your website report, ${f}`, calc: grade_, field: 'grade_summary', email: confirmGrade_ },
@@ -62,7 +63,7 @@ const FIELDS = [
   ['business', 'Business & ideal customer'], ['primary_action', '#1 visitor action'], ['pages', 'Pages needed'],
   ['inspiration', 'Sites they love'], ['competitors', 'Competitors'], ['assets', 'Already has'],
   ['features', 'Features needed'], ['timing_budget', 'Launch date & budget'], ['chat_history', 'Asked the chat'],
-  ['roi_summary', 'ROI calculator'], ['seo_summary', 'SEO cost calculator'], ['web_summary', 'Website cost calculator'], ['package', 'Package'],
+  ['roi_summary', 'ROI calculator'], ['seo_summary', 'SEO cost calculator'], ['web_summary', 'Website cost calculator'], ['app_summary', 'App cost calculator'], ['package', 'Package'],
   ['grade_summary', 'Website grader'], ['review_summary', 'Google review link'],
   ['audit_summary', 'Local SEO audit'],
 ];
@@ -371,6 +372,81 @@ function webCost_(data) {
       ['Pages', pick.pages[1]],
       ['Design', pick.look[1]],
       ['Who writes the words', pick.copy[1]],
+      ['Extras', extras.length ? extras.map((x) => X[x][1]).join(', ') : 'None'],
+    ],
+  };
+}
+// App cost calculator. Same numbers as APP_COST in src/data/calculators.ts: change both together.
+function confirmApp_(form, data, first, est) {
+  const html = shell_({
+    preheader: `An app like this typically costs ${est.range}.`,
+    kicker: 'Your app cost estimate',
+    title: `${est.range}`,
+    body:
+      `<p style="margin:0 0 16px">Hi ${esc_(first)},</p>` +
+      `<p style="margin:0 0 18px">Here’s what the U.S. market typically charges for a first version of a web app like the one you described.</p>` + table_(est.rows),
+    cta: { href: CONFIG.CALENDLY, label: 'Get a real quote' },
+    after:
+      `<p style="margin:26px 0 0">This is a planning range based on typical market rates, not a quote from us. See <a href="${est.link}" style="color:#FFAE2B">the web apps we’ve built</a>.</p>` +
+      `<p style="margin:18px 0 0">Talk soon,<br><strong style="color:#F6F2EC">The Because Marketing team</strong></p>`,
+    footer: true,
+  });
+  MailApp.sendEmail({
+    to: data.email,
+    replyTo: CONFIG.NOTIFY_TO,
+    name: CONFIG.FROM_NAME,
+    subject: form.subject(first),
+    htmlBody: html,
+    body: `Hi ${first},\n\nHere's your app cost estimate:\n\n${data.app_summary}\n\nThis is a planning range based on typical market rates, not a quote from us. Web apps we've built: ${est.link}\n\nWant a real quote? Book a free 15-minute call: ${CONFIG.CALENDLY}\n\nThe Because Marketing team\n${CONFIG.SITE}`,
+  });
+}
+function appCost_(data) {
+  const RATE = [100, 149], WEEK = 40, UPKEEP = [0.15, 0.2];
+  const M = {
+    goal: { portal: [[260, 480], 'Give customers a login'], booking: [[200, 380], 'Take bookings'], quote: [[180, 340], 'Build quotes'], dashboard: [[220, 420], 'See the numbers'], internal: [[200, 400], 'Replace spreadsheets'] },
+    who: { one: [1, 'Just my team'], two: [1.25, 'My team and customers'], three: [1.5, 'Three or more groups'] },
+    look: { simple: [1, 'Clean and simple'], custom: [1.2, 'Fully custom'] },
+  };
+  const X = {
+    payments: [[30, 80], 'Payments'], alerts: [[15, 40], 'Email or text alerts'], files: [[15, 40], 'File uploads'], reports: [[30, 90], 'Reports'],
+    connect: [[30, 90], 'Connect another tool'], move: [[20, 70], 'Bring in old data'], ai: [[40, 120], 'AI assistant'],
+  };
+  const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const pick = {};
+  for (const k of Object.keys(M)) {
+    const v = String(data['app_' + k] || '');
+    if (!has(M[k], v)) return null;
+    pick[k] = M[k][v];
+  }
+  const extras = String(data.app_extras || '').split(',').filter(Boolean);
+  if (extras.some((x, i) => !has(X, x) || extras.indexOf(x) !== i)) return null;
+  const num = (k, lo, hi) => { const n = Number(data['app_' + k]); return n && isFinite(n) ? Math.min(hi, Math.max(lo, n)) : null; };
+  const save = num('save', 1, 80), pay = num('pay', 15, 150);
+  if (!save || !pay) return null;
+  const money = (n) => '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const time = (a, b) => {
+    if (b <= 36) return a === b ? `${a} month${a === 1 ? '' : 's'}` : `${a} to ${b} months`;
+    const y = [a, b].map((m) => Math.max(0.5, Math.round(m / 6) / 2));
+    return y[1] > 10 ? 'Over 10 years' : `${y[0]} to ${y[1]} years`;
+  };
+  const hours = [0, 1].map((i) => pick.goal[0][i] * pick.who[0] * pick.look[0] + extras.reduce((sum, x) => sum + X[x][0][i], 0));
+  const cost = hours.map((h, i) => Math.round((h * RATE[i]) / 500) * 500);
+  const weeks = hours.map((h) => Math.max(4, Math.round(h / WEEK)));
+  const up = cost.map((c, i) => Math.round((c * UPKEEP[i]) / 100) * 100);
+  const month = (save * pay * 52) / 12;
+  const range = `${money(cost[0])}–${money(cost[1])}`;
+  return {
+    range,
+    link: `${CONFIG.SITE}/services/app-development`,
+    rows: [
+      ['Typical market price', range],
+      ['Hours of work', `${Math.round(hours[0])} to ${Math.round(hours[1])}`],
+      ['Time to a first version', `${weeks[0]} to ${weeks[1]} weeks`],
+      ['Yearly upkeep after launch', `${money(up[0])}–${money(up[1])}`],
+      ['Saved time covers the build in', `${time(Math.ceil(cost[0] / month), Math.ceil(cost[1] / month))}, at ${save} hours a week and ${money(pay)} an hour`],
+      ['What it does first', pick.goal[1]],
+      ['Who signs in', pick.who[1]],
+      ['Design', pick.look[1]],
       ['Extras', extras.length ? extras.map((x) => X[x][1]).join(', ') : 'None'],
     ],
   };

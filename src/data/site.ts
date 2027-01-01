@@ -162,6 +162,7 @@ export const TOOLS = [
   { href: GRADER, name: 'Website Grader', blurb: 'Enter your web address. Get a grade and your top fixes.', icon: 'bolt' },
   { href: '/marketing-roi-calculator', name: 'Marketing ROI Calculator', blurb: 'True return with margin, repeat buyers and referrals.', icon: 'chart', group: 'Budget & brand' },
   { href: '/spend-calculator', name: 'Marketing Spend Calculator', blurb: 'How much should you invest? Get a budget range.', icon: 'dial', group: 'Budget & brand' },
+  { href: '/app-cost-calculator', name: 'App Cost Calculator', blurb: 'Portal, booking or dashboard? See what a custom web app costs.', icon: 'code', group: 'Budget & brand' },
   { href: PHONE_WORDS, name: 'Phone Number Spelling Tool', short: 'Phone Number Speller', blurb: 'What does your phone number spell? Find the words in it.', icon: 'phone', group: 'Budget & brand' },
   { href: '/marketing-channel-finder', name: 'Marketing Channel Finder', blurb: 'SEO, ads, social, mail or billboards? Find your best bet.', icon: 'magnet', group: 'Channels' },
   { href: '/website-cost-calculator', name: 'Website Cost Calculator', blurb: 'Pick your pages and features. See what they usually cost.', icon: 'tag', group: 'Website & SEO' },

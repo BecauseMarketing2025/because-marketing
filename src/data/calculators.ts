@@ -201,3 +201,17 @@ export const WEB_COST = {
   extras: { store: [30, 120], booking: [4, 10], tool: [12, 35], login: [25, 70], crm: [6, 20], move: [5, 20], language: [15, 40] },
   upkeep: { site: [50, 500], store: [300, 1000] },
 };
+
+// ---------- What does a custom web app cost? (/app-cost-calculator) ----------
+// Range = hours x hourly rate. Hours are our own estimates for a first version. Rate = Clutch's average for U.S. web development
+// companies ($100-$149/hour, clutch.co/web-developers/pricing, Jan 2027). Upkeep = the 15% to 20% of the build a year Goodfirms suggests for websites.
+// Agency only, like the others, and never our own prices. forms/Code.gs appCost_() has a copy: change both together.
+export const APP_COST = {
+  rate: [100, 149],
+  goal: { portal: [260, 480], booking: [200, 380], quote: [180, 340], dashboard: [220, 420], internal: [200, 400] },
+  who: { one: 1, two: 1.25, three: 1.5 },
+  look: { simple: 1, custom: 1.2 },
+  extras: { payments: [30, 80], alerts: [15, 40], connect: [30, 90], files: [15, 40], reports: [30, 90], move: [20, 70], ai: [40, 120] },
+  week: 40, // hours of work a week, for the timeline
+  upkeep: [0.15, 0.2], // share of the build price, each year
+};
