@@ -29,9 +29,13 @@ faq:
 <p>What we like about that verse is where Joshua stands when he says it. He tells the people in front of him to choose for themselves. Then he tells them what he has chosen. That's how we'd like to do this too.</p>
 <figure><img src="/blog/img/why-we-are-a-faith-based-marketing-company/four-answers.jpg" alt="Four questions and the Because behind each: why tell the hard truth, why put a guarantee in writing, why give so much away, and why not work with everyone" width="1800" height="1040" loading="lazy" decoding="async"><figcaption>Four questions, and the Because behind each one.</figcaption></figure>
 <h2>Faith shows up in the art, too</h2>
+<div class="art-side">
+<figure class="framed"><span><img src="/blog/img/why-we-are-a-faith-based-marketing-company/crown-of-thorns.jpg" alt="Drawing of Christ wearing the crown of thorns, by Stephen Ferguson" width="1100" height="1604" loading="lazy" decoding="async"></span><figcaption>Art by Stephen Ferguson.</figcaption></figure>
+<div>
 <p>Stephen Ferguson, our partner, draws and paints. Christ is a subject he comes back to. This is one of his pieces, and you can see more on <a href="/about/stephen-ferguson">his page</a>.</p>
-<figure class="tall"><img src="/blog/img/why-we-are-a-faith-based-marketing-company/crown-of-thorns.jpg" alt="Drawing of Christ wearing the crown of thorns, by Stephen Ferguson" width="1100" height="1604" loading="lazy" decoding="async"><figcaption>Art by Stephen Ferguson.</figcaption></figure>
 <p>The verse Stephen lives by is Matthew 5:16: "Let your light shine before others, so that they may see your good works and give glory to your Father who is in heaven." (ESV)</p>
+</div>
+</div>
 <h2>Why do we tell you the hard truth?</h2>
 <p>Because the truth puts a problem in the past. A lie puts it in the future.</p>
 <p>If your website isn't the problem, we'd rather say so than sell you a new one. If an idea won't work, you should hear it before you've paid for it. Those talks can be uncomfortable for a few minutes. Finding out a year later is worse.</p>
