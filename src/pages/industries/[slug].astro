@@ -10,6 +10,7 @@ import Sections from '../../components/rich/Sections.astro';
 import RelatedPosts from '../../components/rich/RelatedPosts.astro';
 import ClientProof from '../../components/rich/ClientProof.astro';
 import HvacHero from '../../components/art/HvacHero.astro';
+import BadgePicture from '../../components/BadgePicture.astro';
 import WorkCards from '../../components/rich/WorkCards.astro';
 import CheckForm from '../../components/tools/CheckForm.astro';
 import { CHECKS } from '../../data/checks';
@@ -29,7 +30,7 @@ const path = `/industries/${it.slug}`;
 const crumbs = [{ name: 'Industries', href: '/industries' }, { name: it.name, href: path }];
 const img = galImgs[`../../assets/gallery/${it.heroImg?.img ?? it.img}`]?.default;
 // Pages with a drawn hero of their own, in place of a picture.
-const HeroArt = ({ hvac: HvacHero } as Record<string, typeof HvacHero>)[it.slug];
+const HeroArt = ({ hvac: HvacHero, nonprofits: BadgePicture } as Record<string, typeof HvacHero>)[it.slug];
 const allSvc = [...SERVICES, ...MORE_SERVICE_PAGES.filter((m) => !SERVICES.some((s) => s.slug === m.slug)).map((m) => ({ href: `/services/${m.slug}`, name: m.name, icon: 'flame', blurb: m.description.split('.')[0] + '.' }))];
 const svcs = it.services.map((h) => allSvc.find((s) => s.href === h)).filter((s) => !!s);
 const others = INDUSTRIES.filter((x) => x.slug !== it.slug);
