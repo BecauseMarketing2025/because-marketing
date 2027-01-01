@@ -1,6 +1,7 @@
 ---
 title: "Brand Strategy on One Page: A Worksheet for Business Owners"
 date: 2026-12-19T13:45:00.000Z
+updated: 2027-01-01T20:00:00.000Z
 excerpt: "You don't need a 60-page brand book to have a brand strategy. You need clear answers to eight questions. Here's the one-page worksheet we use to get owners there."
 description: "A one-page brand strategy template for small business owners: eight questions covering audience, problem, promise, proof, personality, BECAUSE and messaging."
 categories: ["marketing-strategy", "getting-started"]
@@ -31,6 +32,7 @@ faq:
 <p>What do you do that competitors don't, or won't? Maybe you inspect before you quote, answer the phone on weekends or specialize in one kind of customer. If you can't name a difference, your customers can't either, and they'll default to price.</p>
 <h2>6. What's your BECAUSE?</h2>
 <p>Why does the business exist beyond making money? Your mission, your cause, the reason you started. It's the hardest question and the one that makes everything else feel human. Read <a href="/post/cause-marketing-examples">cause marketing examples that grew the business</a> for inspiration.</p>
+<!--clip why-do-i-exist | <p>Stuck on this one? Name the problem your customer has, then say how you’re the solution. Once you can finish “I exist because,” the rest of the page gets easier.</p>-->
 <h2>7. What's your personality?</h2>
 <p>If your brand were a person at a party, how would they talk? Pick three words, like "plain-spoken, warm, confident," and three it should never be, like "corporate, pushy, cute." These guide your copy, photos and social posts.</p>
 <h2>8. What's your core message?</h2>

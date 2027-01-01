@@ -1,7 +1,7 @@
 ---
 title: "Get Reviews...like NOW!"
 date: 2019-12-31T16:56:08.682Z
-updated: 2026-12-26T19:00:00.000Z
+updated: 2027-01-01T20:00:00.000Z
 excerpt: "TLDR; Care deeply about your online reputation and take action! Social proof produces one of the highest levels of conversion."
 description: "Social proof converts. Five ways to build your online reputation and get more Google and Yelp reviews from your customers, without gaming the system."
 categories: ["marketing-cheat-codes"]
@@ -34,6 +34,7 @@ faq:
 </ul>
 <p><em>We are also starting to learn just how deeply a negative review can deter a shopper. One study found that a medical practice could lose up to 360 patients a year with one poor review!</em></p>
 <blockquote><p>If you accept that our online reputation is of critical importance to your digital growth (and you should), there's a few things you can do to improve it. I preface this by saying that we should not practice manipulation of review systems, rather <strong>take an active role in asking every client to share an honest opinion</strong>!</p></blockquote>
+<!--clip small-companies-win-on-service | <p>The easiest review to get is the one a customer already wants to write. Stephen’s test: is your service good enough that people would take a picture with you, post it and tag you?</p>-->
 <h2>5 ways to get more reviews</h2>
 <p><strong>1) Claim your Google Business &amp; Yelp Business pages and develop them out.</strong> You'd be surprised how many fail to do this first step. Google will often list your business online without your awareness!</p>
 <p><strong>2) Give every client an easy way to reach you when something goes wrong.</strong> Unhappy clients usually feel helpless, and a public review can look like their only option. Put a direct phone number or email on every invoice and follow-up message, and answer it. Offer this to everyone, next to your review link and never in place of it. Google doesn't allow businesses to steer unhappy customers away from leaving a review. Bonus: when you fix the problem well, those customers may turn out to be your best clients.</p>

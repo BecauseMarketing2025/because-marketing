@@ -4,6 +4,7 @@
 //  - short:   Brandon's podcast clips on the Because Marketing YouTube channel (@BecauseMarketing).
 //             Only add a clip once it is public on YouTube (ids read from the channel's Shorts tab),
 //             or self-host it (the BE Growth Driven and Nothing Else Mattress clips, My First Client Quit).
+//             Stephen Ferguson's podcast and speaking clips are also this kind, with person: 'stephen'.
 //  - episode: full podcast interviews on other shows' YouTube channels (from data/press.ts).
 //  - explainer: explainer videos we built, self-hosted in public/gallery/explainers/. Also shown, grouped by style, on
 //             /services/explainer-videos (data/explainers.ts). The first ones there lead the page.
@@ -42,6 +43,8 @@ export interface Video {
   next: { href: string; label: string };
   show?: string;
   host?: string;
+  /** Who is talking in a podcast clip. Brandon unless it says otherwise. */
+  person?: 'stephen';
 }
 
 const GBS = 'Genuine Business Stories';
@@ -197,6 +200,110 @@ const FAM: Video[] = [
     points: ['One conversation can change how you run your business.', 'You can’t predict it, but you can expect it.'],
     next: { href: '/services/marketing-consulting', label: 'Marketing consulting' } },
 ].map((v) => ({ ...v, kind: 'short' as const, vertical: true, date: '2026-12-30', show: 'The FAM Podcast', host: 'Mark Kinsley' }));
+
+// Clips of our partner, Stephen Ferguson: his interview on Genuine Business Stories (episode 12) and his talk at Sleep Summit 2023.
+// The FAM, who ran the event, said we can post the talk. Their full recording is unlisted, so don't link or embed it.
+const STEPHEN = { kind: 'short' as const, vertical: true, date: '2027-01-01', person: 'stephen' as const };
+const SF_GBS: Video[] = [
+  { slug: 'im-not-going-to-sugarcoat-it', file: 'podcast/im-not-going-to-sugarcoat-it.mp4', poster: 'podcast-im-not-going-to-sugarcoat-it-tall.jpg', seconds: 57, title: 'I’m Not Going to Sugarcoat It',
+    summary: 'Stephen says corporate life is fake, and a startup doesn’t have time for that. His team reviews creative work every day, and the criticism comes fast and straight. Then they go get a beer.',
+    points: ['Fast, honest feedback saves time.', 'Creative review happens every day.', 'Hire people who can handle it.'],
+    next: { href: '/about/stephen-ferguson', label: 'Meet Stephen Ferguson' } },
+  { slug: 'stop-trying-to-be-the-best', file: 'podcast/stop-trying-to-be-the-best.mp4', poster: 'podcast-stop-trying-to-be-the-best-tall.jpg', seconds: 46, title: 'Stop Trying to Be the Best',
+    summary: 'Stephen’s grandmother told him there would always be a better baseball player and a better artist. Her advice was to stop trying to be the best at something and be great at everything. He says it’s why he’s so diverse.',
+    points: ['There’s always somebody better at one thing.', 'Being great at many things is its own advantage.'],
+    next: { href: '/about/stephen-ferguson', label: 'Meet Stephen Ferguson' } },
+  { slug: 'small-companies-win-on-service', file: 'podcast/small-companies-win-on-service.mp4', poster: 'podcast-small-companies-win-on-service-tall.jpg', seconds: 58, title: 'Small Companies Win on Service',
+    summary: 'Big companies lose something when they scale. A small company can overserve and make every customer feel special. Stephen’s measure: would someone take a picture with you, post it, tag you and brag about you?',
+    points: ['Service and uniqueness are how a startup beats a big company.', 'If customers brag about you, you’re doing it right.'],
+    next: { href: '/services/small-business-marketing', label: 'Small business marketing' } },
+  { slug: 'the-sunday-bar-shift', file: 'podcast/the-sunday-bar-shift.mp4', poster: 'podcast-the-sunday-bar-shift-tall.jpg', seconds: 53, title: 'The Shift Nobody Wanted',
+    summary: 'At Outback Steakhouse, Stephen asked for the Sunday bar shift because nobody came in to drink on Sundays. He filled 10 tables and a full bar himself, with a line of people waiting for his section, because he took care of them.',
+    points: ['The shift nobody wants can be the best one.', 'Treat people better than they expect, and they come back.'],
+    next: { href: '/about/stephen-ferguson', label: 'Meet Stephen Ferguson' } },
+  { slug: 'tulips-grow-in-it', file: 'podcast/tulips-grow-in-it.mp4', poster: 'podcast-tulips-grow-in-it-tall.jpg', seconds: 35, title: 'It’s Not All Daisies and Tulips',
+    summary: 'You need mentors, you need counsel and you need a little God in your life. Stephen on finding your path, moving toward it every day and remembering what tulips grow in.',
+    points: ['Find people who will give you counsel.', 'The hard part is often what makes it grow.'],
+    next: { href: '/about/stephen-ferguson', label: 'Meet Stephen Ferguson' } },
+  { slug: 'start-now', file: 'podcast/start-now.mp4', poster: 'podcast-start-now-tall.jpg', seconds: 46, title: 'You Just Need to Start',
+    summary: 'You don’t have to jump all in on day one, but you do have to start. Make a mood board, have AI chat organize your thoughts, and block time on your own calendar so nobody else can take it.',
+    points: ['Start with something small today.', 'Get the idea out of your head and written down.', 'Protect your time on the calendar.'],
+    next: { href: '/services/small-business-marketing', label: 'Small business marketing' } },
+  { slug: 'write-the-goal-down', file: 'podcast/write-the-goal-down.mp4', poster: 'podcast-write-the-goal-down-tall.jpg', seconds: 30, title: 'He Wrote It Down. Then It Happened.',
+    summary: 'Stephen writes down his goals every year. One year he wrote that he wanted to be on QVC. He says he never asked anybody, and it happened. It sold a million dollars over one weekend.',
+    points: ['Write your goals down every year.', 'Say them out loud.'],
+    next: { href: '/about/stephen-ferguson', label: 'Meet Stephen Ferguson' } },
+  { slug: 'speak-your-customers-language', file: 'podcast/speak-your-customers-language.mp4', poster: 'podcast-speak-your-customers-language-tall.jpg', seconds: 37, title: 'Speak Your Customer’s Language',
+    summary: 'Merchandising, marketing, logistics and sales each have a language of their own. Stephen learned to translate between them. The one to remember is your customer’s, because they don’t know yours.',
+    points: ['Every department speaks its own language.', 'Customers don’t know your industry’s words, so use theirs.'],
+    next: { href: '/services/small-business-marketing', label: 'Small business marketing' } },
+  { slug: 'talent-and-drive', file: 'podcast/talent-and-drive.mp4', poster: 'podcast-talent-and-drive-tall.jpg', seconds: 35, title: 'Two Words Define Success',
+    summary: 'Kobe couldn’t jump as high as Michael, and he wasn’t as big as LeBron. Stephen says he and Jerry Rice had enough talent to get there, and their drive took them farther.',
+    points: ['Talent gets you in the door.', 'Drive takes you farther.'],
+    next: { href: '/about/stephen-ferguson', label: 'Meet Stephen Ferguson' } },
+  { slug: 'why-do-i-exist', file: 'podcast/why-do-i-exist.mp4', poster: 'podcast-why-do-i-exist-tall.jpg', seconds: 36, title: 'Ask Yourself: Why Do I Exist?',
+    summary: 'Before the logo and the ads, Stephen says a small company has to answer one question: why do I exist? There’s a problem, and you’re a solution. Once you can finish “I exist because,” you can work out your brand.',
+    points: ['Name the problem, then say how you solve it.', 'Purpose comes before the brand.'],
+    next: { href: '/brand', label: 'Brand and logo design' } },
+  { slug: 'be-memorable', file: 'podcast/be-memorable.mp4', poster: 'podcast-be-memorable-tall.jpg', seconds: 55, title: 'I Don’t Want to Be Like Anybody',
+    summary: 'Stephen calls himself a blue ocean strategist: whatever you make or do, he wants to find what’s unique about you. He does the same with his work, his yard and even the way he painted his house.',
+    points: ['Look for what’s unique about you.', 'If everyone else is doing it, do something else.'],
+    next: { href: '/brand', label: 'Brand and logo design' } },
+  { slug: 'bring-it-back-brandon', file: 'podcast/bring-it-back-brandon.mp4', poster: 'podcast-bring-it-back-brandon-tall.jpg', seconds: 27, title: 'Brandon, Bring It Back, Bro',
+    summary: 'Stephen on working with Brandon: he finds things nobody else would have thought of, and now and then he has to be reminded that he just went 20 years into the future. Between them, they speak everybody’s language.',
+    points: ['One looks 20 years ahead, and one brings it back to what sells now.', 'Working back and forth is how the ideas get made.'],
+    next: { href: '/about', label: 'Meet the team' } },
+].map((v) => ({ ...v, ...STEPHEN, show: GBS, host: GBS_HOST }));
+const SF_SUMMIT: Video[] = [
+  { slug: 'pay-your-best-people-more', file: 'podcast/pay-your-best-people-more.mp4', poster: 'podcast-pay-your-best-people-more-tall.jpg', seconds: 53, title: 'Pay Your Best People More',
+    summary: 'You look at the P&L and see the salesperson took home more than you did. Stephen’s answer isn’t to claw it back. It’s the one expense that should go up. Help your people make more money, and they stop leaving.',
+    points: ['Sales pay is the line that should go up while the others go down.', 'Keep them, help them, teach them.'],
+    next: { href: '/services/sales-training', label: 'Sales training' } },
+  { slug: 'your-best-person-will-hit-a-wall', file: 'podcast/your-best-person-will-hit-a-wall.mp4', poster: 'podcast-your-best-person-will-hit-a-wall-tall.jpg', seconds: 48, title: 'Your Best Person Will Hit a Wall',
+    summary: 'Your top salesperson calls out of nowhere and says they’re done. Most owners either beg or say “I can replace you.” Stephen’s advice is to get there first: stay in touch, get to know who your people really are, and they’ll tell you what’s coming.',
+    points: ['Begging and “you’re replaceable” both come too late.', 'People tell you what’s wrong when you actually know them.', 'You’re in a people business.'],
+    next: { href: '/services/sales-training', label: 'Sales training' } },
+  { slug: 'the-interview-question', file: 'podcast/the-interview-question.mp4', poster: 'podcast-the-interview-question-tall.jpg', seconds: 35, title: 'The One Interview Question to Ask',
+    summary: 'Ask what their last boss told them to work on. Then ask what they did about it. Stephen explains how the second answer shows you whether someone is self-aware, coachable and trying to grow.',
+    points: ['“What has your boss told you to work on?”', '“What’d you do about it?” is the real question.', 'If they bring it up before you ask, that’s a good sign.'],
+    next: { href: '/services/sales-training', label: 'Sales training' } },
+  { slug: 'a-test-on-day-one', file: 'podcast/a-test-on-day-one.mp4', poster: 'podcast-a-test-on-day-one-tall.jpg', seconds: 47, title: 'Give New Hires a Test on Day One',
+    summary: 'When Stephen started at Outback Steakhouse, you had to know the entire menu on your first day. He still likes the idea: send new hires home with something to study. It shows them you take training seriously, and it shows you who’s driven.',
+    points: ['Send them home with something to learn.', 'It could be a short write-up on every competitor.', 'Driven people will say yes.'],
+    next: { href: '/services/sales-training', label: 'Sales training' } },
+  { slug: 'a-team-of-jerry-rices', file: 'podcast/a-team-of-jerry-rices.mp4', poster: 'podcast-a-team-of-jerry-rices-tall.jpg', seconds: 51, title: 'I Want a Team of Jerry Rices',
+    summary: 'Stephen tells his kids it takes two things to be successful: a level of talent, and drive. Jerry Rice wasn’t the most talented, but he was driven, self-aware, coachable and a team player. That’s who Stephen wants on his team.',
+    points: ['You need some talent in whatever you choose.', 'Drive is the more powerful half.', 'Look for self-aware, coachable and trustworthy.'],
+    next: { href: '/services/sales-training', label: 'Sales training' } },
+  { slug: 'send-them-home-early', file: 'podcast/send-them-home-early.mp4', poster: 'podcast-send-them-home-early-tall.jpg', seconds: 45, title: 'Send Them Home Early. Close It Yourself.',
+    summary: 'Stop trying to visit as many stores as possible. Spend one whole day working beside one person, send them home early to have dinner with their family, then close the store yourself and put your sales in their name.',
+    points: ['One full day with one person beats ten quick visits.', 'Show them you can still close.', 'Give a little love back, and they’ll love you more.'],
+    next: { href: '/services/sales-training', label: 'Sales training' } },
+  { slug: 'hire-better-than-your-number-one', file: 'podcast/hire-better-than-your-number-one.mp4', poster: 'podcast-hire-better-than-your-number-one-tall.jpg', seconds: 46, title: 'Hire Better Than Your Number One',
+    summary: '“They’ll fit right in here” isn’t a high enough bar. Stephen’s minimum is someone as good as the top person on the team, because he wants his number one challenged.',
+    points: ['Don’t hire to match your average.', 'As good as your number one is the minimum.', 'A new star gives your current star someone to beat.'],
+    next: { href: '/services/sales-training', label: 'Sales training' } },
+  { slug: 'hire-people-who-waited-tables', file: 'podcast/hire-people-who-waited-tables.mp4', poster: 'podcast-hire-people-who-waited-tables-tall.jpg', seconds: 32, title: 'Hire People Who Waited Tables',
+    summary: 'Customers pay for service, so Stephen hires people who’ve worked in it. Someone who has waited tables is humble, willing to get dirty and used to taking care of several people at once.',
+    points: ['Hire for service first.', 'Waiting tables teaches hustle and multitasking.'],
+    next: { href: '/services/sales-training', label: 'Sales training' } },
+  { slug: 'top-people-need-substance', file: 'podcast/top-people-need-substance.mp4', poster: 'podcast-top-people-need-substance-tall.jpg', seconds: 42, title: 'Top People Don’t Need Motivation',
+    summary: 'The people in the middle need motivation. The people at the top are already driven, and a pep talk won’t keep them. Teach them something they don’t know, or they’ll go and grow somewhere else.',
+    points: ['Save the motivational speech for the middle.', 'Keep changing what you teach and how you teach it.', 'Substance and relationship are what keep your best.'],
+    next: { href: '/services/sales-training', label: 'Sales training' } },
+  { slug: 'never-train-to-the-bottom', file: 'podcast/never-train-to-the-bottom.mp4', poster: 'podcast-never-train-to-the-bottom-tall.jpg', seconds: 30, title: 'Never Train to the Bottom',
+    summary: 'Stephen was told to train for the most basic person in the room. He does the opposite. He teaches at the highest level, because everyone in the room deserves the chance to learn it.',
+    points: ['Teach to your top people.', 'Everyone deserves the chance to learn at the highest level.'],
+    next: { href: '/services/sales-training', label: 'Sales training' } },
+  { slug: 'money-is-your-oxygen', file: 'podcast/money-is-your-oxygen.mp4', poster: 'podcast-money-is-your-oxygen-tall.jpg', seconds: 46, title: 'Money Is Oxygen. Who Are Your Lungs?',
+    summary: 'You can go three weeks without food and three days without water, but only three minutes without oxygen. In business, money is the oxygen. Stephen asks who your lungs are. His answer is the people who work for you.',
+    points: ['Money keeps the business alive.', 'Your people are the ones who bring it in.'],
+    next: { href: '/services/sales-training', label: 'Sales training' } },
+  { slug: 'teach-me', file: 'podcast/teach-me.mp4', poster: 'podcast-teach-me-tall.jpg', seconds: 26, title: 'Want Them to Learn It? Have Them Teach It.',
+    summary: 'Stephen’s favorite way to teach is to have you teach him. Give your advanced and mid-level people a section of the training to run. They learn it deeper, and the rest of the team sees what they can do.',
+    points: ['Hand over a section of the training.', 'People learn a thing better when they have to teach it.'],
+    next: { href: '/services/sales-training', label: 'Sales training' } },
+].map((v) => ({ ...v, ...STEPHEN, show: 'Sleep Summit 2023', host: 'The FAM' }));
 
 const slugify = (s: string) => s.toLowerCase().replace(/[’'.!()&]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const EP_SLUGS: Record<string, string> = {
@@ -394,9 +501,11 @@ const EXPLAINERS: Video[] = [
     points: ['Takes the product apart to show what’s inside.', 'Each layer is labeled with the job it does.'], next: EXP },
 ].map((v) => ({ ...v, kind: 'explainer' as const, date: '2026-12-28' }));
 
-export const VIDEOS: Video[] = [...EXPLAINERS, ...COMMERCIALS, ...CLIENT_COMMERCIALS, ...SHORTS, ...BGD, ...NEM, ...FAM, ...EPISODE_VIDEOS, ...FILMS];
+export const VIDEOS: Video[] = [...EXPLAINERS, ...COMMERCIALS, ...CLIENT_COMMERCIALS, ...SHORTS, ...BGD, ...NEM, ...FAM, ...SF_GBS, ...SF_SUMMIT, ...EPISODE_VIDEOS, ...FILMS];
 export const KIND_LABEL: Record<VideoKind, string> = { short: 'Podcast clip', episode: 'Full interview', film: 'Client film', explainer: 'Explainer video', commercial: 'Commercial' };
 /** Address of a self-hosted video, from the site root. */
+/** Kind label for one video: Stephen's Sleep Summit clips come from a talk, not a podcast. */
+export const labelOf = (v: Video) => (v.show === 'Sleep Summit 2023' ? 'Speaking clip' : KIND_LABEL[v.kind]);
 export const filePath = (v: Video) => (v.file!.startsWith('/') ? v.file! : `/gallery/${v.file}`);
 
 export const ytThumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -405,6 +514,8 @@ export const cardImg = (v: Video) => (v.kind === 'short' ? `/videos/cards/${v.sl
 export const shareImg = (v: Video) => (v.kind === 'short' ? `/videos/cards/${v.slug}.jpg` : cardImg(v));
 export const thumbUrl = (v: Video, origin: string) => { const s = shareImg(v); return s.startsWith('http') ? s : `${origin}${s}`; };
 /** The full episode a podcast clip was cut from. */
+/** Brandon's clips only: Stephen's full episode isn't on the site (see FULL_SF). */
+export const FULL_SF = 'https://www.youtube.com/watch?v=T3H2lz8DjFQ';
 export const fullEpisode = (v: Video) => (v.show === 'BE Growth Driven' ? EP_SLUGS.jRul8kyRx4g : v.show === 'Nothing Else Mattress' ? EP_SLUGS.GIwJ6sBqCWo : v.show === 'The FAM Podcast' ? EP_SLUGS['viC-hqRPtmk'] : FULL_GBS);
 export const embedUrl = (v: Video) => (v.youtube ? `https://www.youtube-nocookie.com/embed/${v.youtube}` : undefined);
 export const isoDuration = (s: number) => `PT${Math.floor(s / 60) ? `${Math.floor(s / 60)}M` : ''}${s % 60 ? `${s % 60}S` : ''}` || 'PT0S';

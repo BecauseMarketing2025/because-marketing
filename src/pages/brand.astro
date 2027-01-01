@@ -13,6 +13,7 @@ import LogoMotion from '../components/LogoMotion.astro';
 import { sharePicture } from '../lib/og';
 import brandImg from '../assets/services/brand.jpg';
 import QuickAnswer from '../components/rich/QuickAnswer.astro';
+import PersonVideos from '../components/PersonVideos.astro';
 import ServiceFilm from '../components/ServiceFilm.astro';
 import RelatedPosts from '../components/rich/RelatedPosts.astro';
 import BrandBook from '../components/BrandBook.astro';
@@ -81,6 +82,10 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Houst
   <BrandBook />
 
   <ServiceFilm slug="your-brand-is-more-than-a-logo" kicker="Watch: 1 minute 48 seconds" title={'Cover up your logo. <span class="fire-text">Still look like you?</span>'} text="Try it with your last ad, your homepage and an estimate. Brandon shows you how the test works, and how our own guidelines keep everything looking like one company." />
+
+  <PersonVideos kicker="In Stephen’s words" title={'Know why you exist. <span class="fire-text">Then draw the logo.</span>'}
+    lead="Two short clips from our partner, Stephen Ferguson, on the questions to answer before anybody designs anything."
+    slugs={['why-do-i-exist', 'be-memorable']} />
 
   <section class="section section--line">
     <div class="wrap">

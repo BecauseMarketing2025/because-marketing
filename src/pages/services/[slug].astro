@@ -165,6 +165,7 @@ const ld = [
   )}
 
   {s.clips && <PersonVideos {...s.clips} />}
+  {s.stephenClips && <PersonVideos id="stephen-clips" tight {...s.stephenClips} />}
   {s.check && !s.checkFirst && <CheckForm kind={s.check} />}
   {s.sections && <Sections sections={s.sections} />}
   {s.process && <Steps {...s.process} />}

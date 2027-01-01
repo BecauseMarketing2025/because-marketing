@@ -12,6 +12,7 @@ import BedheadSister from '../components/BedheadSister.astro';
 import PersonCard from '../components/PersonCard.astro';
 import brandon from '../assets/brandon-bain-circle.png';
 import stephen from '../assets/bedhead/stephen-ferguson.png';
+import PersonVideos from '../components/PersonVideos.astro';
 import Press from '../components/Press.astro';
 import { EPISODES, INTERVIEW, thumb } from '../data/press';
 import { SITE, STATS, PROFILE_GROUPS } from '../data/site';
@@ -108,6 +109,10 @@ const ld = [{
       </PersonCard>
     </div>
   </section>
+
+  <PersonVideos id="from-stephen" tight kicker="From our partner" title={'Start with <span class="fire-text">why you exist.</span>'}
+    lead="Stephen Ferguson on finding your purpose, why small companies win on service and what it’s like to work with Brandon."
+    slugs={['why-do-i-exist', 'small-companies-win-on-service', 'bring-it-back-brandon']} />
 
   <Press />
 

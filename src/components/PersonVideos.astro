@@ -1,23 +1,28 @@
 ---
-// Podcast clips on a person's page or a service page: three show as one large and two beside it, any others in even rows. Each title card links to the video's watch page;
+// Podcast and speaking clips on a person's page, About or a service page: three show as one large and two beside it, any others in even rows, and a single clip sits beside its heading. Each title card links to the video's watch page;
 // the script opens the tall player over the page instead. No <video> tag or YouTube player loads until someone presses play.
-import { VIDEOS, KIND_LABEL, cardImg, clock, embedUrl, filePath } from '../data/videos';
+import { VIDEOS, labelOf, cardImg, clock, embedUrl, filePath } from '../data/videos';
 import { u } from '../data/url';
-interface Props { kicker: string; title: string; lead: string; slugs: string[] }
-const { kicker, title, lead, slugs } = Astro.props;
+interface Props { kicker: string; title: string; lead: string; slugs: string[]; id?: string; tight?: boolean }
+// Two sets on one page need different ids.
+const { kicker, title, lead, slugs, id = 'videos', tight = false } = Astro.props;
 const vids = slugs.map((s) => {
   const v = VIDEOS.find((x) => x.slug === s);
   if (!v || v.kind !== 'short') throw new Error(`Podcast clip not found in data/videos.ts: ${s}`);
   return v;
 });
 const rows = [vids.slice(0, 3), vids.slice(3)].filter((r) => r.length);
-const shows = [...new Set(vids.map((v) => v.show))].join(' and ');
+const shows = [...new Set(vids.map((v) => `${labelOf(v)}s from ${v.show}`))].join(' and ').replace(/(Podcast clips from .*?) and Podcast clips from/, '$1 and');
+const who = vids.every((v) => v.person === 'stephen') ? { name: 'Stephen', href: '/videos#stephen' } : { name: 'Brandon', href: '/videos#short' };
+const one = vids.length === 1;
 ---
-<section class="section pv" id="videos" aria-labelledby="pv-title">
+<section class:list={[tight ? 'section--tight' : 'section', 'pv', { 'pv--one': one }]} id={id} aria-labelledby={`${id}-title`}>
   <div class="wrap">
-    <p class="kicker">{kicker}</p>
-    <h2 class="h2" id="pv-title" set:html={title} />
-    <p class="lead">{lead}</p>
+    <div class="pv__head">
+      <p class="kicker">{kicker}</p>
+      <h2 class="h2" id={`${id}-title`} set:html={title} />
+      <p class="lead">{lead}</p>
+    </div>
     {rows.map((row, r) => <ul class:list={['pv__list', { 'pv__list--even': r > 0 || row.length < 3 }]} style={`--n:${row.length}`}>
       {row.map((v, i) => (
         <li>
@@ -32,7 +37,7 @@ const shows = [...new Set(vids.map((v) => v.show))].join(' and ');
         </li>
       ))}
     </ul>)}
-    <p class="pv__more">{KIND_LABEL.short}s from {shows}. <a href={u('/videos#short')}>Watch all of Brandon’s clips</a>.</p>
+    <p class="pv__more">{shows}. <a href={u(who.href)}>Watch all of {who.name}’s clips</a>.</p>
   </div>
   <dialog class="pv__dlg" aria-label="Video">
     <button class="pv__x" type="button" aria-label="Close video">&times;</button>
@@ -72,6 +77,9 @@ const shows = [...new Set(vids.map((v) => v.show))].join(' and ');
   .pv .h2 { margin-bottom: 18px; } .pv .lead { margin: 0; }
   .pv__list { list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: 24px clamp(20px, 2.4vw, 32px); align-items: start; }
   .pv__list:not(.pv__list--even) li:first-child { grid-row: span 2; }
+  /* One clip: words on the left, the card on the right. */
+  .pv--one .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 0 clamp(28px, 5vw, 72px); align-items: center; }
+  .pv--one .pv__head { grid-row: span 2; } .pv--one .pv__list { margin-top: 0; } .pv--one .pv__more { margin-top: 14px; font-size: 15px; }
   .pv__list--even { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
   .pv__list + .pv__list { margin-top: clamp(28px, 3vw, 40px); }
   .pv__card { display: block; color: inherit; text-decoration: none; }
@@ -94,7 +102,7 @@ const shows = [...new Set(vids.map((v) => v.show))].join(' and ');
   .pv__box :global(video), .pv__box :global(iframe) { width: 100%; height: 100%; display: block; border: 0; }
   .pv__x { position: absolute; right: 0; top: -52px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #f6f2ec; color: #140700; font: 700 26px/1 var(--body); cursor: pointer; }
   .pv__x:focus-visible { outline: 3px solid var(--fire-3); outline-offset: 3px; }
-  @media (max-width: 900px) { .pv__list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .pv__list:not(.pv__list--even) li:first-child { grid-row: auto; grid-column: 1 / -1; } }
+  @media (max-width: 900px) { .pv--one .wrap, .pv--one .pv__list { grid-template-columns: minmax(0, 1fr) !important; } .pv--one .pv__list { margin-top: 28px; } .pv__list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .pv__list:not(.pv__list--even) li:first-child { grid-row: auto; grid-column: 1 / -1; } }
   @media (max-width: 560px) { .pv__list { grid-template-columns: minmax(0, 1fr); } }
   @media (prefers-reduced-motion: reduce) { .pv__img img, .pv__play { transition: none; } }
 </style>
