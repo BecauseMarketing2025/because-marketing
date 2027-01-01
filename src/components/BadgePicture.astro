@@ -1,0 +1,9 @@
+---
+// Five people standing on our round badge: see-through, so it sits straight on the dark page with no frame.
+import { Image } from 'astro:assets';
+import badge from '../assets/gallery/celebrate-badge.webp';
+---
+<Image class="badge-pic" src={badge} alt="Five happy people seen from above, arms raised, standing on the round Because Marketing badge" widths={[480, 760, 1100, 1400]} sizes="(max-width: 960px) 88vw, 540px" loading="eager" fetchpriority="high" decoding="async" />
+<style>
+  .badge-pic { display: block; width: 100%; max-width: 540px; height: auto; margin-inline: auto; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 90, 20, .26), transparent 72%); }
+</style>

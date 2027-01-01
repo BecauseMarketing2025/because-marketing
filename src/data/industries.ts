@@ -736,7 +736,8 @@ export const INDUSTRIES: Industry[] = [
     name: 'Nonprofits & Causes',
     icon: 'flame',
     img: 'medical-bridges-home.jpg',
-    heroImg: { img: 'celebrate-logo.jpg', alt: 'Five people looking up with their arms raised, standing around the Because Marketing phoenix logo' },
+    // The page top shows BadgePicture.astro; this is the version for shared links.
+    heroImg: { img: 'celebrate-badge-share.jpg', alt: 'Five happy people standing on the round Because Marketing badge' },
     title: 'Nonprofit Marketing Agency | Websites, Fundraising & Cause Marketing',
     description: 'Nonprofit marketing that grows donors and volunteers: websites with easy giving, storytelling video, email, Google Ad Grants and cause-marketing partnerships.',
     headline: 'Turn supporters into <em>a movement.</em>',
