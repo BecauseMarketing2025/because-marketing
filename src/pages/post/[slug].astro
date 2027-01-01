@@ -244,6 +244,31 @@ const ld = [{
 
 <script>
   // Clips inside a post play where their picture is.
+  // Songs inside a post: the cover plays and pauses in place, one song at a time. Without JavaScript it opens the song book.
+  const covers = [...document.querySelectorAll<HTMLAnchorElement>('[data-song]')];
+  if (covers.length) {
+    const player = new Audio(); let on: HTMLAnchorElement | null = null;
+    const show = () => covers.forEach((c) => {
+      const live = c === on && !player.paused;
+      c.classList.toggle('is-on', live); c.setAttribute('aria-pressed', String(live));
+      if (c !== on) c.style.removeProperty('--at');
+    });
+    ['play', 'pause', 'ended'].forEach((n) => player.addEventListener(n, show));
+    player.addEventListener('timeupdate', () => on?.style.setProperty('--at', `${(player.currentTime / (player.duration || 1)) * 100}%`));
+    covers.forEach((c) => {
+      c.setAttribute('role', 'button'); c.setAttribute('aria-pressed', 'false');
+      const toggle = (e: Event) => {
+        e.preventDefault();
+        if (on === c && !player.paused) return player.pause();
+        if (on !== c) { on = c; player.src = c.dataset.song || ''; }
+        player.play().catch(() => { if (player.error) location.href = c.href; });
+      };
+      c.addEventListener('click', toggle);
+      c.addEventListener('keydown', (e) => { if (e.key === ' ') toggle(e); });
+    });
+    // A video started on the page stops the song.
+    document.addEventListener('play', (e) => { if (e.target instanceof HTMLVideoElement && !e.target.muted) player.pause(); }, true);
+  }
   document.querySelectorAll<HTMLAnchorElement>('[data-clip]').forEach((a) => a.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
@@ -399,6 +424,26 @@ const ld = [{
   @media (max-width: 700px) {
     .prose :global(.art-side) { grid-template-columns: 1fr; }
     .prose :global(figure.framed) { max-width: 280px; margin-inline: auto; }
+  }
+  /* Songs inside a post: square covers with a play button and a progress line. */
+  .prose :global(ul.songs) { list-style: none; margin: 1.6em 0 2em; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.2vw, 26px); }
+  .prose :global(.songs li) { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; font-size: 15px; line-height: 1.5; }
+  .prose :global(.songs li::before) { content: none; }
+  .prose :global(.songs strong) { margin-top: 6px; color: var(--ink); font: 800 18px/1.2 var(--display); }
+  .prose :global(.songs li > a:last-child) { margin-top: auto; align-self: start; }
+  .prose :global(.songs__play) { position: relative; display: block; overflow: hidden; border-radius: 12px; border: 1px solid var(--line); }
+  .prose :global(.songs__play img) { display: block; width: 100%; height: auto; aspect-ratio: 1; margin: 0; border: 0; border-radius: 0; object-fit: cover; }
+  .prose :global(.songs__play i) { position: absolute; right: 12px; bottom: 14px; width: 52px; aspect-ratio: 1; border-radius: 50%; background: var(--fire); box-shadow: 0 8px 24px rgba(0, 0, 0, .6); transition: transform .3s var(--ease-out); }
+  .prose :global(.songs__play i::after) { content: ''; position: absolute; left: 39%; top: 30%; width: 31%; height: 40%; background: #140700; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .prose :global(.songs__play.is-on i::after) { left: 34%; width: 32%; clip-path: polygon(0 0, 36% 0, 36% 100%, 0 100%, 0 0, 64% 0, 100% 0, 100% 100%, 64% 100%, 64% 0); }
+  .prose :global(.songs__play b) { position: absolute; left: 0; bottom: 0; height: 5px; width: var(--at, 0%); background: var(--fire); }
+  .prose :global(.songs__play:hover i) { transform: scale(1.08); }
+  .prose :global(.songs__play:focus-visible) { outline: 3px solid var(--fire-3); outline-offset: 3px; }
+  @media (max-width: 620px) {
+    .prose :global(ul.songs) { grid-template-columns: 1fr; }
+    .prose :global(.songs li) { display: grid; grid-template-columns: 124px minmax(0, 1fr); column-gap: 16px; grid-template-rows: auto auto 1fr; }
+    .prose :global(.songs__play) { grid-row: 1 / 4; align-self: start; }
+    .prose :global(.songs__play i) { width: 44px; right: 8px; bottom: 10px; }
   }
   /* A clip inside a post: play button on the tall poster, then the video takes its place. */
   .prose :global(.clip) { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: var(--radius-lg); background: linear-gradient(140deg, rgba(255, 106, 19, .1), transparent 55%), var(--bg-2); grid-template-columns: minmax(0, 250px) minmax(0, 1fr); }
