@@ -1,10 +1,10 @@
 ---
 // A lantern hung in an oak tree at night. The bars of its window make a cross.
-// verse: adds a small plate with Joshua 24:15 under the lantern.
+// verse: adds a small plate with two lines of a verse under the lantern, and its reference below the picture.
 import { getImage } from 'astro:assets';
 import night from '../../assets/about-hero/night.webp';
-interface Props { verse?: boolean }
-const { verse = false } = Astro.props;
+interface Props { verse?: { lines: [string, string]; cite: string } }
+const { verse } = Astro.props;
 const bg = await getImage({ src: night, width: night.width, format: 'webp', quality: 82 });
 const H = verse ? 819 : 716;
 const [X, Y] = [356, 392]; // middle of the light
@@ -41,11 +41,11 @@ const ray = (r: number, n: number, w: number) => Array.from({ length: n }, (_, i
       </g>
       <path d="M264 529H340" stroke="#ffae2b" stroke-width="5" stroke-linecap="round" />
     </g>
-    {verse && <g><rect x="52" y="660" width="536" height="120" rx="16" fill="#0b0a0c" stroke="#fbe3c0" stroke-width="4" /><text class="fa__v" x="320" y="711" text-anchor="middle" fill="#fbe3c0">“As for me and my house,</text><text class="fa__v" x="320" y="752" text-anchor="middle" fill="#ffc24d">we will serve the <tspan style="font-variant-caps:small-caps">Lord</tspan>.”</text></g>}
+    {verse && <g><rect x="52" y="660" width="536" height="120" rx="16" fill="#0b0a0c" stroke="#fbe3c0" stroke-width="4" /><text class="fa__v" x="320" y="711" text-anchor="middle" fill="#fbe3c0">“{verse.lines[0]}</text><text class="fa__v" x="320" y="752" text-anchor="middle" fill="#ffc24d">{verse.lines[1]}”</text></g>}
   </g>
   <rect x="8" y="8" width="624" height={H - 16} rx="28" fill="none" stroke="#0b0a0c" stroke-width="8" /><rect x="3" y="3" width="634" height={H - 6} rx="32" fill="none" stroke="#fbe3c0" stroke-width="5" />
 </svg>
-{verse && <p class="fa__ref">Joshua 24:15 (ESV)</p>}
+{verse && <p class="fa__ref">{verse.cite}</p>}
 <style>
   .fa { display: block; width: 100%; max-width: 500px; height: auto; margin-inline: auto; }
   .fa__v { font: 900 31px/1 var(--display); font-stretch: 108%; }
