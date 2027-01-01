@@ -159,7 +159,6 @@ const process = [
       <p class="statement__text statement__text--name" data-words>We are<br />Because Marketing</p>
       <!-- The story of the name (Brandon, Dec 31: "best video yet"). It follows the line that says the name. -->
       <div class="statement__film" data-reveal>
-        <p class="statement__film-t">Why we’re called <span class="fire-text">Because Marketing</span></p>
         <ExplainerPlayer slug="why-were-called-because-marketing" />
       </div>
     </div>
@@ -649,7 +648,6 @@ const process = [
   /* All four lines share one size, measure and leading; the gap between them is about half a line. */
   .statement__text + .statement__text { margin-top: .7em; }
   .statement__film { width: min(100%, 1040px, max(320px, (100svh - 400px) * 1.7778)); /* fits between the strip and the flames */ margin-top: clamp(56px, 7vw, 110px); }
-  .statement__film-t { margin: 0 0 clamp(18px, 2vw, 28px); font: 800 clamp(22px, 2.6vw, 38px)/1.15 var(--display); font-stretch: 104%; text-wrap: balance; }
   /* The name, the last two words, stays lit in the fire gradient. */
   .statement__text--name :global(.sw.on:nth-last-child(-n+2)) { background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
   /* Unlit words only dim (no shrinking), so the word spacing stays even while it lights up. */
