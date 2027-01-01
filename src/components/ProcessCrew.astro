@@ -84,4 +84,5 @@ const label = (c: Who[]) => `Cartoon of ${c.length > 1 ? `${c.slice(0, -1).map((
     /* Steps stacked down the page (reduced motion, no script, very short screens): the team stands above the list. */
     :global(.proc:not(.is-live)) .crew, :global(.proc--v) .crew { height: var(--crew); --team: min((var(--crew) - 56px) / 1.14, 31cqw); }
   }
+  @media (min-width: 700px) and (max-width: 960px) { .crew { --team: min((var(--crew) + var(--node) / 2 - 78px) / 1.14, 31cqw); } }
 </style>
