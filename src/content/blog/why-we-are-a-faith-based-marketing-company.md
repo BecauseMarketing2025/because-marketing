@@ -10,7 +10,7 @@ video: "why-we-are-a-faith-based-marketing-company"
 keywords: ["faith-based marketing company", "christian owned marketing agency", "christian marketing agency", "christian owned business houston", "faith based marketing agency"]
 takeaways:
   - "Because Marketing is Christian-owned. Our beliefs shape how we treat people and how we do business."
-  - "You don't have to share our faith to work with us. You'll be treated the same way."
+  - "Whatever drives you, know that you'll be treated with the highest care."
   - "Honesty comes before the sale, and our guarantee is in writing."
   - "We're looking for partners, not customers."
 faq:
