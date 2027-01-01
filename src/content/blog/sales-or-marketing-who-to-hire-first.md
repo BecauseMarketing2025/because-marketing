@@ -1,6 +1,7 @@
 ---
 title: "Sales or Marketing: Which Should You Hire First?"
 date: 2026-12-31T21:30:00.000Z
+updated: 2027-01-01T20:00:00.000Z
 excerpt: "You have one hire left. A closer or a marketer? The answer is sitting in your last 30 days of calls. Here's how to read it before you post the job."
 description: "Should a small business hire sales or marketing first? Use a simple 30-day test: few leads means marketing, plenty of leads but few sales means sales."
 categories: ["marketing-strategy", "getting-started"]
@@ -73,6 +74,7 @@ faq:
 <li>You'd be glad if someone else did the selling.</li>
 </ul>
 <p>Look for someone who listens more than they talk. And write your process down before their first day. If it only lives in your head, your new hire is guessing.</p>
+<!--clip the-interview-question | <p>When you interview that salesperson, ask what their last boss told them to work on. Then ask what they did about it. The second answer tells you who’s coachable.</p>-->
 <h2>Before you hire anyone, fix these three things</h2>
 <p>They cost little, and they make either hire work better.</p>
 <ol>

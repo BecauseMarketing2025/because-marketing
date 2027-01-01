@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CTA from '../../components/CTA.astro';
 import Icon from '../../components/Icon.astro';
-import { VIDEOS, KIND_LABEL, thumbUrl, embedUrl, isoDuration, clock, cardImg, shareImg, fullEpisode, filePath, type Video } from '../../data/videos';
+import { VIDEOS, KIND_LABEL, thumbUrl, embedUrl, isoDuration, clock, cardImg, shareImg, fullEpisode, FULL_SF, labelOf, filePath, type Video } from '../../data/videos';
 import { SITE } from '../../data/site';
 import { u, canonical } from '../../data/url';
 
@@ -19,14 +19,15 @@ const img = (x: Video) => { const s = cardImg(x); return s.startsWith('http') ? 
 const thumb = thumbUrl(v, SITE.canonical);
 const fileUrl = v.file ? `${SITE.canonical}${filePath(v)}` : undefined;
 const more = [...VIDEOS.filter((x) => x.kind === v.kind && x.show === v.show && x.slug !== v.slug), ...VIDEOS.filter((x) => x.kind === v.kind && x.show !== v.show), ...VIDEOS.filter((x) => x.kind !== v.kind)].slice(0, 6);
-const kicker = KIND_LABEL[v.kind] + (v.show ? ` · ${v.show}` : '');
+const sf = v.person === 'stephen';
+const kicker = labelOf(v) + (v.show ? ` · ${v.show}` : '');
 const ld = [{
   '@context': 'https://schema.org', '@type': 'VideoObject',
   name: v.title, description: v.summary, thumbnailUrl: [thumb], uploadDate: `${v.date}T12:00:00-06:00`,
   duration: isoDuration(v.seconds),
   ...(v.youtube ? { embedUrl: embedUrl(v), url: canonical(path) } : { contentUrl: fileUrl, url: canonical(path) }),
   ...(v.kind === 'film' || v.kind === 'explainer' || v.kind === 'commercial' ? { creator: { '@type': 'Organization', name: 'Because Marketing', url: SITE.canonical } } : {}),
-  ...(v.kind === 'short' || v.kind === 'episode' ? { actor: { '@type': 'Person', name: 'Brandon Bain', url: canonical('/about/brandon-bain') } } : {}),
+  ...(v.kind === 'short' || v.kind === 'episode' ? { actor: sf ? { '@type': 'Person', name: 'Stephen Ferguson', url: canonical('/about/stephen-ferguson') } : { '@type': 'Person', name: 'Brandon Bain', url: canonical('/about/brandon-bain') } } : {}),
   publisher: { '@type': 'Organization', name: 'Because Marketing', logo: { '@type': 'ImageObject', url: `${SITE.canonical}/logo.png` } },
 }];
 const desc = `${v.summary.length > 150 ? v.summary.slice(0, 147).replace(/\s\S*$/, '') + '…' : v.summary}`;
@@ -43,14 +44,15 @@ const desc = `${v.summary.length > 150 ? v.summary.slice(0, 147).replace(/\s\S*$
         )}
       </figure>
       <div class="watch__body">
-        <p class="watch__meta"><span>{KIND_LABEL[v.kind]}</span><span>{clock(v.seconds)}</span>{v.host && <span>{v.host}</span>}</p>
+        <p class="watch__meta"><span>{labelOf(v)}</span><span>{clock(v.seconds)}</span>{v.host && <span>{v.host}</span>}</p>
         <p class="watch__sum">{v.summary}</p>
         {v.points && <ul class="watch__pts">{v.points.map((p) => <li>{p}</li>)}</ul>}
         {v.kind === 'film' && <p class="watch__credit">Made with our sister company, Bedhead Marketing. {v.next.href !== '/services/video-production' && <>See our <a href={u('/services/video-production')}>Houston video production</a>.</>}</p>}
         {v.kind === 'explainer' && <p class="watch__credit">{v.sister && <>Made with our sister company, Bedhead Marketing. </>}Want one like this? See our <a href={u('/services/explainer-videos')}>explainer video service</a>.</p>}
         {v.kind === 'commercial' && v.sister && <p class="watch__credit">Made with our sister company, Bedhead Marketing. <a href={u('/commercials')}>See more commercials and how we make them</a>.</p>}
         {v.kind === 'commercial' && !v.sister && <p class="watch__credit">The person and the voice in this video were made with AI. The artwork on the products is ours. <a href={u('/commercials')}>See how we make commercials</a>.</p>}
-        {v.kind === 'short' && <p class="watch__credit">From Brandon’s interview on {v.show}. <a href={u(`/videos/${fullEpisode(v)}`)}>Watch the full episode</a>.</p>}
+        {sf && <p class="watch__credit">From <a href={u('/about/stephen-ferguson')}>Stephen Ferguson’s</a> {v.show === 'Sleep Summit 2023' ? <>talk at Sleep Summit 2023, hosted by The FAM.</> : <>interview on {v.show}, episode 12. <a href={FULL_SF} target="_blank" rel="noopener">Watch the full episode on YouTube</a>.</>}</p>}
+        {v.kind === 'short' && !sf && <p class="watch__credit">From Brandon’s interview on {v.show}. <a href={u(`/videos/${fullEpisode(v)}`)}>Watch the full episode</a>.</p>}
         <div class="btn-row"><a class="btn btn--fire" href={u(v.next.href)}>{v.next.label} <Icon name="arrow" /></a><a class="btn btn--ghost" href={u('/videos')}>All videos</a></div>
       </div>
     </div>
@@ -62,7 +64,7 @@ const desc = `${v.summary.length > 150 ? v.summary.slice(0, 147).replace(/\s\S*$
         {more.map((x) => (
           <li><a class="vcard" href={u(`/videos/${x.slug}`)}>
             <span class="vcard__img"><img src={img(x)} alt="" loading="lazy" decoding="async" width="480" height="360" /><i>{clock(x.seconds)}</i></span>
-            <small>{KIND_LABEL[x.kind]}</small><strong>{x.title}</strong>
+            <small>{labelOf(x)}</small><strong>{x.title}</strong>
           </a></li>
         ))}
       </ul>

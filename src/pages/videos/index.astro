@@ -8,27 +8,28 @@ import { u, canonical } from '../../data/url';
 const path = '/videos';
 const img = (v: Video) => { const s = cardImg(v); return s.startsWith('http') ? s : u(s); };
 const crumbs = [{ name: 'Videos', href: path }];
-const groups: { kind: VideoKind; title: string; lead: string }[] = [
+const groups: { kind: VideoKind; title: string; lead: string; id?: string; person?: string }[] = [
   { kind: 'explainer', title: 'Explainer videos', lead: 'Animated videos that make a product, a program or a process easy to understand.' },
   { kind: 'commercial', title: 'Commercials', lead: 'Short ads for Suave, Skechers, Spring Air and our own shop.' },
-  { kind: 'short', title: 'Podcast clips', lead: 'One-minute lessons from Brandon’s interviews on Genuine Business Stories, BE Growth Driven, Nothing Else Mattress and The FAM Podcast: niches, pricing, sales, teams, AI and building a business you still like running.' },
+  { kind: 'short', title: 'Brandon’s podcast clips', lead: 'One-minute lessons from Brandon’s interviews on Genuine Business Stories, BE Growth Driven, Nothing Else Mattress and The FAM Podcast: niches, pricing, sales, teams, AI and building a business you still like running.' },
+  { kind: 'short', id: 'stephen', person: 'stephen', title: 'Stephen’s clips', lead: 'Our partner, Stephen Ferguson, on hiring, training and keeping good salespeople, from his talk at Sleep Summit 2023, plus stories and advice from his interview on Genuine Business Stories.' },
   { kind: 'episode', title: 'Full interviews', lead: 'Long-form podcast conversations with Brandon Bain on marketing, sales and growing a brand.' },
   { kind: 'film', title: 'Client films', lead: 'Product films, 3D animation and social video, made with our sister company, Bedhead Marketing.' },
 ];
 const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Because Marketing videos', itemListElement: VIDEOS.map((v, i) => ({ '@type': 'ListItem', position: i + 1, url: canonical(`/videos/${v.slug}`), name: v.title })) }];
 ---
-<Base title="Marketing Videos: Explainers, Podcast Clips & Client Films" description="Watch Because Marketing videos: explainer videos, short marketing and business lessons from founder Brandon Bain, full podcast interviews, and product films and 3D animation made for clients." path={path} crumbs={crumbs} jsonLd={ld}>
+<Base title="Marketing Videos: Explainers, Podcast Clips & Client Films" description="Watch Because Marketing videos: explainer videos, short marketing and business lessons from Brandon Bain and Stephen Ferguson, full podcast interviews, and product films and 3D animation made for clients." path={path} crumbs={crumbs} jsonLd={ld}>
   <PageHero kicker="Videos" title="Watch, learn, <em>catch fire.</em>" lead="Explainer videos, quick lessons from the podcast circuit, full interviews with Brandon Bain, and the films we make for brands. Every video has its own page with a summary and key points." crumbs={crumbs}>
     <div class="btn-row" data-reveal style="--d:3"><a class="btn btn--fire" href="#short">Start with the clips <Icon name="arrow" /></a><a class="btn btn--ghost" href="https://www.youtube.com/@BecauseMarketing" target="_blank" rel="noopener">Our YouTube channel</a></div>
   </PageHero>
   {groups.map((g) => (
-    <section class="section--tight" id={g.kind}>
+    <section class="section--tight" id={g.id ?? g.kind}>
       <div class="wrap">
-        <p class="kicker">{KIND_LABEL[g.kind]}s</p>
+        <p class="kicker">{g.person ? 'Podcast and speaking clips' : `${KIND_LABEL[g.kind]}s`}</p>
         <h2 class="h2">{g.title}</h2>
-        <p class="muted" style="max-width:640px">{g.lead}{g.kind === 'film' && <> Want one for your business? See our <a href={u('/services/video-production')}>Houston video production</a>.</>}{g.kind === 'explainer' && <> <a href={u('/services/explainer-videos')}>Compare the styles and plan yours</a>.</>}{g.kind === 'commercial' && <> <a href={u('/commercials')}>See how we build one</a>.</>}</p>
+        <p class="muted" style="max-width:640px">{g.lead}{g.kind === 'film' && <> Want one for your business? See our <a href={u('/services/video-production')}>Houston video production</a>.</>}{g.kind === 'explainer' && <> <a href={u('/services/explainer-videos')}>Compare the styles and plan yours</a>.</>}{g.kind === 'commercial' && <> <a href={u('/commercials')}>See how we build one</a>.</>}{g.person && <> <a href={u('/about/stephen-ferguson')}>Meet Stephen</a>.</>}</p>
         <ul class="vgrid">
-          {VIDEOS.filter((v) => v.kind === g.kind).map((v) => (
+          {VIDEOS.filter((v) => v.kind === g.kind && v.person === g.person).map((v) => (
             <li><a class="vcard" href={u(`/videos/${v.slug}`)}>
               <span class="vcard__img"><img src={img(v)} alt="" loading="lazy" decoding="async" width="480" height="360" /><i>{clock(v.seconds)}</i></span>
               <small>{v.show ?? KIND_LABEL[v.kind]}</small><strong>{v.title}</strong>

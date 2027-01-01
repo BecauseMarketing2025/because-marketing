@@ -14,6 +14,7 @@ import NonprofitPlan from '../../components/tools/NonprofitPlan.astro';
 import CheckForm from '../../components/tools/CheckForm.astro';
 import { CHECKS } from '../../data/checks';
 import PackageBuilder from '../../components/tools/PackageBuilder.astro';
+import { VIDEOS, clock, filePath, labelOf } from '../../data/videos';
 import { SITE } from '../../data/site';
 import { u, canonical, wixImg } from '../../data/url';
 
@@ -33,7 +34,17 @@ const { p, more, newer, older } = Astro.props as { p: Post; more: Post[]; newer?
 const headings: { depth: number; slug: string; text: string }[] = [];
 const seen = new Map<string, number>();
 const decode = (s: string) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&rsquo;/g, "'").trim();
-const html = (p.body ?? '').replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_m, d: string, inner: string) => {
+// <!--clip slug | words--> in a post puts a vertical clip in our fire frame, with those words beside it. The picture links to the
+// clip's own page; the script at the bottom plays it in place.
+const attr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const body = (p.body ?? '').replace(/<!--clip ([a-z0-9-]+) \| ([\s\S]*?)-->/g, (_m, slug: string, words: string) => {
+  const v = VIDEOS.find((x) => x.slug === slug);
+  if (!v?.poster || !v.file) throw new Error(`Clip not found in data/videos.ts: ${slug}`);
+  const who = v.person === 'stephen' ? ['Stephen Ferguson', '/about/stephen-ferguson'] : ['Brandon Bain', '/about/brandon-bain'];
+  const pic = u(`/videos/thumbs/${v.poster}`);
+  return `<aside class="art-side clip" aria-label="Video: ${attr(v.title)}"><figure class="framed"><span><a href="${u(`/videos/${slug}`)}" data-clip="${u(filePath(v))}" data-clip-poster="${pic}" data-clip-name="${attr(v.title)}" aria-label="Play ${attr(v.title)}, ${clock(v.seconds)}"><img src="${pic}" alt="" width="720" height="1280" loading="lazy" decoding="async"><i aria-hidden="true"></i></a></span><figcaption>${clock(v.seconds)} with sound</figcaption></figure><div><p class="clip__k">${labelOf(v)} · ${v.show}</p><p class="clip__t">${v.title}</p>${words.trim()}<p class="clip__by">That’s <a href="${u(who[1])}">${who[0]}</a>${v.person === 'stephen' ? ', our partner' : ''}. <a href="${u(`/videos/${slug}`)}">More about this clip</a>.</p></div></aside>`;
+});
+const html = body.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_m, d: string, inner: string) => {
   const text = decode(inner);
   let slug = text.toLowerCase().replace(/['’"]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
   const n = seen.get(slug) ?? 0; seen.set(slug, n + 1); if (n) slug += `-${n}`;
@@ -232,6 +243,16 @@ const ld = [{
 </Base>
 
 <script>
+  // Clips inside a post play where their picture is.
+  document.querySelectorAll<HTMLAnchorElement>('[data-clip]').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const v = document.createElement('video');
+    v.controls = true; v.playsInline = true; v.poster = a.dataset.clipPoster || ''; v.src = a.dataset.clip || '';
+    v.setAttribute('aria-label', a.dataset.clipName || 'Video');
+    a.replaceWith(v); v.focus({ preventScroll: true }); v.play().catch(() => {});
+  }));
+
   const post = document.querySelector<HTMLElement>('[data-post]');
   const prose = document.querySelector<HTMLElement>('[data-prose]');
   if (post && prose) {
@@ -379,6 +400,18 @@ const ld = [{
     .prose :global(.art-side) { grid-template-columns: 1fr; }
     .prose :global(figure.framed) { max-width: 280px; margin-inline: auto; }
   }
+  /* A clip inside a post: play button on the tall poster, then the video takes its place. */
+  .prose :global(.clip) { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: var(--radius-lg); background: linear-gradient(140deg, rgba(255, 106, 19, .1), transparent 55%), var(--bg-2); grid-template-columns: minmax(0, 250px) minmax(0, 1fr); }
+  .prose :global(.clip a[data-clip]) { position: relative; display: block; }
+  .prose :global(.clip figure.framed img), .prose :global(.clip figure.framed video) { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; margin: 0; padding: 0; border: 0; border-radius: 4px; background: #000; }
+  .prose :global(.clip a[data-clip] i) { position: absolute; left: 50%; top: 50%; width: 64px; aspect-ratio: 1; margin: -32px 0 0 -32px; border-radius: 50%; background: var(--fire); box-shadow: 0 10px 30px rgba(0, 0, 0, .6); transition: transform .3s var(--ease-out); }
+  .prose :global(.clip a[data-clip] i::after) { content: ''; position: absolute; left: 39%; top: 30%; width: 31%; height: 40%; background: #140700; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .prose :global(.clip a[data-clip]:hover i) { transform: scale(1.08); }
+  .prose :global(.clip a[data-clip]:focus-visible) { outline: 3px solid var(--fire-3); outline-offset: 3px; }
+  .prose :global(.clip__k) { margin: 0 0 8px; color: var(--fire-3); font: 700 12px/1.4 var(--body); letter-spacing: .08em; text-transform: uppercase; }
+  .prose :global(.clip__t) { margin: 0 0 12px; color: var(--ink); font: 850 clamp(22px, 2.2vw, 28px)/1.15 var(--display); }
+  .prose :global(.clip__by) { font-size: .9em; color: var(--ink-2); }
+  @media (max-width: 760px) { .prose :global(.clip) { grid-template-columns: 1fr; } }
   .prose :global(figure.pair) { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
   .prose :global(figure.pair figcaption) { grid-column: 1 / -1; }
   .prose :global(a:hover) { color: var(--fire-4); }

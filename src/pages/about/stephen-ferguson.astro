@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import PersonHero from '../../components/PersonHero.astro';
 import PersonPath from '../../components/PersonPath.astro';
 import PersonQuote from '../../components/PersonQuote.astro';
+import PersonVideos from '../../components/PersonVideos.astro';
 import PersonVerse from '../../components/PersonVerse.astro';
 import ArtWall from '../../components/ArtWall.astro';
 import PersonTricks from '../../components/PersonTricks.astro';
@@ -57,6 +58,10 @@ const ld = [{
 
   <PersonPath kicker="His career" title={'He’s done every job <span class="fire-text">in the store.</span>'} stops={stops} />
 
+  <PersonVideos kicker="In his own words" title={'Be great <span class="fire-text">at everything.</span>'}
+    lead="Stephen on his grandmother’s advice, the bar shift nobody wanted, writing down his goals and why he doesn’t want to be like anybody."
+    slugs={['stop-trying-to-be-the-best', 'the-sunday-bar-shift', 'be-memorable', 'write-the-goal-down', 'talent-and-drive', 'tulips-grow-in-it']} />
+
   <PersonQuote quote="Make it better than it has to be." note="Stephen’s favorite quote" />
 
   <section class="section" aria-labelledby="why-title">
@@ -77,6 +82,10 @@ const ld = [{
       </div>
     </div>
   </section>
+
+  <PersonVideos id="on-stage" kicker="On stage" title={'Take care of <span class="fire-text">your people.</span>'}
+    lead="At Sleep Summit 2023, Stephen talked about the people who keep a business breathing: how to hire them, pay them and keep them."
+    slugs={['money-is-your-oxygen', 'pay-your-best-people-more', 'your-best-person-will-hit-a-wall', 'send-them-home-early', 'hire-better-than-your-number-one', 'a-team-of-jerry-rices']} />
 
   <section class="section off" aria-labelledby="off-title">
     <div class="wrap">

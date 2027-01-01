@@ -17,6 +17,8 @@ export type ServicePage = {
   film?: { slug: string; kicker: string; title: string; text: string };
   /** Podcast clips of Brandon on this subject, shown after "What you get". */
   clips?: { kicker: string; title: string; lead: string; slugs: string[] };
+  /** A second set, of our partner Stephen Ferguson, shown right after `clips`. */
+  stephenClips?: { kicker: string; title: string; lead: string; slugs: string[] };
   work?: string[]; // case study slugs to show under "Recent work"
   /** Case studies shown as large cards right under the hero (replaces "Recent work"). Can include unlisted case studies. */
   showcase?: { title: string; lead: string; slugs: string[] };
@@ -311,6 +313,7 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: 'sales-training',
     clips: { kicker: 'In Brandon’s words', title: 'Listen first. <span class="fire-text">Then sell.</span>', lead: 'Three short clips on earning a customer’s trust before you ask for the sale.', slugs: ['first-seek-to-understand', 'dont-just-take-the-order', 'you-have-to-earn-the-customer'] },
+    stephenClips: { kicker: 'In Stephen’s words', title: 'Hire drive. <span class="fire-text">Train to the top.</span>', lead: 'Our partner, Stephen Ferguson, was Mattress Firm’s number-one salesperson and has trained more than 40,000 others. Here’s how he interviews, trains and keeps good people.', slugs: ['never-train-to-the-bottom', 'the-interview-question', 'a-test-on-day-one', 'hire-people-who-waited-tables', 'teach-me', 'top-people-need-substance'] },
     film: { slug: 'sales-training-explainer', kicker: 'Watch: 44 seconds', title: 'Is your team throwing <span class="fire-text">the fish back?</span>',
       text: 'Your phone is ringing, but the sales aren’t coming in. Here’s what winging it costs you, and how we help your team ask, listen and close.' },
     name: 'Sales Training',

@@ -1,6 +1,7 @@
 ---
 title: "How to Improve Your Sales Skills: A Practical Guide for Business Owners"
 date: 2026-12-25T15:40:00.000Z
+updated: 2027-01-01T20:00:00.000Z
 excerpt: "Most small business owners never trained in sales, yet they're the best salesperson the company has. Here are the eight skills that matter most, the questions to ask, and a 30-minute weekly practice plan."
 description: "How to improve your sales skills as a business owner: the 8 skills that matter, discovery questions to ask, a weekly practice plan and how to measure progress."
 categories: ["marketing-strategy", "getting-started"]
@@ -62,6 +63,7 @@ faq:
 <li><strong>Write new discovery questions</strong> based on what buyers told you that week.</li>
 <li><strong>Score the week:</strong> calls, proposals, closes and follow-ups sent.</li>
 </ul>
+<!--clip teach-me | <p>Have someone on your team run part of the weekly practice. People learn a skill deeper when they have to teach it, and everyone else sees what they can do.</p>-->
 <h2>How do you measure sales improvement?</h2>
 <table>
 <thead><tr><th>Metric</th><th>What it tells you</th></tr></thead>

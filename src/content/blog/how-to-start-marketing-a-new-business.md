@@ -1,6 +1,7 @@
 ---
 title: "How to Start Marketing a New Business: A 90-Day Plan"
 date: 2026-12-20T13:30:00.000Z
+updated: 2027-01-01T20:00:00.000Z
 excerpt: "New business, small budget, no idea where to begin? Here's a step-by-step 90-day plan for marketing a new small business, in the order that actually brings in customers."
 description: "How to start marketing a new business: a practical 90-day plan covering your customer, brand basics, website, Google Business Profile, reviews, first campaigns and budget."
 categories: ["getting-started", "marketing-strategy"]
@@ -20,6 +21,7 @@ faq:
     a: "Tell everyone you know, build a complete Google Business Profile, ask every customer for a review and a referral, join local groups and partner with complementary businesses. These cost time, not cash."
 ---
 <p>Opening a business is the easy part. Getting the phone to ring is the hard part. If you're wondering how to start marketing a new business, here's a 90-day plan that puts things in the right order, so you don't spend your first $5,000 on ads before anyone can find you.</p>
+<!--clip start-now | <p>You don’t have to jump all in on day one, but you do have to start. Get the idea out of your head, then block time on your own calendar so nobody else can take it.</p>-->
 <h2>Before day one: get clear</h2>
 <h3>1. Pick one best customer</h3>
 <p>Not "anyone who needs X." Who buys most often, pays best and refers others? Write down where they live, what they worry about and what they type into Google when they need you.</p>

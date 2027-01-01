@@ -397,6 +397,7 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: 'small-business-marketing',
+    stephenClips: { kicker: 'In Stephen’s words', title: 'Small is <span class="fire-text">the advantage.</span>', lead: 'Three short clips from our partner, Stephen Ferguson, on getting started, outserving the big companies and talking like your customers do.', slugs: ['small-companies-win-on-service', 'start-now', 'speak-your-customers-language'] },
     name: 'Small Business Marketing',
     title: 'Small Business Marketing Company | Because Marketing',
     description:

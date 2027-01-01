@@ -1,6 +1,7 @@
 ---
 title: "A Simple Sales Process That Turns More Leads into Customers"
 date: 2026-12-19T18:20:00.000Z
+updated: 2027-01-01T20:00:00.000Z
 excerpt: "Most small businesses don't need more leads. They need to close more of the ones they already get. Here's a simple, repeatable sales process any team can use."
 description: "A simple small business sales process: respond fast, qualify, diagnose, present, handle objections and follow up, with tips to raise your close rate."
 categories: ["marketing-strategy", "marketing-cheat-codes"]
@@ -46,5 +47,6 @@ faq:
 </ul>
 <h2>Give first</h2>
 <p>The most powerful sales tool I know is generosity: useful advice, an honest recommendation, even when it means sending someone elsewhere. We wrote about it in <a href="/post/reciprocal-selling-as-a-cost-of-client-acquisition">reciprocal selling</a>.</p>
+<!--clip the-sunday-bar-shift | <p>A slow Sunday shift at Outback Steakhouse turned into 10 full tables and a line of people waiting for his section. He didn’t do it with a script. He took care of people and treated them better than they expected.</p>-->
 <p>What would a few more points of close rate be worth to you? Plug it into the <a href="/marketing-roi-calculator">Marketing ROI Calculator</a>. If you'd like help building the process, scripts and coaching for your team, see our <a href="/services/sales-training">sales training service</a>.</p>
 <p>Sharpen each step: <a href="/post/how-to-improve-sales-skills">how to improve your sales skills</a>, <a href="/post/how-to-handle-sales-objections">how to handle sales objections</a> and <a href="/post/how-to-follow-up-with-leads">how to follow up with leads</a>. Longer sales cycle? Read <a href="/post/marketing-for-industrial-companies">marketing for industrial companies</a>.</p>

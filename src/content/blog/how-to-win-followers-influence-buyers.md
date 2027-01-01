@@ -1,7 +1,7 @@
 ---
 title: "How to Win Followers & Influence Buyers"
 date: 2021-10-14T11:25:17.012Z
-updated: 2026-12-19T12:00:00.000Z
+updated: 2027-01-01T20:00:00.000Z
 excerpt: "Sure, the book written in 1936 is old, but a lot of lessons Carnegie preaches in \"How to Win Friends and Influence People\" absolutely still apply!"
 description: "Dale Carnegie's lessons still apply online. How to build trust with your audience through blogs, video, forums, social media and live events."
 categories: ["marketing-strategy", "marketing-cheat-codes"]
@@ -39,6 +39,7 @@ faq:
 <li><strong>Social Media:</strong> Engaging the audience on social media can take many forms. A great way to start a spark is to bring up a newsworthy question that relates to your business and ask for (feedback, help, ideas, contribution). People love to be a part of solving large problems, but be careful not to look incompetent. Also, try not to be to inwardly focused like "Which logo do you like better?". A more interesting way to approach this is, "<em>When you were choosing your logo and torn between two, how did you decide? Pictures &amp; stories please</em>!"</li>
 <li><strong>Live Events:</strong> Take a poll from your audience about "4 things we are going to do on our live cast" and follow-through. A big way to engage the audience is to allow them to participate in the generation of the content.</li>
 </ul>
+<!--clip speak-your-customers-language | <p>Trust gets harder to build when people can’t follow what you’re saying. Your customers don’t know your industry’s words, so use theirs.</p>-->
 <h2>Six Ways to Make People Like You</h2>
 <ol>
 <li><strong>Become genuinely interested in other people.</strong> "You can make more friends in two months by being interested in them, than in two years by making them interested in you." The only way to make quality, lasting friendships is to learn to be genuinely interested in them and their interests.</li>

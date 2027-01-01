@@ -1,6 +1,7 @@
 ---
 title: "What Does a Branding Agency Do? Brand Strategy, Identity and More"
 date: 2026-12-20T14:00:00.000Z
+updated: 2027-01-01T20:00:00.000Z
 excerpt: "A branding agency does more than design a logo. Here's what a branding agency actually delivers, how the process works and how to tell if you need one or just a designer."
 description: "What does a branding agency do? Brand strategy, naming, logo and visual identity, brand guidelines and rollout explained, plus branding agency vs. graphic designer and what to ask before hiring."
 categories: ["marketing-strategy"]
@@ -30,6 +31,7 @@ faq:
 <li><strong>Rollout.</strong> Website, signage, vehicles, uniforms, social templates, sales materials.</li>
 </ol>
 <p>Read more in <a href="/post/brand-identity-more-than-a-logo">your brand is more than a logo</a>, and see our <a href="/brand">brand and logo design</a> work.</p>
+<!--clip be-memorable | <p>This is the strategy part in plain words. Before anyone draws a logo, somebody has to find what’s unique about you, and then have the nerve to build the brand around it.</p>-->
 <h2>Branding agency vs. graphic designer</h2>
 <table>
 <thead><tr><th></th><th>Branding agency</th><th>Graphic designer</th></tr></thead>
