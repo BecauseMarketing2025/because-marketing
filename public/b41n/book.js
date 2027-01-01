@@ -49,10 +49,10 @@ const MOSAIC = [
   'die-your-hero', 'the-air-i-breathe', 'no-ifs-left-to-give', 'grew-my-heart-in-two', 'steal-this-song', 'haunted-house', 'cold-shoulder', 'wrong-answers-only',
   'you-are-my-person', 'singles', 'ima-need-a-minute', 'leave-room-for-jesus', 'i-dont-deserve-you', 'my-own-worst-enemy', 'one-act-of-kindness-inspires-another', 'lifes-a-dash',
   'hard-times', 'let-go-on-bad-behavior', 'a-love-that-never-was', 'montgomery', 'her-problem', 'hard-way-home', 'she-makes-miracles', 'you-just-might-miss-it',
-  'wabi-sabi', 'lovin-me-the-hard-way', 'the-one-you-feed-two-wolves', 'fix-me', 'retrospective-song', 'you-first', 'f-e-a-r', 'addicted-to-the-hurt',
+  'wabi-sabi', 'lovin-me-the-hard-way', 'the-one-you-feed-two-wolves', 'fix-me', 'heaven-bound', 'you-first', 'f-e-a-r', 'addicted-to-the-hurt',
   'gods-plan', 'blood-and-bones', 'force-of-nature', 'porch-light-gospels', 'valentines-day', 'thank-god-for-exs', 'jose-cuervo-was-a-friend-of-mine', 'feel-better',
   'make-love-last-forever', 'dont-let-the-door-hit-ya', 'dead-to-rights', 'someone-else-on-the-beach', 'permanent-reminder', 'whatever-it-takes-part-1', 'hero-out-of-me', 'apathetic',
-  'lifes-not-fair-but-its-still-good', 'f-e-a-r', 'someone-else-on-the-beach', 'everything-i-never-knew-i-always-wanted', 'lovin-me-the-hard-way', 'unapologetic', 'dont-say-i-didnt-warn-you', 'whatever-it-took-part-2',
+  'lifes-not-fair-but-its-still-good', 'f-e-a-r', 'oceans-away', 'everything-i-never-knew-i-always-wanted', 'lovin-me-the-hard-way', 'unapologetic', 'dont-say-i-didnt-warn-you', 'whatever-it-took-part-2',
 ];
 const wall = () => `<div class="wall grid">${MOSAIC.map((id, i) => {
   const c = cols.find((x) => x.id === id), t = esc(c ? c.name : byId[id].title), again = MOSAIC.indexOf(id) < i;
