@@ -1,0 +1,107 @@
+---
+// App cost calculator: /app-cost-calculator. Hours x hourly rate = a market price range (APP_COST in data/calculators.ts), never our own prices.
+import { drop } from '../../data/drop';
+import { u } from '../../data/url';
+import { APP_COST } from '../../data/calculators';
+import EmailResults from '../calc/EmailResults.astro';
+const goals = [
+  ['portal', 'Give customers a login', 'Customers check status, files and history themselves, so your team answers fewer “where are we?” calls.'],
+  ['booking', 'Take bookings', 'People pick a service and a time, and your rules decide what’s open. If a standard booking tool fits, buy it instead.'],
+  ['quote', 'Build quotes', 'Your pricing rules go in once. Then a quote takes minutes and comes out the same way every time.'],
+  ['dashboard', 'See the numbers', 'One screen pulls in what you check every morning, so nobody builds the report by hand.'],
+  ['internal', 'Replace spreadsheets', 'Everyone works from the same live record. No more “final_v7” in somebody’s inbox.'],
+];
+const qs = [
+  { k: 'who', q: 'Who will sign in?', o: [['one', 'Just my team'], ['two', 'My team and customers'], ['three', 'Three or more groups']], on: 'two' },
+  { k: 'look', q: 'How should it look?', o: [['simple', 'Clean and simple'], ['custom', 'Fully custom']], on: 'simple' },
+];
+const extras = [['payments', 'Payments'], ['alerts', 'Email or text alerts'], ['files', 'File uploads'], ['reports', 'Reports'], ['connect', 'Connect another tool'], ['move', 'Bring in old data'], ['ai', 'AI assistant']];
+---
+<section class="ac" aria-labelledby="app-cost-calculator">
+  <h2 id="app-cost-calculator" class="sr-only">App cost calculator</h2>
+  <div class="calc ac__calc" data-ac data-m={JSON.stringify(APP_COST)}>
+    <form class="calc__form card" onsubmit="return false">
+      <fieldset><legend>What should your app do for you first?</legend><div class="seg" data-drop={drop(goals.map((g) => g[1]))}>
+        {goals.map(([v, l, tip], i) => <><input type="radio" name="ac-goal" id={`ac-goal-${v}`} value={v} data-i="goal" data-tip={tip} checked={i === 0} /><label for={`ac-goal-${v}`}>{l}</label></>)}
+      </div><p class="ac__tip" data-o="tip" aria-live="polite">{goals[0][2]}</p></fieldset>
+      {qs.map((f) => (
+        <fieldset><legend>{f.q}</legend><div class="seg" data-drop={drop(f.o.map((o) => o[1]))}>
+          {f.o.map(([v, l]) => <><input type="radio" name={`ac-${f.k}`} id={`ac-${f.k}-${v}`} value={v} data-i={f.k} checked={v === f.on} /><label for={`ac-${f.k}-${v}`}>{l}</label></>)}
+        </div></fieldset>
+      ))}
+      <fieldset><legend>Anything extra? Pick all you need.</legend><div class="seg" data-drop>
+        {extras.map(([v, l]) => <><input type="checkbox" name="ac-extra" id={`ac-x-${v}`} value={v} data-x /><label for={`ac-x-${v}`}>{l}</label></>)}
+      </div></fieldset>
+      <input type="hidden" data-i="extras" value="" />
+      <div class="field"><label for="ac-save">Hours it would save your team each week <output data-o="save">20</output></label><input class="range" id="ac-save" type="range" min="1" max="80" step="1" value="20" data-i="save" /></div>
+      <div class="field"><label for="ac-pay">What an hour of their time costs you <output data-o="pay">$40</output></label><input class="range" id="ac-pay" type="range" min="15" max="150" step="5" value="40" data-i="pay" /></div>
+    </form>
+    <div class="calc__res" aria-live="polite">
+      <p class="kicker">Typical market price</p>
+      <p class="calc__big ac__big" data-o="range"></p>
+      <ul class="calc__rows">
+        <li><span>Hours of work</span><span data-o="hours"></span></li>
+        <li><span>Time to a first version</span><span data-o="weeks"></span></li>
+        <li><span>Yearly upkeep after launch</span><span data-o="upkeep"></span></li>
+        <li><span>Saved time covers the build in</span><span data-o="back"></span></li>
+      </ul>
+      <a class="btn btn--fire" href={u('/services/app-development#app-plan')}>Get an app plan</a>
+      <p class="calc__note">A planning range for a web app, not a quote and not our price list. It multiplies our own estimate of the hours for a first version by the $100 to $149 an hour that <a href="https://clutch.co/web-developers/pricing" target="_blank" rel="noopener">Clutch</a> lists as average for U.S. web development companies. The timeline assumes about {APP_COST.week} hours of work a week. Upkeep uses the 15% to 20% of the build price a year that <a href="https://www.goodfirms.co/resources/website-construction-cost-survey" target="_blank" rel="noopener">Goodfirms</a> suggests for websites.</p>
+    </div>
+  </div>
+  <EmailResults name="app-estimate" from="[data-ac]" prefix="app_" title="Email me my estimate" note="Get this range and what it’s based on. Optional." />
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-ac]');
+  if (root) {
+    type Two = [number, number];
+    const M = JSON.parse(root.dataset.m!) as { rate: Two; goal: Record<string, Two>; who: Record<string, number>; look: Record<string, number>; extras: Record<string, Two>; week: number; upkeep: Two };
+    const on = (k: string) => root.querySelector<HTMLInputElement>(`[data-i="${k}"]:checked`)!;
+    const at = (k: string) => root.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+    const o = (k: string) => root.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+    const $ = (x: number) => '$' + x.toLocaleString('en-US');
+    // forms/Code.gs appCost_() has the same wording: months up to three years, then years.
+    const time = (a: number, b: number) => {
+      if (b <= 36) return a === b ? `${a} month${a === 1 ? '' : 's'}` : `${a} to ${b} months`;
+      const y = [a, b].map((m) => Math.max(0.5, Math.round(m / 6) / 2));
+      return y[1] > 10 ? 'Over 10 years' : `${y[0]} to ${y[1]} years`;
+    };
+    const calc = () => {
+      const extras = [...root.querySelectorAll<HTMLInputElement>('[data-x]:checked')].map((x) => x.value);
+      at('extras').value = extras.join(',');
+      const hours = [0, 1].map((i) => M.goal[on('goal').value][i] * M.who[on('who').value] * M.look[on('look').value] + extras.reduce((sum, x) => sum + M.extras[x][i], 0));
+      const [lo, hi] = hours.map((h, i) => Math.round((h * M.rate[i]) / 500) * 500);
+      const save = +at('save').value, pay = +at('pay').value, month = (save * pay * 52) / 12;
+      const weeks = hours.map((h) => Math.max(4, Math.round(h / M.week)));
+      const up = [lo * M.upkeep[0], hi * M.upkeep[1]].map((x) => Math.round(x / 100) * 100);
+      o('range').textContent = `${$(lo)}–${$(hi)}`;
+      o('hours').textContent = `${Math.round(hours[0])} to ${Math.round(hours[1])}`;
+      o('weeks').textContent = `${weeks[0]} to ${weeks[1]} weeks`;
+      o('upkeep').textContent = `${$(up[0])}–${$(up[1])}`;
+      o('back').textContent = time(Math.ceil(lo / month), Math.ceil(hi / month));
+      o('tip').textContent = on('goal').dataset.tip!;
+      o('save').textContent = String(save);
+      o('pay').textContent = $(pay);
+      for (const r of [at('save'), at('pay')]) r.style.setProperty('--p', `${((+r.value - +r.min) / (+r.max - +r.min)) * 100}%`);
+    };
+    root.addEventListener('input', calc); root.addEventListener('change', calc); calc();
+  }
+</script>
+<style>
+  .ac__big { font-size: clamp(28px, 4vw, 54px); white-space: nowrap; margin-bottom: 14px; }
+  .ac__tip { margin: 12px 0 0; font-size: 15px; color: var(--muted); }
+  /* Side by side, both boxes are the same height on every step. The result tiles take up the extra room. */
+  @media (min-width: 901px) {
+    .ac__calc { align-items: stretch; }
+    .ac .calc__form { display: flex; flex-direction: column; }
+    .ac .calc__form :global(.cstep__nav) { margin-top: auto; }
+    .ac .calc__res { position: relative; top: 0; display: flex; flex-direction: column; }
+    .ac .calc__rows { flex: 1; grid-auto-rows: 1fr; }
+    .ac .calc__rows li { justify-content: center; }
+    .ac .calc__rows li span:last-child { font-size: clamp(20px, 1.8vw, 27px); }
+    .ac .calc__res .btn { align-self: flex-start; }
+  }
+  .ac .calc__res .btn { color: #140700; text-decoration: none; }
+  .ac__calc ul { list-style: none; padding: 0; }
+  .ac__calc li { margin: 0; }
+</style>

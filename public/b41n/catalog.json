@@ -269,6 +269,24 @@
     "video": "d12b1c_903b005b7f0e4d898b965793d198ce93/720p"
    },
    {
+    "id": "heaven-bound",
+    "title": "Heaven Bound",
+    "voice": "Male",
+    "tags": [
+     "Country"
+    ],
+    "story": "A worn-out man who has spent his whole life trying to believe prays out loud, and finds he was never left to walk it alone.",
+    "style": "Driving faith-country anthem with prayerful verses that open into a big, singalong chorus",
+    "lyric": "Rise up from the ashes. We are heaven bound",
+    "status": "available",
+    "sec": 218,
+    "wave": "47aa98987b79c6gfdgecenillknnnlpi7jqrijkkhryobcjjtrtuxhkjsuf8mjvyzneihrc3",
+    "audio": "audio/heaven-bound.mp3",
+    "yt": "lfJgPsZer7Y",
+    "lyrics": true,
+    "video": "video/heaven-bound-v1.mp4"
+   },
+   {
     "id": "lifes-a-dash",
     "title": "Life’s a Dash",
     "voice": "Male",
@@ -1037,6 +1055,18 @@
     "cover": "e0725be3",
     "lyrics": true,
     "video": "d12b1c_fec6049d5b6444b38f0ffb223f7db5fe/720p"
+   },
+   {
+    "id": "oceans-away",
+    "title": "Oceans Away",
+    "voice": "Male",
+    "tags": [],
+    "story": "Years adrift from the one he loves, a man keeps coming back, hoping they’ll walk through that door.",
+    "lyric": "I’m slowly drifting out to sea. You might as well be oceans away",
+    "sec": 215,
+    "wave": "1cbabdfefddfechjgihijjkmlkkjhjiihhiioonrnppoorqrso8666ktrrstsqqvvuyzffa0",
+    "audio": "audio/oceans-away.mp3",
+    "lyrics": true
    },
    {
     "id": "fracture",

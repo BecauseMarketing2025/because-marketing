@@ -108,7 +108,7 @@ export const CHAT_FAQ: ChatFaq[] = [
   { id: 'apps', topic: 'web', q: 'Do you build custom web apps or portals?',
     a: 'We do: member portals, private communities, client dashboards, quoting and booking tools, and internal tools that replace spreadsheets. A focused first version usually takes eight to sixteen weeks, depending on features and integrations.',
     keys: 'app application portal dashboard software custom login members',
-    links: [{ label: 'App development', href: '/services/app-development' }], next: ['how-start', 'cost'] },
+    links: [{ label: 'App development', href: '/services/app-development' }, { label: 'App Cost Calculator', href: '/app-cost-calculator' }], next: ['how-start', 'cost'] },
 
   // ---------- Brand & design ----------
   { id: 'brand-includes', topic: 'brand', q: 'What’s included in a brand identity?',

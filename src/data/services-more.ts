@@ -1096,4 +1096,186 @@ export const MORE_SERVICE_PAGES: ServicePage[] = [
     related: ['websites', 'seo', 'lead-generation'],
     posts: ['signs-your-website-is-costing-you-leads', 'home-builder-marketing-ideas', 'local-seo-for-plumbers-and-home-service-businesses'],
   },
+  {
+    slug: 'small-business-website-design',
+    grader: { title: 'Already have a website?', text: 'Check its phone speed, search basics and ease of use. You’ll get a grade and your top fixes in about 30 seconds.' },
+    name: 'Small Business Website Design',
+    title: 'Small Business Website Design That Brings In Calls',
+    description:
+      'Small business website design with your words written for you, a phone layout people can use and search setup built in. Houston-based, serving small companies across the U.S.',
+    kicker: 'Small business website design',
+    headline: 'Small business. <em>Big first impression.</em>',
+    intro:
+      'You answer the phone, do the work and send the invoices. Your website should be the one employee you never have to manage. We design it, write it and set it up to bring you calls, bookings and quote requests.',
+    answer: {
+      q: 'What makes a good small business website?',
+      a: 'A good small business website says what you do, where you do it and who it’s for before anyone scrolls. It gives each main service its own page, shows real photos and reviews, and puts a phone number or short form on every page. It loads quickly on a phone, and you can update it without calling a developer.',
+      points: ['What you do, in plain words', 'A page for each main service', 'Real photos and real reviews', 'One clear next step on every page'],
+    },
+    check: 'small',
+    showcase: {
+      title: 'Three small companies, three different jobs',
+      lead: 'One needs the phone to ring today. One sells a project people think about for months. One has to earn a committee’s trust. So no two of these sites work the same way.',
+      slugs: ['truly-guided-plumbing', 'austin-custom-pools', 'school-safety-solutions'],
+    },
+    deliverables: [
+      { name: 'A plan before pixels', text: 'We ask what you sell, who buys it and what you want more of. The pages come from those answers.' },
+      { name: 'The words', text: 'We interview you and write the copy, so you aren’t staring at a blank page for three months.' },
+      { name: 'Custom design', text: 'A look built around your brand and your photos, for phones and computers.' },
+      { name: 'Ways to reach you', text: 'Tap to call, short forms and booking, sent to the person who will answer.' },
+      { name: 'Search setup', text: 'Titles, service pages, structured data and Google Search Console connected before launch.' },
+      { name: 'Keys and a lesson', text: 'The accounts are yours, and we show you how to change hours, photos and text.' },
+    ],
+    outcomes: ['More of the right calls', 'Fewer repeat questions', 'A site you’re proud to send'],
+    sections: [
+      { h: 'The four jobs of a small business website', art: 'sb-jobs', html: `<p>A big company can afford a website that just looks nice. You need yours to work. It has four jobs:</p>
+<ol>
+<li><strong>Get found.</strong> A page for each service and each place you work gives Google something to show.</li>
+<li><strong>Make sense.</strong> “Solutions for modern living” means nothing. “We install fences in Spring” does.</li>
+<li><strong>Earn trust.</strong> Your face, your work and your reviews beat any stock photo.</li>
+<li><strong>Ask.</strong> One clear next step: call, book or get a quote.</li>
+</ol>
+<p>Try it with a friend who doesn’t know your business. Hand them your site on a phone, count to ten and take it back. Can they tell you what you sell? If not, <a href="#small-business-check">ask us what we’d change</a>.</p>` },
+      { h: 'What happens, week by week', art: 'sb-weeks', html: `<p>Here’s how eight weeks might look for a home page and about ten more pages. That size usually takes 6 to 10 weeks. A single page usually takes 2 to 4.</p>
+<table><thead><tr><th>When</th><th>What we do</th><th>What we need from you</th></tr></thead><tbody>
+<tr><td>Week 1</td><td>Plan the pages and interview you</td><td>About an hour, your logo and your photos</td></tr>
+<tr><td>Weeks 2 and 3</td><td>Design the home page and write its words</td><td>An honest reaction</td></tr>
+<tr><td>Weeks 4 to 6</td><td>Write and build the other pages</td><td>Quick checks that we got the facts right</td></tr>
+<tr><td>Week 7</td><td>Test forms, phones, speed and links</td><td>One last read</td></tr>
+<tr><td>Week 8</td><td>Launch, redirect old pages and tell Google</td><td>A short lesson on making changes</td></tr>
+</tbody></table>
+<p>The step that stretches most projects is waiting for photos and words. That’s why we write the words and give you a short photo list.</p>` },
+      { h: 'How to choose who builds it', art: 'sb-choose', html: `<p>A do-it-yourself builder can be enough when you’re testing an idea and have the evenings to spare. Once the site has to bring in customers, get help. Ask anyone you’re considering:</p>
+<ul>
+<li>Who writes the words, you or me?</li>
+<li>Can I see small company sites you built that are live today?</li>
+<li>Will my domain, website and Google profile be in my name?</li>
+<li>What will I pay every month after launch?</li>
+<li>What happens to the pages that already bring me calls?</li>
+<li>If I don’t like the design, what then?</li>
+</ul>
+<p>Here’s our answer to the last one: if you pay 50% to start and don’t love the design concept, you can walk away and owe nothing more. Read the full <a href="/happiness-guarantee">Happiness Guarantee</a>. It doesn’t apply to monthly payment plans.</p>` },
+      { h: 'What changes the price', art: 'sb-cost', html: `<ul>
+<li><strong>Pages.</strong> Each one has to be planned, written, designed and tested.</li>
+<li><strong>Words and photos.</strong> Good photos you already own save time.</li>
+<li><strong>Special features.</strong> Booking is a small job. An online store or customer login is a big one.</li>
+<li><strong>Your old site.</strong> Moving content and redirecting old addresses takes care.</li>
+</ul>
+<p>Not everything has to launch on day one. Start with the pages that bring in money and add the rest later. You can also spread the cost over 6 or 12 months at 0% interest, depending on the package.</p>
+<p>See market ranges with the <a href="/website-cost-calculator">website cost calculator</a>, or read <a href="/post/how-much-does-a-website-cost-in-houston">how much a website costs</a>. Then look at <a href="/websites">our website packages</a>.</p>` },
+      { h: 'Your website can’t do it alone', art: 'sb-found', html: `<p>A new site gives people somewhere good to land. They still need a way to find it. For most local companies, three things come next:</p>
+<ol>
+<li>A complete Google Business Profile. Use our <a href="/post/google-business-profile-checklist">checklist</a>.</li>
+<li>A steady trickle of reviews. Our free <a href="/google-review-link-generator">review link generator</a> makes asking easy.</li>
+<li>Regular work on <a href="/services/seo">SEO</a>, so you show up for more of what you sell.</li>
+</ol>
+<p>In Houston? See <a href="/websites">Houston web design</a>. In the trades? We have a page on <a href="/services/contractor-website-design">contractor website design</a>.</p>` },
+    ],
+    faqs: [
+      { q: 'How much does a small business website cost?', a: 'It depends on the number of pages, who writes the words and features such as booking or a store. Our free website cost calculator shows what the U.S. market usually charges. We give you a clear quote after a free 15-minute call.' },
+      { q: 'How long does it take to build a small business website?', a: 'A single custom page usually takes 2 to 4 weeks. A home page with about ten more pages usually takes 6 to 10 weeks. Having your photos ready and answering questions quickly keeps it moving.' },
+      { q: 'How many pages does a small business website need?', a: 'Enough to give each main service its own page, plus home, about and contact. For many small companies that’s 5 to 12 pages. A focused single page can work if you sell one thing.' },
+      { q: 'Can I update the website myself?', a: 'Yes. We build sites your team can edit and show you how. If you’d rather not, our website management plan covers small changes, health checks, updates and backups.' },
+      { q: 'Which platform do you use?', a: 'Wix and Wix Studio most often, and WordPress or Shopify when they fit better. We’re a Wix Legend Partner, and we recommend a platform based on what you need to do with it.' },
+      { q: 'Do you work with small businesses outside Houston?', a: 'Yes. We’re based in Houston, TX and build websites for small businesses across the United States. We plan, review and launch by phone and video.' },
+    ],
+    tool: { href: '/website-cost-calculator', label: 'Website cost calculator' },
+    related: ['websites', 'seo', 'brand'],
+    posts: ['signs-your-website-is-costing-you-leads', 'how-much-does-a-website-cost-in-houston', 'ways-to-use-your-website-to-grow-your-business'],
+  },
+  {
+    slug: 'school-website-design',
+    grader: { title: 'Check your school’s website', text: 'See its phone speed, search basics and ease of use. You’ll get a grade and your top fixes in about 30 seconds.' },
+    name: 'School Website Design',
+    title: 'School Website Design for Preschools & Private Schools',
+    description:
+      'School website design for preschools, private schools and school organizations: easy tour booking, real photos, clear enrollment steps and pages your office can update.',
+    kicker: 'School website design',
+    headline: 'Help parents picture <em>their kid there.</em>',
+    intro:
+      'Parents look at your website at night, long after the office closes. We design sites for preschools, private schools and school organizations that answer their questions and make it easy to book a visit.',
+    answer: {
+      q: 'What should a school website include?',
+      a: 'A school website should show the ages or grades you serve, where you are, what a day looks like and how to visit, all within a tap or two on a phone. Add real photos, tuition or how to ask about it, enrollment steps and dates, staff, a calendar and a clear place for current families. The most important button is the one that books a tour.',
+      points: ['Ages, grades and location up front', 'A tour button on every page', 'Real photos, with permission', 'Separate paths for new and current families'],
+    },
+    check: 'school',
+    showcase: {
+      title: 'Education work we’ve done',
+      lead: 'One preschool with two campuses, and two organizations that help schools stay safe. Parents, principals and districts each needed something different.',
+      slugs: ['my-place-early-learning', 'safe-and-sound-schools', 'school-safety-solutions'],
+    },
+    deliverables: [
+      { name: 'Tour booking', text: 'Parents pick a time or ask for one. The request goes to the person who gives the tour.' },
+      { name: 'Program pages', text: 'A page for each age group, grade level or campus, so parents find their child’s place fast.' },
+      { name: 'Enrollment steps', text: 'What to do, in order, with dates and forms. Fewer calls that start with “Where do I find…?”' },
+      { name: 'Photos and virtual tours', text: 'A shot list for your photographer, or help planning a 360° tour parents can take from the couch.' },
+      { name: 'A home for current families', text: 'Calendar, lunch menus, closings and forms in one spot, out of the way of new parents.' },
+      { name: 'Easy updates', text: 'We show your office how to change dates, staff and news without calling us.' },
+    ],
+    outcomes: ['More tours booked', 'Fewer calls to the front desk', 'Parents who arrive already sold'],
+    sections: [
+      { h: 'What parents look for first', art: 'sc-parents', html: `<p>A parent is trying to imagine dropping off the person they love most. Your site has to help them do that:</p>
+<ul>
+<li><strong>Is it right for my child’s age?</strong> Put ages or grades in the first screen.</li>
+<li><strong>Who will be with them?</strong> Show names, faces and a sentence about each teacher.</li>
+<li><strong>What is a day like?</strong> Walk through one, from drop-off to pickup.</li>
+<li><strong>Are they safe?</strong> Explain check-in, licensing and who can pick up. Keep private security details off the site.</li>
+<li><strong>Can we afford it?</strong> List tuition, or tell them how to ask and when they’ll hear back.</li>
+<li><strong>Can I see it?</strong> Offer the tour on every page.</li>
+</ul>
+<p>Most of them will read this on a phone. <a href="#school-check">We’ll look at yours on one too</a>.</p>` },
+      { h: 'Preschool, private school or school organization?', art: 'sc-types', html: `<table><thead><tr><th>You are</th><th>Who decides</th><th>What the site leads with</th></tr></thead><tbody>
+<tr><td>A preschool or child care center</td><td>A parent, often within weeks</td><td>Ages, location, hours, photos and a tour button</td></tr>
+<tr><td>A private school</td><td>A family, over an application season</td><td>What makes you different, a day in the life, dates and how to apply</td></tr>
+<tr><td>A nonprofit or company that serves schools</td><td>Principals, districts and boards</td><td>Programs by role, resources, proof and a request form</td></tr>
+</tbody></table>
+<p>For <a href="/portfolio/my-place-early-learning">My Place Early Learning Centers</a>, we gave each campus its own phone number and tour button, so nobody calls the wrong one. For <a href="/portfolio/safe-and-sound-schools">Safe and Sound Schools</a>, we built a speakers directory event planners can filter.</p>
+<p>More on the rest of the job: <a href="/industries/education">marketing for schools and education companies</a>.</p>` },
+      { h: 'Make the tour easy to book', art: 'sc-tour', html: `<p>Families who visit get to meet you, and that’s hard to do on a screen. So every page should lead to the tour:</p>
+<ol>
+<li>Use the same button everywhere, with the same words: “Book a tour.”</li>
+<li>Ask for only what you need: a name, a way to reply, the child’s age and a good time.</li>
+<li>Say what happens next, and who will call.</li>
+<li>Send a reminder the day before, with parking and the front door to use.</li>
+</ol>
+<p>A <strong>virtual tour</strong> helps the parents who can’t get away from work. It’s a first look, and it gives them a reason to come in person. Want the follow-up to run on its own? See <a href="/services/marketing-automation">marketing automation</a>.</p>` },
+      { h: 'Plan it around the school year', art: 'sc-year', html: `<p>A school website goes out of date faster than most. Decide now who changes what, and when:</p>
+<ul>
+<li><strong>Before enrollment opens:</strong> new dates, tuition, forms and fresh photos.</li>
+<li><strong>Spring:</strong> tours, open houses and waitlist news.</li>
+<li><strong>Summer:</strong> staff changes, supply lists and the new calendar.</li>
+<li><strong>First weeks of school:</strong> drop-off directions and who to call.</li>
+<li><strong>Bad weather days:</strong> one spot on the home page for closings.</li>
+</ul>
+<p>Planning a new site? Launch it well before enrollment opens, not in the middle of it. If nobody in the office has time for updates, we offer <a href="/services/website-maintenance">website maintenance</a>.</p>` },
+      { h: 'Accessible, and careful with children’s photos', art: 'sc-access', html: `<p>Some of your parents and grandparents use screen readers, large text or a keyboard instead of a mouse. We check color contrast, picture descriptions, form labels and keyboard use against the <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">Web Content Accessibility Guidelines</a>. Ask your attorney which accessibility and privacy rules apply to your school.</p>
+<p>For photos, a few habits help:</p>
+<ul>
+<li>Get written permission for every child you show, and keep the list current.</li>
+<li>Don’t put a child’s full name next to their picture.</li>
+<li>Show hands, projects and backs of heads when you’re not sure.</li>
+<li>Take a photo down quickly when a family asks.</li>
+</ul>` },
+    ],
+    process: {
+      steps: [
+        { name: 'Talk', text: 'Free, 15 minutes. Who you serve, when enrollment opens and what parents keep asking.' },
+        { name: 'Concept', text: 'We design the home page first, with your photos, so your team can react early.' },
+        { name: 'Build', text: 'Program pages, tour booking, enrollment steps and a place for current families.' },
+        { name: 'Launch', text: 'We test every form, redirect old pages and show your office how to make changes.' },
+      ],
+    },
+    faqs: [
+      { q: 'How much does a school website cost?', a: 'It depends on the number of pages and campuses, the photos and words you have, and tools such as tour booking or online forms. Our free website cost calculator shows typical market ranges, and we give you a clear quote after a free 15-minute call.' },
+      { q: 'Do you build websites for preschools and daycares?', a: 'Yes. We built the website, virtual tour, photography and printed materials for My Place Early Learning Centers, a preschool with two campuses in Katy, TX.' },
+      { q: 'Do you work with public school districts?', a: 'Our education work so far is for a preschool and for organizations that serve schools. Districts often have their own buying process and platform. If you need a site for a program or foundation, talk to us.' },
+      { q: 'Can parents apply or pay tuition on the website?', a: 'They can start there. We can build inquiry and application forms, and link to the enrollment or payment system you already use. Student records should stay in a system made for them.' },
+      { q: 'Can our staff update the website?', a: 'Yes. We build it so your office can change dates, staff, news and photos, and we show them how. If you want us to do it, we offer a monthly management plan.' },
+      { q: 'When should we start a new school website?', a: 'Count back from the day enrollment opens. A home page with about ten more pages usually takes 6 to 10 weeks, so leave a few extra weeks for photos and approvals.' },
+    ],
+    tool: { href: '/website-cost-calculator', label: 'Website cost calculator' },
+    related: ['websites', 'marketing-automation', 'video-production'],
+    posts: ['signs-your-website-is-costing-you-leads', 'google-business-profile-checklist', 'landing-pages-that-convert'],
+  },
 ];

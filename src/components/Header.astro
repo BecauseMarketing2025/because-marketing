@@ -237,7 +237,7 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
       <details class="mm__group">
         <summary>Free tools</summary>
         <GraderCallout variant="card" />
-        <ul>{tools.map((t) => <li><a href={u(t.href)}>{t.name}</a></li>)}<li><a href={u('/free-resources')}>All free tools →</a></li></ul>
+        <ul class="mm__tiles">{tools.map((t) => <li><a href={u(t.href)}><span class="icon"><Icon name={t.icon} /></span>{'short' in t ? t.short : t.name}</a></li>)}<li><a class="mm__all" href={u('/free-resources')}><span class="icon"><Icon name="arrow" /></span>All free tools</a></li></ul>
       </details>
       <details class="mm__group">
         <summary>Learn</summary>
@@ -479,6 +479,16 @@ const learn = RESOURCES.filter((r) => r.href !== GUIDE.path);
   .mm__group a { display: flex; align-items: center; gap: 12px; padding: 10px 0; text-decoration: none; color: var(--ink-2); font-weight: 600; }
   .mm__group > :global(.callout) { margin: 4px 0 14px; color: var(--ink); }
   .mm__group .icon { width: 34px; height: 34px; }
+  /* Small icon cards, two across on phones (Brandon, Dec 31 2026). A card left alone on the last row fills it. */
+  .mm__group .mm__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .mm__tiles a { height: 100%; min-height: 62px; gap: 10px; padding: 10px; border: 1px solid var(--line-2); border-radius: 14px; background: #161317; color: var(--ink); font-size: 14px; line-height: 1.25; overflow-wrap: anywhere; transition: background .2s, border-color .2s; }
+  .mm__tiles a:is(:hover, :active) { border-color: rgba(255, 106, 19, .6); background: #211813; }
+  .mm__tiles .icon { flex: none; width: 32px; height: 32px; border-radius: 10px; }
+  .mm__tiles .icon :global(svg) { width: 18px; height: 18px; }
+  .mm__tiles .mm__all { border-color: rgba(255, 106, 19, .5); background: #24160e; }
+  .mm__tiles .mm__all .icon { background: var(--fire); color: #140700; }
+  .mm__tiles li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  @media (min-width: 700px) { .mm__group .mm__tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } .mm__tiles li:last-child:nth-child(odd) { grid-column: auto; } }
   .mm__link { display: block; padding: 18px 0; font: 850 28px/1 var(--display); font-stretch: 108%; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--line); }
   .mm__cta { display: grid; gap: 12px; margin-top: 28px; }
   .mm__phone { display: inline-flex; gap: 8px; align-items: center; justify-content: center; padding: 12px; color: var(--ink-2); text-decoration: none; font-weight: 600; }

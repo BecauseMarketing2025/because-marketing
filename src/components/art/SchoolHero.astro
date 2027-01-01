@@ -1,0 +1,29 @@
+---
+// Hero for /services/school-website-design: a school that opens up like a website, until a family books a tour.
+import HeroStage from './HeroStage.astro';
+const tabs = ['Programs', 'A day here', 'Enroll'];
+---
+<HeroStage steps={5}>
+  <svg viewBox="-24 -12 692 426" role="img" aria-label="A school building inside a website: the school appears, then its programs, daily life and enrollment pages, then a school bus, then a Book a tour button. A family's tour is booked for Thursday at 10.">
+    <defs>
+      <linearGradient id="sch-f" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff3b1f" /><stop offset=".5" stop-color="#ff6a13" /><stop offset="1" stop-color="#ffc24d" /></linearGradient>
+      <radialGradient id="sch-g"><stop offset="0" stop-color="#ff6a13" stop-opacity=".5" /><stop offset="1" stop-color="#ff6a13" stop-opacity="0" /></radialGradient>
+      <linearGradient id="sch-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1509" /><stop offset="1" stop-color="#a33c10" /></linearGradient>
+      <clipPath id="sch-c"><rect x="92" y="84" width="456" height="206" /></clipPath>
+    </defs>
+    <ellipse cx="320" cy="190" rx="370" ry="240" fill="url(#sch-g)" />
+    <rect x="90" y="4" width="460" height="336" rx="18" fill="#0e0c10" stroke="rgba(255,255,255,.26)" stroke-width="1.5" /><path d="M90 38h460" stroke="rgba(255,255,255,.14)" stroke-width="1.5" /><g fill="rgba(255,255,255,.28)"><circle cx="112" cy="21" r="5" /><circle cx="129" cy="21" r="5" /><circle cx="146" cy="21" r="5" /></g>
+    <text x="112" y="68" class="hs-t">Your School</text><rect data-off="4" x="414" y="48" width="118" height="28" rx="14" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.5" stroke-dasharray="6 6" />
+    <g clip-path="url(#sch-c)">
+      <rect x="92" y="84" width="456" height="206" fill="url(#sch-s)" /><circle cx="482" cy="128" r="22" fill="#ffe0a0" /><path d="M92 262q120-22 240-8t216-10v60H92Z" fill="#5a1c08" />
+      <g data-on="1"><rect x="176" y="176" width="288" height="92" fill="#f6cfa2" /><path d="M164 176h312l-16-24H180Z" fill="#c93312" /><rect x="272" y="132" width="96" height="136" fill="#ffe9cf" /><path d="m260 136 60-44 60 44Z" fill="url(#sch-f)" /><circle cx="320" cy="154" r="15" fill="#fff" stroke="#7a2a0c" stroke-width="3" /><path d="M320 145v9l7 4" fill="none" stroke="#7a2a0c" stroke-width="3" stroke-linecap="round" /><path d="M300 268v-48a20 20 0 0 1 40 0v48Z" fill="#7a2a0c" /><path d="M320 200v68" stroke="#ffe9cf" stroke-width="2" />{[192, 232, 384, 424].map((x) => <rect x={x} y="196" width="26" height="32" rx="3" fill="#ffae2b" stroke="#7a2a0c" stroke-width="3" />)}<path d="M320 92V58" stroke="#fff" stroke-width="3" /><path d="M320 60h30l-8 8 8 8h-30Z" fill="#ffc24d" /></g>
+      <g data-on="3"><rect x="112" y="226" width="112" height="44" rx="9" fill="#ffae2b" /><path d="M224 240h16a8 8 0 0 1 8 8v22h-24Z" fill="#ffae2b" />{[122, 146, 170, 194].map((x) => <rect x={x} y="234" width="18" height="14" rx="2" fill="#3a1509" />)}<path d="M112 256h136" stroke="#3a1509" stroke-width="3" />{[138, 222].map((x) => <><circle cx={x} cy="271" r="10" fill="#1a0800" /><circle cx={x} cy="271" r="4" fill="#fff" /></>)}</g>
+    </g>
+    {tabs.map((_, i) => <rect data-off="2" x={108 + i * 144} y="298" width="134" height="32" rx="9" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.5" stroke-dasharray="6 6" />)}
+    {tabs.map((t, i) => <g data-on="2"><rect x={108 + i * 144} y="298" width="134" height="32" rx="9" fill="#1f171a" stroke="#ff8a1e" stroke-width="1.5" /><text x={175 + i * 144} y="320" text-anchor="middle" class="hs-s">{t}</text></g>)}
+    <g data-on="4"><rect x="410" y="46" width="124" height="32" rx="16" fill="url(#sch-f)" /><text x="472" y="67" text-anchor="middle" class="hs-s" style="fill:#1a0800">Book a tour</text></g>
+    {/* pencil */}
+    <g transform="translate(22 72) rotate(-18)"><path d="M-13 0h26v122h-26Z" fill="url(#sch-f)" /><path d="M-4 0h8v122h-8Z" fill="#ffc24d" opacity=".6" /><path d="M-13 122h26L0 152Z" fill="#ffe9cf" /><path d="M-5 141h10L0 152Z" fill="#1a0800" /><rect x="-13" y="-10" width="26" height="12" fill="#cfc6c0" /><path d="M-13-10v-8a13 10 0 0 1 26 0v8Z" fill="#ff8f7a" /></g>
+    <g data-on="5" transform="translate(0 14)"><rect x="150" y="326" width="340" height="68" rx="18" fill="#120d10" stroke="url(#sch-f)" stroke-width="2" /><circle cx="190" cy="360" r="20" fill="url(#sch-f)" /><path d="m181 360 7 7 12-14" fill="none" stroke="#1a0800" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><text x="226" y="352" class="hs-k">TOUR BOOKED</text><text x="226" y="379" class="hs-n">Thursday at 10</text></g>
+  </svg>
+</HeroStage>
