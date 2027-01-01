@@ -35,5 +35,12 @@ const cards = items.map((c) => ({ ...c, src: imgs[`../../assets/${c.img}`].defau
   .cp__q { margin: 10px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
   .cp__q blockquote { margin: 0 0 8px; font-size: 18px; line-height: 1.45; color: var(--ink); }
   .cp__q figcaption { font-size: 14px; color: var(--muted); }
+  /* An odd card at the end fills the row: picture on one side, words on the other. */
+  @media (min-width: 861px) {
+    .cp__c:last-child:nth-child(odd) { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr auto auto 1fr; column-gap: 32px; }
+    .cp__c:last-child:nth-child(odd) .cp__img { grid-row: 1 / span 4; margin-bottom: 0; }
+    .cp__c:last-child:nth-child(odd) > :not(.cp__img) { grid-column: 2; }
+    .cp__c:last-child:nth-child(odd) .kicker { align-self: end; }
+  }
   @media (max-width: 860px) { .cp { grid-template-columns: minmax(0, 1fr); } }
 </style>
