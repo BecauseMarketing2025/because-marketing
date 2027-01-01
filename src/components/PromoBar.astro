@@ -7,13 +7,13 @@
 import { u } from '../data/url';
 const MESSAGES = [
   { text: 'Proudly faith-based', href: '/about#faith' },
-  { text: 'Your trusted brand, marketing and sales growth agency', href: '/services' },
+  { text: 'Your trusted marketing & sales partner', href: '/services' },
   { text: 'Your happiness, guaranteed in writing', href: '/happiness-guarantee' },
 ];
 ---
 <aside class="promo" aria-label="Who we are">
   <ul>
-    {MESSAGES.map((m, i) => <li style={`--i:${i}`}><a href={u(m.href)}>{m.text} <span aria-hidden="true">→</span></a></li>)}
+    {MESSAGES.map((m, i) => <li style={`--i:${i}`}><a href={u(m.href)}>{m.text}</a></li>)}
   </ul>
 </aside>
 <style>
@@ -24,7 +24,7 @@ const MESSAGES = [
   .promo li:first-child { animation-delay: calc(var(--cycle) * -.04); }
   .promo li:nth-child(2) { animation-delay: calc(var(--cycle) * .2933); }
   .promo li:nth-child(3) { animation-delay: calc(var(--cycle) * .6267); }
-  .promo a { height: 100%; display: flex; align-items: center; justify-content: center; gap: .5em; padding-inline: 12px; color: inherit; text-decoration: none; white-space: nowrap; font: 700 clamp(11px, 3.25vw, 14.5px)/1 var(--body); }
+  .promo a { height: 100%; display: flex; align-items: center; justify-content: center; padding-inline: 12px; color: inherit; text-decoration: none; white-space: nowrap; font: 700 clamp(11px, 3.25vw, 14.5px)/1 var(--body); }
   .promo a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .promo a:focus-visible { outline: 2px solid #140700; outline-offset: -5px; }
   .promo:is(:hover, :focus-within) li { animation-play-state: paused; }
