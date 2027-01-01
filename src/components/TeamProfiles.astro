@@ -1,0 +1,70 @@
+---
+// About page: the rest of the team, under Brandon and Stephen. The home page characters link to these ids (ProcessCrew.astro).
+// Bios and photos come from bedheadmarketing.com.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import ray from '../assets/team/photos/ray.webp';
+import patrick from '../assets/team/photos/patrick.webp';
+import napo from '../assets/team/photos/napo.webp';
+import erica from '../assets/team/photos/erica.webp';
+import ben from '../assets/team/photos/ben.webp';
+const team = [
+  { id: 'patrick-hubbard', name: 'Patrick Hubbard', role: 'Brand & Creative', photo: patrick, linkedin: 'https://www.linkedin.com/in/patrick-lee-hubbard/',
+    bio: 'Patrick spent more than 14 years on the sales floor as a top retail salesperson and manager, then oversaw Mattress Firm’s largest content marketing program. He’s a digital artist and writer, and he hosts The Urbanaut Podcast on contemporary art and visual culture.',
+    facts: ['MFA, Paris College of Art', 'BFA, University of Houston', '14+ years in sales'] },
+  { id: 'ray-younkin', name: 'Ray Younkin', role: 'Imagery & 3D', photo: ray, linkedin: 'https://www.linkedin.com/in/rayyounkin/',
+    bio: 'Ray leads production and design, bringing client products to life through high-fidelity design and 3D rendering.',
+    facts: ['Production', 'Product design', '3D rendering'] },
+  { id: 'napo-ghonda', name: 'Napo Ghonda', role: 'Website & SEO', photo: napo, linkedin: 'https://www.linkedin.com/in/napojr/',
+    bio: 'Napo spearheads SEO, web development, advertising and e-commerce. Before that he spent nearly six years building Mattress Firm’s website, rising from systems analyst to technical lead to lead web developer. He also runs his own business.',
+    facts: ['Former lead web developer, Mattress Firm', 'BA, Computer Science'] },
+  { id: 'erica-batterman', name: 'Erica Batterman', role: 'Social Media', photo: erica, linkedin: 'https://www.linkedin.com/in/erica-batterman-631a6514/',
+    bio: 'Erica leads social content and strategy for our clients, and runs our influencer and content creator program. She’s a social media influencer in her own right, owns her own business and is a regular podcast guest.',
+    facts: ['Social media influencer', 'Creator program lead'] },
+  { id: 'ben-silverstein', name: 'Ben Silverstein', role: 'Technology', photo: ben, linkedin: 'https://www.linkedin.com/in/bmsilverstein/',
+    bio: 'Ben manages security and infrastructure for clients, from email and servers to applications and gateways. He’s CEO of a network security company and has worked with government agencies on high-tech security projects.',
+    facts: ['Master’s, Information Security, Johns Hopkins', 'Network security CEO'] },
+];
+---
+<div class="wrap crewbio" id="our-team">
+  <p class="kicker" data-reveal>Our team</p>
+  <h2 class="h2" data-reveal>The people who <span class="fire-text">make it happen.</span></h2>
+  <p class="lead" data-reveal>You’ll also find them at our sister company, <a href="#bedhead">Bedhead Marketing</a>.</p>
+  <div class="crewbio__grid">
+    {team.map((p) => (
+      <article class="mate card" id={p.id} aria-labelledby={`${p.id}-name`}>
+        <div class="mate__pic"><Image src={p.photo} alt={`Portrait of ${p.name}`} width={p.photo.width} height={p.photo.height} loading="lazy" decoding="async" /></div>
+        <div class="mate__copy">
+          <h3 class="mate__name" id={`${p.id}-name`}>{p.name}</h3>
+          <p class="mate__role">{p.role}</p>
+          <p class="mate__bio">{p.bio}</p>
+          <ul class="mate__facts">{p.facts.map((f) => <li>{f}</li>)}</ul>
+          <a class="link-arrow" href={p.linkedin} target="_blank" rel="noopener" aria-label={`Connect with ${p.name} on LinkedIn`}>Connect on LinkedIn <Icon name="arrow" /></a>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
+
+<style>
+  .crewbio { margin-top: clamp(56px, 7vw, 96px); scroll-margin-top: calc(var(--header-h) + 24px); }
+  .crewbio .lead { margin-top: 14px; } .crewbio .lead a { color: var(--fire-3); }
+  .crewbio__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(16px, 2vw, 26px); margin-top: 34px; }
+  .mate { grid-column: span 4; display: flex; flex-direction: column; padding: 0; overflow: hidden; scroll-margin-top: 12px; }
+  .mate__pic { display: flex; align-items: flex-end; justify-content: center; padding: 30px 20px 22px;
+    background: radial-gradient(75% 70% at 50% 50%, rgba(255,120,30,.55), rgba(255,59,31,.18) 60%, transparent), linear-gradient(180deg, #1a0f0c, #2a120a); }
+  .mate__pic :global(img) { display: block; width: auto; height: 210px; }
+  .mate__copy { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(20px, 2.2vw, 30px); }
+  .mate__name { font: 850 clamp(22px, 2vw, 28px)/1.05 var(--display); text-transform: uppercase; margin: 0 0 8px; }
+  .mate__role { margin: 0 0 14px; font-weight: 700; color: var(--fire-3); }
+  .mate__bio { margin: 0 0 18px; color: var(--ink-2); line-height: 1.6; }
+  .mate__facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; }
+  .mate__facts li { padding: 6px 12px; border: 1px solid var(--line); border-radius: 99px; font-size: 13.5px; line-height: 1.3; }
+  .mate .link-arrow { margin-top: auto; }
+  /* Two beside their photo on top, three below. */
+  @media (min-width: 1101px) { .mate:nth-child(-n + 2) { grid-column: span 7; flex-direction: row; } .mate:nth-child(2) { grid-column: span 5 !important; } .mate:nth-child(-n + 2) .mate__pic { flex: 0 0 200px; align-items: center; padding: 24px 14px; } .mate:nth-child(-n + 2) .mate__pic :global(img) { width: 100%; max-width: 210px; height: auto; } }
+  @media (max-width: 1100px) { .mate { grid-column: 1 / -1; flex-direction: row; } .mate__pic { flex: 0 0 240px; align-items: center; } .mate__pic :global(img) { height: 180px; } }
+  @media (max-width: 640px) { .mate { flex-direction: column; } .mate__pic { flex: none; padding: 24px; } }
+  /* Arriving from a character on the home page: the card glows so it's clear whose profile opened. */
+  .mate:target, :global(.person:target) { border-color: var(--fire-2, #ff6a13); box-shadow: 0 0 0 1px #ff6a13, 0 0 60px -10px rgba(255, 106, 19, .6); }
+</style>
