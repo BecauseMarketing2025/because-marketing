@@ -39,6 +39,7 @@ const label = (c: Who[]) => `Cartoon of ${c.length > 1 ? `${c.slice(0, -1).map((
   .crew__who + .crew__who { margin-left: calc(var(--crew) * -.3); }
   .crew__set--4 .crew__who { height: var(--team); }
   .crew__set--4 .crew__who + .crew__who { margin-left: calc(var(--team) * -.45); }
+  @media (min-width: 961px) { .crew__set--4 .crew__who:nth-child(2) { margin-left: calc(var(--team) * -.34); } } /* keeps Erica's wave off Napo's chin */
   /* The fire line stops at the last icon: this carries it on under the rest of the team. */
   .crew::after { content: ''; position: absolute; left: 75%; right: 0; bottom: -2px; height: 4px; border-radius: 3px; background: linear-gradient(90deg, #ffe08a, #ff6a13 60%, rgba(255, 59, 31, 0)); transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--ease-out); }
   :global(.proc[data-step='4']) .crew::after { transform: none; }
