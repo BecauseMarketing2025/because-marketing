@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import PersonHero from '../../components/PersonHero.astro';
 import PersonPath from '../../components/PersonPath.astro';
 import PersonQuote from '../../components/PersonQuote.astro';
+import PersonVerse from '../../components/PersonVerse.astro';
 import ArtWall from '../../components/ArtWall.astro';
 import PersonTricks from '../../components/PersonTricks.astro';
 import PersonNext from '../../components/PersonNext.astro';
@@ -94,6 +95,8 @@ const ld = [{
       <div class="off-tricks"><PersonTricks tricks={tricks} /></div>
     </div>
   </section>
+
+  <PersonVerse verse='<span class="fire-text">Let your light shine</span> before others, so that they may see your good works and give glory to your Father who is in heaven.' cite="Matthew 5:16 (ESV)" />
 
   <ArtWall />
 

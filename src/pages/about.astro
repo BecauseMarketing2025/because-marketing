@@ -7,6 +7,7 @@ import Icon from '../components/Icon.astro';
 import AboutHero from '../components/art/AboutHero.astro';
 import ExplainerPlayer from '../components/ExplainerPlayer.astro';
 import BecauseArt from '../components/art/BecauseArt.astro';
+import FaithArt from '../components/art/FaithArt.astro';
 import BedheadSister from '../components/BedheadSister.astro';
 import PersonCard from '../components/PersonCard.astro';
 import brandon from '../assets/brandon-bain-circle.png';
@@ -21,6 +22,12 @@ const answers = [
   { q: 'Why keep going?', a: 'is your vision.' },
   { q: 'Why do it this way?', a: 'is your values.' },
   { q: 'Why should I pick you?', a: 'is what makes you different.' },
+];
+const faith = [
+  { q: 'Why tell you the hard truth?', a: 'the truth puts a problem in the past. A lie puts it in the future.', d: 'Honesty matters more to us than a sale, and we have a bigger mission to answer for.' },
+  { q: 'Why put a guarantee in writing?', a: 'a guarantee is only as good as the people behind it.', d: 'Repeat clients and referrals have grown this company for more than 10 years. People stay with us, and tell others, because we treat them right and guarantee their happiness.', l: ['/happiness-guarantee', 'Read the guarantee'] },
+  { q: 'Why give so much away?', a: 'to whom much is given, much is required.', d: 'Our tools and guides can take you a long way, and they’re free. When you’d rather work on your business than in it, we’re here to do the work.', l: ['/free-resources', 'See the free tools'] },
+  { q: 'Why not work with everyone?', a: 'we’re looking for partners, not customers.', d: 'We work in every industry, with businesses of every size, but not every company is a great fit. We do our best work with companies that have a higher purpose and trust us to put our expertise to work.' },
 ];
 const values = [
   { t: 'Everyone has a superpower', d: 'Every business does something nobody else can do quite the same way. Most just haven’t put it into words yet. We help you find it, say it out loud and stand out because of it.' },
@@ -110,6 +117,21 @@ const ld = [{
     </div>
   </section>
 
+  <section class="section" id="faith" aria-labelledby="faith-title">
+    <div class="wrap bc fth">
+      <div class="fth__art" data-reveal><FaithArt verse /></div>
+      <div>
+        <p class="kicker" data-reveal>Our faith</p>
+        <h2 class="h2" id="faith-title" data-reveal>Our Because<br/><span class="fire-text">starts with faith.</span></h2>
+        <p class="lead" data-reveal>Because Marketing is a Christian-owned company. Our beliefs shape the way we treat people and the way we do business.</p>
+        <p class="fth__all" data-reveal>You don’t have to share our faith to work with us. You’ll be treated the same way.</p>
+      </div>
+    </div>
+    <div class="wrap grid grid-2 fth__why">
+      {faith.map((f, i) => <div class="card" data-reveal style={`--d:${i % 2}`}><p class="fth__q">{f.q}</p><h3 class="fth__a"><em>Because</em> {f.a}</h3><p class="muted">{f.d}{f.l && <> <a href={u(f.l[0])}>{f.l[1]}</a>.</>}</p></div>)}
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap">
       <p class="kicker" id="values">What we believe</p>
@@ -157,6 +179,10 @@ const ld = [{
   @media (max-width: 960px) { .bcv { grid-template-columns: minmax(0, 1fr); } }
   .bc__list { margin: 28px 0 0; } .bc__list div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 6px 20px; padding: 13px 0; border-top: 1px solid var(--line); }
   .bc__list dt { color: var(--ink-2); } .bc__list dd { margin: 0; font-weight: 600; } .bc__list strong { color: var(--fire-3); font-weight: 800; }
+  .fth { grid-template-columns: minmax(0, .8fr) minmax(0, 1.1fr); } .fth__all { margin: 26px 0 0; font-weight: 700; }
+  @media (max-width: 960px) { .fth { grid-template-columns: minmax(0, 1fr); } }
+  .fth__why { margin-top: clamp(32px, 4vw, 56px); } .fth__q { margin: 0 0 10px; color: var(--ink-2); font-weight: 600; } .fth__why .muted { margin: 0; }
+  .fth__a { margin: 0 0 12px; font: 800 clamp(20px, 1.9vw, 25px)/1.25 var(--display); } .fth__a em { font-style: normal; color: var(--fire-3); }
   .about__name { max-width: 620px; margin-bottom: clamp(28px, 4vw, 52px); } .about__name .h3 { margin-bottom: 8px; } .about__name p { margin: 0; }
   @media (max-width: 960px) { .bc { grid-template-columns: minmax(0, 1fr); } }
   .people { display: grid; gap: clamp(20px, 2.4vw, 32px); }
