@@ -1,5 +1,7 @@
 // Renders on-brand in-article graphics (diagrams, checklists, comparisons) for blog posts.
 // Graphics are described in scripts/post-graphics.json and written to public/blog/img/<slug>/<name>.jpg.
+// "phone": true also makes <name>-phone.jpg: one column with phone-size type. The post shows it with <picture> and a
+// <source media="(max-width: 620px)">.
 // Usage: node scripts/make-post-graphics.cjs [--force]   (set CHROMIUM_PATH if Playwright's own browser is missing)
 const fs = require('fs');
 const path = require('path');
@@ -29,13 +31,16 @@ function body(g) {
 }
 
 (async () => {
-  const jobs = specs.filter((g) => force || !fs.existsSync(path.join(root, 'public/blog/img', g.slug, g.name + '.jpg')));
+  const all = specs.flatMap((g) => (g.phone ? [g, { ...g, name: `${g.name}-phone`, small: true }] : [g]));
+  const jobs = all.filter((g) => force || !fs.existsSync(path.join(root, 'public/blog/img', g.slug, g.name + '.jpg')));
   if (!jobs.length) return console.log('No graphics to make.');
   const font = dataUri('public/fonts/archivo.woff2', 'font/woff2');
   const bird = dataUri('public/brand/phoenix-mark.png', 'image/png');
   const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
-  const page = await browser.newPage({ viewport: { width: 1200, height: 600 }, deviceScaleFactor: 1.5 });
+  const wide = await browser.newPage({ viewport: { width: 1200, height: 600 }, deviceScaleFactor: 1.5 });
+  const small = await browser.newPage({ viewport: { width: 360, height: 600 }, deviceScaleFactor: 3 });
   for (const g of jobs) {
+    const page = g.small ? small : wide;
     const out = path.join(root, 'public/blog/img', g.slug, g.name + '.jpg');
     fs.mkdirSync(path.dirname(out), { recursive: true });
     await page.setContent(`<!doctype html><html><head><style>
@@ -79,7 +84,21 @@ function body(g) {
       .part .txt{margin-top:4px;font-size:18px;line-height:1.35;color:#1a1715}
       .notes{display:grid;gap:26px;padding-top:12px}
       .notes p{display:flex;gap:14px;font-size:20px;line-height:1.35;color:#e4ddd3}
-    </style></head><body><div class="f"><img class="bird" src="${bird}">
+      .phone{width:360px}
+      .phone .f{padding:30px 20px 24px}
+      .phone .bird{right:18px;top:20px;height:50px}
+      .phone .k{font-size:13px;letter-spacing:.14em;padding-right:64px}
+      .phone .bar{width:40px;height:4px;margin:14px 0 16px}
+      .phone h2{font-size:29px;line-height:1.04}
+      .phone .sub{font-size:17px}
+      .phone .main{margin-top:24px}
+      .phone .grid{grid-template-columns:1fr;gap:12px}
+      .phone .card{padding:18px 18px 20px;border-radius:16px}
+      .phone .card .n{font-size:14px;margin-bottom:8px}
+      .phone h3{font-size:21px}
+      .phone .card p{font-size:17px;color:#d6cfc5}
+      .phone .brand{margin-top:22px;font-size:11px;letter-spacing:.02em;white-space:nowrap}
+    </style></head><body class="${g.small ? 'phone' : ''}"><div class="f"><img class="bird" src="${bird}">
       <p class="k">${esc(g.kicker)}</p><div class="bar"></div><h2>${esc(g.title)}</h2>${g.sub ? `<p class="sub">${esc(g.sub)}</p>` : ''}
       <div class="main">${body(g)}</div>
       <p class="brand"><span>BE<b>CAUSE</b> MARKETING</span><span>becausemarketing.net</span></p></div></body></html>`);
