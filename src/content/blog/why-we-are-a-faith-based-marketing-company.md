@@ -20,7 +20,7 @@ faq:
   - q: "Do you work with churches and ministries?"
     a: "Yes. Our faith-based work includes the website for ETJ Ministries and the book launch, Kickstarter campaign and website for Christian author Roxanne Worsham. We also work with nonprofits, schools and businesses of every kind."
 ---
-<p><strong>Because Marketing is a Christian-owned company, and our beliefs shape the way we treat people and do business.</strong> The first day of a new year feels like a good time to say so, and to say what it means for you.</p>
+<p><strong>People know us for our results, but behind the results is a much bigger purpose.</strong> Because Marketing is a Christian-owned company, and our Because is built from our faith and core values. They shape the way we treat people and do business.</p>
 <h2>Our Because starts with faith</h2>
 <p>Any company can ask why it exists. We think <a href="/about#because">the "Because" is the answer</a>. We help clients find theirs every day, so it's only fair that we share our own.</p>
 <p>Ours starts with a verse we live by:</p>
