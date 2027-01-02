@@ -27,7 +27,7 @@ faq:
 <p>It sounds harsh. But it's one of the most useful questions you can ask in a business, and our partner <a href="/about/stephen-ferguson">Stephen Ferguson</a> always plays the "So what?" game. Press play above and he'll show you how it works, as a cartoon.</p>
 <h2>How to play the "So what?" game</h2>
 <p>Somebody shares news. Before the high fives, somebody else asks, "So what?" You keep asking until the answer is something you can go and do.</p>
-<figure><img src="/blog/img/we-have-always-done-it-that-way/so-what-game.jpg" alt="Three rounds of the So what game. We got a new client: how do we make them happy? We made new images: how do they help the business? We lost a client: what did we learn from it?" width="1800" height="1012" loading="lazy" decoding="async"><figcaption>News on the left. The part that matters on the right.</figcaption></figure>
+<figure><img src="/blog/img/we-have-always-done-it-that-way/so-what-game.jpg" alt="Three rounds of the So what game. We got a new client: how do we make them happy? We made new images: how do they help the business? We lost a client: what did we learn from it?" width="1800" height="1012" loading="lazy" decoding="async"><figcaption>The news comes first. The part that matters comes after “So what?”</figcaption></figure>
 <ul>
 <li><strong>"We got a new client!"</strong> So what? How are you going to make them happy? Signing them is the start of the work.</li>
 <li><strong>"We designed new images for our products!"</strong> So what? How will you use them to improve your business? A great picture in a folder doesn't sell anything.</li>

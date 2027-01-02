@@ -1,4 +1,6 @@
 ---
+import { existsSync } from 'node:fs';
+import sharp from 'sharp';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -44,7 +46,17 @@ const body = (p.body ?? '').replace(/<!--clip ([a-z0-9-]+) \| ([\s\S]*?)-->/g, (
   const pic = u(`/videos/thumbs/${v.poster}`);
   return `<aside class="art-side clip" aria-label="Video: ${attr(v.title)}"><figure class="framed"><span><a href="${u(`/videos/${slug}`)}" data-clip="${u(filePath(v))}" data-clip-poster="${pic}" data-clip-name="${attr(v.title)}" aria-label="Play ${attr(v.title)}, ${clock(v.seconds)}"><img src="${pic}" alt="" width="720" height="1280" loading="lazy" decoding="async"><i aria-hidden="true"></i></a></span><figcaption>${clock(v.seconds)} with sound</figcaption></figure><div><p class="clip__k">${labelOf(v)} · ${v.show}</p><p class="clip__t">${v.title}</p>${words.trim()}<p class="clip__by">That’s <a href="${u(who[1])}">${who[0]}</a>${v.person === 'stephen' ? ', our partner' : ''}. <a href="${u(`/videos/${slug}`)}">More about this clip</a>.</p></div></aside>`;
 });
-const html = body.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_m, d: string, inner: string) => {
+// A graphic that has a <name>-phone.jpg beside it (npm run graphics makes them) shows that one on phones: one column, type big
+// enough to read. Posts only need the normal <img>.
+const phones = new Map<string, string>();
+for (const [, src] of body.matchAll(/<img src="(\/blog\/img\/[^"]+)\.jpg"/g)) {
+  const file = `public${src}-phone.jpg`;
+  if (!existsSync(file)) continue;
+  const { width, height } = await sharp(file).metadata();
+  phones.set(src, `<source media="(max-width: 620px)" srcset="${u(`${src}-phone.jpg`)}" width="${width}" height="${height}">`);
+}
+const sized = body.replace(/<img src="(\/blog\/img\/[^"]+)\.jpg"[^>]*>/g, (img, src: string) => (phones.has(src) ? `<picture>${phones.get(src)}${img}</picture>` : img));
+const html = sized.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_m, d: string, inner: string) => {
   const text = decode(inner);
   let slug = text.toLowerCase().replace(/['’"]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
   const n = seen.get(slug) ?? 0; seen.set(slug, n + 1); if (n) slug += `-${n}`;
@@ -459,6 +471,7 @@ const ld = [{
   @media (max-width: 760px) { .prose :global(.clip) { grid-template-columns: 1fr; } }
   .prose :global(figure.pair) { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
   .prose :global(figure.pair figcaption) { grid-column: 1 / -1; }
+  @media (max-width: 620px) { .prose :global(figure.pair) { grid-template-columns: 1fr; } }
   .prose :global(a:hover) { color: var(--fire-4); }
   /* Bold callout inside a post: <section class="direct"> with a picture, heading, list and call to action. */
   .prose :global(.direct) { margin: 3.2em 0; border-radius: var(--radius-lg); overflow: hidden; background: linear-gradient(160deg, #ffae2b, #ff6a13 70%); color: #140700; box-shadow: 0 30px 90px -30px rgba(255, 90, 20, .75); }

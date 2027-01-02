@@ -27,7 +27,7 @@ faq:
 <p>Ours starts with a verse we live by:</p>
 <blockquote><p>"But as for me and my house, we will serve the <span style="font-variant-caps:small-caps">Lord</span>." Joshua 24:15 (ESV)</p></blockquote>
 <p>What we like about that verse is where Joshua stands when he says it. He tells the people in front of him to choose for themselves. Then he tells them what he has chosen. That's how we'd like to do this too.</p>
-<figure><picture><source media="(max-width: 620px)" srcset="/blog/img/why-we-are-a-faith-based-marketing-company/four-answers-phone.jpg" width="1080" height="2814"><img src="/blog/img/why-we-are-a-faith-based-marketing-company/four-answers.jpg" alt="Four questions and the Because behind each: why tell the hard truth, why put a guarantee in writing, why give so much away, and why not work with everyone" width="1800" height="1040" loading="lazy" decoding="async"></picture><figcaption>Four questions, and the Because behind each one.</figcaption></figure>
+<figure><img src="/blog/img/why-we-are-a-faith-based-marketing-company/four-answers.jpg" alt="Four questions and the Because behind each: why tell the hard truth, why put a guarantee in writing, why give so much away, and why not work with everyone" width="1800" height="1040" loading="lazy" decoding="async"><figcaption>Four questions, and the Because behind each one.</figcaption></figure>
 <h2>Faith shows up in the art, too</h2>
 <div class="art-side">
 <figure class="framed"><span><img src="/blog/img/why-we-are-a-faith-based-marketing-company/kneeling-figure.jpg" alt="Black, white and gray painting of a bearded man kneeling with his head bowed, by Stephen Ferguson" width="1083" height="1800" loading="lazy" decoding="async"></span><figcaption>Art by Stephen Ferguson.</figcaption></figure>
