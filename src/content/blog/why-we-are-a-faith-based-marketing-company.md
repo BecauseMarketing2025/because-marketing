@@ -30,9 +30,9 @@ faq:
 <figure><img src="/blog/img/why-we-are-a-faith-based-marketing-company/four-answers.jpg" alt="Four questions and the Because behind each: why tell the hard truth, why put a guarantee in writing, why give so much away, and why not work with everyone" width="1800" height="1040" loading="lazy" decoding="async"><figcaption>Four questions, and the Because behind each one.</figcaption></figure>
 <h2>Faith shows up in the art, too</h2>
 <div class="art-side">
-<figure class="framed"><span><img src="/blog/img/why-we-are-a-faith-based-marketing-company/kneeling-figure.jpg" alt="Black, white and gray painting of a bearded man kneeling with his head bowed, by Stephen Ferguson" width="1083" height="1800" loading="lazy" decoding="async"></span><figcaption>Art by Stephen Ferguson.</figcaption></figure>
+<figure class="framed"><span><img src="/blog/img/why-we-are-a-faith-based-marketing-company/kneeling-figure.jpg" alt="Black, white and gray painting of Christ kneeling, head bowed, by Stephen Ferguson" width="1083" height="1800" loading="lazy" decoding="async"></span><figcaption>Art by Stephen Ferguson.</figcaption></figure>
 <div>
-<p>Stephen Ferguson, our partner, draws and paints, and Christ is a subject he comes back to. You can see more of his work on <a href="/about/stephen-ferguson">his page</a>.</p>
+<p>Stephen Ferguson, our partner, draws and paints, and Christ is a subject he comes back to. This piece is one of them. You can see more of his work on <a href="/about/stephen-ferguson">his page</a>.</p>
 <p>The verse Stephen lives by is Matthew 5:16: "Let your light shine before others, so that they may see your good works and give glory to your Father who is in heaven." (ESV)</p>
 </div>
 </div>
