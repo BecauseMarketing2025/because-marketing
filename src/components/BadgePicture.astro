@@ -1,6 +1,6 @@
 ---
-// Five people standing on our round badge. The words turn slowly to the left; the two rings and the phoenix turn
-// to the right, each at its own speed. The people stay still on top.
+// Five people standing on our round badge. The words turn slowly to the left; the two rings turn to the right,
+// each at its own speed. The phoenix and the people stay still.
 import { Image } from 'astro:assets';
 import people from '../assets/badge/people.webp';
 import words from '../assets/badge/words.svg?url';
@@ -23,7 +23,6 @@ const { class: cls, loading = 'eager', sizes = '(max-width: 960px) 88vw, 540px' 
   .badge-pic__outer { animation: badge-turn 32s linear infinite; }
   .badge-pic__inner { animation: badge-turn 18s linear infinite; }
   .badge-pic__words { animation: badge-turn 75s linear infinite reverse; }
-  .badge-pic__phoenix { animation: badge-turn 50s linear infinite; }
   @keyframes badge-turn { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { .badge-pic > img { animation: none; } }
 </style>
