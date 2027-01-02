@@ -33,7 +33,7 @@ import { SITE, STATS, SERVICES, TOOLS } from '../data/site';
 import { shopVisible } from '../data/shop';
 import { HOME_RAIL } from '../data/work';
 import { u } from '../data/url';
-import happyImg from '../assets/gallery/celebrate-badge.webp';
+import BadgePicture from '../components/BadgePicture.astro';
 import bhDesk from '../assets/work/bedhead-marketing.jpg';
 import bhPhone from '../assets/work/bedhead-marketing-mobile.jpg';
 const bhPoster = await getImage({ src: bhDesk, width: 1100, format: 'webp' });
@@ -416,7 +416,7 @@ const process = [
           <p class="g-card__who">We’re a <a href={u('/post/why-we-are-a-faith-based-marketing-company')}>proud faith-based company</a>. A guarantee is only as valuable as the people behind it.</p>
           <a class="link-arrow" href={u('/happiness-guarantee')}>See how the guarantee works <Icon name="arrow" /></a>
         </div>
-        <Image class="g-card__pic" src={happyImg} alt="Five happy people seen from above, arms raised, standing on the round Because Marketing badge" widths={[480, 760, 1100, 1400]} sizes="(max-width: 860px) 88vw, 560px" loading="lazy" decoding="async" />
+        <BadgePicture class="g-card__pic" loading="lazy" sizes="(max-width: 860px) 88vw, 560px" />
       </div>
     </div>
     <GraderForm />
@@ -993,7 +993,7 @@ const process = [
   .g-card__who a { color: var(--fire-3); text-underline-offset: 3px; }
   .g-card__terms strong { display: block; color: var(--ink); font-size: 17px; }
   /* Cut-out picture: the round badge has to show whole, so it is never cropped. */
-  .g-card :global(.g-card__pic) { justify-self: center; width: calc(100% - clamp(20px, 2.4vw, 36px)); max-width: 580px; height: auto; margin-block: 24px; margin-right: clamp(20px, 2.4vw, 36px); border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 90, 20, .26), transparent 72%); }
+  .g-card :global(.g-card__pic) { justify-self: center; width: calc(100% - clamp(20px, 2.4vw, 36px)); max-width: 580px; margin-block: 24px; margin-right: clamp(20px, 2.4vw, 36px); }
   .guarantee > :global(.section--tight) { padding-block: 24px 0; }
   .g-all { margin-block: 22px 0; text-align: center; }
   @media (max-width: 860px) {

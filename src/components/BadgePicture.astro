@@ -1,9 +1,29 @@
 ---
-// Five people standing on our round badge: see-through, so it sits straight on the dark page with no frame.
+// Five people standing on our round badge. The words turn slowly to the left; the two rings and the phoenix turn
+// to the right, each at its own speed. The people stay still on top.
 import { Image } from 'astro:assets';
-import badge from '../assets/gallery/celebrate-badge.webp';
+import people from '../assets/badge/people.webp';
+import words from '../assets/badge/words.svg?url';
+import outer from '../assets/badge/outer-ring.svg?url';
+import inner from '../assets/badge/inner-ring.svg?url';
+import phoenix from '../assets/badge/phoenix.svg?url';
+interface Props { class?: string; loading?: 'eager' | 'lazy'; sizes?: string }
+const { class: cls, loading = 'eager', sizes = '(max-width: 960px) 88vw, 540px' } = Astro.props;
 ---
-<Image class="badge-pic" src={badge} alt="Five happy people seen from above, arms raised, standing on the round Because Marketing badge" widths={[480, 760, 1100, 1400]} sizes="(max-width: 960px) 88vw, 540px" loading="eager" fetchpriority="high" decoding="async" />
+<div class:list={['badge-pic', cls]} role="img" aria-label="Five happy people seen from above, arms raised, standing on the round Because Marketing badge">
+  <img class="badge-pic__outer" src={outer} alt="" width="1400" height="1400" loading={loading} decoding="async" />
+  <img class="badge-pic__inner" src={inner} alt="" width="1400" height="1400" loading={loading} decoding="async" />
+  <img class="badge-pic__words" src={words} alt="" width="1400" height="1400" loading={loading} decoding="async" />
+  <img class="badge-pic__phoenix" src={phoenix} alt="" width="1400" height="1400" loading={loading} decoding="async" />
+  <Image class="badge-pic__people" src={people} alt="" widths={[480, 760, 1100, 1400]} sizes={sizes} loading={loading} fetchpriority={loading === 'eager' ? 'high' : undefined} decoding="async" />
+</div>
 <style>
-  .badge-pic { display: block; width: 100%; max-width: 540px; height: auto; margin-inline: auto; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 90, 20, .26), transparent 72%); }
+  .badge-pic { position: relative; width: 100%; max-width: 540px; aspect-ratio: 1; margin-inline: auto; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 90, 20, .26), transparent 72%); }
+  .badge-pic > :global(img) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .badge-pic__outer { animation: badge-turn 32s linear infinite; }
+  .badge-pic__inner { animation: badge-turn 18s linear infinite; }
+  .badge-pic__words { animation: badge-turn 75s linear infinite reverse; }
+  .badge-pic__phoenix { animation: badge-turn 50s linear infinite; }
+  @keyframes badge-turn { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .badge-pic > img { animation: none; } }
 </style>
