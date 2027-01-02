@@ -1,7 +1,7 @@
 // Renders on-brand in-article graphics (diagrams, checklists, comparisons) for blog posts.
 // Graphics are described in scripts/post-graphics.json and written to public/blog/img/<slug>/<name>.jpg.
-// "phone": true also makes <name>-phone.jpg: one column with phone-size type. The post shows it with <picture> and a
-// <source media="(max-width: 620px)">.
+// Each one is also made as <name>-phone.jpg: one column with phone-size type. Blog posts show that one on phones by
+// themselves (src/pages/post/[slug].astro), so a post only needs the normal <img>.
 // Usage: node scripts/make-post-graphics.cjs [--force]   (set CHROMIUM_PATH if Playwright's own browser is missing)
 const fs = require('fs');
 const path = require('path');
@@ -24,6 +24,9 @@ function body(g) {
     const col = (c, hot) => `<div class="col ${hot ? 'hot' : ''}"><p class="lab">${esc(c.label)}</p><ul>${c.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
     return `<div class="cmp">${col(g.left, false)}${col(g.right, true)}</div>`;
   }
+  if (g.type === 'anatomy' && g.small) {
+    return `<div class="ana">${g.items.map((it, i) => `<div class="mail"><div class="part"><span class="n">${i + 1}</span><div><p class="lab">${esc(it.tag)}</p><p class="txt">${esc(it.h)}</p></div></div></div><p class="why">${esc(it.p)}</p>`).join('')}</div>`;
+  }
   if (g.type === 'anatomy') {
     return `<div class="ana"><div class="mail">${g.items.map((it, i) => `<div class="part"><span class="n">${i + 1}</span><div><p class="lab">${esc(it.tag)}</p><p class="txt">${esc(it.h)}</p></div></div>`).join('')}</div><div class="notes">${g.items.map((it, i) => `<p><b>${i + 1}</b>${esc(it.p)}</p>`).join('')}</div></div>`;
   }
@@ -31,7 +34,7 @@ function body(g) {
 }
 
 (async () => {
-  const all = specs.flatMap((g) => (g.phone ? [g, { ...g, name: `${g.name}-phone`, small: true }] : [g]));
+  const all = specs.flatMap((g) => [g, { ...g, name: `${g.name}-phone`, small: true }]);
   const jobs = all.filter((g) => force || !fs.existsSync(path.join(root, 'public/blog/img', g.slug, g.name + '.jpg')));
   if (!jobs.length) return console.log('No graphics to make.');
   const font = dataUri('public/fonts/archivo.woff2', 'font/woff2');
@@ -97,6 +100,25 @@ function body(g) {
       .phone .card .n{font-size:14px;margin-bottom:8px}
       .phone h3{font-size:21px}
       .phone .card p{font-size:17px;color:#d6cfc5}
+      .phone .steps{display:block}
+      .phone .step{padding:0 0 26px 24px;border-left:3px solid rgba(255,106,19,.55);margin-left:6px}
+      .phone .step:last-child{padding-bottom:4px}
+      .phone .step::before{content:'';position:absolute;left:-10px;top:7px;width:17px;height:17px;border-radius:50%;background:linear-gradient(100deg,#FF3B1F,#FFAE2B)}
+      .phone .step i{display:none}
+      .phone .step .tag{font-size:14px;padding:6px 12px}
+      .phone .step h3{margin-top:12px}
+      .phone .step p{margin-top:6px;font-size:17px;color:#d6cfc5}
+      .phone .cmp{grid-template-columns:1fr;gap:14px}
+      .phone .col{padding:20px 18px 22px;border-radius:16px}
+      .phone .col li{font-size:18px;padding-left:26px}
+      .phone .lab{font-size:14px}
+      .phone .ana{display:block}
+      .phone .mail{padding:0 16px;border-radius:16px}
+      .phone .part{gap:12px;padding:16px 0}
+      .phone .part .lab{font-size:13px}
+      .phone .part .txt{font-size:18px}
+      .phone .why{margin:10px 4px 22px;font-size:17px;color:#e4ddd3}
+      .phone .why:last-child{margin-bottom:0}
       .phone .brand{margin-top:22px;font-size:11px;letter-spacing:.02em;white-space:nowrap}
     </style></head><body class="${g.small ? 'phone' : ''}"><div class="f"><img class="bird" src="${bird}">
       <p class="k">${esc(g.kicker)}</p><div class="bar"></div><h2>${esc(g.title)}</h2>${g.sub ? `<p class="sub">${esc(g.sub)}</p>` : ''}
